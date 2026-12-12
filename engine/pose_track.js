@@ -49,8 +49,11 @@ export function evaluatePoseTrack(track, t) {
   const shake = Math.sin(t * 26) * (life.shake ?? 0);
   const since = t - cur.t;
   const settle = since < 0.22 ? Math.sin((since / 0.22) * Math.PI) * 0.018 : 0;
+  const modularAlpha = layers
+    .filter((l) => l.pose === "__modular__")
+    .reduce((sum, l) => sum + l.alpha, 0);
   return {
-    pose: cur.pose, layers, height,
+    pose: cur.pose, layers: layers.filter((l) => l.pose !== "__modular__"), modularAlpha, height,
     lean: lean + sway + stepLean + shake,
     bob: bob + stepBob + breath * 6,
     flip: cur.flip ?? 1,

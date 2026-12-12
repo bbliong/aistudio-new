@@ -296,7 +296,23 @@ export class PuppetStageRenderer {
         .filter((a) => a.depth === depthName)
         .sort((a, b) => a.pathState.y - b.pathState.y);
       for (const a of list) {
-        if (a.poseState) { this.renderPoseActor(ctx, a, t); continue; }
+        if (a.poseState) {
+          if ((a.poseState.modularAlpha ?? 0) > 0.01) {
+            ctx.save();
+            ctx.globalAlpha = a.poseState.modularAlpha;
+            this.renderRiggedActor(ctx, {
+              charConfig: a.charConfig, images: this.castImages[a.character],
+              pathState: a.pathState, R: a.rig, exprKey: a.exprKey,
+              faceState: a.faceState || null, showArcs: a.showArcs,
+              accessory: a.accessory, accessoryWindows: a.accessoryWindows,
+              accessoryOptions: a.accessoryOptions, depth: a.depth,
+              arcCount: 2, compOverride: comp, t,
+            });
+            ctx.restore();
+          }
+          if (a.poseState.layers?.length) this.renderPoseActor(ctx, a, t);
+          continue;
+        }
         this.renderRiggedActor(ctx, {
           charConfig: a.charConfig,
           images: this.castImages[a.character],
