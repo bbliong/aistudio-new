@@ -16,6 +16,13 @@
       "fps": 30
     },
     {
+      "id": "naoki_ep01_page1_popo_test",
+      "title": "Page 1 Tes Popo (pengganti Naoki) · 10-19s",
+      "path": "scenes/naoki_ep01_page1_popo_test.json",
+      "durationSec": 10,
+      "fps": 30
+    },
+    {
       "id": "naoki_ep01_page2_20_29s",
       "title": "Naoki Ep01 Page 2 (20-29s) · Tarikan Pertama, Zoom Kaget",
       "path": "scenes/naoki_ep01_page2_20_29s.json",
