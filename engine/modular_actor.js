@@ -9,6 +9,7 @@ import {
   getModularHeadMetrics,
   resolveModularLayout,
   selectModularFaceSprites,
+  selectModularHeadSprite,
   selectModularPoseSprites,
 } from "./modular_rig.js";
 import { drawMeshVerticalChain, drawSkinnedVerticalChain } from "./skinning.js";
@@ -95,20 +96,28 @@ function drawVerticalArmAlongChain(
   const c1 = isNear ? shX - armLen + 0.14 : shX + armLen - 0.14;
   const halfW = halfThick * (0.5 * (sx + sz));
 
-  const rows = [];
+  const centers = [];
   for (let i = 0; i <= slices; i++) {
     const v = i / slices;
     const x = xStart + v * (xEnd - xStart);
     const uNorm = (x - c0) / (c1 - c0);
-    const { cx, cz, ang } = sampleArmBoneChain(x, shZ, uNorm, M0, a0, M1, a1, M2, a2);
-    // Right-hand perpendicular vector in world (X, Z) so sprite stays upright when hanging down
-    const px = isNear ? -Math.sin(ang) : Math.sin(ang);
-    const pz = isNear ? -Math.cos(ang) : Math.cos(ang);
-    rows.push([
+    const { cx, cz } = sampleArmBoneChain(x, shZ, uNorm, M0, a0, M1, a1, M2, a2);
+    centers.push([cx, cz]);
+  }
+  // Follow the bent centerline itself so the wrist cannot fold across the strip.
+  const rows = centers.map(([cx, cz], i) => {
+    const before = centers[Math.max(0, i - 1)];
+    const after = centers[Math.min(slices, i + 1)];
+    const dx = after[0] - before[0];
+    const dz = after[1] - before[1];
+    const length = Math.max(1e-6, Math.hypot(dx, dz));
+    const px = -dz / length;
+    const pz = dx / length;
+    return [
       [wx(cx - px * halfW), wz(cz - pz * halfW)],
       [wx(cx + px * halfW), wz(cz + pz * halfW)],
-    ]);
-  }
+    ];
+  });
 
   for (let i = 0; i < slices; i++) {
     const v0 = i / slices;
@@ -118,8 +127,11 @@ function drawVerticalArmAlongChain(
     const s1 = [iw, v0 * ih];
     const s2 = [iw, v1 * ih];
     const s3 = [0, v1 * ih];
+    ctx.save();
+    ctx.globalAlpha *= smoothstep(uMin, uMin + 0.12, v1);
     drawTexturedTriangle(ctx, img, [s0, s1, s2], [rows[i][0], rows[i][1], rows[i + 1][1]]);
     drawTexturedTriangle(ctx, img, [s0, s2, s3], [rows[i][0], rows[i + 1][1], rows[i + 1][0]]);
+    ctx.restore();
   }
 }
 
@@ -212,6 +224,18 @@ function drawModularDynamicEyesOverlay(ctx, { eyeW, eyeH, eyeCfg, faceState, for
     ctx.translate(cx, cy);
     ctx.rotate(oval.tilt || 0);
 
+    if (forcedUpperLid >= 1) {
+      ctx.beginPath();
+      ctx.moveTo(-rx * 0.8, 0);
+      ctx.quadraticCurveTo(0, ry * 0.36, rx * 0.8, 0);
+      ctx.strokeStyle = eyeCfg.pupilColor || "#1b1613";
+      ctx.lineWidth = Math.max(1.5, eyeW * 0.018);
+      ctx.lineCap = "round";
+      ctx.stroke();
+      ctx.restore();
+      continue;
+    }
+
     // Clip tightly inside the illustrated sprite's dark eye outline
     ctx.beginPath();
     ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
@@ -301,11 +325,23 @@ function drawModularHead(ctx, { charConfig, images, pathState, R, projectors, ex
   const headMetrics = getModularHeadMetrics(R, charConfig);
   const faceSpec = selectModularFaceSprites({ exprKey, faceState, pathState, t });
 
+  if (layout.head.composite) {
+    const img = images[selectModularHeadSprite(faceSpec)] || images.head_smile;
+    ctx.save();
+    ctx.translate(wx(headMetrics.headCenter[0]), wz(headMetrics.headCenter[1]));
+    ctx.rotate(headMetrics.headAngle);
+    ctx.scale(R.sx, R.sz);
+    ctx.drawImage(img, -headMetrics.headW * PPU / 2, -headMetrics.headH * PPU / 2,
+      headMetrics.headW * PPU, headMetrics.headH * PPU);
+    ctx.restore();
+    return;
+  }
+
   const headBaseImg = images[faceSpec.headBaseKey] || images.head_smile;
   if (!headBaseImg) return;
 
-  const baseW = headBaseImg.naturalWidth || headBaseImg.width || 621;
-  const baseH = headBaseImg.naturalHeight || headBaseImg.height || 462;
+  const baseW = layout.head.referenceWidth || headBaseImg.naturalWidth || headBaseImg.width || 621;
+  const baseH = layout.head.referenceHeight || headBaseImg.naturalHeight || headBaseImg.height || 462;
   const headDw = headMetrics.headW * PPU;
   const headDh = headMetrics.headH * PPU;
 
@@ -368,7 +404,8 @@ function drawModularHead(ctx, { charConfig, images, pathState, R, projectors, ex
 
   // 4. Eyes (real PNG from `11_ekspresi_terpisah/mata/` + live dynamic pupils/lids on `eyes_normal`)
   const eyeCfg = layout.head.eyes;
-  const eyeImg = images[faceSpec.eyesKey] || images.eyes_normal;
+  const continuousBlink = eyeCfg.continuousBlink;
+  const eyeImg = continuousBlink ? images.eyes_normal : images[faceSpec.eyesKey] || images.eyes_normal;
   if (eyeImg) {
     const iw = eyeImg.naturalWidth || eyeImg.width;
     const ih = eyeImg.naturalHeight || eyeImg.height;
@@ -378,26 +415,27 @@ function drawModularHead(ctx, { charConfig, images, pathState, R, projectors, ex
     const ey = (eyeCfg.ny - 0.5) * headDh;
     // Slight vertical shift for shorter closed/laugh eye strips so they sit at the natural eye center
     const closedOffsetY =
-      faceSpec.eyesKey === "eyes_sleep" ||
+      !continuousBlink && (faceSpec.eyesKey === "eyes_sleep" ||
       faceSpec.eyesKey === "eyes_happy_laugh" ||
-      faceSpec.eyesKey === "eyes_eating_squint"
+      faceSpec.eyesKey === "eyes_eating_squint")
         ? headDh * 0.03
         : 0;
 
     ctx.save();
     ctx.translate(ex, ey + closedOffsetY);
-    ctx.drawImage(eyeImg, -eyeW * 0.5, -eyeH * 0.5, eyeW, eyeH);
+    const closed = continuousBlink && (faceSpec.eyesKey === "eyes_sleep" || faceSpec.eyesKey === "eyes_happy_laugh");
+    if (!closed) ctx.drawImage(eyeImg, -eyeW * 0.5, -eyeH * 0.5, eyeW, eyeH);
 
     if (
-      faceSpec.eyesKey === "eyes_normal" &&
-      (faceSpec.useDynamicPupils || faceSpec.forcedUpperLid > 0)
+      (continuousBlink || faceSpec.eyesKey === "eyes_normal") &&
+      (continuousBlink || faceSpec.useDynamicPupils || faceSpec.forcedUpperLid > 0)
     ) {
       drawModularDynamicEyesOverlay(ctx, {
         eyeW,
         eyeH,
         eyeCfg,
         faceState,
-        forcedUpperLid: faceSpec.forcedUpperLid,
+        forcedUpperLid: continuousBlink && (faceSpec.eyesKey === "eyes_sleep" || faceSpec.eyesKey === "eyes_happy_laugh") ? 1 : faceSpec.forcedUpperLid,
       });
     }
     ctx.restore();

@@ -70,6 +70,7 @@ function buildRestGeometry(charConfig, view) {
 
   return {
     floor_z, torso_x0, torso_x1, torso_z0, torso_z1, tw, th,
+    headPivotZ: torso_z0 + (p.head_pivot_z_offset ?? 2.05),
     leg_w, leg_h, leg_z0, leg_z1, leg_near_cx, leg_far_cx,
     leg_near_x0, leg_near_x1, leg_far_x0, leg_far_x1,
     arm_len, arm_h, sh_near_x, sh_near_z, sh_far_x, sh_far_z,
@@ -100,7 +101,7 @@ function buildFkMatrices(geom, angles) {
   const M_chest = matMul(M_spine, makeBoneLocalMat(0.0, torso_z0 + 1.35, chest_deg * DEG));
   const a_chest = a_spine + chest_deg * DEG;
 
-  const M_head = matMul(M_chest, makeBoneLocalMat(0.0, torso_z0 + 2.05, head_deg * DEG));
+  const M_head = matMul(M_chest, makeBoneLocalMat(0.0, geom.headPivotZ, head_deg * DEG));
   const a_head = a_chest + head_deg * DEG;
 
   const M_ear = matMul(M_head, makeBoneLocalMat(0.0, torso_z0 + 2.75, ear_deg * DEG));
@@ -611,6 +612,8 @@ export function evaluateRig(t, sceneConfig, pathState, charConfig, actingContext
   if (sceneConfig?.acting?.enabled) {
     applyLivingBodyPerformance(angles, t, pathState, sceneConfig, actingContext || {});
   }
+
+  angles.head_deg *= charConfig.proportions.head_motion_scale ?? 1;
 
   let propStates;
   if (preset === "toycar_natural") {

@@ -29,10 +29,25 @@ export async function loadCharacterPack(baseUrl, charRelPath) {
   const config = await fetchJson(`${baseUrl}/${cleanCharPath}`, "Character pack");
   const dir = cleanCharPath.split("/").slice(0, -1).join("/");
   const spriteEntries = await Promise.all(
-    Object.entries(config.sprites || {}).map(async ([key, meta]) => [
-      key,
-      await loadImage(`${baseUrl}/${dir}/${normalizeRelPath(meta.file)}`),
-    ]),
+    Object.entries(config.sprites || {}).map(async ([key, meta]) => {
+      const image = await loadImage(`${baseUrl}/${dir}/${normalizeRelPath(meta.file)}`);
+      if (!meta.region) return [key, image];
+      const [x, y, width, height] = meta.region;
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (meta.maskEllipses) {
+        ctx.beginPath();
+        for (const [cx, cy, rx, ry, angle = 0] of meta.maskEllipses) {
+          ctx.moveTo(cx + rx * Math.cos(angle), cy + rx * Math.sin(angle));
+          ctx.ellipse(cx, cy, rx, ry, angle, 0, Math.PI * 2);
+        }
+        ctx.clip();
+      }
+      ctx.drawImage(image, x, y, width, height, 0, 0, width, height);
+      return [key, canvas];
+    }),
   );
   return {
     config,

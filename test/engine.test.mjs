@@ -521,9 +521,9 @@ test("multi-cut shot05_rainy_porch resolves all 4 cuts, cut cameras, poses, expr
     assert.ok(fs.existsSync(path.join(STUDIO_ROOT, actor.character)), `Missing pack ${actor.character}`);
     if (!charConfigs[actor.character]) charConfigs[actor.character] = readJson(actor.character);
   }
-  assert.ok(resolveExpressionProfile(charConfigs["characters/bambang/character.json"]));
-  assert.ok(resolveExpressionProfile(charConfigs["characters/bobol/character.json"]));
-  assert.equal(resolveExpressionProfile(charConfigs["characters/bluey/character.json"]), null);
+  assert.equal(charConfigs["characters/bambang/character-full.json"].rigMode, "modular_full");
+  assert.equal(charConfigs["characters/bobol/character-full.json"].rigMode, "modular_full");
+  assert.equal(charConfigs["characters/belang/character-full.json"].rigMode, "modular_full");
 
   const evaluateFrame = createMultiRigEvaluators(scene, charConfigs);
 
@@ -568,11 +568,11 @@ test("transcript.js resolves synced shot05 dialogue, formats TXT/SRT, and guards
   assert.equal(lines.length, 7);
   assert.deepEqual(
     [...new Set(lines.map((l) => l.speaker))],
-    ["Oren", "Bambang", "Bluey"],
+    ["Oren", "Bambang", "Belang"],
   );
   assert.equal(getActiveTranscriptLine(lines, 1.2)?.speaker, "Oren");
   assert.equal(getActiveTranscriptLine(lines, 3.6)?.speaker, "Bambang");
-  assert.equal(getActiveTranscriptLine(lines, 10.2)?.speaker, "Bluey");
+  assert.equal(getActiveTranscriptLine(lines, 10.2)?.speaker, "Belang");
   assert.equal(getActiveTranscriptLine(lines, 0.05), null);
 
   assert.equal(formatTimecode(9.3), "00:09.3");
@@ -580,7 +580,7 @@ test("transcript.js resolves synced shot05 dialogue, formats TXT/SRT, and guards
   const txt = exportTranscriptTxt(scene.title, lines);
   assert.ok(txt.includes("Oren [Puck]"));
   assert.ok(txt.includes("Bambang [Charon]"));
-  assert.ok(txt.includes("Bluey [Kore]"));
+  assert.ok(txt.includes("Belang [Kore]"));
   const srt = exportTranscriptSrt(lines);
   assert.ok(srt.includes("00:00:00,350 --> 00:00:02,350"));
 
@@ -607,16 +607,10 @@ test("acting.js drives living body motion, dynamic gaze eye-lead, asymmetric bro
     if (!charConfigs[actor.character]) charConfigs[actor.character] = readJson(actor.character);
   }
 
-  // All 3 Shot 05 character packs have calibrated dynamic face rigs (eyes + brows)
-  for (const rel of [
-    "characters/bluey/character.json",
-    "characters/bambang/character.json",
-    "characters/bobol/character.json",
-  ]) {
-    const rigProfile = resolveFaceRigProfile(charConfigs[rel]);
-    assert.ok(rigProfile, `Missing face rig profile for ${rel}`);
-    assert.equal(rigProfile.eyes.length, 2);
-    assert.equal(rigProfile.brows.length, 2);
+  for (const config of Object.values(charConfigs)) {
+    assert.equal(config.rigMode, "modular_full");
+    assert.ok(config.sprites.head_smile);
+    assert.ok(config.sprites.torso_body);
   }
 
   const evaluateFrame = createMultiRigEvaluators(scene, charConfigs);
@@ -655,10 +649,10 @@ test("acting.js drives living body motion, dynamic gaze eye-lead, asymmetric bro
   // 5. Living idle + speaking keeps body alive (head/spine/scale vary smoothly across static hold)
   const blueyA = evaluateFrame(9.5).find((a) => a.id === "bluey_porch_box");
   const blueyB = evaluateFrame(10.1).find((a) => a.id === "bluey_porch_box");
-  assert.ok(
-    Math.abs(blueyA.rig.a_head - blueyB.rig.a_head) > 0.015 || Math.abs(blueyA.rig.sz - blueyB.rig.sz) > 0.005,
-    "Living body performance must animate subtle breathing & dialogue accents during seated hold",
-  );
+  const holdAngles = Array.from({ length: 19 }, (_, i) =>
+    evaluateFrame(9.5 + i / 30).find(a => a.id === "bluey_porch_box").rig.a_head);
+  assert.ok(Math.max(...holdAngles) - Math.min(...holdAngles) > 0.015,
+    "Seated dialogue retains subtle head motion over the hold");
   const surfacePt = sampleTorsoSurfacePoint(blueyA.rig, 0.403, 0.603);
   assert.ok(Number.isFinite(surfacePt.wxPos) && Number.isFinite(surfacePt.wzPos) && Number.isFinite(surfacePt.ang));
 
@@ -879,11 +873,7 @@ test("modular_rig.js validates Bambang full-rig v2 sprites, activity selection, 
 
   // 4. Modular head & eye metrics remain finite and positioned cleanly above torso_z0
   const shot5 = readJson("scenes/shot05_rainy_porch.json");
-  const charConfigs = {
-    "characters/bambang/character.json": bambangCfg,
-    "characters/bobol/character.json": readJson("characters/bobol/character.json"),
-    "characters/bluey/character.json": readJson("characters/bluey/character.json"),
-  };
+  const charConfigs = Object.fromEntries(shot5.actors.map(actor => [actor.character, readJson(actor.character)]));
   const evalShot5 = createMultiRigEvaluators(shot5, charConfigs);
   const bambangWrite = evalShot5(3.5).find((a) => a.id === "bambang_foyer_writer");
   const metrics = getModularHeadMetrics(bambangWrite.rig, bambangCfg);
@@ -896,3 +886,71 @@ test("modular_rig.js validates Bambang full-rig v2 sprites, activity selection, 
 
 
 
+
+test("Shot 05 full rigs use existing assets and rotate their heads around a stable neck", async () => {
+  const { selectModularHeadSprite } = await import("../engine/modular_rig.js");
+  assert.equal(selectModularHeadSprite({ eyesKey: "eyes_sleep" }), "head_blink");
+  assert.equal(selectModularHeadSprite({ earSet: "sad" }), "head_sad");
+  assert.equal(selectModularHeadSprite({ eyebrowsKey: "eyebrows_angry" }), "head_angry");
+  assert.equal(selectModularHeadSprite({ eyesKey: "eyes_surprised" }), "head_surprised");
+  assert.equal(selectModularHeadSprite({ eyesKey: "eyes_happy_laugh" }), "head_laugh");
+  assert.equal(selectModularHeadSprite({ eyesKey: "eyes_normal" }), "head_smile");
+  const scene = readJson("scenes/shot05_rainy_porch.json");
+  const configs = Object.fromEntries(scene.actors.map(actor => [actor.character, readJson(actor.character)]));
+  assert.equal(scene.actors[2].character, "characters/belang/character-full.json");
+  for (const [file, config] of Object.entries(configs)) {
+    for (const sprite of Object.values(config.sprites)) {
+      assert.ok(sprite.file.startsWith("full-rig/"));
+      const png = fs.readFileSync(path.join(STUDIO_ROOT, path.dirname(file), sprite.file));
+      assert.equal(sprite.width, png.readUInt32BE(16));
+      assert.equal(sprite.height, png.readUInt32BE(20));
+    }
+  }
+  const evaluate = createMultiRigEvaluators(scene, configs);
+  let previous = null;
+  for (let frame = 79; frame <= 221; frame++) {
+    const actor = evaluate((frame - 1) / 30).find(a => a.id === "bambang_foyer_writer");
+    const R = actor.rig;
+    const headNeck = matTransform(R.M_head, 0, R.headPivotZ);
+    const chestNeck = matTransform(R.M_chest, 0, R.headPivotZ);
+    assert.ok(Math.hypot(headNeck[0] - chestNeck[0], headNeck[1] - chestNeck[1]) < 1e-9,
+      "Head rotation must preserve the chest attachment at the neck");
+    const metrics = getModularHeadMetrics(R, actor.charConfig);
+    if (previous) assert.ok(Math.hypot(metrics.headCenter[0] - previous[0], metrics.headCenter[1] - previous[1]) < 0.18,
+      "Head must move continuously across writing, nods and the turn");
+    previous = metrics.headCenter;
+  }
+});
+
+test("Shot 05 layered faces preserve gaze, blinks, and dialogue pauses", () => {
+  for (const name of ["bambang", "belang"]) {
+    const config = readJson("characters/" + name + "/character-full.json");
+    assert.ok(!config.modularRig.head.composite);
+    for (const key of ["head_base_blank", "eyes_normal", "mouth_smile", "mouth_happy_open", "mouth_laugh_wide"]) {
+      assert.ok(config.sprites[key], name + " requires an independent " + key);
+    }
+    for (const sprite of Object.values(config.sprites)) {
+      if (!sprite.region) continue;
+      const [x, y, width, height] = sprite.region;
+      assert.ok(x >= 0 && y >= 0 && width > 0 && height > 0);
+      assert.ok(x + width <= sprite.width && y + height <= sprite.height,
+        name + " face region must stay within its source artwork");
+    }
+  }
+  const quiet = selectModularFaceSprites({
+    exprKey: "torso_talk",
+    faceState: { enabled: true, speaking: 0, speechOpen: 0, mood: "warm" },
+    t: 3.2,
+  });
+  assert.equal(quiet.mouthKey, "mouth_smile", "Dialogue pauses must close the mouth even when the expression schedule still says talk");
+  const spoken = selectModularFaceSprites({
+    faceState: { enabled: true, speaking: 1, speechOpen: .6, mood: "warm" },
+  });
+  assert.equal(spoken.mouthKey, "mouth_happy_open");
+  assert.equal(spoken.eyesKey, quiet.eyesKey, "Speaking must not swap the eyes or entire head");
+  const blink = selectModularFaceSprites({
+    faceState: { enabled: true, speaking: 1, speechOpen: .6, autoBlink: "blink", mood: "warm" },
+  });
+  assert.equal(blink.eyesKey, "eyes_sleep");
+  assert.equal(blink.mouthKey, spoken.mouthKey, "Blinking must preserve the speaking mouth");
+});

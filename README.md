@@ -91,3 +91,144 @@ npm run render:chrome -- --scene scenes/shot03_toycar_natural.json
 ```
 
 Jika Chrome tidak terdeteksi, tambahkan `--chrome /path/to/chrome` atau set `CHROME_BIN`. `FFMPEG_BIN` dapat menunjuk executable FFmpeg. Hasil: `out/shot03_toycar_natural/contact_sheet.png` dan `out/shot03_toycar_natural/shot03_toycar_natural.mp4` (1920×1080, 30 fps). Perintah Electron/Blender di atas tetap tersedia.
+
+## Handoff AI — perbaikan Shot 05, 12 Desember 2026
+
+Baca AGENTS.md sebelum mengubah engine, karakter, atau scene. Scene aktif pada
+scenes/index.json adalah scenes/shot05_rainy_porch.json, berdurasi 16 detik,
+1920 × 1080, 30 fps, dengan empat cut. Choreography tetap berada di JSON.
+
+### Rig yang digunakan
+
+| Aktor dalam scene | Konfigurasi aktif | Sumber sprite |
+| --- | --- | --- |
+| bambang_foyer_writer | characters/bambang/character-full.json | bambang/full-rig, tubuh terbaru bernama Indonesia dan ekspresi terpisah v2 yang utuh |
+| oren_foyer_door dan oren_porch_umbrella | characters/bobol/character-full.json | bobol/full-rig, kepala kosong dan wajah terpisah |
+| bluey_porch_box | characters/belang/character-full.json | belang/full-rig, tubuh terbaru dan wajah yang dipisah saat pemuatan |
+
+ID bluey_porch_box dipertahankan karena dipakai oleh target tatapan dan transcript.
+Nama tampilan serta dialognya sudah menjadi Belang. Ketiga konfigurasi memakai
+rigMode modular_full. File character.json lama tetap tersedia untuk scene lain.
+Perubahan kalibrasi Shot 05 dilakukan pada character-full.json.
+
+Jalur render dimulai dari studio_player.js, kemudian renderer.js, multi_rig.js,
+rig.js, actor_drawer.js, dan modular_actor.js. assets.js memuat konfigurasi serta
+sprite. modular_rig.js menentukan aktivitas, ekspresi, dan posisi kepala.
+rendering.meshSkinning harus aktif.
+
+### Mengapa kepala sebelumnya bergoyang
+
+Pivot kepala lama berada pada torso_z0 + 2.05. Full-rig terbaru memiliki kepala
+terpisah dan badan lebih pendek sehingga titik putar tersebut kurang sesuai.
+Gerakan tambahan dari headPhrases, tatapan, speech, nod_ack, dan turnaround juga
+bertumpuk.
+
+Konfigurasi full-rig sekarang memakai head_pivot_z_offset 1.15 dan
+head_motion_scale 0.45. rig.js membentuk M_head sebagai anak M_chest pada pivot
+leher tersebut. Nilai default rig lama tetap 2.05 dan 1.0. getModularHeadMetrics
+mengikuti offset deformasi bagian atas torso, termasuk ffdSkew, ffdBend, dan
+head-lead/hip-lag ketika berputar.
+
+Saat menyesuaikan kepala, periksa centerZFromTorso0, widthWorld, heightWorld,
+head_pivot_z_offset, dan sambungan dengan torso sebagai satu kesatuan. Jangan
+mengatasi masalah pivot hanya dengan menambah keyframe. Test menyapu frame
+Bambang saat menulis, mengangguk, dan berputar untuk memastikan pivot kepala
+tetap menempel pada chest serta posisi kepala bergerak kontinu.
+
+### Wajah terpisah dan bicara
+
+Percobaan awal memakai kepala ekspresi utuh melalui composite. Konfigurasi aktif
+Bambang dan Belang sekarang memakai head_base_blank dengan lapisan mata, alis,
+hidung, dan mulut yang digambar sendiri-sendiri. Pergantian ekspresi tidak lagi
+mengganti seluruh kepala.
+
+Dua file full-rig/head_base_clean.png dibuat dengan ImageGen dari
+10_semua_potongan_master/02_kepala_senyum.png masing-masing karakter. Instruksi
+edit meminta penghapusan mata, alis, hidung, mulut, dan kumis sambil mempertahankan
+siluet, telinga, pola bulu, moncong, serta kalung yang ada. Transparansi dipertahankan.
+Ini merupakan aset turunan baru, sehingga posisi lapisan wajah dikalibrasi kembali.
+
+Bambang menggunakan PNG ekspresi terpisah v2 yang masih utuh di full-rig.
+Sebagian ekspor wajah Belang memotong bagian bawah mata atau mulut dan membawa
+fragmen fitur lain. Untuk bagian tersebut, konfigurasi mengambil region dari
+artwork ekspresi utuh dalam paket Belang yang sama. Mulut tertutup menggunakan
+potongan mulut_mengantuk.png yang dikalibrasi.
+
+Metadata sprite region berisi [x, y, width, height] dalam piksel sumber.
+maskEllipses berisi [cx, cy, rx, ry, angleRad] relatif terhadap region.
+assets.js menyiapkan canvas transparan per region ketika aset dimuat.
+width dan height metadata tetap menyatakan ukuran PNG sumber. Test memeriksa
+dimensi PNG serta batas region.
+
+referenceWidth dan referenceHeight pada modularRig.head menjadi acuan ukuran
+lapisan karena resolusi kepala hasil pembersihan berbeda dari sprite ekspresi.
+Posisi nx/ny adalah koordinat normal relatif terhadap kotak kepala.
+
+Pupil dan kelopak mengikuti faceState dari acting.js. Belang memakai
+eyes.continuousBlink agar mata tetap pada posisi yang sama. Saat kedipan penuh,
+gambar mata terbuka diganti garis kelopak pada dasar kepala, sehingga tidak
+terlihat sebagai rongga gelap dengan bingkai mata terbuka.
+
+selectModularFaceSprites memakai speaking dan speechOpen. Jika speaking bernilai
+nol, mulut menutup walaupun schedule masih bertuliskan torso_talk. Kedipan dapat
+terjadi sambil mulut tetap berbicara. Sinkronisasi ini berbasis timing transcript
+dan envelope suku kata sintetis. Sinkronisasi fonem dari waveform TTS belum
+diimplementasikan.
+
+### Perbaikan lengan dan pegangan
+
+Sprite lengan vertikal memiliki bahu di atas dan telapak di bawah. Engine
+memetakan panjang sprite ke rantai FK upper arm, forearm, dan hand. Arah near dan
+far berbeda karena rantai rest pose memanjang ke sisi berlawanan.
+
+drawVerticalArmAlongChain kini menghitung arah melintang setiap baris mesh dari
+tangen centerline hasil deformasi. Ini menjaga lebar strip mengikuti tekukan
+siku dan pergelangan. Fade sepanjang 0.12 bagian awal strip membantu menyamarkan
+batas bahu dan bagian forearm yang digambar ulang di depan torso melalui uMin.
+arm_h_world Bambang dan Belang disetel 0.29 untuk menyesuaikan proporsi sprite.
+
+writing_pen dan cardboard_box membaca modularRig.pawColor dan pawOutline agar
+jari tambahan pada pegangan sesuai dengan karakter. Warna tangan lama yang
+terbawa dari Bluey menyebabkan ketidakcocokan pada Belang. Properti tetap
+mengikuti matriks tangan. Periksa titik kontak pena, gulungan, telapak, dan
+layering saat mengubah panjang lengan atau posisi bahu.
+
+### Langkah verifikasi dan kelanjutan kerja
+
+1. Jalankan npm test, npm run lint, dan npm run build setelah edit terakhir.
+2. Render Shot 05 memakai npm run qa:chrome -- --scene scenes/shot05_rainy_porch.json.
+3. Periksa qaFrames 24, 58, 105, 134, 195, 246, 305, dan 445 untuk seluruh cut.
+4. Periksa frame 98–113 dan 159–174 untuk menulis, anggukan, serta putaran Bambang.
+5. Periksa frame 90–105 dan 295–310 untuk perubahan mulut dan kedipan independen.
+6. Periksa frame 105 dan 305 dalam ukuran besar untuk sambungan bahu, tekukan siku,
+   arah telapak, serta kontak dengan pena dan gulungan.
+7. Periksa kaki, bayangan, occlusion doorway, volume tubuh saat berputar, serta
+   kontinuitas gerak melalui playback. Contact sheet hanya menampilkan sampel.
+8. Bila mengubah judul atau daftar scene, jalankan npm run sync:scenes sebagai
+   Studio Lead. Perintah tersebut juga mengurutkan ulang manifest.
+
+Verifikasi terakhir menghasilkan 24 tes lulus, lint bersih, dan build berhasil.
+Build masih menampilkan peringatan Vite tentang penggunaan __dirname pada
+vite.config.ts. Contact sheet seluruh cut dan rangkaian frame wajah telah
+diperiksa. Audio TTS langsung belum diuji pada pekerjaan ini.
+
+### Menjalankan preview dan render di lingkungan ini
+
+Gunakan npm run dev untuk server Express/Vite, termasuk endpoint TTS.
+npm run preview:studio menjalankan preview statis khusus studio.
+npm run preview adalah preview hasil build Vite. Perintah cut:sheet dan
+cut:turnaround yang disebut pada panduan lama belum terdaftar di package.json.
+
+CLI render_chrome.mjs membutuhkan WebSocket global. Node aktif saat pemeriksaan
+adalah v20.20.2 sehingga pemanggilan biasa gagal dengan WebSocket is not defined.
+Percobaan Node 22 lokal juga pernah terputus dari Chrome. Pemeriksaan berhasil
+menggunakan ws yang sudah tersedia di node_modules melalui perintah berikut.
+
+~~~powershell
+node --input-type=module -e "import WebSocket from 'ws';globalThis.WebSocket=WebSocket;process.argv.splice(1,0,'tools/render_chrome.mjs');await import('./tools/render_chrome.mjs');" -- --qa-only --scene scenes/shot05_rainy_porch.json --out out/shot05_full_rig
+~~~
+
+Ini adalah workaround lingkungan yang telah diuji. ws bukan dependensi langsung
+yang dideklarasikan proyek, sehingga ketersediaannya perlu diperiksa pada mesin
+lain. Output QA adalah artefak lokal. Untuk membuat MP4, gunakan jalur render
+yang sama dengan FFmpeg tersedia dan hilangkan --qa-only.

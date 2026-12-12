@@ -2,20 +2,6 @@
   "defaultScene": "scenes/shot05_rainy_porch.json",
   "scenes": [
     {
-      "id": "shot05_rainy_porch",
-      "title": "Shot 05 — Hujan di Teras & Payung Oren (Multi-Cut Cast: Bambang, Oren & Bluey)",
-      "path": "scenes/shot05_rainy_porch.json",
-      "durationSec": 16,
-      "fps": 30
-    },
-    {
-      "id": "shot04_hallway_chase",
-      "title": "Shot 04 — Bluey Hallway Chase (Rigged Cast: Bluey, Oren & Bambang)",
-      "path": "scenes/shot04_hallway_chase.json",
-      "durationSec": 12,
-      "fps": 30
-    },
-    {
       "id": "shot01_wave_jump",
       "title": "Shot 01 — Sapaan & Lompat Ceria (Standar POC v4)",
       "path": "scenes/shot01_wave_jump.json",
@@ -30,6 +16,13 @@
       "fps": 30
     },
     {
+      "id": "shot03_toycar_natural",
+      "title": "Shot 03 — Mobil-Mobilan · Gerak Natural (Codex)",
+      "path": "scenes/shot03_toycar_natural.json",
+      "durationSec": 12,
+      "fps": 30
+    },
+    {
       "id": "shot03_toycar_table",
       "title": "Shot 03 — Mobil-Mobilan & Petualangan di Meja Kopi",
       "path": "scenes/shot03_toycar_table.json",
@@ -37,10 +30,17 @@
       "fps": 30
     },
     {
-      "id": "shot03_toycar_natural",
-      "title": "Shot 03 — Mobil-Mobilan · Gerak Natural (Codex)",
-      "path": "scenes/shot03_toycar_natural.json",
+      "id": "shot04_hallway_chase",
+      "title": "Shot 04 — Bluey Hallway Chase (Rigged Cast: Bluey, Oren & Bambang)",
+      "path": "scenes/shot04_hallway_chase.json",
       "durationSec": 12,
+      "fps": 30
+    },
+    {
+      "id": "shot05_rainy_porch",
+      "title": "Shot 05 — Hujan di Teras & Payung Oren (Multi-Cut Cast: Bambang, Oren & Belang)",
+      "path": "scenes/shot05_rainy_porch.json",
+      "durationSec": 16,
       "fps": 30
     }
   ]

@@ -1,0 +1,332 @@
+{
+  "id": "bambang_full",
+  "name": "Bambang Full Rig",
+  "rigMode": "modular_full",
+  "proportions": {
+    "floor_z": 1.85,
+    "envelope_w": 1.96,
+    "envelope_h": 3.06,
+    "ppu_torso": 116.0,
+    "ppu_leg": 255.0,
+    "ppu_arm": 265.0,
+    "ppu_tail": 225.0,
+    "leg_w_world": 0.49,
+    "leg_h_world": 0.9,
+    "arm_len_world": 0.9,
+    "arm_h_world": 0.29,
+    "tail_len_world": 0.92,
+    "tail_h_world": 1.38,
+    "arm_height_scale": 1.0,
+    "torso_offset_z": 0.46,
+    "leg_offset_z": -0.03,
+    "leg_near_cx": -0.22,
+    "leg_far_cx": 0.23,
+    "leg_near_cx_card": -0.21,
+    "leg_far_cx_card": 0.21,
+    "sh_near_x": -0.31,
+    "sh_near_x_card": -0.32,
+    "sh_near_z_offset": 0.9,
+    "sh_far_x": 0.31,
+    "sh_far_x_card": 0.34,
+    "sh_far_z_offset": 0.9,
+    "tail_root_x": -0.36,
+    "tail_root_x_card": -0.3,
+    "tail_root_x_back": 0.04,
+    "tail_root_z_offset": 0.28,
+    "tail_root_z_offset_back": 0.2,
+    "head_pivot_z_offset": 1.15,
+    "head_motion_scale": 0.45
+  },
+  "modularRig": {
+    "torso": {
+      "widthWorld": 1.46,
+      "heightWorld": 1.56,
+      "offsetX": 0.0,
+      "offsetZ": 0.0,
+      "sideWidthWorld": 1.4,
+      "sideHeightWorld": 1.52,
+      "collarWidthWorld": 1.08,
+      "collarHeightWorld": 0.56,
+      "collarOffsetX": 0.03,
+      "collarOffsetZ": 1.06
+    },
+    "head": {
+      "widthWorld": 2.02,
+      "heightWorld": 2.02,
+      "offsetX": 0.02,
+      "centerZFromTorso0": 1.94,
+      "referenceWidth": 644,
+      "referenceHeight": 666,
+      "eyes": {
+        "nx": 0.567,
+        "ny": 0.477,
+        "scale": 1.2
+      },
+      "eyebrows": {
+        "nx": 0.55,
+        "ny": 0.3,
+        "scale": 1.2
+      },
+      "nose": {
+        "nx": 0.747,
+        "ny": 0.565,
+        "scale": 1
+      },
+      "mouth": {
+        "nx": 0.63,
+        "ny": 0.69,
+        "scale": 0.85
+      },
+      "whiskersLeft": {
+        "nx": 0.34,
+        "ny": 0.67,
+        "scale": 0.8
+      },
+      "whiskersRight": {
+        "nx": 0.87,
+        "ny": 0.6,
+        "scale": 0.7
+      }
+    },
+    "tail": {
+      "widthWorld": 0.92,
+      "heightWorld": 1.38,
+      "pivotU": 0.86,
+      "pivotV": 0.86
+    },
+    "pawColor": "#fff0db",
+    "pawOutline": "#ad8e71"
+  },
+  "sprites": {
+    "torso_smile": {
+      "file": "full-rig/10_semua_potongan_master/11_badan_depan_silinder.png",
+      "width": 575,
+      "height": 571
+    },
+    "torso_body": {
+      "file": "full-rig/10_semua_potongan_master/11_badan_depan_silinder.png",
+      "width": 575,
+      "height": 571
+    },
+    "torso_side": {
+      "file": "full-rig/10_semua_potongan_master/12_badan_samping_jalan.png",
+      "width": 553,
+      "height": 584
+    },
+    "arm_near_open": {
+      "file": "full-rig/10_semua_potongan_master/15_tangan_kiri_lurus.png",
+      "width": 205,
+      "height": 492
+    },
+    "arm_down_1": {
+      "file": "full-rig/10_semua_potongan_master/15_tangan_kiri_lurus.png",
+      "width": 205,
+      "height": 492
+    },
+    "arm_down_2": {
+      "file": "full-rig/10_semua_potongan_master/16_tangan_kanan_lurus.png",
+      "width": 206,
+      "height": 493
+    },
+    "arm_wave": {
+      "file": "full-rig/10_semua_potongan_master/17_tangan_melambai_atas.png",
+      "width": 401,
+      "height": 412
+    },
+    "leg_near": {
+      "file": "full-rig/10_semua_potongan_master/22_kaki_kiri_berdiri.png",
+      "width": 226,
+      "height": 388
+    },
+    "leg_stand_1": {
+      "file": "full-rig/10_semua_potongan_master/22_kaki_kiri_berdiri.png",
+      "width": 226,
+      "height": 388
+    },
+    "leg_stand_2": {
+      "file": "full-rig/10_semua_potongan_master/23_kaki_kanan_berdiri.png",
+      "width": 233,
+      "height": 380
+    },
+    "leg_bent_jump": {
+      "file": "full-rig/10_semua_potongan_master/26_kaki_menekuk_lompat.png",
+      "width": 354,
+      "height": 321
+    },
+    "leg_sit_curled": {
+      "file": "full-rig/10_semua_potongan_master/28_kaki_duduk.png",
+      "width": 395,
+      "height": 264
+    },
+    "leg_crouch": {
+      "file": "full-rig/10_semua_potongan_master/27_kaki_terlipat_tiduran.png",
+      "width": 326,
+      "height": 306
+    },
+    "tail": {
+      "file": "full-rig/10_semua_potongan_master/29_ekor_tegak.png",
+      "width": 519,
+      "height": 454
+    },
+    "tail_up_1": {
+      "file": "full-rig/10_semua_potongan_master/29_ekor_tegak.png",
+      "width": 519,
+      "height": 454
+    },
+    "tail_up_2": {
+      "file": "full-rig/10_semua_potongan_master/30_ekor_bergoyang.png",
+      "width": 514,
+      "height": 448
+    },
+    "tail_fluffy_curl": {
+      "file": "full-rig/10_semua_potongan_master/31_ekor_melingkar.png",
+      "width": 459,
+      "height": 503
+    },
+    "tail_droop": {
+      "file": "full-rig/10_semua_potongan_master/32_ekor_menjuntai.png",
+      "width": 461,
+      "height": 517
+    },
+    "head_smile": {
+      "file": "full-rig/10_semua_potongan_master/02_kepala_senyum.png",
+      "width": 644,
+      "height": 666
+    },
+    "head_laugh": {
+      "file": "full-rig/10_semua_potongan_master/03_kepala_tertawa.png",
+      "width": 639,
+      "height": 661
+    },
+    "head_surprised": {
+      "file": "full-rig/10_semua_potongan_master/04_kepala_kaget.png",
+      "width": 632,
+      "height": 677
+    },
+    "head_sad": {
+      "file": "full-rig/10_semua_potongan_master/05_kepala_sedih.png",
+      "width": 669,
+      "height": 605
+    },
+    "head_angry": {
+      "file": "full-rig/10_semua_potongan_master/06_kepala_marah.png",
+      "width": 659,
+      "height": 605
+    },
+    "head_blink": {
+      "file": "full-rig/10_semua_potongan_master/07_kepala_mengantuk.png",
+      "width": 636,
+      "height": 633
+    },
+    "head_base_blank": {
+      "file": "full-rig/head_base_clean.png",
+      "width": 1233,
+      "height": 1275
+    },
+    "eyes_normal": {
+      "file": "full-rig/11_ekspresi_terpisah/mata/eyes_normal.png",
+      "width": 223,
+      "height": 166
+    },
+    "eyes_happy_laugh": {
+      "file": "full-rig/11_ekspresi_terpisah/mata/eyes_happy_laugh.png",
+      "width": 223,
+      "height": 66
+    },
+    "eyes_sleep": {
+      "file": "full-rig/11_ekspresi_terpisah/mata/eyes_sleep.png",
+      "width": 221,
+      "height": 69
+    },
+    "eyes_sad_crying": {
+      "file": "full-rig/11_ekspresi_terpisah/mata/eyes_sad_crying.png",
+      "width": 242,
+      "height": 146
+    },
+    "eyes_dizzy_mabok": {
+      "file": "full-rig/11_ekspresi_terpisah/mata/eyes_dizzy_mabok.png",
+      "width": 223,
+      "height": 166
+    },
+    "eyes_surprised": {
+      "file": "full-rig/11_ekspresi_terpisah/mata/eyes_surprised.png",
+      "width": 224,
+      "height": 166
+    },
+    "eyes_eating_squint": {
+      "file": "full-rig/11_ekspresi_terpisah/mata/eyes_eating_squint.png",
+      "width": 222,
+      "height": 56
+    },
+    "nose": {
+      "file": "full-rig/11_ekspresi_terpisah/hidung_dan_mulut/nose.png",
+      "width": 78,
+      "height": 66
+    },
+    "mouth_smile": {
+      "file": "full-rig/11_ekspresi_terpisah/hidung_dan_mulut/mouth_smile.png",
+      "width": 151,
+      "height": 47
+    },
+    "mouth_happy_open": {
+      "file": "full-rig/11_ekspresi_terpisah/hidung_dan_mulut/mouth_happy_open.png",
+      "width": 118,
+      "height": 81
+    },
+    "mouth_laugh_wide": {
+      "file": "full-rig/11_ekspresi_terpisah/hidung_dan_mulut/mouth_laugh_wide.png",
+      "width": 154,
+      "height": 110
+    },
+    "mouth_eating_chew": {
+      "file": "full-rig/11_ekspresi_terpisah/hidung_dan_mulut/mouth_eating_chew.png",
+      "width": 181,
+      "height": 95
+    },
+    "mouth_sad_frown": {
+      "file": "full-rig/11_ekspresi_terpisah/hidung_dan_mulut/mouth_sad_frown.png",
+      "width": 114,
+      "height": 50
+    },
+    "mouth_surprised_o": {
+      "file": "full-rig/11_ekspresi_terpisah/hidung_dan_mulut/mouth_surprised_o.png",
+      "width": 71,
+      "height": 87
+    },
+    "mouth_dizzy_wavy": {
+      "file": "full-rig/11_ekspresi_terpisah/hidung_dan_mulut/mouth_dizzy_wavy.png",
+      "width": 152,
+      "height": 30
+    },
+    "eyebrows_normal": {
+      "file": "full-rig/11_ekspresi_terpisah/alis/eyebrows_normal.png",
+      "width": 208,
+      "height": 67
+    },
+    "eyebrows_happy": {
+      "file": "full-rig/11_ekspresi_terpisah/alis/eyebrows_happy.png",
+      "width": 208,
+      "height": 78
+    },
+    "eyebrows_sad": {
+      "file": "full-rig/11_ekspresi_terpisah/alis/eyebrows_sad.png",
+      "width": 208,
+      "height": 69
+    },
+    "eyebrows_angry": {
+      "file": "full-rig/11_ekspresi_terpisah/alis/eyebrows_angry.png",
+      "width": 202,
+      "height": 76
+    },
+    "whiskers_left": {
+      "file": "full-rig/11_ekspresi_terpisah/kumis_dan_efek/whiskers_left.png",
+      "width": 125,
+      "height": 97
+    },
+    "whiskers_right": {
+      "file": "full-rig/11_ekspresi_terpisah/kumis_dan_efek/whiskers_right.png",
+      "width": 126,
+      "height": 97
+    }
+  }
+}

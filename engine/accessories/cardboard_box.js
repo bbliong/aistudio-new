@@ -69,7 +69,7 @@ export const cardboardBoxAccessory = {
     ctx.restore();
   },
 
-  render(ctx, { R, projectors }) {
+  render(ctx, { charConfig, R, projectors }) {
     const { PPU, wx, wz } = projectors;
     const { u, hx, hy, tilt } = computeBoxFrame(R, projectors);
 
@@ -187,8 +187,8 @@ export const cardboardBoxAccessory = {
     ctx.stroke();
 
     // Soft white-blue thumb pad wrapping over the bottom of the cardboard roll
-    ctx.fillStyle = "#ffffff";
-    ctx.strokeStyle = "#3c5870";
+    ctx.fillStyle = charConfig?.modularRig?.pawColor || "#ffffff";
+    ctx.strokeStyle = charConfig?.modularRig?.pawOutline || "#3c5870";
     ctx.lineWidth = 0.024 * u;
     ctx.beginPath();
     ctx.ellipse(0.03 * u, 0.09 * u, 0.12 * u, 0.065 * u, 0.22, 0, Math.PI * 2);

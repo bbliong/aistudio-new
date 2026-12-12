@@ -9,7 +9,7 @@ import { matTransform } from "../math.js";
 export const writingPenAccessory = {
   id: "writing_pen",
   mode: "overlay",
-  render(ctx, { pathState, R, projectors, t = 0 }) {
+  render(ctx, { charConfig, pathState, R, projectors, t = 0 }) {
     const { PPU, wx, wz } = projectors;
     const fxSign = Math.sign(pathState?.fx || 1) || 1;
     const useNear = fxSign > 0;
@@ -88,8 +88,8 @@ export const writingPenAccessory = {
     ctx.stroke();
 
     // 5. Curled cream paw fingers wrapping over the grip so pen feels physically held
-    ctx.fillStyle = "#fbf2e3";
-    ctx.strokeStyle = "#9c826d";
+    ctx.fillStyle = charConfig?.modularRig?.pawColor || "#fbf2e3";
+    ctx.strokeStyle = charConfig?.modularRig?.pawOutline || "#9c826d";
     ctx.lineWidth = 0.026 * u;
     for (let i = 0; i < 2; i++) {
       ctx.beginPath();

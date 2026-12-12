@@ -1,8 +1,8 @@
 {
   "id": "shot05_rainy_porch",
-  "title": "Shot 05 — Hujan di Teras & Payung Oren (Multi-Cut Cast: Bambang, Oren & Bluey)",
+  "title": "Shot 05 — Hujan di Teras & Payung Oren (Multi-Cut Cast: Bambang, Oren & Belang)",
   "mode": "multi_rig",
-  "character": "characters/bluey/character.json",
+  "character": "characters/belang/character-full.json",
   "background": "src/assets/images/foyer_entryway_bg_1796987106783.jpg",
   "width": 1920,
   "height": 1080,
@@ -168,7 +168,7 @@
     {
       "id": "bambang_foyer_writer",
       "label": "Bambang",
-      "character": "characters/bambang/character.json",
+      "character": "characters/bambang/character-full.json",
       "depth": "front",
       "accessory": "writing_pen",
       "start": 2.60,
@@ -230,14 +230,7 @@
     {
       "id": "oren_foyer_door",
       "label": "Oren",
-      "character": "characters/bobol/character.json",
-      "proportionOverrides": {
-        "torso_offset_z": -0.09,
-        "ppu_leg": 120.0,
-        "sh_near_z_offset": 1.24,
-        "sh_far_z_offset": 1.22,
-        "tail_root_z_offset": 0.57
-      },
+      "character": "characters/bobol/character-full.json",
       "depth": "mid",
       "start": 0.0,
       "end": 7.39,
@@ -322,16 +315,8 @@
     },
     {
       "id": "bluey_porch_box",
-      "label": "Bluey (Kardus)",
-      "character": "characters/bluey/character.json",
-      "proportionOverrides": {
-        "ppu_arm": 295.0,
-        "arm_height_scale": 1.48,
-        "sh_near_x": -0.46,
-        "sh_near_z_offset": 1.16,
-        "sh_far_x": 0.46,
-        "sh_far_z_offset": 1.12
-      },
+      "label": "Belang (Kardus)",
+      "character": "characters/belang/character-full.json",
       "depth": "front",
       "accessory": "cardboard_box",
       "start": 9.0,
@@ -401,14 +386,7 @@
     {
       "id": "oren_porch_umbrella",
       "label": "Oren (Payung)",
-      "character": "characters/bobol/character.json",
-      "proportionOverrides": {
-        "torso_offset_z": -0.09,
-        "ppu_leg": 120.0,
-        "sh_near_z_offset": 1.24,
-        "sh_far_z_offset": 1.22,
-        "tail_root_z_offset": 0.57
-      },
+      "character": "characters/bobol/character-full.json",
       "depth": "front",
       "accessory": "polka_umbrella",
       "start": 10.40,
@@ -496,7 +474,7 @@
       "voiceStyle": "Suara kucing kecil yang antusias dan peduli dalam bahasa Indonesia ceria",
       "start": 5.45,
       "end": 7.20,
-      "text": "Oke deh! Eh, Kak Bluey masih di luar ya? Aku samperin ah!"
+      "text": "Oke deh! Eh, Kak Belang masih di luar ya? Aku samperin ah!"
     },
     {
       "id": "line_04",
@@ -512,7 +490,7 @@
     {
       "id": "line_05",
       "cutId": "cut4_rainy_porch",
-      "speaker": "Bluey",
+      "speaker": "Belang",
       "actorId": "bluey_porch_box",
       "voiceName": "Kore",
       "voiceStyle": "Suara karakter kartun yang santai, ceria, dan lucu dalam bahasa Indonesia natural",
@@ -529,12 +507,12 @@
       "voiceStyle": "Suara kucing kecil yang gembira dan ramah saat menawarkan payung dalam bahasa Indonesia",
       "start": 11.75,
       "end": 13.85,
-      "text": "Kak Bluey! Nih aku bawain payung hijau, yuk berteduh bareng!"
+      "text": "Kak Belang! Nih aku bawain payung hijau, yuk berteduh bareng!"
     },
     {
       "id": "line_07",
       "cutId": "cut4_rainy_porch",
-      "speaker": "Bluey",
+      "speaker": "Belang",
       "actorId": "bluey_porch_box",
       "voiceName": "Kore",
       "voiceStyle": "Suara karakter kartun yang sangat senang, hangat, dan tertawa kecil dalam bahasa Indonesia",

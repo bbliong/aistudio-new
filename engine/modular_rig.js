@@ -125,7 +125,12 @@ export function getModularHeadMetrics(R, charConfig = null) {
   const layout = resolveModularLayout(charConfig);
   const headW = layout.head.widthWorld;
   const headH = layout.head.heightWorld;
-  const headCxLocal = layout.head.offsetX + (R.turnHeadLeadX || 0) + (R.ffdSkew || 0) * R.tw * 0.68;
+  // Follow the same deformation as the top of the torso at the neck joint.
+  const neckHeight = (layout.torso.offsetZ + layout.torso.heightWorld) / Math.max(0.1, R.th);
+  const turnOffset = (R.turnHipLagX || 0) * 0.35 + (R.turnHeadLeadX || 0) * 0.65;
+  const neckOffset = ((R.ffdSkew || 0) * neckHeight
+    + (R.ffdBend || 0) * 4 * neckHeight * (1 - neckHeight)) * R.tw;
+  const headCxLocal = layout.head.offsetX + turnOffset + neckOffset;
   const headCzLocal = R.torso_z0 + layout.head.centerZFromTorso0;
 
   const headCenter = matTransform(R.M_head, headCxLocal, headCzLocal);
@@ -342,10 +347,10 @@ export function selectModularFaceSprites({
   const isLaugh = exprKey === "torso_laugh" || mood === "laugh";
   const isEating = exprKey === "torso_eat" || mood === "eating";
   const isHappy = mood === "happy" || mood === "warm" || mood === "excited" || exprKey === "torso_grin_ee";
-  const isTalking =
-    exprKey === "torso_talk" ||
-    exprKey === "torso_talk_mid" ||
-    Boolean(faceState?.enabled && (faceState.speechOpen || 0) > 0.14);
+  const isTalking = faceState?.enabled && typeof faceState.speaking === "number"
+    ? faceState.speaking > 0.01
+    : exprKey === "torso_talk" || exprKey === "torso_talk_mid" ||
+      Boolean(faceState?.enabled && (faceState.speechOpen || 0) > 0.14);
 
   // 1. Ears: sad/worried droop vs upright alert
   const earSet = isSad ? "sad" : "upright";
@@ -410,8 +415,8 @@ export function selectModularFaceSprites({
     mouthKey = "mouth_laugh_wide";
   } else if (isTalking) {
     const open =
-      faceState?.enabled && (faceState.speechOpen || 0) > 0
-        ? faceState.speechOpen
+      faceState?.enabled
+        ? (faceState.speechOpen || 0)
         : 0.5 * Math.abs(Math.sin(t * 10.5)) + 0.5 * Math.abs(Math.sin(t * 16.2 + 0.8));
     if (open > 0.70) {
       mouthKey = "mouth_laugh_wide";
@@ -460,4 +465,13 @@ export function selectModularFaceSprites({
     blushAlpha,
     fxKey,
   };
+}
+/** Select an illustrated complete head for packs with baked facial features. */
+export function selectModularHeadSprite(face) {
+  if (face.eyesKey === "eyes_sleep") return "head_blink";
+  if (face.earSet === "sad") return "head_sad";
+  if (face.eyebrowsKey === "eyebrows_angry") return "head_angry";
+  if (face.eyesKey === "eyes_surprised") return "head_surprised";
+  if (face.eyesKey === "eyes_happy_laugh") return "head_laugh";
+  return "head_smile";
 }
