@@ -40,6 +40,7 @@ import { createMultiRigEvaluators, evaluateCutCamera, inspectMultiRigFrame, merg
 import { createPathEvaluator, createWorldProjectors } from "../engine/path.js";
 import { createPropEvaluator } from "../engine/props.js";
 import { evaluateRig, getExpressionAtTime, showMotionArcsAtTime } from "../engine/rig.js";
+import { applyDiningInteraction } from "../engine/dining.js";
 import { buildKeyframeTurnPlan, evaluateTurnaroundState } from "../engine/turnaround.js";
 
 const STUDIO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -1387,5 +1388,116 @@ test("Bluey acrobatic jump physics: asymmetric ballistic arc, damped cushion bou
     const sofaSpan = computeGroundedShadowSpan(a.rig);
     assert.equal(sofaSpan.showFootDots, false, `${id} reclined/lying must skip detached upright foot dots`);
     assert.ok(sofaSpan.contactBlend > 0.75, `${id} must enable full cushion-hugging contact shadow`);
+  }
+});
+
+test("Shot 07 stages Oren's sour lime and Ido's delayed reaction with seven full rigs", () => {
+  const scene = readJson("scenes/shot07_eat_together.json");
+  assert.equal(scene.mode, "multi_rig");
+  assert.equal(scene.fps, 30);
+  assert.equal(scene.frameCount / scene.fps, 9.8);
+  assert.equal(scene.rendering.meshSkinning, true);
+  assert.equal(scene.compositing.celMultiplyShadow, true);
+  assert.equal(hasAccessory("picnic_snack"), true);
+  assert.equal(getAccessoryMode("picnic_snack"), "overlay");
+  assert.equal(hasAccessory("lime_wedge"), true);
+  assert.equal(getAccessoryMode("lime_wedge"), "overlay");
+  const expectedPacks = ["cupi", "bambang", "ido", "poncat", "ireng", "bobol", "belang"]
+    .map(name => "characters/" + name + "/character-full.json");
+  assert.deepEqual(scene.actors.map(actor => actor.character).sort(), expectedPacks.sort());
+  assert.equal(new Set(scene.actors.map(actor => actor.id)).size, 7);
+  assert.equal(scene.cuts[0].start, 0);
+  assert.equal(scene.cuts.at(-1).end, scene.frameCount / scene.fps);
+  const oren = scene.actors.find(actor => actor.id === "bobol_diner");
+  const [boast, fib, reply] = scene.transcript;
+  assert.deepEqual(scene.transcript.map(cue => cue.actorId), [oren.id, oren.id, "ido_diner"]);
+  assert.ok(boast.end < oren.choreography.eats[0][1]);
+  assert.ok(oren.choreography.eats[0][2] < fib.start && fib.end < reply.start);
+  for (const line of scene.transcript) {
+    const cut = scene.cuts.find(cut => cut.id === line.cutId);
+    assert.ok(cut.start <= line.start && line.start < line.end && line.end <= cut.end);
+  }
+  for (let i = 0; i < scene.cuts.length; i++) {
+    const cut = scene.cuts[i];
+    assert.ok(cut.end > cut.start);
+    if (i > 0) assert.equal(cut.start, scene.cuts[i - 1].end, "Cuts must cover the timeline without gaps");
+    assert.ok(fs.existsSync(path.join(STUDIO_ROOT, cut.background)));
+    assert.ok(cut.occlusionMasks.length > 0, "Picnic tabletop must occlude seated bodies");
+    assert.ok(scene.qaFrames.some(frame => {
+      const time = (frame - 1) / scene.fps;
+      return time >= cut.start && time < cut.end;
+    }), "Every picnic cut requires a QA frame");
+  }
+  for (const actor of scene.actors) {
+    assert.equal(actor.path.interpolation, "smooth");
+    assert.equal(actor.accessory, actor.id === oren.id ? "lime_wedge" : "picnic_snack");
+    assert.equal(actor.acting.enabled, true);
+    assert.ok(actor.choreography.eats.length > 0);
+    const config = readJson(actor.character);
+    assert.equal(config.rigMode, "modular_full");
+    for (const sprite of Object.values(config.sprites)) {
+      assert.ok(fs.existsSync(path.join(STUDIO_ROOT, path.dirname(actor.character), sprite.file)),
+        "Missing picnic character sprite " + sprite.file);
+    }
+  }
+});
+
+test("Dining IK keeps bites at the mouth and hand motion continuous through all Shot 07 frames", () => {
+  const scene = readJson("scenes/shot07_eat_together.json");
+  const configs = Object.fromEntries(scene.actors.map(actor => [actor.character, readJson(actor.character)]));
+  const evaluate = createMultiRigEvaluators(scene, configs);
+  const previousHands = new Map();
+  for (let frame = 0; frame <= scene.frameCount; frame++) {
+    const actors = evaluate(frame / scene.fps);
+    assert.equal(actors.length, 7);
+    for (const actor of actors) {
+      const R = actor.rig;
+      assert.ok(Math.abs(actor.pathState.fx) >= 0.96, "Eating actors must retain full body volume");
+      assert.ok(R.dining.eatEnv >= 0 && R.dining.eatEnv <= 1);
+      assert.ok(R.dining.chew >= 0 && R.dining.chew <= 1);
+      for (const matrix of [R.M_head, R.M_chest, R.M_an_u, R.M_an_f, R.M_an_h, R.M_ln_f, R.M_lf_f]) {
+        assert.ok(Object.values(matrix).every(Number.isFinite), actor.id + " has a non-finite pose matrix");
+      }
+      const hand = matTransform(R.M_an_h, R.sh_near_x - R.arm_len + 0.14, R.sh_near_z);
+      const previous = previousHands.get(actor.id);
+      if (previous) {
+        assert.ok(Math.hypot(hand[0] - previous[0], hand[1] - previous[1]) < 0.20,
+          actor.id + " hand must not snap between adjacent frames");
+      }
+      previousHands.set(actor.id, hand);
+      if (R.dining.eatEnv > 0.99) {
+        assert.ok(Math.hypot(hand[0] - R.dining.mouthPoint[0], hand[1] - R.dining.mouthPoint[1]) < 0.30,
+          actor.id + " bite must reach the mouth");
+        assert.ok(Math.hypot(hand[0] - R.dining.handTarget[0], hand[1] - R.dining.handTarget[1]) < 0.03,
+          actor.id + " solved grip must follow its target");
+      }
+    }
+  }
+  for (const actor of scene.actors) {
+    const [start, raised, lower, end] = actor.choreography.eats[0];
+    const at = time => evaluate(time).find(value => value.id === actor.id).rig.dining;
+    assert.equal(at(start).eatEnv, 0);
+    assert.equal(at((raised + lower) / 2).eatEnv, 1);
+    assert.equal(at(end).eatEnv, 0);
+    assert.ok(at(lower).biteCount >= 1);
+  }
+});
+
+test("Dining interaction is opt-in and preserves existing scenes without eat windows", () => {
+  const angles = { an_u: -80, an_f: -20, an_h: 5, activity: { runAmt: 0.5 } };
+  const before = structuredClone(angles);
+  assert.equal(applyDiningInteraction(1, {}, null, null, angles), null);
+  assert.deepEqual(angles, before);
+  assert.equal(applyDiningInteraction(1, { eats: [] }, null, null, angles), null);
+  assert.deepEqual(angles, before);
+  for (const scenePath of ["scenes/shot01_wave_jump.json", "scenes/shot02_run_zoom.json", "scenes/shot03_toycar_natural.json"]) {
+    const scene = readJson(scenePath);
+    const config = readJson(scene.character);
+    const samplePath = createPathEvaluator(scene, config);
+    const explicitEmpty = { ...scene, choreography: { ...scene.choreography, eats: [] } };
+    for (const time of [0, 1, 3]) {
+      const state = samplePath(time);
+      assert.deepEqual(evaluateRig(time, scene, state, config), evaluateRig(time, explicitEmpty, state, config));
+    }
   }
 });

@@ -1,5 +1,7 @@
 # Puppet Studio 2D — Multi-Angle Rigged Sprite Engine
 
+**Shot 07 · Jeruk Jujur** berlangsung 9,8 detik. Oren mencoba menyembunyikan rasa asam dari Ido di meja piknik. Naskah, storyboard enam panel, pilihan rig, timing ekspresi, master suara, dan petunjuk ekspor tersedia di [catatan produksi Shot 07](storyboards/shot07_jeruk_jujur.md).
+
 Proyek khusus animasi kartun 2D bergaya *Bluey* berbasis **HTML5 Canvas 2D + Multi-Angle Turnaround (Depan / 3-4 Kanan / 3-4 Kiri / Belakang) + Electron Headless Capture + Blender 5.3 VSE MP4 Encoder**.
 
 ---

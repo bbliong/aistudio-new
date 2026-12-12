@@ -49,6 +49,13 @@
       "path": "scenes/shot06_stairs_to_sofa.json",
       "durationSec": 15,
       "fps": 30
+    },
+    {
+      "id": "shot07_eat_together",
+      "title": "Shot 07 — Jeruk Jujur",
+      "path": "scenes/shot07_eat_together.json",
+      "durationSec": 9.8,
+      "fps": 30
     }
   ]
 }

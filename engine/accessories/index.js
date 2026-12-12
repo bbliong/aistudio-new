@@ -11,6 +11,8 @@ import { grannyGlassesAccessory } from "./granny_glasses.js";
 import { laundryBasketAccessory } from "./laundry_basket.js";
 import { polkaUmbrellaAccessory } from "./polka_umbrella.js";
 import { writingPenAccessory } from "./writing_pen.js";
+import { picnicSnackAccessory } from "./picnic_snack.js";
+import { limeWedgeAccessory } from "./lime_wedge.js";
 
 const registry = new Map();
 
@@ -45,3 +47,5 @@ registerAccessory(laundryBasketAccessory);
 registerAccessory(writingPenAccessory);
 registerAccessory(cardboardBoxAccessory);
 registerAccessory(polkaUmbrellaAccessory);
+registerAccessory(picnicSnackAccessory);
+registerAccessory(limeWedgeAccessory);
