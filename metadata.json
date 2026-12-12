@@ -1,0 +1,8 @@
+{
+  "name": "Remix Puppet Studio 2D",
+  "description": "Studio animasi kartun 2D Multi-Angle Rigged Sprite berbasis HTML5 Canvas 2D.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

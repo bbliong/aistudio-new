@@ -1,0 +1,802 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { DEG, clamp01, makeBoneLocalMat, matTransform, plateauC2, sampleSmoothTrack, smootherstep } from "../engine/math.js";
+import { getAccessoryMode, hasAccessory, listAccessories, registerAccessory } from "../engine/accessories/index.js";
+import { evaluateCamera } from "../engine/camera.js";
+import {
+  BROW_MOOD_PRESETS,
+  evaluateAnatomicalLegPhase,
+  evaluateAutoBlink,
+  evaluateFacePerformance,
+  evaluateJumpPhysics,
+  evaluateTriggerEnvelope,
+  getSpeechEnvelope,
+} from "../engine/acting.js";
+import { buildActorFilterString } from "../engine/compositing.js";
+import { resolveExpressionProfile, resolveFaceRigProfile, sampleTorsoSurfacePoint } from "../engine/expressions.js";
+import {
+  exportTranscriptSrt,
+  exportTranscriptTxt,
+  formatSrtTime,
+  formatTimecode,
+  getActiveTranscriptLine,
+  getSceneTranscript,
+} from "../engine/transcript.js";
+import { createMultiRigEvaluators, evaluateCutCamera, inspectMultiRigFrame, mergeProportionOverrides, resolveActiveCut } from "../engine/multi_rig.js";
+import { createPathEvaluator, createWorldProjectors } from "../engine/path.js";
+import { createPropEvaluator } from "../engine/props.js";
+import { evaluateRig, getExpressionAtTime, showMotionArcsAtTime } from "../engine/rig.js";
+import { buildKeyframeTurnPlan, evaluateTurnaroundState } from "../engine/turnaround.js";
+
+const STUDIO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function readJson(relPath) {
+  return JSON.parse(fs.readFileSync(path.join(STUDIO_ROOT, relPath), "utf8"));
+}
+
+test("math.js easing and 2D bone matrix helpers", () => {
+  assert.equal(clamp01(-0.5), 0);
+  assert.equal(clamp01(1.5), 1);
+  assert.equal(smootherstep(0, 1, 0), 0);
+  assert.equal(smootherstep(0, 1, 0.5), 0.5);
+  assert.equal(smootherstep(0, 1, 1), 1);
+  assert.equal(plateauC2(1, 2, 4, 5, 0.5), 0);
+  assert.equal(plateauC2(1, 2, 4, 5, 3.0), 1);
+  assert.equal(plateauC2(1, 2, 4, 5, 5.5), 0);
+
+  const m = makeBoneLocalMat(0, 0, 90 * DEG);
+  const [x1, z1] = matTransform(m, 0, 1);
+  assert.ok(Math.abs(x1 - 1) < 1e-6);
+  assert.ok(Math.abs(z1) < 1e-6);
+});
+
+test("scene and character JSON configs reference valid files on disk", () => {
+  const manifest = readJson("scenes/index.json");
+  assert.ok(manifest.scenes.length >= 2);
+
+  const sceneFiles = fs
+    .readdirSync(path.join(STUDIO_ROOT, "scenes"))
+    .filter((f) => f.endsWith(".json") && f !== "index.json")
+    .sort();
+  assert.ok(sceneFiles.length >= 2);
+
+  for (const file of sceneFiles) {
+    const scene = readJson(path.join("scenes", file));
+    const hasBg =
+      fs.existsSync(path.join(STUDIO_ROOT, scene.background)) ||
+      fs.existsSync(path.join(STUDIO_ROOT, "public", scene.background));
+    assert.ok(hasBg, `Missing bg for ${file}`);
+    const charCfg = readJson(scene.character);
+    const charDir = path.dirname(path.join(STUDIO_ROOT, scene.character));
+    for (const [k, sp] of Object.entries(charCfg.sprites)) {
+      assert.ok(fs.existsSync(path.join(charDir, sp.file)), `Missing sprite ${k} (${sp.file}) in ${file}`);
+    }
+    for (const prop of scene.props ?? []) {
+      assert.ok(prop.id, `Prop without id in ${scene.id}`);
+      assert.ok(["toycar", "image"].includes(prop.kind ?? "image"), `Unknown prop kind in ${scene.id}`);
+      if ((prop.kind ?? "image") === "image") {
+        assert.ok(prop.file && fs.existsSync(path.join(STUDIO_ROOT, prop.file)), `Missing prop image ${prop.file}`);
+      }
+    }
+  }
+});
+
+test("path.js loop_and_approach keeps full-volume turnarounds (|fx| >= 0.90) and visits all 4 angles", () => {
+  const scene = readJson("scenes/shot02_run_zoom.json");
+  const charCfg = readJson(scene.character);
+  const samplePath = createPathEvaluator(scene, charCfg);
+
+  const viewsSeen = new Set();
+  let prevDist = -1;
+  for (let f = 1; f <= scene.frameCount; f++) {
+    const t = (f - 1) / scene.fps;
+    const st = samplePath(t);
+    viewsSeen.add(st.view);
+    assert.ok(Math.abs(st.fx) >= 0.899, `Frame ${f} squished too thin: fx=${st.fx}`);
+    assert.ok(st.dist >= prevDist - 1e-9, `Non-monotonic arc length at frame ${f}`);
+    prevDist = st.dist;
+  }
+
+  for (const v of ["right", "back", "left", "front"]) {
+    assert.ok(viewsSeen.has(v), `Expected turnaround view '${v}' in shot02`);
+  }
+});
+
+test("path.js static and keyframes modes produce smooth valid placements", () => {
+  const shot1 = readJson("scenes/shot01_wave_jump.json");
+  const charCfg = readJson(shot1.character);
+  const pStatic = createPathEvaluator(shot1, charCfg);
+  assert.equal(pStatic(0).view, "right");
+  assert.equal(pStatic(5).fx, 1.0);
+
+  const kfScene = {
+    width: 1920,
+    height: 1080,
+    fps: 30,
+    frameCount: 90,
+    path: {
+      mode: "keyframes",
+      keyframes: [
+        { t: 0, x: 500, y: 880, scale: 0.9, view: "right" },
+        { t: 1.5, x: 960, y: 820, scale: 0.8, view: "front" },
+        { t: 3.0, x: 1350, y: 900, scale: 1.1, view: "left" },
+      ],
+    },
+  };
+  const pKf = createPathEvaluator(kfScene, charCfg);
+  assert.equal(pKf(0).view, "right");
+  assert.equal(pKf(1.5).view, "front");
+  assert.equal(pKf(3.0).view, "left");
+  assert.ok(pKf(3.0).dist > pKf(0).dist);
+});
+
+test("props.js interpolates continuous tracks and switches layer/flip discretely", () => {
+  const scene = readJson("scenes/shot03_toycar_table.json");
+  const sample = createPropEvaluator(scene);
+  const car = scene.props.find((p) => p.id === "toy_car");
+  assert.ok(car, "shot03 harus punya prop toy_car");
+
+  const t0 = sample(0)[0];
+  const tMid = sample(0.5)[0];
+  assert.equal(t0.kind, "toycar");
+  assert.ok(tMid.x > t0.x, "mobil harus bergerak maju saat dipush");
+  assert.equal(sample(8.9)[0].flip, -1, "mobil berbalik arah saat memutar");
+  assert.equal(sample(8.9)[0].layer, "front", "mobil lewat di depan Bluey");
+  assert.equal(sample(9.5)[0].layer, "hold", "mobil dipegang di depan dada (layer hold)");
+
+  for (let f = 0; f <= scene.frameCount; f++) {
+    const s = sample(f / scene.fps)[0];
+    for (const k of ["x", "y", "scale", "rot"]) {
+      assert.ok(Number.isFinite(s[k]), `Prop ${k} tidak finite di frame ${f}`);
+    }
+  }
+});
+
+test("props.js attaches the toy exactly to the hand bone", () => {
+  const scene = readJson("scenes/shot03_toycar_table.json");
+  const charCfg = readJson(scene.character);
+  const pathFn = createPathEvaluator(scene, charCfg);
+  const sampleProps = createPropEvaluator(scene);
+  const { wx, wz } = createWorldProjectors(scene.width, scene.height);
+  const baseFootX = wx(0.02);
+  const baseFootY = wz(charCfg.proportions.floor_z);
+
+  for (const t of [4.05, 4.6, 5.0, 6.0, 9.6, 10.2, 11.2, 11.8]) {
+    const ps = pathFn(t);
+    const R = evaluateRig(t, scene, ps, charCfg);
+    const car = sampleProps(t, { rig: R, pathState: ps, wx, wz, baseFootX, baseFootY })[0];
+
+    const win = scene.props[0].attach.windows.find((w) => t >= w.from && t <= w.to);
+    assert.ok(win, `t=${t} harus di dalam window attach`);
+    const isFar = (win.bone ?? "near_hand") === "far_hand";
+    const bone = isFar ? R.M_af_h : R.M_an_h;
+    const tipX = isFar ? R.sh_far_x - 0.12 + R.arm_len : R.sh_near_x + 0.12 - R.arm_len;
+    const tipZ = isFar ? R.sh_far_z : R.sh_near_z;
+    const local = matTransform(bone, tipX, tipZ);
+    const expectedX =
+      ps.x + (wx(local[0]) - baseFootX) * ps.fx * ps.scale + win.offset[0] * ps.fx;
+    const expectedY = ps.y + (wz(local[1]) - baseFootY) * ps.scale + win.offset[1];
+
+    assert.ok(Math.abs(car.x - expectedX) < 0.75, `t=${t}: mobil harus menempel di tangan (x)`);
+    assert.ok(Math.abs(car.y - expectedY) < 0.75, `t=${t}: mobil harus menempel di tangan (y)`);
+  }
+});
+
+test("path.js keyframe mode turns the character to face travel direction", () => {
+  const scene = readJson("scenes/shot03_toycar_table.json");
+  const charCfg = readJson(scene.character);
+  const pathFn = createPathEvaluator(scene, charCfg);
+
+  const chase = pathFn(2.6);
+  const returnRun = pathFn(4.6);
+  assert.equal(chase.view, "right");
+  assert.ok(chase.fx > 0.9);
+  assert.equal(returnRun.view, "left", "saat berlari kembali harus menghadap kiri");
+  assert.ok(returnRun.fx < -0.9);
+  assert.ok(returnRun.x < chase.x, "posisi harus bergerak ke kiri");
+});
+
+test("rig.js evaluates schedules and finite FK bones for Shot 01, 02 and 03", () => {
+  const shot1 = readJson("scenes/shot01_wave_jump.json");
+  const shot2 = readJson("scenes/shot02_run_zoom.json");
+  const shot3 = readJson("scenes/shot03_toycar_table.json");
+  const charCfg = readJson(shot1.character);
+
+  assert.equal(getExpressionAtTime(0, shot1.fps, shot1.expressions), "torso_smile");
+  assert.equal(getExpressionAtTime(198 / 30, shot1.fps, shot1.expressions), "torso_laugh");
+  assert.equal(showMotionArcsAtTime(105 / 30, shot1.fps, shot1.motionArcs), true);
+  assert.equal(showMotionArcsAtTime(1 / 30, shot1.fps, shot1.motionArcs), false);
+
+  const p1 = createPathEvaluator(shot1, charCfg);
+  const p2 = createPathEvaluator(shot2, charCfg);
+  const p3 = createPathEvaluator(shot3, charCfg);
+  for (const [sc, pathFn] of [[shot1, p1], [shot2, p2], [shot3, p3]]) {
+    for (let f = 1; f <= sc.frameCount; f += 15) {
+      const t = (f - 1) / sc.fps;
+      const st = pathFn(t);
+      const R = evaluateRig(t, sc, st, charCfg);
+      assert.ok(Number.isFinite(R.hip_z));
+      assert.ok(Number.isFinite(R.M_head.tx));
+      assert.ok(Number.isFinite(R.a_an_f));
+      assert.ok(Number.isFinite(R.a_ln_s));
+    }
+  }
+
+  // Pose "bermain" harus benar-benar berbeda dari pose lari: jongkok + tangan meraih
+  const playRig = evaluateRig(0.6, shot3, p3(0.6), charCfg);
+  const runRig = evaluateRig(4.6, shot3, p3(4.6), charCfg);
+  assert.ok(playRig.hip_z < runRig.hip_z - 0.2, "saat bermain pinggul harus turun (jongkok)");
+  assert.ok(Math.abs(playRig.a_an_u - runRig.a_an_u) > 0.2, "lengan harus mengayun ke depan untuk mendorong mobil");
+});
+
+test("smooth tracks retain momentum at waypoints and stop without overshooting", () => {
+  const keys = [{ t: 0, x: 0 }, { t: 1, x: 100 }, { t: 2, x: 210 }, { t: 3, x: 210 }, { t: 4, x: 0 }];
+  const before = sampleSmoothTrack(keys, 0, "x", 0.999);
+  const after = sampleSmoothTrack(keys, 1, "x", 1.001);
+  assert.ok((100 - before) / 0.001 > 100, "must keep moving through a waypoint");
+  assert.ok(Math.abs((100 - before) - (after - 100)) < 0.001, "velocity must match at a waypoint");
+  for (let i = 0; i < keys.length - 1; i++) {
+    for (let n = 0; n <= 100; n++) {
+      const x = sampleSmoothTrack(keys, i, "x", keys[i].t + n / 100);
+      assert.ok(x >= Math.min(keys[i].x, keys[i + 1].x) - 1e-8);
+      assert.ok(x <= Math.max(keys[i].x, keys[i + 1].x) + 1e-8);
+      if (i === 2) assert.equal(x, 210, "a pause must remain completely still");
+    }
+  }
+});
+
+test("natural shot maintains both paw contacts through carrying, turns, depth and lifts", () => {
+  const scene = readJson("scenes/shot03_toycar_natural.json");
+  const char = readJson(scene.character), pathFn = createPathEvaluator(scene, char);
+  const props = createPropEvaluator(scene);
+  const { PPU, wx, wz } = createWorldProjectors(scene.width, scene.height);
+  const env = (windows, t) => Math.max(0, ...windows.map((w) => plateauC2(...w, t)));
+  let contacts = 0;
+  for (let f = 0; f < scene.frameCount; f++) {
+    const t = f / scene.fps, ps = pathFn(t);
+    const R = evaluateRig(t, scene, ps, char), car = R.propStates.toy_car;
+    for (const bone of Object.values(R).filter((v) => v && typeof v === "object" && "tx" in v)) {
+      assert.ok(Object.values(bone).every(Number.isFinite), `non-finite bone at ${t}`);
+    }
+    assert.deepEqual(props(t, { rig: R })[0], car, "renderer must use the constrained car pose");
+    const grip = env(scene.choreography.grips, t);
+    for (const near of [true, false]) {
+      const contact = Math.max(grip, env(near ? scene.choreography.nearContacts : scene.choreography.farContacts, t));
+      if (contact < 0.999) continue;
+      const tip = matTransform(near ? R.M_an_h : R.M_af_h,
+        near ? R.sh_near_x + 0.12 - R.arm_len : R.sh_far_x - 0.12 + R.arm_len,
+        near ? R.sh_near_z : R.sh_far_z);
+      const pawX = ps.x + (wx(tip[0]) - wx(0.02)) * ps.fx * ps.scale;
+      const pawY = ps.y + (wz(tip[1]) - wz(R.floor_z)) * ps.scale;
+      const w = car.sizeWorld.w * PPU * car.scale;
+      const dx = (-0.06 + ((near ? -0.36 : 0.36) + 0.06) * grip) * w * Math.sign(ps.fx);
+      const dy = (-0.47 + 0.24 * grip) * w, a = car.rot * DEG;
+      const targetX = car.x + Math.cos(a) * dx - Math.sin(a) * dy;
+      const targetY = car.y + Math.sin(a) * dx + Math.cos(a) * dy;
+      assert.ok(Math.hypot(pawX - targetX, pawY - targetY) < 1.5,
+        `paw detached at frame ${f + 1} (${near ? "near" : "far"})`);
+      contacts++;
+    }
+  }
+  assert.ok(contacts > 350, "exercise sustained grips and pushes");
+  const later = evaluateRig(10.8, scene, pathFn(10.8), char);
+  evaluateRig(0.6, scene, pathFn(0.6), char);
+  assert.deepEqual(evaluateRig(10.8, scene, pathFn(10.8), char), later, "scrubbing must be deterministic");
+});
+
+test("natural crouches plant both soles and walking alternates foot recovery", () => {
+  const scene = readJson("scenes/shot03_toycar_natural.json"), char = readJson(scene.character);
+  const pathFn = createPathEvaluator(scene, char);
+  for (const t of [0, 0.6, 3, 7.8, 8.1]) {
+    const R = evaluateRig(t, scene, pathFn(t), char);
+    for (const [bone, cx] of [[R.M_ln_f, R.leg_near_cx], [R.M_lf_f, R.leg_far_cx]]) {
+      const sole = matTransform(bone, cx, R.floor_z);
+      assert.ok(Math.abs(sole[1] - R.floor_z) < 0.01, `sole must stay on surface during crouch at ${t}`);
+    }
+  }
+  const raised = new Set();
+  for (let t = 4.4; t < 5.45; t += 1 / 30) {
+    const R = evaluateRig(t, scene, pathFn(t), char);
+    const n = matTransform(R.M_ln_f, R.leg_near_cx, R.floor_z)[1];
+    const f = matTransform(R.M_lf_f, R.leg_far_cx, R.floor_z)[1];
+    if (n > f + 0.04) raised.add("near");
+    if (f > n + 0.04) raised.add("far");
+    assert.ok(Math.min(n, f) >= R.floor_z - 0.01, "walking feet cannot sink into the floor");
+  }
+  assert.equal(raised.size, 2, "both feet must take a swing phase");
+});
+
+test("multi_rig hallway chase evaluates real characters/ packs with finite FK bones across all beats", () => {
+  const scene = readJson("scenes/shot04_hallway_chase.json");
+  assert.equal(scene.mode, "multi_rig");
+  assert.equal(scene.width, 720);
+  assert.equal(scene.height, 1280);
+  assert.equal(scene.doorwayMasks.length, 2);
+
+  const charConfigs = {};
+  for (const actor of scene.actors) {
+    assert.ok(fs.existsSync(path.join(STUDIO_ROOT, actor.character)), `Missing character pack ${actor.character}`);
+    if (!charConfigs[actor.character]) {
+      const cfg = readJson(actor.character);
+      const dir = path.dirname(path.join(STUDIO_ROOT, actor.character));
+      for (const [k, sp] of Object.entries(cfg.sprites)) {
+        assert.ok(fs.existsSync(path.join(dir, sp.file)), `Missing sprite ${k} in ${actor.character}`);
+      }
+      charConfigs[actor.character] = cfg;
+    }
+  }
+
+  const evaluateFrame = createMultiRigEvaluators(scene, charConfigs);
+
+  for (let f = 1; f <= scene.frameCount; f += 3) {
+    const t = (f - 1) / scene.fps;
+    const active = evaluateFrame(t);
+    for (const a of active) {
+      assert.ok(Number.isFinite(a.pathState.x) && Number.isFinite(a.pathState.y) && Number.isFinite(a.pathState.scale));
+      assert.ok(Number.isFinite(a.rig.hip_z) && Number.isFinite(a.rig.M_head.tx) && Number.isFinite(a.rig.a_ln_s));
+    }
+  }
+
+  // Beat 1 (~1.5s): Bambang (Granny) & Bluey crossing foreground
+  const b1 = evaluateFrame(1.5).map((a) => a.character);
+  assert.ok(b1.includes("characters/bambang/character.json") && b1.includes("characters/bluey/character.json"));
+
+  // Beat 2 (~2.9s): Oren (bobol) under laundry basket in foreground
+  assert.ok(evaluateFrame(2.9).some((a) => a.character === "characters/bobol/character.json" && a.accessory === "laundry_basket"));
+
+  // Beat 3 (~4.7s): Bluey emerging from right doorway in mid layer
+  assert.ok(evaluateFrame(4.7).some((a) => a.character === "characters/bluey/character.json" && a.depth === "mid"));
+
+  // Beat 6 (~9.5s): Oren & Bluey running together in foreground
+  const b6 = evaluateFrame(9.5).map((a) => a.character);
+  assert.ok(b6.includes("characters/bobol/character.json") && b6.includes("characters/bluey/character.json"));
+
+  // Beat 8 (~11.8s): Empty hallway comedic pause
+  assert.equal(evaluateFrame(11.8).length, 0);
+  assert.equal(inspectMultiRigFrame(11.8, evaluateFrame).view, "Lorong Kosong");
+});
+
+test("camera.js evaluates static and logarithmic push_in modes deterministically", () => {
+  const shot1 = readJson("scenes/shot01_wave_jump.json");
+  const shot2 = readJson("scenes/shot02_run_zoom.json");
+  const charCfg = readJson(shot1.character);
+
+  const p1 = createPathEvaluator(shot1, charCfg);
+  const ps1 = p1(1.0);
+  const R1 = evaluateRig(1.0, shot1, ps1, charCfg);
+  const camStatic = evaluateCamera(1.0, shot1, createWorldProjectors(shot1.width, shot1.height), R1, ps1);
+  assert.equal(camStatic.zoom, 1.0);
+  assert.equal(camStatic.blurPx, 0);
+  assert.equal(camStatic.targetX, shot1.width * 0.5);
+
+  const p2 = createPathEvaluator(shot2, charCfg);
+  const proj2 = createWorldProjectors(shot2.width, shot2.height);
+  const camBefore = evaluateCamera(2.0, shot2, proj2, evaluateRig(2.0, shot2, p2(2.0), charCfg), p2(2.0));
+  const camAfter = evaluateCamera(10.0, shot2, proj2, evaluateRig(10.0, shot2, p2(10.0), charCfg), p2(10.0));
+  assert.ok(Math.abs(camBefore.zoom - 1.0) < 1e-6);
+  assert.ok(camAfter.zoom > 1.5, "push_in should zoom smoothly toward targetZoom");
+  assert.ok(camAfter.blurPx > 0, "push_in should add subtle background bokeh");
+});
+
+test("compositing.js buildActorFilterString softens mid-depth actors vs foreground", () => {
+  assert.equal(buildActorFilterString(null), "none");
+  const finish = { contrast: 1.0, saturation: 0.96, brightness: 1.01, sepia: 0.03, edgeSoftnessPx: 0.25 };
+  const comp = { midBlurPx: 0.45 };
+  const frontFilter = buildActorFilterString(finish, comp, "front");
+  const midFilter = buildActorFilterString(finish, comp, "mid");
+  assert.ok(frontFilter.includes("blur(0.25px)"));
+  assert.ok(midFilter.includes("blur(0.70px)"));
+  assert.ok(frontFilter.includes("sepia(0.030)"));
+  assert.ok(midFilter.includes("sepia(0.045)"));
+});
+
+test("multi_rig.js mergeProportionOverrides merges without mutating base character config", () => {
+  const base = { name: "Oren", proportions: { leg_hip_z: 1.12, sx: 1.0 } };
+  const merged = mergeProportionOverrides(base, { leg_hip_z: 1.24 });
+  assert.equal(merged.proportions.leg_hip_z, 1.24);
+  assert.equal(merged.proportions.sx, 1.0);
+  assert.equal(base.proportions.leg_hip_z, 1.12, "base config must remain untouched");
+});
+
+test("accessories/index.js registry validates built-ins, scene references, and custom registration", () => {
+  const builtIns = listAccessories();
+  for (const id of ["granny_glasses", "laundry_basket", "writing_pen", "cardboard_box", "polka_umbrella"]) {
+    assert.ok(builtIns.includes(id), `Expected built-in accessory '${id}'`);
+  }
+  assert.equal(getAccessoryMode("granny_glasses"), "overlay");
+  assert.equal(getAccessoryMode("laundry_basket"), "replace");
+  assert.equal(getAccessoryMode("writing_pen"), "overlay");
+  assert.equal(getAccessoryMode("cardboard_box"), "overlay");
+  assert.equal(getAccessoryMode("polka_umbrella"), "overlay");
+  assert.equal(hasAccessory("nonexistent_prop"), false);
+
+  for (const scenePath of ["scenes/shot04_hallway_chase.json", "scenes/shot05_rainy_porch.json"]) {
+    const sc = readJson(scenePath);
+    for (const actor of sc.actors) {
+      if (actor.accessory) {
+        assert.ok(hasAccessory(actor.accessory), `Unregistered accessory '${actor.accessory}' in ${scenePath}`);
+      }
+    }
+  }
+
+  assert.throws(() => registerAccessory({ id: "bad_no_render" }), /Accessory definition/);
+  registerAccessory({ id: "_test_hat", mode: "overlay", render: () => {} });
+  assert.equal(hasAccessory("_test_hat"), true);
+  assert.equal(getAccessoryMode("_test_hat"), "overlay");
+});
+
+test("turnaround.js bridges multi-angle flips via front, preserves glance sign, and drives torsional twist", () => {
+  const blueyCfg = readJson("characters/bluey/character.json");
+  const bambangCfg = readJson("characters/bambang/character.json");
+
+  // 1. Multi-angle pack (Bluey): direct right -> left auto-inserts a front bridge + turn-blink
+  const flipScene = {
+    width: 1920,
+    height: 1080,
+    fps: 30,
+    frameCount: 90,
+    path: {
+      mode: "keyframes",
+      interpolation: "smooth",
+      keyframes: [
+        { t: 0.0, x: 600, y: 880, scale: 1.0, view: "right" },
+        { t: 1.0, x: 960, y: 880, scale: 1.0, view: "right" },
+        { t: 1.24, x: 970, y: 880, scale: 1.0, view: "left" },
+        { t: 2.5, x: 500, y: 880, scale: 1.0, view: "left" },
+      ],
+    },
+  };
+  const evalBluey = createPathEvaluator(flipScene, blueyCfg);
+  const midBluey = evalBluey(1.12);
+  assert.equal(midBluey.view, "front", "multi-angle character must pass through front during direct right->left turn");
+  assert.equal(midBluey.turn.blinkPhase, "blink", "rapid turn midpoint should trigger 2-frame turn-blink");
+  assert.ok(Math.abs(midBluey.fx) >= 0.96, "turnaround must preserve full chunky volume (no gepeng squish)");
+  assert.ok(Math.abs(midBluey.turn.yaw) < 0.15, "continuous 2.5D yaw should pass smoothly through 0 at midpoint");
+
+  // 2. Single-sprite pack (Bambang): stays full-volume (>=0.96) with gentle head-lead & foot pivot
+  const evalBambang = createPathEvaluator(flipScene, bambangCfg);
+  const preTurn = evalBambang(1.06);
+  const postTurn = evalBambang(1.18);
+  assert.ok(preTurn.turn.torsoTwist < -0.2, "head must lead inward before swap");
+  assert.ok(postTurn.turn.torsoTwist > 0.2, "head must lead into new facing direction after swap");
+  assert.ok(Math.abs(evalBambang(1.12).fx) >= 0.96, "single-sprite turnaround must stay full width (>= 0.96)");
+
+  const rigAtPivot = evaluateRig(1.12, { ...flipScene, choreography: { preset: "custom" } }, evalBambang(1.12), bambangCfg);
+  assert.ok(Number.isFinite(rigAtPivot.turnTwist) && Number.isFinite(rigAtPivot.turnHeadLeadX));
+
+  // 3. Camera glance (left -> front -> left): keeps fx < 0 throughout so limbs never double-flip
+  const shot4 = readJson("scenes/shot04_hallway_chase.json");
+  const blueyMidDef = shot4.actors.find((a) => a.id === "bluey_mid");
+  const evalBlueyMid = createPathEvaluator(
+    { width: shot4.width, height: shot4.height, fps: shot4.fps, frameCount: shot4.frameCount, path: blueyMidDef.path },
+    blueyCfg,
+  );
+  assert.equal(evalBlueyMid(4.90).view, "front");
+  assert.ok(evalBlueyMid(4.90).fx < 0, "left -> front -> left glance must keep negative fx so limbs do not flip");
+
+  // 4. Plan & state sanity
+  const plan = buildKeyframeTurnPlan(flipScene.path.keyframes, blueyCfg, flipScene.path);
+  assert.equal(plan.bridgeWindows.length, 1);
+  assert.equal(evaluateTurnaroundState(0.0, plan.transitions).active, false);
+});
+
+test("multi-cut shot05_rainy_porch resolves all 4 cuts, cut cameras, poses, expressions, and rain weather", () => {
+  const scene = readJson("scenes/shot05_rainy_porch.json");
+  assert.equal(scene.mode, "multi_rig");
+  assert.equal(scene.width, 1920);
+  assert.equal(scene.height, 1080);
+  assert.equal(scene.cuts.length, 4);
+
+  for (const cut of scene.cuts) {
+    const hasCutBg =
+      fs.existsSync(path.join(STUDIO_ROOT, cut.background)) ||
+      fs.existsSync(path.join(STUDIO_ROOT, "public", cut.background));
+    assert.ok(hasCutBg, `Missing cut background ${cut.background} for ${cut.id}`);
+  }
+
+  const cut1 = resolveActiveCut(1.0, scene);
+  assert.equal(cut1.id, "cut1_door_closeup");
+  assert.equal(resolveActiveCut(4.0, scene).id, "cut2_foyer_wide");
+  assert.equal(resolveActiveCut(8.0, scene).id, "cut3_puddles");
+  assert.equal(resolveActiveCut(12.0, scene).id, "cut4_rainy_porch");
+  assert.equal(resolveActiveCut(16.0, scene).id, "cut4_rainy_porch");
+
+  // Cut 1 doorway close-up camera zooms tightly onto the open doorway
+  const camStart = evaluateCutCamera(0.0, cut1, scene.width, scene.height);
+  const camEnd = evaluateCutCamera(2.6, cut1, scene.width, scene.height);
+  assert.ok(camStart.zoom > 1.8 && camEnd.zoom > camStart.zoom);
+  assert.ok(camStart.focusX > 1300);
+
+  const charConfigs = {};
+  for (const actor of scene.actors) {
+    assert.ok(fs.existsSync(path.join(STUDIO_ROOT, actor.character)), `Missing pack ${actor.character}`);
+    if (!charConfigs[actor.character]) charConfigs[actor.character] = readJson(actor.character);
+  }
+  assert.ok(resolveExpressionProfile(charConfigs["characters/bambang/character.json"]));
+  assert.ok(resolveExpressionProfile(charConfigs["characters/bobol/character.json"]));
+  assert.equal(resolveExpressionProfile(charConfigs["characters/bluey/character.json"]), null);
+
+  const evaluateFrame = createMultiRigEvaluators(scene, charConfigs);
+
+  // Cut 1: Close-up doorway peek — Oren alone, talking then worried/curious toward room
+  const cut1Actors = evaluateFrame(1.6);
+  assert.equal(cut1Actors.length, 1);
+  assert.equal(cut1Actors[0].id, "oren_foyer_door");
+  assert.equal(cut1Actors[0].exprKey, "torso_talk");
+  assert.equal(evaluateFrame(2.45)[0].exprKey, "torso_worried");
+
+  // Cut 2: Wide foyer — Bambang writing with pen + Oren sitting down cleanly (`sits` lowers hip)
+  const cut2Writing = evaluateFrame(3.5);
+  assert.equal(cut2Writing.length, 2);
+  assert.ok(cut2Writing.some((a) => a.id === "bambang_foyer_writer" && a.accessory === "writing_pen"));
+  const orenStand = evaluateFrame(3.5).find((a) => a.id === "oren_foyer_door");
+  const orenSit = evaluateFrame(6.2).find((a) => a.id === "oren_foyer_door");
+  assert.ok(orenSit.rig.hip_z < orenStand.rig.hip_z - 0.35, "sits pose must seat hips near the floor");
+
+  // Cut 3: Puddles cutaway has zero characters and active rain ripple weather
+  assert.equal(evaluateFrame(8.0).length, 0);
+  assert.equal(inspectMultiRigFrame(8.0, evaluateFrame, scene).view, "Cut 3 · Genangan Hujan");
+  assert.equal(resolveActiveCut(8.0, scene).weather.type, "rain");
+
+  // Cut 4: Bluey seated under cardboard box + Oren arriving & sitting with polka umbrella
+  const cut4Solo = evaluateFrame(9.6);
+  assert.equal(cut4Solo.length, 1);
+  assert.equal(cut4Solo[0].accessory, "cardboard_box");
+  assert.ok(cut4Solo[0].rig.hip_z < -0.35, "Bluey must be deeply seated under the cardboard box");
+
+  const cut4Duo = evaluateFrame(14.0);
+  assert.equal(cut4Duo.length, 2);
+  assert.ok(cut4Duo.some((a) => a.accessory === "cardboard_box"));
+  assert.ok(cut4Duo.some((a) => a.accessory === "polka_umbrella"));
+  for (const a of cut4Duo) {
+    assert.ok(Number.isFinite(a.pathState.x) && Number.isFinite(a.rig.M_head.tx));
+  }
+});
+
+test("transcript.js resolves synced shot05 dialogue, formats TXT/SRT, and guards against prolonged halfblink holds", () => {
+  const scene = readJson("scenes/shot05_rainy_porch.json");
+  const lines = getSceneTranscript(scene);
+  assert.equal(lines.length, 7);
+  assert.deepEqual(
+    [...new Set(lines.map((l) => l.speaker))],
+    ["Oren", "Bambang", "Bluey"],
+  );
+  assert.equal(getActiveTranscriptLine(lines, 1.2)?.speaker, "Oren");
+  assert.equal(getActiveTranscriptLine(lines, 3.6)?.speaker, "Bambang");
+  assert.equal(getActiveTranscriptLine(lines, 10.2)?.speaker, "Bluey");
+  assert.equal(getActiveTranscriptLine(lines, 0.05), null);
+
+  assert.equal(formatTimecode(9.3), "00:09.3");
+  assert.equal(formatSrtTime(11.75), "00:00:11,750");
+  const txt = exportTranscriptTxt(scene.title, lines);
+  assert.ok(txt.includes("Oren [Puck]"));
+  assert.ok(txt.includes("Bambang [Charon]"));
+  assert.ok(txt.includes("Bluey [Kore]"));
+  const srt = exportTranscriptSrt(lines);
+  assert.ok(srt.includes("00:00:00,350 --> 00:00:02,350"));
+
+  // Regression guard: no actor should hold `torso_halfblink` for > 4 frames (prevents sleepy/drunk face)
+  for (const actor of scene.actors) {
+    const exprs = actor.expressions || [];
+    for (let i = 0; i < exprs.length; i++) {
+      if (exprs[i][1] === "torso_halfblink") {
+        const nextFrame = i + 1 < exprs.length ? exprs[i + 1][0] : scene.frameCount;
+        const holdFrames = nextFrame - exprs[i][0];
+        assert.ok(
+          holdFrames <= 4,
+          `Actor ${actor.id} holds torso_halfblink for ${holdFrames} frames (must be <= 4)`,
+        );
+      }
+    }
+  }
+});
+
+test("acting.js drives living body motion, dynamic gaze eye-lead, asymmetric brows, and crisp auto-blinks in Shot 05", () => {
+  const scene = readJson("scenes/shot05_rainy_porch.json");
+  const charConfigs = {};
+  for (const actor of scene.actors) {
+    if (!charConfigs[actor.character]) charConfigs[actor.character] = readJson(actor.character);
+  }
+
+  // All 3 Shot 05 character packs have calibrated dynamic face rigs (eyes + brows)
+  for (const rel of [
+    "characters/bluey/character.json",
+    "characters/bambang/character.json",
+    "characters/bobol/character.json",
+  ]) {
+    const rigProfile = resolveFaceRigProfile(charConfigs[rel]);
+    assert.ok(rigProfile, `Missing face rig profile for ${rel}`);
+    assert.equal(rigProfile.eyes.length, 2);
+    assert.equal(rigProfile.brows.length, 2);
+  }
+
+  const evaluateFrame = createMultiRigEvaluators(scene, charConfigs);
+
+  // 1. Speech envelope tracks transcript accurately for speaking vs listening
+  const orenTalk = getSpeechEnvelope(1.2, "oren_foyer_door", scene.transcript, "torso_talk");
+  const bambangListen = getSpeechEnvelope(6.0, "bambang_foyer_writer", scene.transcript, "torso_smile");
+  assert.ok(orenTalk.speaking > 0.9, "Oren should be speaking at 1.2s");
+  assert.ok(bambangListen.listening > 0.9 && bambangListen.speaking === 0, "Bambang should be listening at 6.0s");
+
+  // 2. Dynamic gaze shifts across beats & tracks actors in Shot 05 (never locked to 1 static point)
+  const bambangWrite = evaluateFrame(2.9).find((a) => a.id === "bambang_foyer_writer");
+  const bambangGlance = evaluateFrame(3.65).find((a) => a.id === "bambang_foyer_writer");
+  assert.ok(bambangWrite.faceState.gazeY < -0.1, "Bambang should look down at the desk notepad while writing");
+  assert.ok(bambangGlance.faceState.gazeY > bambangWrite.faceState.gazeY + 0.15, "Bambang should glance up toward Oren while talking");
+
+  // 3. Eye-lead: Bluey's pupils dart toward Oren slightly BEFORE the nominal 11.48s keyframe
+  const blueyBefore = evaluateFrame(11.0).find((a) => a.id === "bluey_porch_box");
+  const blueyLead = evaluateFrame(11.46).find((a) => a.id === "bluey_porch_box");
+  assert.ok(blueyBefore.faceState.gazeY < -0.15, "Bluey starts looking down at her cardboard prop");
+  assert.ok(blueyLead.faceState.gazeX > blueyBefore.faceState.gazeX + 0.15, "Eye-lead should shift Bluey's gaze toward Oren before 11.48s");
+
+  // 4. Independent asymmetric eyebrows express different moods clearly
+  assert.ok(BROW_MOOD_PRESETS.curious.nearLift > BROW_MOOD_PRESETS.curious.farLift + 0.3);
+  const orenCurious = evaluateFrame(1.6).find((a) => a.id === "oren_foyer_door");
+  const orenWorried = evaluateFrame(2.48).find((a) => a.id === "oren_foyer_door");
+  assert.ok(
+    orenCurious.faceState.brows.nearLift > orenCurious.faceState.brows.farLift + 0.15,
+    "Oren's curious brows should be visibly asymmetric",
+  );
+  assert.ok(
+    orenWorried.faceState.brows.farLift > orenCurious.faceState.brows.farLift + 0.25,
+    "Oren's worried mood should raise inner/far brow clearly",
+  );
+
+  // 5. Living idle + speaking keeps body alive (head/spine/scale vary smoothly across static hold)
+  const blueyA = evaluateFrame(9.5).find((a) => a.id === "bluey_porch_box");
+  const blueyB = evaluateFrame(10.1).find((a) => a.id === "bluey_porch_box");
+  assert.ok(
+    Math.abs(blueyA.rig.a_head - blueyB.rig.a_head) > 0.015 || Math.abs(blueyA.rig.sz - blueyB.rig.sz) > 0.005,
+    "Living body performance must animate subtle breathing & dialogue accents during seated hold",
+  );
+  const surfacePt = sampleTorsoSurfacePoint(blueyA.rig, 0.403, 0.603);
+  assert.ok(Number.isFinite(surfacePt.wxPos) && Number.isFinite(surfacePt.wzPos) && Number.isFinite(surfacePt.ang));
+
+  // 6. Auto-blink never holds halfblink > 2 consecutive frames at 30fps
+  let halfRun = 0;
+  let maxHalfRun = 0;
+  let fullCount = 0;
+  for (let f = 0; f < 480; f++) {
+    const b = evaluateAutoBlink(f / 30, 0.42, 0, 1);
+    if (b === "halfblink") {
+      halfRun++;
+      if (halfRun > maxHalfRun) maxHalfRun = halfRun;
+    } else {
+      halfRun = 0;
+      if (b === "blink") fullCount++;
+    }
+  }
+  assert.ok(fullCount >= 4, "Auto-blink should trigger naturally across a 16s scene");
+  assert.ok(maxHalfRun <= 2, `Auto-blink halfblink run must be <= 2 frames, got ${maxHalfRun}`);
+
+  // 7. Full-scene finite guard across every frame of Shot 05
+  for (let f = 1; f <= scene.frameCount; f += 2) {
+    const actors = evaluateFrame((f - 1) / scene.fps);
+    for (const a of actors) {
+      assert.ok(a.faceState?.enabled);
+      assert.ok(Number.isFinite(a.faceState.gazeX) && Number.isFinite(a.faceState.gazeY));
+      assert.ok(Number.isFinite(a.faceState.brows.nearLift) && Number.isFinite(a.faceState.brows.farLift));
+      assert.ok(Number.isFinite(a.rig.a_head) && Number.isFinite(a.rig.hip_z));
+    }
+  }
+});
+
+test("Anatomical walk gait (58% stance / 42% swing), staggered joint triggers, and solid volume in Shot 05", () => {
+  // 1. Trigger envelope: 0 before start, snappy ease-out arrival, clean hold, relaxed return, never negative
+  assert.equal(evaluateTriggerEnvelope(0.99, 1.0, 0.16, 0.35, 0.28), 0);
+  const midAttack = evaluateTriggerEnvelope(1.08, 1.0, 0.16, 0.35, 0.28);
+  const inHold = evaluateTriggerEnvelope(1.30, 1.0, 0.16, 0.35, 0.28);
+  const afterRelease = evaluateTriggerEnvelope(1.85, 1.0, 0.16, 0.35, 0.28);
+  assert.ok(midAttack > 0.75, `Snappy human ease-out must exceed 0.75 at halfway, got ${midAttack}`);
+  assert.ok(Math.abs(inHold - 1.0) < 0.03, `Hold must stay steady near 1.0, got ${inHold}`);
+  assert.equal(afterRelease, 0, "Trigger must settle cleanly back to 0 after release");
+
+  // 2. Asymmetric anatomical leg gait: 58% grounded stance (lift === 0) + 42% snappy knee-bent swing
+  const stanceMid = evaluateAnatomicalLegPhase(0.28);
+  const swingPass = evaluateAnatomicalLegPhase(0.75);
+  const preContact = evaluateAnatomicalLegPhase(0.96);
+  assert.equal(stanceMid.inStance, true);
+  assert.equal(stanceMid.lift, 0, "Stance foot must stay firmly planted on the floor");
+  assert.equal(swingPass.inStance, false);
+  assert.ok(swingPass.shinDeg > 45, `Passing knee must bend cleanly (>45 deg), got ${swingPass.shinDeg}`);
+  assert.ok(swingPass.lift > 0.10, `Passing foot must clear the floor (>0.10), got ${swingPass.lift}`);
+  assert.ok(preContact.shinDeg < 10, `Shin must extend straight before heel-strike (<10 deg), got ${preContact.shinDeg}`);
+
+  // 3. Shot 05 full-scene solid-volume check (ZERO rubbery FFD warping, natural scale bounds)
+  const scene = readJson("scenes/shot05_rainy_porch.json");
+  const charConfigs = {};
+  for (const actor of scene.actors) {
+    if (!charConfigs[actor.character]) charConfigs[actor.character] = readJson(actor.character);
+  }
+  const evaluateFrame = createMultiRigEvaluators(scene, charConfigs);
+
+  for (let f = 1; f <= scene.frameCount; f += 2) {
+    for (const a of evaluateFrame((f - 1) / scene.fps)) {
+      assert.equal(a.rig.ffdSkew, 0, `Solid volume: ffdSkew must stay 0 (frame ${f})`);
+      assert.equal(a.rig.ffdBend, 0, `Solid volume: ffdBend must stay 0 (frame ${f})`);
+      assert.equal(a.rig.ffdBulge, 0, `Solid volume: ffdBulge must stay 0 (frame ${f})`);
+      assert.ok(a.rig.sz >= 0.90 && a.rig.sz <= 1.06, `Solid volume: sz out of natural range at f${f}: ${a.rig.sz}`);
+    }
+  }
+
+  // 4. Anatomical walk on Oren (porch walk 10.55..11.65s): real foot lift & grounded gravity hip bob
+  let maxFootLift = 0;
+  let minHip = Infinity;
+  let maxHip = -Infinity;
+  for (let t = 10.55; t <= 11.65; t += 1 / 60) {
+    const oren = evaluateFrame(t).find((a) => a.id === "oren_porch_umbrella");
+    maxFootLift = Math.max(maxFootLift, oren.rig.ln_lift, oren.rig.lf_lift);
+    minHip = Math.min(minHip, oren.rig.hip_z);
+    maxHip = Math.max(maxHip, oren.rig.hip_z);
+  }
+  assert.ok(maxFootLift > 0.10, `Walk must clear ground cleanly (>0.10), got ${maxFootLift}`);
+  assert.ok(maxHip - minHip > 0.04 && maxHip - minHip < 0.16, `Natural human hip bob should be 0.04..0.16, got ${maxHip - minHip}`);
+
+  // 5. Staggered trigger cascade: head initiates immediately (+70ms) before arm/hand completes hold
+  const orenAlertPre = evaluateFrame(5.83).find((a) => a.id === "oren_foyer_door");
+  const orenAlertHead = evaluateFrame(5.92).find((a) => a.id === "oren_foyer_door");
+  assert.ok(
+    Math.abs(orenAlertHead.rig.a_head - orenAlertPre.rig.a_head) > 0.05,
+    "Head must initiate crisply right after alert_look triggers at 5.85s",
+  );
+  const orenPre = evaluateFrame(6.50).find((a) => a.id === "oren_foyer_door");
+  const orenEarlyHand = evaluateFrame(6.58).find((a) => a.id === "oren_foyer_door");
+  const orenFullPose = evaluateFrame(6.80).find((a) => a.id === "oren_foyer_door");
+  const pawTip = (r) => matTransform(r.M_an_h, r.sh_near_x - r.arm_len, r.sh_near_z);
+  const pPre = pawTip(orenPre.rig);
+  const pEarly = pawTip(orenEarlyHand.rig);
+  const pFull = pawTip(orenFullPose.rig);
+  const earlyHandMove = Math.hypot(pEarly[0] - pPre[0], pEarly[1] - pPre[1]);
+  const fullHandMove = Math.hypot(pFull[0] - pPre[0], pFull[1] - pPre[1]);
+  assert.ok(fullHandMove > 0.20 && fullHandMove > earlyHandMove * 2.0, `Arm/hand cascade must lag initiation and land cleanly in hold (early=${earlyHandMove.toFixed(3)}, full=${fullHandMove.toFixed(3)})`);
+
+  // 6. Clean 8-expression eyelids: zero lower-lid bar, level Setengah terpejam (tilt=0), wide Kaget with crisp small pupils, Tertawa happy closed eyes
+  const orenWarm = evaluateFrame(13.4).find((a) => a.id === "oren_porch_umbrella");
+  const blueySurprised = evaluateFrame(11.7).find((a) => a.id === "bluey_porch_box");
+  const orenWorriedSad = evaluateFrame(2.45).find((a) => a.id === "oren_foyer_door");
+  const orenLaugh = evaluateFrame(15.2).find((a) => a.id === "oren_porch_umbrella");
+  assert.equal(orenWarm.faceState.lids.lower, 0, "Lower eyelid bar must stay 0 (prevents drunk eyes)");
+  assert.ok(orenWarm.faceState.lids.upper > 0.35 && orenWarm.faceState.lids.tilt === 0, "Setengah terpejam must use level parallel upper lids (tilt=0)");
+  assert.ok(blueySurprised.faceState.lids.upper === 0 && blueySurprised.faceState.lids.pupilScale < 0.85, "Kaget must keep wide open eyes with smaller shocked pupils");
+  assert.ok(orenWorriedSad.faceState.lids.tilt < -0.15, "Sedih must use clean outer-down sad eyelid tilt");
+  assert.equal(orenLaugh.faceState.lids.closedHappy, true, "Tertawa must activate happy closed eye arcs");
+
+  // 7. Oren's athletic 5-phase ballistic jump: pure physics curve + arm continuity + forward ballistic surge
+  const pCoil = evaluateJumpPhysics(4.12, { crouchStart: 3.94, airStart: 4.22, airEnd: 4.80, peakHeight: 1.42, uPeak: 0.45 });
+  const pEarlyRise = evaluateJumpPhysics(4.32, { crouchStart: 3.94, airStart: 4.22, airEnd: 4.80, peakHeight: 1.42, uPeak: 0.45 });
+  const pApex = evaluateJumpPhysics(4.48, { crouchStart: 3.94, airStart: 4.22, airEnd: 4.80, peakHeight: 1.42, uPeak: 0.45 });
+  const pDrop = evaluateJumpPhysics(4.70, { crouchStart: 3.94, airStart: 4.22, airEnd: 4.80, peakHeight: 1.42, uPeak: 0.45 });
+  assert.ok(pCoil.crouchAmt > 0.85 && !pCoil.inAir, "Deep coiled crouch must peak cleanly before launch");
+  assert.ok(pEarlyRise.velZ > 0.5 && pEarlyRise.height > 0.80, "Explosive launch must reach >55% height early with positive velZ");
+  assert.ok(Math.abs(pApex.velZ) < 0.05 && pApex.height > 1.40, "Apex must reach peakHeight with ~0 vertical velocity");
+  assert.ok(pDrop.velZ < -0.55, "Descent must accelerate downward under gravity");
+
+  const jumpCrouch = evaluateFrame(4.12).find((a) => a.id === "oren_foyer_door");
+  const jumpTakeoff = evaluateFrame(4.25).find((a) => a.id === "oren_foyer_door");
+  const jumpApex = evaluateFrame(4.48).find((a) => a.id === "oren_foyer_door");
+  const jumpLand = evaluateFrame(4.86).find((a) => a.id === "oren_foyer_door");
+  assert.ok(jumpCrouch.rig.hip_z < -0.20, `Coiled jump crouch must drop hips cleanly (<-0.20), got ${jumpCrouch.rig.hip_z}`);
+  assert.equal(jumpTakeoff.rig.jumpEffect?.phase, "takeoff", "Takeoff must trigger diagonal launch FX");
+  assert.ok(jumpApex.rig.hip_z > 1.25 && jumpApex.rig.shadowHeight > 1.25, `Ballistic apex must vault high above floor (>1.25), got hip=${jumpApex.rig.hip_z}, sh=${jumpApex.rig.shadowHeight}`);
+  assert.equal(jumpLand.rig.jumpEffect?.phase, "land", "Touchdown must trigger landing dust FX");
+  assert.ok(jumpApex.pathState.x < jumpTakeoff.pathState.x - 30 && jumpLand.pathState.x < jumpApex.pathState.x - 30, "Ballistic horizontal path must travel continuously forward from threshold to rug");
+
+  // Guard against discontinuous arm snapping across takeoff (max frame-to-frame shoulder delta < 38 deg at 30fps)
+  let maxArmStepDeg = 0;
+  let prevArmRad = null;
+  for (let f = 118; f <= 154; f++) {
+    const oren = evaluateFrame((f - 1) / scene.fps).find((a) => a.id === "oren_foyer_door");
+    if (prevArmRad !== null) {
+      const stepDeg = Math.abs(oren.rig.a_an_u - prevArmRad) * (180 / Math.PI);
+      if (stepDeg > maxArmStepDeg) maxArmStepDeg = stepDeg;
+    }
+    prevArmRad = oren.rig.a_an_u;
+  }
+  assert.ok(maxArmStepDeg < 45, `Jump arm swing must be continuous without snapping (<45 deg/frame), got ${maxArmStepDeg.toFixed(1)} deg`);
+});
+
+

@@ -1,0 +1,137 @@
+{
+  "canvas_px": [
+    1061,
+    1483
+  ],
+  "native_parts": {
+    "tail": {
+      "pivot_px": [
+        451,
+        250
+      ],
+      "pivot_source_px": [
+        497,
+        1023
+      ],
+      "source_xy": [
+        46,
+        773
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "leg_far": {
+      "pivot_px": [
+        90,
+        30
+      ],
+      "pivot_source_px": [
+        836,
+        1176
+      ],
+      "source_xy": [
+        746,
+        1146
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "leg_near": {
+      "pivot_px": [
+        109,
+        94
+      ],
+      "pivot_source_px": [
+        619,
+        1171
+      ],
+      "source_xy": [
+        510,
+        1077
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "torso_smile": {
+      "pivot_px": [
+        310,
+        1091
+      ],
+      "pivot_source_px": [
+        734,
+        1173
+      ],
+      "source_xy": [
+        424,
+        82
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "arm_near_open": {
+      "pivot_px": [
+        31,
+        78
+      ],
+      "pivot_source_px": [
+        632,
+        859
+      ],
+      "source_xy": [
+        551,
+        828
+      ],
+      "rotation_ccw_from_source_deg": 90
+    }
+  },
+  "exact_parts": {
+    "tail": {
+      "file": "potongan-asli/tail.png",
+      "xy": [
+        46,
+        773
+      ],
+      "width": 508,
+      "height": 515
+    },
+    "leg_far": {
+      "file": "potongan-asli/leg_far.png",
+      "xy": [
+        746,
+        1146
+      ],
+      "width": 208,
+      "height": 272
+    },
+    "leg_near": {
+      "file": "potongan-asli/leg_near.png",
+      "xy": [
+        510,
+        1077
+      ],
+      "width": 241,
+      "height": 346
+    },
+    "torso_smile": {
+      "file": "potongan-asli/torso_smile.png",
+      "xy": [
+        424,
+        82
+      ],
+      "width": 620,
+      "height": 1098
+    },
+    "arm_near_open": {
+      "file": "potongan-asli/arm_near_open.png",
+      "xy": [
+        551,
+        828
+      ],
+      "width": 160,
+      "height": 309
+    }
+  },
+  "draw_order_back_to_front": [
+    "tail",
+    "leg_far",
+    "leg_near",
+    "torso_smile",
+    "arm_near_open"
+  ]
+}

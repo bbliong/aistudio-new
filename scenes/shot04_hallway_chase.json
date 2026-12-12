@@ -1,0 +1,349 @@
+{
+  "id": "shot04_hallway_chase",
+  "title": "Shot 04 — Bluey Hallway Chase (Rigged Cast: Bluey, Oren & Bambang)",
+  "mode": "multi_rig",
+  "character": "characters/bluey/character.json",
+  "background": "assets/aistudio/background_a4265fa1.jpg",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "frameCount": 360,
+  "qaFrames": [46, 88, 142, 194, 238, 286, 323, 354],
+  "rendering": {
+    "meshSkinning": true,
+    "supersample": 2,
+    "contrast": 0.95,
+    "saturation": 0.96,
+    "brightness": 1.02,
+    "sepia": 0.04,
+    "edgeSoftnessPx": 0.30
+  },
+  "compositing": {
+    "celMultiplyShadow": true,
+    "bodyShadowAlpha": 0.35,
+    "footShadowAlpha": 0.28,
+    "topLightAlpha": 0.13,
+    "floorBounceAlpha": 0.17,
+    "midHazeAlpha": 0.11,
+    "midBlurPx": 0.45,
+    "sceneGlowAlpha": 0.075
+  },
+  "doorwayMasks": [
+    [
+      [0, 0],
+      [130, 0],
+      [130, 912],
+      [0, 1020]
+    ],
+    [
+      [644, 0],
+      [720, 0],
+      [720, 1020],
+      [644, 912]
+    ]
+  ],
+  "actors": [
+    {
+      "id": "bambang_granny_fg",
+      "label": "Bambang (Granny)",
+      "character": "characters/bambang/character.json",
+      "proportionOverrides": { "ppu_leg": 106.0 },
+      "depth": "front",
+      "accessory": "granny_glasses",
+      "start": 0.65,
+      "end": 2.45,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          { "t": 0.65, "x": -150, "y": 1150, "scale": 2.62, "view": "right" },
+          { "t": 1.38, "x": 58, "y": 1150, "scale": 2.66, "view": "right" },
+          { "t": 1.62, "x": 68, "y": 1150, "scale": 2.66, "view": "right" },
+          { "t": 2.45, "x": 940, "y": 1154, "scale": 2.68, "view": "right" }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 1.05,
+        "runs": [[0.60, 0.72, 1.30, 1.42], [1.60, 1.72, 2.40, 2.50]],
+        "waves": [[1.30, 1.42, 1.58, 1.70]],
+        "headPhrases": [{ "deg": 5.0, "inStart": 1.30, "inEnd": 1.42, "outStart": 1.58, "outEnd": 1.70 }]
+      },
+      "expressions": [[1, "torso_smile"]]
+    },
+    {
+      "id": "bluey_fg_1",
+      "label": "Bluey",
+      "character": "characters/bluey/character.json",
+      "depth": "front",
+      "start": 0.85,
+      "end": 2.35,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          { "t": 0.85, "x": 1000, "y": 1185, "scale": 3.00, "view": "left" },
+          { "t": 1.50, "x": 635, "y": 1185, "scale": 3.04, "view": "left" },
+          { "t": 2.35, "x": -300, "y": 1185, "scale": 2.98, "view": "left" }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 1.15,
+        "runs": [[0.80, 0.95, 2.25, 2.40]],
+        "reaches": [[1.10, 1.30, 1.85, 2.05]]
+      },
+      "expressions": [
+        [1, "torso_grin_ee"],
+        [40, "torso_talk"],
+        [52, "torso_laugh"]
+      ],
+      "motionArcs": [[1, false], [32, true], [68, false]]
+    },
+    {
+      "id": "oren_basket_fg",
+      "label": "Oren (Keranjang)",
+      "character": "characters/bobol/character.json",
+      "proportionOverrides": {
+        "torso_offset_z": 0.16,
+        "ppu_leg": 106.0,
+        "sh_near_z_offset": 1.24,
+        "sh_far_z_offset": 1.22,
+        "tail_root_z_offset": 0.62
+      },
+      "depth": "front",
+      "accessory": "laundry_basket",
+      "start": 2.25,
+      "end": 4.15,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          { "t": 2.25, "x": -250, "y": 1118, "scale": 2.34, "view": "right" },
+          { "t": 2.86, "x": 112, "y": 1118, "scale": 2.38, "view": "right" },
+          { "t": 3.16, "x": 135, "y": 1118, "scale": 2.38, "view": "right" },
+          { "t": 4.15, "x": 960, "y": 1122, "scale": 2.38, "view": "right" }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.92,
+        "runs": [[2.20, 2.35, 2.80, 2.92], [3.12, 3.24, 4.08, 4.18]],
+        "kneels": [[2.20, 2.35, 4.05, 4.20]]
+      },
+      "expressions": [[1, "torso_smile"]]
+    },
+    {
+      "id": "bluey_mid",
+      "label": "Bluey",
+      "character": "characters/bluey/character.json",
+      "depth": "mid",
+      "start": 4.15,
+      "end": 5.85,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          { "t": 4.15, "x": 775, "y": 872, "scale": 1.56, "view": "left" },
+          { "t": 4.65, "x": 565, "y": 872, "scale": 1.56, "view": "left" },
+          { "t": 4.90, "x": 544, "y": 872, "scale": 1.56, "view": "front" },
+          { "t": 5.05, "x": 498, "y": 872, "scale": 1.56, "view": "left" },
+          { "t": 5.85, "x": -25, "y": 872, "scale": 1.56, "view": "left" }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 1.15,
+        "runs": [[4.12, 4.25, 4.62, 4.74], [4.98, 5.10, 5.78, 5.88]],
+        "headPhrases": [{ "deg": -6.0, "inStart": 4.62, "inEnd": 4.72, "outStart": 4.88, "outEnd": 4.98 }]
+      },
+      "expressions": [
+        [1, "torso_talk_mid"],
+        [136, "torso_talk"],
+        [146, "torso_blink"],
+        [150, "torso_grin_ee"]
+      ],
+      "motionArcs": [[1, false], [150, true], [174, false]]
+    },
+    {
+      "id": "bambang_granny_mid",
+      "label": "Bambang (Granny)",
+      "character": "characters/bambang/character.json",
+      "proportionOverrides": { "ppu_leg": 106.0 },
+      "depth": "mid",
+      "accessory": "granny_glasses",
+      "start": 5.80,
+      "end": 7.45,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          { "t": 5.80, "x": 0,   "y": 868, "scale": 1.46, "view": "right" },
+          { "t": 6.18, "x": 312, "y": 868, "scale": 1.46, "view": "right" },
+          { "t": 6.38, "x": 328, "y": 868, "scale": 1.46, "view": "left" },
+          { "t": 6.62, "x": 334, "y": 868, "scale": 1.46, "view": "left" },
+          { "t": 6.82, "x": 358, "y": 868, "scale": 1.46, "view": "right" },
+          { "t": 7.45, "x": 755, "y": 868, "scale": 1.46, "view": "right" }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 1.0,
+        "runs": [[5.78, 5.90, 6.14, 6.26], [6.76, 6.86, 7.38, 7.48]],
+        "jumps": [[6.46, 6.53, 6.58, 6.66]],
+        "landings": [[6.62, 6.68, 6.74, 6.82]]
+      },
+      "expressions": [[1, "torso_smile"]]
+    },
+    {
+      "id": "oren_basket_mid",
+      "label": "Oren (Keranjang)",
+      "character": "characters/bobol/character.json",
+      "proportionOverrides": {
+        "torso_offset_z": 0.16,
+        "ppu_leg": 106.0,
+        "sh_near_z_offset": 1.24,
+        "sh_far_z_offset": 1.22,
+        "tail_root_z_offset": 0.62
+      },
+      "depth": "mid",
+      "accessory": "laundry_basket",
+      "start": 7.35,
+      "end": 8.95,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          { "t": 7.35, "x": -25, "y": 874, "scale": 1.24, "view": "right" },
+          { "t": 7.88, "x": 274, "y": 874, "scale": 1.24, "view": "right" },
+          { "t": 8.15, "x": 286, "y": 874, "scale": 1.24, "view": "right" },
+          { "t": 8.95, "x": 755, "y": 874, "scale": 1.24, "view": "right" }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.90,
+        "runs": [[7.32, 7.44, 7.84, 7.94], [8.10, 8.22, 8.88, 8.98]],
+        "kneels": [[7.32, 7.45, 8.85, 8.98]]
+      },
+      "expressions": [[1, "torso_smile"]]
+    },
+    {
+      "id": "oren_fg_couple",
+      "label": "Oren",
+      "character": "characters/bobol/character.json",
+      "proportionOverrides": {
+        "torso_offset_z": 0.16,
+        "ppu_leg": 106.0,
+        "sh_near_z_offset": 1.24,
+        "sh_far_z_offset": 1.22,
+        "tail_root_z_offset": 0.62
+      },
+      "depth": "front",
+      "start": 8.85,
+      "end": 10.30,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          { "t": 8.85, "x": -400, "y": 1168, "scale": 2.86, "view": "right" },
+          { "t": 9.52, "x": 78, "y": 1168, "scale": 2.88, "view": "right" },
+          { "t": 10.30, "x": 880, "y": 1168, "scale": 2.86, "view": "right" }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 1.15,
+        "runs": [[8.80, 8.92, 10.22, 10.34]],
+        "reaches": [[8.85, 9.05, 10.10, 10.28]]
+      },
+      "expressions": [[1, "torso_smile"]]
+    },
+    {
+      "id": "bluey_fg_couple",
+      "label": "Bluey & Oren",
+      "character": "characters/bluey/character.json",
+      "depth": "front",
+      "start": 8.85,
+      "end": 10.30,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          { "t": 8.85, "x": -55, "y": 1178, "scale": 3.04, "view": "right" },
+          { "t": 9.52, "x": 492, "y": 1178, "scale": 3.06, "view": "right" },
+          { "t": 10.30, "x": 1240, "y": 1178, "scale": 3.04, "view": "right" }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 1.15,
+        "runs": [[8.80, 8.92, 10.22, 10.34]],
+        "waves": [[9.00, 9.20, 10.05, 10.25]]
+      },
+      "expressions": [
+        [1, "torso_laugh"],
+        [278, "torso_talk"],
+        [292, "torso_grin_ee"]
+      ],
+      "motionArcs": [[1, false], [268, true], [306, false]]
+    },
+    {
+      "id": "bluey_fg_return",
+      "label": "Bluey",
+      "character": "characters/bluey/character.json",
+      "depth": "front",
+      "start": 10.22,
+      "end": 11.35,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          { "t": 10.22, "x": 960, "y": 1184, "scale": 3.04, "view": "left" },
+          { "t": 10.74, "x": 195, "y": 1184, "scale": 3.06, "view": "left" },
+          { "t": 11.35, "x": -340, "y": 1184, "scale": 3.04, "view": "left" }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 1.10,
+        "runs": [[10.18, 10.28, 11.28, 11.38]],
+        "jumps": [[10.58, 10.68, 10.78, 10.90]]
+      },
+      "expressions": [
+        [1, "torso_laugh"],
+        [318, "torso_grin_ee"]
+      ],
+      "motionArcs": [[1, false], [310, true], [338, false]]
+    },
+    {
+      "id": "popo_fg_chase",
+      "label": "Krem",
+      "character": "characters/popo/character.json",
+      "proportionOverrides": {
+        "torso_offset_z": 0.36,
+        "ppu_leg": 104.0
+      },
+      "depth": "front",
+      "accessory": "laundry_basket",
+      "start": 10.48,
+      "end": 11.26,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          { "t": 10.48, "x": 940, "y": 1164, "scale": 2.34, "view": "left" },
+          { "t": 10.76, "x": 715, "y": 1164, "scale": 2.36, "view": "left" },
+          { "t": 11.26, "x": 960, "y": 1164, "scale": 2.34, "view": "left" }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.90,
+        "runs": [[10.45, 10.55, 11.18, 11.28]],
+        "kneels": [[10.45, 10.55, 11.18, 11.28]]
+      },
+      "expressions": [[1, "torso_smile"]]
+    }
+  ]
+}

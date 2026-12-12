@@ -1,0 +1,5 @@
+BAMBANG — POTONGAN ASLI
+
+Gunakan character.json dan folder sprites/ di lokasi relatifnya. Lima bagian diambil dari pose sumber: kepala + badan, lengan dekat, dua kaki, dan ekor. Lengan diputar 90° seperti format referensi. Tidak ada bagian tersembunyi atau ekspresi tambahan.
+
+Versi potongan-asli/ mempertahankan RGB sumber dan menyusun pose asli pada koordinat di panduan-pivot.json. Untuk sprites/, hanya warna di balik lengan yang diisi dengan warna sekitar secara lokal agar badan tidak berlubang saat lengan digerakkan. Ukuran kanvas asli, manifest disesuaikan. Nilai proportions merupakan titik awal, belum diuji pada renderer pengguna.

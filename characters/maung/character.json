@@ -1,0 +1,61 @@
+{
+  "id": "Maung",
+  "name": "Maung",
+  "proportions": {
+    "floor_z": 1.85,
+    "ppu_torso": 96.178,
+    "ppu_leg": 103.392,
+    "ppu_arm": 115.414,
+    "ppu_tail": 103.392,
+    "arm_height_scale": 1.0,
+    "torso_offset_z": 0.6,
+    "leg_offset_z": -0.035,
+    "leg_near_cx": -0.26,
+    "leg_far_cx": 0.3,
+    "leg_near_cx_card": -0.28,
+    "leg_far_cx_card": 0.24,
+    "sh_near_x": -0.52,
+    "sh_near_x_card": -0.46,
+    "sh_near_z_offset": 1.02,
+    "sh_far_x": 0.52,
+    "sh_far_x_card": 0.52,
+    "sh_far_z_offset": 1.0,
+    "tail_root_x": -0.52,
+    "tail_root_x_card": -0.36,
+    "tail_root_x_back": 0.04,
+    "tail_root_z_offset": 0.3,
+    "tail_root_z_offset_back": 0.18
+  },
+  "sprites": {
+    "tail": {
+      "file": "sprites/tail.png",
+      "width": 176,
+      "height": 198
+    },
+    "leg_far": {
+      "file": "sprites/leg_far.png",
+      "width": 58,
+      "height": 55
+    },
+    "leg_near": {
+      "file": "sprites/leg_near.png",
+      "width": 92,
+      "height": 134
+    },
+    "arm_far": {
+      "file": "sprites/arm_far.png",
+      "width": 121,
+      "height": 118
+    },
+    "torso_smile": {
+      "file": "sprites/torso_smile.png",
+      "width": 479,
+      "height": 302
+    },
+    "arm_near_open": {
+      "file": "sprites/arm_near_open.png",
+      "width": 138,
+      "height": 93
+    }
+  }
+}

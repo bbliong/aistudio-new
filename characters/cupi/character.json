@@ -1,0 +1,56 @@
+{
+  "id": "Cupi",
+  "name": "Cupi",
+  "proportions": {
+    "floor_z": 1.85,
+    "ppu_torso": 119.427,
+    "ppu_leg": 128.384,
+    "ppu_arm": 143.312,
+    "ppu_tail": 128.384,
+    "arm_height_scale": 1.0,
+    "torso_offset_z": 0.6,
+    "leg_offset_z": -0.035,
+    "leg_near_cx": -0.26,
+    "leg_far_cx": 0.3,
+    "leg_near_cx_card": -0.28,
+    "leg_far_cx_card": 0.24,
+    "sh_near_x": -0.52,
+    "sh_near_x_card": -0.46,
+    "sh_near_z_offset": 1.02,
+    "sh_far_x": 0.52,
+    "sh_far_x_card": 0.52,
+    "sh_far_z_offset": 1.0,
+    "tail_root_x": -0.52,
+    "tail_root_x_card": -0.36,
+    "tail_root_x_back": 0.04,
+    "tail_root_z_offset": 0.3,
+    "tail_root_z_offset_back": 0.18
+  },
+  "sprites": {
+    "tail": {
+      "file": "sprites/tail.png",
+      "width": 146,
+      "height": 185
+    },
+    "leg_far": {
+      "file": "sprites/leg_far.png",
+      "width": 70,
+      "height": 102
+    },
+    "leg_near": {
+      "file": "sprites/leg_near.png",
+      "width": 74,
+      "height": 89
+    },
+    "torso_smile": {
+      "file": "sprites/torso_smile.png",
+      "width": 230,
+      "height": 375
+    },
+    "arm_near_open": {
+      "file": "sprites/arm_near_open.png",
+      "width": 97,
+      "height": 74
+    }
+  }
+}

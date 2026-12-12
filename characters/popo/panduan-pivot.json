@@ -1,0 +1,137 @@
+{
+  "canvas_px": [
+    310,
+    471
+  ],
+  "native_parts": {
+    "tail": {
+      "pivot_px": [
+        107,
+        65
+      ],
+      "pivot_source_px": [
+        107,
+        357
+      ],
+      "source_xy": [
+        0,
+        292
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "leg_far": {
+      "pivot_px": [
+        29,
+        17
+      ],
+      "pivot_source_px": [
+        208,
+        381
+      ],
+      "source_xy": [
+        179,
+        364
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "leg_near": {
+      "pivot_px": [
+        36,
+        13
+      ],
+      "pivot_source_px": [
+        148,
+        383
+      ],
+      "source_xy": [
+        112,
+        370
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "torso_smile": {
+      "pivot_px": [
+        105,
+        366
+      ],
+      "pivot_source_px": [
+        188,
+        377
+      ],
+      "source_xy": [
+        83,
+        11
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "arm_near_open": {
+      "pivot_px": [
+        10,
+        31
+      ],
+      "pivot_source_px": [
+        155,
+        283
+      ],
+      "source_xy": [
+        126,
+        273
+      ],
+      "rotation_ccw_from_source_deg": 90
+    }
+  },
+  "exact_parts": {
+    "tail": {
+      "file": "potongan-asli/tail.png",
+      "xy": [
+        0,
+        292
+      ],
+      "width": 127,
+      "height": 126
+    },
+    "leg_far": {
+      "file": "potongan-asli/leg_far.png",
+      "xy": [
+        179,
+        364
+      ],
+      "width": 69,
+      "height": 93
+    },
+    "leg_near": {
+      "file": "potongan-asli/leg_near.png",
+      "xy": [
+        112,
+        370
+      ],
+      "width": 71,
+      "height": 88
+    },
+    "torso_smile": {
+      "file": "potongan-asli/torso_smile.png",
+      "xy": [
+        83,
+        11
+      ],
+      "width": 210,
+      "height": 373
+    },
+    "arm_near_open": {
+      "file": "potongan-asli/arm_near_open.png",
+      "xy": [
+        126,
+        273
+      ],
+      "width": 61,
+      "height": 107
+    }
+  },
+  "draw_order_back_to_front": [
+    "tail",
+    "leg_far",
+    "leg_near",
+    "torso_smile",
+    "arm_near_open"
+  ]
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Multi-Angle Puppet Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #101218;
+      color: #f3f1ea;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    body.headless #topbar,
+    body.headless #controls,
+    body.headless #hud,
+    body.headless #cs-modal {
+      display: none !important;
+    }
+    #topbar {
+      height: 50px;
+      padding: 0 18px;
+      background: #171b24;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #55aef2;
+      box-shadow: 0 0 10px rgba(85, 174, 242, 0.6);
+    }
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    select, button {
+      background: #232938;
+      color: #f3f1ea;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #4fa6e8;
+      color: #fff;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    button:hover { filter: brightness(1.08); }
+    #stage-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    body.headless #stage-wrap { padding: 0; }
+    canvas#stage {
+      width: 1920px;
+      height: 1080px;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #f2e6c7;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    body.headless canvas#stage {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    #hud {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      background: rgba(16, 18, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(8px);
+      display: flex;
+      gap: 14px;
+    }
+    #hud b { color: #7cc4fa; font-weight: 600; }
+    #controls {
+      height: 56px;
+      padding: 0 20px;
+      background: #171b24;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    #scrubber {
+      flex: 1;
+      accent-color: #4fa6e8;
+      cursor: pointer;
+    }
+    #time-readout {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      min-width: 135px;
+      text-align: right;
+    }
+    #cs-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 16, 0.86);
+      z-index: 40;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    #cs-modal.open { display: flex; }
+    .cs-card {
+      background: #1b202b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 16px;
+      max-width: 92vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    #cs-img {
+      max-width: 86vw;
+      max-height: 76vh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div id="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Puppet Studio 2D · Multi-Angle Sprite Engine</span>
+    </div>
+    <div class="toolbar-right">
+      <select id="scene-select"></select>
+      <button id="btn-cs" type="button">Contact Sheet QA</button>
+    </div>
+  </div>
+
+  <div id="stage-wrap">
+    <canvas id="stage" width="1920" height="1080"></canvas>
+    <div id="hud">
+      <span>Sudut: <b id="hud-view">-</b></span>
+      <span>Ekspresi: <b id="hud-expr">-</b></span>
+      <span>Skala: <b id="hud-scale">1.00×</b></span>
+      <span>Zoom Cam: <b id="hud-zoom">1.00×</b></span>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button id="btn-prev" type="button" title="Frame sebelumnya (←)">◀</button>
+    <button id="btn-play" class="primary" type="button">Pause</button>
+    <button id="btn-next" type="button" title="Frame berikutnya (→)">▶</button>
+    <input id="scrubber" type="range" min="1" max="360" value="1" />
+    <span id="time-readout">f001 / 0.00s</span>
+  </div>
+
+  <div id="cs-modal">
+    <div class="cs-card">
+      <div class="cs-head">
+        <strong>Contact Sheet QA</strong>
+        <div>
+          <a id="cs-download" download="contact_sheet.png"><button class="primary" type="button">Simpan PNG</button></a>
+          <button id="cs-close" type="button">Tutup</button>
+        </div>
+      </div>
+      <img id="cs-img" alt="Contact Sheet QA" />
+    </div>
+  </div>
+
+  <script type="module">
+    import { mountStudioPlayer } from "../engine/studio_player.js";
+    mountStudioPlayer({ baseUrl: "..", defaultFallbackScene: "scenes/shot02_run_zoom.json" });
+  </script>
+</body>
+</html>

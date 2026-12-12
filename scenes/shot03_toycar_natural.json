@@ -1,0 +1,589 @@
+{
+  "id": "shot03_toycar_natural",
+  "title": "Shot 03 — Mobil-Mobilan · Gerak Natural (Codex)",
+  "character": "characters/bluey/character.json",
+  "background": "backgrounds/living_room.jpg",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frameCount": 360,
+  "qaFrames": [
+    1,
+    19,
+    37,
+    55,
+    73,
+    91,
+    109,
+    127,
+    145,
+    163,
+    181,
+    193,
+    211,
+    229,
+    247,
+    265,
+    283,
+    301,
+    325,
+    355
+  ],
+  "sunBeams": [
+    {
+      "cx": 3.2,
+      "cz": 5.2,
+      "rx": 0.8,
+      "rz": 4.5,
+      "angleDeg": -38,
+      "alpha": 0.045
+    },
+    {
+      "cx": 4.8,
+      "cz": 4.6,
+      "rx": 0.6,
+      "rz": 4.2,
+      "angleDeg": -38,
+      "alpha": 0.045
+    }
+  ],
+  "path": {
+    "mode": "keyframes",
+    "interpolation": "smooth",
+    "keyframes": [
+      {
+        "t": 0,
+        "x": 820,
+        "y": 855,
+        "scale": 0.84,
+        "view": "right"
+      },
+      {
+        "t": 1.4,
+        "x": 820,
+        "y": 855,
+        "scale": 0.84,
+        "view": "right"
+      },
+      {
+        "t": 1.85,
+        "x": 850,
+        "y": 854,
+        "scale": 0.84,
+        "view": "right"
+      },
+      {
+        "t": 2.2,
+        "x": 960,
+        "y": 850,
+        "scale": 0.84,
+        "view": "right"
+      },
+      {
+        "t": 2.65,
+        "x": 1185,
+        "y": 845,
+        "scale": 0.84,
+        "view": "right"
+      },
+      {
+        "t": 3.65,
+        "x": 1185,
+        "y": 845,
+        "scale": 0.84,
+        "view": "right"
+      },
+      {
+        "t": 3.9,
+        "x": 1185,
+        "y": 845,
+        "scale": 0.84,
+        "view": "front"
+      },
+      {
+        "t": 4.15,
+        "x": 1185,
+        "y": 845,
+        "scale": 0.84,
+        "view": "left"
+      },
+      {
+        "t": 4.55,
+        "x": 1110,
+        "y": 828,
+        "scale": 0.83,
+        "view": "left"
+      },
+      {
+        "t": 5.1,
+        "x": 975,
+        "y": 804,
+        "scale": 0.81,
+        "view": "left"
+      },
+      {
+        "t": 5.65,
+        "x": 890,
+        "y": 793,
+        "scale": 0.8,
+        "view": "left"
+      },
+      {
+        "t": 5.85,
+        "x": 890,
+        "y": 793,
+        "scale": 0.8,
+        "view": "right"
+      },
+      {
+        "t": 6.05,
+        "x": 890,
+        "y": 793,
+        "scale": 0.8,
+        "view": "right"
+      },
+      {
+        "t": 6.35,
+        "x": 920,
+        "y": 638,
+        "scale": 0.73,
+        "view": "right"
+      },
+      {
+        "t": 6.57,
+        "x": 935,
+        "y": 548,
+        "scale": 0.69,
+        "view": "right"
+      },
+      {
+        "t": 6.8,
+        "x": 945,
+        "y": 560,
+        "scale": 0.68,
+        "view": "right"
+      },
+      {
+        "t": 7.1,
+        "x": 945,
+        "y": 560,
+        "scale": 0.68,
+        "view": "right"
+      },
+      {
+        "t": 8.9,
+        "x": 950,
+        "y": 560,
+        "scale": 0.68,
+        "view": "right"
+      },
+      {
+        "t": 10.2,
+        "x": 950,
+        "y": 560,
+        "scale": 0.68,
+        "view": "right"
+      },
+      {
+        "t": 12,
+        "x": 950,
+        "y": 560,
+        "scale": 0.68,
+        "view": "right"
+      }
+    ]
+  },
+  "camera": {
+    "mode": "push_in",
+    "zoomStart": 6.9,
+    "zoomEnd": 10.5,
+    "targetZoom": 1.58,
+    "trackStart": 6.9,
+    "trackEnd": 10.5,
+    "headOffsetX": 0,
+    "headOffsetY": 120,
+    "driftPx": 0,
+    "maxBlurPx": 0.6
+  },
+  "choreography": {
+    "preset": "toycar_natural",
+    "carId": "toy_car",
+    "strideWorld": 1.1,
+    "walks": [
+      [
+        1.55,
+        1.85,
+        2.58,
+        2.9
+      ],
+      [
+        4.12,
+        4.4,
+        5.45,
+        5.75
+      ]
+    ],
+    "crouches": [
+      [
+        0,
+        0,
+        1.28,
+        1.7
+      ],
+      [
+        2.58,
+        2.92,
+        3.25,
+        3.75
+      ],
+      [
+        7.0,
+        7.4,
+        9.25,
+        9.85
+      ]
+    ],
+    "anticipations": [
+      [
+        5.68,
+        5.98,
+        6.04,
+        6.2
+      ]
+    ],
+    "hops": [
+      [
+        6.06,
+        6.3,
+        6.58,
+        6.8
+      ]
+    ],
+    "landings": [
+      [
+        6.73,
+        6.86,
+        6.96,
+        7.16
+      ]
+    ],
+    "carries": [
+      [
+        3.03,
+        3.7,
+        7.16,
+        7.75
+      ],
+      [
+        9.12,
+        9.85,
+        12.0,
+        12.5
+      ]
+    ],
+    "grips": [
+      [
+        2.9,
+        3.1,
+        7.3,
+        7.7
+      ],
+      [
+        9.05,
+        9.45,
+        12,
+        12.5
+      ]
+    ],
+    "nearContacts": [],
+    "farContacts": [
+      [
+        0,
+        0,
+        0.95,
+        1.32
+      ],
+      [
+        7.25,
+        7.48,
+        8.15,
+        8.38
+      ],
+      [
+        8.65,
+        8.85,
+        9.08,
+        9.3
+      ]
+    ],
+    "lifts": [
+      [
+        10.05,
+        10.85,
+        11.75,
+        12.5
+      ]
+    ],
+    "headPhrases": [
+      {
+        "deg": 4,
+        "window": [
+          0.1,
+          0.4,
+          1.0,
+          1.4
+        ]
+      },
+      {
+        "deg": -3,
+        "window": [
+          1.35,
+          1.65,
+          2.2,
+          2.65
+        ]
+      },
+      {
+        "deg": 3,
+        "window": [
+          2.65,
+          2.9,
+          3.4,
+          3.8
+        ]
+      },
+      {
+        "deg": 4,
+        "window": [
+          7.3,
+          7.7,
+          8.4,
+          8.8
+        ]
+      },
+      {
+        "deg": -3,
+        "window": [
+          10.0,
+          10.5,
+          11.6,
+          12.2
+        ]
+      }
+    ]
+  },
+  "expressions": [
+    [
+      1,
+      "torso_smile"
+    ],
+    [
+      42,
+      "torso_grin_ee"
+    ],
+    [
+      69,
+      "torso_halfblink"
+    ],
+    [
+      71,
+      "torso_blink"
+    ],
+    [
+      74,
+      "torso_smile"
+    ],
+    [
+      106,
+      "torso_grin_ee"
+    ],
+    [
+      150,
+      "torso_smile"
+    ],
+    [
+      178,
+      "torso_grin_ee"
+    ],
+    [
+      210,
+      "torso_smile"
+    ],
+    [
+      245,
+      "torso_halfblink"
+    ],
+    [
+      247,
+      "torso_blink"
+    ],
+    [
+      250,
+      "torso_smile"
+    ],
+    [
+      298,
+      "torso_grin_ee"
+    ],
+    [
+      330,
+      "torso_smile"
+    ]
+  ],
+  "motionArcs": [],
+  "props": [
+    {
+      "id": "toy_car",
+      "kind": "toycar",
+      "sizeWorld": {
+        "w": 0.9,
+        "h": 0.5
+      },
+      "layer": "hold",
+      "interpolation": "smooth",
+      "track": [
+        {
+          "t": 0,
+          "x": 956,
+          "y": 855,
+          "scale": 0.84,
+          "rot": 0
+        },
+        {
+          "t": 0.25,
+          "x": 962,
+          "y": 855,
+          "scale": 0.84,
+          "rot": 0
+        },
+        {
+          "t": 0.65,
+          "x": 988,
+          "y": 855,
+          "scale": 0.84,
+          "rot": 0
+        },
+        {
+          "t": 1.05,
+          "x": 1038,
+          "y": 855,
+          "scale": 0.84,
+          "rot": 0
+        },
+        {
+          "t": 1.42,
+          "x": 1104,
+          "y": 853,
+          "scale": 0.84,
+          "rot": 0
+        },
+        {
+          "t": 1.85,
+          "x": 1190,
+          "y": 849,
+          "scale": 0.84,
+          "rot": 0
+        },
+        {
+          "t": 2.3,
+          "x": 1220,
+          "y": 846,
+          "scale": 0.84,
+          "rot": 0
+        },
+        {
+          "t": 2.85,
+          "x": 1220,
+          "y": 846,
+          "scale": 0.84,
+          "rot": 0
+        },
+        {
+          "t": 3.1,
+          "x": 1220,
+          "y": 846,
+          "scale": 0.84,
+          "rot": 0
+        },
+        {
+          "t": 3.75,
+          "x": 1080,
+          "y": 680,
+          "scale": 0.84,
+          "rot": 0
+        },
+        {
+          "t": 7.1,
+          "x": 1080,
+          "y": 560,
+          "scale": 0.68,
+          "rot": 0
+        },
+        {
+          "t": 7.75,
+          "x": 1052,
+          "y": 560,
+          "scale": 0.68,
+          "rot": 0
+        },
+        {
+          "t": 8.12,
+          "x": 1080,
+          "y": 560,
+          "scale": 0.68,
+          "rot": 0
+        },
+        {
+          "t": 8.45,
+          "x": 1110,
+          "y": 560,
+          "scale": 0.68,
+          "rot": 0
+        },
+        {
+          "t": 8.7,
+          "x": 1108,
+          "y": 560,
+          "scale": 0.68,
+          "rot": 0
+        },
+        {
+          "t": 8.95,
+          "x": 1075,
+          "y": 560,
+          "scale": 0.68,
+          "rot": 0
+        },
+        {
+          "t": 9.15,
+          "x": 1048,
+          "y": 560,
+          "scale": 0.68,
+          "rot": 0
+        },
+        {
+          "t": 9.8,
+          "x": 950,
+          "y": 466,
+          "scale": 0.68,
+          "rot": 0
+        },
+        {
+          "t": 12,
+          "x": 950,
+          "y": 466,
+          "scale": 0.68,
+          "rot": 0
+        }
+      ]
+    }
+  ],
+  "rendering": {
+    "supersample": 2,
+    "edgeSoftnessPx": 0.32,
+    "contrast": 0.88,
+    "saturation": 0.88,
+    "brightness": 1.05,
+    "meshSkinning": true
+  }
+}

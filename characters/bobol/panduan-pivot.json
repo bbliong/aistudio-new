@@ -1,0 +1,162 @@
+{
+  "canvas_px": [
+    333,
+    473
+  ],
+  "native_parts": {
+    "tail": {
+      "pivot_px": [
+        121,
+        20
+      ],
+      "pivot_source_px": [
+        121,
+        345
+      ],
+      "source_xy": [
+        0,
+        325
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "leg_far": {
+      "pivot_px": [
+        28,
+        18
+      ],
+      "pivot_source_px": [
+        225,
+        371
+      ],
+      "source_xy": [
+        197,
+        353
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "leg_near": {
+      "pivot_px": [
+        27,
+        11
+      ],
+      "pivot_source_px": [
+        163,
+        373
+      ],
+      "source_xy": [
+        136,
+        362
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "arm_far": {
+      "pivot_px": [
+        36,
+        11
+      ],
+      "pivot_source_px": [
+        272,
+        251
+      ],
+      "source_xy": [
+        261,
+        189
+      ],
+      "rotation_ccw_from_source_deg": -90
+    },
+    "torso_smile": {
+      "pivot_px": [
+        103,
+        351
+      ],
+      "pivot_source_px": [
+        190,
+        363
+      ],
+      "source_xy": [
+        87,
+        12
+      ],
+      "rotation_ccw_from_source_deg": 0
+    },
+    "arm_near_open": {
+      "pivot_px": [
+        17,
+        25
+      ],
+      "pivot_source_px": [
+        177,
+        278
+      ],
+      "source_xy": [
+        143,
+        261
+      ],
+      "rotation_ccw_from_source_deg": 90
+    }
+  },
+  "exact_parts": {
+    "tail": {
+      "file": "potongan-asli/tail.png",
+      "xy": [
+        0,
+        325
+      ],
+      "width": 143,
+      "height": 99
+    },
+    "leg_far": {
+      "file": "potongan-asli/leg_far.png",
+      "xy": [
+        197,
+        353
+      ],
+      "width": 69,
+      "height": 104
+    },
+    "leg_near": {
+      "file": "potongan-asli/leg_near.png",
+      "xy": [
+        136,
+        362
+      ],
+      "width": 66,
+      "height": 97
+    },
+    "arm_far": {
+      "file": "potongan-asli/arm_far.png",
+      "xy": [
+        261,
+        189
+      ],
+      "width": 72,
+      "height": 99
+    },
+    "torso_smile": {
+      "file": "potongan-asli/torso_smile.png",
+      "xy": [
+        87,
+        12
+      ],
+      "width": 224,
+      "height": 431
+    },
+    "arm_near_open": {
+      "file": "potongan-asli/arm_near_open.png",
+      "xy": [
+        143,
+        261
+      ],
+      "width": 60,
+      "height": 109
+    }
+  },
+  "draw_order_back_to_front": [
+    "tail",
+    "leg_far",
+    "leg_near",
+    "arm_far",
+    "torso_smile",
+    "arm_near_open"
+  ]
+}
