@@ -97,6 +97,129 @@ export const DEFAULT_MODULAR_LAYOUT = Object.freeze({
   },
 });
 
+export function buildSmoothArmStrip({
+  shX,
+  shZ,
+  armLen,
+  halfThick,
+  isNear,
+  M0,
+  M1,
+  M2,
+  sx,
+  sz,
+  slices = 28,
+}) {
+  const safeArmLen = Math.max(0.25, armLen || 0.9);
+  const xStart = isNear ? shX + 0.14 : shX - 0.14;
+  const xEnd = isNear ? xStart - safeArmLen : xStart + safeArmLen;
+  const xElbow = isNear ? shX - 0.50 * safeArmLen : shX + 0.50 * safeArmLen;
+  const xWrist = isNear ? shX - 0.78 * safeArmLen : shX + 0.78 * safeArmLen;
+
+  const pSh = matTransform(M0, xStart, shZ);
+  const pEl = matTransform(M0, xElbow, shZ);
+  const pWr = matTransform(M1, xWrist, shZ);
+  const pTip = matTransform(M2, xEnd, shZ);
+
+  const vElbow = Math.min(0.85, Math.max(0.15, Math.abs(xElbow - xStart) / safeArmLen));
+  const vWrist = Math.min(0.96, Math.max(vElbow + 0.05, Math.abs(xWrist - xStart) / safeArmLen));
+
+  const lerpPt = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+
+  let centers = [];
+  for (let i = 0; i <= slices; i++) {
+    const v = i / slices;
+    if (v <= vElbow) {
+      centers.push(lerpPt(pSh, pEl, v / vElbow));
+    } else if (v <= vWrist) {
+      centers.push(lerpPt(pEl, pWr, (v - vElbow) / (vWrist - vElbow)));
+    } else {
+      centers.push(lerpPt(pWr, pTip, (v - vWrist) / (1 - vWrist)));
+    }
+  }
+
+  const wristIdx = Math.min(slices - 1, Math.max(1, Math.round(vWrist * slices)));
+  for (let pass = 0; pass < 4; pass++) {
+    const next = centers.map((pt) => [pt[0], pt[1]]);
+    for (let i = 1; i < slices; i++) {
+      next[i][0] = 0.25 * centers[i - 1][0] + 0.5 * centers[i][0] + 0.25 * centers[i + 1][0];
+      next[i][1] = 0.25 * centers[i - 1][1] + 0.5 * centers[i][1] + 0.25 * centers[i + 1][1];
+    }
+    // Keep wrist aligned with held-prop anchor without creating a sharp elbow kink.
+    next[wristIdx][0] += (pWr[0] - next[wristIdx][0]) * 0.18;
+    next[wristIdx][1] += (pWr[1] - next[wristIdx][1]) * 0.18;
+    centers = next;
+  }
+
+  let tangents = centers.map((_, i) => {
+    const before = centers[Math.max(0, i - 2)];
+    const after = centers[Math.min(slices, i + 2)];
+    const dx = after[0] - before[0];
+    const dz = after[1] - before[1];
+    const len = Math.max(1e-6, Math.hypot(dx, dz));
+    return [dx / len, dz / len];
+  });
+  for (let pass = 0; pass < 2; pass++) {
+    const next = tangents.map((t) => [t[0], t[1]]);
+    for (let i = 1; i < slices; i++) {
+      const tx = 0.25 * tangents[i - 1][0] + 0.5 * tangents[i][0] + 0.25 * tangents[i + 1][0];
+      const tz = 0.25 * tangents[i - 1][1] + 0.5 * tangents[i][1] + 0.25 * tangents[i + 1][1];
+      const len = Math.max(1e-6, Math.hypot(tx, tz));
+      next[i] = [tx / len, tz / len];
+    }
+    tangents = next;
+  }
+
+  const halfW = halfThick * (0.5 * (sx + sz));
+  const normals = tangents.map(([tx, tz]) => [-tz, tx]);
+  const left = centers.map(([cx, cz], i) => [cx - normals[i][0] * halfW, cz - normals[i][1] * halfW]);
+  const right = centers.map(([cx, cz], i) => [cx + normals[i][0] * halfW, cz + normals[i][1] * halfW]);
+
+  // Anti-pinch guard: relax interior rail points where tight bends cause reversal.
+  const relaxRail = (rail, sideSign) => {
+    for (let iter = 0; iter < 24; iter++) {
+      let hasPinch = false;
+      const next = rail.map((p) => [p[0], p[1]]);
+      for (let i = 1; i < slices; i++) {
+        const dcx0 = centers[i][0] - centers[i - 1][0];
+        const dcz0 = centers[i][1] - centers[i - 1][1];
+        const dcx1 = centers[i + 1][0] - centers[i][0];
+        const dcz1 = centers[i + 1][1] - centers[i][1];
+        const drx0 = rail[i][0] - rail[i - 1][0];
+        const drz0 = rail[i][1] - rail[i - 1][1];
+        const drx1 = rail[i + 1][0] - rail[i][0];
+        const drz1 = rail[i + 1][1] - rail[i][1];
+        if (drx0 * dcx0 + drz0 * dcz0 < 0 || drx1 * dcx1 + drz1 * dcz1 < 0) {
+          hasPinch = true;
+          let sxPt = 0.5 * (rail[i - 1][0] + rail[i + 1][0]);
+          let szPt = 0.5 * (rail[i - 1][1] + rail[i + 1][1]);
+          const nx = normals[i][0];
+          const nz = normals[i][1];
+          const sideDist = (sxPt - centers[i][0]) * nx + (szPt - centers[i][1]) * nz;
+          const minSide = halfW * 0.12;
+          if (sideSign > 0 && sideDist < minSide) {
+            sxPt += (minSide - sideDist) * nx;
+            szPt += (minSide - sideDist) * nz;
+          } else if (sideSign < 0 && sideDist > -minSide) {
+            sxPt += (-minSide - sideDist) * nx;
+            szPt += (-minSide - sideDist) * nz;
+          }
+          next[i] = [sxPt, szPt];
+        }
+      }
+      for (let i = 1; i < slices; i++) {
+        rail[i][0] = next[i][0];
+        rail[i][1] = next[i][1];
+      }
+      if (!hasPinch) break;
+    }
+  };
+
+  relaxRail(left, -1);
+  relaxRail(right, 1);
+  return { centers, left, right };
+}
+
 /**
  * Resolves merged modular layout config from `charConfig.modularRig` + defaults.
  */
@@ -341,7 +464,12 @@ export function selectModularFaceSprites({
   const isFullBlink = activeBlink === "blink" || exprKey === "torso_blink";
   const isHalfBlink = !isFullBlink && (activeBlink === "halfblink" || exprKey === "torso_halfblink");
   const isDizzy = exprKey === "torso_dizzy" || mood === "dizzy";
-  const isSad = exprKey === "torso_worried" || mood === "worried" || mood === "sad";
+  const isCrying =
+    exprKey === "torso_sad" ||
+    exprKey === "torso_crying" ||
+    mood === "sad" ||
+    mood === "crying";
+  const isWorried = !isCrying && (exprKey === "torso_worried" || mood === "worried");
   const isSurprised = exprKey === "torso_surprised" || mood === "surprised";
   const isAngry = exprKey === "torso_angry" || mood === "angry";
   const isLaugh = exprKey === "torso_laugh" || mood === "laugh";
@@ -352,10 +480,10 @@ export function selectModularFaceSprites({
     : exprKey === "torso_talk" || exprKey === "torso_talk_mid" ||
       Boolean(faceState?.enabled && (faceState.speechOpen || 0) > 0.14);
 
-  // 1. Ears: sad/worried droop vs upright alert
-  const earSet = isSad ? "sad" : "upright";
-  const earLeftKey = isSad ? "ear_sad_left" : "ear_upright_left";
-  const earRightKey = isSad ? "ear_sad_right" : "ear_upright_right";
+  // 1. Ears: sad/crying droop vs upright alert (worried keeps ears upright)
+  const earSet = isCrying ? "sad" : "upright";
+  const earLeftKey = isCrying ? "ear_sad_left" : "ear_upright_left";
+  const earRightKey = isCrying ? "ear_sad_right" : "ear_upright_right";
 
   // 2. Eyes: real separated PNG + live pupil/lid support on `eyes_normal`
   let eyesKey = "eyes_normal";
@@ -379,7 +507,7 @@ export function selectModularFaceSprites({
     eyesKey = "eyes_eating_squint";
     useDynamicPupils = false;
     useDynamicLids = false;
-  } else if (isSad) {
+  } else if (isCrying) {
     eyesKey = "eyes_sad_crying";
     useDynamicPupils = false;
     useDynamicLids = false;
@@ -395,10 +523,11 @@ export function selectModularFaceSprites({
   // 3. Eyebrows: real separated PNG, dynamically lifted/tilted by `faceState.brows`
   let eyebrowsKey = "eyebrows_normal";
   if (isAngry) eyebrowsKey = "eyebrows_angry";
-  else if (isSad || isDizzy) eyebrowsKey = "eyebrows_sad";
+  else if (isCrying || isWorried || isDizzy) eyebrowsKey = "eyebrows_sad";
   else if (isLaugh || isHappy || isSurprised) eyebrowsKey = "eyebrows_happy";
 
-  // 4. Mouth: real separated PNG with smooth syllable switching during speech
+  // 4. Mouth: real separated PNG with smooth mood-aware syllable switching during speech
+  const isSeriousTalk = isWorried || isAngry || mood === "focused" || mood === "skeptical";
   let mouthKey = "mouth_smile";
   let mouthScaleY = 1.0;
 
@@ -407,7 +536,7 @@ export function selectModularFaceSprites({
   } else if (isEating) {
     mouthKey = "mouth_eating_chew";
     mouthScaleY = 0.92 + 0.14 * Math.abs(Math.sin(t * 9.0));
-  } else if (isSad) {
+  } else if (isCrying) {
     mouthKey = "mouth_sad_frown";
   } else if (isSurprised) {
     mouthKey = "mouth_surprised_o";
@@ -418,7 +547,15 @@ export function selectModularFaceSprites({
       faceState?.enabled
         ? (faceState.speechOpen || 0)
         : 0.5 * Math.abs(Math.sin(t * 10.5)) + 0.5 * Math.abs(Math.sin(t * 16.2 + 0.8));
-    if (open > 0.70) {
+    if (isSeriousTalk) {
+      if (open > 0.45) {
+        mouthKey = "mouth_surprised_o";
+        mouthScaleY = 0.68 + 0.26 * open;
+      } else {
+        mouthKey = "mouth_sad_frown";
+        mouthScaleY = 0.85;
+      }
+    } else if (open > 0.70) {
       mouthKey = "mouth_laugh_wide";
       mouthScaleY = 0.78 + 0.22 * open;
     } else if (open > 0.26) {
@@ -428,6 +565,9 @@ export function selectModularFaceSprites({
       mouthKey = "mouth_smile";
       mouthScaleY = 0.95;
     }
+  } else if (isWorried) {
+    mouthKey = "mouth_smile";
+    mouthScaleY = 0.78;
   } else if (exprKey === "torso_calm" && !isHappy) {
     mouthKey = "mouth_smile";
     mouthScaleY = 0.76;
@@ -439,15 +579,18 @@ export function selectModularFaceSprites({
   // 5. Blush & Expression FX
   let blushAlpha = 0;
   if (isLaugh) blushAlpha = 0.62;
-  else if (isHappy && !isSad && !isAngry) blushAlpha = 0.30;
+  else if (isHappy && !isCrying && !isWorried && !isAngry) blushAlpha = 0.30;
 
   let fxKey = null;
   if (isDizzy) fxKey = "fx_dizzy_stars";
   else if (isLaugh) fxKey = "fx_sparkles";
-  else if (isSad) fxKey = "fx_teardrop";
+  else if (isCrying) fxKey = "fx_teardrop";
 
   return {
     headBaseKey: "head_base_blank",
+    isSad: isCrying,
+    isWorried,
+    isTalking,
     earSet,
     earLeftKey,
     earRightKey,
@@ -469,9 +612,14 @@ export function selectModularFaceSprites({
 /** Select an illustrated complete head for packs with baked facial features. */
 export function selectModularHeadSprite(face) {
   if (face.eyesKey === "eyes_sleep") return "head_blink";
-  if (face.earSet === "sad") return "head_sad";
+  if (face.isSad || face.earSet === "sad") return "head_sad";
   if (face.eyebrowsKey === "eyebrows_angry") return "head_angry";
   if (face.eyesKey === "eyes_surprised") return "head_surprised";
-  if (face.eyesKey === "eyes_happy_laugh") return "head_laugh";
+  if (
+    face.eyesKey === "eyes_happy_laugh" ||
+    (face.isTalking && (face.mouthKey === "mouth_laugh_wide" || face.mouthKey === "mouth_happy_open"))
+  ) {
+    return "head_laugh";
+  }
   return "head_smile";
 }

@@ -478,10 +478,10 @@ function evaluateCustomAngles(t, pathState, choreoCfg = {}) {
   an_f = mix(an_f, 24.0, holdEnv);
   an_h = mix(an_h, -4.0, holdEnv);
 
-  // Desk writing support hand (softly steady near chest/desk edge)
-  an_u = mix(an_u, -58.0, writeEnv);
-  an_f = mix(an_f, -64.0, writeEnv);
-  an_h = mix(an_h, 6.0, writeEnv);
+  // Desk writing support hand (softly steady near hip/desk edge without pinching)
+  an_u = mix(an_u, -68.0, writeEnv);
+  an_f = mix(an_f, -36.0, writeEnv);
+  an_h = mix(an_h, 8.0, writeEnv);
 
   // Turned toward visitor while near hand stays extended back onto the desk notepad
   an_u = mix(an_u, -18.0, deskHoldEnv);

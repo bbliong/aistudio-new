@@ -11,21 +11,23 @@
 import { clamp01, mix, plateauC2, smootherstep } from "./math.js";
 
 export const BROW_MOOD_PRESETS = Object.freeze({
-  // 8-expression set matching the Bluey expression sprite sheet (zero lower-lid bar, crisp level/symmetric lids!)
-  neutral:   { nearLift:  0.00, farLift:  0.00, nearTilt:  0.00, farTilt:  0.00, arch:  0.00, upperLid: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Netral
-  happy:     { nearLift:  0.22, farLift:  0.20, nearTilt: -0.04, farTilt:  0.04, arch:  0.22, upperLid: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Senyum
-  focused:   { nearLift: -0.16, farLift: -0.14, nearTilt:  0.10, farTilt: -0.10, arch: -0.10, upperLid: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Alert/Focused (wide eyes!)
-  excited:   { nearLift:  0.48, farLift:  0.44, nearTilt: -0.06, farTilt:  0.06, arch:  0.34, upperLid: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Excited (wide eyes!)
-  curious:   { nearLift:  0.50, farLift: -0.06, nearTilt: -0.14, farTilt:  0.10, arch:  0.34, upperLid: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Curious (wide eyes!)
-  surprised: { nearLift:  0.66, farLift:  0.62, nearTilt: -0.08, farTilt:  0.08, arch:  0.44, upperLid: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 0.76, closedHappy: false }, // Kaget
-  warm:      { nearLift:  0.14, farLift:  0.14, nearTilt: -0.06, farTilt:  0.06, arch:  0.14, upperLid: 0.44, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Setengah terpejam
-  relaxed:   { nearLift:  0.12, farLift:  0.12, nearTilt: -0.05, farTilt:  0.05, arch:  0.12, upperLid: 0.46, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Setengah terpejam
-  skeptical: { nearLift:  0.34, farLift: -0.18, nearTilt: -0.08, farTilt:  0.12, arch:  0.18, upperLid: 0.46, lidTilt:  0.00, lidAsym: 0.08, pupilScale: 0.96, closedHappy: false }, // Curiga
-  cheeky:    { nearLift:  0.34, farLift: -0.10, nearTilt: -0.08, farTilt:  0.10, arch:  0.22, upperLid: 0.42, lidTilt:  0.00, lidAsym: 0.05, pupilScale: 1.00, closedHappy: false }, // Curiga/Playful
-  worried:   { nearLift:  0.36, farLift:  0.42, nearTilt: -0.22, farTilt:  0.22, arch:  0.20, upperLid: 0.28, lidTilt: -0.22, lidAsym: 0.00, pupilScale: 0.96, closedHappy: false }, // Sedih
-  sad:       { nearLift:  0.36, farLift:  0.42, nearTilt: -0.22, farTilt:  0.22, arch:  0.20, upperLid: 0.30, lidTilt: -0.24, lidAsym: 0.00, pupilScale: 0.96, closedHappy: false }, // Sedih
-  angry:     { nearLift: -0.24, farLift: -0.24, nearTilt:  0.26, farTilt: -0.26, arch: -0.24, upperLid: 0.34, lidTilt:  0.24, lidAsym: 0.00, pupilScale: 0.94, closedHappy: false }, // Marah
-  laugh:     { nearLift:  0.36, farLift:  0.34, nearTilt: -0.06, farTilt:  0.06, arch:  0.30, upperLid: 1.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: true  }, // Tertawa
+  // 8+ expression set matching Bluey micro-expressions (curved lower-lid cheek squint + asymmetric brows)
+  neutral:   { nearLift:  0.00, farLift:  0.00, nearTilt:  0.00, farTilt:  0.00, arch:  0.00, upperLid: 0.00, lowerLid: 0.00, lowerAsym: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Netral
+  happy:     { nearLift:  0.22, farLift:  0.20, nearTilt: -0.04, farTilt:  0.04, arch:  0.22, upperLid: 0.00, lowerLid: 0.16, lowerAsym: 0.08, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Senyum
+  shy:       { nearLift:  0.28, farLift:  0.08, nearTilt: -0.10, farTilt:  0.10, arch:  0.24, upperLid: 0.00, lowerLid: 0.34, lowerAsym: 0.24, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Tersipu (Bingo style)
+  smug:      { nearLift:  0.36, farLift: -0.14, nearTilt: -0.10, farTilt:  0.14, arch:  0.20, upperLid: 0.22, lowerLid: 0.30, lowerAsym: 0.22, lidTilt:  0.00, lidAsym: 0.06, pupilScale: 0.98, closedHappy: false }, // Jail/Smug
+  focused:   { nearLift: -0.16, farLift: -0.14, nearTilt:  0.10, farTilt: -0.10, arch: -0.10, upperLid: 0.00, lowerLid: 0.00, lowerAsym: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Alert/Focused (wide eyes!)
+  excited:   { nearLift:  0.48, farLift:  0.44, nearTilt: -0.06, farTilt:  0.06, arch:  0.34, upperLid: 0.00, lowerLid: 0.00, lowerAsym: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Excited (wide eyes!)
+  curious:   { nearLift:  0.50, farLift: -0.06, nearTilt: -0.14, farTilt:  0.10, arch:  0.34, upperLid: 0.00, lowerLid: 0.00, lowerAsym: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Curious (wide eyes!)
+  surprised: { nearLift:  0.66, farLift:  0.62, nearTilt: -0.08, farTilt:  0.08, arch:  0.44, upperLid: 0.00, lowerLid: 0.00, lowerAsym: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 0.76, closedHappy: false }, // Kaget
+  warm:      { nearLift:  0.14, farLift:  0.14, nearTilt: -0.06, farTilt:  0.06, arch:  0.14, upperLid: 0.44, lowerLid: 0.00, lowerAsym: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Setengah terpejam
+  relaxed:   { nearLift:  0.12, farLift:  0.12, nearTilt: -0.05, farTilt:  0.05, arch:  0.12, upperLid: 0.46, lowerLid: 0.00, lowerAsym: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: false }, // Setengah terpejam
+  skeptical: { nearLift:  0.34, farLift: -0.18, nearTilt: -0.08, farTilt:  0.12, arch:  0.18, upperLid: 0.46, lowerLid: 0.00, lowerAsym: 0.00, lidTilt:  0.00, lidAsym: 0.08, pupilScale: 0.96, closedHappy: false }, // Curiga
+  cheeky:    { nearLift:  0.34, farLift: -0.10, nearTilt: -0.08, farTilt:  0.10, arch:  0.22, upperLid: 0.12, lowerLid: 0.28, lowerAsym: 0.22, lidTilt:  0.00, lidAsym: 0.05, pupilScale: 1.00, closedHappy: false }, // Curiga/Playful
+  worried:   { nearLift:  0.36, farLift:  0.42, nearTilt: -0.22, farTilt:  0.22, arch:  0.20, upperLid: 0.28, lowerLid: 0.00, lowerAsym: 0.00, lidTilt: -0.22, lidAsym: 0.00, pupilScale: 0.96, closedHappy: false }, // Sedih
+  sad:       { nearLift:  0.36, farLift:  0.42, nearTilt: -0.22, farTilt:  0.22, arch:  0.20, upperLid: 0.30, lowerLid: 0.00, lowerAsym: 0.00, lidTilt: -0.24, lidAsym: 0.00, pupilScale: 0.96, closedHappy: false }, // Sedih
+  angry:     { nearLift: -0.24, farLift: -0.24, nearTilt:  0.26, farTilt: -0.26, arch: -0.24, upperLid: 0.34, lowerLid: 0.00, lowerAsym: 0.00, lidTilt:  0.24, lidAsym: 0.00, pupilScale: 0.94, closedHappy: false }, // Marah
+  laugh:     { nearLift:  0.36, farLift:  0.34, nearTilt: -0.06, farTilt:  0.06, arch:  0.30, upperLid: 1.00, lowerLid: 0.00, lowerAsym: 0.00, lidTilt:  0.00, lidAsym: 0.00, pupilScale: 1.00, closedHappy: true  }, // Tertawa
 });
 
 function clamp(v, lo, hi) {
@@ -406,6 +408,8 @@ function resolveBrowValues(kf) {
     farTilt: kf?.farTilt ?? preset.farTilt,
     arch: kf?.arch ?? preset.arch,
     upperLid: kf?.upperLid ?? preset.upperLid ?? 0,
+    lowerLid: kf?.lowerLid ?? preset.lowerLid ?? 0,
+    lowerAsym: kf?.lowerAsym ?? preset.lowerAsym ?? 0,
     lidTilt: kf?.lidTilt ?? preset.lidTilt ?? 0,
     lidAsym: kf?.lidAsym ?? preset.lidAsym ?? 0,
     pupilScale: kf?.pupilScale ?? preset.pupilScale ?? 1.0,
@@ -447,6 +451,8 @@ function sampleBrowTrack(t, browKeys) {
     farTilt: mix(prevVal.farTilt, currVal.farTilt, blend),
     arch: mix(prevVal.arch, currVal.arch, blend),
     upperLid: mix(prevVal.upperLid, currVal.upperLid, blend),
+    lowerLid: mix(prevVal.lowerLid, currVal.lowerLid, blend),
+    lowerAsym: mix(prevVal.lowerAsym, currVal.lowerAsym, blend),
     lidTilt: mix(prevVal.lidTilt, currVal.lidTilt, blend),
     lidAsym: mix(prevVal.lidAsym, currVal.lidAsym, blend),
     pupilScale: mix(prevVal.pupilScale, currVal.pupilScale, blend),
@@ -557,12 +563,13 @@ export function evaluateFacePerformance(
     arch: clamp(browBase.arch + 0.16 * speech.accent + (exprKey === "torso_laugh" ? 0.20 : 0), -0.50, 0.85),
   };
 
-  // Clean 8-expression eyelids (ZERO lower-lid bar, NEVER adds sleepy lids to wide-open moods!)
+  // Micro-expression eyelids: upper lids + curved Duchenne lower cheek squints
   const closedHappy = Boolean(browBase.closedHappy || exprKey === "torso_laugh");
   const baseUpper = closedHappy ? 1.0 : (browBase.upperLid ?? 0);
   const lids = {
     upper: clamp(baseUpper, 0, 1.0),
-    lower: 0,
+    lower: clamp(closedHappy ? 0 : (browBase.lowerLid ?? 0), 0, 0.55),
+    lowerAsym: clamp(browBase.lowerAsym ?? 0, -0.35, 0.35),
     tilt: clamp(browBase.lidTilt ?? 0, -0.32, 0.32),
     asym: clamp(browBase.lidAsym ?? 0, -0.15, 0.15),
     pupilScale: clamp(browBase.pupilScale ?? 1.0, 0.68, 1.05),

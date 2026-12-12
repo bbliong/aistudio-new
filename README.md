@@ -232,3 +232,78 @@ Ini adalah workaround lingkungan yang telah diuji. ws bukan dependensi langsung
 yang dideklarasikan proyek, sehingga ketersediaannya perlu diperiksa pada mesin
 lain. Output QA adalah artefak lokal. Untuk membuat MP4, gunakan jalur render
 yang sama dengan FFmpeg tersedia dan hilangkan --qa-only.
+
+---
+
+## Pembaruan Terbaru — Smooth Arm Skinning, Micro-Expression Bluey & 9 Karakter Full-Rig Modular
+
+Pembaruan lanjutan pada cabang `main` menyempurnakan kualitas deformasi lengan, memisahkan ekspresi sedih vs khawatir, menghadirkan sistem micro-expression ala **Bluey/Bingo**, serta membuka **9 karakter full-rig modular** yang siap dipakai lintas scene.
+
+### 1. Perbaikan Lengan Anti-Pinch & Sambungan Bahu Natural
+- **Smooth Arm Strip (`buildSmoothArmStrip` di `engine/modular_rig.js`)**: merapikan centerline rantai bahu–siku–pergelangan lewat 4 pass curve smoothing (dengan endpoint tetap), 2 pass tangent smoothing, dan 24 iterasi anti-pinch inner-rail guard agar lekukan siku tidak tampak patah atau terjepit tajam.
+- **Perbaikan Fade Bahu (`engine/modular_actor.js`)**: membatasi alpha-fade di `drawVerticalArmAlongChain()` khusus saat `uMin > 0` (bagian forearm overlap di depan torso), sehingga pangkal bahu penuh (`uMin === 0`) tidak lagi terlihat transparan atau terputus.
+- **Pelunakan Pose Menulis (`engine/rig.js`)**: sudut pose `writeEnv` pada siku dan pergelangan tangan dihaluskan agar lengan tampak alami saat memegang pena atau properti meja.
+
+### 2. Pemisahan `worried` vs `sad`/`crying` & Mulut Bicara Berbasis Mood
+- **`worried` Tidak Memicu Air Mata (`engine/modular_rig.js`)**: `torso_worried` dan mood `worried` kini memakai mata normal (`eyes_normal`) dengan pupil hidup, telinga tegak, dan alis khawatir (`eyebrows_sad`) tanpa `fx_teardrop`. `eyes_sad_crying`, telinga turun, dan air mata hanya aktif pada `torso_sad` / `torso_crying` atau mood `sad` / `crying`.
+- **Artikulasi Mulut Bicara Sesuai Mood**: mood serius (`worried`, `angry`, `focused`, `skeptical`) secara otomatis menggunakan artikulasi mulut serius (`mouth_surprised_o` / `mouth_sad_frown`) saat berbicara, sementara dialog ceria tetap memakai mulut bicara ceria atau `head_laugh` pada kepala komposit.
+
+### 3. Sistem Micro-Expression ala Bluey/Bingo (`engine/acting.js`, `engine/modular_actor.js`)
+- **Preset Mood Baru & Kelopak Bawah Melengkung**: `BROW_MOOD_PRESETS` kini mendukung `shy` dan `smug` serta penyempurnaan `cheeky` dan `happy` dengan kelopak bawah melengkung asimetris (`lowerLid`, `lowerAsym`) dan sedikit dorongan pupil ke atas (*Duchenne cheek squint*).
+- **Alis Kiri–Kanan Independen**: `drawModularHead()` memecah render alis menjadi setengah kiri dan kanan yang terpisah (`nearLift`/`farLift`, `nearTilt`/`farTilt`) untuk ekspresi asimetris seperti curiga, jail, atau tersipu.
+- **Overlay Mata Dinamis untuk Kepala Komposit (`dynamicComposite`)**: karakter ber-sprite kepala komposit tetap mendapat pelacakan pupil hidup (`gaze`), catchlight, kedipan, kelopak atas/bawah melengkung, serta dukungan warna sklera heterokromia (`scleraTop` / `scleraBot`).
+
+### 4. Daftar 9 Karakter Full-Rig Modular Siap Pakai
+
+| ID Karakter | Path Konfigurasi | Tipe Kepala / Mata | Catatan |
+| --- | --- | --- | --- |
+| `bambang` | `characters/bambang/character-full.json` | Layered separated face | Kucing kuning full-rig modular (mata, alis, mulut, kumis terpisah) |
+| `belang` | `characters/belang/character-full.json` | Layered separated face | Kucing putih-hitam full-rig modular |
+| `bobol` (Oren) | `characters/bobol/character-full.json` | Layered separated face | Kucing oranye kecil full-rig modular |
+| `cupi` | `characters/cupi/character-full.json` | Composite + `dynamicComposite` | Mata dinamis & kelopak melengkung dengan heterokromia biru/krem |
+| `ido` | `characters/ido/character-full.json` | Composite + `dynamicComposite` | Kucing cokelat-belang dengan overlay mata & alis dinamis |
+| `ireng` | `characters/ireng/character-full.json` | Composite + `dynamicComposite` | Kucing hitam dengan overlay mata & alis dinamis |
+| `poncat` | `characters/poncat/character-full.json` | Composite + `dynamicComposite` | Kucing dengan overlay mata & alis dinamis |
+| `pontu` | `characters/pontu/character-full.json` | Composite + `dynamicComposite` | Kucing abu-abu putih dengan overlay mata & alis dinamis |
+| `popo` | `characters/popo/character-full.json` | Composite + `dynamicComposite` | Kucing dengan overlay mata & alis dinamis |
+
+---
+
+## Panduan Prompt AI: Transkrip → Storyboard → Scene JSON
+
+Aturan wajib lengkap untuk semua agen AI (Codex, Claude, Gemini, Cursor) berada di **Bagian 4 `AGENTS.md`** (*Transcript-to-Storyboard & Scene Authoring Rules*). Secara ringkas, alur yang diikuti AI adalah:
+
+1. **Urai Transkrip ke Beat Dialog Bernomor** (`speaker`, `actorId`, `text`, estimasi `start`/`end` ~11–14 karakter/detik + jeda reaksi `0.35–0.65` detik).
+2. **Susun Tabel Storyboard Terlebih Dahulu** sebelum menulis JSON (`Cut ID`, timecode, background, framing kamera, cast & `depth`, blocking, trigger gerak, micro-expression + gaze, properti/cuaca).
+3. **Gunakan `characters/<nama>/character-full.json`** dari tabel 9 karakter modular di atas dan aktifkan `acting` + `transcript[]` agar sinkronisasi mulut, lirikan (`eyeLeadSec`), alis asimetris, dan micro-expression berjalan otomatis.
+4. **Bedakan `worried` vs `sad`** — pakai `worried` untuk khawatir/bingung (tanpa air mata), dan `sad`/`crying` hanya jika adegan memang menangis.
+5. **Verifikasi Kontinuitas Visual** — arah hadap 180°, pivot berputar (`0.18–0.24s`), `occlusionMasks` untuk aktor `"depth": "mid"`, dan `qaFrames` di setiap puncak adegan.
+
+**Contoh Prompt Siap Pakai untuk Meminta AI Membuat Scene dari Transkrip:**
+
+```text
+Ikuti AGENTS.md (terutama Bagian 4: Transcript-to-Storyboard & Scene Authoring Rules).
+Buatkan storyboard table dan file scene baru `scenes/ep02_shot01_judul.json` dari transkrip berikut:
+
+Pemeran:
+- `cupi` -> `characters/cupi/character-full.json`
+- `bambang` -> `characters/bambang/character-full.json`
+- `bobol` (Oren) -> `characters/bobol/character-full.json`
+
+Transkrip & nuansa adegan:
+1. [0.4 - 3.2s] Bambang (warm, curiga halus -> cheerful): "..."
+2. [3.7 - 6.8s] Cupi (shy -> happy): "..."
+3. [7.3 - 10.2s] Oren (worried, bukan menangis): "..."
+
+Ketentuan wajib:
+- Tulis tabel storyboard per cut (lokasi, kamera, blocking, triggers, gaze, brows mood) lebih dulu.
+- Sinkronkan `transcript[]` (`cutId`, `actorId`, `start`, `end`) dengan `cuts[]` dan `actors[]`.
+- Gunakan micro-expression (`shy`, `smug`, `cheeky`, `happy`, `worried`, `curious`, dll.) dan staggered triggers.
+- Isi `qaFrames` mewakili tiap cut & beat ekspresi kunci, lalu jalankan `npm test`, `npm run lint`, dan `npm run build`.
+```
+
+### Ringkasan Verifikasi Terbaru
+- `npm test`: **28/28 unit test lulus** (mencakup `buildSmoothArmStrip`, pemisahan `worried` vs `sad`, validasi 6 karakter baru `character-full.json`, serta preset micro-expression & artikulasi mulut serius).
+- `npm run lint` (`tsc --noEmit`) & `npm run build`: **0 error**.
+- Visual QA Chrome (`out/shot05_full_rig/frames/f0105.png`, `f0195.png`, `f0445.png` dan render verifikasi 6 karakter baru `cupi`, `ido`, `ireng`, `poncat`, `pontu`, `popo`): sambungan bahu, lengkung siku, heterokromia Cupi, alis independen, dan kelopak bawah melengkung terverifikasi rapi.
+

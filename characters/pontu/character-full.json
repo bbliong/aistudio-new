@@ -1,0 +1,226 @@
+{
+  "id": "pontu_full",
+  "name": "Pontu Full Rig",
+  "rigMode": "modular_full",
+  "proportions": {
+    "floor_z": 1.85,
+    "envelope_w": 1.96,
+    "envelope_h": 3.06,
+    "ppu_torso": 116,
+    "ppu_leg": 255,
+    "ppu_arm": 265,
+    "ppu_tail": 225,
+    "leg_w_world": 0.49,
+    "leg_h_world": 0.9,
+    "arm_len_world": 0.9,
+    "arm_h_world": 0.3,
+    "tail_len_world": 0.92,
+    "tail_h_world": 1.38,
+    "arm_height_scale": 1,
+    "torso_offset_z": 0.46,
+    "leg_offset_z": -0.03,
+    "leg_near_cx": -0.22,
+    "leg_far_cx": 0.23,
+    "leg_near_cx_card": -0.21,
+    "leg_far_cx_card": 0.21,
+    "sh_near_x": -0.31,
+    "sh_near_x_card": -0.32,
+    "sh_near_z_offset": 0.9,
+    "sh_far_x": 0.31,
+    "sh_far_x_card": 0.34,
+    "sh_far_z_offset": 0.9,
+    "tail_root_x": -0.36,
+    "tail_root_x_card": -0.3,
+    "tail_root_x_back": 0.04,
+    "tail_root_z_offset": 0.28,
+    "tail_root_z_offset_back": 0.2,
+    "head_pivot_z_offset": 1.15,
+    "head_motion_scale": 0.45
+  },
+  "modularRig": {
+    "torso": {
+      "widthWorld": 1.46,
+      "heightWorld": 1.66,
+      "offsetX": 0,
+      "offsetZ": 0,
+      "sideWidthWorld": 1.4,
+      "sideHeightWorld": 1.61,
+      "collarWidthWorld": 1.08,
+      "collarHeightWorld": 0.56,
+      "collarOffsetX": 0.03,
+      "collarOffsetZ": 1.06
+    },
+    "head": {
+      "composite": true,
+      "widthWorld": 2.04,
+      "heightWorld": 1.96,
+      "offsetX": 0.02,
+      "centerZFromTorso0": 1.94,
+      "eyes": {
+        "dynamicComposite": true,
+        "pupilColor": "#1b1613",
+        "scleraTop": "#fef6df",
+        "scleraBot": "#f5e7c2",
+        "lidColor": "#fff5ec",
+        "lidLine": "#9c8c7e",
+        "nearOval": {
+          "u": 0.443,
+          "v": 0.556,
+          "ru": 0.122,
+          "rv": 0.16,
+          "tilt": -0.06,
+          "pupilRu": 0.035,
+          "pupilRv": 0.061,
+          "travelU": 0.036,
+          "travelV": 0.04
+        },
+        "farOval": {
+          "u": 0.66,
+          "v": 0.495,
+          "ru": 0.078,
+          "rv": 0.116,
+          "tilt": -0.06,
+          "pupilRu": 0.028,
+          "pupilRv": 0.05,
+          "travelU": 0.024,
+          "travelV": 0.03
+        }
+      }
+    },
+    "tail": {
+      "widthWorld": 1.18,
+      "heightWorld": 1.18,
+      "pivotU": 0.86,
+      "pivotV": 0.86
+    },
+    "pawColor": "#fbf4ec",
+    "pawOutline": "#ad9c8d"
+  },
+  "sprites": {
+    "torso_smile": {
+      "file": "full-rig/10_semua_potongan_master/11_badan_depan_silinder.png",
+      "width": 654,
+      "height": 862
+    },
+    "torso_body": {
+      "file": "full-rig/10_semua_potongan_master/11_badan_depan_silinder.png",
+      "width": 654,
+      "height": 862
+    },
+    "torso_side": {
+      "file": "full-rig/10_semua_potongan_master/12_badan_samping_jalan.png",
+      "width": 638,
+      "height": 877
+    },
+    "head_smile": {
+      "file": "full-rig/10_semua_potongan_master/02_kepala_senyum.png",
+      "width": 689,
+      "height": 664
+    },
+    "head_laugh": {
+      "file": "full-rig/10_semua_potongan_master/03_kepala_tertawa.png",
+      "width": 703,
+      "height": 671
+    },
+    "head_surprised": {
+      "file": "full-rig/10_semua_potongan_master/04_kepala_kaget.png",
+      "width": 703,
+      "height": 666
+    },
+    "head_sad": {
+      "file": "full-rig/10_semua_potongan_master/05_kepala_sedih.png",
+      "width": 765,
+      "height": 566
+    },
+    "head_angry": {
+      "file": "full-rig/10_semua_potongan_master/06_kepala_marah.png",
+      "width": 690,
+      "height": 656
+    },
+    "head_blink": {
+      "file": "full-rig/10_semua_potongan_master/07_kepala_mengantuk.png",
+      "width": 686,
+      "height": 654
+    },
+    "arm_near_open": {
+      "file": "full-rig/10_semua_potongan_master/15_tangan_kiri_lurus.png",
+      "width": 200,
+      "height": 466
+    },
+    "arm_down_1": {
+      "file": "full-rig/10_semua_potongan_master/15_tangan_kiri_lurus.png",
+      "width": 200,
+      "height": 466
+    },
+    "arm_down_2": {
+      "file": "full-rig/10_semua_potongan_master/16_tangan_kanan_lurus.png",
+      "width": 199,
+      "height": 469
+    },
+    "arm_wave": {
+      "file": "full-rig/10_semua_potongan_master/17_tangan_melambai_atas.png",
+      "width": 396,
+      "height": 399
+    },
+    "leg_near": {
+      "file": "full-rig/10_semua_potongan_master/22_kaki_kiri_berdiri.png",
+      "width": 264,
+      "height": 457
+    },
+    "leg_far": {
+      "file": "full-rig/10_semua_potongan_master/23_kaki_kanan_berdiri.png",
+      "width": 260,
+      "height": 440
+    },
+    "leg_stand_1": {
+      "file": "full-rig/10_semua_potongan_master/22_kaki_kiri_berdiri.png",
+      "width": 264,
+      "height": 457
+    },
+    "leg_stand_2": {
+      "file": "full-rig/10_semua_potongan_master/23_kaki_kanan_berdiri.png",
+      "width": 260,
+      "height": 440
+    },
+    "leg_bent_jump": {
+      "file": "full-rig/10_semua_potongan_master/26_kaki_menekuk_lompat.png",
+      "width": 401,
+      "height": 371
+    },
+    "leg_sit_curled": {
+      "file": "full-rig/10_semua_potongan_master/28_kaki_duduk.png",
+      "width": 453,
+      "height": 289
+    },
+    "leg_crouch": {
+      "file": "full-rig/10_semua_potongan_master/27_kaki_terlipat_tiduran.png",
+      "width": 381,
+      "height": 335
+    },
+    "tail": {
+      "file": "full-rig/10_semua_potongan_master/29_ekor_tegak.png",
+      "width": 715,
+      "height": 644
+    },
+    "tail_up_1": {
+      "file": "full-rig/10_semua_potongan_master/29_ekor_tegak.png",
+      "width": 715,
+      "height": 644
+    },
+    "tail_up_2": {
+      "file": "full-rig/10_semua_potongan_master/30_ekor_bergoyang.png",
+      "width": 661,
+      "height": 663
+    },
+    "tail_fluffy_curl": {
+      "file": "full-rig/10_semua_potongan_master/31_ekor_melingkar.png",
+      "width": 732,
+      "height": 625
+    },
+    "tail_droop": {
+      "file": "full-rig/10_semua_potongan_master/32_ekor_menjuntai.png",
+      "width": 644,
+      "height": 722
+    }
+  }
+}

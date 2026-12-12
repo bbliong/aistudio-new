@@ -152,7 +152,43 @@ Keep every JS file **small, single-responsibility, and acyclic**. Pure math/eval
 
 ---
 
-## 4. Multi-Agent Team Coordination Rules (Kanban + GitHub)
+## 4. Transcript-to-Storyboard & Scene Authoring Rules (MANDATORY)
+
+Whenever the user provides a dialogue **transcript** (with or without an existing storyboard brief) and asks an AI agent to generate or update a storyline and `scenes/<project>_shotXX.json`, follow this exact pipeline so the animation, timing, acting, and camera match the storyboard:
+
+1. **Parse the Transcript Into Numbered Dialogue Beats**:
+   - Break the transcript into ordered beats with `speaker`, `actorId`, Indonesian `text`, emotional subtext, and explicit `start` / `end` timecodes (estimate ~11–14 Indonesian characters/second, plus `0.35–0.65s` reaction/breath pauses between turns).
+   - Keep every `transcript[]` item (`id`, `cutId`, `actorId`, `speaker`, `voiceName`, `voiceStyle`, `start`, `end`, `text`) strictly synchronized with `cuts[].id` and `actors[].id` so `engine/acting.js` (`evaluateFacePerformance`) opens mouths cleanly during active speech and closes them during pauses.
+
+2. **Build a Storyboard Beat Sheet Before Writing Scene JSON**:
+   - Map every transcript beat into a clear storyboard table before authoring keyframes:
+     `| Cut ID | Timecode (s) | Location / Background | Camera Framing (zoom + focus) | Cast & Depth (mid/front) | Blocking / Path Keyframes | Choreography & Triggers | Micro-Expression (brows + gaze) | Props / Weather |`
+   - Maintain visual story continuity across cuts:
+     - Respect 180-degree screen direction (`view: "left"` ↔ `"right"`) across cut boundaries.
+     - Place `left` ↔ `right` turnarounds on planted pivot beats (`0.18–0.24s`), never mid-sprint.
+     - Define `occlusionMasks` matching foreground doorways, desks, or furniture wherever actors use `"depth": "mid"`.
+     - Ensure every cut physically advances the narrative beat (establishing entrance → dialogue/reaction → physical payoff/prop beat → closing beat).
+
+3. **Select Modular Full-Rig Character Packs**:
+   - Always assign `"character": "characters/<name>/character-full.json"` for the **9 ready modular full-rig characters**:
+     - Separated-face layered full-rigs: `bambang`, `belang`, `bobol` (Oren).
+     - Composite + `dynamicComposite` live-eye full-rigs: `cupi` (heterochromia), `ido`, `ireng`, `poncat`, `pontu`, `popo`.
+   - Reserve legacy `character.json` only for packs without a `character-full.json` (e.g., `bluey`). Never invent uncalibrated paths or procedural vector characters.
+
+4. **Direct Bluey-Style Micro-Expressions & Staggered Body Acting**:
+   - Enable `"acting": { "enabled": true, "eyeLeadSec": 0.10, ... }` on every speaking/reacting actor.
+   - Drive `acting.gaze` toward `{ "target": "actor:<otherId>" }` during conversation/listening and `{ "point": [x, y] }` or `{ "dir": [dx, dy] }` for props/offscreen beats.
+   - Choose `acting.brows` moods strictly from `BROW_MOOD_PRESETS` (`neutral`, `happy`, `shy`, `smug`, `cheeky`, `focused`, `excited`, `curious`, `surprised`, `warm`, `relaxed`, `skeptical`, `worried`, `sad`, `angry`, `laugh`):
+     - **Important**: Use `worried` (with `torso_worried`) for concern, confusion, or hesitation — it preserves upright ears, live gaze eyes, and zero teardrops. Use `sad` / `torso_sad` / `torso_crying` **ONLY** when the storyboard explicitly calls for crying or tears.
+     - Use `shy`, `smug`, `cheeky`, and `happy` for Bluey/Bingo-style curved lower-lid cheek squints and asymmetric eyebrows on playful, bashful, or warm beats.
+   - Layer staggered `acting.triggers` (`alert_look`, `lean_in`, `point_gesture`, `nod_ack`, `write_stroke`, `turn_greet`, `offer_present`, `hop_settle`, `warm_laugh`) on dialogue accents and listener reactions, respecting held props (`writes`, `carries`, `cradles`, `deskHoldTurn`).
+
+5. **Storyboard-Matched `qaFrames` & Verification**:
+   - Set `qaFrames` to cover at least one representative frame per cut plus peak emotion, turnaround, prop-contact, and dialogue moments, then inspect via Contact Sheet.
+
+---
+
+## 5. Multi-Agent Team Coordination Rules (Kanban + GitHub)
 
 When working in parallel with other AI animators (see `WORKFLOW_TEAM.md`):
 - **Shot Animators** edit **ONLY** their assigned `scenes/<project>_shotXX.json`.
@@ -161,7 +197,7 @@ When working in parallel with other AI animators (see `WORKFLOW_TEAM.md`):
 
 ---
 
-## 5. Mandatory Verification Checklist Before Finishing Any Task
+## 6. Mandatory Verification Checklist Before Finishing Any Task
 
 Every AI agent MUST run and pass all checks after the final edit:
 1. `npm test` — All `node --test test/engine.test.mjs` suites pass (0 failures). Add tests for every new pure function, scene, or registered accessory.

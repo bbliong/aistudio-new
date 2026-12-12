@@ -5,6 +5,7 @@
  */
 import { matTransform, smoothstep } from "./math.js";
 import {
+  buildSmoothArmStrip,
   detectModularActivity,
   getModularHeadMetrics,
   resolveModularLayout,
@@ -62,60 +63,36 @@ function drawTexturedTriangle(ctx, img, src, dst) {
   ctx.restore();
 }
 
-function sampleArmBoneChain(x, z, uNorm, M0, a0, M1, a1, M2, a2) {
-  const w12 = smoothstep(0.30, 0.66, uNorm);
-  const w23 = smoothstep(0.60, 0.96, uNorm);
-  const w0 = 1 - w12;
-  const w1 = w12 - w23;
-  const w2 = w23;
-  const p0 = matTransform(M0, x, z);
-  const p1 = matTransform(M1, x, z);
-  const p2 = matTransform(M2, x, z);
-  return {
-    cx: w0 * p0[0] + w1 * p1[0] + w2 * p2[0],
-    cz: w0 * p0[1] + w1 * p1[1] + w2 * p2[1],
-    ang: w0 * a0 + w1 * a1 + w2 * a2,
-  };
-}
-
 /**
  * Skins a vertical arm sprite (`v = 0` shoulder top -> `v = 1` paw bottom) cleanly
  * along a 3-bone horizontal FK arm chain (`M_an_u/f/h` or `M_af_u/f/h`) so elbows
- * bend organically and paws land directly on the hand bone (`writing_pen` compatible).
+ * bend smoothly without inner-corner kinks and paws land on the hand bone.
  */
 function drawVerticalArmAlongChain(
   ctx,
   img,
-  { wx, wz, shX, shZ, armLen, halfThick, isNear, M0, a0, M1, a1, M2, a2, sx, sz, slices = 28, uMin = 0 },
+  { wx, wz, shX, shZ, armLen, halfThick, isNear, M0, M1, M2, sx, sz, slices = 28, uMin = 0 },
 ) {
   const iw = img.naturalWidth || img.width;
   const ih = img.naturalHeight || img.height;
-  const xStart = isNear ? shX + 0.14 : shX - 0.14;
-  const xEnd = isNear ? xStart - armLen : xStart + armLen;
-  const c0 = shX;
-  const c1 = isNear ? shX - armLen + 0.14 : shX + armLen - 0.14;
-  const halfW = halfThick * (0.5 * (sx + sz));
-
-  const centers = [];
-  for (let i = 0; i <= slices; i++) {
-    const v = i / slices;
-    const x = xStart + v * (xEnd - xStart);
-    const uNorm = (x - c0) / (c1 - c0);
-    const { cx, cz } = sampleArmBoneChain(x, shZ, uNorm, M0, a0, M1, a1, M2, a2);
-    centers.push([cx, cz]);
-  }
-  // Follow the bent centerline itself so the wrist cannot fold across the strip.
-  const rows = centers.map(([cx, cz], i) => {
-    const before = centers[Math.max(0, i - 1)];
-    const after = centers[Math.min(slices, i + 1)];
-    const dx = after[0] - before[0];
-    const dz = after[1] - before[1];
-    const length = Math.max(1e-6, Math.hypot(dx, dz));
-    const px = -dz / length;
-    const pz = dx / length;
+  const { left, right } = buildSmoothArmStrip({
+    shX,
+    shZ,
+    armLen,
+    halfThick,
+    isNear,
+    M0,
+    M1,
+    M2,
+    sx,
+    sz,
+    slices,
+  });
+  const rows = left.map((lPt, i) => {
+    const rPt = right[i];
     return [
-      [wx(cx - px * halfW), wz(cz - pz * halfW)],
-      [wx(cx + px * halfW), wz(cz + pz * halfW)],
+      [wx(lPt[0]), wz(lPt[1])],
+      [wx(rPt[0]), wz(rPt[1])],
     ];
   });
 
@@ -128,7 +105,7 @@ function drawVerticalArmAlongChain(
     const s2 = [iw, v1 * ih];
     const s3 = [0, v1 * ih];
     ctx.save();
-    ctx.globalAlpha *= smoothstep(uMin, uMin + 0.12, v1);
+    if (uMin > 0) ctx.globalAlpha *= smoothstep(uMin, uMin + 0.12, v1);
     drawTexturedTriangle(ctx, img, [s0, s1, s2], [rows[i][0], rows[i][1], rows[i + 1][1]]);
     drawTexturedTriangle(ctx, img, [s0, s2, s3], [rows[i][0], rows[i + 1][1], rows[i + 1][0]]);
     ctx.restore();
@@ -241,10 +218,10 @@ function drawModularDynamicEyesOverlay(ctx, { eyeW, eyeH, eyeCfg, faceState, for
     ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
     ctx.clip();
 
-    // Repaint clean warm cream sclera to erase the static pupil
+    // Repaint clean warm cream (or heterochromia per-oval) sclera to erase the static pupil
     const grad = ctx.createLinearGradient(0, -ry, 0, ry);
-    grad.addColorStop(0, eyeCfg.scleraTop || "#fdf4d5");
-    grad.addColorStop(1, eyeCfg.scleraBot || "#f6e6ba");
+    grad.addColorStop(0, oval.scleraTop || eyeCfg.scleraTop || "#fdf4d5");
+    grad.addColorStop(1, oval.scleraBot || eyeCfg.scleraBot || "#f6e6ba");
     ctx.fillStyle = grad;
     ctx.fillRect(-rx * 1.25, -ry * 1.25, rx * 2.5, ry * 2.5);
 
@@ -253,14 +230,20 @@ function drawModularDynamicEyesOverlay(ctx, { eyeW, eyeH, eyeCfg, faceState, for
       forcedUpperLid,
       Math.max(0, Math.min(0.62, (lids.upper || 0) + asymDelta)),
     );
+    const lowerAsymDelta = (lids.lowerAsym || 0) * (oval.side === "far" ? -0.5 : 0.5);
+    const lowerAmt = Math.max(0, Math.min(0.55, (lids.lower || 0) + lowerAsymDelta));
 
     const pRx = oval.pupilRu * eyeW * pupilScale;
     const pRy = oval.pupilRv * eyeH * pupilScale;
     const px = gazeX * oval.travelU * eyeW;
     const lidEdgeY = -ry + upperAmt * 1.88 * ry;
+    const lowerEdgeY = ry - lowerAmt * 1.48 * ry;
     let py = -gazeY * oval.travelV * eyeH;
     if (upperAmt > 0.18) {
       py = Math.min(ry * 0.45, Math.max(py, lidEdgeY + pRy * 0.36));
+    }
+    if (lowerAmt > 0.15) {
+      py = Math.max(-ry * 0.45, Math.min(py, lowerEdgeY - pRy * 0.45));
     }
 
     const edgeSquash = 1 - 0.10 * Math.abs(gazeX);
@@ -311,6 +294,33 @@ function drawModularDynamicEyesOverlay(ctx, { eyeW, eyeH, eyeCfg, faceState, for
       ctx.stroke();
     }
 
+    // Convex upward-curving cheek squint / lower eyelid (Bingo-style micro-expression)
+    if (lowerAmt > 0.04) {
+      ctx.save();
+      if (upperAmt <= 0.04) ctx.rotate(-(oval.tilt || 0));
+      const archLift = ry * (0.14 + 0.14 * lowerAmt);
+      const yApex = lowerEdgeY - archLift;
+      const ySide = lowerEdgeY + ry * 0.10;
+
+      ctx.beginPath();
+      ctx.moveTo(-rx * 1.45, ry * 1.5);
+      ctx.lineTo(-rx * 1.45, ySide);
+      ctx.quadraticCurveTo(0, yApex, rx * 1.45, ySide);
+      ctx.lineTo(rx * 1.45, ry * 1.5);
+      ctx.closePath();
+      ctx.fillStyle = eyeCfg.lidColor || "#e6af80";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(-rx * 1.35, ySide);
+      ctx.quadraticCurveTo(0, yApex, rx * 1.35, ySide);
+      ctx.strokeStyle = eyeCfg.lidLine || "#6d4833";
+      ctx.lineWidth = Math.max(1.5, eyeW * 0.025);
+      ctx.lineCap = "round";
+      ctx.stroke();
+      ctx.restore();
+    }
+
     ctx.restore();
   }
 }
@@ -326,13 +336,27 @@ function drawModularHead(ctx, { charConfig, images, pathState, R, projectors, ex
   const faceSpec = selectModularFaceSprites({ exprKey, faceState, pathState, t });
 
   if (layout.head.composite) {
-    const img = images[selectModularHeadSprite(faceSpec)] || images.head_smile;
+    const eyesCfg = layout.head.eyes;
+    const isDynamic = Boolean(eyesCfg?.dynamicComposite);
+    const headKey = selectModularHeadSprite(faceSpec);
+    const drawDynamicOnSmile = isDynamic && headKey === "head_smile";
+    const img = images[headKey] || images.head_smile;
+    const headDw = headMetrics.headW * PPU;
+    const headDh = headMetrics.headH * PPU;
     ctx.save();
     ctx.translate(wx(headMetrics.headCenter[0]), wz(headMetrics.headCenter[1]));
     ctx.rotate(headMetrics.headAngle);
     ctx.scale(R.sx, R.sz);
-    ctx.drawImage(img, -headMetrics.headW * PPU / 2, -headMetrics.headH * PPU / 2,
-      headMetrics.headW * PPU, headMetrics.headH * PPU);
+    ctx.drawImage(img, -headDw / 2, -headDh / 2, headDw, headDh);
+    if (drawDynamicOnSmile) {
+      drawModularDynamicEyesOverlay(ctx, {
+        eyeW: headDw,
+        eyeH: headDh,
+        eyeCfg: eyesCfg,
+        faceState,
+        forcedUpperLid: faceSpec.forcedUpperLid,
+      });
+    }
     ctx.restore();
     return;
   }
@@ -464,16 +488,42 @@ function drawModularHead(ctx, { charConfig, images, pathState, R, projectors, ex
   const nCfg = layout.head.nose;
   drawHeadLayer(images[faceSpec.noseKey], nCfg.nx, nCfg.ny, nCfg.scale);
 
-  // 8. Eyebrows (real PNG shifted & tilted dynamically by `faceState.brows`)
+  // 8. Eyebrows (split near & far halves independently lifted/tilted by `faceState.brows`)
   const brCfg = layout.head.eyebrows;
   const browImg = images[faceSpec.eyebrowsKey] || images.eyebrows_normal;
-  const bState = faceState?.enabled ? faceState.brows : null;
-  const avgLift = bState ? (bState.nearLift + bState.farLift) * 0.5 : 0;
-  const asymTilt = bState ? (bState.farLift - bState.nearLift) * 0.09 : 0;
-  const liftNy = (-avgLift * (brCfg.liftWorld || 0.11)) / Math.max(0.2, headMetrics.headH);
-  drawHeadLayer(browImg, brCfg.nx, brCfg.ny + liftNy, brCfg.scale, {
-    rotRad: asymTilt,
-  });
+  if (browImg) {
+    const bState = faceState?.enabled ? faceState.brows : null;
+    const iw = browImg.naturalWidth || browImg.width;
+    const ih = browImg.naturalHeight || browImg.height;
+    const halfIw = iw * 0.5;
+    const dw = (iw / baseW) * headDw * brCfg.scale;
+    const dh = (ih / baseH) * headDh * brCfg.scale;
+    const halfDw = dw * 0.5;
+    const liftScale = (brCfg.liftWorld || 0.11) / Math.max(0.2, headMetrics.headH);
+
+    const halves = [
+      {
+        sx: 0,
+        cx: (brCfg.nx - 0.5) * headDw - halfDw * 0.5,
+        lift: bState ? bState.nearLift : 0,
+        tilt: bState ? bState.nearTilt * 0.65 : 0,
+      },
+      {
+        sx: halfIw,
+        cx: (brCfg.nx - 0.5) * headDw + halfDw * 0.5,
+        lift: bState ? bState.farLift : 0,
+        tilt: bState ? bState.farTilt * 0.65 : 0,
+      },
+    ];
+    for (const h of halves) {
+      const cy = (brCfg.ny - h.lift * liftScale - 0.5) * headDh;
+      ctx.save();
+      ctx.translate(h.cx, cy);
+      if (Math.abs(h.tilt) > 1e-4) ctx.rotate(h.tilt);
+      ctx.drawImage(browImg, h.sx, 0, halfIw, ih, -halfDw * 0.5, -dh * 0.5, halfDw, dh);
+      ctx.restore();
+    }
+  }
 
   // 9. Optional Mood FX (sparkles / teardrop / dizzy stars)
   if (faceSpec.fxKey && images[faceSpec.fxKey]) {

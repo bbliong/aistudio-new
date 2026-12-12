@@ -26,9 +26,11 @@ import {
   getSceneTranscript,
 } from "../engine/transcript.js";
 import {
+  buildSmoothArmStrip,
   detectModularActivity,
   getModularHeadMetrics,
   selectModularFaceSprites,
+  selectModularHeadSprite,
   selectModularPoseSprites,
 } from "../engine/modular_rig.js";
 import { createMultiRigEvaluators, evaluateCutCamera, inspectMultiRigFrame, mergeProportionOverrides, resolveActiveCut } from "../engine/multi_rig.js";
@@ -844,7 +846,7 @@ test("modular_rig.js validates Bambang full-rig v2 sprites, activity selection, 
   assert.equal(blinkFace.eyesKey, "eyes_sleep");
   assert.equal(blinkFace.useDynamicPupils, false);
 
-  const sadFace = selectModularFaceSprites({ exprKey: "torso_worried", faceState: { enabled: true, mood: "worried" } });
+  const sadFace = selectModularFaceSprites({ exprKey: "torso_sad", faceState: { enabled: true, mood: "sad" } });
   assert.equal(sadFace.eyesKey, "eyes_sad_crying");
   assert.equal(sadFace.mouthKey, "mouth_sad_frown");
   assert.equal(sadFace.earLeftKey, "ear_sad_left");
@@ -953,4 +955,144 @@ test("Shot 05 layered faces preserve gaze, blinks, and dialogue pauses", () => {
   });
   assert.equal(blink.eyesKey, "eyes_sleep");
   assert.equal(blink.mouthKey, spoken.mouthKey, "Blinking must preserve the speaking mouth");
+});
+
+test("buildSmoothArmStrip prevents elbow kinks/pinching and keeps fingertip aligned", () => {
+  const bambangCfg = readJson("characters/bambang/character-full.json");
+  const scene = readJson("scenes/shot05_rainy_porch.json");
+  const evaluate = createMultiRigEvaluators(scene, {
+    "characters/bambang/character-full.json": bambangCfg,
+    "characters/bobol/character-full.json": readJson("characters/bobol/character-full.json"),
+    "characters/belang/character-full.json": readJson("characters/belang/character-full.json"),
+  });
+
+  for (const [actorId, t] of [
+    ["bambang_foyer_writer", 3.47],
+    ["bambang_foyer_writer", 6.50],
+    ["bluey_porch_box", 10.13],
+  ]) {
+    const actor = evaluate(t).find((a) => a.id === actorId);
+    const R = actor.rig;
+    for (const isNear of [true, false]) {
+      const strip = buildSmoothArmStrip({
+        shX: isNear ? R.sh_near_x : R.sh_far_x,
+        shZ: isNear ? R.sh_near_z : R.sh_far_z,
+        armLen: R.arm_len,
+        halfThick: R.arm_h * 0.5,
+        isNear,
+        M0: isNear ? R.M_an_u : R.M_af_u,
+        M1: isNear ? R.M_an_f : R.M_af_f,
+        M2: isNear ? R.M_an_h : R.M_af_h,
+        sx: R.sx,
+        sz: R.sz,
+        slices: 26,
+      });
+      assert.equal(strip.centers.length, 27);
+      for (let i = 0; i < strip.centers.length; i++) {
+        assert.ok(Number.isFinite(strip.left[i][0]) && Number.isFinite(strip.left[i][1]));
+        assert.ok(Number.isFinite(strip.right[i][0]) && Number.isFinite(strip.right[i][1]));
+      }
+      for (let i = 0; i < strip.centers.length - 1; i++) {
+        const dcx = strip.centers[i + 1][0] - strip.centers[i][0];
+        const dcz = strip.centers[i + 1][1] - strip.centers[i][1];
+        const dl = (strip.left[i + 1][0] - strip.left[i][0]) * dcx + (strip.left[i + 1][1] - strip.left[i][1]) * dcz;
+        const dr = (strip.right[i + 1][0] - strip.right[i][0]) * dcx + (strip.right[i + 1][1] - strip.right[i][1]) * dcz;
+        assert.ok(dl >= -1e-6, `Near/far left rail reversed at ${actorId} t=${t} i=${i}: ${dl}`);
+        assert.ok(dr >= -1e-6, `Near/far right rail reversed at ${actorId} t=${t} i=${i}: ${dr}`);
+      }
+    }
+  }
+});
+
+test("selectModularFaceSprites separates worried concern from crying sadness", () => {
+  const worried = selectModularFaceSprites({
+    exprKey: "torso_worried",
+    faceState: { enabled: true, mood: "worried", speaking: 0 },
+  });
+  assert.equal(worried.earSet, "upright");
+  assert.equal(worried.eyesKey, "eyes_normal");
+  assert.equal(worried.useDynamicPupils, true);
+  assert.equal(worried.eyebrowsKey, "eyebrows_sad");
+  assert.equal(worried.fxKey, null);
+  assert.equal(worried.isSad, false);
+
+  const crying = selectModularFaceSprites({
+    exprKey: "torso_sad",
+    faceState: { enabled: true, mood: "sad", speaking: 0 },
+  });
+  assert.equal(crying.earSet, "sad");
+  assert.equal(crying.eyesKey, "eyes_sad_crying");
+  assert.equal(crying.fxKey, "fx_teardrop");
+  assert.equal(crying.isSad, true);
+});
+
+test("all 6 new modular character-full.json packs (cupi, ido, ireng, poncat, pontu, popo) validate assets and FK rig", () => {
+  const sampleScene = readJson("scenes/shot01_wave_jump.json");
+  for (const name of ["cupi", "ido", "ireng", "poncat", "pontu", "popo"]) {
+    const cfg = readJson(`characters/${name}/character-full.json`);
+    assert.equal(cfg.rigMode, "modular_full", `${name} must use modular_full`);
+    assert.equal(cfg.modularRig?.head?.composite, true, `${name} must use composite full-rig heads`);
+
+    for (const [key, meta] of Object.entries(cfg.sprites || {})) {
+      const abs = path.join(STUDIO_ROOT, "characters", name, meta.file);
+      assert.ok(fs.existsSync(abs), `Missing sprite ${key} (${meta.file}) in ${name}`);
+      const hdr = fs.readFileSync(abs);
+      assert.equal(hdr.readUInt32BE(16), meta.width, `Width mismatch for ${name}.${key}`);
+      assert.equal(hdr.readUInt32BE(20), meta.height, `Height mismatch for ${name}.${key}`);
+    }
+
+    const pathEval = createPathEvaluator(sampleScene, cfg);
+    const ps = pathEval(1.5);
+    const R = evaluateRig(1.5, sampleScene, ps, cfg);
+    const metrics = getModularHeadMetrics(R, cfg);
+    assert.ok(Number.isFinite(metrics.headCenter[0]) && Number.isFinite(metrics.headCenter[1]));
+    const face = selectModularFaceSprites({ exprKey: "torso_talk", faceState: { enabled: true, speaking: 1, speechOpen: 0.7 } });
+    assert.equal(selectModularHeadSprite(face), "head_laugh");
+
+    const eyes = cfg.modularRig?.head?.eyes;
+    assert.equal(eyes?.dynamicComposite, true, `${name} must enable dynamicComposite eyes`);
+    for (const side of ["nearOval", "farOval"]) {
+      const ov = eyes[side];
+      assert.ok(ov && ov.u > 0 && ov.u < 1 && ov.v > 0 && ov.v < 1, `${name} ${side} center out of 0..1`);
+      assert.ok(ov.ru > 0 && ov.ru < 0.3 && ov.rv > 0 && ov.rv < 0.3, `${name} ${side} radii out of range`);
+    }
+  }
+});
+
+test("Bluey/Bingo micro-expressions: lower cheek squint, asymmetry, and mood-aware speech mouth", () => {
+  const sampleScene = readJson("scenes/shot01_wave_jump.json");
+  const actorDef = {
+    id: "test_cat",
+    acting: {
+      enabled: true,
+      brows: [
+        { t: 0.0, mood: "shy" },
+        { t: 1.0, mood: "smug", dur: 0.1 },
+        { t: 2.0, mood: "cheeky", dur: 0.1 },
+        { t: 3.0, mood: "warm", dur: 0.1 },
+      ],
+    },
+  };
+  const pathState = { x: 960, y: 900, scale: 1, view: "right", fx: 1, speed: 0 };
+  const fShy = evaluateFacePerformance(0.2, actorDef, pathState, sampleScene, "torso_smile", []);
+  const fSmug = evaluateFacePerformance(1.2, actorDef, pathState, sampleScene, "torso_smile", []);
+  const fCheeky = evaluateFacePerformance(2.2, actorDef, pathState, sampleScene, "torso_smile", []);
+  const fWarm = evaluateFacePerformance(3.2, actorDef, pathState, sampleScene, "torso_smile", []);
+
+  assert.ok(fShy.lids.lower > 0.25 && fShy.lids.lowerAsym > 0.15, "shy must raise curved asymmetric cheek lids");
+  assert.ok(fSmug.lids.lower > 0.20 && fSmug.lids.upper > 0.15, "smug must combine cheek squint with upper lid");
+  assert.ok(fCheeky.lids.lower > 0.20 && fCheeky.lids.lowerAsym > 0.15, "cheeky must raise asymmetric cheek squint");
+  assert.equal(fWarm.lids.lower, 0, "warm mood must preserve zero lower-lid bar");
+
+  const seriousOpen = selectModularFaceSprites({
+    exprKey: "torso_talk",
+    faceState: { enabled: true, mood: "worried", speaking: 1, speechOpen: 0.65 },
+  });
+  assert.equal(seriousOpen.mouthKey, "mouth_surprised_o", "worried speech must not look happy");
+
+  const warmOpen = selectModularFaceSprites({
+    exprKey: "torso_talk",
+    faceState: { enabled: true, mood: "warm", speaking: 1, speechOpen: 0.65 },
+  });
+  assert.equal(warmOpen.mouthKey, "mouth_happy_open");
 });
