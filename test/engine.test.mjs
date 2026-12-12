@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { DEG, clamp01, makeBoneLocalMat, matTransform, plateauC2, sampleSmoothTrack, smootherstep } from "../engine/math.js";
-import { getAccessoryMode, hasAccessory, listAccessories, registerAccessory } from "../engine/accessories/index.js";
+import { getAccessoryMode, hasAccessory, isAccessoryActiveAt, listAccessories, registerAccessory } from "../engine/accessories/index.js";
 import { evaluateCamera } from "../engine/camera.js";
 import {
   BROW_MOOD_PRESETS,
@@ -89,7 +89,7 @@ test("scene and character JSON configs reference valid files on disk", () => {
     }
     for (const prop of scene.props ?? []) {
       assert.ok(prop.id, `Prop without id in ${scene.id}`);
-      assert.ok(["toycar", "image"].includes(prop.kind ?? "image"), `Unknown prop kind in ${scene.id}`);
+      assert.ok(["toycar", "image", "cushion", "tail_rope"].includes(prop.kind ?? "image"), `Unknown prop kind in ${scene.id}`);
       if ((prop.kind ?? "image") === "image") {
         assert.ok(prop.file && fs.existsSync(path.join(STUDIO_ROOT, prop.file)), `Missing prop image ${prop.file}`);
       }
@@ -1558,5 +1558,114 @@ test("naoki character.json and character-full.json validate sprites, dynamicComp
     const R = evaluateRig(1.5, sampleScene, ps, cfg);
     const metrics = getModularHeadMetrics(R, cfg);
     assert.ok(Number.isFinite(metrics.headCenter[0]) && Number.isFinite(metrics.headCenter[1]));
+  }
+});
+
+
+test("cushion_train accessory, accessory windows, camera keyframes, and cushion/tail_rope props", () => {
+  assert.equal(hasAccessory("cushion_train"), true);
+  assert.equal(getAccessoryMode("cushion_train"), "overlay");
+  // No windows = always active (backward compatible); windows gate by scene time.
+  assert.equal(isAccessoryActiveAt(null, 50), true);
+  assert.equal(isAccessoryActiveAt([], 50), true);
+  assert.equal(isAccessoryActiveAt([[102, 112]], 105), true);
+  assert.equal(isAccessoryActiveAt([[102, 112]], 90), false);
+  assert.equal(isAccessoryActiveAt([{ from: 2, to: 4 }], 3), true);
+
+  // Intra-cut camera keyframes: fast shock zoom, hold, release to wide.
+  const cut = {
+    id: "zoom_cut", start: 20, end: 32,
+    camera: { keyframes: [
+      { t: 21.0, zoom: 1.15, focusX: 1020, focusY: 600 },
+      { t: 21.35, zoom: 2.35, focusX: 1130, focusY: 610 },
+      { t: 22.0, zoom: 2.35, focusX: 1130, focusY: 610 },
+      { t: 23.2, zoom: 1.05, focusX: 1050, focusY: 580 },
+    ] },
+  };
+  assert.ok(Math.abs(evaluateCutCamera(21.6, cut).zoom - 2.35) < 1e-6);
+  assert.ok(evaluateCutCamera(21.18, cut).zoom > 1.15 && evaluateCutCamera(21.18, cut).zoom < 2.35);
+  assert.ok(Math.abs(evaluateCutCamera(30, cut).zoom - 1.05) < 1e-6);
+  // Legacy start/end zoom cuts still evaluate as before.
+  const legacy = { id: "legacy", start: 0, end: 10, camera: { startZoom: 1, endZoom: 2, startFocusX: 960, endFocusX: 960, startFocusY: 540, endFocusY: 540 } };
+  assert.ok(Math.abs(evaluateCutCamera(0, legacy).zoom - 1) < 1e-6);
+  assert.ok(Math.abs(evaluateCutCamera(10, legacy).zoom - 2) < 1e-6);
+
+  // Declarative props: stretchy tail rope + coloured cushion tracks.
+  const sampleProps = createPropEvaluator({ props: [
+    { id: "tail", kind: "tail_rope", layer: "front", sizeWorld: { w: 1 }, track: [
+      { t: 0, x: 100, y: 800, scaleX: 1, visible: false },
+      { t: 10, x: 100, y: 800, scaleX: 5, rot: 4, visible: true },
+    ] },
+    { id: "cushion", kind: "cushion", layer: "behind", color: "#f2a7bb", track: [{ t: 0, x: 500, y: 950 }] },
+  ] });
+  const [tailEarly, cushion] = sampleProps(0);
+  assert.equal(tailEarly.visible, false);
+  assert.equal(cushion.color, "#f2a7bb");
+  const [tailLate] = sampleProps(10);
+  assert.equal(tailLate.visible, true);
+  assert.ok(Math.abs(tailLate.scaleX - 5) < 1e-6);
+});
+
+test("naoki_ep01 scene: 11 cuts, canon cast, synced transcript, qa coverage", () => {
+  const scene = readJson("scenes/naoki_ep01_ekor_bukan_tali.json");
+  assert.equal(scene.mode, "multi_rig");
+  assert.equal(scene.width, 1920);
+  assert.equal(scene.height, 1080);
+  assert.equal(scene.fps, 30);
+  assert.equal(scene.frameCount, 3600); // 120 seconds
+  assert.equal(scene.rendering.meshSkinning, true);
+  assert.equal(scene.compositing.celMultiplyShadow, true);
+  assert.equal(scene.cuts.length, 11);
+  assert.equal(scene.cuts[0].start, 0);
+  assert.equal(scene.cuts[10].end, 120);
+  for (let i = 1; i < scene.cuts.length; i++) {
+    assert.equal(scene.cuts[i].start, scene.cuts[i - 1].end, "cuts must be contiguous");
+  }
+  const canon = {
+    naoki: ["characters/naoki/character-full.json", 0.68, "Puck"],
+    poncat: ["characters/poncat/character-full.json", 1.0, "Fenrir"],
+    pontu: ["characters/pontu/character-full.json", 0.96, "Zephyr"],
+    bobol: ["characters/bobol/character-full.json", 0.72, "Puck"],
+    cupi: ["characters/cupi/character-full.json", 0.96, "Kore"],
+  };
+  assert.deepEqual(scene.actors.map((a) => a.id).sort(), Object.keys(canon).sort());
+  for (const actor of scene.actors) {
+    const [charPath, scale] = canon[actor.id];
+    assert.equal(actor.character, charPath);
+    assert.ok(fs.existsSync(path.join(STUDIO_ROOT, charPath)), `missing ${charPath}`);
+    assert.equal(actor.path.interpolation, "smooth");
+    for (const kf of actor.path.keyframes) assert.equal(kf.scale, scale, `${actor.id} canon scale`);
+    assert.equal(actor.acting.enabled, true);
+    assert.equal(actor.acting.eyeLeadSec, 0.1);
+    if (actor.accessory) assert.ok(hasAccessory(actor.accessory), `unregistered ${actor.accessory}`);
+  }
+  const cutIds = new Set(scene.cuts.map((c) => c.id));
+  const actorIds = new Set(scene.actors.map((a) => a.id));
+  assert.equal(scene.transcript.length, 26);
+  for (const line of scene.transcript) {
+    assert.ok(cutIds.has(line.cutId), `transcript cut ${line.cutId}`);
+    assert.ok(actorIds.has(line.actorId), `transcript actor ${line.actorId}`);
+    assert.equal(line.voiceName, canon[line.actorId][2], `${line.id} canon voice`);
+    assert.ok(line.voiceStyle && line.text, `${line.id} needs voiceStyle + text for ElevenLabs`);
+    const cut = scene.cuts.find((c) => c.id === line.cutId);
+    assert.ok(line.start >= cut.start && line.end <= cut.end, `${line.id} inside its cut`);
+  }
+  // qaFrames cover every cut.
+  for (const cut of scene.cuts) {
+    assert.ok(
+      scene.qaFrames.some((f) => (f - 1) / scene.fps >= cut.start && (f - 1) / scene.fps < cut.end),
+      `qaFrames must cover ${cut.id}`,
+    );
+  }
+  // Multi-rig evaluators run the full episode without NaN placements.
+  const charConfigs = {};
+  for (const actor of scene.actors) charConfigs[actor.character] = readJson(actor.character);
+  const evaluate = createMultiRigEvaluators(scene, charConfigs);
+  for (const t of [1, 13, 21.6, 36, 49.3, 64.5, 72.3, 84.4, 97, 108.5, 118]) {
+    const frame = evaluate(t);
+    assert.equal(frame.length, 5, `all cast present at ${t}s`);
+    for (const a of frame) {
+      assert.ok(Number.isFinite(a.pathState.x) && Number.isFinite(a.pathState.y), `${a.id} finite at ${t}s`);
+    }
   }
 });

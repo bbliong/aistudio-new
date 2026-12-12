@@ -22,6 +22,10 @@ export function createPropEvaluator(sceneConfig) {
       x: cfg.x ?? 960,
       y: cfg.y ?? 880,
       scale: cfg.scale ?? 1.0,
+      scaleX: cfg.scaleX ?? 1.0,
+      scaleY: cfg.scaleY ?? 1.0,
+      color: cfg.color ?? null,
+      trim: cfg.trim ?? null,
       rot: cfg.rot ?? 0.0,
       flip: cfg.flip ?? 1.0,
       opacity: cfg.opacity ?? 1.0,
@@ -34,6 +38,8 @@ export function createPropEvaluator(sceneConfig) {
       x: k.x ?? base.x,
       y: k.y ?? base.y,
       scale: k.scale ?? base.scale,
+      scaleX: k.scaleX ?? base.scaleX,
+      scaleY: k.scaleY ?? base.scaleY,
       rot: k.rot ?? base.rot,
       opacity: k.opacity ?? base.opacity,
       visible: k.visible ?? base.visible,
@@ -59,6 +65,8 @@ export function createPropEvaluator(sceneConfig) {
         x: sample("x"),
         y: sample("y"),
         scale: sample("scale"),
+        scaleX: sample("scaleX"),
+        scaleY: sample("scaleY"),
         rot: sample("rot"),
         opacity: mix(ka.opacity, kb.opacity, u),
         visible: u < 0.5 ? ka.visible : kb.visible,
@@ -265,10 +273,113 @@ export function drawToyCarSprite(ctx, state, PPU) {
   ctx.restore();
 }
 
+/**
+ * Bluey-style floor cushion prop (kind: "cushion"). Anchored at its ground
+ * contact point; `color`/`trim` come from the scene prop config so one kind
+ * covers the pink/yellow/teal cushions of the living-room reference.
+ */
+export function drawCushionSprite(ctx, state, PPU) {
+  const px = (state.sizeWorld?.w ?? 1.6) * PPU * (state.scale ?? 1.0);
+  if (px < 2) return;
+  ctx.save();
+  ctx.globalAlpha = state.opacity ?? 1.0;
+  ctx.translate(state.x, state.y);
+  ctx.rotate((state.rot ?? 0) * DEG);
+  ctx.scale((state.flip ?? 1.0) * px * (state.scaleX ?? 1.0), px * (state.scaleY ?? 1.0));
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(-0.5, -0.10);
+  ctx.quadraticCurveTo(-0.52, -0.30, -0.30, -0.33);
+  ctx.quadraticCurveTo(0, -0.38, 0.30, -0.33);
+  ctx.quadraticCurveTo(0.52, -0.30, 0.5, -0.10);
+  ctx.quadraticCurveTo(0.46, -0.01, 0.30, 0);
+  ctx.lineTo(-0.30, 0);
+  ctx.quadraticCurveTo(-0.46, -0.01, -0.5, -0.10);
+  ctx.closePath();
+  ctx.fillStyle = state.color || "#f2a7bb";
+  ctx.fill();
+  ctx.lineWidth = 0.016;
+  ctx.strokeStyle = "#7a4a3a";
+  ctx.stroke();
+  ctx.save();
+  ctx.clip();
+  ctx.fillStyle = "rgba(122, 74, 58, 0.18)";
+  ctx.fillRect(-0.52, -0.10, 1.04, 0.10);
+  ctx.restore();
+  ctx.beginPath();
+  ctx.moveTo(-0.5, -0.13);
+  ctx.quadraticCurveTo(0, -0.04, 0.5, -0.13);
+  ctx.lineWidth = 0.028;
+  ctx.strokeStyle = state.trim || "#fff3d6";
+  ctx.lineCap = "round";
+  ctx.stroke();
+  ctx.fillStyle = "rgba(122, 74, 58, 0.35)";
+  for (const bx of [-0.24, 0, 0.24]) {
+    ctx.beginPath();
+    ctx.ellipse(bx, -0.22, 0.028, 0.016, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/**
+ * Stretchy cartoon cat-tail prop (kind: "tail_rope") for tail gags: a thick
+ * tapered black fluffy tail drawn from its anchor point (the cat end, at
+ * state.x/state.y) to the held tip one unit to the right, sagging in the
+ * middle. Stretch it with track `scaleX`, aim it with `rot`, flip with
+ * `flip: -1`. Purely declarative: the scene track positions it between the
+ * cat and whoever is holding the tail.
+ */
+export function drawTailRopeSprite(ctx, state, PPU) {
+  const px = (state.sizeWorld?.w ?? 1.0) * PPU * (state.scale ?? 1.0);
+  if (px < 2) return;
+  ctx.save();
+  ctx.globalAlpha = state.opacity ?? 1.0;
+  ctx.translate(state.x, state.y);
+  ctx.rotate((state.rot ?? 0) * DEG);
+  ctx.scale((state.flip ?? 1.0) * px * (state.scaleX ?? 1.0), px * (state.scaleY ?? 1.0));
+  ctx.lineCap = "round";
+  // Fluffy tapered body: layered strokes, thick at the cat end, thin at tip.
+  const passes = [
+    [0.30, "#2e2a33"],
+    [0.22, "#3a3542"],
+    [0.13, "#4a4356"],
+  ];
+  for (const [width, color] of passes) {
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(0.45, 0.16, 1.0, -0.02);
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+  // Soft top highlight so it reads as fur, not a cable.
+  ctx.beginPath();
+  ctx.moveTo(0.04, -0.09);
+  ctx.quadraticCurveTo(0.45, 0.05, 0.92, -0.07);
+  ctx.lineWidth = 0.05;
+  ctx.strokeStyle = "rgba(255, 244, 230, 0.35)";
+  ctx.stroke();
+  // Rounded fluffy tip.
+  ctx.beginPath();
+  ctx.ellipse(1.0, -0.02, 0.10, 0.085, -0.2, 0, Math.PI * 2);
+  ctx.fillStyle = "#3a3542";
+  ctx.fill();
+  ctx.restore();
+}
+
 export function drawProp(ctx, state, PPU, image) {
   if (!state.visible) return;
   if (state.kind === "toycar") {
     drawToyCarSprite(ctx, state, PPU);
+    return;
+  }
+  if (state.kind === "cushion") {
+    drawCushionSprite(ctx, state, PPU);
+    return;
+  }
+  if (state.kind === "tail_rope") {
+    drawTailRopeSprite(ctx, state, PPU);
     return;
   }
   if (!image) return;

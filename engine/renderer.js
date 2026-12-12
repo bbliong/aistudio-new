@@ -70,7 +70,9 @@ export class PuppetStageRenderer {
 
     if (loaded.mode === "multi_rig") {
       this.samplePath = null;
-      this.sampleProps = null;
+      // Scene props (cushions, tail-rope gags, ...) also work in multi_rig:
+      // declarative tracks in screen space, drawn behind/front of the cast.
+      this.sampleProps = createPropEvaluator(this.sceneConfig);
       this.sampleMultiRig = createMultiRigEvaluators(this.sceneConfig, this.castConfigs);
     } else {
       this.sampleMultiRig = null;
@@ -157,6 +159,8 @@ export class PuppetStageRenderer {
       faceState = null,
       showArcs,
       accessory = null,
+      accessoryWindows = null,
+      accessoryOptions = null,
       depth = "front",
       props = [],
       arcCount = 3,
@@ -201,6 +205,8 @@ export class PuppetStageRenderer {
       faceState,
       showArcs,
       accessory,
+      accessoryWindows,
+      accessoryOptions,
       props,
       propImages: this.propImages,
       baseFootX,
@@ -250,6 +256,16 @@ export class PuppetStageRenderer {
 
     ctx.drawImage(bgImg, 0, 0, W, H);
 
+    const props = this.sampleProps ? this.sampleProps(t) : [];
+    const drawPropLayer = (layer) => {
+      for (const p of props) {
+        if (!p.visible || p.layer !== layer) continue;
+        drawPropShadow(ctx, p, this.projectors.PPU);
+        drawProp(ctx, p, this.projectors.PPU, this.propImages[p.id]);
+      }
+    };
+    drawPropLayer("behind");
+
     const actors = this.sampleMultiRig(t);
     const drawDepth = (depthName) => {
       const list = actors
@@ -265,6 +281,8 @@ export class PuppetStageRenderer {
           faceState: a.faceState || null,
           showArcs: a.showArcs,
           accessory: a.accessory,
+          accessoryWindows: a.accessoryWindows,
+          accessoryOptions: a.accessoryOptions,
           depth: a.depth,
           arcCount: 2,
           compOverride: comp,
@@ -276,6 +294,7 @@ export class PuppetStageRenderer {
     drawDepth("mid");
     drawOcclusionMasks(ctx, bgImg, W, H, masks);
     drawDepth("front");
+    drawPropLayer("front");
     drawRainWeather(ctx, W, H, t, weather);
     drawSceneAtmosphere(ctx, W, H, comp);
     ctx.restore();

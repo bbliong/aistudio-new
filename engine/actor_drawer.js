@@ -2,7 +2,7 @@
  * Unified rigged actor body drawer shared by both single-rig scenes (Shots 01-03)
  * and multi-rig scenes (Shot 04+). Eliminates duplicated limb/torso rendering logic.
  */
-import { getAccessory } from "./accessories/index.js";
+import { getAccessory, isAccessoryActiveAt } from "./accessories/index.js";
 import { drawProceduralExpressionOverlay } from "./expressions.js";
 import { matTransform } from "./math.js";
 import { drawModularFullRigBody } from "./modular_actor.js";
@@ -102,6 +102,8 @@ export function drawRiggedBody(
     faceState = null,
     showArcs = false,
     accessory = null,
+    accessoryWindows = null,
+    accessoryOptions = null,
     props = [],
     propImages = {},
     baseFootX = 0,
@@ -113,10 +115,10 @@ export function drawRiggedBody(
   const { PPU, wx, wz } = projectors;
   const torsoImgKey = resolveTorsoImageKey(pathState, images, exprKey, faceState);
   const torsoImg = images[torsoImgKey] || images.torso_smile;
-  const accessoryDef = getAccessory(accessory);
+  const accessoryDef = isAccessoryActiveAt(accessoryWindows, t) ? getAccessory(accessory) : null;
 
   if (accessoryDef?.mode === "replace") {
-    accessoryDef.render(ctx, { torsoImg, images, pathState, R, projectors, t });
+    accessoryDef.render(ctx, { torsoImg, images, pathState, R, projectors, t, accessoryOptions });
     return;
   }
 
@@ -373,6 +375,7 @@ export function drawRiggedBody(
       faceState,
       showArcs,
       accessoryDef,
+      accessoryOptions,
       props,
       propImages,
       baseFootX,
@@ -389,7 +392,7 @@ export function drawRiggedBody(
   const hasHeldProp = props.some((p) => p.visible && p.layer === "hold");
 
   if (accessoryDef?.mode === "overlay" && typeof accessoryDef.renderBehind === "function") {
-    accessoryDef.renderBehind(ctx, { charConfig, torsoImg, images, pathState, R, projectors, t });
+    accessoryDef.renderBehind(ctx, { charConfig, torsoImg, images, pathState, R, projectors, t, accessoryOptions });
   }
 
   if (pathState.view === "back") {
@@ -416,7 +419,7 @@ export function drawRiggedBody(
   }
 
   if (accessoryDef?.mode === "overlay") {
-    accessoryDef.render(ctx, { charConfig, torsoImg, images, pathState, R, projectors, t });
+    accessoryDef.render(ctx, { charConfig, torsoImg, images, pathState, R, projectors, t, accessoryOptions });
   }
   drawJumpImpactFX();
 }

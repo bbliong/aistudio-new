@@ -28,6 +28,34 @@ export function evaluateCutCamera(t, cut, W = 1920, H = 1080) {
   if (!cam) {
     return { zoom: 1.0, focusX: W * 0.5, focusY: H * 0.5 };
   }
+  // Optional intra-cut camera keyframes for fast push-in beats (e.g. a
+  // 0.35s shock zoom that then releases back to wide inside the same cut):
+  //   "camera": { "keyframes": [{ "t": 20.8, "zoom": 1.0, "focusX": 960, "focusY": 540 },
+  //                             { "t": 21.15, "zoom": 2.3, "focusX": 1180, "focusY": 560 }, ...] }
+  // Times are absolute scene seconds; segments ease with smootherstep.
+  if (Array.isArray(cam.keyframes) && cam.keyframes.length > 0) {
+    const kfs = [...cam.keyframes].sort((a, b) => a.t - b.t);
+    const at = (k) => ({
+      zoom: k.zoom ?? 1.0,
+      focusX: k.focusX ?? W * 0.5,
+      focusY: k.focusY ?? H * 0.5,
+    });
+    if (t <= kfs[0].t) return at(kfs[0]);
+    if (t >= kfs[kfs.length - 1].t) return at(kfs[kfs.length - 1]);
+    for (let i = 0; i < kfs.length - 1; i++) {
+      const a = kfs[i];
+      const b = kfs[i + 1];
+      if (t < a.t || t > b.t) continue;
+      const u = smootherstep(a.t, Math.max(a.t + 1e-4, b.t), t);
+      const ka = at(a);
+      const kb = at(b);
+      return {
+        zoom: mix(ka.zoom, kb.zoom, u),
+        focusX: mix(ka.focusX, kb.focusX, u),
+        focusY: mix(ka.focusY, kb.focusY, u),
+      };
+    }
+  }
   const start = cut.start ?? 0;
   const end = cut.end ?? start + 1;
   const u = smootherstep(start, Math.max(start + 1e-4, end), t);
@@ -121,6 +149,8 @@ export function createMultiRigEvaluators(sceneConfig, charConfigsByPath) {
         character: def.character,
         depth: def.depth || "front",
         accessory: def.accessory || null,
+        accessoryWindows: def.accessoryWindows || null,
+        accessoryOptions: def.accessoryOptions || null,
         charConfig,
         pathState,
         rig,

@@ -13,6 +13,7 @@ import { polkaUmbrellaAccessory } from "./polka_umbrella.js";
 import { writingPenAccessory } from "./writing_pen.js";
 import { picnicSnackAccessory } from "./picnic_snack.js";
 import { limeWedgeAccessory } from "./lime_wedge.js";
+import { cushionTrainAccessory } from "./cushion_train.js";
 
 const registry = new Map();
 
@@ -41,6 +42,20 @@ export function listAccessories() {
   return Array.from(registry.keys());
 }
 
+/**
+ * Generic per-actor accessory time windows: `accessoryWindows: [[start, end], ...]`
+ * in scene seconds. No windows (or an empty list) means always active, which
+ * preserves the behaviour of every pre-existing scene. Pure/DOM-free.
+ */
+export function isAccessoryActiveAt(windows, t) {
+  if (!Array.isArray(windows) || windows.length === 0) return true;
+  return windows.some((w) => {
+    const from = Array.isArray(w) ? w[0] : w?.from;
+    const to = Array.isArray(w) ? w[1] : w?.to;
+    return t >= (from ?? 0) && t <= (to ?? Infinity);
+  });
+}
+
 // Built-in accessories
 registerAccessory(grannyGlassesAccessory);
 registerAccessory(laundryBasketAccessory);
@@ -49,3 +64,4 @@ registerAccessory(cardboardBoxAccessory);
 registerAccessory(polkaUmbrellaAccessory);
 registerAccessory(picnicSnackAccessory);
 registerAccessory(limeWedgeAccessory);
+registerAccessory(cushionTrainAccessory);

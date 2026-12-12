@@ -2,6 +2,13 @@
   "defaultScene": "scenes/shot05_rainy_porch.json",
   "scenes": [
     {
+      "id": "naoki_ep01_ekor_bukan_tali",
+      "title": "Naoki Episode 01 — Ekor Bukan Tali!",
+      "path": "scenes/naoki_ep01_ekor_bukan_tali.json",
+      "durationSec": 120,
+      "fps": 30
+    },
+    {
       "id": "shot01_wave_jump",
       "title": "Shot 01 — Sapaan & Lompat Ceria (Standar POC v4)",
       "path": "scenes/shot01_wave_jump.json",

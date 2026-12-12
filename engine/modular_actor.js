@@ -695,6 +695,7 @@ export function drawModularFullRigBody(
     faceState = null,
     showArcs = false,
     accessoryDef = null,
+    accessoryOptions = null,
     props = [],
     propImages = {},
     baseFootX = 0,
@@ -905,7 +906,7 @@ export function drawModularFullRigBody(
 
   const torsoImgFallback = images.torso_body || images.torso_smile;
   if (accessoryDef?.mode === "overlay" && typeof accessoryDef.renderBehind === "function") {
-    accessoryDef.renderBehind(ctx, { charConfig, torsoImg: torsoImgFallback, images, pathState, R, projectors, t });
+    accessoryDef.renderBehind(ctx, { charConfig, torsoImg: torsoImgFallback, images, pathState, R, projectors, t, accessoryOptions });
   }
 
   if (pathState.view === "back") {
@@ -934,7 +935,7 @@ export function drawModularFullRigBody(
   }
 
   if (accessoryDef?.mode === "overlay") {
-    accessoryDef.render(ctx, { charConfig, torsoImg: torsoImgFallback, images, pathState, R, projectors, t });
+    accessoryDef.render(ctx, { charConfig, torsoImg: torsoImgFallback, images, pathState, R, projectors, t, accessoryOptions });
   }
   if (drawJumpImpactFX) drawJumpImpactFX();
 }
