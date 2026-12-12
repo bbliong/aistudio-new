@@ -40,7 +40,8 @@ import { createMultiRigEvaluators, evaluateCutCamera, inspectMultiRigFrame, merg
 import { createPathEvaluator, createWorldProjectors } from "../engine/path.js";
 import { createPropEvaluator } from "../engine/props.js";
 import { evaluateRig, getExpressionAtTime, showMotionArcsAtTime } from "../engine/rig.js";
-import { applyDiningInteraction } from "../engine/dining.js";
+import { applyDiningInteraction, evaluateDiningState } from "../engine/dining.js";
+import { selectSupportedVideoMimeType } from "../engine/video_export.js";
 import { buildKeyframeTurnPlan, evaluateTurnaroundState } from "../engine/turnaround.js";
 
 const STUDIO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -1500,4 +1501,35 @@ test("Dining interaction is opt-in and preserves existing scenes without eat win
       assert.deepEqual(evaluateRig(time, scene, state, config), evaluateRig(time, explicitEmpty, state, config));
     }
   }
+});
+
+test("evaluateDiningState drives living hand drift, anticipation/settle, and varied chew", () => {
+  const choreo = {
+    eats: [[1.0, 1.4, 1.7, 2.1]],
+    chewTail: 0.6,
+    chewRate: 13,
+    gripTrack: [{ t: 0, x: 0.2, z: -0.35, roll: 0 }],
+  };
+  const idleA = evaluateDiningState(0.2, choreo);
+  const idleB = evaluateDiningState(0.5, choreo);
+  assert.ok(idleA.handOffset[0] !== idleB.handOffset[0] || idleA.handOffset[1] !== idleB.handOffset[1],
+    "Held snack must drift subtly while idle instead of freezing");
+  const antic = evaluateDiningState(0.95, choreo);
+  assert.ok(antic.anticipation > 0.3, "Pre-bite anticipation must dip before eat window");
+  const settle = evaluateDiningState(2.2, choreo);
+  assert.ok(Math.abs(settle.settle) > 0.1, "Post-bite settle must bounce softly");
+  const laugh = evaluateDiningState(4.1, choreo, { triggers: [{ t: 4.0, type: "warm_laugh", amp: 1 }] });
+  assert.ok(laugh.laugh > 0.2, "warm_laugh trigger must bounce held food");
+});
+
+test("selectSupportedVideoMimeType prefers MP4/H.264 and falls back to WebM", () => {
+  const mp4Pick = selectSupportedVideoMimeType((m) => m.startsWith("video/mp4"));
+  assert.equal(mp4Pick.ext, "mp4");
+  assert.ok(mp4Pick.mimeType.startsWith("video/mp4"));
+
+  const webmPick = selectSupportedVideoMimeType((m) => m.startsWith("video/webm"));
+  assert.equal(webmPick.ext, "webm");
+  assert.ok(webmPick.mimeType.startsWith("video/webm"));
+
+  assert.equal(selectSupportedVideoMimeType(() => false), null);
 });

@@ -60,6 +60,7 @@
     },
     "head": {
       "composite": true,
+      "jawRegion": [0.44, 0.76, 0.74, 0.88, 0.965],
       "widthWorld": 1.96,
       "heightWorld": 2.04,
       "offsetX": 0.02,

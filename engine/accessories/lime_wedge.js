@@ -9,7 +9,7 @@ export const limeWedgeAccessory = {
     ctx.save();
     ctx.translate(wx(hand[0]), wz(hand[1]) - 0.14 * PPU);
     ctx.scale(PPU * R.sx, PPU * R.sz);
-    ctx.rotate(-0.36);
+    ctx.rotate(-0.36 - (R.dining?.wrist ?? 0));
     if (R.dining?.biteCount > 0) {
       ctx.beginPath();
       ctx.rect(-0.4, -0.4, 0.8, 0.8);

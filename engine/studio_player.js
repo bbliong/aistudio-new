@@ -14,6 +14,7 @@ import {
   getSceneTranscript,
 } from "./transcript.js";
 import { createTtsController } from "./tts_client.js";
+import { exportCanvasToVideo } from "./video_export.js";
 
 const VIEW_LABELS = {
   right: "3/4 Kanan",
@@ -48,6 +49,7 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
   const btnPrev = document.getElementById("btn-prev");
   const btnNext = document.getElementById("btn-next");
   const btnCs = document.getElementById("btn-cs");
+  const btnExportMp4 = document.getElementById("btn-export-mp4");
   const scrubber = document.getElementById("scrubber");
   const readout = document.getElementById("time-readout");
   const hudView = document.getElementById("hud-view");
@@ -533,6 +535,49 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
     csModal.addEventListener("click", (e) => {
       if (e.target === csModal) csModal.classList.remove("open");
     });
+
+    if (btnExportMp4) {
+      btnExportMp4.addEventListener("click", async () => {
+        if (!curMeta) return;
+        playing = false;
+        btnPlay.textContent = "Play";
+        tts.stopAudio();
+        const prevFrame = curFrame;
+        const prevLabel = btnExportMp4.textContent;
+        btnExportMp4.disabled = true;
+        btnPlay.disabled = true;
+        btnCs.disabled = true;
+        errorBanner.classList.remove("visible");
+        try {
+          const { blob, ext } = await exportCanvasToVideo({
+            canvas,
+            frameCount: curMeta.frameCount,
+            fps: curMeta.fps,
+            renderFrameAt: (frame) => showFrame(frame),
+            onProgress: (frame, total) => {
+              btnExportMp4.textContent = `Export ${frame}/${total}...`;
+            },
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${curMeta.id}.${ext}`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (err) {
+          errorBanner.textContent = `Gagal export video: ${err?.message || err}`;
+          errorBanner.classList.add("visible");
+        } finally {
+          btnExportMp4.disabled = false;
+          btnPlay.disabled = false;
+          btnCs.disabled = false;
+          btnExportMp4.textContent = prevLabel;
+          showFrame(prevFrame);
+        }
+      });
+    }
 
     window.studioReady.then(() => {
       function tick(now) {

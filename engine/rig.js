@@ -1,5 +1,5 @@
 import { applyLivingBodyPerformance } from "./acting.js";
-import { applyDiningInteraction } from "./dining.js";
+import { applyDiningInteraction, applyDiningPosture } from "./dining.js";
 import { DEG, clamp01, makeBoneLocalMat, matMul, mix, plateauC2 } from "./math.js";
 import { applyToycarInteraction, evaluateToycarAngles, plantToycarFeet } from "./toycar.js";
 import { applyTurnaroundToAngles } from "./turnaround.js";
@@ -700,9 +700,13 @@ export function evaluateRig(t, sceneConfig, pathState, charConfig, actingContext
     propStates = applyToycarInteraction(t, sceneConfig, pathState,
       { ...geom, ...buildFkMatrices(geom, angles) }, angles);
   }
+  const diningTriggers = sceneConfig?.acting?.triggers || sceneConfig?.acting?.beats || [];
+  if (sceneConfig.choreography?.eats?.length) {
+    applyDiningPosture(t, sceneConfig.choreography, angles, { triggers: diningTriggers });
+  }
   const dining = sceneConfig.choreography?.eats?.length
     ? applyDiningInteraction(t, sceneConfig.choreography,
-      { ...geom, ...angles, ...buildFkMatrices(geom, angles) }, charConfig, angles)
+      { ...geom, ...angles, ...buildFkMatrices(geom, angles) }, charConfig, angles, { triggers: diningTriggers })
     : null;
   const fk = buildFkMatrices(geom, angles);
   return {

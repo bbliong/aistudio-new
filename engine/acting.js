@@ -258,6 +258,8 @@ export function getSpeechEnvelope(t, actorId, transcript = [], exprKey = "torso_
   let speaking = 0;
   let listening = 0;
   let activeLineStart = 0;
+  let mouthTrack;
+  let lineDuration;
 
   if (Array.isArray(transcript) && transcript.length > 0) {
     for (const line of transcript) {
@@ -270,6 +272,8 @@ export function getSpeechEnvelope(t, actorId, transcript = [], exprKey = "torso_
         if (env > speaking) {
           speaking = env;
           activeLineStart = s;
+          mouthTrack = line.mouthOpen;
+          lineDuration = e - s;
         }
       } else if (env > listening) {
         listening = env;
@@ -287,7 +291,12 @@ export function getSpeechEnvelope(t, actorId, transcript = [], exprKey = "torso_
     0.52 * Math.abs(Math.sin(localT * 9.6 + 0.2)) +
     0.32 * Math.abs(Math.sin(localT * 15.2 + 1.0)) +
     0.16 * Math.abs(Math.sin(localT * 5.0));
-  const syllable = clamp01(rawSyl * (0.60 + 0.40 * phrasePause)) * speaking;
+  let syllable = clamp01(rawSyl * (0.60 + 0.40 * phrasePause)) * speaking;
+  if (mouthTrack?.length >= 2) {
+    const frame = clamp01(localT / lineDuration) * (mouthTrack.length - 1);
+    const i = Math.min(Math.floor(frame), mouthTrack.length - 2);
+    syllable = clamp01(mix(mouthTrack[i], mouthTrack[i + 1], frame - i)) * speaking;
+  }
 
   const accentWave = Math.max(0, Math.sin(localT * 3.8 + 0.3) * Math.cos(localT * 1.9 - 0.2));
   const accent = clamp01(accentWave * 1.15) * speaking;

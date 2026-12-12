@@ -4,6 +4,7 @@
  * separated facial expression layers, and pose-adaptive limbs & tail).
  */
 import { matTransform, smoothstep } from "./math.js";
+import { drawCompositeJaw } from "./composite_jaw.js";
 import {
   buildSmoothArmStrip,
   detectModularActivity,
@@ -438,14 +439,15 @@ function drawModularHead(ctx, { charConfig, images, pathState, R, projectors, ex
   const { PPU, wx, wz } = projectors;
   const layout = resolveModularLayout(charConfig);
   const headMetrics = getModularHeadMetrics(R, charConfig);
-  const faceSpec = selectModularFaceSprites({ exprKey, faceState, pathState, t });
+  const faceSpec = selectModularFaceSprites({ exprKey, faceState, pathState, t, dining: R.dining });
   const hasEyelashes = Boolean(charConfig?.profile?.eyelashes);
   const hasFemaleBlush = Boolean(charConfig?.profile?.blush);
 
   if (layout.head.composite) {
     const eyesCfg = layout.head.eyes;
     const isDynamic = Boolean(eyesCfg?.dynamicComposite);
-    const rawHeadKey = selectModularHeadSprite(faceSpec);
+    const jawRegion = R.dining && layout.head.jawRegion;
+    const rawHeadKey = selectModularHeadSprite(jawRegion ? { ...faceSpec, isTalking: false } : faceSpec);
     const targetKey = isDynamic && rawHeadKey === "head_blink" ? "head_smile" : rawHeadKey;
     const img = images[targetKey] || images.head_smile;
     const smileImg = images.head_smile || img;
@@ -467,6 +469,9 @@ function drawModularHead(ctx, { charConfig, images, pathState, R, projectors, ex
     ctx.rotate(headMetrics.headAngle);
     ctx.scale(R.sx, R.sz);
     ctx.drawImage(img, plan.drawX, plan.drawY, plan.drawW, plan.drawH);
+    if (jawRegion && (plan.effectiveHeadKey === "head_smile" || plan.effectiveHeadKey === "head_laugh")) {
+      drawCompositeJaw(ctx, img, plan, jawRegion, faceSpec.jawOpen);
+    }
     if (hasFemaleBlush && plan.effectiveHeadKey === "head_smile") {
       drawSoftCompositeCheekBlush(ctx, { headDw, headDh, eyeCfg: eyesCfg, faceState, exprKey });
     }

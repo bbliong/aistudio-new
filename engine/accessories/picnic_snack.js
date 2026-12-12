@@ -9,7 +9,7 @@ export const picnicSnackAccessory = {
     const hand = matTransform(R.M_an_h, R.sh_near_x - R.arm_len + 0.14, R.sh_near_z);
     ctx.save();
     ctx.translate(wx(hand[0]), wz(hand[1]) - PPU * 0.07);
-    ctx.rotate(-0.12);
+    ctx.rotate(-0.12 - (R.dining?.wrist ?? 0));
     ctx.scale(PPU * R.sx, PPU * R.sz);
     // Each completed bite removes a round piece from the crust.
     for (let bite = 0; bite < Math.min(R.dining?.biteCount ?? 0, 2); bite++) {

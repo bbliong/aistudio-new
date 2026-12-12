@@ -481,6 +481,7 @@ export function selectModularFaceSprites({
   faceState = null,
   pathState = null,
   t = 0,
+  dining = null,
 } = {}) {
   const turnBlink = pathState?.turn?.blinkPhase || null;
   const autoBlink = faceState?.autoBlink || null;
@@ -602,6 +603,18 @@ export function selectModularFaceSprites({
     mouthScaleY = 1.0;
   }
 
+  // Dialogue owns the jaw during speech. Bites and chuckles have their own timing.
+  let jawOpen = 1;
+  if (dining) {
+    const chuckle = isLaugh ? 0.35 + 0.65 * Math.abs(Math.sin(t * 12 + dining.wrist)) : 0;
+    jawOpen = isTalking ? (faceState?.speechOpen ?? 0) : Math.max(dining.chew, chuckle);
+    if (!isTalking && !isSurprised && !isDizzy && !isCrying && (isEating || dining.chew > 0.06 || isLaugh)) {
+      mouthKey = isLaugh ? "mouth_laugh_wide" : "mouth_eating_chew";
+      mouthScaleY = 0.46 + 0.54 * jawOpen;
+      if (jawOpen < 0.20) mouthKey = "mouth_smile";
+    }
+  }
+
   // 5. Blush & Expression FX
   let blushAlpha = 0;
   if (isLaugh) blushAlpha = 0.62;
@@ -627,6 +640,7 @@ export function selectModularFaceSprites({
     eyebrowsKey,
     noseKey: "nose",
     mouthKey,
+    jawOpen,
     mouthScaleY,
     whiskersLeftKey: "whiskers_left",
     whiskersRightKey: "whiskers_right",
