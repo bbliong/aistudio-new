@@ -9,6 +9,20 @@
       "fps": 30
     },
     {
+      "id": "naoki_ep01_page1_10_19s",
+      "title": "Naoki Ep01 Page 1 (10-19s) · Ekor Menggelitik Hidung",
+      "path": "scenes/naoki_ep01_page1_10_19s.json",
+      "durationSec": 10,
+      "fps": 30
+    },
+    {
+      "id": "naoki_ep01_page2_20_29s",
+      "title": "Naoki Ep01 Page 2 (20-29s) · Tarikan Pertama, Zoom Kaget",
+      "path": "scenes/naoki_ep01_page2_20_29s.json",
+      "durationSec": 10,
+      "fps": 30
+    },
+    {
       "id": "shot01_wave_jump",
       "title": "Shot 01 — Sapaan & Lompat Ceria (Standar POC v4)",
       "path": "scenes/shot01_wave_jump.json",

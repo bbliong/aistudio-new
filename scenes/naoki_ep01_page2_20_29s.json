@@ -1,0 +1,691 @@
+{
+ "id": "naoki_ep01_page2_20_29s",
+ "title": "Naoki Ep01 Page 2 (20-29s) \u00b7 Tarikan Pertama, Zoom Kaget",
+ "mode": "multi_rig",
+ "character": "characters/naoki/character-full.json",
+ "background": "backgrounds/naoki_page_living_room.png",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "frameCount": 300,
+ "qaFrames": [
+  15,
+  45,
+  75,
+  105,
+  135,
+  165,
+  195,
+  225,
+  255,
+  285
+ ],
+ "rendering": {
+  "meshSkinning": true,
+  "supersample": 2,
+  "contrast": 0.95,
+  "saturation": 0.96,
+  "brightness": 1.02,
+  "sepia": 0.04,
+  "edgeSoftnessPx": 0.3
+ },
+ "compositing": {
+  "celMultiplyShadow": true,
+  "bodyShadowAlpha": 0.34,
+  "footShadowAlpha": 0.28,
+  "topLightAlpha": 0.12,
+  "floorBounceAlpha": 0.16,
+  "midHazeAlpha": 0.1,
+  "midBlurPx": 0.42,
+  "sceneGlowAlpha": 0.07
+ },
+ "cuts": [
+  {
+   "id": "page2_insert_tangan",
+   "label": "Page 2 \u00b7 Insert Tangan Menangkap Ekor",
+   "start": 0,
+   "end": 1,
+   "background": "backgrounds/naoki_page_living_room.png",
+   "camera": {
+    "keyframes": [
+     {
+      "t": 0,
+      "zoom": 2.7,
+      "focusX": 1120,
+      "focusY": 780
+     },
+     {
+      "t": 1,
+      "zoom": 2.9,
+      "focusX": 1120,
+      "focusY": 780
+     }
+    ]
+   },
+   "occlusionMasks": [],
+   "compositing": {
+    "celMultiplyShadow": true,
+    "bodyShadowAlpha": 0.34,
+    "footShadowAlpha": 0.28,
+    "topLightAlpha": 0.12,
+    "floorBounceAlpha": 0.16,
+    "midHazeAlpha": 0.1,
+    "midBlurPx": 0.42,
+    "sceneGlowAlpha": 0.07
+   }
+  },
+  {
+   "id": "page2_zoom_kaget",
+   "label": "Page 2 \u00b7 ZOOM KAGET Poncat",
+   "start": 1,
+   "end": 3,
+   "background": "backgrounds/naoki_page_living_room.png",
+   "camera": {
+    "keyframes": [
+     {
+      "t": 1,
+      "zoom": 3.5,
+      "focusX": 1230,
+      "focusY": 620
+     },
+     {
+      "t": 3,
+      "zoom": 3.6,
+      "focusX": 1230,
+      "focusY": 620
+     }
+    ]
+   },
+   "occlusionMasks": [],
+   "compositing": {
+    "celMultiplyShadow": true,
+    "bodyShadowAlpha": 0.34,
+    "footShadowAlpha": 0.28,
+    "topLightAlpha": 0.12,
+    "floorBounceAlpha": 0.16,
+    "midHazeAlpha": 0.1,
+    "midBlurPx": 0.42,
+    "sceneGlowAlpha": 0.07
+   }
+  },
+  {
+   "id": "page2_spin",
+   "label": "Page 2 \u00b7 Wide Poncat Berputar Gasing",
+   "start": 3,
+   "end": 5,
+   "background": "backgrounds/naoki_page_living_room.png",
+   "camera": {
+    "keyframes": [
+     {
+      "t": 3,
+      "zoom": 1.15,
+      "focusX": 1050,
+      "focusY": 700
+     },
+     {
+      "t": 5,
+      "zoom": 1.25,
+      "focusX": 1050,
+      "focusY": 700
+     }
+    ]
+   },
+   "occlusionMasks": [],
+   "compositing": {
+    "celMultiplyShadow": true,
+    "bodyShadowAlpha": 0.34,
+    "footShadowAlpha": 0.28,
+    "topLightAlpha": 0.12,
+    "floorBounceAlpha": 0.16,
+    "midHazeAlpha": 0.1,
+    "midBlurPx": 0.42,
+    "sceneGlowAlpha": 0.07
+   }
+  },
+  {
+   "id": "page2_dizzy",
+   "label": "Page 2 \u00b7 Medium Pusing dan Bobol Bersorak",
+   "start": 5,
+   "end": 7,
+   "background": "backgrounds/naoki_page_living_room.png",
+   "camera": {
+    "keyframes": [
+     {
+      "t": 5,
+      "zoom": 1.8,
+      "focusX": 1280,
+      "focusY": 700
+     },
+     {
+      "t": 7,
+      "zoom": 1.9,
+      "focusX": 1280,
+      "focusY": 700
+     }
+    ]
+   },
+   "occlusionMasks": [],
+   "compositing": {
+    "celMultiplyShadow": true,
+    "bodyShadowAlpha": 0.34,
+    "footShadowAlpha": 0.28,
+    "topLightAlpha": 0.12,
+    "floorBounceAlpha": 0.16,
+    "midHazeAlpha": 0.1,
+    "midBlurPx": 0.42,
+    "sceneGlowAlpha": 0.07
+   }
+  },
+  {
+   "id": "page2_smug",
+   "label": "Page 2 \u00b7 Medium Sok Tenang, Naoki Mengincar Lagi",
+   "start": 7,
+   "end": 10,
+   "background": "backgrounds/naoki_page_living_room.png",
+   "camera": {
+    "keyframes": [
+     {
+      "t": 7,
+      "zoom": 1.9,
+      "focusX": 1120,
+      "focusY": 720
+     },
+     {
+      "t": 10,
+      "zoom": 2.2,
+      "focusX": 1120,
+      "focusY": 720
+     }
+    ]
+   },
+   "occlusionMasks": [],
+   "compositing": {
+    "celMultiplyShadow": true,
+    "bodyShadowAlpha": 0.34,
+    "footShadowAlpha": 0.28,
+    "topLightAlpha": 0.12,
+    "floorBounceAlpha": 0.16,
+    "midHazeAlpha": 0.1,
+    "midBlurPx": 0.42,
+    "sceneGlowAlpha": 0.07
+   }
+  }
+ ],
+ "actors": [
+  {
+   "id": "naoki",
+   "label": "Naoki",
+   "character": "characters/naoki/character-full.json",
+   "depth": "front",
+   "accessory": null,
+   "start": 0,
+   "end": 10,
+   "path": {
+    "mode": "keyframes",
+    "interpolation": "smooth",
+    "keyframes": [
+     {
+      "t": 0,
+      "x": 1010,
+      "y": 955,
+      "scale": 0.68,
+      "view": "right"
+     },
+     {
+      "t": 1,
+      "x": 1030,
+      "y": 955,
+      "scale": 0.68,
+      "view": "right"
+     },
+     {
+      "t": 3,
+      "x": 980,
+      "y": 960,
+      "scale": 0.68,
+      "view": "left"
+     },
+     {
+      "t": 5,
+      "x": 880,
+      "y": 965,
+      "scale": 0.68,
+      "view": "right"
+     },
+     {
+      "t": 7,
+      "x": 860,
+      "y": 965,
+      "scale": 0.68,
+      "view": "right"
+     },
+     {
+      "t": 10,
+      "x": 940,
+      "y": 960,
+      "scale": 0.68,
+      "view": "right"
+     }
+    ]
+   },
+   "choreography": {
+    "preset": "custom",
+    "strideWorld": 0.9,
+    "reaches": [
+     [
+      0,
+      0.2,
+      2.8,
+      3.2
+     ],
+     [
+      8.6,
+      9.0,
+      10,
+      10.2
+     ]
+    ],
+    "runs": [
+     [
+      3.1,
+      3.3,
+      4.7,
+      4.95
+     ]
+    ],
+    "jumps": [
+     [
+      5.6,
+      5.9,
+      6.4,
+      6.8
+     ]
+    ]
+   },
+   "expressions": [
+    [
+     1,
+     "torso_grin_ee"
+    ],
+    [
+     91,
+     "torso_laugh"
+    ],
+    [
+     151,
+     "torso_laugh"
+    ],
+    [
+     211,
+     "torso_smile"
+    ],
+    [
+     271,
+     "torso_grin_ee"
+    ]
+   ],
+   "acting": {
+    "enabled": true,
+    "bodyEnergy": 0.95,
+    "eyeLeadSec": 0.1,
+    "gaze": [
+     {
+      "t": 0,
+      "target": "actor:poncat",
+      "dur": 0.16
+     },
+     {
+      "t": 5,
+      "target": "actor:poncat",
+      "dur": 0.16
+     }
+    ],
+    "brows": [],
+    "triggers": []
+   }
+  },
+  {
+   "id": "poncat",
+   "label": "Poncat",
+   "character": "characters/poncat/character-full.json",
+   "depth": "front",
+   "accessory": null,
+   "start": 0,
+   "end": 10,
+   "path": {
+    "mode": "keyframes",
+    "interpolation": "smooth",
+    "keyframes": [
+     {
+      "t": 0,
+      "x": 1230,
+      "y": 960,
+      "scale": 1.0,
+      "view": "left"
+     },
+     {
+      "t": 1,
+      "x": 1220,
+      "y": 960,
+      "scale": 1.0,
+      "view": "left"
+     },
+     {
+      "t": 3,
+      "x": 1260,
+      "y": 950,
+      "scale": 1.0,
+      "view": "right"
+     },
+     {
+      "t": 4,
+      "x": 1420,
+      "y": 940,
+      "scale": 1.0,
+      "view": "right"
+     },
+     {
+      "t": 5,
+      "x": 1380,
+      "y": 950,
+      "scale": 1.0,
+      "view": "left"
+     },
+     {
+      "t": 7,
+      "x": 1340,
+      "y": 960,
+      "scale": 1.0,
+      "view": "left"
+     },
+     {
+      "t": 10,
+      "x": 1320,
+      "y": 960,
+      "scale": 1.0,
+      "view": "left"
+     }
+    ]
+   },
+   "choreography": {
+    "preset": "custom",
+    "strideWorld": 0.9,
+    "runs": [
+     [
+      3.1,
+      3.3,
+      4.8,
+      5.0
+     ]
+    ],
+    "sits": [
+     [
+      5.0,
+      5.5,
+      10,
+      10.2
+     ]
+    ]
+   },
+   "expressions": [
+    [
+     1,
+     "torso_smile"
+    ],
+    [
+     31,
+     "torso_surprised"
+    ],
+    [
+     91,
+     "torso_surprised"
+    ],
+    [
+     151,
+     "torso_worried"
+    ],
+    [
+     211,
+     "torso_smile"
+    ],
+    [
+     271,
+     "torso_grin_ee"
+    ]
+   ],
+   "acting": {
+    "enabled": true,
+    "bodyEnergy": 0.95,
+    "eyeLeadSec": 0.1,
+    "gaze": [
+     {
+      "t": 0,
+      "target": "actor:naoki",
+      "dur": 0.16
+     },
+     {
+      "t": 5,
+      "target": "actor:naoki",
+      "dur": 0.16
+     }
+    ],
+    "brows": [],
+    "triggers": []
+   }
+  },
+  {
+   "id": "bobol",
+   "label": "Bobol",
+   "character": "characters/bobol/character-full.json",
+   "depth": "front",
+   "accessory": null,
+   "start": 0,
+   "end": 10,
+   "path": {
+    "mode": "keyframes",
+    "interpolation": "smooth",
+    "keyframes": [
+     {
+      "t": 0,
+      "x": 1800,
+      "y": 975,
+      "scale": 0.72,
+      "view": "left"
+     },
+     {
+      "t": 5,
+      "x": 1800,
+      "y": 970,
+      "scale": 0.72,
+      "view": "left"
+     },
+     {
+      "t": 7,
+      "x": 1520,
+      "y": 960,
+      "scale": 0.72,
+      "view": "left"
+     },
+     {
+      "t": 10,
+      "x": 1560,
+      "y": 970,
+      "scale": 0.72,
+      "view": "left"
+     }
+    ]
+   },
+   "choreography": {
+    "preset": "custom",
+    "strideWorld": 0.9,
+    "jumps": [
+     [
+      5.8,
+      6.1,
+      6.7,
+      7.1
+     ],
+     [
+      7.4,
+      7.7,
+      8.2,
+      8.6
+     ]
+    ]
+   },
+   "expressions": [
+    [
+     1,
+     "torso_surprised"
+    ],
+    [
+     151,
+     "torso_laugh"
+    ],
+    [
+     211,
+     "torso_grin_ee"
+    ]
+   ],
+   "acting": {
+    "enabled": true,
+    "bodyEnergy": 0.95,
+    "eyeLeadSec": 0.1,
+    "gaze": [
+     {
+      "t": 0,
+      "target": "actor:poncat",
+      "dur": 0.16
+     },
+     {
+      "t": 5,
+      "target": "actor:poncat",
+      "dur": 0.16
+     }
+    ],
+    "brows": [],
+    "triggers": []
+   }
+  },
+  {
+   "id": "belang",
+   "label": "Belang",
+   "character": "characters/belang/character-full.json",
+   "depth": "front",
+   "accessory": null,
+   "start": 0,
+   "end": 10,
+   "path": {
+    "mode": "keyframes",
+    "interpolation": "smooth",
+    "keyframes": [
+     {
+      "t": 0,
+      "x": 150,
+      "y": 970,
+      "scale": 0.98,
+      "view": "right"
+     },
+     {
+      "t": 5,
+      "x": 150,
+      "y": 970,
+      "scale": 0.98,
+      "view": "right"
+     },
+     {
+      "t": 10,
+      "x": 600,
+      "y": 970,
+      "scale": 0.98,
+      "view": "right"
+     }
+    ]
+   },
+   "choreography": {
+    "preset": "custom",
+    "strideWorld": 0.9
+   },
+   "expressions": [
+    [
+     1,
+     "torso_worried"
+    ],
+    [
+     151,
+     "torso_surprised"
+    ],
+    [
+     241,
+     "torso_smile"
+    ]
+   ],
+   "acting": {
+    "enabled": true,
+    "bodyEnergy": 0.95,
+    "eyeLeadSec": 0.1,
+    "gaze": [
+     {
+      "t": 0,
+      "target": "actor:poncat",
+      "dur": 0.16
+     },
+     {
+      "t": 5,
+      "target": "actor:poncat",
+      "dur": 0.16
+     }
+    ],
+    "brows": [],
+    "triggers": []
+   }
+  }
+ ],
+ "props": [],
+ "transcript": [
+  {
+   "id": "p2_naoki_tarik",
+   "cutId": "page2_insert_tangan",
+   "actorId": "naoki",
+   "speaker": "Naoki",
+   "voiceName": "Puck",
+   "voiceStyle": "Iseng semangat",
+   "start": 0.2,
+   "end": 0.9,
+   "text": "Tarik!"
+  },
+  {
+   "id": "p2_poncat_kaget",
+   "cutId": "page2_zoom_kaget",
+   "actorId": "poncat",
+   "speaker": "Poncat",
+   "voiceName": "Fenrir",
+   "voiceStyle": "Kaget teatrikal",
+   "start": 1.2,
+   "end": 2.2,
+   "text": "Ekor saya!"
+  },
+  {
+   "id": "p2_bobol",
+   "cutId": "page2_dizzy",
+   "actorId": "bobol",
+   "speaker": "Bobol",
+   "voiceName": "Puck",
+   "voiceStyle": "Hiper bersorak",
+   "start": 5.8,
+   "end": 6.8,
+   "text": "Lagi! Lagi!"
+  },
+  {
+   "id": "p2_poncat_smug",
+   "cutId": "page2_smug",
+   "actorId": "poncat",
+   "speaker": "Poncat",
+   "voiceName": "Fenrir",
+   "voiceStyle": "Sok tenang gengsi",
+   "start": 7.6,
+   "end": 9.4,
+   "text": "Saya memang berencana duduk di sini."
+  }
+ ]
+}
