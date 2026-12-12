@@ -29,16 +29,16 @@ function buildRestGeometry(charConfig, view) {
 
   const floor_z = p.floor_z ?? 1.85;
   const ppu_torso = p.ppu_torso ?? 200.0;
-  const tw = (sp.torso_smile?.width ?? 370) / ppu_torso;
-  const th = (sp.torso_smile?.height ?? 628) / ppu_torso;
+  const tw = p.envelope_w ?? (sp.torso_smile?.width ?? 370) / ppu_torso;
+  const th = p.envelope_h ?? (sp.torso_smile?.height ?? 628) / ppu_torso;
   const torso_z0 = floor_z + (p.torso_offset_z ?? 0.60);
   const torso_z1 = torso_z0 + th;
   const torso_x0 = -0.5 * tw;
   const torso_x1 = +0.5 * tw;
 
   const ppu_leg = p.ppu_leg ?? 215.0;
-  const leg_w = (sp.leg_near?.width ?? 125) / ppu_leg;
-  const leg_h = (sp.leg_near?.height ?? 260) / ppu_leg;
+  const leg_w = p.leg_w_world ?? (sp.leg_near?.width ?? 125) / ppu_leg;
+  const leg_h = p.leg_h_world ?? (sp.leg_near?.height ?? 260) / ppu_leg;
   const leg_z0 = floor_z + (p.leg_offset_z ?? -0.035);
   const leg_z1 = leg_z0 + leg_h;
   const leg_near_cx = isCardFacing ? (p.leg_near_cx_card ?? -0.28) : (p.leg_near_cx ?? -0.26);
@@ -49,16 +49,16 @@ function buildRestGeometry(charConfig, view) {
   const leg_far_x1 = leg_far_x0 + leg_w;
 
   const ppu_arm = p.ppu_arm ?? 240.0;
-  const arm_len = (sp.arm_near_open?.width ?? 307) / ppu_arm;
-  const arm_h = ((sp.arm_near_open?.height ?? 99) / ppu_arm) * (p.arm_height_scale ?? 0.82);
+  const arm_len = p.arm_len_world ?? (sp.arm_near_open?.width ?? 307) / ppu_arm;
+  const arm_h = p.arm_h_world ?? ((sp.arm_near_open?.height ?? 99) / ppu_arm) * (p.arm_height_scale ?? 0.82);
   const sh_near_x = isCardFacing ? (p.sh_near_x_card ?? -0.46) : (p.sh_near_x ?? -0.52);
   const sh_near_z = torso_z0 + (p.sh_near_z_offset ?? 1.02);
   const sh_far_x = isCardFacing ? (p.sh_far_x_card ?? 0.52) : (p.sh_far_x ?? 0.52);
   const sh_far_z = torso_z0 + (p.sh_far_z_offset ?? 1.00);
 
   const ppu_tail = p.ppu_tail ?? 215.0;
-  const tail_len = (sp.tail?.width ?? 243) / ppu_tail;
-  const tail_h = (sp.tail?.height ?? 116) / ppu_tail;
+  const tail_len = p.tail_len_world ?? (sp.tail?.width ?? 243) / ppu_tail;
+  const tail_h = p.tail_h_world ?? (sp.tail?.height ?? 116) / ppu_tail;
   const tail_root_x =
     view === "back"
       ? (p.tail_root_x_back ?? 0.04)
@@ -588,6 +588,7 @@ function evaluateCustomAngles(t, pathState, choreoCfg = {}) {
     t1_deg: -2.0 + 10.0 * (runAmt + waveEnv + kneelEnv) * Math.sin(10.0 * t) + 6.0 * sitEnv * Math.sin(4.2 * t),
     t2_deg: -2.0 + 13.0 * (runAmt + waveEnv + kneelEnv) * Math.sin(10.0 * t - 0.6) + 8.0 * sitEnv * Math.sin(4.2 * t - 0.5),
     t3_deg: 0.0 + 16.0 * (runAmt + waveEnv + kneelEnv) * Math.sin(10.0 * t - 1.2) + 10.0 * sitEnv * Math.sin(4.2 * t - 1.0),
+    activity: { runAmt, waveEnv, jumpEnv, kneelEnv, sitEnv, writeEnv, deskHoldEnv, reachEnv },
   };
 }
 
@@ -636,5 +637,6 @@ export function evaluateRig(t, sceneConfig, pathState, charConfig, actingContext
     ln_lift: angles.ln_lift || 0,
     lf_lift: angles.lf_lift || 0,
     jumpEffect: angles.jumpEffect || null,
+    activity: angles.activity || null,
   };
 }

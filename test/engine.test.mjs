@@ -25,6 +25,12 @@ import {
   getActiveTranscriptLine,
   getSceneTranscript,
 } from "../engine/transcript.js";
+import {
+  detectModularActivity,
+  getModularHeadMetrics,
+  selectModularFaceSprites,
+  selectModularPoseSprites,
+} from "../engine/modular_rig.js";
 import { createMultiRigEvaluators, evaluateCutCamera, inspectMultiRigFrame, mergeProportionOverrides, resolveActiveCut } from "../engine/multi_rig.js";
 import { createPathEvaluator, createWorldProjectors } from "../engine/path.js";
 import { createPropEvaluator } from "../engine/props.js";
@@ -798,5 +804,95 @@ test("Anatomical walk gait (58% stance / 42% swing), staggered joint triggers, a
   }
   assert.ok(maxArmStepDeg < 45, `Jump arm swing must be continuous without snapping (<45 deg/frame), got ${maxArmStepDeg.toFixed(1)} deg`);
 });
+
+test("modular_rig.js validates Bambang full-rig v2 sprites, activity selection, separated faces, and head metrics", () => {
+  const bambangCfg = readJson("characters/bambang/character.json");
+  assert.equal(bambangCfg.rigMode, "modular_full");
+
+  // 1. Every sprite declared in Bambang's new character.json must exist on disk and use `full-rig/`
+  const spriteEntries = Object.entries(bambangCfg.sprites || {});
+  assert.ok(spriteEntries.length >= 55, `Expected full modular sprite catalog (>=55), got ${spriteEntries.length}`);
+  for (const [key, meta] of spriteEntries) {
+    assert.ok(meta.file.startsWith("full-rig/"), `Sprite '${key}' must use full-rig/ path, got '${meta.file}'`);
+    const absPath = path.join(STUDIO_ROOT, "characters/bambang", meta.file);
+    assert.ok(fs.existsSync(absPath), `Missing Bambang full-rig sprite on disk: ${meta.file}`);
+  }
+
+  // 2. Activity detection & pose sprite selection across idle, walk, run, jump, wave, write, desk_turn, sit, dizzy
+  assert.equal(detectModularActivity({ activity: { runAmt: 0.9 } }, { speed: 420 }), "run");
+  assert.equal(detectModularActivity({ activity: { waveEnv: 0.8 } }, { speed: 10 }), "wave");
+  assert.equal(detectModularActivity({ activity: { writeEnv: 0.9 } }, { speed: 0 }), "write");
+  assert.equal(detectModularActivity({ activity: { deskHoldEnv: 0.8 } }, { speed: 0 }), "desk_turn");
+  assert.equal(detectModularActivity({ activity: { jumpEnv: 0.7 } }, { speed: 0 }), "jump");
+  assert.equal(detectModularActivity({ activity: { sitEnv: 0.9 } }, { speed: 0 }), "sit");
+  assert.equal(detectModularActivity({}, {}, { enabled: true, mood: "dizzy" }), "dizzy");
+  assert.equal(detectModularActivity({}, { speed: 0 }), "idle");
+
+  const runPose = selectModularPoseSprites("run");
+  assert.equal(runPose.torsoKey, "torso_side");
+  assert.equal(runPose.drawSeparateCollar, true);
+  assert.equal(runPose.tailKey, "tail_up_2");
+
+  const wavePose = selectModularPoseSprites("wave");
+  assert.equal(wavePose.torsoKey, "torso_body");
+  assert.equal(wavePose.armNearKey, "arm_wave");
+  assert.equal(wavePose.armNearMode, "wave_pose");
+
+  const jumpPose = selectModularPoseSprites("jump");
+  assert.equal(jumpPose.legNearKey, "leg_bent_jump");
+
+  const sitPose = selectModularPoseSprites("sit");
+  assert.equal(sitPose.legNearKey, "leg_sit_curled");
+  assert.equal(sitPose.tailKey, "tail_fluffy_curl");
+
+  // 3. Separated facial expression sprite selection (`11_ekspresi_terpisah/`)
+  const blinkFace = selectModularFaceSprites({ exprKey: "torso_blink", faceState: { enabled: true, mood: "warm" } });
+  assert.equal(blinkFace.eyesKey, "eyes_sleep");
+  assert.equal(blinkFace.useDynamicPupils, false);
+
+  const sadFace = selectModularFaceSprites({ exprKey: "torso_worried", faceState: { enabled: true, mood: "worried" } });
+  assert.equal(sadFace.eyesKey, "eyes_sad_crying");
+  assert.equal(sadFace.mouthKey, "mouth_sad_frown");
+  assert.equal(sadFace.earLeftKey, "ear_sad_left");
+  assert.equal(sadFace.earRightKey, "ear_sad_right");
+  assert.equal(sadFace.eyebrowsKey, "eyebrows_sad");
+  assert.equal(sadFace.fxKey, "fx_teardrop");
+
+  const laughFace = selectModularFaceSprites({ exprKey: "torso_laugh", faceState: { enabled: true, mood: "laugh" } });
+  assert.equal(laughFace.eyesKey, "eyes_happy_laugh");
+  assert.equal(laughFace.mouthKey, "mouth_laugh_wide");
+  assert.equal(laughFace.eyebrowsKey, "eyebrows_happy");
+  assert.equal(laughFace.fxKey, "fx_sparkles");
+
+  const talkOpenFace = selectModularFaceSprites({
+    exprKey: "torso_talk",
+    faceState: { enabled: true, mood: "happy", speechOpen: 0.52 },
+  });
+  assert.equal(talkOpenFace.eyesKey, "eyes_normal");
+  assert.equal(talkOpenFace.useDynamicPupils, true);
+  assert.equal(talkOpenFace.mouthKey, "mouth_happy_open");
+
+  const dizzyFace = selectModularFaceSprites({ exprKey: "torso_dizzy" });
+  assert.equal(dizzyFace.eyesKey, "eyes_dizzy_mabok");
+  assert.equal(dizzyFace.mouthKey, "mouth_dizzy_wavy");
+  assert.equal(dizzyFace.fxKey, "fx_dizzy_stars");
+
+  // 4. Modular head & eye metrics remain finite and positioned cleanly above torso_z0
+  const shot5 = readJson("scenes/shot05_rainy_porch.json");
+  const charConfigs = {
+    "characters/bambang/character.json": bambangCfg,
+    "characters/bobol/character.json": readJson("characters/bobol/character.json"),
+    "characters/bluey/character.json": readJson("characters/bluey/character.json"),
+  };
+  const evalShot5 = createMultiRigEvaluators(shot5, charConfigs);
+  const bambangWrite = evalShot5(3.5).find((a) => a.id === "bambang_foyer_writer");
+  const metrics = getModularHeadMetrics(bambangWrite.rig, bambangCfg);
+  assert.ok(Number.isFinite(metrics.headCenter[0]) && Number.isFinite(metrics.headCenter[1]));
+  assert.ok(metrics.eyeCenter[1] > bambangWrite.rig.torso_z0 + 1.5, "Modular eyes must sit cleanly on head above torso");
+  assert.equal(detectModularActivity(bambangWrite.rig, bambangWrite.pathState, bambangWrite.faceState, bambangWrite.exprKey), "write");
+  const bambangTurned = evalShot5(6.2).find((a) => a.id === "bambang_foyer_writer");
+  assert.equal(detectModularActivity(bambangTurned.rig, bambangTurned.pathState, bambangTurned.faceState, bambangTurned.exprKey), "desk_turn");
+});
+
 
 

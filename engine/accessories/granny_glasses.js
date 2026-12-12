@@ -3,24 +3,29 @@
  * Mode: "overlay" — rendered on top of the character's head, tracking `R.M_head`.
  */
 import { matTransform } from "../math.js";
+import { getModularHeadMetrics } from "../modular_rig.js";
 
 export const grannyGlassesAccessory = {
   id: "granny_glasses",
   mode: "overlay",
-  render(ctx, { R, projectors }) {
+  render(ctx, { charConfig = null, R, projectors }) {
     const { PPU, wx, wz } = projectors;
-    const headAnchor = matTransform(
-      R.M_head,
-      0.16 + (R.turnHeadLeadX || 0),
-      R.torso_z0 + R.th * 0.61,
-    );
+    const isModular = charConfig?.rigMode === "modular_full";
+    const headMetrics = isModular ? getModularHeadMetrics(R, charConfig) : null;
+    const headAnchor = isModular
+      ? headMetrics.eyeCenter
+      : matTransform(
+          R.M_head,
+          0.16 + (R.turnHeadLeadX || 0),
+          R.torso_z0 + R.th * 0.61,
+        );
     const gx = wx(headAnchor[0]);
     const gy = wz(headAnchor[1]);
     const unit = PPU * (R.tw / 1.85);
 
     ctx.save();
     ctx.translate(gx, gy);
-    ctx.rotate(-R.a_head);
+    ctx.rotate(isModular ? headMetrics.headAngle : -R.a_head);
     ctx.scale(R.sx, R.sz);
 
     const drawFlowerLens = (cx) => {

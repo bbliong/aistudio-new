@@ -5,6 +5,7 @@
 import { getAccessory } from "./accessories/index.js";
 import { drawProceduralExpressionOverlay } from "./expressions.js";
 import { matTransform } from "./math.js";
+import { drawModularFullRigBody } from "./modular_actor.js";
 import { drawProp } from "./props.js";
 import {
   drawMeshHorizontalChain,
@@ -359,10 +360,36 @@ export function drawRiggedBody(
     }
   };
 
+  if (charConfig?.rigMode === "modular_full") {
+    drawModularFullRigBody(ctx, {
+      charConfig,
+      images,
+      pathState,
+      R,
+      projectors,
+      finish,
+      draft,
+      exprKey,
+      faceState,
+      showArcs,
+      accessoryDef,
+      props,
+      propImages,
+      baseFootX,
+      baseFootY,
+      arcCount,
+      t,
+      drawHeldProps,
+      drawMotionArcs,
+      drawJumpImpactFX,
+    });
+    return;
+  }
+
   const hasHeldProp = props.some((p) => p.visible && p.layer === "hold");
 
   if (accessoryDef?.mode === "overlay" && typeof accessoryDef.renderBehind === "function") {
-    accessoryDef.renderBehind(ctx, { torsoImg, images, pathState, R, projectors, t });
+    accessoryDef.renderBehind(ctx, { charConfig, torsoImg, images, pathState, R, projectors, t });
   }
 
   if (pathState.view === "back") {
@@ -389,7 +416,7 @@ export function drawRiggedBody(
   }
 
   if (accessoryDef?.mode === "overlay") {
-    accessoryDef.render(ctx, { torsoImg, images, pathState, R, projectors, t });
+    accessoryDef.render(ctx, { charConfig, torsoImg, images, pathState, R, projectors, t });
   }
   drawJumpImpactFX();
 }

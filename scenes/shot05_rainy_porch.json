@@ -169,10 +169,6 @@
       "id": "bambang_foyer_writer",
       "label": "Bambang",
       "character": "characters/bambang/character.json",
-      "proportionOverrides": {
-        "torso_offset_z": 0.38,
-        "ppu_leg": 110.0
-      },
       "depth": "front",
       "accessory": "writing_pen",
       "start": 2.60,
