@@ -13,7 +13,7 @@
   "proportions": {
     "floor_z": 1.85,
     "envelope_w": 1.96,
-    "envelope_h": 3.20,
+    "envelope_h": 3.2,
     "ppu_torso": 150,
     "ppu_leg": 255,
     "ppu_arm": 265,
@@ -48,10 +48,10 @@
   "modularRig": {
     "torso": {
       "widthWorld": 1.54,
-      "heightWorld": 1.50,
+      "heightWorld": 1.5,
       "offsetX": 0,
       "offsetZ": 0,
-      "sideWidthWorld": 1.40,
+      "sideWidthWorld": 1.4,
       "sideHeightWorld": 1.56,
       "collarWidthWorld": 1.04,
       "collarHeightWorld": 0.48,
@@ -60,7 +60,13 @@
     },
     "head": {
       "composite": true,
-      "jawRegion": [0.34, 0.65, 0.755, 0.86, 0.928],
+      "jawRegion": [
+        0.34,
+        0.65,
+        0.755,
+        0.86,
+        0.928
+      ],
       "widthWorld": 1.98,
       "heightWorld": 2.28,
       "offsetX": 0.0,
@@ -204,6 +210,46 @@
       "file": "full-rig/10_semua_potongan_master/36_kaki_terlipat_tiduran.png",
       "width": 309,
       "height": 196
+    },
+    "pose_tidur": {
+      "file": "pose-rig/naoki_tidur.png",
+      "width": 1077,
+      "height": 1041
+    },
+    "pose_geli": {
+      "file": "pose-rig/naoki_geli.png",
+      "width": 922,
+      "height": 1120
+    },
+    "pose_kaget": {
+      "file": "pose-rig/naoki_kaget.png",
+      "width": 739,
+      "height": 1115
+    },
+    "pose_takjub": {
+      "file": "pose-rig/naoki_takjub.png",
+      "width": 910,
+      "height": 1105
+    },
+    "pose_tawa": {
+      "file": "pose-rig/naoki_tawa.png",
+      "width": 789,
+      "height": 1108
+    },
+    "pose_turun": {
+      "file": "pose-rig/naoki_turun.png",
+      "width": 512,
+      "height": 709
+    },
+    "pose_jalan": {
+      "file": "pose-rig/naoki_jalan.png",
+      "width": 512,
+      "height": 821
+    },
+    "pose_raih": {
+      "file": "pose-rig/naoki_raih.png",
+      "width": 852,
+      "height": 1118
     }
   }
 }

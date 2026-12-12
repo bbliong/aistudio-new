@@ -6,6 +6,7 @@ import { evaluateFacePerformance } from "./acting.js";
 import { mix, smootherstep } from "./math.js";
 import { createPathEvaluator } from "./path.js";
 import { evaluateRig, getExpressionAtTime, showMotionArcsAtTime } from "./rig.js";
+import { evaluatePoseTrack } from "./pose_track.js";
 
 export function resolveActiveCut(t, sceneConfig) {
   const cuts = sceneConfig?.cuts;
@@ -157,6 +158,7 @@ export function createMultiRigEvaluators(sceneConfig, charConfigsByPath) {
         exprKey,
         faceState,
         showArcs,
+        poseState: evaluatePoseTrack(def.poseTrack, t),
       };
     });
   };

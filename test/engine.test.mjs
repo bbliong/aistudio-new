@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { evaluatePoseTrack } from "../engine/pose_track.js";
 import { fileURLToPath } from "node:url";
 import { DEG, clamp01, makeBoneLocalMat, matTransform, plateauC2, sampleSmoothTrack, smootherstep } from "../engine/math.js";
 import { getAccessoryMode, hasAccessory, isAccessoryActiveAt, listAccessories, registerAccessory } from "../engine/accessories/index.js";
@@ -1667,4 +1668,11 @@ test("naoki_ep01 scene: 11 cuts, canon cast, synced transcript, qa coverage", ()
       assert.ok(Number.isFinite(a.pathState.x) && Number.isFinite(a.pathState.y), `${a.id} finite at ${t}s`);
     }
   }
+});
+
+test("poseTrack selects acting pose per beat", () => {
+  const track=[{t:0,pose:"pose_tidur",height:330},{t:2,pose:"pose_geli",height:440}];
+  assert.equal(evaluatePoseTrack(track,1).pose,"pose_tidur");
+  assert.equal(evaluatePoseTrack(track,2.5).pose,"pose_geli");
+  assert.equal(evaluatePoseTrack([],0),null);
 });

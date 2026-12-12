@@ -73,7 +73,11 @@ export async function loadSceneAssets(baseUrl, sceneConfig) {
     const castImages = {};
     const cutBackgrounds = { [sceneConfig.background]: bgImg };
 
+    const propImages = {};
     await Promise.all([
+      ...(sceneConfig.props ?? [])
+        .filter((p) => (p.kind ?? "image") === "image" && p.file)
+        .map(async (p) => { propImages[p.id] = await loadImage(`${baseUrl}/${normalizeRelPath(p.file)}`); }),
       ...uniqueCharPaths.map(async (rawPath) => {
         const pack = await loadCharacterPack(baseUrl, rawPath);
         castConfigs[rawPath] = pack.config;
@@ -91,7 +95,7 @@ export async function loadSceneAssets(baseUrl, sceneConfig) {
       castConfigs,
       castImages,
       charConfig: null,
-      propImages: {},
+      propImages,
     };
   }
 
