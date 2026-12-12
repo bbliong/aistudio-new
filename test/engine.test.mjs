@@ -1533,3 +1533,30 @@ test("selectSupportedVideoMimeType prefers MP4/H.264 and falls back to WebM", ()
 
   assert.equal(selectSupportedVideoMimeType(() => false), null);
 });
+
+test("naoki character.json and character-full.json validate sprites, dynamicComposite eyes, jawRegion, and FK rig", () => {
+  const sampleScene = readJson("scenes/shot01_wave_jump.json");
+  for (const cfgFile of ["characters/naoki/character.json", "characters/naoki/character-full.json"]) {
+    const cfg = readJson(cfgFile);
+    assert.equal(cfg.rigMode, "modular_full", `${cfgFile} must use modular_full`);
+    assert.equal(cfg.modularRig?.head?.composite, true);
+    assert.equal(cfg.modularRig?.head?.eyes?.dynamicComposite, true);
+    assert.equal(cfg.modularRig?.head?.jawRegion?.length, 5);
+    assert.equal(cfg.profile?.gender, "male");
+    assert.equal(cfg.profile?.eyelashes, false);
+
+    for (const [key, meta] of Object.entries(cfg.sprites || {})) {
+      const abs = path.join(STUDIO_ROOT, "characters", "naoki", meta.file);
+      assert.ok(fs.existsSync(abs), `Missing sprite ${key} (${meta.file}) in ${cfgFile}`);
+      const hdr = fs.readFileSync(abs);
+      assert.equal(hdr.readUInt32BE(16), meta.width, `Width mismatch for naoki.${key}`);
+      assert.equal(hdr.readUInt32BE(20), meta.height, `Height mismatch for naoki.${key}`);
+    }
+
+    const pathEval = createPathEvaluator(sampleScene, cfg);
+    const ps = pathEval(1.5);
+    const R = evaluateRig(1.5, sampleScene, ps, cfg);
+    const metrics = getModularHeadMetrics(R, cfg);
+    assert.ok(Number.isFinite(metrics.headCenter[0]) && Number.isFinite(metrics.headCenter[1]));
+  }
+});
