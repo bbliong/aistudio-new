@@ -1,0 +1,1425 @@
+{
+  "pack_name": "kucing_abu_bluey_sprites",
+  "character": "Kucing Abu-abu Kecokelatan (Taupe - Gaya Bluey)",
+  "total_sprite_files": 156,
+  "total_files_including_manifest": 157,
+  "folders_summary": {
+    "01_idle_berdiri": 14,
+    "02_melambai": 11,
+    "03_berjalan": 10,
+    "04_berlari": 9,
+    "05_melompat": 9,
+    "06_merangkak": 8,
+    "07_berputar_mabok": 8,
+    "08_tiduran": 8,
+    "09_duduk_dan_gemuk": 12,
+    "10_semua_potongan_master": 37,
+    "11_ekspresi_terpisah": 30
+  },
+  "files": [
+    {
+      "path": "01_idle_berdiri/kepala_senyum.png",
+      "folder": "01_idle_berdiri",
+      "filename": "kepala_senyum.png",
+      "width": 636,
+      "height": 624,
+      "dimensions": "636x624",
+      "size_bytes": 401423
+    },
+    {
+      "path": "01_idle_berdiri/kepala_modular_senyum.png",
+      "folder": "01_idle_berdiri",
+      "filename": "kepala_modular_senyum.png",
+      "width": 740,
+      "height": 550,
+      "dimensions": "740x550",
+      "size_bytes": 366018
+    },
+    {
+      "path": "01_idle_berdiri/telinga_kiri.png",
+      "folder": "01_idle_berdiri",
+      "filename": "telinga_kiri.png",
+      "width": 250,
+      "height": 405,
+      "dimensions": "250x405",
+      "size_bytes": 78513
+    },
+    {
+      "path": "01_idle_berdiri/telinga_kanan.png",
+      "folder": "01_idle_berdiri",
+      "filename": "telinga_kanan.png",
+      "width": 227,
+      "height": 333,
+      "dimensions": "227x333",
+      "size_bytes": 61178
+    },
+    {
+      "path": "01_idle_berdiri/badan_depan_silinder.png",
+      "folder": "01_idle_berdiri",
+      "filename": "badan_depan_silinder.png",
+      "width": 455,
+      "height": 553,
+      "dimensions": "455x553",
+      "size_bytes": 176584
+    },
+    {
+      "path": "01_idle_berdiri/tangan_kiri_lurus.png",
+      "folder": "01_idle_berdiri",
+      "filename": "tangan_kiri_lurus.png",
+      "width": 167,
+      "height": 487,
+      "dimensions": "167x487",
+      "size_bytes": 70583
+    },
+    {
+      "path": "01_idle_berdiri/tangan_kanan_lurus.png",
+      "folder": "01_idle_berdiri",
+      "filename": "tangan_kanan_lurus.png",
+      "width": 166,
+      "height": 486,
+      "dimensions": "166x486",
+      "size_bytes": 70946
+    },
+    {
+      "path": "01_idle_berdiri/kaki_kiri_berdiri.png",
+      "folder": "01_idle_berdiri",
+      "filename": "kaki_kiri_berdiri.png",
+      "width": 210,
+      "height": 426,
+      "dimensions": "210x426",
+      "size_bytes": 71270
+    },
+    {
+      "path": "01_idle_berdiri/kaki_kanan_berdiri.png",
+      "folder": "01_idle_berdiri",
+      "filename": "kaki_kanan_berdiri.png",
+      "width": 202,
+      "height": 384,
+      "dimensions": "202x384",
+      "size_bytes": 58032
+    },
+    {
+      "path": "01_idle_berdiri/ekor_tegak.png",
+      "folder": "01_idle_berdiri",
+      "filename": "ekor_tegak.png",
+      "width": 467,
+      "height": 298,
+      "dimensions": "467x298",
+      "size_bytes": 88976
+    },
+    {
+      "path": "01_idle_berdiri/kumis_kiri.png",
+      "folder": "01_idle_berdiri",
+      "filename": "kumis_kiri.png",
+      "width": 207,
+      "height": 154,
+      "dimensions": "207x154",
+      "size_bytes": 43202
+    },
+    {
+      "path": "01_idle_berdiri/kumis_kanan.png",
+      "folder": "01_idle_berdiri",
+      "filename": "kumis_kanan.png",
+      "width": 136,
+      "height": 158,
+      "dimensions": "136x158",
+      "size_bytes": 26830
+    },
+    {
+      "path": "01_idle_berdiri/kumis_lengkap.png",
+      "folder": "01_idle_berdiri",
+      "filename": "kumis_lengkap.png",
+      "width": 503,
+      "height": 188,
+      "dimensions": "503x188",
+      "size_bytes": 29253
+    },
+    {
+      "path": "01_idle_berdiri/full_pose_idle_asli.png",
+      "folder": "01_idle_berdiri",
+      "filename": "full_pose_idle_asli.png",
+      "width": 218,
+      "height": 400,
+      "dimensions": "218x400",
+      "size_bytes": 77070
+    },
+    {
+      "path": "02_melambai/kepala_tertawa.png",
+      "folder": "02_melambai",
+      "filename": "kepala_tertawa.png",
+      "width": 642,
+      "height": 621,
+      "dimensions": "642x621",
+      "size_bytes": 396228
+    },
+    {
+      "path": "02_melambai/kepala_senyum.png",
+      "folder": "02_melambai",
+      "filename": "kepala_senyum.png",
+      "width": 636,
+      "height": 624,
+      "dimensions": "636x624",
+      "size_bytes": 401423
+    },
+    {
+      "path": "02_melambai/badan_depan_silinder.png",
+      "folder": "02_melambai",
+      "filename": "badan_depan_silinder.png",
+      "width": 455,
+      "height": 553,
+      "dimensions": "455x553",
+      "size_bytes": 176584
+    },
+    {
+      "path": "02_melambai/tangan_melambai_atas.png",
+      "folder": "02_melambai",
+      "filename": "tangan_melambai_atas.png",
+      "width": 377,
+      "height": 399,
+      "dimensions": "377x399",
+      "size_bytes": 94406
+    },
+    {
+      "path": "02_melambai/tangan_terbuka_samping.png",
+      "folder": "02_melambai",
+      "filename": "tangan_terbuka_samping.png",
+      "width": 480,
+      "height": 225,
+      "dimensions": "480x225",
+      "size_bytes": 87913
+    },
+    {
+      "path": "02_melambai/tangan_kiri_lurus.png",
+      "folder": "02_melambai",
+      "filename": "tangan_kiri_lurus.png",
+      "width": 167,
+      "height": 487,
+      "dimensions": "167x487",
+      "size_bytes": 70583
+    },
+    {
+      "path": "02_melambai/tangan_kanan_lurus.png",
+      "folder": "02_melambai",
+      "filename": "tangan_kanan_lurus.png",
+      "width": 166,
+      "height": 486,
+      "dimensions": "166x486",
+      "size_bytes": 70946
+    },
+    {
+      "path": "02_melambai/kaki_kiri_berdiri.png",
+      "folder": "02_melambai",
+      "filename": "kaki_kiri_berdiri.png",
+      "width": 210,
+      "height": 426,
+      "dimensions": "210x426",
+      "size_bytes": 71270
+    },
+    {
+      "path": "02_melambai/kaki_kanan_berdiri.png",
+      "folder": "02_melambai",
+      "filename": "kaki_kanan_berdiri.png",
+      "width": 202,
+      "height": 384,
+      "dimensions": "202x384",
+      "size_bytes": 58032
+    },
+    {
+      "path": "02_melambai/ekor_bergoyang.png",
+      "folder": "02_melambai",
+      "filename": "ekor_bergoyang.png",
+      "width": 424,
+      "height": 359,
+      "dimensions": "424x359",
+      "size_bytes": 104552
+    },
+    {
+      "path": "02_melambai/full_pose_melambai.png",
+      "folder": "02_melambai",
+      "filename": "full_pose_melambai.png",
+      "width": 643,
+      "height": 741,
+      "dimensions": "643x741",
+      "size_bytes": 348044
+    },
+    {
+      "path": "03_berjalan/kepala_senyum.png",
+      "folder": "03_berjalan",
+      "filename": "kepala_senyum.png",
+      "width": 636,
+      "height": 624,
+      "dimensions": "636x624",
+      "size_bytes": 401423
+    },
+    {
+      "path": "03_berjalan/badan_depan_silinder.png",
+      "folder": "03_berjalan",
+      "filename": "badan_depan_silinder.png",
+      "width": 455,
+      "height": 553,
+      "dimensions": "455x553",
+      "size_bytes": 176584
+    },
+    {
+      "path": "03_berjalan/badan_samping_jalan.png",
+      "folder": "03_berjalan",
+      "filename": "badan_samping_jalan.png",
+      "width": 449,
+      "height": 564,
+      "dimensions": "449x564",
+      "size_bytes": 225621
+    },
+    {
+      "path": "03_berjalan/tangan_mengayun_depan.png",
+      "folder": "03_berjalan",
+      "filename": "tangan_mengayun_depan.png",
+      "width": 388,
+      "height": 392,
+      "dimensions": "388x392",
+      "size_bytes": 95025
+    },
+    {
+      "path": "03_berjalan/tangan_mengayun_belakang.png",
+      "folder": "03_berjalan",
+      "filename": "tangan_mengayun_belakang.png",
+      "width": 369,
+      "height": 406,
+      "dimensions": "369x406",
+      "size_bytes": 94722
+    },
+    {
+      "path": "03_berjalan/kaki_melangkah_depan.png",
+      "folder": "03_berjalan",
+      "filename": "kaki_melangkah_depan.png",
+      "width": 326,
+      "height": 375,
+      "dimensions": "326x375",
+      "size_bytes": 86293
+    },
+    {
+      "path": "03_berjalan/kaki_melangkah_belakang.png",
+      "folder": "03_berjalan",
+      "filename": "kaki_melangkah_belakang.png",
+      "width": 315,
+      "height": 430,
+      "dimensions": "315x430",
+      "size_bytes": 99572
+    },
+    {
+      "path": "03_berjalan/ekor_tegak.png",
+      "folder": "03_berjalan",
+      "filename": "ekor_tegak.png",
+      "width": 467,
+      "height": 298,
+      "dimensions": "467x298",
+      "size_bytes": 88976
+    },
+    {
+      "path": "03_berjalan/ekor_bergoyang.png",
+      "folder": "03_berjalan",
+      "filename": "ekor_bergoyang.png",
+      "width": 424,
+      "height": 359,
+      "dimensions": "424x359",
+      "size_bytes": 104552
+    },
+    {
+      "path": "03_berjalan/full_pose_berjalan.png",
+      "folder": "03_berjalan",
+      "filename": "full_pose_berjalan.png",
+      "width": 625,
+      "height": 737,
+      "dimensions": "625x737",
+      "size_bytes": 374695
+    },
+    {
+      "path": "04_berlari/kepala_tertawa.png",
+      "folder": "04_berlari",
+      "filename": "kepala_tertawa.png",
+      "width": 642,
+      "height": 621,
+      "dimensions": "642x621",
+      "size_bytes": 396228
+    },
+    {
+      "path": "04_berlari/badan_samping_jalan.png",
+      "folder": "04_berlari",
+      "filename": "badan_samping_jalan.png",
+      "width": 449,
+      "height": 564,
+      "dimensions": "449x564",
+      "size_bytes": 225621
+    },
+    {
+      "path": "04_berlari/tangan_mengayun_depan.png",
+      "folder": "04_berlari",
+      "filename": "tangan_mengayun_depan.png",
+      "width": 388,
+      "height": 392,
+      "dimensions": "388x392",
+      "size_bytes": 95025
+    },
+    {
+      "path": "04_berlari/tangan_mengayun_belakang.png",
+      "folder": "04_berlari",
+      "filename": "tangan_mengayun_belakang.png",
+      "width": 369,
+      "height": 406,
+      "dimensions": "369x406",
+      "size_bytes": 94722
+    },
+    {
+      "path": "04_berlari/kaki_melangkah_depan.png",
+      "folder": "04_berlari",
+      "filename": "kaki_melangkah_depan.png",
+      "width": 326,
+      "height": 375,
+      "dimensions": "326x375",
+      "size_bytes": 86293
+    },
+    {
+      "path": "04_berlari/kaki_melangkah_belakang.png",
+      "folder": "04_berlari",
+      "filename": "kaki_melangkah_belakang.png",
+      "width": 315,
+      "height": 430,
+      "dimensions": "315x430",
+      "size_bytes": 99572
+    },
+    {
+      "path": "04_berlari/ekor_tegak.png",
+      "folder": "04_berlari",
+      "filename": "ekor_tegak.png",
+      "width": 467,
+      "height": 298,
+      "dimensions": "467x298",
+      "size_bytes": 88976
+    },
+    {
+      "path": "04_berlari/ekor_bergoyang.png",
+      "folder": "04_berlari",
+      "filename": "ekor_bergoyang.png",
+      "width": 424,
+      "height": 359,
+      "dimensions": "424x359",
+      "size_bytes": 104552
+    },
+    {
+      "path": "04_berlari/full_pose_berlari.png",
+      "folder": "04_berlari",
+      "filename": "full_pose_berlari.png",
+      "width": 645,
+      "height": 732,
+      "dimensions": "645x732",
+      "size_bytes": 378934
+    },
+    {
+      "path": "05_melompat/kepala_tertawa.png",
+      "folder": "05_melompat",
+      "filename": "kepala_tertawa.png",
+      "width": 642,
+      "height": 621,
+      "dimensions": "642x621",
+      "size_bytes": 396228
+    },
+    {
+      "path": "05_melompat/kepala_kaget.png",
+      "folder": "05_melompat",
+      "filename": "kepala_kaget.png",
+      "width": 638,
+      "height": 627,
+      "dimensions": "638x627",
+      "size_bytes": 402389
+    },
+    {
+      "path": "05_melompat/badan_depan_silinder.png",
+      "folder": "05_melompat",
+      "filename": "badan_depan_silinder.png",
+      "width": 455,
+      "height": 553,
+      "dimensions": "455x553",
+      "size_bytes": 176584
+    },
+    {
+      "path": "05_melompat/tangan_terangkat_lompat.png",
+      "folder": "05_melompat",
+      "filename": "tangan_terangkat_lompat.png",
+      "width": 349,
+      "height": 418,
+      "dimensions": "349x418",
+      "size_bytes": 94460
+    },
+    {
+      "path": "05_melompat/tangan_terbuka_samping.png",
+      "folder": "05_melompat",
+      "filename": "tangan_terbuka_samping.png",
+      "width": 480,
+      "height": 225,
+      "dimensions": "480x225",
+      "size_bytes": 87913
+    },
+    {
+      "path": "05_melompat/kaki_menekuk_lompat.png",
+      "folder": "05_melompat",
+      "filename": "kaki_menekuk_lompat.png",
+      "width": 356,
+      "height": 331,
+      "dimensions": "356x331",
+      "size_bytes": 88073
+    },
+    {
+      "path": "05_melompat/kaki_kiri_berdiri.png",
+      "folder": "05_melompat",
+      "filename": "kaki_kiri_berdiri.png",
+      "width": 210,
+      "height": 426,
+      "dimensions": "210x426",
+      "size_bytes": 71270
+    },
+    {
+      "path": "05_melompat/ekor_tegak.png",
+      "folder": "05_melompat",
+      "filename": "ekor_tegak.png",
+      "width": 467,
+      "height": 298,
+      "dimensions": "467x298",
+      "size_bytes": 88976
+    },
+    {
+      "path": "05_melompat/full_pose_melompat.png",
+      "folder": "05_melompat",
+      "filename": "full_pose_melompat.png",
+      "width": 667,
+      "height": 699,
+      "dimensions": "667x699",
+      "size_bytes": 349915
+    },
+    {
+      "path": "06_merangkak/kepala_senyum.png",
+      "folder": "06_merangkak",
+      "filename": "kepala_senyum.png",
+      "width": 636,
+      "height": 624,
+      "dimensions": "636x624",
+      "size_bytes": 401423
+    },
+    {
+      "path": "06_merangkak/badan_samping_merangkak.png",
+      "folder": "06_merangkak",
+      "filename": "badan_samping_merangkak.png",
+      "width": 609,
+      "height": 467,
+      "dimensions": "609x467",
+      "size_bytes": 250078
+    },
+    {
+      "path": "06_merangkak/cakar_depan_kiri.png",
+      "folder": "06_merangkak",
+      "filename": "cakar_depan_kiri.png",
+      "width": 166,
+      "height": 186,
+      "dimensions": "166x186",
+      "size_bytes": 31192
+    },
+    {
+      "path": "06_merangkak/cakar_depan_kanan.png",
+      "folder": "06_merangkak",
+      "filename": "cakar_depan_kanan.png",
+      "width": 165,
+      "height": 185,
+      "dimensions": "165x185",
+      "size_bytes": 31512
+    },
+    {
+      "path": "06_merangkak/tangan_mengayun_depan.png",
+      "folder": "06_merangkak",
+      "filename": "tangan_mengayun_depan.png",
+      "width": 388,
+      "height": 392,
+      "dimensions": "388x392",
+      "size_bytes": 95025
+    },
+    {
+      "path": "06_merangkak/kaki_menekuk_lompat.png",
+      "folder": "06_merangkak",
+      "filename": "kaki_menekuk_lompat.png",
+      "width": 356,
+      "height": 331,
+      "dimensions": "356x331",
+      "size_bytes": 88073
+    },
+    {
+      "path": "06_merangkak/ekor_bergoyang.png",
+      "folder": "06_merangkak",
+      "filename": "ekor_bergoyang.png",
+      "width": 424,
+      "height": 359,
+      "dimensions": "424x359",
+      "size_bytes": 104552
+    },
+    {
+      "path": "06_merangkak/full_pose_merangkak.png",
+      "folder": "06_merangkak",
+      "filename": "full_pose_merangkak.png",
+      "width": 799,
+      "height": 499,
+      "dimensions": "799x499",
+      "size_bytes": 336650
+    },
+    {
+      "path": "07_berputar_mabok/kepala_kaget.png",
+      "folder": "07_berputar_mabok",
+      "filename": "kepala_kaget.png",
+      "width": 638,
+      "height": 627,
+      "dimensions": "638x627",
+      "size_bytes": 402389
+    },
+    {
+      "path": "07_berputar_mabok/kepala_mengantuk.png",
+      "folder": "07_berputar_mabok",
+      "filename": "kepala_mengantuk.png",
+      "width": 673,
+      "height": 487,
+      "dimensions": "673x487",
+      "size_bytes": 367739
+    },
+    {
+      "path": "07_berputar_mabok/badan_depan_silinder.png",
+      "folder": "07_berputar_mabok",
+      "filename": "badan_depan_silinder.png",
+      "width": 455,
+      "height": 553,
+      "dimensions": "455x553",
+      "size_bytes": 176584
+    },
+    {
+      "path": "07_berputar_mabok/tangan_terbuka_samping.png",
+      "folder": "07_berputar_mabok",
+      "filename": "tangan_terbuka_samping.png",
+      "width": 480,
+      "height": 225,
+      "dimensions": "480x225",
+      "size_bytes": 87913
+    },
+    {
+      "path": "07_berputar_mabok/tangan_terangkat_lompat.png",
+      "folder": "07_berputar_mabok",
+      "filename": "tangan_terangkat_lompat.png",
+      "width": 349,
+      "height": 418,
+      "dimensions": "349x418",
+      "size_bytes": 94460
+    },
+    {
+      "path": "07_berputar_mabok/kaki_menekuk_lompat.png",
+      "folder": "07_berputar_mabok",
+      "filename": "kaki_menekuk_lompat.png",
+      "width": 356,
+      "height": 331,
+      "dimensions": "356x331",
+      "size_bytes": 88073
+    },
+    {
+      "path": "07_berputar_mabok/ekor_melingkar.png",
+      "folder": "07_berputar_mabok",
+      "filename": "ekor_melingkar.png",
+      "width": 434,
+      "height": 340,
+      "dimensions": "434x340",
+      "size_bytes": 102699
+    },
+    {
+      "path": "07_berputar_mabok/full_pose_berputar_mabok.png",
+      "folder": "07_berputar_mabok",
+      "filename": "full_pose_berputar_mabok.png",
+      "width": 707,
+      "height": 715,
+      "dimensions": "707x715",
+      "size_bytes": 383381
+    },
+    {
+      "path": "08_tiduran/kepala_mengantuk.png",
+      "folder": "08_tiduran",
+      "filename": "kepala_mengantuk.png",
+      "width": 673,
+      "height": 487,
+      "dimensions": "673x487",
+      "size_bytes": 367739
+    },
+    {
+      "path": "08_tiduran/kepala_senyum.png",
+      "folder": "08_tiduran",
+      "filename": "kepala_senyum.png",
+      "width": 636,
+      "height": 624,
+      "dimensions": "636x624",
+      "size_bytes": 401423
+    },
+    {
+      "path": "08_tiduran/badan_samping_merangkak.png",
+      "folder": "08_tiduran",
+      "filename": "badan_samping_merangkak.png",
+      "width": 609,
+      "height": 467,
+      "dimensions": "609x467",
+      "size_bytes": 250078
+    },
+    {
+      "path": "08_tiduran/tangan_kiri_lurus.png",
+      "folder": "08_tiduran",
+      "filename": "tangan_kiri_lurus.png",
+      "width": 167,
+      "height": 487,
+      "dimensions": "167x487",
+      "size_bytes": 70583
+    },
+    {
+      "path": "08_tiduran/tangan_kanan_lurus.png",
+      "folder": "08_tiduran",
+      "filename": "tangan_kanan_lurus.png",
+      "width": 166,
+      "height": 486,
+      "dimensions": "166x486",
+      "size_bytes": 70946
+    },
+    {
+      "path": "08_tiduran/kaki_terlipat_tiduran.png",
+      "folder": "08_tiduran",
+      "filename": "kaki_terlipat_tiduran.png",
+      "width": 351,
+      "height": 287,
+      "dimensions": "351x287",
+      "size_bytes": 82307
+    },
+    {
+      "path": "08_tiduran/ekor_menjuntai.png",
+      "folder": "08_tiduran",
+      "filename": "ekor_menjuntai.png",
+      "width": 293,
+      "height": 470,
+      "dimensions": "293x470",
+      "size_bytes": 101975
+    },
+    {
+      "path": "08_tiduran/full_pose_tiduran.png",
+      "folder": "08_tiduran",
+      "filename": "full_pose_tiduran.png",
+      "width": 812,
+      "height": 381,
+      "dimensions": "812x381",
+      "size_bytes": 324167
+    },
+    {
+      "path": "09_duduk_dan_gemuk/kepala_senyum.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "kepala_senyum.png",
+      "width": 636,
+      "height": 624,
+      "dimensions": "636x624",
+      "size_bytes": 401423
+    },
+    {
+      "path": "09_duduk_dan_gemuk/kepala_tertawa.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "kepala_tertawa.png",
+      "width": 642,
+      "height": 621,
+      "dimensions": "642x621",
+      "size_bytes": 396228
+    },
+    {
+      "path": "09_duduk_dan_gemuk/badan_depan_silinder.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "badan_depan_silinder.png",
+      "width": 455,
+      "height": 553,
+      "dimensions": "455x553",
+      "size_bytes": 176584
+    },
+    {
+      "path": "09_duduk_dan_gemuk/badan_gemuk.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "badan_gemuk.png",
+      "width": 628,
+      "height": 586,
+      "dimensions": "628x586",
+      "size_bytes": 264760
+    },
+    {
+      "path": "09_duduk_dan_gemuk/tangan_kiri_lurus.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "tangan_kiri_lurus.png",
+      "width": 167,
+      "height": 487,
+      "dimensions": "167x487",
+      "size_bytes": 70583
+    },
+    {
+      "path": "09_duduk_dan_gemuk/tangan_kanan_lurus.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "tangan_kanan_lurus.png",
+      "width": 166,
+      "height": 486,
+      "dimensions": "166x486",
+      "size_bytes": 70946
+    },
+    {
+      "path": "09_duduk_dan_gemuk/kaki_duduk.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "kaki_duduk.png",
+      "width": 398,
+      "height": 243,
+      "dimensions": "398x243",
+      "size_bytes": 81857
+    },
+    {
+      "path": "09_duduk_dan_gemuk/kaki_kiri_berdiri.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "kaki_kiri_berdiri.png",
+      "width": 210,
+      "height": 426,
+      "dimensions": "210x426",
+      "size_bytes": 71270
+    },
+    {
+      "path": "09_duduk_dan_gemuk/ekor_tegak.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "ekor_tegak.png",
+      "width": 467,
+      "height": 298,
+      "dimensions": "467x298",
+      "size_bytes": 88976
+    },
+    {
+      "path": "09_duduk_dan_gemuk/full_pose_duduk.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "full_pose_duduk.png",
+      "width": 583,
+      "height": 660,
+      "dimensions": "583x660",
+      "size_bytes": 309306
+    },
+    {
+      "path": "09_duduk_dan_gemuk/full_pose_berpikir.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "full_pose_berpikir.png",
+      "width": 580,
+      "height": 742,
+      "dimensions": "580x742",
+      "size_bytes": 324225
+    },
+    {
+      "path": "09_duduk_dan_gemuk/full_pose_badan_gemuk.png",
+      "folder": "09_duduk_dan_gemuk",
+      "filename": "full_pose_badan_gemuk.png",
+      "width": 646,
+      "height": 741,
+      "dimensions": "646x741",
+      "size_bytes": 365424
+    },
+    {
+      "path": "10_semua_potongan_master/01_kepala_modular_senyum.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "01_kepala_modular_senyum.png",
+      "width": 740,
+      "height": 550,
+      "dimensions": "740x550",
+      "size_bytes": 366018
+    },
+    {
+      "path": "10_semua_potongan_master/02_kepala_senyum.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "02_kepala_senyum.png",
+      "width": 636,
+      "height": 624,
+      "dimensions": "636x624",
+      "size_bytes": 401423
+    },
+    {
+      "path": "10_semua_potongan_master/03_kepala_tertawa.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "03_kepala_tertawa.png",
+      "width": 642,
+      "height": 621,
+      "dimensions": "642x621",
+      "size_bytes": 396228
+    },
+    {
+      "path": "10_semua_potongan_master/04_kepala_kaget.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "04_kepala_kaget.png",
+      "width": 638,
+      "height": 627,
+      "dimensions": "638x627",
+      "size_bytes": 402389
+    },
+    {
+      "path": "10_semua_potongan_master/05_kepala_sedih.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "05_kepala_sedih.png",
+      "width": 691,
+      "height": 488,
+      "dimensions": "691x488",
+      "size_bytes": 376038
+    },
+    {
+      "path": "10_semua_potongan_master/06_kepala_marah.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "06_kepala_marah.png",
+      "width": 649,
+      "height": 531,
+      "dimensions": "649x531",
+      "size_bytes": 378197
+    },
+    {
+      "path": "10_semua_potongan_master/07_kepala_mengantuk.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "07_kepala_mengantuk.png",
+      "width": 673,
+      "height": 487,
+      "dimensions": "673x487",
+      "size_bytes": 367739
+    },
+    {
+      "path": "10_semua_potongan_master/08_telinga_kiri.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "08_telinga_kiri.png",
+      "width": 250,
+      "height": 405,
+      "dimensions": "250x405",
+      "size_bytes": 78513
+    },
+    {
+      "path": "10_semua_potongan_master/09_telinga_kanan.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "09_telinga_kanan.png",
+      "width": 227,
+      "height": 333,
+      "dimensions": "227x333",
+      "size_bytes": 61178
+    },
+    {
+      "path": "10_semua_potongan_master/10_telinga_sepasang.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "10_telinga_sepasang.png",
+      "width": 597,
+      "height": 405,
+      "dimensions": "597x405",
+      "size_bytes": 116288
+    },
+    {
+      "path": "10_semua_potongan_master/11_badan_depan_silinder.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "11_badan_depan_silinder.png",
+      "width": 455,
+      "height": 553,
+      "dimensions": "455x553",
+      "size_bytes": 176584
+    },
+    {
+      "path": "10_semua_potongan_master/12_badan_samping_jalan.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "12_badan_samping_jalan.png",
+      "width": 449,
+      "height": 564,
+      "dimensions": "449x564",
+      "size_bytes": 225621
+    },
+    {
+      "path": "10_semua_potongan_master/13_badan_samping_merangkak.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "13_badan_samping_merangkak.png",
+      "width": 609,
+      "height": 467,
+      "dimensions": "609x467",
+      "size_bytes": 250078
+    },
+    {
+      "path": "10_semua_potongan_master/14_badan_gemuk.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "14_badan_gemuk.png",
+      "width": 628,
+      "height": 586,
+      "dimensions": "628x586",
+      "size_bytes": 264760
+    },
+    {
+      "path": "10_semua_potongan_master/15_tangan_kiri_lurus.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "15_tangan_kiri_lurus.png",
+      "width": 167,
+      "height": 487,
+      "dimensions": "167x487",
+      "size_bytes": 70583
+    },
+    {
+      "path": "10_semua_potongan_master/16_tangan_kanan_lurus.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "16_tangan_kanan_lurus.png",
+      "width": 166,
+      "height": 486,
+      "dimensions": "166x486",
+      "size_bytes": 70946
+    },
+    {
+      "path": "10_semua_potongan_master/17_tangan_melambai_atas.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "17_tangan_melambai_atas.png",
+      "width": 377,
+      "height": 399,
+      "dimensions": "377x399",
+      "size_bytes": 94406
+    },
+    {
+      "path": "10_semua_potongan_master/18_tangan_terbuka_samping.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "18_tangan_terbuka_samping.png",
+      "width": 480,
+      "height": 225,
+      "dimensions": "480x225",
+      "size_bytes": 87913
+    },
+    {
+      "path": "10_semua_potongan_master/19_tangan_mengayun_depan.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "19_tangan_mengayun_depan.png",
+      "width": 388,
+      "height": 392,
+      "dimensions": "388x392",
+      "size_bytes": 95025
+    },
+    {
+      "path": "10_semua_potongan_master/20_tangan_mengayun_belakang.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "20_tangan_mengayun_belakang.png",
+      "width": 369,
+      "height": 406,
+      "dimensions": "369x406",
+      "size_bytes": 94722
+    },
+    {
+      "path": "10_semua_potongan_master/21_tangan_terangkat_lompat.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "21_tangan_terangkat_lompat.png",
+      "width": 349,
+      "height": 418,
+      "dimensions": "349x418",
+      "size_bytes": 94460
+    },
+    {
+      "path": "10_semua_potongan_master/22_kaki_kiri_berdiri.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "22_kaki_kiri_berdiri.png",
+      "width": 210,
+      "height": 426,
+      "dimensions": "210x426",
+      "size_bytes": 71270
+    },
+    {
+      "path": "10_semua_potongan_master/23_kaki_kanan_berdiri.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "23_kaki_kanan_berdiri.png",
+      "width": 202,
+      "height": 384,
+      "dimensions": "202x384",
+      "size_bytes": 58032
+    },
+    {
+      "path": "10_semua_potongan_master/24_kaki_melangkah_depan.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "24_kaki_melangkah_depan.png",
+      "width": 326,
+      "height": 375,
+      "dimensions": "326x375",
+      "size_bytes": 86293
+    },
+    {
+      "path": "10_semua_potongan_master/25_kaki_melangkah_belakang.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "25_kaki_melangkah_belakang.png",
+      "width": 315,
+      "height": 430,
+      "dimensions": "315x430",
+      "size_bytes": 99572
+    },
+    {
+      "path": "10_semua_potongan_master/26_kaki_menekuk_lompat.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "26_kaki_menekuk_lompat.png",
+      "width": 356,
+      "height": 331,
+      "dimensions": "356x331",
+      "size_bytes": 88073
+    },
+    {
+      "path": "10_semua_potongan_master/27_kaki_terlipat_tiduran.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "27_kaki_terlipat_tiduran.png",
+      "width": 351,
+      "height": 287,
+      "dimensions": "351x287",
+      "size_bytes": 82307
+    },
+    {
+      "path": "10_semua_potongan_master/28_kaki_duduk.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "28_kaki_duduk.png",
+      "width": 398,
+      "height": 243,
+      "dimensions": "398x243",
+      "size_bytes": 81857
+    },
+    {
+      "path": "10_semua_potongan_master/29_ekor_tegak.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "29_ekor_tegak.png",
+      "width": 467,
+      "height": 298,
+      "dimensions": "467x298",
+      "size_bytes": 88976
+    },
+    {
+      "path": "10_semua_potongan_master/30_ekor_bergoyang.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "30_ekor_bergoyang.png",
+      "width": 424,
+      "height": 359,
+      "dimensions": "424x359",
+      "size_bytes": 104552
+    },
+    {
+      "path": "10_semua_potongan_master/31_ekor_melingkar.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "31_ekor_melingkar.png",
+      "width": 434,
+      "height": 340,
+      "dimensions": "434x340",
+      "size_bytes": 102699
+    },
+    {
+      "path": "10_semua_potongan_master/32_ekor_menjuntai.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "32_ekor_menjuntai.png",
+      "width": 293,
+      "height": 470,
+      "dimensions": "293x470",
+      "size_bytes": 101975
+    },
+    {
+      "path": "10_semua_potongan_master/33_kumis_kiri.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "33_kumis_kiri.png",
+      "width": 207,
+      "height": 154,
+      "dimensions": "207x154",
+      "size_bytes": 43202
+    },
+    {
+      "path": "10_semua_potongan_master/34_kumis_kanan.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "34_kumis_kanan.png",
+      "width": 136,
+      "height": 158,
+      "dimensions": "136x158",
+      "size_bytes": 26830
+    },
+    {
+      "path": "10_semua_potongan_master/35_kumis_lengkap.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "35_kumis_lengkap.png",
+      "width": 503,
+      "height": 188,
+      "dimensions": "503x188",
+      "size_bytes": 29253
+    },
+    {
+      "path": "10_semua_potongan_master/36_cakar_depan_kiri.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "36_cakar_depan_kiri.png",
+      "width": 166,
+      "height": 186,
+      "dimensions": "166x186",
+      "size_bytes": 31192
+    },
+    {
+      "path": "10_semua_potongan_master/37_cakar_depan_kanan.png",
+      "folder": "10_semua_potongan_master",
+      "filename": "37_cakar_depan_kanan.png",
+      "width": 165,
+      "height": 185,
+      "dimensions": "165x185",
+      "size_bytes": 31512
+    },
+    {
+      "path": "11_ekspresi_terpisah/kepala_ekspresi/kepala_senyum.png",
+      "folder": "11_ekspresi_terpisah/kepala_ekspresi",
+      "filename": "kepala_senyum.png",
+      "width": 636,
+      "height": 624,
+      "dimensions": "636x624",
+      "size_bytes": 401423
+    },
+    {
+      "path": "11_ekspresi_terpisah/kepala_ekspresi/kepala_kaget.png",
+      "folder": "11_ekspresi_terpisah/kepala_ekspresi",
+      "filename": "kepala_kaget.png",
+      "width": 638,
+      "height": 627,
+      "dimensions": "638x627",
+      "size_bytes": 402389
+    },
+    {
+      "path": "11_ekspresi_terpisah/kepala_ekspresi/kepala_sedih.png",
+      "folder": "11_ekspresi_terpisah/kepala_ekspresi",
+      "filename": "kepala_sedih.png",
+      "width": 691,
+      "height": 488,
+      "dimensions": "691x488",
+      "size_bytes": 376038
+    },
+    {
+      "path": "11_ekspresi_terpisah/kepala_ekspresi/kepala_marah.png",
+      "folder": "11_ekspresi_terpisah/kepala_ekspresi",
+      "filename": "kepala_marah.png",
+      "width": 649,
+      "height": 531,
+      "dimensions": "649x531",
+      "size_bytes": 378197
+    },
+    {
+      "path": "11_ekspresi_terpisah/kepala_ekspresi/kepala_tertawa.png",
+      "folder": "11_ekspresi_terpisah/kepala_ekspresi",
+      "filename": "kepala_tertawa.png",
+      "width": 642,
+      "height": 621,
+      "dimensions": "642x621",
+      "size_bytes": 396228
+    },
+    {
+      "path": "11_ekspresi_terpisah/kepala_ekspresi/kepala_mengantuk.png",
+      "folder": "11_ekspresi_terpisah/kepala_ekspresi",
+      "filename": "kepala_mengantuk.png",
+      "width": 673,
+      "height": 487,
+      "dimensions": "673x487",
+      "size_bytes": 367739
+    },
+    {
+      "path": "11_ekspresi_terpisah/mata/mata_senyum.png",
+      "folder": "11_ekspresi_terpisah/mata",
+      "filename": "mata_senyum.png",
+      "width": 350,
+      "height": 237,
+      "dimensions": "350x237",
+      "size_bytes": 105246
+    },
+    {
+      "path": "11_ekspresi_terpisah/mata/mata_kaget.png",
+      "folder": "11_ekspresi_terpisah/mata",
+      "filename": "mata_kaget.png",
+      "width": 351,
+      "height": 238,
+      "dimensions": "351x238",
+      "size_bytes": 104914
+    },
+    {
+      "path": "11_ekspresi_terpisah/mata/mata_sedih.png",
+      "folder": "11_ekspresi_terpisah/mata",
+      "filename": "mata_sedih.png",
+      "width": 380,
+      "height": 186,
+      "dimensions": "380x186",
+      "size_bytes": 106913
+    },
+    {
+      "path": "11_ekspresi_terpisah/mata/mata_marah.png",
+      "folder": "11_ekspresi_terpisah/mata",
+      "filename": "mata_marah.png",
+      "width": 357,
+      "height": 202,
+      "dimensions": "357x202",
+      "size_bytes": 101176
+    },
+    {
+      "path": "11_ekspresi_terpisah/mata/mata_tertawa.png",
+      "folder": "11_ekspresi_terpisah/mata",
+      "filename": "mata_tertawa.png",
+      "width": 353,
+      "height": 236,
+      "dimensions": "353x236",
+      "size_bytes": 99462
+    },
+    {
+      "path": "11_ekspresi_terpisah/mata/mata_mengantuk.png",
+      "folder": "11_ekspresi_terpisah/mata",
+      "filename": "mata_mengantuk.png",
+      "width": 371,
+      "height": 185,
+      "dimensions": "371x185",
+      "size_bytes": 92830
+    },
+    {
+      "path": "11_ekspresi_terpisah/mulut/mulut_senyum.png",
+      "folder": "11_ekspresi_terpisah/mulut",
+      "filename": "mulut_senyum.png",
+      "width": 229,
+      "height": 175,
+      "dimensions": "229x175",
+      "size_bytes": 57106
+    },
+    {
+      "path": "11_ekspresi_terpisah/mulut/mulut_kaget.png",
+      "folder": "11_ekspresi_terpisah/mulut",
+      "filename": "mulut_kaget.png",
+      "width": 230,
+      "height": 175,
+      "dimensions": "230x175",
+      "size_bytes": 54441
+    },
+    {
+      "path": "11_ekspresi_terpisah/mulut/mulut_sedih.png",
+      "folder": "11_ekspresi_terpisah/mulut",
+      "filename": "mulut_sedih.png",
+      "width": 249,
+      "height": 137,
+      "dimensions": "249x137",
+      "size_bytes": 47799
+    },
+    {
+      "path": "11_ekspresi_terpisah/mulut/mulut_marah.png",
+      "folder": "11_ekspresi_terpisah/mulut",
+      "filename": "mulut_marah.png",
+      "width": 234,
+      "height": 148,
+      "dimensions": "234x148",
+      "size_bytes": 47583
+    },
+    {
+      "path": "11_ekspresi_terpisah/mulut/mulut_tertawa.png",
+      "folder": "11_ekspresi_terpisah/mulut",
+      "filename": "mulut_tertawa.png",
+      "width": 231,
+      "height": 174,
+      "dimensions": "231x174",
+      "size_bytes": 57030
+    },
+    {
+      "path": "11_ekspresi_terpisah/mulut/mulut_mengantuk.png",
+      "folder": "11_ekspresi_terpisah/mulut",
+      "filename": "mulut_mengantuk.png",
+      "width": 242,
+      "height": 136,
+      "dimensions": "242x136",
+      "size_bytes": 44557
+    },
+    {
+      "path": "11_ekspresi_terpisah/alis/alis_senyum.png",
+      "folder": "11_ekspresi_terpisah/alis",
+      "filename": "alis_senyum.png",
+      "width": 331,
+      "height": 175,
+      "dimensions": "331x175",
+      "size_bytes": 73458
+    },
+    {
+      "path": "11_ekspresi_terpisah/alis/alis_kaget.png",
+      "folder": "11_ekspresi_terpisah/alis",
+      "filename": "alis_kaget.png",
+      "width": 332,
+      "height": 175,
+      "dimensions": "332x175",
+      "size_bytes": 74093
+    },
+    {
+      "path": "11_ekspresi_terpisah/alis/alis_sedih.png",
+      "folder": "11_ekspresi_terpisah/alis",
+      "filename": "alis_sedih.png",
+      "width": 301,
+      "height": 137,
+      "dimensions": "301x137",
+      "size_bytes": 61685
+    },
+    {
+      "path": "11_ekspresi_terpisah/alis/alis_marah.png",
+      "folder": "11_ekspresi_terpisah/alis",
+      "filename": "alis_marah.png",
+      "width": 299,
+      "height": 148,
+      "dimensions": "299x148",
+      "size_bytes": 57688
+    },
+    {
+      "path": "11_ekspresi_terpisah/alis/alis_tertawa.png",
+      "folder": "11_ekspresi_terpisah/alis",
+      "filename": "alis_tertawa.png",
+      "width": 334,
+      "height": 164,
+      "dimensions": "334x164",
+      "size_bytes": 63626
+    },
+    {
+      "path": "11_ekspresi_terpisah/alis/alis_mengantuk.png",
+      "folder": "11_ekspresi_terpisah/alis",
+      "filename": "alis_mengantuk.png",
+      "width": 281,
+      "height": 136,
+      "dimensions": "281x136",
+      "size_bytes": 47377
+    },
+    {
+      "path": "11_ekspresi_terpisah/kumis_dan_detail/kumis_kiri.png",
+      "folder": "11_ekspresi_terpisah/kumis_dan_detail",
+      "filename": "kumis_kiri.png",
+      "width": 207,
+      "height": 154,
+      "dimensions": "207x154",
+      "size_bytes": 43202
+    },
+    {
+      "path": "11_ekspresi_terpisah/kumis_dan_detail/kumis_kanan.png",
+      "folder": "11_ekspresi_terpisah/kumis_dan_detail",
+      "filename": "kumis_kanan.png",
+      "width": 136,
+      "height": 158,
+      "dimensions": "136x158",
+      "size_bytes": 26830
+    },
+    {
+      "path": "11_ekspresi_terpisah/kumis_dan_detail/kumis_lengkap.png",
+      "folder": "11_ekspresi_terpisah/kumis_dan_detail",
+      "filename": "kumis_lengkap.png",
+      "width": 503,
+      "height": 188,
+      "dimensions": "503x188",
+      "size_bytes": 29253
+    },
+    {
+      "path": "11_ekspresi_terpisah/kumis_dan_detail/hidung_kucing.png",
+      "folder": "11_ekspresi_terpisah/kumis_dan_detail",
+      "filename": "hidung_kucing.png",
+      "width": 140,
+      "height": 100,
+      "dimensions": "140x100",
+      "size_bytes": 18750
+    },
+    {
+      "path": "11_ekspresi_terpisah/kumis_dan_detail/telinga_kiri.png",
+      "folder": "11_ekspresi_terpisah/kumis_dan_detail",
+      "filename": "telinga_kiri.png",
+      "width": 250,
+      "height": 405,
+      "dimensions": "250x405",
+      "size_bytes": 78513
+    },
+    {
+      "path": "11_ekspresi_terpisah/kumis_dan_detail/telinga_kanan.png",
+      "folder": "11_ekspresi_terpisah/kumis_dan_detail",
+      "filename": "telinga_kanan.png",
+      "width": 227,
+      "height": 333,
+      "dimensions": "227x333",
+      "size_bytes": 61178
+    }
+  ]
+}
