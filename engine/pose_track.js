@@ -1,7 +1,10 @@
 /**
- * Declarative acting-pose track for illustrated full-body pose sprites.
- * Keyframes: { t, pose, height, lean, bob, flip } — pose/flip are discrete,
- * height/lean/bob interpolate; a short squash-settle plays on pose change.
+ * Declarative acting-pose track with continuous in-betweening.
+ * Keyframes: { t, pose, height, lean, bob, flip, blend, life }
+ * life: { breath, sway, step, shake } amplitudes; all oscillate
+ * continuously so a held pose never freezes (breathing, weight sway,
+ * stepping bob, tickle shake). Pose changes crossfade over `blend`
+ * seconds centred on the keyframe time instead of hard-swapping.
  */
 import { clamp01, easeInOutCubic, mix } from "./math.js";
 
@@ -12,14 +15,45 @@ export function evaluatePoseTrack(track, t) {
   for (const k of kfs) if (t >= k.t) cur = k;
   const idx = kfs.indexOf(cur);
   const next = kfs[idx + 1] || null;
+  const prev = kfs[idx - 1] || null;
   let height = cur.height ?? 520, lean = cur.lean ?? 0, bob = cur.bob ?? 0;
+  const lifeOf = (k) => k?.life ?? {};
+  let life = { ...lifeOf(cur) };
   if (next) {
     const u = easeInOutCubic(clamp01((t - cur.t) / Math.max(1e-5, next.t - cur.t)));
     height = mix(height, next.height ?? height, u);
     lean = mix(lean, next.lean ?? lean, u);
     bob = mix(bob, next.bob ?? bob, u);
+    for (const key of ["breath", "sway", "step", "shake"]) {
+      life[key] = mix(lifeOf(cur)[key] ?? 0, lifeOf(next)[key] ?? 0, u);
+    }
   }
+  // Crossfade layers around pose-change keyframes.
+  const layers = [{ pose: cur.pose, alpha: 1, flip: cur.flip ?? 1 }];
+  const blend = cur.blend ?? 0.32;
+  if (prev && prev.pose !== cur.pose && t - cur.t < blend / 2) {
+    const a = clamp01((t - (cur.t - blend / 2)) / blend);
+    layers[0].alpha = a;
+    layers.unshift({ pose: prev.pose, alpha: 1 - a, flip: prev.flip ?? 1 });
+  } else if (next && next.pose !== cur.pose && next.t - t < blend / 2) {
+    const a = clamp01((t - (next.t - blend / 2)) / blend);
+    layers[0].alpha = 1 - a;
+    layers.push({ pose: next.pose, alpha: a, flip: next.flip ?? 1 });
+  }
+  // Continuous life: breathing, sway, stepping, shake.
+  const breath = Math.sin(t * 2.4) * (life.breath ?? 0);
+  const sway = Math.sin(t * 1.7 + 0.6) * (life.sway ?? 0);
+  const stepPhase = Math.abs(Math.sin(t * 7.2));
+  const stepBob = -stepPhase * (life.step ?? 0);
+  const stepLean = Math.sin(t * 7.2) * (life.step ?? 0) * 0.35;
+  const shake = Math.sin(t * 26) * (life.shake ?? 0);
   const since = t - cur.t;
-  const settle = since < 0.22 ? Math.sin((since / 0.22) * Math.PI) * 0.03 : 0;
-  return { pose: cur.pose, height, lean, bob, flip: cur.flip ?? 1, squash: settle };
+  const settle = since < 0.22 ? Math.sin((since / 0.22) * Math.PI) * 0.018 : 0;
+  return {
+    pose: cur.pose, layers, height,
+    lean: lean + sway + stepLean + shake,
+    bob: bob + stepBob + breath * 6,
+    flip: cur.flip ?? 1,
+    squash: settle + breath * 0.012,
+  };
 }

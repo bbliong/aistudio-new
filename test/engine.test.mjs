@@ -1675,4 +1675,9 @@ test("poseTrack selects acting pose per beat", () => {
   assert.equal(evaluatePoseTrack(track,1).pose,"pose_tidur");
   assert.equal(evaluatePoseTrack(track,2.5).pose,"pose_geli");
   assert.equal(evaluatePoseTrack([],0),null);
+  const blend=evaluatePoseTrack(track,2);
+  assert.equal(blend.layers.length,2);
+  assert.ok(Math.abs(blend.layers[0].alpha+blend.layers[1].alpha-1)<1e-6);
+  const life=[{t:0,pose:"pose_tidur",height:365,life:{breath:1,sway:1,step:8}}];
+  assert.notEqual(evaluatePoseTrack(life,0.3).bob,evaluatePoseTrack(life,0.55).bob);
 });

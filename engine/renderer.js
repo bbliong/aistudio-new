@@ -236,20 +236,26 @@ export class PuppetStageRenderer {
   }
 
   renderPoseActor(ctx, a, t) {
-    const img = this.castImages[a.character]?.[a.poseState.pose];
-    if (!img) return;
     const ps = a.pathState, pose = a.poseState;
-    const h = pose.height * ps.scale;
-    const w = h * (img.width / img.height);
+    const layers = pose.layers?.length ? pose.layers : [{ pose: pose.pose, alpha: 1, flip: pose.flip }];
     ctx.save();
     ctx.fillStyle = "rgba(120,60,40,0.28)";
     ctx.beginPath();
-    ctx.ellipse(ps.x, ps.y + 6, w * 0.34, 16 * ps.scale, 0, 0, Math.PI * 2);
+    ctx.ellipse(ps.x, ps.y + 6, pose.height * ps.scale * 0.3, 16 * ps.scale, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.translate(ps.x, ps.y + pose.bob * ps.scale);
     ctx.rotate(((pose.lean || 0) * Math.PI) / 180);
-    ctx.scale(pose.flip * (1 + pose.squash), 1 - pose.squash);
-    ctx.drawImage(img, -w / 2, -h, w, h);
+    for (const layer of layers) {
+      const img = this.castImages[a.character]?.[layer.pose];
+      if (!img || layer.alpha <= 0.01) continue;
+      const h = pose.height * ps.scale;
+      const w = h * (img.width / img.height);
+      ctx.save();
+      ctx.globalAlpha = layer.alpha;
+      ctx.scale((layer.flip ?? 1) * (1 + pose.squash), 1 - pose.squash);
+      ctx.drawImage(img, -w / 2, -h, w, h);
+      ctx.restore();
+    }
     ctx.restore();
   }
 
