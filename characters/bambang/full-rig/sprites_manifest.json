@@ -1,0 +1,857 @@
+{
+  "character": "bambang_kucing",
+  "description": "Potongan sprite modular transparan (PNG RGBA) dikelompokkan berdasarkan gerakan dan ekspresi wajah terpisah",
+  "folders": {
+    "01_idle_berdiri": [
+      {
+        "file": "head_smile.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "torso_front.png",
+        "width": 354,
+        "height": 413
+      },
+      {
+        "file": "arm_near_down.png",
+        "width": 112,
+        "height": 266
+      },
+      {
+        "file": "arm_far_down.png",
+        "width": 106,
+        "height": 265
+      },
+      {
+        "file": "leg_near_stand.png",
+        "width": 122,
+        "height": 250
+      },
+      {
+        "file": "leg_far_stand.png",
+        "width": 128,
+        "height": 277
+      },
+      {
+        "file": "tail_up.png",
+        "width": 212,
+        "height": 320
+      },
+      {
+        "file": "collar_bell.png",
+        "width": 257,
+        "height": 130
+      },
+      {
+        "file": "whisker_left.png",
+        "width": 75,
+        "height": 74
+      },
+      {
+        "file": "whisker_right.png",
+        "width": 75,
+        "height": 59
+      }
+    ],
+    "02_melambai": [
+      {
+        "file": "head_laugh.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "head_smile.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "torso_front.png",
+        "width": 354,
+        "height": 413
+      },
+      {
+        "file": "arm_near_wave.png",
+        "width": 197,
+        "height": 182
+      },
+      {
+        "file": "arm_open_hand.png",
+        "width": 200,
+        "height": 149
+      },
+      {
+        "file": "arm_far_down.png",
+        "width": 107,
+        "height": 250
+      },
+      {
+        "file": "leg_near_stand.png",
+        "width": 122,
+        "height": 250
+      },
+      {
+        "file": "leg_far_stand.png",
+        "width": 125,
+        "height": 235
+      },
+      {
+        "file": "tail_up_wag.png",
+        "width": 206,
+        "height": 329
+      },
+      {
+        "file": "collar_bell.png",
+        "width": 257,
+        "height": 130
+      }
+    ],
+    "03_berjalan": [
+      {
+        "file": "head_smile.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "torso_side.png",
+        "width": 332,
+        "height": 395
+      },
+      {
+        "file": "torso_front.png",
+        "width": 354,
+        "height": 413
+      },
+      {
+        "file": "arm_swing_forward.png",
+        "width": 144,
+        "height": 213
+      },
+      {
+        "file": "arm_swing_back.png",
+        "width": 153,
+        "height": 169
+      },
+      {
+        "file": "arm_swing_neutral.png",
+        "width": 170,
+        "height": 177
+      },
+      {
+        "file": "leg_step_forward.png",
+        "width": 160,
+        "height": 244
+      },
+      {
+        "file": "leg_walk_back.png",
+        "width": 158,
+        "height": 245
+      },
+      {
+        "file": "leg_bent_step.png",
+        "width": 159,
+        "height": 277
+      },
+      {
+        "file": "tail_up_1.png",
+        "width": 212,
+        "height": 320
+      },
+      {
+        "file": "tail_up_2.png",
+        "width": 206,
+        "height": 329
+      },
+      {
+        "file": "collar_bell.png",
+        "width": 257,
+        "height": 130
+      }
+    ],
+    "04_berlari": [
+      {
+        "file": "head_laugh.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "torso_side.png",
+        "width": 332,
+        "height": 395
+      },
+      {
+        "file": "arm_reach_forward.png",
+        "width": 258,
+        "height": 202
+      },
+      {
+        "file": "arm_bent_forward.png",
+        "width": 144,
+        "height": 213
+      },
+      {
+        "file": "arm_bent_back.png",
+        "width": 153,
+        "height": 169
+      },
+      {
+        "file": "leg_stride_back.png",
+        "width": 182,
+        "height": 252
+      },
+      {
+        "file": "leg_bent_jump.png",
+        "width": 148,
+        "height": 206
+      },
+      {
+        "file": "leg_step_forward.png",
+        "width": 160,
+        "height": 244
+      },
+      {
+        "file": "tail_up_wag.png",
+        "width": 206,
+        "height": 329
+      },
+      {
+        "file": "collar_bell.png",
+        "width": 257,
+        "height": 130
+      },
+      {
+        "file": "full_pose_berlari.png",
+        "width": 1624,
+        "height": 1774
+      }
+    ],
+    "05_melompat": [
+      {
+        "file": "head_laugh.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "torso_front.png",
+        "width": 354,
+        "height": 413
+      },
+      {
+        "file": "torso_side.png",
+        "width": 332,
+        "height": 395
+      },
+      {
+        "file": "arm_reach_up.png",
+        "width": 258,
+        "height": 202
+      },
+      {
+        "file": "arm_wave_up.png",
+        "width": 197,
+        "height": 182
+      },
+      {
+        "file": "arm_small_paw.png",
+        "width": 93,
+        "height": 143
+      },
+      {
+        "file": "leg_bent_jump.png",
+        "width": 148,
+        "height": 206
+      },
+      {
+        "file": "leg_crouch.png",
+        "width": 171,
+        "height": 199
+      },
+      {
+        "file": "leg_bent_step.png",
+        "width": 159,
+        "height": 277
+      },
+      {
+        "file": "tail_up_wag.png",
+        "width": 206,
+        "height": 329
+      },
+      {
+        "file": "collar_bell.png",
+        "width": 257,
+        "height": 130
+      },
+      {
+        "file": "full_pose_melompat.png",
+        "width": 1268,
+        "height": 1662
+      }
+    ],
+    "06_merangkak": [
+      {
+        "file": "head_smile.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "torso_side.png",
+        "width": 332,
+        "height": 395
+      },
+      {
+        "file": "arm_bent_forward.png",
+        "width": 144,
+        "height": 213
+      },
+      {
+        "file": "arm_swing.png",
+        "width": 170,
+        "height": 177
+      },
+      {
+        "file": "paw_front.png",
+        "width": 125,
+        "height": 124
+      },
+      {
+        "file": "leg_crouch.png",
+        "width": 171,
+        "height": 199
+      },
+      {
+        "file": "leg_bent_step.png",
+        "width": 159,
+        "height": 277
+      },
+      {
+        "file": "tail_up_1.png",
+        "width": 212,
+        "height": 320
+      },
+      {
+        "file": "collar_bell.png",
+        "width": 257,
+        "height": 130
+      },
+      {
+        "file": "full_pose_merangkak.png",
+        "width": 1553,
+        "height": 1593
+      }
+    ],
+    "07_berputar_mabok": [
+      {
+        "file": "head_laugh.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "torso_front.png",
+        "width": 354,
+        "height": 413
+      },
+      {
+        "file": "arm_reach_out.png",
+        "width": 258,
+        "height": 202
+      },
+      {
+        "file": "arm_open_hand.png",
+        "width": 200,
+        "height": 149
+      },
+      {
+        "file": "arm_wave.png",
+        "width": 197,
+        "height": 182
+      },
+      {
+        "file": "leg_bent_step.png",
+        "width": 159,
+        "height": 277
+      },
+      {
+        "file": "leg_stand_1.png",
+        "width": 122,
+        "height": 250
+      },
+      {
+        "file": "tail_fluffy_curl.png",
+        "width": 268,
+        "height": 238
+      },
+      {
+        "file": "collar_bell.png",
+        "width": 257,
+        "height": 130
+      },
+      {
+        "file": "full_pose_berputar_mabok.png",
+        "width": 1321,
+        "height": 1706
+      }
+    ],
+    "08_tiduran": [
+      {
+        "file": "head_smile.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "torso_side.png",
+        "width": 332,
+        "height": 395
+      },
+      {
+        "file": "arm_bent_back.png",
+        "width": 153,
+        "height": 169
+      },
+      {
+        "file": "paw_front.png",
+        "width": 125,
+        "height": 124
+      },
+      {
+        "file": "leg_sit_curled.png",
+        "width": 178,
+        "height": 186
+      },
+      {
+        "file": "paw_sit_left.png",
+        "width": 121,
+        "height": 99
+      },
+      {
+        "file": "paw_sit_right.png",
+        "width": 125,
+        "height": 97
+      },
+      {
+        "file": "tail_droop.png",
+        "width": 298,
+        "height": 267
+      },
+      {
+        "file": "tail_fluffy_curl.png",
+        "width": 268,
+        "height": 238
+      },
+      {
+        "file": "collar_bell.png",
+        "width": 257,
+        "height": 130
+      },
+      {
+        "file": "full_pose_tiduran.png",
+        "width": 1612,
+        "height": 1050
+      }
+    ],
+    "09_duduk_dan_gemuk": [
+      {
+        "file": "head_smile.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "head_laugh.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "torso_front.png",
+        "width": 354,
+        "height": 413
+      },
+      {
+        "file": "arm_bent_forward.png",
+        "width": 144,
+        "height": 213
+      },
+      {
+        "file": "arm_small_paw.png",
+        "width": 93,
+        "height": 143
+      },
+      {
+        "file": "leg_sit_curled.png",
+        "width": 178,
+        "height": 186
+      },
+      {
+        "file": "paw_sit_left.png",
+        "width": 121,
+        "height": 99
+      },
+      {
+        "file": "paw_sit_right.png",
+        "width": 125,
+        "height": 97
+      },
+      {
+        "file": "tail_fluffy_curl.png",
+        "width": 268,
+        "height": 238
+      },
+      {
+        "file": "tail_droop.png",
+        "width": 298,
+        "height": 267
+      },
+      {
+        "file": "collar_bell.png",
+        "width": 257,
+        "height": 130
+      },
+      {
+        "file": "full_pose_badan_gemuk.png",
+        "width": 1623,
+        "height": 1749
+      }
+    ],
+    "10_semua_potongan_master": [
+      {
+        "file": "head_smile.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "head_laugh.png",
+        "width": 499,
+        "height": 448
+      },
+      {
+        "file": "torso_front.png",
+        "width": 354,
+        "height": 413
+      },
+      {
+        "file": "torso_side.png",
+        "width": 332,
+        "height": 395
+      },
+      {
+        "file": "arm_wave.png",
+        "width": 197,
+        "height": 182
+      },
+      {
+        "file": "arm_down_1.png",
+        "width": 112,
+        "height": 266
+      },
+      {
+        "file": "arm_reach.png",
+        "width": 258,
+        "height": 202
+      },
+      {
+        "file": "arm_bent_forward.png",
+        "width": 144,
+        "height": 213
+      },
+      {
+        "file": "arm_bent_back.png",
+        "width": 153,
+        "height": 169
+      },
+      {
+        "file": "arm_small_paw.png",
+        "width": 93,
+        "height": 143
+      },
+      {
+        "file": "arm_down_2.png",
+        "width": 106,
+        "height": 265
+      },
+      {
+        "file": "arm_down_3.png",
+        "width": 107,
+        "height": 250
+      },
+      {
+        "file": "arm_open_hand.png",
+        "width": 200,
+        "height": 149
+      },
+      {
+        "file": "arm_point.png",
+        "width": 235,
+        "height": 97
+      },
+      {
+        "file": "arm_swing.png",
+        "width": 170,
+        "height": 177
+      },
+      {
+        "file": "leg_stand_1.png",
+        "width": 122,
+        "height": 250
+      },
+      {
+        "file": "leg_step_forward.png",
+        "width": 160,
+        "height": 244
+      },
+      {
+        "file": "leg_bent_jump.png",
+        "width": 148,
+        "height": 206
+      },
+      {
+        "file": "leg_stride_back.png",
+        "width": 182,
+        "height": 252
+      },
+      {
+        "file": "leg_crouch.png",
+        "width": 171,
+        "height": 199
+      },
+      {
+        "file": "leg_stand_2.png",
+        "width": 128,
+        "height": 277
+      },
+      {
+        "file": "leg_stand_3.png",
+        "width": 125,
+        "height": 235
+      },
+      {
+        "file": "leg_bent_step.png",
+        "width": 159,
+        "height": 277
+      },
+      {
+        "file": "leg_walk_back.png",
+        "width": 158,
+        "height": 245
+      },
+      {
+        "file": "paw_front_1.png",
+        "width": 125,
+        "height": 124
+      },
+      {
+        "file": "leg_sit_curled.png",
+        "width": 178,
+        "height": 186
+      },
+      {
+        "file": "paw_sit_left.png",
+        "width": 121,
+        "height": 99
+      },
+      {
+        "file": "paw_sit_right.png",
+        "width": 125,
+        "height": 97
+      },
+      {
+        "file": "tail_up_1.png",
+        "width": 212,
+        "height": 320
+      },
+      {
+        "file": "tail_up_2.png",
+        "width": 206,
+        "height": 329
+      },
+      {
+        "file": "tail_droop.png",
+        "width": 298,
+        "height": 267
+      },
+      {
+        "file": "tail_fluffy_curl.png",
+        "width": 268,
+        "height": 238
+      },
+      {
+        "file": "collar_bell.png",
+        "width": 257,
+        "height": 130
+      },
+      {
+        "file": "whisker_left.png",
+        "width": 75,
+        "height": 74
+      },
+      {
+        "file": "whisker_right.png",
+        "width": 75,
+        "height": 59
+      },
+      {
+        "file": "claw_marks.png",
+        "width": 64,
+        "height": 52
+      }
+    ],
+    "11_ekspresi_terpisah/kepala_dan_telinga": [
+      {
+        "file": "head_base_blank.png",
+        "width": 621,
+        "height": 462
+      },
+      {
+        "file": "ear_upright_left.png",
+        "width": 214,
+        "height": 257
+      },
+      {
+        "file": "ear_upright_right.png",
+        "width": 176,
+        "height": 227
+      },
+      {
+        "file": "ear_sad_left.png",
+        "width": 219,
+        "height": 164
+      },
+      {
+        "file": "ear_sad_right.png",
+        "width": 233,
+        "height": 142
+      }
+    ],
+    "11_ekspresi_terpisah/mata": [
+      {
+        "file": "eyes_normal.png",
+        "width": 223,
+        "height": 166
+      },
+      {
+        "file": "eyes_happy_laugh.png",
+        "width": 223,
+        "height": 66
+      },
+      {
+        "file": "eyes_sleep.png",
+        "width": 221,
+        "height": 69
+      },
+      {
+        "file": "eyes_sad_crying.png",
+        "width": 242,
+        "height": 146
+      },
+      {
+        "file": "eyes_dizzy_mabok.png",
+        "width": 223,
+        "height": 166
+      },
+      {
+        "file": "eyes_surprised.png",
+        "width": 224,
+        "height": 166
+      },
+      {
+        "file": "eyes_eating_squint.png",
+        "width": 222,
+        "height": 56
+      }
+    ],
+    "11_ekspresi_terpisah/hidung_dan_mulut": [
+      {
+        "file": "nose.png",
+        "width": 78,
+        "height": 66
+      },
+      {
+        "file": "mouth_smile.png",
+        "width": 151,
+        "height": 47
+      },
+      {
+        "file": "mouth_happy_open.png",
+        "width": 118,
+        "height": 81
+      },
+      {
+        "file": "mouth_laugh_wide.png",
+        "width": 154,
+        "height": 110
+      },
+      {
+        "file": "mouth_eating_chew.png",
+        "width": 181,
+        "height": 95
+      },
+      {
+        "file": "mouth_sad_frown.png",
+        "width": 114,
+        "height": 50
+      },
+      {
+        "file": "mouth_surprised_o.png",
+        "width": 71,
+        "height": 87
+      },
+      {
+        "file": "mouth_dizzy_wavy.png",
+        "width": 152,
+        "height": 30
+      }
+    ],
+    "11_ekspresi_terpisah/alis": [
+      {
+        "file": "eyebrows_normal.png",
+        "width": 208,
+        "height": 67
+      },
+      {
+        "file": "eyebrows_happy.png",
+        "width": 208,
+        "height": 78
+      },
+      {
+        "file": "eyebrows_sad.png",
+        "width": 208,
+        "height": 69
+      },
+      {
+        "file": "eyebrows_angry.png",
+        "width": 202,
+        "height": 76
+      }
+    ],
+    "11_ekspresi_terpisah/kumis_dan_efek": [
+      {
+        "file": "whiskers_left.png",
+        "width": 125,
+        "height": 97
+      },
+      {
+        "file": "whiskers_right.png",
+        "width": 126,
+        "height": 97
+      },
+      {
+        "file": "blush_pair.png",
+        "width": 247,
+        "height": 75
+      },
+      {
+        "file": "fx_teardrop.png",
+        "width": 54,
+        "height": 92
+      },
+      {
+        "file": "fx_sparkles.png",
+        "width": 92,
+        "height": 123
+      },
+      {
+        "file": "fx_dizzy_stars.png",
+        "width": 110,
+        "height": 102
+      }
+    ]
+  },
+  "version": "v2"
+}
