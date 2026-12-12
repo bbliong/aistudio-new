@@ -1624,9 +1624,8 @@ test("naoki_ep01 scene: 11 cuts, canon cast, synced transcript, qa coverage", ()
   const canon = {
     naoki: ["characters/naoki/character-full.json", 0.68, "Puck"],
     poncat: ["characters/poncat/character-full.json", 1.0, "Fenrir"],
-    pontu: ["characters/pontu/character-full.json", 0.96, "Zephyr"],
     bobol: ["characters/bobol/character-full.json", 0.72, "Puck"],
-    cupi: ["characters/cupi/character-full.json", 0.96, "Kore"],
+    belang: ["characters/belang/character-full.json", 0.98, "Kore"],
   };
   assert.deepEqual(scene.actors.map((a) => a.id).sort(), Object.keys(canon).sort());
   for (const actor of scene.actors) {
@@ -1663,7 +1662,7 @@ test("naoki_ep01 scene: 11 cuts, canon cast, synced transcript, qa coverage", ()
   const evaluate = createMultiRigEvaluators(scene, charConfigs);
   for (const t of [1, 13, 21.6, 36, 49.3, 64.5, 72.3, 84.4, 97, 108.5, 118]) {
     const frame = evaluate(t);
-    assert.equal(frame.length, 5, `all cast present at ${t}s`);
+    assert.equal(frame.length, 4, `all cast present at ${t}s`);
     for (const a of frame) {
       assert.ok(Number.isFinite(a.pathState.x) && Number.isFinite(a.pathState.y), `${a.id} finite at ${t}s`);
     }
