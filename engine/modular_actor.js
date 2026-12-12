@@ -8,6 +8,7 @@ import {
   buildSmoothArmStrip,
   detectModularActivity,
   getModularHeadMetrics,
+  resolveCompositeHeadRenderPlan,
   resolveModularLayout,
   selectModularFaceSprites,
   selectModularHeadSprite,
@@ -176,11 +177,76 @@ function drawHeadlessTorsoMesh(ctx, img, { R, wx, wz, x0, x1, z0, z1, slices = 3
   }
 }
 
+function drawCornerEyelashes(ctx, { rx, ry, outDir, yLid, xRim, closedBlink, strokeColor }) {
+  ctx.save();
+  ctx.strokeStyle = strokeColor;
+  ctx.lineWidth = Math.max(1.2, rx * 0.095);
+  ctx.lineCap = "round";
+
+  const x0 = closedBlink ? outDir * rx * 0.84 : xRim;
+  const y0 = closedBlink ? ry * 0.04 : yLid;
+
+  // Primary delicate outer-corner Bluey-style lash flick
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.quadraticCurveTo(
+    x0 + outDir * rx * 0.14,
+    y0 - ry * 0.03,
+    x0 + outDir * rx * 0.26,
+    y0 - ry * 0.14,
+  );
+  ctx.stroke();
+
+  // Subtle shorter secondary flick just below
+  ctx.lineWidth = Math.max(1.0, rx * 0.08);
+  ctx.beginPath();
+  ctx.moveTo(x0 * 0.97, y0 + ry * 0.15);
+  ctx.quadraticCurveTo(
+    x0 + outDir * rx * 0.10,
+    y0 + ry * 0.13,
+    x0 + outDir * rx * 0.19,
+    y0 + ry * 0.04,
+  );
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawSoftCompositeCheekBlush(ctx, { headDw, headDh, eyeCfg, faceState, exprKey }) {
+  if (!eyeCfg?.nearOval || !eyeCfg?.farOval) return;
+  const mood = faceState?.enabled ? faceState.mood : null;
+  if (mood === "angry" || mood === "sad" || mood === "crying" || exprKey === "torso_sad" || exprKey === "torso_angry") {
+    return;
+  }
+  const warmMood = mood === "happy" || mood === "shy" || mood === "warm" || mood === "laugh" || exprKey === "torso_laugh";
+  const alpha = warmMood ? 0.34 : 0.22;
+
+  for (const [side, ov] of [["near", eyeCfg.nearOval], ["far", eyeCfg.farOval]]) {
+    const outDir = side === "far" ? 1 : -1;
+    const rx = ov.ru * headDw * 0.82;
+    const ry = ov.rv * headDh * 0.40;
+    const cx = (ov.u - 0.5) * headDw + outDir * (ov.ru * headDw) * 0.28;
+    const cy = (ov.v - 0.5) * headDh + (ov.rv * headDh) * 1.12;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1, ry / Math.max(1e-4, rx));
+    const grad = ctx.createRadialGradient(0, 0, rx * 0.1, 0, 0, rx);
+    grad.addColorStop(0, `rgba(244, 134, 150, ${alpha})`);
+    grad.addColorStop(0.6, `rgba(244, 134, 150, ${(alpha * 0.55).toFixed(3)})`);
+    grad.addColorStop(1, "rgba(244, 134, 150, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(0, 0, rx, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
 /**
  * Overlays live moving pupils + clean head-aligned upper eyelids inside the two
  * illustrated eye ovals of `eyes_normal.png` while preserving its crisp dark outlines.
  */
-function drawModularDynamicEyesOverlay(ctx, { eyeW, eyeH, eyeCfg, faceState, forcedUpperLid = 0 }) {
+function drawModularDynamicEyesOverlay(ctx, { eyeW, eyeH, eyeCfg, faceState, forcedUpperLid = 0, eyelashes = false }) {
   const gazeX = faceState?.gazeX || 0;
   const gazeY = faceState?.gazeY || 0;
   const lids = faceState?.lids || { upper: 0, tilt: 0, asym: 0, pupilScale: 1 };
@@ -192,6 +258,7 @@ function drawModularDynamicEyesOverlay(ctx, { eyeW, eyeH, eyeCfg, faceState, for
   ];
 
   for (const oval of ovals) {
+    const outDir = oval.side === "far" ? 1 : -1;
     const cx = (oval.u - 0.5) * eyeW;
     const cy = (oval.v - 0.5) * eyeH;
     const rx = oval.ru * eyeW;
@@ -202,18 +269,46 @@ function drawModularDynamicEyesOverlay(ctx, { eyeW, eyeH, eyeCfg, faceState, for
     ctx.rotate(oval.tilt || 0);
 
     if (forcedUpperLid >= 1) {
+      ctx.save();
       ctx.beginPath();
-      ctx.moveTo(-rx * 0.8, 0);
-      ctx.quadraticCurveTo(0, ry * 0.36, rx * 0.8, 0);
-      ctx.strokeStyle = eyeCfg.pupilColor || "#1b1613";
-      ctx.lineWidth = Math.max(1.5, eyeW * 0.018);
+      ctx.ellipse(0, 0, rx * 1.04, ry * 1.04, 0, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = eyeCfg.lidColor || "#e6af80";
+      ctx.fillRect(-rx * 1.25, -ry * 1.25, rx * 2.5, ry * 2.5);
+      ctx.beginPath();
+      ctx.moveTo(-rx * 0.85, ry * 0.04);
+      ctx.quadraticCurveTo(0, ry * 0.34, rx * 0.85, ry * 0.04);
+      ctx.strokeStyle = eyeCfg.lidLine || eyeCfg.pupilColor || "#1b1613";
+      ctx.lineWidth = Math.max(1.8, eyeW * 0.022);
       ctx.lineCap = "round";
       ctx.stroke();
+      ctx.restore();
+
+      if (eyelashes) {
+        drawCornerEyelashes(ctx, {
+          rx,
+          ry,
+          outDir,
+          yLid: ry * 0.04,
+          xRim: outDir * rx * 0.84,
+          closedBlink: true,
+          strokeColor: eyeCfg.pupilColor || "#1b1613",
+        });
+      }
       ctx.restore();
       continue;
     }
 
+    const asymDelta = (lids.asym || 0) * (oval.side === "far" ? -0.5 : 0.5);
+    const upperAmt = Math.max(
+      forcedUpperLid,
+      Math.max(0, Math.min(0.62, (lids.upper || 0) + asymDelta)),
+    );
+    const lowerAsymDelta = (lids.lowerAsym || 0) * (oval.side === "far" ? -0.5 : 0.5);
+    const lowerAmt = Math.max(0, Math.min(0.55, (lids.lower || 0) + lowerAsymDelta));
+
     // Clip tightly inside the illustrated sprite's dark eye outline
+    ctx.save();
     ctx.beginPath();
     ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
     ctx.clip();
@@ -224,14 +319,6 @@ function drawModularDynamicEyesOverlay(ctx, { eyeW, eyeH, eyeCfg, faceState, for
     grad.addColorStop(1, oval.scleraBot || eyeCfg.scleraBot || "#f6e6ba");
     ctx.fillStyle = grad;
     ctx.fillRect(-rx * 1.25, -ry * 1.25, rx * 2.5, ry * 2.5);
-
-    const asymDelta = (lids.asym || 0) * (oval.side === "far" ? -0.5 : 0.5);
-    const upperAmt = Math.max(
-      forcedUpperLid,
-      Math.max(0, Math.min(0.62, (lids.upper || 0) + asymDelta)),
-    );
-    const lowerAsymDelta = (lids.lowerAsym || 0) * (oval.side === "far" ? -0.5 : 0.5);
-    const lowerAmt = Math.max(0, Math.min(0.55, (lids.lower || 0) + lowerAsymDelta));
 
     const pRx = oval.pupilRu * eyeW * pupilScale;
     const pRy = oval.pupilRv * eyeH * pupilScale;
@@ -322,6 +409,24 @@ function drawModularDynamicEyesOverlay(ctx, { eyeW, eyeH, eyeCfg, faceState, for
     }
 
     ctx.restore();
+
+    if (eyelashes) {
+      const yLid = upperAmt > 0.04
+        ? Math.max(-ry * 0.62, Math.min(ry * 0.22, -ry + upperAmt * 1.88 * ry))
+        : -ry * 0.56;
+      const xRim = outDir * rx * Math.sqrt(Math.max(0.25, 1 - (yLid / ry) * (yLid / ry)));
+      drawCornerEyelashes(ctx, {
+        rx,
+        ry,
+        outDir,
+        yLid,
+        xRim,
+        closedBlink: false,
+        strokeColor: eyeCfg.pupilColor || "#1b1613",
+      });
+    }
+
+    ctx.restore();
   }
 }
 
@@ -334,27 +439,45 @@ function drawModularHead(ctx, { charConfig, images, pathState, R, projectors, ex
   const layout = resolveModularLayout(charConfig);
   const headMetrics = getModularHeadMetrics(R, charConfig);
   const faceSpec = selectModularFaceSprites({ exprKey, faceState, pathState, t });
+  const hasEyelashes = Boolean(charConfig?.profile?.eyelashes);
+  const hasFemaleBlush = Boolean(charConfig?.profile?.blush);
 
   if (layout.head.composite) {
     const eyesCfg = layout.head.eyes;
     const isDynamic = Boolean(eyesCfg?.dynamicComposite);
-    const headKey = selectModularHeadSprite(faceSpec);
-    const drawDynamicOnSmile = isDynamic && headKey === "head_smile";
-    const img = images[headKey] || images.head_smile;
+    const rawHeadKey = selectModularHeadSprite(faceSpec);
+    const targetKey = isDynamic && rawHeadKey === "head_blink" ? "head_smile" : rawHeadKey;
+    const img = images[targetKey] || images.head_smile;
+    const smileImg = images.head_smile || img;
     const headDw = headMetrics.headW * PPU;
     const headDh = headMetrics.headH * PPU;
+    const plan = resolveCompositeHeadRenderPlan({
+      headKey: rawHeadKey,
+      isDynamic,
+      forcedUpperLid: faceSpec.forcedUpperLid,
+      imgWidth: img.naturalWidth || img.width,
+      imgHeight: img.naturalHeight || img.height,
+      smileWidth: smileImg.naturalWidth || smileImg.width,
+      smileHeight: smileImg.naturalHeight || smileImg.height,
+      headDw,
+      headDh,
+    });
     ctx.save();
     ctx.translate(wx(headMetrics.headCenter[0]), wz(headMetrics.headCenter[1]));
     ctx.rotate(headMetrics.headAngle);
     ctx.scale(R.sx, R.sz);
-    ctx.drawImage(img, -headDw / 2, -headDh / 2, headDw, headDh);
-    if (drawDynamicOnSmile) {
+    ctx.drawImage(img, plan.drawX, plan.drawY, plan.drawW, plan.drawH);
+    if (hasFemaleBlush && plan.effectiveHeadKey === "head_smile") {
+      drawSoftCompositeCheekBlush(ctx, { headDw, headDh, eyeCfg: eyesCfg, faceState, exprKey });
+    }
+    if (plan.drawDynamic) {
       drawModularDynamicEyesOverlay(ctx, {
         eyeW: headDw,
         eyeH: headDh,
         eyeCfg: eyesCfg,
         faceState,
-        forcedUpperLid: faceSpec.forcedUpperLid,
+        forcedUpperLid: plan.effectiveForcedUpperLid,
+        eyelashes: hasEyelashes,
       });
     }
     ctx.restore();
@@ -418,11 +541,13 @@ function drawModularHead(ctx, { charConfig, images, pathState, R, projectors, ex
   // 2. Fluffy blank head base
   ctx.drawImage(headBaseImg, -headDw * 0.5, -headDh * 0.5, headDw, headDh);
 
-  // 3. Soft rosy blush cheeks when happy / warm / laughing
-  if (faceSpec.blushAlpha > 0 && images[faceSpec.blushKey]) {
+  // 3. Soft rosy blush cheeks when happy / warm / laughing (or subtle resting blush on females)
+  const calmFemaleBlush = hasFemaleBlush && !faceSpec.isSad && faceSpec.eyebrowsKey !== "eyebrows_angry";
+  const blushAlpha = calmFemaleBlush ? Math.max(faceSpec.blushAlpha, 0.18) : faceSpec.blushAlpha;
+  if (blushAlpha > 0 && images[faceSpec.blushKey]) {
     const bCfg = layout.head.blush;
     drawHeadLayer(images[faceSpec.blushKey], bCfg.nx, bCfg.ny, bCfg.scale, {
-      alpha: faceSpec.blushAlpha,
+      alpha: blushAlpha,
     });
   }
 
@@ -460,6 +585,7 @@ function drawModularHead(ctx, { charConfig, images, pathState, R, projectors, ex
         eyeCfg,
         faceState,
         forcedUpperLid: continuousBlink && (faceSpec.eyesKey === "eyes_sleep" || faceSpec.eyesKey === "eyes_happy_laugh") ? 1 : faceSpec.forcedUpperLid,
+        eyelashes: hasEyelashes,
       });
     }
     ctx.restore();
@@ -621,9 +747,11 @@ export function drawModularFullRigBody(
       const cx = isNear ? R.leg_near_cx : R.leg_far_cx;
       const hipMat = isNear ? R.M_ln_t : R.M_lf_t;
       const pt = matTransform(hipMat, cx, R.floor_z + hWorld * 0.42);
+      const hipAng = R.a_hip || 0;
+      const legAng = isNear ? R.a_ln_t : R.a_lf_t;
       ctx.save();
       ctx.translate(wx(pt[0]), wz(pt[1]));
-      ctx.rotate(isNear ? R.a_ln_t * 0.4 : R.a_lf_t * 0.4);
+      ctx.rotate(hipAng + (legAng - hipAng) * 0.4);
       ctx.scale(R.sx, R.sz);
       ctx.drawImage(img, -wWorld * 0.5 * PPU, -hWorld * 0.5 * PPU, wWorld * PPU, hWorld * PPU);
       ctx.restore();

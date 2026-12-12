@@ -9,13 +9,15 @@ import { evaluateCamera } from "../engine/camera.js";
 import {
   BROW_MOOD_PRESETS,
   evaluateAnatomicalLegPhase,
+  evaluateAsymmetricArc,
   evaluateAutoBlink,
+  evaluateCushionBounce,
   evaluateFacePerformance,
   evaluateJumpPhysics,
   evaluateTriggerEnvelope,
   getSpeechEnvelope,
 } from "../engine/acting.js";
-import { buildActorFilterString } from "../engine/compositing.js";
+import { buildActorFilterString, computeGroundedShadowSpan } from "../engine/compositing.js";
 import { resolveExpressionProfile, resolveFaceRigProfile, sampleTorsoSurfacePoint } from "../engine/expressions.js";
 import {
   exportTranscriptSrt,
@@ -29,6 +31,7 @@ import {
   buildSmoothArmStrip,
   detectModularActivity,
   getModularHeadMetrics,
+  resolveCompositeHeadRenderPlan,
   selectModularFaceSprites,
   selectModularHeadSprite,
   selectModularPoseSprites,
@@ -1057,6 +1060,27 @@ test("all 6 new modular character-full.json packs (cupi, ido, ireng, poncat, pon
       assert.ok(ov.ru > 0 && ov.ru < 0.3 && ov.rv > 0 && ov.rv < 0.3, `${name} ${side} radii out of range`);
     }
   }
+
+  // Canonical gender & size metadata on all 9 modular packs (Opsi A: subtle lashes + blush on females)
+  const expectedCanon = {
+    bambang: ["male", "large", false],
+    belang: ["female", "medium", true],
+    bobol: ["female", "small", true],
+    cupi: ["female", "medium", true],
+    ido: ["female", "small", true],
+    ireng: ["male", "medium", false],
+    poncat: ["male", "medium", false],
+    pontu: ["female", "medium", true],
+    popo: ["female", "small", true],
+  };
+  for (const [name, [gender, sizeClass, hasLashes]] of Object.entries(expectedCanon)) {
+    const cfg = readJson(`characters/${name}/character-full.json`);
+    assert.equal(cfg.profile?.gender, gender, `${name} canon gender must be ${gender}`);
+    assert.equal(cfg.profile?.sizeClass, sizeClass, `${name} canon sizeClass must be ${sizeClass}`);
+    assert.equal(cfg.profile?.eyelashes, hasLashes, `${name} canon eyelashes must be ${hasLashes}`);
+    assert.equal(cfg.profile?.blush, hasLashes, `${name} canon blush must be ${hasLashes}`);
+    assert.ok(cfg.profile?.defaultScale > 0.5 && cfg.profile?.defaultScale < 1.3);
+  }
 });
 
 test("Bluey/Bingo micro-expressions: lower cheek squint, asymmetry, and mood-aware speech mouth", () => {
@@ -1095,4 +1119,273 @@ test("Bluey/Bingo micro-expressions: lower cheek squint, asymmetry, and mood-awa
     faceState: { enabled: true, mood: "warm", speaking: 1, speechOpen: 0.65 },
   });
   assert.equal(warmOpen.mouthKey, "mouth_happy_open");
+});
+
+test("Shot 05 Oren opening doorway walk faces forward in direction of travel (never moonwalking)", () => {
+  const scene = readJson("scenes/shot05_rainy_porch.json");
+  const charConfigs = {};
+  for (const actor of scene.actors) {
+    if (!charConfigs[actor.character]) charConfigs[actor.character] = readJson(actor.character);
+  }
+  const evaluateFrame = createMultiRigEvaluators(scene, charConfigs);
+
+  let prevX = Infinity;
+  for (let t = 0.0; t <= 0.95; t += 0.05) {
+    const oren = evaluateFrame(t).find((a) => a.id === "oren_foyer_door");
+    assert.ok(oren, `Oren should be active at t=${t.toFixed(2)}`);
+    assert.equal(oren.pathState.view, "left", `Oren must face left entering doorway at t=${t.toFixed(2)}`);
+    assert.ok(oren.pathState.fx < -0.9, `Oren fx must point left without squishing at t=${t.toFixed(2)}: ${oren.pathState.fx}`);
+    if (t >= 0.10 && t <= 0.85) {
+      assert.ok(oren.pathState.vx < -20, `Oren must move left into doorway at t=${t.toFixed(2)}: vx=${oren.pathState.vx}`);
+      assert.ok(oren.pathState.vx * oren.pathState.fx > 0, `Walk direction must match facing sign at t=${t.toFixed(2)}`);
+    }
+    assert.ok(oren.pathState.x <= prevX + 1e-6, `Oren x must progress monotonically leftward at t=${t.toFixed(2)}`);
+    prevX = oren.pathState.x;
+  }
+  const startOren = evaluateFrame(0.0).find((a) => a.id === "oren_foyer_door");
+  const settleOren = evaluateFrame(0.95).find((a) => a.id === "oren_foyer_door");
+  assert.ok(startOren.pathState.x > 1590, `Oren should enter from behind doorway edge (>1590), got ${startOren.pathState.x}`);
+  assert.ok(Math.abs(settleOren.pathState.x - 1482) < 2, `Oren should arrive at doorway threshold (~1482), got ${settleOren.pathState.x}`);
+});
+
+test("Bluey body micro-gestures: planted-foot hip_x weight shift, desk C-curve, chest_tuck, and open_explain", () => {
+  const bambangCfg = readJson("characters/bambang/character-full.json");
+  const basePath = { x: 600, y: 920, scale: 1.15, dist: 0, fx: 1, view: "right", speed: 0 };
+
+  for (const [trigType, extra] of [
+    ["weight_shift", { dir: 1 }],
+    ["desk_hunch", {}],
+    ["chest_tuck", { side: "near" }],
+    ["open_explain", { side: "far", dir: -1 }],
+  ]) {
+    const actorCfg = {
+      id: `test_${trigType}`,
+      choreography: { preset: "custom" },
+      acting: {
+        enabled: true,
+        triggers: [{ t: 1.0, type: trigType, attack: 0.15, hold: 0.50, release: 0.25, amp: 1.0, ...extra }],
+      },
+    };
+    const rig = evaluateRig(1.30, actorCfg, basePath, bambangCfg);
+    assert.ok(Math.abs(rig.hip_x) > 0.03, `${trigType} must shift hip_x (>0.03), got ${rig.hip_x}`);
+    const nearFoot = matTransform(rig.M_ln_f, rig.leg_near_cx, rig.floor_z);
+    const farFoot = matTransform(rig.M_lf_f, rig.leg_far_cx, rig.floor_z);
+    assert.ok(
+      Math.hypot(nearFoot[0] - rig.leg_near_cx, nearFoot[1] - rig.floor_z) < 0.03,
+      `${trigType} near foot must stay planted at floor (${nearFoot[0].toFixed(3)}, ${nearFoot[1].toFixed(3)})`,
+    );
+    assert.ok(
+      Math.hypot(farFoot[0] - rig.leg_far_cx, farFoot[1] - rig.floor_z) < 0.03,
+      `${trigType} far foot must stay planted at floor (${farFoot[0].toFixed(3)}, ${farFoot[1].toFixed(3)})`,
+    );
+  }
+
+  const scene = readJson("scenes/shot05_rainy_porch.json");
+  const evaluate = createMultiRigEvaluators(scene, {
+    "characters/bambang/character-full.json": bambangCfg,
+    "characters/bobol/character-full.json": readJson("characters/bobol/character-full.json"),
+    "characters/belang/character-full.json": readJson("characters/belang/character-full.json"),
+  });
+
+  const bambangHunch = evaluate(3.0).find((a) => a.id === "bambang_foyer_writer");
+  assert.ok(bambangHunch.rig.hip_x < -0.04, `Bambang writing hunch must shift hip back (< -0.04), got ${bambangHunch.rig.hip_x}`);
+  const hunchNearFoot = matTransform(bambangHunch.rig.M_ln_f, bambangHunch.rig.leg_near_cx, bambangHunch.rig.floor_z);
+  assert.ok(Math.abs(hunchNearFoot[0] - bambangHunch.rig.leg_near_cx) < 0.03, "Bambang writing hunch must keep feet planted");
+
+  const bambangExplain = evaluate(6.50).find((a) => a.id === "bambang_foyer_writer");
+  const explainStrip = buildSmoothArmStrip({
+    shX: bambangExplain.rig.sh_far_x,
+    shZ: bambangExplain.rig.sh_far_z,
+    armLen: bambangExplain.rig.arm_len,
+    halfThick: bambangExplain.rig.arm_h * 0.5,
+    isNear: false,
+    M0: bambangExplain.rig.M_af_u,
+    M1: bambangExplain.rig.M_af_f,
+    M2: bambangExplain.rig.M_af_h,
+    sx: bambangExplain.rig.sx,
+    sz: bambangExplain.rig.sz,
+    slices: 26,
+  });
+  for (let i = 0; i < explainStrip.centers.length - 1; i++) {
+    const dcx = explainStrip.centers[i + 1][0] - explainStrip.centers[i][0];
+    const dcz = explainStrip.centers[i + 1][1] - explainStrip.centers[i][1];
+    const dl = (explainStrip.left[i + 1][0] - explainStrip.left[i][0]) * dcx + (explainStrip.left[i + 1][1] - explainStrip.left[i][1]) * dcz;
+    const dr = (explainStrip.right[i + 1][0] - explainStrip.right[i][0]) * dcx + (explainStrip.right[i + 1][1] - explainStrip.right[i][1]) * dcz;
+    assert.ok(dl >= -1e-6 && dr >= -1e-6, `open_explain arm strip must not pinch at i=${i}`);
+  }
+});
+
+test("Shot 06 stairs-to-sofa resolves 2 cuts, forward stair descent, sofa lounge recline, and Ido/Ireng/Cupi cast", () => {
+  const scene = readJson("scenes/shot06_stairs_to_sofa.json");
+  assert.equal(scene.mode, "multi_rig");
+  assert.equal(scene.cuts.length, 2);
+  assert.equal(scene.transcript.length, 6);
+
+  const charConfigs = {};
+  for (const actor of scene.actors) {
+    assert.ok(fs.existsSync(path.join(STUDIO_ROOT, actor.character)), `Missing pack ${actor.character}`);
+    if (!charConfigs[actor.character]) charConfigs[actor.character] = readJson(actor.character);
+  }
+  const evaluateFrame = createMultiRigEvaluators(scene, charConfigs);
+
+  // 1. Cut 1 stair descent: all 3 cats walk forward facing RIGHT down the stairs (`vx > 0`, `vy > 0`, `fx > 0.9`)
+  for (const [id, t] of [["ido_stairs", 1.2], ["ireng_stairs", 1.8], ["cupi_stairs", 2.4]]) {
+    const actor = evaluateFrame(t).find((a) => a.id === id);
+    assert.ok(actor, `${id} must be active at t=${t}`);
+    assert.equal(actor.pathState.view, "right", `${id} must face right descending stairs`);
+    assert.ok(actor.pathState.fx > 0.9, `${id} full volume right fx=${actor.pathState.fx}`);
+    assert.ok(actor.pathState.vx > 15 && actor.pathState.vy > 15, `${id} must descend right-downward at t=${t}`);
+  }
+
+  // 2. Cut 1 living-room floor walk to sofa: facing LEFT in direction of travel (`vx < 0`, `fx < -0.9`)
+  for (const [id, t] of [["ido_stairs", 4.4], ["ireng_stairs", 5.8], ["cupi_stairs", 6.6]]) {
+    const actor = evaluateFrame(t).find((a) => a.id === id);
+    assert.ok(actor, `${id} must be active at t=${t}`);
+    assert.equal(actor.pathState.view, "left", `${id} must face left walking to sofa`);
+    assert.ok(actor.pathState.vx < -20 && actor.pathState.fx < -0.9, `${id} must move left facing left`);
+  }
+
+  // 3. Cut 2 sofa lounge: all 3 cats seated & reclined cleanly on cushions (`loungeEnv > 0.9`, `hip_z < -0.35`)
+  const cut2 = evaluateFrame(12.0);
+  assert.equal(cut2.length, 3);
+  const idoSofa = cut2.find((x) => x.id === "ido_sofa");
+  const cupiSofa = cut2.find((x) => x.id === "cupi_sofa");
+  const irengSofa = cut2.find((x) => x.id === "ireng_sofa");
+  assert.ok(
+    idoSofa.pathState.scale < cupiSofa.pathState.scale && cupiSofa.pathState.scale < irengSofa.pathState.scale,
+    `Canonical scale order must hold: Ido (small ${idoSofa.pathState.scale}) < Cupi (med ${cupiSofa.pathState.scale}) < Ireng (med-tall ${irengSofa.pathState.scale})`,
+  );
+  for (const id of ["ido_sofa", "cupi_sofa", "ireng_sofa"]) {
+    const a = cut2.find((x) => x.id === id);
+    assert.ok(a, `${id} must be active at t=12.0`);
+    assert.ok(a.rig.activity.loungeEnv > 0.9, `${id} must be reclined in loungeEnv`);
+    assert.ok(a.rig.hip_z < -0.35, `${id} hips must sit low on sofa cushion`);
+    assert.ok(a.rig.a_spine < -0.20, `${id} spine must recline backward onto sofa backrest`);
+  }
+
+  // 4. Full-scene finite check across all 450 frames (step 3)
+  for (let f = 1; f <= scene.frameCount; f += 3) {
+    const list = evaluateFrame((f - 1) / scene.fps);
+    for (const a of list) {
+      assert.ok(a.faceState?.enabled);
+      assert.ok(Number.isFinite(a.rig.M_head.tx) && Number.isFinite(a.rig.M_hip.ty));
+      assert.ok(Number.isFinite(a.pathState.x) && Number.isFinite(a.pathState.y));
+    }
+  }
+});
+
+test("resolveCompositeHeadRenderPlan prevents gepeng head distortion and keeps dynamicComposite blinks full-volume", () => {
+  // 1. Dynamic composite packs blink inside head_smile instead of swapping to wider flattened head_blink
+  const blinkPlan = resolveCompositeHeadRenderPlan({
+    headKey: "head_blink",
+    isDynamic: true,
+    forcedUpperLid: 0,
+    imgWidth: 658,
+    imgHeight: 614,
+    smileWidth: 658,
+    smileHeight: 614,
+    headDw: 204,
+    headDh: 190,
+  });
+  assert.equal(blinkPlan.effectiveHeadKey, "head_smile");
+  assert.equal(blinkPlan.drawDynamic, true);
+  assert.equal(blinkPlan.effectiveForcedUpperLid, 1.0);
+  assert.equal(blinkPlan.drawW, 204);
+  assert.equal(blinkPlan.drawH, 190);
+
+  // 2. Alternate aspect-ratio heads (Ido head_sad 710x513 vs head_smile 658x614) preserve native aspect ratio and chin anchor
+  const sadPlan = resolveCompositeHeadRenderPlan({
+    headKey: "head_sad",
+    isDynamic: true,
+    forcedUpperLid: 0,
+    imgWidth: 710,
+    imgHeight: 513,
+    smileWidth: 658,
+    smileHeight: 614,
+    headDw: 204,
+    headDh: 190,
+  });
+  assert.equal(sadPlan.effectiveHeadKey, "head_sad");
+  assert.equal(sadPlan.drawDynamic, false);
+  assert.ok(Math.abs(sadPlan.drawW / sadPlan.drawH - 710 / 513) < 1e-6, "Alternate composite head must keep native aspect ratio");
+  assert.ok(Math.abs((sadPlan.drawY + sadPlan.drawH) - 190 * 0.5) < 1e-6, "Chin bottom must align with head_smile");
+});
+
+test("Full-body hip_deg rotation supports sofa_vault, sofa_climb back-flop, tumble_flop, and deep sofa lounge/lie-down", () => {
+  const scene = readJson("scenes/shot06_stairs_to_sofa.json");
+  const charConfigs = Object.fromEntries(
+    scene.actors.map((a) => [a.character, readJson(a.character)]),
+  );
+  const evaluate = createMultiRigEvaluators(scene, charConfigs);
+
+  // 1. Ireng one-hand vault (~t=8.95) rotates hip_deg > 70 then settles into deep recline (< -30 deg)
+  const irengVault = evaluate(8.95).find((a) => a.id === "ireng_sofa");
+  const irengLounge = evaluate(12.0).find((a) => a.id === "ireng_sofa");
+  assert.ok(irengVault.rig.hip_deg > 70, `ireng sofa_vault must pitch hip > 70 deg, got ${irengVault.rig.hip_deg}`);
+  assert.ok(irengLounge.rig.hip_deg < -30, `ireng deep lounge must tilt hip < -30 deg, got ${irengLounge.rig.hip_deg}`);
+
+  // 2. Cupi backrest climb (~t=8.95 -> >50 deg), mid-air back-flop (~t=9.53 -> <-55 deg), then deep lounge (<-30 deg)
+  const cupiClimb = evaluate(8.95).find((a) => a.id === "cupi_sofa");
+  const cupiFlop = evaluate(9.53).find((a) => a.id === "cupi_sofa");
+  const cupiLounge = evaluate(12.0).find((a) => a.id === "cupi_sofa");
+  assert.ok(cupiClimb.rig.hip_deg > 50, `cupi sofa_climb must tilt forward > 50 deg, got ${cupiClimb.rig.hip_deg}`);
+  assert.ok(cupiFlop.rig.hip_deg < -55, `cupi mid-air back-flop must pitch < -55 deg, got ${cupiFlop.rig.hip_deg}`);
+  assert.ok(cupiLounge.rig.hip_deg < -30, `cupi deep lounge must tilt hip < -30 deg, got ${cupiLounge.rig.hip_deg}`);
+
+  // 3. Ido head-first paws-up tumble (~t=9.05 -> >110 deg) then flat chaise lie-down (< -70 deg)
+  const idoTumble = evaluate(9.05).find((a) => a.id === "ido_sofa");
+  const idoLie = evaluate(12.0).find((a) => a.id === "ido_sofa");
+  assert.ok(idoTumble.rig.hip_deg > 110, `ido tumble_flop must invert > 110 deg, got ${idoTumble.rig.hip_deg}`);
+  assert.ok(idoLie.rig.hip_deg < -70, `ido flat lie-down must recline < -70 deg, got ${idoLie.rig.hip_deg}`);
+
+  // 4. Finite guard across all frames of Cut 2 acrobatic entries & lounging
+  for (let f = 258; f <= scene.frameCount; f += 2) {
+    for (const a of evaluate((f - 1) / scene.fps)) {
+      assert.ok(Number.isFinite(a.rig.a_hip) && Number.isFinite(a.rig.M_head.tx));
+      assert.ok(Number.isFinite(a.rig.M_ln_f.tx) && Number.isFinite(a.rig.M_af_h.ty));
+    }
+  }
+});
+
+test("Bluey acrobatic jump physics: asymmetric ballistic arc, damped cushion bounce, and sofa-conforming shadows", () => {
+  // 1. Asymmetric arc: 0 at boundaries, peaks at uPeak, faster climb than return
+  assert.equal(evaluateAsymmetricArc(0, 0.42), 0);
+  assert.equal(evaluateAsymmetricArc(1, 0.42), 0);
+  assert.ok(Math.abs(evaluateAsymmetricArc(0.42, 0.42) - 1.0) < 1e-9);
+  assert.ok(evaluateAsymmetricArc(0.21, 0.42) > evaluateAsymmetricArc(0.79, 0.42));
+
+  // 2. Damped cushion bounce: zero before/after window, oscillatory settle
+  assert.equal(evaluateCushionBounce(-0.05), 0);
+  assert.equal(evaluateCushionBounce(0.70), 0);
+  const b1 = evaluateCushionBounce(0.08);
+  const b2 = evaluateCushionBounce(0.28);
+  assert.ok(b1 > 0.25 && b2 < 0, `Cushion bounce must compress then rebound: b1=${b1}, b2=${b2}`);
+  assert.ok(Math.abs(evaluateCushionBounce(0.46)) < Math.abs(b1), "Bounce amplitude must decay monotonically");
+
+  // 3. Shot 06 sofa-conforming lounge/lie-down kinematics & body-hugging shadow span
+  const scene = readJson("scenes/shot06_stairs_to_sofa.json");
+  const charConfigs = Object.fromEntries(scene.actors.map((a) => [a.character, readJson(a.character)]));
+  const evaluate = createMultiRigEvaluators(scene, charConfigs);
+
+  // Upright check (Cut 1 floor wait t=8.2)
+  const uprightActor = evaluate(8.2).find((a) => a.id === "ireng_stairs");
+  const uprightSpan = computeGroundedShadowSpan(uprightActor.rig);
+  assert.equal(uprightSpan.showFootDots, true, "Upright actors show per-foot contact dots");
+  assert.ok(Math.abs(uprightSpan.shadowZ - uprightActor.rig.floor_z) < 0.05);
+
+  // Post-landing cushion bounce check on Ireng right after sofa_vault ends (t=9.44 + 0.08 = 9.52)
+  const irengBounce = evaluate(9.52).find((a) => a.id === "ireng_sofa");
+  const irengSettled = evaluate(12.0).find((a) => a.id === "ireng_sofa");
+  assert.ok(irengBounce.rig.hip_z < irengSettled.rig.hip_z - 0.02, "Post-landing bounce must sink deeper into cushion than rest");
+  assert.ok(irengBounce.rig.a_ear > irengSettled.rig.a_ear + 0.05, "Ears must bounce softly after touchdown");
+
+  // Sofa-conforming posture at rest (t=12.0): legs flat along seat (not pointing up >-92 deg), tail tucked horizontally, body-hugging shadow
+  for (const id of ["ireng_sofa", "cupi_sofa", "ido_sofa"]) {
+    const a = evaluate(12.0).find((x) => x.id === id);
+    assert.ok(a.rig.a_ln_t > -92 * DEG, `${id} near thigh must rest along cushion (>-92 deg), got ${a.rig.a_ln_t / DEG}`);
+    assert.ok(Math.abs(a.rig.a_t1) < 25 * DEG, `${id} tail must tuck horizontally along sofa (<25 deg), got ${a.rig.a_t1 / DEG}`);
+    const sofaSpan = computeGroundedShadowSpan(a.rig);
+    assert.equal(sofaSpan.showFootDots, false, `${id} reclined/lying must skip detached upright foot dots`);
+    assert.ok(sofaSpan.contactBlend > 0.75, `${id} must enable full cushion-hugging contact shadow`);
+  }
 });

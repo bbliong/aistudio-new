@@ -676,6 +676,50 @@ function applyAnatomicalWalkCycle(angles, t, pathState, choreo, { runAmt, carryA
 }
 
 /**
+ * Pure damped cushion-spring bounce curve (`0..maxDur`) for playful plush landings.
+ */
+export function evaluateCushionBounce(dt, { freq = 16.0, decay = 6.0, maxDur = 0.65 } = {}) {
+  if (dt <= 0 || dt >= maxDur) return 0;
+  return Math.exp(-decay * dt) * Math.sin(freq * dt) * (1 - smootherstep(maxDur * 0.68, maxDur, dt));
+}
+
+/**
+ * Pure asymmetric ballistic jump arc peaking at `uPeak` (fast springy ascent,
+ * buoyant hang around apex, accelerating gravity drop).
+ */
+export function evaluateAsymmetricArc(u, uPeak = 0.42) {
+  if (u <= 0 || u >= 1) return 0;
+  const p = clamp(uPeak, 0.25, 0.65);
+  if (u < p) {
+    return 1 - Math.pow(1 - u / p, 2.15);
+  }
+  return 1 - Math.pow((u - p) / (1 - p), 2.1);
+}
+
+function applyCushionLandingBounce(angles, dtPost, amp) {
+  if (dtPost <= 0 || dtPost >= 0.65) return;
+  const b = evaluateCushionBounce(dtPost);
+  const bHead = evaluateCushionBounce(dtPost - 0.03);
+  const bEar = evaluateCushionBounce(dtPost - 0.045);
+  const bTail1 = evaluateCushionBounce(dtPost - 0.055);
+  const bTail2 = evaluateCushionBounce(dtPost - 0.085);
+
+  angles.hip_z += -0.14 * b * amp;
+  angles.hip_deg += -6.5 * b * amp;
+  const sq = clamp(1 - 0.052 * b * amp, 0.90, 1.07);
+  angles.sz = (angles.sz || 1) * sq;
+  angles.sx = (angles.sx || 1) / sq;
+
+  angles.spine_deg += 4.5 * bHead * amp;
+  angles.chest_deg += 3.5 * bHead * amp;
+  angles.head_deg += 5.5 * bHead * amp;
+  angles.ear_deg += 12.0 * bEar * amp;
+  angles.t1_deg += 12.0 * bTail1 * amp;
+  angles.t2_deg += 16.0 * bTail2 * amp;
+  angles.t3_deg += 20.0 * bTail2 * amp;
+}
+
+/**
  * Evaluates discrete, human-motivated anatomical pose triggers (`acting.triggers`).
  * Each trigger cascades sequentially down the kinematic chain:
  *   Head (+0ms) -> Spine/Chest (+55ms) -> Shoulder (+75ms) -> Elbow (+125ms) -> Wrist (+165ms)
@@ -688,6 +732,8 @@ function applyAnatomicalTriggers(
   { jumpAmt = 0, sitAmt = 0, writeAmt, carryAmt, cradleAmt, deskHoldAmt, energy },
 ) {
   if (!Array.isArray(triggers) || triggers.length === 0) return;
+  angles.hip_x = angles.hip_x || 0;
+  angles.hip_deg = angles.hip_deg || 0;
   const nearFree = clamp01(1 - writeAmt - carryAmt - cradleAmt - deskHoldAmt);
   const farFree = clamp01(1 - writeAmt - cradleAmt);
 
@@ -698,7 +744,10 @@ function applyAnatomicalTriggers(
     const release = trig.release ?? 0.28;
     const amp = (trig.amp ?? 1.0) * energy;
 
-    const maxWindow = trig.type === "hop_settle" ? 1.65 : attack + hold + release + 0.35;
+    let maxWindow = attack + hold + release + 0.35;
+    if (trig.type === "hop_settle") maxWindow = 1.65;
+    else if (trig.type === "sofa_vault" || trig.type === "tumble_flop") maxWindow = (trig.dur ?? 0.9) + 0.70;
+    else if (trig.type === "sofa_climb") maxWindow = (trig.climbDur ?? 0.58) + (trig.flopDur ?? 0.68) + 0.70;
     if (t < t0 - 0.05 || t > t0 + maxWindow) continue;
 
     // Successive breaking of joints (anatomical trigger hierarchy)
@@ -993,6 +1042,279 @@ function applyAnatomicalTriggers(
         break;
       }
 
+      case "desk_hunch": {
+        // Chilli Image 3: focused forward C-curve lean over desk/table, hip shifts back for balance, tail rises
+        angles.spine_deg += 6.5 * eSpine * amp;
+        angles.chest_deg += 4.5 * eSpine * amp;
+        angles.head_deg += 3.8 * eHead * amp;
+        angles.hip_x += -0.065 * eSpine * amp;
+        angles.t1_deg += 10.0 * eEar * amp;
+        angles.t2_deg += 6.0 * eEar * amp;
+        break;
+      }
+
+      case "chest_tuck": {
+        // Chilli Image 1: alert un-hunch back upright + casual bent free hand tucked near chest
+        const side = trig.side === "far" ? "far" : "near";
+        angles.spine_deg -= 5.0 * eSpine * amp;
+        angles.chest_deg -= 3.5 * eSpine * amp;
+        angles.hip_x += 0.045 * eSpine * amp;
+        angles.hip_z += 0.025 * eSpine * amp;
+        angles.head_deg -= 4.8 * eHead * amp;
+        angles.ear_deg += 5.5 * eEar * amp;
+        angles.t1_deg -= 5.5 * eEar * amp;
+        if (side === "near") {
+          const w = clamp01(eShoulder * nearFree * amp);
+          angles.an_u = mix(angles.an_u, -52.0, w);
+          angles.an_f = mix(angles.an_f, -68.0, clamp01(eElbow * nearFree * amp));
+          angles.an_h = mix(angles.an_h, 16.0, clamp01(eHand * nearFree * amp));
+        } else {
+          const w = clamp01(eShoulder * farFree * amp);
+          angles.af_u = mix(angles.af_u, 52.0, w);
+          angles.af_f = mix(angles.af_f, 68.0, clamp01(eElbow * farFree * amp));
+          angles.af_h = mix(angles.af_h, -16.0, clamp01(eHand * farFree * amp));
+        }
+        break;
+      }
+
+      case "open_explain": {
+        // Chilli Image 2: conversational chest-open + planted-foot weight shift + open-palm gesture on free arm
+        const side = trig.side === "far" ? "far" : "near";
+        const dir = trig.dir ?? -1;
+        angles.hip_x += 0.055 * dir * eSpine * amp;
+        angles.hip_z += 0.028 * eSpine * amp;
+        angles.spine_deg -= 3.8 * eSpine * amp;
+        angles.chest_deg -= 3.2 * eSpine * amp;
+        angles.head_deg -= 4.5 * eHead * amp;
+        angles.ear_deg += 6.0 * eEar * amp;
+        angles.t1_deg -= 6.5 * eEar * amp;
+        if (side === "far") {
+          const w = clamp01(eShoulder * farFree * amp);
+          angles.af_u = mix(angles.af_u, 14.0, w);
+          angles.af_f = mix(angles.af_f, -26.0, clamp01(eElbow * farFree * amp));
+          angles.af_h = mix(angles.af_h, -12.0, clamp01(eHand * farFree * amp));
+        } else {
+          const w = clamp01(eShoulder * nearFree * amp);
+          angles.an_u = mix(angles.an_u, -14.0, w);
+          angles.an_f = mix(angles.an_f, 26.0, clamp01(eElbow * nearFree * amp));
+          angles.an_h = mix(angles.an_h, 12.0, clamp01(eHand * nearFree * amp));
+        }
+        break;
+      }
+
+      case "weight_shift": {
+        // Subtle planted-foot conversational weight shift (+1 forward / -1 back) with counter-balanced head/tail
+        const dir = trig.dir ?? 1;
+        angles.hip_x += 0.072 * dir * eSpine * amp;
+        angles.spine_deg += 3.2 * dir * eSpine * amp;
+        angles.chest_deg += 2.0 * dir * eSpine * amp;
+        angles.head_deg -= 2.4 * dir * eHead * amp;
+        angles.ear_deg += 3.5 * dir * eEar * amp;
+        angles.t1_deg += 6.0 * dir * eEar * amp;
+        break;
+      }
+
+      case "sofa_vault": {
+        // Chilli Image 2: anticipation crouch -> springy vault over sofa backrest -> overlapping follow-through -> plush cushion bounce
+        const dur = trig.dur ?? 0.84;
+        const dt = t - t0;
+        if (dt < 0) break;
+        if (dt >= dur) {
+          applyCushionLandingBounce(angles, dt - dur, amp);
+          break;
+        }
+        const u = clamp01(dt / dur);
+        const peakHeight = (trig.peakHeight ?? 0.82) * amp;
+        const vaultDeg = trig.vaultDeg ?? 104;
+        const endDeg = trig.endDeg ?? -44;
+
+        const crouch = u < 0.14 ? Math.sin(Math.PI * clamp01(u / 0.14)) : 0;
+        const uAir = clamp01((u - 0.10) / 0.90);
+        const lift = evaluateAsymmetricArc(uAir, 0.40) * peakHeight;
+        const nextLift = evaluateAsymmetricArc(clamp01(uAir + 0.025), 0.40) * peakHeight;
+        const velZ = (nextLift - lift) / Math.max(0.05, dur * 0.025);
+
+        angles.hip_z += lift - 0.16 * crouch * amp;
+        angles.shadowHeight = Math.max(0, (angles.shadowHeight || 0) + lift);
+        const vStretch = clamp(1 - 0.045 * crouch + 0.018 * velZ, 0.93, 1.055);
+        angles.sz = (angles.sz || 1) * vStretch;
+        angles.sx = (angles.sx || 1) / vStretch;
+
+        const evalVaultHip = (uu) => {
+          if (uu < 0.12) return -14.0 * Math.sin(Math.PI * clamp01(uu / 0.12));
+          if (uu < 0.46) return mix(-6.0, vaultDeg, smootherstep(0.12, 0.46, uu));
+          if (uu < 0.88) return mix(vaultDeg, endDeg, smootherstep(0.46, 0.88, uu));
+          return endDeg;
+        };
+        const vaultHip = evalVaultHip(u);
+        const dHip = evalVaultHip(clamp01(u + 0.025)) - evalVaultHip(clamp01(u - 0.025));
+        const omega = clamp(dHip / 14.0, -1.0, 1.0);
+        const handoff = u < 0.88 ? 1 : 1 - smootherstep(0.88, 1.0, u);
+        angles.hip_deg = mix(angles.hip_deg, vaultHip, handoff);
+
+        const vaultPhase = evaluateAsymmetricArc(uAir, 0.42);
+        const bracePhase = Math.sin(Math.PI * clamp01((u - 0.16) / 0.48));
+        // Bracing far arm reaches onto cushion while near arm tucks cleanly; scissor legs asymmetrically
+        angles.af_u = mix(angles.af_u, -4.0, bracePhase * farFree);
+        angles.af_f = mix(angles.af_f, 10.0, bracePhase * farFree);
+        angles.an_u = mix(angles.an_u, -48.0, vaultPhase * nearFree);
+        angles.an_f = mix(angles.an_f, -66.0, vaultPhase * nearFree);
+        angles.ln_t = mix(angles.ln_t, -46.0 + 14.0 * Math.sin(uAir * Math.PI * 1.4), vaultPhase);
+        angles.ln_s = mix(angles.ln_s, 72.0, vaultPhase);
+        angles.lf_t = mix(angles.lf_t, -22.0 - 14.0 * Math.sin(uAir * Math.PI * 1.4), vaultPhase);
+        angles.lf_s = mix(angles.lf_s, 52.0, vaultPhase);
+
+        // Angular-velocity overlapping follow-through (head leads, spine/ears/3-segment tail trail rotation)
+        angles.spine_deg += -9.0 * omega * amp;
+        angles.chest_deg += -7.0 * omega * amp;
+        angles.head_deg += (-12.0 * vaultPhase + 4.5 * omega) * amp;
+        angles.ear_deg += (-14.0 * omega + 5.0 * vaultPhase) * amp;
+        angles.t1_deg += (22.0 * vaultPhase - 16.0 * omega) * amp;
+        angles.t2_deg += (16.0 * vaultPhase - 22.0 * omega) * amp;
+        angles.t3_deg += (12.0 * vaultPhase - 28.0 * omega) * amp;
+        break;
+      }
+
+      case "sofa_climb": {
+        // Bluey Images 2 & 3: lively all-fours backrest crawl -> coiled push-off -> ballistic back-flop -> cushion bounce
+        const climbDur = trig.climbDur ?? 0.58;
+        const flopDur = trig.flopDur ?? 0.68;
+        const totalDur = climbDur + flopDur;
+        const dt = t - t0;
+        if (dt < 0) break;
+        if (dt >= totalDur) {
+          applyCushionLandingBounce(angles, dt - totalDur, amp);
+          break;
+        }
+        const peakHeight = (trig.peakHeight ?? 0.76) * amp;
+        const endDeg = trig.endDeg ?? -44;
+
+        if (dt < climbDur) {
+          const p = clamp01(dt / climbDur);
+          const climbIn = smootherstep(0, 0.22, p);
+          const stepOsc = Math.sin(p * Math.PI * 3.8);
+          const preCoil = p > 0.80 ? Math.sin(Math.PI * clamp01((p - 0.80) / 0.20)) : 0;
+          angles.hip_deg = mix(angles.hip_deg, 74.0, climbIn);
+          angles.hip_z += 0.14 * climbIn - 0.08 * preCoil * amp;
+          const climbSq = clamp(1 - 0.04 * preCoil, 0.94, 1.02);
+          angles.sz = (angles.sz || 1) * climbSq;
+          angles.sx = (angles.sx || 1) / climbSq;
+
+          angles.an_u = mix(angles.an_u, -12.0 + 20.0 * stepOsc, climbIn * nearFree);
+          angles.an_f = mix(angles.an_f, 12.0 - 8.0 * Math.max(0, stepOsc), climbIn * nearFree);
+          angles.af_u = mix(angles.af_u, 12.0 - 20.0 * stepOsc, climbIn * farFree);
+          angles.af_f = mix(angles.af_f, -12.0 + 8.0 * Math.max(0, -stepOsc), climbIn * farFree);
+          angles.ln_t = mix(angles.ln_t, -18.0 - 24.0 * stepOsc, climbIn);
+          angles.ln_s = mix(angles.ln_s, 42.0, climbIn);
+          angles.lf_t = mix(angles.lf_t, -18.0 + 24.0 * stepOsc, climbIn);
+          angles.lf_s = mix(angles.lf_s, 42.0, climbIn);
+          angles.head_deg += (-32.0 * climbIn + 4.5 * Math.sin(p * Math.PI * 4.0)) * amp;
+          angles.ear_deg += -6.0 * stepOsc * climbIn * amp;
+          angles.t1_deg += (16.0 * climbIn + 10.0 * stepOsc) * amp;
+          angles.t2_deg += 12.0 * Math.sin(p * Math.PI * 3.8 - 0.6) * amp;
+        } else {
+          const fU = clamp01((dt - climbDur) / flopDur);
+          const arc = evaluateAsymmetricArc(fU, 0.42) * peakHeight;
+          const nextArc = evaluateAsymmetricArc(clamp01(fU + 0.025), 0.42) * peakHeight;
+          const velZ = (nextArc - arc) / Math.max(0.05, flopDur * 0.025);
+
+          angles.hip_z += arc;
+          angles.shadowHeight = Math.max(0, (angles.shadowHeight || 0) + arc);
+          const fStretch = clamp(1 + 0.018 * velZ, 0.94, 1.055);
+          angles.sz = (angles.sz || 1) * fStretch;
+          angles.sx = (angles.sx || 1) / fStretch;
+
+          const evalFlopHip = (uu) => {
+            if (uu < 0.52) return mix(74.0, -78.0, smootherstep(0, 0.52, uu));
+            if (uu < 0.88) return mix(-78.0, endDeg, smootherstep(0.52, 0.88, uu));
+            return endDeg;
+          };
+          const flopHip = evalFlopHip(fU);
+          const dHip = evalFlopHip(clamp01(fU + 0.025)) - evalFlopHip(clamp01(fU - 0.025));
+          const omega = clamp(dHip / 16.0, -1.0, 1.0);
+          const handoff = fU < 0.88 ? 1 : 1 - smootherstep(0.88, 1.0, fU);
+          angles.hip_deg = mix(angles.hip_deg, flopHip, handoff);
+
+          const flopAir = evaluateAsymmetricArc(fU, 0.44);
+          const kickN = Math.sin(fU * Math.PI * 2.4);
+          const kickF = Math.sin(fU * Math.PI * 2.4 - 1.1);
+          angles.an_u = mix(angles.an_u, -24.0 + 10.0 * kickN, flopAir * nearFree);
+          angles.an_f = mix(angles.an_f, 22.0, flopAir * nearFree);
+          angles.af_u = mix(angles.af_u, 24.0 - 10.0 * kickF, flopAir * farFree);
+          angles.af_f = mix(angles.af_f, -22.0, flopAir * farFree);
+          angles.ln_t = mix(angles.ln_t, -52.0 + 18.0 * kickN, flopAir);
+          angles.ln_s = mix(angles.ln_s, 46.0 + 12.0 * kickN, flopAir);
+          angles.lf_t = mix(angles.lf_t, -42.0 + 18.0 * kickF, flopAir);
+          angles.lf_s = mix(angles.lf_s, 38.0 + 12.0 * kickF, flopAir);
+
+          angles.spine_deg += -9.0 * omega * amp;
+          angles.chest_deg += -7.0 * omega * amp;
+          angles.head_deg += (16.0 * flopAir + 4.5 * omega) * amp;
+          angles.ear_deg += (-14.0 * omega) * amp;
+          angles.t1_deg += -16.0 * omega * amp;
+          angles.t2_deg += -22.0 * omega * amp;
+          angles.t3_deg += -28.0 * omega * amp;
+        }
+        break;
+      }
+
+      case "tumble_flop": {
+        // Bingo Images 2 & 3: spring crouch -> head-first somersault arc -> open-out & plush cushion bounce
+        const dur = trig.dur ?? 0.86;
+        const dt = t - t0;
+        if (dt < 0) break;
+        if (dt >= dur) {
+          applyCushionLandingBounce(angles, dt - dur, amp);
+          break;
+        }
+        const u = clamp01(dt / dur);
+        const peakHeight = (trig.peakHeight ?? 0.72) * amp;
+        const endDeg = trig.endDeg ?? -84;
+        const wrappedEnd = 360 + endDeg;
+
+        const crouch = u < 0.12 ? Math.sin(Math.PI * clamp01(u / 0.12)) : 0;
+        const uAir = clamp01((u - 0.08) / 0.92);
+        const arc = evaluateAsymmetricArc(uAir, 0.43) * peakHeight;
+        const nextArc = evaluateAsymmetricArc(clamp01(uAir + 0.025), 0.43) * peakHeight;
+        const velZ = (nextArc - arc) / Math.max(0.05, dur * 0.025);
+
+        angles.hip_z += arc - 0.14 * crouch * amp;
+        angles.shadowHeight = Math.max(0, (angles.shadowHeight || 0) + arc);
+        const tStretch = clamp(1 - 0.04 * crouch + 0.016 * velZ, 0.93, 1.055);
+        angles.sz = (angles.sz || 1) * tStretch;
+        angles.sx = (angles.sx || 1) / tStretch;
+
+        const evalTumbleHip = (uu) => {
+          if (uu < 0.08) return -8.0 * Math.sin(Math.PI * clamp01(uu / 0.08));
+          if (uu < 0.52) return mix(-4.0, 162.0, smootherstep(0.08, 0.52, uu));
+          if (uu < 0.90) return mix(162.0, wrappedEnd, smootherstep(0.52, 0.90, uu));
+          return wrappedEnd;
+        };
+        const tumbleHip = evalTumbleHip(u);
+        const dHip = evalTumbleHip(clamp01(u + 0.025)) - evalTumbleHip(clamp01(u - 0.025));
+        const omega = clamp(dHip / 18.0, -1.0, 1.0);
+        angles.hip_deg = tumbleHip;
+
+        const airTumble = evaluateAsymmetricArc(uAir, 0.44);
+        const tuckPeak = Math.sin(Math.PI * clamp01((u - 0.20) / 0.48));
+        angles.an_u = mix(angles.an_u, -48.0, airTumble * nearFree);
+        angles.an_f = mix(angles.an_f, -26.0, airTumble * nearFree);
+        angles.af_u = mix(angles.af_u, 48.0, airTumble * farFree);
+        angles.af_f = mix(angles.af_f, 26.0, airTumble * farFree);
+        angles.ln_t = mix(angles.ln_t, -24.0 * tuckPeak - 8.0, airTumble);
+        angles.ln_s = mix(angles.ln_s, 36.0 * tuckPeak + 10.0, airTumble);
+        angles.lf_t = mix(angles.lf_t, -18.0 * tuckPeak - 6.0, airTumble);
+        angles.lf_s = mix(angles.lf_s, 30.0 * tuckPeak + 8.0, airTumble);
+
+        angles.spine_deg += (-8.0 * omega + 6.0 * tuckPeak) * amp;
+        angles.chest_deg += -6.0 * omega * amp;
+        angles.ear_deg += -14.0 * omega * amp;
+        angles.t1_deg += -16.0 * omega * amp;
+        angles.t2_deg += -22.0 * omega * amp;
+        angles.t3_deg += -28.0 * omega * amp;
+        break;
+      }
+
       default:
         break;
     }
@@ -1027,11 +1349,25 @@ export function applyLivingBodyPerformance(
   const runAmt = sampleMaxEnvelope(choreo.runs, t);
   const jumpAmt = sampleMaxEnvelope(choreo.jumps, t);
   const sitAmt = sampleMaxEnvelope(choreo.sits, t);
+  const loungeAmt = sampleMaxEnvelope(choreo.lounges, t);
   const writeAmt = sampleMaxEnvelope(choreo.writes, t);
   const carryAmt = sampleMaxEnvelope(choreo.carries, t);
   const cradleAmt = sampleMaxEnvelope(choreo.cradles, t);
   const deskHoldAmt = sampleMaxEnvelope(choreo.deskHoldTurn, t);
   const reachAmt = sampleMaxEnvelope(choreo.reaches, t);
+
+  angles.hip_x = angles.hip_x || 0;
+  angles.hip_deg = angles.hip_deg || 0;
+  angles.footPlantWeight = clamp01(1 - runAmt - jumpAmt - sitAmt - loungeAmt);
+
+  // Engaged writing C-curve posture + hip counter-balance + tail lift (Chilli Image 3)
+  if (writeAmt > 0.001) {
+    angles.spine_deg += 5.2 * writeAmt * energy;
+    angles.chest_deg += 3.8 * writeAmt * energy;
+    angles.hip_x += -0.072 * writeAmt * energy;
+    angles.t1_deg += 11.0 * writeAmt * energy;
+    angles.t2_deg += 6.0 * writeAmt * energy;
+  }
 
   // 1. Asymmetric Anatomical Walk Cycle (58% grounded stance + 42% snappy knee-led swing)
   applyAnatomicalWalkCycle(angles, t, pathState, choreo, { runAmt, carryAmt, energy });
@@ -1079,15 +1415,20 @@ export function applyLivingBodyPerformance(
   const speech = getSpeechEnvelope(t, actorId, transcript, exprKey);
   if (speech.speaking > 0.01) {
     const speakW = speech.speaking * calmWeight * energy;
+    const standW = angles.footPlantWeight ?? 1;
     const talkMicro = Math.sin(t * 5.6 + seed * 2.5) * speech.syllable;
     angles.head_deg += (-2.0 * speech.accent + 1.4 * talkMicro) * speakW;
     angles.chest_deg += (1.1 * speech.accent) * speakW * (1 - 0.4 * writeAmt);
     angles.ear_deg += (2.5 * speech.accent) * speakW;
+    angles.hip_x += 0.018 * speech.accent * speakW * standW * (1 - 0.7 * writeAmt);
+    angles.hip_z += 0.010 * speech.accent * speakW * standW * (1 - 0.5 * writeAmt);
   }
 
   // 6. Staggered Anatomical Triggers (`acting.triggers`)
   const triggers = acting.triggers || acting.beats;
   applyAnatomicalTriggers(angles, t, triggers, { jumpAmt, sitAmt, writeAmt, carryAmt, cradleAmt, deskHoldAmt, energy });
+  angles.hip_x = clamp(angles.hip_x, -0.14, 0.14);
+  if (Math.abs(angles.hip_deg) > 1.0) angles.footPlantWeight = 0;
 
   // 7. Eye-Lead Head Follow (Head tracks gaze height gently ~100ms after eyes dart)
   if (faceState?.enabled) {

@@ -212,8 +212,10 @@
         ],
         "triggers": [
           { "t": 2.68, "type": "write_stroke", "attack": 0.15, "hold": 1.95, "release": 0.25, "amp": 1.0 },
+          { "t": 3.28, "type": "weight_shift", "dir": -1, "attack": 0.20, "hold": 0.48, "release": 0.30, "amp": 0.65 },
           { "t": 3.35, "type": "nod_ack", "count": 1, "amp": 0.75 },
           { "t": 5.65, "type": "turn_greet", "attack": 0.18, "hold": 0.75, "release": 0.36, "amp": 0.95 },
+          { "t": 6.22, "type": "open_explain", "side": "far", "attack": 0.18, "hold": 0.62, "release": 0.34, "amp": 0.90 },
           { "t": 6.68, "type": "nod_ack", "count": 2, "amp": 0.80 }
         ]
       },
@@ -238,9 +240,8 @@
         "mode": "keyframes",
         "interpolation": "smooth",
         "keyframes": [
-          { "t": 0.0, "x": 1555, "y": 814, "scale": 0.64, "view": "right" },
-          { "t": 0.95, "x": 1482, "y": 816, "scale": 0.65, "view": "right" },
-          { "t": 1.32, "x": 1482, "y": 816, "scale": 0.65, "view": "left" },
+          { "t": 0.0, "x": 1635, "y": 794, "scale": 0.61, "view": "left" },
+          { "t": 0.95, "x": 1482, "y": 816, "scale": 0.65, "view": "left" },
           { "t": 3.94, "x": 1482, "y": 818, "scale": 0.65, "view": "left" },
           { "t": 4.22, "x": 1482, "y": 818, "scale": 0.65, "view": "left" },
           { "t": 4.35, "x": 1460, "y": 842, "scale": 0.67, "view": "left" },
@@ -253,8 +254,8 @@
       },
       "choreography": {
         "preset": "custom",
-        "strideWorld": 0.65,
-        "runs": [[0.0, 0.15, 0.80, 1.00]],
+        "strideWorld": 0.72,
+        "runs": [[0.0, 0.12, 0.82, 0.98]],
         "reaches": [[1.40, 1.75, 3.68, 3.90]],
         "jumps": [[4.22, 4.34, 4.60, 4.80]],
         "landings": [[4.80, 4.86, 4.96, 5.10]],
@@ -269,8 +270,8 @@
         "bodyEnergy": 1.0,
         "eyeLeadSec": 0.10,
         "gaze": [
-          { "t": 0.0, "target": "dir", "dx": 0.58, "dy": 0.28 },
-          { "t": 0.62, "target": "dir", "dx": 0.68, "dy": -0.18, "dur": 0.10 },
+          { "t": 0.0, "target": "dir", "dx": 0.42, "dy": 0.06 },
+          { "t": 0.45, "target": "dir", "dx": -0.45, "dy": 0.22, "dur": 0.10 },
           { "t": 1.15, "target": "point", "wx": 560, "wy": 620, "dur": 0.10 },
           { "t": 2.18, "target": "dir", "dx": -0.22, "dy": 0.24, "dur": 0.10 },
           { "t": 2.65, "target": "actor:bambang_foyer_writer", "dur": 0.10 },
@@ -294,6 +295,8 @@
         "triggers": [
           { "t": 0.36, "type": "alert_look", "attack": 0.14, "hold": 0.32, "release": 0.24, "amp": 0.90 },
           { "t": 1.44, "type": "lean_in", "attack": 0.18, "hold": 0.65, "release": 0.34, "amp": 1.0 },
+          { "t": 2.15, "type": "weight_shift", "dir": -1, "attack": 0.18, "hold": 0.45, "release": 0.30, "amp": 0.85 },
+          { "t": 3.05, "type": "weight_shift", "dir": 1, "attack": 0.18, "hold": 0.48, "release": 0.30, "amp": 0.85 },
           { "t": 3.45, "type": "nod_ack", "count": 1, "amp": 0.85 },
           { "t": 3.94, "type": "hop_settle", "airStart": 4.22, "airEnd": 4.80, "peakHeight": 1.42, "uPeak": 0.45, "landDur": 0.30, "amp": 1.0 },
           { "t": 5.45, "type": "nod_ack", "count": 1, "amp": 0.95 },

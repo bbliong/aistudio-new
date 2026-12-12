@@ -42,6 +42,13 @@
       "path": "scenes/shot05_rainy_porch.json",
       "durationSec": 16,
       "fps": 30
+    },
+    {
+      "id": "shot06_stairs_to_sofa",
+      "title": "Shot 06 — Turun Tangga & Rebahan di Sofa (Cast: Ireng, Cupi & Ido)",
+      "path": "scenes/shot06_stairs_to_sofa.json",
+      "durationSec": 15,
+      "fps": 30
     }
   ]
 }

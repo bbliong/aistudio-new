@@ -85,15 +85,29 @@ function buildFkMatrices(geom, angles) {
     tail_root_x, tail_root_z, tail_len,
   } = geom;
   const {
-    hip_z, sx, sz, spine_deg, chest_deg, head_deg, ear_deg,
+    hip_z, hip_x = 0, hip_deg = 0, footPlantWeight = 1, sx, sz, spine_deg, chest_deg, head_deg, ear_deg,
     an_u, an_f, an_h, af_u, af_f, af_h,
     ln_t, ln_s = 0, ln_f = 0, ln_lift = 0,
     lf_t, lf_s = 0, lf_f = 0, lf_lift = 0,
     t1_deg, t2_deg, t3_deg,
   } = angles;
 
-  const M_hip = makeBoneLocalMat(0.0, torso_z0, 0.0, 0.0, hip_z, sx, sz);
-  const a_hip = 0.0;
+  // Exact planted-foot horizontal weight shift: legs lean opposite hip_x around ankle_z while soles stay flat on floor_z
+  const hipLegZ = leg_z1 - 0.06;
+  const ankle_z = floor_z + 0.22;
+  const plantW = Math.abs(hip_deg) > 1.0 ? 0 : clamp01(footPlantWeight);
+  let plantDeg = 0;
+  let arcDropZ = 0;
+  if (Math.abs(hip_x) > 1e-6 && plantW > 1e-4) {
+    const legSpan = Math.max(0.25, hipLegZ - ankle_z);
+    const ratio = Math.max(-0.42, Math.min(0.42, hip_x / legSpan));
+    const plantRad = Math.asin(ratio) * plantW;
+    plantDeg = plantRad / DEG;
+    arcDropZ = legSpan * (1 - Math.cos(plantRad));
+  }
+
+  const M_hip = makeBoneLocalMat(0.0, torso_z0, hip_deg * DEG, hip_x, hip_z - arcDropZ, sx, sz);
+  const a_hip = hip_deg * DEG;
 
   const M_spine = matMul(M_hip, makeBoneLocalMat(0.0, torso_z0 + 0.65, spine_deg * DEG));
   const a_spine = a_hip + spine_deg * DEG;
@@ -135,20 +149,23 @@ function buildFkMatrices(geom, angles) {
   const a_af_h = a_af_f + af_h * DEG;
 
   const knee_z = floor_z + 0.54;
-  const ankle_z = floor_z + 0.22;
-  const M_ln_t = matMul(M_hip, makeBoneLocalMat(leg_near_cx, leg_z1 - 0.06, ln_t * DEG, 0.0, ln_lift));
-  const a_ln_t = a_hip + ln_t * DEG;
+  const ln_t_eff = ln_t + plantDeg;
+  const ln_f_eff = ln_f - plantDeg;
+  const lf_t_eff = lf_t + plantDeg;
+  const lf_f_eff = lf_f - plantDeg;
+  const M_ln_t = matMul(M_hip, makeBoneLocalMat(leg_near_cx, hipLegZ, ln_t_eff * DEG, 0.0, ln_lift));
+  const a_ln_t = a_hip + ln_t_eff * DEG;
   const M_ln_s = matMul(M_ln_t, makeBoneLocalMat(leg_near_cx, knee_z, ln_s * DEG));
   const a_ln_s = a_ln_t + ln_s * DEG;
-  const M_ln_f = matMul(M_ln_s, makeBoneLocalMat(leg_near_cx, ankle_z, ln_f * DEG));
-  const a_ln_f = a_ln_s + ln_f * DEG;
+  const M_ln_f = matMul(M_ln_s, makeBoneLocalMat(leg_near_cx, ankle_z, ln_f_eff * DEG));
+  const a_ln_f = a_ln_s + ln_f_eff * DEG;
 
-  const M_lf_t = matMul(M_hip, makeBoneLocalMat(leg_far_cx, leg_z1 - 0.06, lf_t * DEG, 0.0, lf_lift));
-  const a_lf_t = a_hip + lf_t * DEG;
+  const M_lf_t = matMul(M_hip, makeBoneLocalMat(leg_far_cx, hipLegZ, lf_t_eff * DEG, 0.0, lf_lift));
+  const a_lf_t = a_hip + lf_t_eff * DEG;
   const M_lf_s = matMul(M_lf_t, makeBoneLocalMat(leg_far_cx, knee_z, lf_s * DEG));
   const a_lf_s = a_lf_t + lf_s * DEG;
-  const M_lf_f = matMul(M_lf_s, makeBoneLocalMat(leg_far_cx, ankle_z, lf_f * DEG));
-  const a_lf_f = a_lf_s + lf_f * DEG;
+  const M_lf_f = matMul(M_lf_s, makeBoneLocalMat(leg_far_cx, ankle_z, lf_f_eff * DEG));
+  const a_lf_f = a_lf_s + lf_f_eff * DEG;
 
   const M_t1 = matMul(M_hip, makeBoneLocalMat(tail_root_x, tail_root_z, t1_deg * DEG));
   const a_t1 = a_hip + t1_deg * DEG;
@@ -434,6 +451,23 @@ function evaluateCustomAngles(t, pathState, choreoCfg = {}) {
   for (const [a, b, c, d] of choreoCfg.cradles ?? []) {
     cradleEnv = Math.max(cradleEnv, plateauC2(a, b, c, d, t));
   }
+  let loungeEnv = 0;
+  let loungeLeanSum = 0;
+  let loungeHipSum = 0;
+  let loungeWeightSum = 0;
+  for (const [a, b, c, d, leanDeg = -22, hipTiltDeg = 0] of choreoCfg.lounges ?? []) {
+    const w = plateauC2(a, b, c, d, t);
+    if (w > 0) {
+      loungeEnv = Math.max(loungeEnv, w);
+      loungeLeanSum += leanDeg * w;
+      loungeHipSum += hipTiltDeg * w;
+      loungeWeightSum += w;
+    }
+  }
+  const loungeLeanDeg = loungeWeightSum > 1e-4 ? loungeLeanSum / loungeWeightSum : -22;
+  const loungeHipDeg = loungeWeightSum > 1e-4 ? loungeHipSum / loungeWeightSum : 0;
+  const deepLoungeAmt = clamp01((Math.abs(loungeHipDeg) - 20) / 25);
+  const flatLieAmt = clamp01((Math.abs(loungeHipDeg) - 55) / 25);
   let headTilt = 0;
   for (const item of choreoCfg.headPhrases ?? []) {
     headTilt += (item.deg ?? -2.0) * plateauC2(item.inStart, item.inEnd, item.outStart, item.outEnd, t);
@@ -446,12 +480,14 @@ function evaluateCustomAngles(t, pathState, choreoCfg = {}) {
   const jump_hz = 0.78 * jumpEnv;
   const strideLift = Math.abs(Math.sin(runPhase));
   const runBob = runAmt * (0.075 * strideLift - 0.03);
-  const hip_z = jump_hz + runBob - 0.38 * kneelEnv - 0.38 * sitEnv - 0.05 * landEnv;
+  const loungeSink = (0.08 + 0.30 * deepLoungeAmt + 0.08 * flatLieAmt) * loungeEnv;
+  const hip_z = jump_hz + runBob - 0.38 * kneelEnv - 0.38 * sitEnv - loungeSink - 0.05 * landEnv;
   const sz =
     (1.0 + runAmt * (0.045 * strideLift - 0.025)) *
     (1.0 + 0.05 * jumpEnv) *
     (1.0 - 0.075 * kneelEnv) *
     (1.0 - 0.04 * sitEnv) *
+    (1.0 - (0.032 * deepLoungeAmt + 0.025 * flatLieAmt) * loungeEnv) *
     (1.0 - 0.06 * landEnv);
   const sx = 1.0 / sz;
 
@@ -530,6 +566,16 @@ function evaluateCustomAngles(t, pathState, choreoCfg = {}) {
   an_u += 8.0 * liftEnv;
   af_u -= 8.0 * liftEnv;
 
+  // Cozy reclined sofa lounge (arms draped relaxed near lap/belly or along body when flat)
+  if (loungeEnv > 0) {
+    an_u = mix(an_u, mix(mix(-66.0, -54.0, deepLoungeAmt), -72.0, flatLieAmt), loungeEnv);
+    an_f = mix(an_f, mix(mix(-42.0, -44.0, deepLoungeAmt), -24.0, flatLieAmt), loungeEnv);
+    an_h = mix(an_h, 10.0, loungeEnv);
+    af_u = mix(af_u, mix(mix(64.0, 52.0, deepLoungeAmt), 68.0, flatLieAmt), loungeEnv);
+    af_f = mix(af_f, mix(mix(48.0, 46.0, deepLoungeAmt), 24.0, flatLieAmt), loungeEnv);
+    af_h = mix(af_h, -10.0, loungeEnv);
+  }
+
   let ln_t = mix(runAmt * (-36.0 * sNear) * strideLateral, 28.0, jumpEnv);
   let ln_s = runAmt * (52.0 * Math.max(0, Math.sin(runPhase - 0.85))) * strideLateral;
   let ln_f = runAmt * (10.0 * Math.sin(runPhase + 0.6)) * strideLateral;
@@ -557,39 +603,68 @@ function evaluateCustomAngles(t, pathState, choreoCfg = {}) {
   lf_f = mix(lf_f, -2.0, sitEnv);
   lf_lift = mix(lf_lift, 0.32, sitEnv);
 
+  // Sofa lounge kick-out: normal cushion tuck -> deep beanbag nestle (legs flat along seat) -> flat chaise lie-down
+  if (loungeEnv > 0) {
+    const targetLnT = mix(mix(-28.0, -34.0, deepLoungeAmt), -5.0, flatLieAmt);
+    const targetLnS = mix(mix(20.0, 14.0, deepLoungeAmt), 8.0, flatLieAmt);
+    const targetLnF = mix(mix(0.0, -10.0, deepLoungeAmt), -4.0, flatLieAmt);
+    const targetLfT = mix(mix(-22.0, -26.0, deepLoungeAmt), -2.0, flatLieAmt);
+    const targetLfS = mix(mix(16.0, 18.0, deepLoungeAmt), 12.0, flatLieAmt);
+    const targetLfF = mix(mix(0.0, -8.0, deepLoungeAmt), -4.0, flatLieAmt);
+    const targetLift = mix(mix(ln_lift, 0.06, deepLoungeAmt), 0.02, flatLieAmt);
+    ln_t = mix(ln_t, targetLnT, loungeEnv);
+    ln_s = mix(ln_s, targetLnS, loungeEnv);
+    ln_f = mix(ln_f, targetLnF, loungeEnv);
+    lf_t = mix(lf_t, targetLfT, loungeEnv);
+    lf_s = mix(lf_s, targetLfS, loungeEnv);
+    lf_f = mix(lf_f, targetLfF, loungeEnv);
+    ln_lift = mix(ln_lift, targetLift, loungeEnv);
+    lf_lift = mix(lf_lift, targetLift, loungeEnv);
+  }
+
+  const baseSpineDeg =
+    6.0 * runAmt * leanWeight +
+    9.0 * kneelEnv +
+    3.5 * sitEnv +
+    4.0 * writeEnv +
+    2.0 * reachEnv +
+    2.0 * gripEnv;
+  const baseChestDeg =
+    3.5 * runAmt * leanWeight +
+    4.0 * kneelEnv +
+    1.8 * sitEnv +
+    2.2 * writeEnv +
+    1.0 * reachEnv +
+    1.0 * gripEnv;
+  const baseHeadDeg =
+    -4.5 * runAmt * leanWeight +
+    headTilt +
+    9.0 * kneelEnv +
+    3.0 * reachEnv +
+    4.0 * gripEnv -
+    4.0 * holdEnv -
+    4.0 * liftEnv;
+
+  const targetSpineDeg = mix(mix(loungeLeanDeg, 7.5, deepLoungeAmt), 4.5, flatLieAmt);
+  const targetChestDeg = mix(mix(loungeLeanDeg * 0.35, 11.5, deepLoungeAmt), 7.5, flatLieAmt);
+  const targetHeadOffset = mix(mix(Math.abs(loungeLeanDeg) * 0.42, 18.0, deepLoungeAmt), 15.0, flatLieAmt);
+  const tailLoungeCounter = -loungeHipDeg * loungeEnv * 0.96 * deepLoungeAmt;
+  const tailLoungeWag = 3.2 * loungeEnv * Math.sin(3.4 * t);
+
   return {
-    hip_z, sx, sz, shadowHeight: jump_hz + runBob,
-    spine_deg:
-      6.0 * runAmt * leanWeight +
-      9.0 * kneelEnv +
-      3.5 * sitEnv +
-      4.0 * writeEnv +
-      2.0 * reachEnv +
-      2.0 * gripEnv,
-    chest_deg:
-      3.5 * runAmt * leanWeight +
-      4.0 * kneelEnv +
-      1.8 * sitEnv +
-      2.2 * writeEnv +
-      1.0 * reachEnv +
-      1.0 * gripEnv,
-    head_deg:
-      -4.5 * runAmt * leanWeight +
-      headTilt +
-      9.0 * kneelEnv +
-      3.0 * reachEnv +
-      4.0 * gripEnv -
-      4.0 * holdEnv -
-      4.0 * liftEnv,
+    hip_z, hip_deg: loungeHipDeg * loungeEnv, sx, sz, shadowHeight: jump_hz + runBob,
+    spine_deg: mix(baseSpineDeg, targetSpineDeg, loungeEnv),
+    chest_deg: mix(baseChestDeg, targetChestDeg, loungeEnv),
+    head_deg: baseHeadDeg + targetHeadOffset * loungeEnv,
     ear_deg: 2.5 * jumpEnv - 5.0 * runAmt * strideLift - 5.0 * landEnv,
     an_u, an_f, an_h,
     af_u, af_f, af_h,
     ln_t, ln_s, ln_f, ln_lift,
     lf_t, lf_s, lf_f, lf_lift,
-    t1_deg: -2.0 + 10.0 * (runAmt + waveEnv + kneelEnv) * Math.sin(10.0 * t) + 6.0 * sitEnv * Math.sin(4.2 * t),
-    t2_deg: -2.0 + 13.0 * (runAmt + waveEnv + kneelEnv) * Math.sin(10.0 * t - 0.6) + 8.0 * sitEnv * Math.sin(4.2 * t - 0.5),
-    t3_deg: 0.0 + 16.0 * (runAmt + waveEnv + kneelEnv) * Math.sin(10.0 * t - 1.2) + 10.0 * sitEnv * Math.sin(4.2 * t - 1.0),
-    activity: { runAmt, waveEnv, jumpEnv, kneelEnv, sitEnv, writeEnv, deskHoldEnv, reachEnv },
+    t1_deg: -2.0 + 10.0 * (runAmt + waveEnv + kneelEnv) * Math.sin(10.0 * t) + 6.0 * sitEnv * Math.sin(4.2 * t) + tailLoungeCounter + tailLoungeWag,
+    t2_deg: -2.0 + 13.0 * (runAmt + waveEnv + kneelEnv) * Math.sin(10.0 * t - 0.6) + 8.0 * sitEnv * Math.sin(4.2 * t - 0.5) + 12.0 * deepLoungeAmt * loungeEnv + 4.0 * loungeEnv * Math.sin(3.4 * t - 0.6),
+    t3_deg: 0.0 + 16.0 * (runAmt + waveEnv + kneelEnv) * Math.sin(10.0 * t - 1.2) + 10.0 * sitEnv * Math.sin(4.2 * t - 1.0) + 10.0 * deepLoungeAmt * loungeEnv + 4.8 * loungeEnv * Math.sin(3.4 * t - 1.1),
+    activity: { runAmt, waveEnv, jumpEnv, kneelEnv, sitEnv, loungeEnv, writeEnv, deskHoldEnv, reachEnv },
   };
 }
 
@@ -608,6 +683,8 @@ export function evaluateRig(t, sceneConfig, pathState, charConfig, actingContext
     angles = evaluateCustomAngles(t, pathState, sceneConfig.choreography);
   }
 
+  if (angles.hip_x === undefined) angles.hip_x = 0;
+  if (angles.hip_deg === undefined) angles.hip_deg = 0;
   applyTurnaroundToAngles(angles, pathState, { lockLimbs: preset === "toycar_natural" });
   if (sceneConfig?.acting?.enabled) {
     applyLivingBodyPerformance(angles, t, pathState, sceneConfig, actingContext || {});
@@ -628,6 +705,8 @@ export function evaluateRig(t, sceneConfig, pathState, charConfig, actingContext
     ...fk,
     propStates,
     hip_z: angles.hip_z,
+    hip_x: angles.hip_x || 0,
+    hip_deg: angles.hip_deg || 0,
     sx: angles.sx,
     sz: angles.sz,
     shadowHeight: angles.shadowHeight,

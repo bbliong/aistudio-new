@@ -15,17 +15,52 @@ export const SPEAKER_PROFILES = {
   Oren: {
     color: "#f59e0b",
     voiceName: "Puck",
-    voiceStyle: "Suara kucing kecil yang ceria, polos, dan ekspresif dalam bahasa Indonesia santai",
+    voiceStyle: "Suara kucing betina kecil yang ceria, polos, dan ekspresif dalam bahasa Indonesia santai",
+  },
+  Belang: {
+    color: "#334155",
+    voiceName: "Kore",
+    voiceStyle: "Suara kucing betina sedang yang hangat, lembut, dan bersahabat dalam bahasa Indonesia",
   },
   Bambang: {
     color: "#eab308",
     voiceName: "Charon",
-    voiceStyle: "Suara kakak yang hangat, ramah, dan tenang dalam bahasa Indonesia natural",
+    voiceStyle: "Suara kakak jantan besar yang hangat, ramah, dan tenang dalam bahasa Indonesia natural",
   },
   Bluey: {
     color: "#60a5fa",
     voiceName: "Kore",
     voiceStyle: "Suara karakter kartun yang ceria, santai, dan bersahabat dalam bahasa Indonesia",
+  },
+  Ido: {
+    color: "#92400e",
+    voiceName: "Puck",
+    voiceStyle: "Suara kucing betina kecil yang lincah, menggemaskan, dan antusias dalam bahasa Indonesia santai",
+  },
+  Ireng: {
+    color: "#475569",
+    voiceName: "Charon",
+    voiceStyle: "Suara kucing jantan yang santai, tenang, dan hangat dalam bahasa Indonesia natural",
+  },
+  Cupi: {
+    color: "#38bdf8",
+    voiceName: "Kore",
+    voiceStyle: "Suara kucing betina sedang yang ramah, manis, dan agak mengantuk dalam bahasa Indonesia santai",
+  },
+  Poncat: {
+    color: "#f97316",
+    voiceName: "Fenrir",
+    voiceStyle: "Suara kucing jantan sedang yang tegas, ceria, dan enerjik dalam bahasa Indonesia",
+  },
+  Pontu: {
+    color: "#64748b",
+    voiceName: "Zephyr",
+    voiceStyle: "Suara kucing betina sedang yang kalem dan lemah lembut dalam bahasa Indonesia",
+  },
+  Pupu: {
+    color: "#ec4899",
+    voiceName: "Puck",
+    voiceStyle: "Suara kucing betina kecil yang manis dan menggemaskan dalam bahasa Indonesia santai",
   },
   Narator: {
     color: "#a78bfa",

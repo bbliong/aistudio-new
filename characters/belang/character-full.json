@@ -2,6 +2,14 @@
   "id": "belang_full",
   "name": "Belang Full Rig",
   "rigMode": "modular_full",
+  "profile": {
+    "gender": "female",
+    "sizeClass": "medium",
+    "defaultScale": 0.98,
+    "eyelashes": true,
+    "blush": true,
+    "voiceName": "Kore"
+  },
   "proportions": {
     "floor_z": 1.85,
     "envelope_w": 1.96,

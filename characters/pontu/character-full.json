@@ -2,6 +2,14 @@
   "id": "pontu_full",
   "name": "Pontu Full Rig",
   "rigMode": "modular_full",
+  "profile": {
+    "gender": "female",
+    "sizeClass": "medium",
+    "defaultScale": 0.96,
+    "eyelashes": true,
+    "blush": true,
+    "voiceName": "Zephyr"
+  },
   "proportions": {
     "floor_z": 1.85,
     "envelope_w": 1.96,

@@ -2,6 +2,14 @@
   "id": "poncat_full",
   "name": "Poncat Full Rig",
   "rigMode": "modular_full",
+  "profile": {
+    "gender": "male",
+    "sizeClass": "medium",
+    "defaultScale": 1.0,
+    "eyelashes": false,
+    "blush": false,
+    "voiceName": "Fenrir"
+  },
   "proportions": {
     "floor_z": 1.85,
     "envelope_w": 1.96,

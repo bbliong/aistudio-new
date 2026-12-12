@@ -69,6 +69,75 @@ export function drawSunBeams(ctx, sunBeams, projectors) {
 }
 
 /**
+ * Pure helper: compute grounded shadow placement and radii in actor-local world
+ * space. For upright actors it tracks both feet along `floor_z`; for deeply
+ * reclined or flat-lying actors on cushions/sofas it hugs the underside of the
+ * spine/hip/thigh contour so bodies look pressed into the cushion.
+ */
+export function computeGroundedShadowSpan(R, { isReplaceProp = false } = {}) {
+  const nearFoot = matTransform(R.M_ln_f, R.leg_near_cx, R.floor_z);
+  const farFoot = matTransform(R.M_lf_f, R.leg_far_cx, R.floor_z);
+  const footMidX = (nearFoot[0] + farFoot[0]) * 0.5;
+  const footSpread = Math.abs(nearFoot[0] - farFoot[0]);
+
+  const uprightZ = R.floor_z + (isReplaceProp ? 0.0 : 0.015);
+  const uprightRx = isReplaceProp ? 1.46 : 0.98 + footSpread * 0.34;
+  const uprightRy = isReplaceProp ? 0.20 : 0.185;
+
+  const tiltAmt = Math.max(0, Math.min(1, (Math.abs(R.a_hip || 0) - 0.22) / 0.52));
+  const airFade = Math.max(0, Math.min(1, (R.shadowHeight || 0) / 0.24));
+  const contactBlend = isReplaceProp ? 0 : tiltAmt * (1 - airFade);
+
+  if (contactBlend <= 1e-4 && tiltAmt <= 1e-4) {
+    return {
+      centerX: isReplaceProp ? 0.02 : footMidX,
+      shadowZ: uprightZ,
+      rxWorld: uprightRx,
+      ryWorld: uprightRy,
+      contactBlend: 0,
+      showFootDots: !isReplaceProp,
+      nearFoot,
+      farFoot,
+    };
+  }
+
+  const nearKnee = matTransform(R.M_ln_t, R.leg_near_cx, R.floor_z + 0.54);
+  const farKnee = matTransform(R.M_lf_t, R.leg_far_cx, R.floor_z + 0.54);
+  const hipBack = matTransform(R.M_hip, -0.30 * R.tw, R.torso_z0 + 0.06 * R.th);
+  const spineBack = matTransform(R.M_spine, -0.34 * R.tw, R.torso_z0 + 0.36 * R.th);
+  const chestBack = matTransform(R.M_chest, -0.30 * R.tw, R.torso_z0 + 0.72 * R.th);
+  const headBack = matTransform(R.M_head, -0.20 * R.tw, (R.headPivotZ ?? (R.torso_z0 + 2.05)) + 0.22);
+
+  const pts = [hipBack, spineBack, chestBack, headBack, nearKnee, farKnee, nearFoot, farFoot];
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minZ = Infinity;
+  for (const [px, pz] of pts) {
+    if (px < minX) minX = px;
+    if (px > maxX) maxX = px;
+    if (pz < minZ) minZ = pz;
+  }
+
+  const bodyMidX = (minX + maxX) * 0.5;
+  const centerX = isReplaceProp ? 0.02 : footMidX + (bodyMidX - footMidX) * Math.max(contactBlend, tiltAmt * 0.65);
+  const shadowZ = uprightZ + ((minZ - 0.04) - uprightZ) * contactBlend;
+  const bodyRx = Math.max(1.06, (maxX - minX) * 0.56);
+  const rxWorld = uprightRx + (bodyRx - uprightRx) * contactBlend;
+  const ryWorld = uprightRy + (0.24 - uprightRy) * contactBlend;
+
+  return {
+    centerX,
+    shadowZ,
+    rxWorld,
+    ryWorld,
+    contactBlend,
+    showFootDots: !isReplaceProp && contactBlend < 0.35,
+    nearFoot,
+    farFoot,
+  };
+}
+
+/**
  * Ground contact shadow beneath a rigged actor.
  * Supports both legacy soft radial shadow (Shots 01-03) and Bluey-style
  * warm multiply cel shadows with FK-tracked per-foot contact ellipses.
@@ -91,20 +160,17 @@ export function drawGroundShadow(
 
   if (comp?.celMultiplyShadow) {
     sceneCtx.globalCompositeOperation = "multiply";
-    const nearFoot = matTransform(R.M_ln_f, R.leg_near_cx, R.floor_z);
-    const farFoot = matTransform(R.M_lf_f, R.leg_far_cx, R.floor_z);
-    const midFootX = (nearFoot[0] + farFoot[0]) * 0.5;
-    const footSpread = Math.abs(nearFoot[0] - farFoot[0]);
+    const span = computeGroundedShadowSpan(R, { isReplaceProp });
     const depthShadowMult = depth === "mid" ? 0.82 : 1.0;
 
-    // Layer A: Wide crisp cel-shaded body ground shadow
-    const bodyRx = (isReplaceProp ? 1.46 : 0.98 + footSpread * 0.34) * shScale * R.sx * PPU;
-    const bodyRy = (isReplaceProp ? 0.20 : 0.185) * Math.max(0.5, shScale) * PPU;
+    // Layer A: Wide crisp cel-shaded body ground / cushion shadow
+    const bodyRx = span.rxWorld * shScale * R.sx * PPU;
+    const bodyRy = span.ryWorld * Math.max(0.5, shScale) * PPU;
+    const aBody = (comp.bodyShadowAlpha ?? 0.34) * depthShadowMult;
     sceneCtx.save();
-    sceneCtx.translate(wx(isReplaceProp ? 0.02 : midFootX), wz(R.floor_z + (isReplaceProp ? 0.0 : 0.015)));
+    sceneCtx.translate(wx(span.centerX), wz(span.shadowZ));
     sceneCtx.scale(bodyRx, bodyRy);
     const celGrad = sceneCtx.createRadialGradient(0, 0, 0.0, 0, 0, 1.0);
-    const aBody = (comp.bodyShadowAlpha ?? 0.34) * depthShadowMult;
     celGrad.addColorStop(0.0, `rgba(148, 76, 56, ${aBody.toFixed(3)})`);
     celGrad.addColorStop(0.76, `rgba(148, 76, 56, ${(aBody * 0.92).toFixed(3)})`);
     celGrad.addColorStop(0.94, `rgba(148, 76, 56, ${(aBody * 0.32).toFixed(3)})`);
@@ -115,8 +181,25 @@ export function drawGroundShadow(
     sceneCtx.fill();
     sceneCtx.restore();
 
-    // Layer B: Tight FK-tracked per-foot contact shadows
-    if (!isReplaceProp) {
+    // Layer A2: Tighter cushion-crease contact shadow directly beneath nestled body
+    if (span.contactBlend > 0.20) {
+      const aCrease = aBody * 0.58 * span.contactBlend;
+      sceneCtx.save();
+      sceneCtx.translate(wx(span.centerX), wz(span.shadowZ + 0.03));
+      sceneCtx.scale(bodyRx * 0.78, bodyRy * 0.44);
+      const creaseGrad = sceneCtx.createRadialGradient(0, 0, 0.0, 0, 0, 1.0);
+      creaseGrad.addColorStop(0.0, `rgba(124, 54, 38, ${aCrease.toFixed(3)})`);
+      creaseGrad.addColorStop(0.75, `rgba(124, 54, 38, ${(aCrease * 0.75).toFixed(3)})`);
+      creaseGrad.addColorStop(1.0, "rgba(124, 54, 38, 0)");
+      sceneCtx.fillStyle = creaseGrad;
+      sceneCtx.beginPath();
+      sceneCtx.arc(0, 0, 1.0, 0, Math.PI * 2);
+      sceneCtx.fill();
+      sceneCtx.restore();
+    }
+
+    // Layer B: Tight FK-tracked per-foot contact shadows (upright poses only)
+    if (span.showFootDots) {
       const drawFootContact = (footPt) => {
         const lift = Math.max(0, footPt[1] - R.floor_z);
         const contact = 1.0 / (1.0 + lift * 3.2);
@@ -137,8 +220,8 @@ export function drawGroundShadow(
         sceneCtx.fill();
         sceneCtx.restore();
       };
-      drawFootContact(farFoot);
-      drawFootContact(nearFoot);
+      drawFootContact(span.farFoot);
+      drawFootContact(span.nearFoot);
     }
   } else {
     const shadowZ = R.floor_z + 0.055;

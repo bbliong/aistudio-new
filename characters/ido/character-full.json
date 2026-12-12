@@ -2,6 +2,14 @@
   "id": "ido_full",
   "name": "Ido Full Rig",
   "rigMode": "modular_full",
+  "profile": {
+    "gender": "female",
+    "sizeClass": "small",
+    "defaultScale": 0.70,
+    "eyelashes": true,
+    "blush": true,
+    "voiceName": "Puck"
+  },
   "proportions": {
     "floor_z": 1.85,
     "envelope_w": 1.96,

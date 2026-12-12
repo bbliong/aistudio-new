@@ -2,6 +2,14 @@
   "id": "bambang_full",
   "name": "Bambang Full Rig",
   "rigMode": "modular_full",
+  "profile": {
+    "gender": "male",
+    "sizeClass": "large",
+    "defaultScale": 1.18,
+    "eyelashes": false,
+    "blush": false,
+    "voiceName": "Charon"
+  },
   "proportions": {
     "floor_z": 1.85,
     "envelope_w": 1.96,

@@ -281,6 +281,8 @@ export function detectModularActivity(R = {}, pathState = {}, faceState = null, 
   const mood = faceState?.enabled ? faceState.mood : null;
 
   if (exprKey === "torso_dizzy" || mood === "dizzy") return "dizzy";
+  if ((env.loungeEnv || 0) > 0.35 && Math.abs(R.hip_deg || 0) > 25) return "lounge_recline";
+  if (Math.abs(R.hip_deg || 0) > 35 && (env.loungeEnv || 0) <= 0.35) return "acrobatic";
   if ((env.jumpEnv || 0) > 0.25 || (R.shadowHeight || 0) > 0.26) return "jump";
   if ((env.sitEnv || 0) > 0.35) return "sit";
   if ((env.kneelEnv || 0) > 0.35) return "kneel";
@@ -396,6 +398,30 @@ export function selectModularPoseSprites(
       legNearMode = "pose";
       legFarMode = "pose";
       tailKey = "tail_fluffy_curl";
+      break;
+
+    case "lounge_recline":
+      torsoKey = "torso_body";
+      drawSeparateCollar = false;
+      armNearKey = "arm_down_1";
+      armFarKey = "arm_down_2";
+      legNearKey = "leg_stand_1";
+      legFarKey = "leg_stand_2";
+      legNearMode = "skinned";
+      legFarMode = "skinned";
+      tailKey = "tail_fluffy_curl";
+      break;
+
+    case "acrobatic":
+      torsoKey = "torso_body";
+      drawSeparateCollar = false;
+      armNearKey = "arm_down_1";
+      armFarKey = "arm_down_2";
+      legNearKey = "leg_stand_1";
+      legFarKey = "leg_stand_2";
+      legNearMode = "skinned";
+      legFarMode = "skinned";
+      tailKey = "tail_up_2";
       break;
 
     case "kneel":
@@ -622,4 +648,47 @@ export function selectModularHeadSprite(face) {
     return "head_laugh";
   }
   return "head_smile";
+}
+
+/**
+ * Resolves composite head draw dimensions & dynamic-eye blink overrides so:
+ *  1) `dynamicComposite` packs blink smoothly inside `head_smile`'s eye ovals
+ *     instead of swapping to flattened-ear/wider `head_blink` artwork.
+ *  2) Alternate composite sprites (`head_sad`, `head_angry`, etc.) keep their
+ *     true native pixel aspect ratio anchored at the chin/neck (never gepeng!).
+ */
+export function resolveCompositeHeadRenderPlan({
+  headKey = "head_smile",
+  isDynamic = false,
+  forcedUpperLid = 0,
+  imgWidth = 1,
+  imgHeight = 1,
+  smileWidth = 1,
+  smileHeight = 1,
+  headDw = 100,
+  headDh = 100,
+}) {
+  const effectiveHeadKey = isDynamic && headKey === "head_blink" ? "head_smile" : headKey;
+  const drawDynamic = Boolean(isDynamic && effectiveHeadKey === "head_smile");
+  const effectiveForcedUpperLid =
+    isDynamic && headKey === "head_blink" ? 1.0 : forcedUpperLid;
+
+  const refW = smileWidth || imgWidth || 1;
+  const refH = smileHeight || imgHeight || 1;
+  const iw = imgWidth || refW;
+  const ih = imgHeight || refH;
+  const drawW = effectiveHeadKey === "head_smile" ? headDw : (headDh / refH) * iw;
+  const drawH = effectiveHeadKey === "head_smile" ? headDh : (headDh / refH) * ih;
+  const drawX = -drawW * 0.5;
+  const drawY = headDh * 0.5 - drawH;
+
+  return {
+    effectiveHeadKey,
+    drawDynamic,
+    effectiveForcedUpperLid,
+    drawW,
+    drawH,
+    drawX,
+    drawY,
+  };
 }
