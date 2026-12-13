@@ -61,6 +61,8 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
   const csDownload = document.getElementById("cs-download");
   const csClose = document.getElementById("cs-close");
   const errorBanner = document.getElementById("error-banner");
+  const loadingOverlay = document.getElementById("loading-overlay");
+  const loadingText = document.getElementById("loading-text");
 
   // Optional Transcript & TTS UI elements (present in root index.html)
   const btnTranscript = document.getElementById("btn-transcript");
@@ -94,6 +96,18 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
       syncAudioButton();
     },
   });
+
+
+  function setLoading(isLoading, message = "Memuat adegan dan aset karakter…") {
+    if (loadingOverlay) loadingOverlay.classList.toggle("visible", isLoading);
+    if (loadingText) loadingText.textContent = message;
+    if (btnPlay) {
+      btnPlay.disabled = isLoading;
+      btnPlay.textContent = isLoading ? "Memuat…" : (playing ? "Pause" : "Play");
+    }
+    if (sceneSelect) sceneSelect.disabled = isLoading;
+    document.body.dataset.loading = isLoading ? "1" : "0";
+  }
 
   function setTtsStatus(message, isError = false) {
     if (!ttsStatus) return;
@@ -325,6 +339,7 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
   }
 
   async function activateScene(scenePath) {
+    setLoading(true);
     try {
       if (errorBanner) {
         errorBanner.classList.remove("visible");
@@ -343,7 +358,9 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
       curFrame = 1;
       showFrame(1);
       lastTs = performance.now();
+      setLoading(false);
     } catch (err) {
+      setLoading(false, "Gagal memuat adegan.");
       if (errorBanner) {
         errorBanner.textContent = err instanceof Error ? err.message : "Gagal memuat adegan.";
         errorBanner.classList.add("visible");
@@ -359,9 +376,10 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
   window.getActiveTranscript = () => curLines;
 
   const cleanBase = baseUrl.replace(/\/+$/, "");
+  if (!isHeadless) setLoading(true);
   window.studioReady = (async () => {
-    const requested = params.get("scene");
-    let sceneToLoad = requested;
+    const pagePath = window.location.pathname.replace(/\/$/, "");
+    let sceneToLoad = pagePath === "/demo-popo" ? "scenes/rig_popo_tidur.json" : params.get("scene");
     if (!isHeadless) {
       try {
         const idxResp = await fetch(`${cleanBase}/scenes/index.json`);

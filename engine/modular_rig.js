@@ -280,6 +280,7 @@ export function detectModularActivity(R = {}, pathState = {}, faceState = null, 
   const env = R.activity || {};
   const mood = faceState?.enabled ? faceState.mood : null;
 
+  if (R.manualPose) return "idle";
   if (exprKey === "torso_dizzy" || mood === "dizzy") return "dizzy";
   if ((env.loungeEnv || 0) > 0.35 && Math.abs(R.hip_deg || 0) > 25) return "lounge_recline";
   if (Math.abs(R.hip_deg || 0) > 35 && (env.loungeEnv || 0) <= 0.35) return "acrobatic";

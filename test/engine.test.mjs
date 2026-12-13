@@ -3,6 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { evaluatePoseTrack } from "../engine/pose_track.js";
+import { normalizeRigPose } from "../engine/rig_pose.js";
+import { getSleepArtwork } from "../engine/rig_pose_art.js";
+import { applyBackgroundColorTable, createBackgroundColorTable } from "../engine/background_palette.js";
+import { dragRigPose, evaluateManualRig, getRigPoints, inverseRigPoint, moveRestAnchor } from "../studio/rig-controls.js";
+import { CHARACTERS, FPS, MOTIONS, POSES, presetForCharacter } from "../studio/rig-library.js";
+import { createRigDocument, exportRigScene, readRigProject, sampleAtFrame, setKey } from "../studio/rig-project.js";
 import { fileURLToPath } from "node:url";
 import { DEG, clamp01, makeBoneLocalMat, matTransform, plateauC2, sampleSmoothTrack, smootherstep } from "../engine/math.js";
 import { getAccessoryMode, hasAccessory, isAccessoryActiveAt, listAccessories, registerAccessory } from "../engine/accessories/index.js";
@@ -1680,4 +1686,184 @@ test("poseTrack selects acting pose per beat", () => {
   assert.ok(Math.abs(blend.layers[0].alpha+blend.layers[1].alpha-1)<1e-6);
   const life=[{t:0,pose:"pose_tidur",height:365,life:{breath:1,sway:1,step:8}}];
   assert.notEqual(evaluatePoseTrack(life,0.3).bob,evaluatePoseTrack(life,0.55).bob);
+});
+
+test("manual rig keyframes hold endpoints and interpolate existing skeleton channels", () => {
+  const char = readJson("characters/popo/character-full.json");
+  const pathState = { view: "right" };
+  const scene = { choreography: { preset: "manual", rigKeyframes: [
+    { t: 0, pose: { hip_deg: 80, head_deg: 12 } },
+    { t: 2, pose: { hip_deg: 0, head_deg: 0, an_u: -22 } },
+  ] } };
+  assert.equal(evaluateRig(-1, scene, pathState, char).hip_deg, 80);
+  const middle = evaluateRig(1, scene, pathState, char);
+  assert.equal(middle.hip_deg, 40);
+  assert.equal(middle.head_deg, 6);
+  assert.equal(middle.sx, 1);
+  assert.equal(detectModularActivity(middle, pathState), "idle");
+  assert.equal(evaluateRig(3, scene, pathState, char).an_u, -22);
+});
+
+test("rig editor controls preserve their attachment and solve reachable drag targets", () => {
+  const char = readJson("characters/popo/character-full.json");
+  const pose = normalizeRigPose();
+  const rig = evaluateManualRig(pose, char);
+  const initial = getRigPoints(rig, char);
+
+  const at = [initial.head.at[0] + 0.12, initial.head.at[1] + 0.08];
+  const [x, z] = inverseRigPoint(rig.M_head, at);
+  const pins = [{ id: "pin-1", source: "head", label: "Pipi", x, z }];
+  const controls = getRigPoints(rig, char, pins);
+  assert.ok(Math.hypot(controls["pin-1"].at[0] - at[0], controls["pin-1"].at[1] - at[1]) < 1e-8);
+
+  const targetPose = { ...pose, an_u: -37, an_f: -36 };
+  const target = getRigPoints(evaluateManualRig(targetPose, char), char).wristNear.at;
+  const solved = dragRigPose(pose, char, [], "wristNear", target);
+  const actual = getRigPoints(evaluateManualRig(solved, char), char).wristNear.at;
+  assert.ok(Math.hypot(actual[0] - target[0], actual[1] - target[1]) < 0.06);
+
+  const edited = moveRestAnchor("shoulderNear", rig, [-0.56, rig.torso_z0 + 1.07]);
+  const revised = evaluateManualRig(pose, mergeProportionOverrides(char, edited));
+  assert.equal(revised.sh_near_x, -0.56);
+  assert.ok(Math.abs(revised.sh_near_z - rig.torso_z0 - 1.07) < 1e-8);
+});
+
+test("rig editor presets load for each character and export to the scene evaluator", () => {
+  const motion = MOTIONS.find(({ id }) => id === "get-up");
+  for (const character of CHARACTERS) {
+    const char = readJson(character.path);
+    const doc = createRigDocument();
+    for (const item of POSES) {
+      const pose = item.keys[0].pose;
+      const points = getRigPoints(evaluateManualRig(pose, char), char);
+      assert.ok(Object.values(points).every((point) => point.at.every(Number.isFinite)));
+    }
+    for (const key of motion.keys) setKey(doc, key);
+    doc.offsets.sh_near_x = -0.42;
+    doc.pins.push({ id: "pin-1", label: "Pipi", source: "head", x: 0.4, z: 4 });
+    const project = readRigProject({ type: "puppet-studio-rig", version: 1, character: character.id, rigs: { [character.id]: doc } });
+    const reopened = project.rigs[character.id];
+    assert.deepEqual(reopened, doc);
+
+    const scene = exportRigScene(character, reopened, 1.3);
+    const evaluate = createMultiRigEvaluators(scene, { [character.path]: char });
+    const asleep = evaluate(0)[0];
+    assert.equal(asleep.exprKey, "torso_blink");
+    assert.equal(asleep.rig.hip_deg, 80);
+    assert.equal(asleep.rig.sh_near_x, -0.42);
+    assert.equal(evaluate(motion.duration / FPS)[0].rig.hip_deg, 0);
+    assert.equal(sampleAtFrame(doc.keys, 0).expression, "torso_blink");
+    assert.equal(scene.frameCount, doc.duration + 1);
+  }
+});
+
+test("Popo sleeping artwork preserves the illustrated pose and follows editable rig controls", () => {
+  const config = readJson("characters/popo/character-full.json");
+  const preset = presetForCharacter(POSES.find(({ id }) => id === "sleep"), config);
+  const pose = preset.keys[0].pose;
+  const R = evaluateManualRig(pose, config);
+  const artwork = getSleepArtwork(R, config);
+  assert.equal(artwork.sprite, "pose_tidur");
+  assert.equal(R.sleep_art, 1);
+  const support = artwork.project(0.78, 1);
+  assert.ok(Math.abs(support[1] - (R.floor_z + config.sleepArtwork.bottomOffset)) < 1e-9);
+  const [x, z] = getRigPoints(R, config).handNear.at;
+  const edited = dragRigPose(pose, config, [], "handNear", [x - 0.08, z + 0.10]);
+  const hand = getRigPoints(evaluateManualRig(edited, config), config).handNear.at;
+  assert.ok(Math.hypot(hand[0] - x, hand[1] - z) > 0.07);
+  const standing = evaluateManualRig(normalizeRigPose(), config);
+  assert.equal(getSleepArtwork(standing, config), null);
+  const generic = presetForCharacter(POSES.find(({ id }) => id === "sleep"), {});
+  assert.equal(generic.keys[0].pose.sleep_art, 0);
+});
+
+test("Popo sofa demo matches the cut while breath, ear and paw move independently", () => {
+  const scene = readJson("scenes/rig_popo_tidur.json");
+  const actor = scene.actors[0];
+  const config = readJson(actor.character);
+  const evaluate = createMultiRigEvaluators(scene, { [actor.character]: config });
+  for (const t of [0, 1.79, 1.8, 2.7, 4.75, 7.16]) {
+    const { rig, exprKey, pathState } = evaluate(t)[0];
+    assert.equal(rig.sleep_art, 1);
+    assert.equal(rig.hip_deg, config.sleepArtwork.pose.hip_deg);
+    assert.equal(exprKey, "torso_blink");
+    assert.equal(pathState.x, actor.path.x);
+    assert.equal(pathState.y, actor.path.y);
+  }
+
+  const cut = scene.cuts[1].start;
+  assert.equal(resolveActiveCut(cut - 1e-4, scene).id, scene.cuts[0].id);
+  assert.equal(resolveActiveCut(cut, scene).id, scene.cuts[1].id);
+  for (const shot of scene.cuts) {
+    const camera = evaluateCutCamera(shot.start, shot, scene.width, scene.height);
+    const halfWidth = scene.width / (2 * camera.zoom);
+    const halfHeight = scene.height / (2 * camera.zoom);
+    assert.ok(camera.focusX >= halfWidth && camera.focusX + halfWidth <= scene.width);
+    assert.ok(camera.focusY >= halfHeight && camera.focusY + halfHeight <= scene.height);
+  }
+  assert.ok(Math.abs(evaluate(cut - 1e-4)[0].rig.sleep_breath - evaluate(cut)[0].rig.sleep_breath) < 0.001);
+  assert.ok(scene.cuts.every(({ start, end }) => scene.qaFrames.some((frame) => {
+    const t = (frame - 1) / scene.fps;
+    return t >= start && t < end;
+  })));
+
+  const project = (t, point) => getSleepArtwork(evaluate(t)[0].rig, config).project(...point);
+  const travel = (base, peak, point) => {
+    const from = project(base, point);
+    const to = project(peak, point);
+    return Math.hypot(to[0] - from[0], to[1] - from[1]);
+  };
+  assert.ok(project(3.33, [0.43, 0.40])[1] - project(2.16, [0.43, 0.40])[1] > 0.10);
+  assert.ok(travel(2.53, 2.7, [0.575, 0.115]) > 0.10);
+  assert.ok(travel(4.37, 4.75, [0.79, 0.95]) > 0.10);
+  assert.ok(travel(4.37, 4.75, [0.46, 0.99]) < 0.003);
+});
+
+test("the Popo demo palette uses living-room swatches and preserves background shading and alpha", () => {
+  const scene = readJson("scenes/rig_popo_tidur.json");
+  const palette = readJson(scene.backgroundPalette);
+  assert.equal(palette.source, scene.background);
+  assert.ok(fs.existsSync(path.join(STUDIO_ROOT, palette.reference)));
+  assert.ok(scene.actors[0].path.scale < 0.65);
+  const toRgb = (hex) => [1, 3, 5].map((start) => Number.parseInt(hex.slice(start, start + 2), 16));
+  const toOklch = (hex) => {
+    const [red, green, blue] = toRgb(hex).map((byte) => {
+      const channel = byte / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    const l = Math.cbrt(0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue);
+    const m = Math.cbrt(0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue);
+    const s = Math.cbrt(0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue);
+    const lightness = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+    const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+    const b = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    return { lightness, chroma: Math.hypot(a, b) };
+  };
+  const depthById = new Map(palette.depthLevels.map((level) => [level.id, level]));
+  for (const level of palette.depthLevels) {
+    assert.deepEqual(Object.keys(level.colors), palette.families.map(({ id }) => id));
+    for (const hex of Object.values(level.colors)) {
+      const color = toOklch(hex);
+      assert.ok(Math.abs(color.lightness - level.lightness) < 0.002);
+      assert.ok(Math.abs(color.chroma - level.chroma) < 0.002);
+    }
+  }
+  for (const swatch of palette.swatches) {
+    const depth = depthById.get(swatch.depth);
+    assert.ok(depth.colors[swatch.family]);
+    if (!swatch.mix) assert.equal(swatch.to, depth.colors[swatch.family]);
+  }
+
+  const roles = ["Dinding sage", "Sofa koral", "Bayangan sofa", "Lantai kayu madu"];
+  const swatches = roles.map((role) => palette.swatches.find((swatch) => swatch.role === role));
+  const pixels = new Uint8ClampedArray([...swatches.flatMap(({ from }) => [...toRgb(from), 128]), 11, 22, 33, 0]);
+  applyBackgroundColorTable(pixels, createBackgroundColorTable(palette.swatches));
+  for (const [index, { to }] of swatches.entries()) {
+    const target = toRgb(to);
+    const pixel = pixels.slice(index * 4, index * 4 + 4);
+    assert.equal(pixel[3], 128);
+    assert.ok(target.every((value, channel) => Math.abs(value - pixel[channel]) <= 12));
+  }
+  assert.ok(pixels[4] > pixels[8] && pixels[5] > pixels[9], "sofa fill stays lighter than the shadow plane");
+  assert.deepEqual([...pixels.slice(-4)], [11, 22, 33, 0]);
 });

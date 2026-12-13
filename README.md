@@ -10,6 +10,8 @@ Proyek khusus animasi kartun 2D bergaya *Bluey* berbasis **HTML5 Canvas 2D + Mul
 
 > **Panduan untuk AI Agent:** Baca **`AGENTS.md`** (juga dirujuk oleh `CLAUDE.md` & `.cursorrules`) sebelum membuat scene, aksesori, atau mengubah modul engine.
 
+Untuk storyboard, staging, rig, palet warna, dan QA film di Codex, gunakan [panduan instalasi dan penggunaan Movie Creation](docs/install-movie-creation.md).
+
 - `engine/` — Mesin animasi modular murni berbasis fungsi waktu `renderFrame(t)`:
   - `math.js`: kurva `smootherstep` C2, `plateauC2`, `sampleSmoothTrack`, transformasi matriks 2D.
   - `skinning.js`: *mesh & strip skinning* lengkung bebas *seam* untuk torso, lengan, kaki, dan ekor.

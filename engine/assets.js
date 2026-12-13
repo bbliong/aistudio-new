@@ -1,3 +1,5 @@
+import { colorizeBackground } from "./background_palette.js";
+
 /**
  * Modular asset and character-pack loader for Puppet Studio 2D.
  * Handles both single-rig scenes and multi-character (`mode: "multi_rig"`) scenes.
@@ -56,7 +58,15 @@ export async function loadCharacterPack(baseUrl, charRelPath) {
 }
 
 export async function loadSceneAssets(baseUrl, sceneConfig) {
-  const bgImg = await loadImage(`${baseUrl}/${normalizeRelPath(sceneConfig.background)}`);
+  const palette = sceneConfig.backgroundPalette
+    ? fetchJson(`${baseUrl}/${normalizeRelPath(sceneConfig.backgroundPalette)}`, "Palet background")
+    : null;
+  async function loadBackground(path) {
+    const cleanPath = normalizeRelPath(path);
+    const [image, colors] = await Promise.all([loadImage(`${baseUrl}/${cleanPath}`), palette]);
+    return colors?.source === cleanPath ? colorizeBackground(image, colors.swatches) : image;
+  }
+  const bgImg = await loadBackground(sceneConfig.background);
 
   if (sceneConfig.mode === "multi_rig") {
     const uniqueCharPaths = [
@@ -84,7 +94,7 @@ export async function loadSceneAssets(baseUrl, sceneConfig) {
         castImages[rawPath] = pack.images;
       }),
       ...uniqueCutBgs.map(async (rawBg) => {
-        cutBackgrounds[rawBg] = await loadImage(`${baseUrl}/${normalizeRelPath(rawBg)}`);
+        cutBackgrounds[rawBg] = await loadBackground(rawBg);
       }),
     ]);
 
