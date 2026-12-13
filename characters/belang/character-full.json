@@ -493,6 +493,11 @@
           52
         ]
       ]
+    },
+    "pose_merangkak": {
+      "file": "full-rig/06_merangkak/full_pose_merangkak.png",
+      "width": 844,
+      "height": 496
     }
   }
 }

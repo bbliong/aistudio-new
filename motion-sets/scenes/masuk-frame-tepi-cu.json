@@ -1,0 +1,176 @@
+{
+  "id": "motion_masuk-frame-tepi-cu",
+  "title": "Motion Wajah masuk dari tepi frame CU lalu mundur",
+  "mode": "multi_rig",
+  "character": "characters/bobol/character-full.json",
+  "background": "motion-sets/transparent.png",
+  "width": 800,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 90,
+  "qaFrames": [
+    1,
+    45,
+    90
+  ],
+  "rendering": {
+    "meshSkinning": true,
+    "supersample": 1,
+    "contrast": 1.0,
+    "saturation": 1.0,
+    "brightness": 1.0,
+    "sepia": 0.0,
+    "edgeSoftnessPx": 0.0
+  },
+  "compositing": {
+    "celMultiplyShadow": false,
+    "bodyShadowAlpha": 0,
+    "footShadowAlpha": 0,
+    "topLightAlpha": 0,
+    "floorBounceAlpha": 0,
+    "midHazeAlpha": 0,
+    "midBlurPx": 0,
+    "sceneGlowAlpha": 0
+  },
+  "cuts": [
+    {
+      "id": "main",
+      "label": "Motion Wajah masuk dari tepi frame CU lalu mundur",
+      "start": 0,
+      "end": 3.0,
+      "background": "motion-sets/transparent.png",
+      "camera": {
+        "keyframes": [
+          {
+            "t": 0,
+            "zoom": 1.7,
+            "focusX": 300,
+            "focusY": 375
+          },
+          {
+            "t": 3.0,
+            "zoom": 1.7,
+            "focusX": 320,
+            "focusY": 375
+          }
+        ]
+      },
+      "occlusionMasks": []
+    }
+  ],
+  "actors": [
+    {
+      "id": "bobol",
+      "label": "Bobol",
+      "character": "characters/bobol/character-full.json",
+      "depth": "front",
+      "accessory": null,
+      "start": 0,
+      "end": 3.0,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": -140,
+            "y": 560,
+            "scale": 2.0,
+            "view": "right"
+          },
+          {
+            "t": 0.9,
+            "x": 250,
+            "y": 560,
+            "scale": 2.0,
+            "view": "right"
+          },
+          {
+            "t": 1.7,
+            "x": 310,
+            "y": 550,
+            "scale": 2.0,
+            "view": "right"
+          },
+          {
+            "t": 2.3,
+            "x": 170,
+            "y": 565,
+            "scale": 2.0,
+            "view": "right"
+          },
+          {
+            "t": 3.0,
+            "x": 340,
+            "y": 560,
+            "scale": 2.0,
+            "view": "right"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.85
+      },
+      "expressions": [
+        [
+          1,
+          "torso_grin_ee"
+        ],
+        [
+          34,
+          "torso_surprised"
+        ],
+        [
+          62,
+          "torso_grin_ee"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.05,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "dir",
+            "dx": 0.8,
+            "dy": 0
+          },
+          {
+            "t": 1.2,
+            "target": "dir",
+            "dx": 0,
+            "dy": 0,
+            "dur": 0.1
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "cheeky"
+          },
+          {
+            "t": 1.1,
+            "mood": "surprised",
+            "dur": 0.12
+          }
+        ],
+        "triggers": [
+          {
+            "t": 0.95,
+            "type": "alert_look",
+            "amp": 1.0
+          },
+          {
+            "t": 2.55,
+            "type": "lean_in",
+            "amp": 0.8
+          }
+        ]
+      }
+    }
+  ],
+  "props": [],
+  "transcript": []
+}

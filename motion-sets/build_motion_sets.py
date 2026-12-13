@@ -14,16 +14,16 @@ CHARS = {
     "bobol": ("Bobol", "characters/bobol/character-full.json", 2.0, 0.85),
 }
 
-def kf(t, x=400, y=BASE, view="right", s=1.0):
-    x=max(235,min(565,x))
+def kf(t, x=400, y=BASE, view="right", s=1.0, raw=False):
+    if not raw: x=max(235,min(565,x))
     return {"t": round(t, 3), "x": x, "y": y, "scale": s, "view": view}
 
-def actor(char, dur, path, choreo=None, expr=None, brows=None, triggers=None, gaze=None, pose=None):
+def actor(char, dur, path, choreo=None, expr=None, brows=None, triggers=None, gaze=None, pose=None, depth="front", aid=None):
     label, path_char, scale, stride = CHARS[char]
     for k in path:
         k["scale"] = round(scale * k.pop("s", 1.0), 3)
     a = {
-        "id": char, "label": label, "character": path_char, "depth": "front",
+        "id": aid or char, "label": label, "character": path_char, "depth": depth,
         "accessory": None, "start": 0, "end": dur,
         "path": {"mode": "keyframes", "interpolation": "smooth", "keyframes": path},
         "choreography": {"preset": "custom", "strideWorld": stride, **(choreo or {})},
@@ -44,6 +44,15 @@ def trig(t, typ, amp=1.0, **kw):
 M = []
 def add(mid, cat, title, char, dur, note, ref=None, **kw):
     M.append(dict(id=mid, cat=cat, title=title, char=char, dur=dur, note=note, ref=ref, kw=kw))
+
+def add2(mid, title, char_label, dur, note, actors, props=None, camera=None):
+    M.append(dict(id=mid, cat="08-convert-prioritas", title=title, char=char_label, dur=dur,
+                  note=note, ref=None, kw={}, actors=actors, props=props or [], camera=camera))
+
+def cushion(x=400,y=BASE+55,scale=1.15,sy=1.7,color="#e88ca0"):
+    return {"id":"sandaran","kind":"cushion","layer":"front","sizeWorld":{"w":1.7,"h":0.7},
+            "color":color,"trim":"#fff3d6","shadowOpacity":0,
+            "track":[{"t":0,"x":x,"y":y,"scale":scale,"scaleY":sy,"visible":True}]}
 
 # 01 idle
 add("idle-napas","01-idle","Idle napas + weight shift","popo",2.4,"weight_shift + gaze","01-idle-hidup",
@@ -250,7 +259,117 @@ add("geli-shake","07-bermain","Geli shake tertawa","popo",1.8,"warm_laugh + path
     expr=[[1,"torso_laugh"]], brows=[{"t":0,"mood":"laugh"}],
     triggers=[trig(.25,"warm_laugh",1.2),trig(1.0,"hop_settle",.7)])
 
-def scene(mid, title, dur, actors, cuts=None):
+# 08 convert prioritas (referensi 286 frame Bluey -> karakter kita)
+add2("intip-balik-sofa","Intip balik sofa: telinga-mata-kepala bertahap","poncat",3.0,
+  "depth mid + prop cushion depan sbg sandaran (occlusion transparan); gaze dulu",
+  [actor("poncat",3.0,path=[kf(0,400,BASE+330),kf(.7,400,BASE+225),kf(1.3,408,BASE+150),kf(1.9,400,BASE+205),kf(2.6,400,BASE+105),kf(3.0,400,BASE+130)],
+    expr=[[1,"torso_grin_ee"],[42,"torso_surprised"],[72,"torso_grin_ee"]],brows=[{"t":0,"mood":"cheeky"}],
+    gaze=[{"t":0,"target":"dir","dx":-.7,"dy":0},{"t":1.0,"target":"dir","dx":.7,"dy":-.1,"dur":.1},{"t":2.2,"target":"dir","dx":0,"dy":0,"dur":.1}],
+    triggers=[trig(1.25,"alert_look",.9),trig(2.55,"alert_look",1.0)],depth="mid")],
+  props=[cushion()])
+add2("cu-wajah-acting","CU wajah acting: emosi berganti mata/alis/mulut","belang",3.2,
+  "camera zoom wajah; meringis approx worried+brows (expr meringis belum ada)",
+  [actor("belang",3.2,path=[kf(0,400,BASE+60,view="front",s=1.55),kf(1.6,400,BASE+52,view="front",s=1.6),kf(3.2,400,BASE+60,view="front",s=1.55)],
+    expr=[[1,"torso_smile"],[24,"torso_worried"],[50,"torso_surprised"],[74,"torso_grin_ee"],[90,"torso_blink"],[95,"torso_grin_ee"]],
+    brows=[{"t":0,"mood":"neutral"},{"t":.75,"mood":"worried","dur":.15},{"t":1.6,"mood":"surprised","dur":.12},{"t":2.4,"mood":"happy","dur":.18}],
+    gaze=[{"t":0,"target":"dir","dx":.5,"dy":0},{"t":.8,"target":"dir","dx":-.7,"dy":.2,"dur":.1},{"t":1.65,"target":"dir","dx":.8,"dy":-.2,"dur":.08},{"t":2.45,"target":"dir","dx":0,"dy":0,"dur":.12}],
+    triggers=[trig(.8,"chest_tuck",.8),trig(1.65,"alert_look",1.1),trig(2.5,"hop_settle",.6)])],
+  camera=[{"t":0,"zoom":1.25,"focusX":400,"focusY":330},{"t":1.6,"zoom":1.65,"focusX":400,"focusY":315},{"t":3.2,"zoom":1.45,"focusX":400,"focusY":325}])
+add2("mengantuk-terbangun-bertahap","Mengantuk bertahap lalu terbangun terkejut","popo",3.6,
+  "mata->kepala->berat->pose tidur->pose bangun->modular sits",
+  [actor("popo",3.6,path=[kf(0,400,view="front"),kf(.8,404,BASE+16,view="front"),kf(1.5,400,612),kf(2.7,400,628),kf(3.6,400,BASE+16)],
+    choreo={"sits":[[.55,.85,1.25,1.5],[3.05,3.3,3.55,3.7]]},
+    pose=[{"t":1.45,"pose":"pose_tidur","height":165,"blend":.25,"life":{"breath":1.5}},
+          {"t":2.55,"pose":"pose_bangun","height":184,"blend":.18,"life":{"breath":.6,"sway":.5}},
+          {"t":3.15,"pose":"__modular__","height":184,"blend":.2,"life":{}}],
+    expr=[[1,"torso_halfblink"],[28,"torso_blink"],[78,"torso_surprised"],[100,"torso_grin_ee"]],
+    brows=[{"t":0,"mood":"relaxed"},{"t":2.55,"mood":"surprised","dur":.12}],
+    triggers=[trig(.45,"chest_tuck",.9),trig(.95,"weight_shift",.7,dir=1,attack=.3,hold=.5,release=.4)])])
+add2("meniru-serempak","Meniru serempak dua aktor offset kecil","popo+bobol",3.0,
+  "trigger sama offset 0.12s; pose sama berdampingan",
+  [actor("popo",3.0,path=[kf(0,290,raw=True),kf(3.0,290,raw=True)],choreo={"reaches":[[.5,.7,1.5,1.75]]},
+     expr=[[1,"torso_grin_ee"]],brows=[{"t":0,"mood":"excited"}],
+     triggers=[trig(.5,"point_gesture",1.1),trig(1.7,"nod_ack",1.0),trig(2.35,"hop_settle",.9)]),
+   actor("bobol",3.0,path=[kf(0,515,raw=True),kf(3.0,515,raw=True)],choreo={"reaches":[[.62,.82,1.62,1.87]]},
+     expr=[[1,"torso_grin_ee"]],brows=[{"t":0,"mood":"excited"}],
+     triggers=[trig(.62,"point_gesture",1.1),trig(1.82,"nod_ack",1.0),trig(2.47,"hop_settle",.9)])])
+add2("tangan-di-pinggang","Tangan di pinggang: sikap tegas/bangga","poncat",2.6,
+  "trigger BARU hands_on_hips di engine/acting.js",
+  [actor("poncat",2.6,path=[kf(0,400,view="front"),kf(.6,400,BASE-4,view="front"),kf(2.6,400,view="front")],
+    expr=[[1,"torso_smile"],[20,"torso_grin_ee"],[58,"torso_worried"]],
+    brows=[{"t":0,"mood":"neutral"},{"t":.55,"mood":"smug","dur":.18},{"t":1.9,"mood":"angry","dur":.15}],
+    triggers=[trig(.5,"hands_on_hips",1.15,attack=.22,hold=1.5,release=.4),trig(.55,"alert_look",.6)])])
+add2("transisi-berkaki-empat","Transisi berkaki empat ke berdiri","belang",3.2,
+  "pose_merangkak (full_pose pack) crossfade ke modular; bukan rig berkaki empat penuh",
+  [actor("belang",3.2,path=[kf(0,270,raw=True),kf(1.2,405),kf(2.0,445),kf(3.2,460)],
+    pose=[{"t":0,"pose":"pose_merangkak","height":200,"blend":.2,"life":{"breath":1.0,"step":5,"sway":.5}},
+          {"t":1.85,"pose":"__modular__","height":200,"blend":.35,"life":{}}],
+    expr=[[1,"torso_worried"],[60,"torso_surprised"],[82,"torso_grin_ee"]],
+    brows=[{"t":0,"mood":"focused"},{"t":1.9,"mood":"surprised","dur":.15}],
+    triggers=[trig(2.15,"hop_settle",.9),trig(2.5,"alert_look",.8)])])
+add2("gendong-angkat-berbeban","Gendong berbeban jalan hati-hati","belang+bobol",3.2,
+  "penggendong runs lambat+reaches menopang; digendong sits kaki menggantung approx",
+  [actor("belang",3.2,path=[kf(0,235,raw=True),kf(1.6,400,BASE+8),kf(3.2,560)],
+     choreo={"runs":[[0,.2,3.0,3.2]],"reaches":[[.1,.35,2.9,3.15]]},
+     expr=[[1,"torso_worried"],[70,"torso_smile"]],brows=[{"t":0,"mood":"focused"}],
+     triggers=[trig(.6,"weight_shift",.7,dir=1,attack=.25,hold=.6,release=.4),trig(1.9,"weight_shift",.7,dir=-1,attack=.25,hold=.6,release=.4)]),
+   actor("bobol",3.2,path=[kf(0,300,BASE-185,raw=True),kf(1.6,465,BASE-178),kf(3.2,625,BASE-185,raw=True)],
+     choreo={"sits":[[0,.05,3.1,3.25]],"reaches":[[1.2,1.45,2.5,2.75]]},
+     expr=[[1,"torso_grin_ee"],[55,"torso_laugh"]],brows=[{"t":0,"mood":"excited"}],
+     triggers=[trig(1.3,"lean_in",.8)])])
+add2("sembunyi-tertutup-cu","Sembunyi tertutup CU: hanya mata melirik","poncat",2.8,
+  "prop gelap depan menutup badan; gaze/blink hidup; zoom CU",
+  [actor("poncat",2.8,path=[kf(0,400,BASE+255),kf(.8,400,BASE+185),kf(2.0,406,BASE+180),kf(2.8,400,BASE+235)],
+    expr=[[1,"torso_surprised"],[40,"torso_blink"],[46,"torso_surprised"],[72,"torso_worried"]],
+    brows=[{"t":0,"mood":"worried"}],
+    gaze=[{"t":0,"target":"dir","dx":-.8,"dy":0},{"t":.9,"target":"dir","dx":.8,"dy":0,"dur":.09},{"t":1.8,"target":"dir","dx":-.5,"dy":.25,"dur":.09}],
+    depth="mid")],
+  props=[cushion(color="#4a4356",sy=2.1,scale=1.3)],
+  camera=[{"t":0,"zoom":1.35,"focusX":400,"focusY":430},{"t":2.8,"zoom":1.5,"focusX":400,"focusY":420}])
+add2("rebah-prop-empuk-kelompok","Rebah prop empuk kelompok napas tak sinkron","popo+belang+bobol",3.2,
+  "pose tidur + sits/lounge offset; cushion lebar di belakang",
+  [actor("popo",3.2,path=[kf(0,215,612,raw=True),kf(3.2,215,612,raw=True)],
+     pose=[{"t":0,"pose":"pose_tidur","height":158,"blend":.15,"life":{"breath":1.7,"sway":.25}}],
+     expr=[[1,"torso_blink"]],brows=[{"t":0,"mood":"relaxed"}]),
+   actor("belang",3.2,path=[kf(0,470,BASE+20),kf(3.2,470,BASE+26)],
+     choreo={"sits":[[0,.05,3.1,3.25]]},expr=[[1,"torso_halfblink"],[52,"torso_blink"],[58,"torso_halfblink"]],
+     brows=[{"t":0,"mood":"relaxed"}],triggers=[trig(.9,"weight_shift",.55,dir=1,attack=.3,hold=.7,release=.5)]),
+   actor("bobol",3.2,path=[kf(0,630,BASE+24,raw=True),kf(3.2,630,BASE+18,raw=True)],
+     choreo={"sits":[[0,.05,3.1,3.25]]},expr=[[1,"torso_blink"],[70,"torso_halfblink"]],
+     brows=[{"t":0,"mood":"relaxed"}],triggers=[trig(1.7,"chest_tuck",.7)])],
+  props=[{"id":"prop-empuk","kind":"cushion","layer":"behind","sizeWorld":{"w":2.6,"h":0.8},
+          "color":"#f2a7bb","trim":"#fff3d6","shadowOpacity":0,
+          "track":[{"t":0,"x":430,"y":BASE+42,"scale":1.5,"scaleY":1.5,"visible":True}]}])
+add2("freeze-mata-hidup-cu","Freeze badan CU, mata/kedip/alis hidup","poncat",2.8,
+  "versi CU dari freeze-mata-hidup (07); badan diam total",
+  [actor("poncat",2.8,path=[kf(0,400,BASE+40,view="front",s=1.45),kf(2.8,400,BASE+40,view="front",s=1.45)],
+    expr=[[1,"torso_surprised"],[30,"torso_blink"],[36,"torso_surprised"],[62,"torso_worried"]],
+    brows=[{"t":0,"mood":"surprised"},{"t":2.0,"mood":"worried","dur":.15}],
+    gaze=[{"t":0,"target":"dir","dx":-.8,"dy":0},{"t":.85,"target":"dir","dx":.8,"dy":0,"dur":.09},{"t":1.7,"target":"dir","dx":0,"dy":.4,"dur":.09}])],
+  camera=[{"t":0,"zoom":1.5,"focusX":400,"focusY":340},{"t":2.8,"zoom":1.55,"focusX":400,"focusY":340}])
+add2("masuk-frame-tepi-cu","Wajah masuk dari tepi frame CU lalu mundur","bobol",3.0,
+  "path raw dari luar frame; scale besar CU",
+  [actor("bobol",3.0,path=[kf(0,-140,560,raw=True,s=2.3),kf(.9,250,560,raw=True,s=2.3),kf(1.7,310,550,raw=True,s=2.3),kf(2.3,170,565,raw=True,s=2.3),kf(3.0,340,560,raw=True,s=2.3)],
+    expr=[[1,"torso_grin_ee"],[34,"torso_surprised"],[62,"torso_grin_ee"]],
+    brows=[{"t":0,"mood":"cheeky"},{"t":1.1,"mood":"surprised","dur":.12}],
+    gaze=[{"t":0,"target":"dir","dx":.8,"dy":0},{"t":1.2,"target":"dir","dx":0,"dy":0,"dur":.1}],
+    triggers=[trig(.95,"alert_look",1.0),trig(2.55,"lean_in",.8)])],
+  camera=[{"t":0,"zoom":1.7,"focusX":300,"focusY":375},{"t":3.0,"zoom":1.7,"focusX":320,"focusY":375}])
+add2("insert-prop-bercerita","Insert prop bercerita: ekor bergerak sendiri","poncat+ekor",3.0,
+  "tail_rope prop menyapu dari balik sandaran; pemilik hanya kepala mengintip",
+  [actor("poncat",3.0,path=[kf(0,300,BASE+300,raw=True),kf(1.2,300,BASE+205,raw=True),kf(3.0,300,BASE+225,raw=True)],
+    expr=[[1,"torso_grin_ee"]],brows=[{"t":0,"mood":"cheeky"}],depth="mid")],
+  props=[cushion(x=400,sy=2.2),
+         {"id":"ekor-insert","kind":"tail_rope","layer":"front","sizeWorld":{"w":1.9,"h":0.8},"shadowOpacity":0,
+          "track":[{"t":0,"x":420,"y":470,"rot":-95,"scale":1.55,"scaleX":.55,"scaleY":.8,"visible":True},
+                   {"t":.6,"x":435,"y":450,"rot":-55,"scale":1.55,"scaleX":.8,"scaleY":.9,"visible":True},
+                   {"t":1.2,"x":420,"y":475,"rot":-105,"scale":1.55,"scaleX":.6,"scaleY":.8,"visible":True},
+                   {"t":1.8,"x":445,"y":445,"rot":-45,"scale":1.55,"scaleX":.9,"scaleY":.95,"visible":True},
+                   {"t":2.4,"x":425,"y":470,"rot":-100,"scale":1.55,"scaleX":.65,"scaleY":.85,"visible":True},
+                   {"t":3.0,"x":440,"y":455,"rot":-60,"scale":1.55,"scaleX":.85,"scaleY":.9,"visible":True}]}])
+
+
+def scene(mid, title, dur, actors, cuts=None, props=None, camera=None):
     return {
         "id": mid, "title": title, "mode": "multi_rig",
         "character": actors[0]["character"], "background": "motion-sets/transparent.png",
@@ -263,10 +382,10 @@ def scene(mid, title, dur, actors, cuts=None):
                         "midBlurPx": 0, "sceneGlowAlpha": 0},
         "cuts": cuts or [{"id": "main", "label": title, "start": 0, "end": dur,
                           "background": "motion-sets/transparent.png",
-                          "camera": {"keyframes": [{"t": 0, "zoom": 1, "focusX": W/2, "focusY": H/2},
+                          "camera": {"keyframes": camera or [{"t": 0, "zoom": 1, "focusX": W/2, "focusY": H/2},
                                                    {"t": dur, "zoom": 1, "focusX": W/2, "focusY": H/2}]},
                           "occlusionMasks": []}],
-        "actors": actors, "props": [], "transcript": [],
+        "actors": actors, "props": props or [], "transcript": [],
     }
 
 def shift_actor(a, off):
@@ -297,12 +416,31 @@ def main():
     with open(os.path.join(OUT, "transparent.png"), "wb") as f:
         f.write(png)
     manifest, combined_actors, cuts, off = [], [], [], 0.0
+    conv_actors, conv_cuts, conv_props, coff = [], [], [], 0.0
     for m in M:
-        a = actor(m["char"], m["dur"], **copy.deepcopy(m["kw"]))
-        sc = scene(f"motion_{m['id']}", f"Motion {m['title']}", m["dur"], [a])
+        actors = m.get("actors") or [actor(m["char"], m["dur"], **copy.deepcopy(m["kw"]))]
+        a = actors[0]
+        sc = scene(f"motion_{m['id']}", f"Motion {m['title']}", m["dur"], actors,
+                   props=copy.deepcopy(m.get("props")), camera=copy.deepcopy(m.get("camera")))
         with open(os.path.join(OUT, "scenes", f"{m['id']}.json"), "w") as f:
             json.dump(sc, f, indent=2, ensure_ascii=False)
-        combined_actors.append(shift_actor(a, off))
+        for ac in actors: combined_actors.append(shift_actor(ac, off))
+        if m["cat"] == "08-convert-prioritas":
+            for ac in actors: conv_actors.append(shift_actor(ac, coff))
+            for pr in copy.deepcopy(m.get("props") or []):
+                pr["id"] = f"{m['id']}-{pr['id']}"
+                for tr in pr["track"]: tr["t"] = round(tr["t"] + coff, 3)
+                first,last = dict(pr["track"][0]), dict(pr["track"][-1])
+                pr["track"] = [{**first,"t":0,"visible":False},{**first,"t":round(max(0,coff-0.04),3),"visible":False},
+                               {**first,"t":round(coff,3),"visible":True}] + pr["track"][1:] +                               [{**last,"t":round(coff+m["dur"],3),"visible":True},
+                               {**last,"t":round(coff+m["dur"]+0.04,3),"visible":False}]
+                conv_props.append(pr)
+            cam = copy.deepcopy(m.get("camera")) or [{"t":0,"zoom":1,"focusX":W/2,"focusY":H/2},{"t":m["dur"],"zoom":1,"focusX":W/2,"focusY":H/2}]
+            for k in cam: k["t"] = round(k["t"] + coff, 3)
+            conv_cuts.append({"id": m["id"], "label": m["title"], "start": round(coff,3),
+                "end": round(coff+m["dur"],3), "background": "motion-sets/transparent.png",
+                "camera": {"keyframes": cam}, "occlusionMasks": []})
+            coff += m["dur"] + 1/FPS
         cuts.append({"id": m["id"], "label": m["title"], "start": round(off, 3),
                      "end": round(off + m["dur"], 3), "background": "motion-sets/transparent.png",
                      "camera": {"keyframes": [{"t": round(off, 3), "zoom": 1, "focusX": W/2, "focusY": H/2},
@@ -311,6 +449,9 @@ def main():
         manifest.append({**{k: m[k] for k in ("id", "cat", "title", "char", "dur", "note", "ref")},
                          "start": round(off, 3), "frames": int(round(m["dur"] * FPS))})
         off += m["dur"] + 1/FPS
+    conv = scene("motion_convert_prioritas", "Convert prioritas — 12 gerakan", coff, conv_actors, conv_cuts, props=conv_props)
+    with open(os.path.join(OUT, "scenes", "_convert.json"), "w") as f:
+        json.dump(conv, f, indent=2, ensure_ascii=False)
     combined = scene("motion_sets_all", "Motion Sets — semua gerakan transparan", off, combined_actors, cuts)
     with open(os.path.join(OUT, "scenes", "_all.json"), "w") as f:
         json.dump(combined, f, indent=2, ensure_ascii=False)

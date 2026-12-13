@@ -2,7 +2,7 @@
 
 Gerakan Bluey hanya acuan pola (timing, urutan tubuh, spacing) dan referensi masking siluet untuk studi internal. Semua clip/strip di bawah diperankan rig modular karakter kita (Popo, Poncat, Belang, Bobol), tanpa background, canvas 800x720, baseline kaki y=650, 30 fps. Format: WebM alpha (VP9 yuva420p) + strip PNG frame di checkerboard + scene JSON reproduksibel.
 
-Total: **50 gerakan**, 100.267 detik render gabungan.
+Total: **62 gerakan**, 137.267 detik render gabungan.
 
 ## 01-idle (4 gerakan)
 
@@ -103,11 +103,30 @@ Contact sheet: `contact-sheets/07-bermain.jpg` · referensi masking: belum ada f
 | Freeze badan, mata hidup (`freeze-mata-hidup`) | belang | 2.0s | 60 | `clips/freeze-mata-hidup.webm` | `strips/freeze-mata-hidup.jpg` | hold path + gaze/blink saja |
 | Geli shake tertawa (`geli-shake`) | popo | 1.8s | 54 | `clips/geli-shake.webm` | `strips/geli-shake.jpg` | warm_laugh + path shake kecil |
 
+## 08-convert-prioritas (12 gerakan)
+
+Contact sheet: `contact-sheets/08-convert-prioritas.jpg` · acuan: 286 frame referensi Bluey (katalog referensi terpisah) · scene gabungan: `scenes/_convert.json`
+
+| Gerakan | Karakter | Durasi | Frame | Clip alpha | Strip | Padanan engine |
+|---|---|---:|---:|---|---|---|
+| Intip balik sofa: telinga-mata-kepala bertahap (`intip-balik-sofa`) | poncat | 3.0s | 90 | `clips/intip-balik-sofa.webm` | `strips/intip-balik-sofa.jpg` | depth mid + prop cushion depan sbg sandaran (occlusion transparan); gaze dulu |
+| CU wajah acting: emosi berganti mata/alis/mulut (`cu-wajah-acting`) | belang | 3.2s | 96 | `clips/cu-wajah-acting.webm` | `strips/cu-wajah-acting.jpg` | camera zoom wajah; meringis approx worried+brows (expr meringis belum ada) |
+| Mengantuk bertahap lalu terbangun terkejut (`mengantuk-terbangun-bertahap`) | popo | 3.6s | 108 | `clips/mengantuk-terbangun-bertahap.webm` | `strips/mengantuk-terbangun-bertahap.jpg` | mata->kepala->berat->pose tidur->pose bangun->modular sits |
+| Meniru serempak dua aktor offset kecil (`meniru-serempak`) | popo+bobol | 3.0s | 90 | `clips/meniru-serempak.webm` | `strips/meniru-serempak.jpg` | trigger sama offset 0.12s; pose sama berdampingan |
+| Tangan di pinggang: sikap tegas/bangga (`tangan-di-pinggang`) | poncat | 2.6s | 78 | `clips/tangan-di-pinggang.webm` | `strips/tangan-di-pinggang.jpg` | trigger BARU hands_on_hips di engine/acting.js |
+| Transisi berkaki empat ke berdiri (`transisi-berkaki-empat`) | belang | 3.2s | 96 | `clips/transisi-berkaki-empat.webm` | `strips/transisi-berkaki-empat.jpg` | pose_merangkak (full_pose pack) crossfade ke modular; bukan rig berkaki empat penuh |
+| Gendong berbeban jalan hati-hati (`gendong-angkat-berbeban`) | belang+bobol | 3.2s | 96 | `clips/gendong-angkat-berbeban.webm` | `strips/gendong-angkat-berbeban.jpg` | penggendong runs lambat+reaches menopang; digendong sits kaki menggantung approx |
+| Sembunyi tertutup CU: hanya mata melirik (`sembunyi-tertutup-cu`) | poncat | 2.8s | 84 | `clips/sembunyi-tertutup-cu.webm` | `strips/sembunyi-tertutup-cu.jpg` | prop gelap depan menutup badan; gaze/blink hidup; zoom CU |
+| Rebah prop empuk kelompok napas tak sinkron (`rebah-prop-empuk-kelompok`) | popo+belang+bobol | 3.2s | 96 | `clips/rebah-prop-empuk-kelompok.webm` | `strips/rebah-prop-empuk-kelompok.jpg` | pose tidur + sits/lounge offset; cushion lebar di belakang |
+| Freeze badan CU, mata/kedip/alis hidup (`freeze-mata-hidup-cu`) | poncat | 2.8s | 84 | `clips/freeze-mata-hidup-cu.webm` | `strips/freeze-mata-hidup-cu.jpg` | versi CU dari freeze-mata-hidup (07); badan diam total |
+| Wajah masuk dari tepi frame CU lalu mundur (`masuk-frame-tepi-cu`) | bobol | 3.0s | 90 | `clips/masuk-frame-tepi-cu.webm` | `strips/masuk-frame-tepi-cu.jpg` | path raw dari luar frame; scale besar CU |
+| Insert prop bercerita: ekor bergerak sendiri (`insert-prop-bercerita`) | poncat+ekor | 3.0s | 90 | `clips/insert-prop-bercerita.webm` | `strips/insert-prop-bercerita.jpg` | tail_rope prop menyapu dari balik sandaran; pemilik hanya kepala mengintip |
+
 ## Belum bisa / fitur engine kurang
 
 - Menguap, geli wajah, please-face: ekspresi `torso_yawn/ticklish/plead` belum ada; versi mengantuk/geli memakai halfblink/pose/shake.
-- Shrug, tangan di pinggang, geleng, berpikir, ear-twitch: trigger belum ada.
-- Squash-stretch per aktor, spin/limbo/quadruped, slow-mo per aktor: belum ada; bounce/berputar memakai jumps/path/view.
+- Shrug, geleng, berpikir, ear-twitch: trigger belum ada. Tangan di pinggang SUDAH ada (`hands_on_hips`, batch convert).
+- Squash-stretch per aktor, spin/limbo, slow-mo per aktor: belum ada. Quadruped: pose merangkak full_pose + crossfade ke modular (transisi-berkaki-empat), belum rig berkaki empat berartikulasi penuh.
 - Segmen ekor menyambung + occlusion sandaran untuk ekor dari persembunyian: belum ada.
 - Rig modular penuh Naoki: belum ada; set ini memakai karakter binatang full-rig.
 - Referensi masking siluet hanya untuk kategori dengan frame sumber tersedia (idle, sofa, wajah, gestur, sembunyi, kamera); jalan/lari, lompat, bermain belum ada strip frame episode.

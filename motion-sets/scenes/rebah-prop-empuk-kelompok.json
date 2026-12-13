@@ -1,0 +1,321 @@
+{
+  "id": "motion_rebah-prop-empuk-kelompok",
+  "title": "Motion Rebah prop empuk kelompok napas tak sinkron",
+  "mode": "multi_rig",
+  "character": "characters/popo/character-full.json",
+  "background": "motion-sets/transparent.png",
+  "width": 800,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 96,
+  "qaFrames": [
+    1,
+    48,
+    96
+  ],
+  "rendering": {
+    "meshSkinning": true,
+    "supersample": 1,
+    "contrast": 1.0,
+    "saturation": 1.0,
+    "brightness": 1.0,
+    "sepia": 0.0,
+    "edgeSoftnessPx": 0.0
+  },
+  "compositing": {
+    "celMultiplyShadow": false,
+    "bodyShadowAlpha": 0,
+    "footShadowAlpha": 0,
+    "topLightAlpha": 0,
+    "floorBounceAlpha": 0,
+    "midHazeAlpha": 0,
+    "midBlurPx": 0,
+    "sceneGlowAlpha": 0
+  },
+  "cuts": [
+    {
+      "id": "main",
+      "label": "Motion Rebah prop empuk kelompok napas tak sinkron",
+      "start": 0,
+      "end": 3.2,
+      "background": "motion-sets/transparent.png",
+      "camera": {
+        "keyframes": [
+          {
+            "t": 0,
+            "zoom": 1,
+            "focusX": 400.0,
+            "focusY": 360.0
+          },
+          {
+            "t": 3.2,
+            "zoom": 1,
+            "focusX": 400.0,
+            "focusY": 360.0
+          }
+        ]
+      },
+      "occlusionMasks": []
+    }
+  ],
+  "actors": [
+    {
+      "id": "popo",
+      "label": "Popo",
+      "character": "characters/popo/character-full.json",
+      "depth": "front",
+      "accessory": null,
+      "start": 0,
+      "end": 3.2,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 215,
+            "y": 612,
+            "scale": 2.0,
+            "view": "right"
+          },
+          {
+            "t": 3.2,
+            "x": 215,
+            "y": 612,
+            "scale": 2.0,
+            "view": "right"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.82
+      },
+      "expressions": [
+        [
+          1,
+          "torso_blink"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.05,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "dir",
+            "dx": 0.5,
+            "dy": -0.05
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "relaxed"
+          }
+        ],
+        "triggers": []
+      },
+      "poseTrack": [
+        {
+          "t": 0,
+          "pose": "pose_tidur",
+          "height": 158,
+          "blend": 0.15,
+          "life": {
+            "breath": 1.7,
+            "sway": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "belang",
+      "label": "Belang",
+      "character": "characters/belang/character-full.json",
+      "depth": "front",
+      "accessory": null,
+      "start": 0,
+      "end": 3.2,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 470,
+            "y": 670,
+            "scale": 1.9,
+            "view": "right"
+          },
+          {
+            "t": 3.2,
+            "x": 470,
+            "y": 676,
+            "scale": 1.9,
+            "view": "right"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.9,
+        "sits": [
+          [
+            0,
+            0.05,
+            3.1,
+            3.25
+          ]
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_halfblink"
+        ],
+        [
+          52,
+          "torso_blink"
+        ],
+        [
+          58,
+          "torso_halfblink"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.05,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "dir",
+            "dx": 0.5,
+            "dy": -0.05
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "relaxed"
+          }
+        ],
+        "triggers": [
+          {
+            "t": 0.9,
+            "type": "weight_shift",
+            "amp": 0.55,
+            "dir": 1,
+            "attack": 0.3,
+            "hold": 0.7,
+            "release": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "bobol",
+      "label": "Bobol",
+      "character": "characters/bobol/character-full.json",
+      "depth": "front",
+      "accessory": null,
+      "start": 0,
+      "end": 3.2,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 630,
+            "y": 674,
+            "scale": 2.0,
+            "view": "right"
+          },
+          {
+            "t": 3.2,
+            "x": 630,
+            "y": 668,
+            "scale": 2.0,
+            "view": "right"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.85,
+        "sits": [
+          [
+            0,
+            0.05,
+            3.1,
+            3.25
+          ]
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_blink"
+        ],
+        [
+          70,
+          "torso_halfblink"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.05,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "dir",
+            "dx": 0.5,
+            "dy": -0.05
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "relaxed"
+          }
+        ],
+        "triggers": [
+          {
+            "t": 1.7,
+            "type": "chest_tuck",
+            "amp": 0.7
+          }
+        ]
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "prop-empuk",
+      "kind": "cushion",
+      "layer": "behind",
+      "sizeWorld": {
+        "w": 2.6,
+        "h": 0.8
+      },
+      "color": "#f2a7bb",
+      "trim": "#fff3d6",
+      "shadowOpacity": 0,
+      "track": [
+        {
+          "t": 0,
+          "x": 430,
+          "y": 692,
+          "scale": 1.5,
+          "scaleY": 1.5,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "transcript": []
+}
