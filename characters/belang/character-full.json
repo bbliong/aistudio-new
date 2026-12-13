@@ -589,6 +589,26 @@
       "file": "full-rig/06_merangkak/full_pose_merangkak.png",
       "width": 844,
       "height": 496
+    },
+    "pose_yoga_0_20_2": {
+      "file": "full-rig/pose-yoga/yoga_0-20_2.png",
+      "width": 1178,
+      "height": 950
+    },
+    "pose_yoga_3_25_1": {
+      "file": "full-rig/pose-yoga/yoga_3-25_1.png",
+      "width": 645,
+      "height": 980
+    },
+    "pose_yoga_4_27_2": {
+      "file": "full-rig/pose-yoga/yoga_4-27_2.png",
+      "width": 1354,
+      "height": 1047
+    },
+    "pose_yoga_6_23_1": {
+      "file": "full-rig/pose-yoga/yoga_6-23_1.png",
+      "width": 1425,
+      "height": 1246
     }
   }
 }

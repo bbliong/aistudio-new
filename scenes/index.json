@@ -98,6 +98,13 @@
       "path": "scenes/shot07_eat_together.json",
       "durationSec": 9.8,
       "fps": 30
+    },
+    {
+      "id": "yoga_ball_recreate_engine",
+      "title": "Yoga Ball Recreate — Engine",
+      "path": "scenes/yoga_ball_recreate_engine.json",
+      "durationSec": 20,
+      "fps": 30
     }
   ]
 }
