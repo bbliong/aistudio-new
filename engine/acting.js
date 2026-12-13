@@ -816,6 +816,22 @@ function applyAnatomicalTriggers(
         break;
       }
 
+      case "hands_on_hips": {
+        // Sikap tegas/bangga: kedua siku keluar, tangan menempel pinggang,
+        // dada naik, dagu sedikit terangkat; hold lama terbaca sebagai sikap.
+        angles.head_deg += -6.0 * eHead * amp;
+        angles.chest_deg += -3.5 * eSpine * amp;
+        angles.spine_deg += -2.5 * eSpine * amp;
+        angles.ear_deg += 6.0 * eEar * amp;
+        angles.an_u += -52.0 * eShoulder * amp;
+        angles.an_f += 74.0 * eElbow * amp;
+        angles.an_h += 18.0 * eHand * amp;
+        angles.af_u += 52.0 * eShoulder * amp;
+        angles.af_f += -74.0 * eElbow * amp;
+        angles.af_h += -18.0 * eHand * amp;
+        break;
+      }
+
       case "nod_ack": {
         // Realistic single or double human nod — crisp downward tilt, soft chest/ear follow, clean hold
         const count = trig.count ?? 1;

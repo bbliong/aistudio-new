@@ -321,6 +321,26 @@
       "file": "full-rig/10_semua_potongan_master/32_ekor_menjuntai.png",
       "width": 566,
       "height": 619
+    },
+    "pose_yoga_0_37_2": {
+      "file": "full-rig/pose-yoga/yoga_0-37_2.png",
+      "width": 1012,
+      "height": 1017
+    },
+    "pose_yoga_1_44_1": {
+      "file": "full-rig/pose-yoga/yoga_1-44_1.png",
+      "width": 1286,
+      "height": 1116
+    },
+    "pose_yoga_2_26_2": {
+      "file": "full-rig/pose-yoga/yoga_2-26_2.png",
+      "width": 831,
+      "height": 987
+    },
+    "pose_yoga_3_25_3": {
+      "file": "full-rig/pose-yoga/yoga_3-25_3.png",
+      "width": 679,
+      "height": 707
     }
   }
 }

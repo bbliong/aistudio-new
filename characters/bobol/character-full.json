@@ -482,6 +482,41 @@
       "file": "full-rig/11_ekspresi_terpisah/kumis_dan_efek/fx_dizzy_stars.png",
       "width": 110,
       "height": 101
+    },
+    "pose_yoga_0_37_1": {
+      "file": "full-rig/pose-yoga/yoga_0-37_1.png",
+      "width": 865,
+      "height": 714
+    },
+    "pose_yoga_1_04_1": {
+      "file": "full-rig/pose-yoga/yoga_1-04_1.png",
+      "width": 1426,
+      "height": 1056
+    },
+    "pose_yoga_2_26_1": {
+      "file": "full-rig/pose-yoga/yoga_2-26_1.png",
+      "width": 1075,
+      "height": 584
+    },
+    "pose_yoga_3_25_2": {
+      "file": "full-rig/pose-yoga/yoga_3-25_2.png",
+      "width": 703,
+      "height": 318
+    },
+    "pose_yoga_4_27_1": {
+      "file": "full-rig/pose-yoga/yoga_4-27_1.png",
+      "width": 992,
+      "height": 563
+    },
+    "pose_yoga_4_42_1": {
+      "file": "full-rig/pose-yoga/yoga_4-42_1.png",
+      "width": 1113,
+      "height": 1660
+    },
+    "pose_yoga_4_47_1": {
+      "file": "full-rig/pose-yoga/yoga_4-47_1.png",
+      "width": 1222,
+      "height": 942
     }
   }
 }

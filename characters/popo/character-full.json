@@ -384,6 +384,11 @@
       "file": "pose-rig/popo_bangun_blink.png",
       "width": 1240,
       "height": 640
+    },
+    "pose_yoga_0_20_1": {
+      "file": "full-rig/pose-yoga/yoga_0-20_1.png",
+      "width": 515,
+      "height": 524
     }
   }
 }

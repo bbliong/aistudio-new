@@ -1,0 +1,158 @@
+{
+  "id": "motion_ditarik",
+  "title": "Motion Ditarik terseret",
+  "mode": "multi_rig",
+  "character": "characters/poncat/character-full.json",
+  "background": "motion-sets/transparent.png",
+  "width": 800,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 60,
+  "qaFrames": [
+    1,
+    30,
+    60
+  ],
+  "rendering": {
+    "meshSkinning": true,
+    "supersample": 1,
+    "contrast": 1.0,
+    "saturation": 1.0,
+    "brightness": 1.0,
+    "sepia": 0.0,
+    "edgeSoftnessPx": 0.0
+  },
+  "compositing": {
+    "celMultiplyShadow": false,
+    "bodyShadowAlpha": 0,
+    "footShadowAlpha": 0,
+    "topLightAlpha": 0,
+    "floorBounceAlpha": 0,
+    "midHazeAlpha": 0,
+    "midBlurPx": 0,
+    "sceneGlowAlpha": 0
+  },
+  "cuts": [
+    {
+      "id": "main",
+      "label": "Motion Ditarik terseret",
+      "start": 0,
+      "end": 2.0,
+      "background": "motion-sets/transparent.png",
+      "camera": {
+        "keyframes": [
+          {
+            "t": 0,
+            "zoom": 1,
+            "focusX": 400.0,
+            "focusY": 360.0
+          },
+          {
+            "t": 2.0,
+            "zoom": 1,
+            "focusX": 400.0,
+            "focusY": 360.0
+          }
+        ]
+      },
+      "occlusionMasks": []
+    }
+  ],
+  "actors": [
+    {
+      "id": "poncat",
+      "label": "Poncat",
+      "character": "characters/poncat/character-full.json",
+      "depth": "front",
+      "accessory": null,
+      "start": 0,
+      "end": 2.0,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 300,
+            "y": 660,
+            "scale": 1.9,
+            "view": "right"
+          },
+          {
+            "t": 0.7,
+            "x": 430,
+            "y": 654,
+            "scale": 1.9,
+            "view": "right"
+          },
+          {
+            "t": 1.4,
+            "x": 540,
+            "y": 662,
+            "scale": 1.9,
+            "view": "right"
+          },
+          {
+            "t": 2.0,
+            "x": 565,
+            "y": 656,
+            "scale": 1.9,
+            "view": "right"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.95,
+        "runs": [
+          [
+            0.1,
+            0.25,
+            1.85,
+            2.0
+          ]
+        ],
+        "reaches": [
+          [
+            0,
+            0.15,
+            1.8,
+            1.95
+          ]
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_surprised"
+        ],
+        [
+          40,
+          "torso_worried"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.05,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "dir",
+            "dx": 0.5,
+            "dy": -0.05
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "surprised"
+          }
+        ],
+        "triggers": []
+      }
+    }
+  ],
+  "props": [],
+  "transcript": []
+}

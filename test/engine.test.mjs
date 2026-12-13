@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { evaluatePoseTrack } from "../engine/pose_track.js";
 import { normalizeRigPose } from "../engine/rig_pose.js";
 import { getRigArtwork, getSleepArtwork } from "../engine/rig_pose_art.js";
 import { applyBackgroundColorTable, createBackgroundColorTable } from "../engine/background_palette.js";
@@ -44,6 +43,7 @@ import {
   selectModularPoseSprites,
 } from "../engine/modular_rig.js";
 import { createMultiRigEvaluators, evaluateCutCamera, inspectMultiRigFrame, mergeProportionOverrides, resolveActiveCut } from "../engine/multi_rig.js";
+import { evaluatePoseTrack } from "../engine/pose_track.js";
 import { createPathEvaluator, createWorldProjectors } from "../engine/path.js";
 import { createPropEvaluator } from "../engine/props.js";
 import { evaluateRig, getExpressionAtTime, showMotionArcsAtTime } from "../engine/rig.js";
@@ -1943,4 +1943,34 @@ test("the Popo demo palette uses living-room swatches and preserves background s
   }
   assert.ok(pixels[4] > pixels[8] && pixels[5] > pixels[9], "sofa fill stays lighter than the shadow plane");
   assert.deepEqual([...pixels.slice(-4)], [11, 22, 33, 0]);
+});
+test("pose track life is anchored and never frozen", () => {
+  const track = [{ t: 0, pose: "pose_yoga_4_47_1", height: 560, life: "still" }];
+  const a = evaluatePoseTrack(0.5, track, 0);
+  const b = evaluatePoseTrack(1.5, track, 0);
+  assert.equal(a.pose, "pose_yoga_4_47_1");
+  assert.ok(Math.abs(a.scaleY - b.scaleY) > 0.001 || Math.abs(a.rot - b.rot) > 0.001);
+  assert.ok(Math.abs(a.scaleY - 1) < 0.02);
+});
+
+test("yoga ball engine scene: 10 cuts, pose actors grounded in frame", () => {
+  const scene = readJson("scenes/yoga_ball_recreate_engine.json");
+  assert.equal(scene.mode, "multi_rig");
+  assert.equal(scene.cuts.length, 10);
+  assert.equal(scene.qaFrames.length, 10);
+  for (const cut of scene.cuts) assert.ok(fs.existsSync(path.join(STUDIO_ROOT, cut.background)), cut.background);
+  const charConfigs = {};
+  for (const actor of scene.actors) {
+    charConfigs[actor.character] = readJson(actor.character);
+    const pose = actor.poseTrack[0].pose;
+    assert.ok(charConfigs[actor.character].sprites[pose], `${actor.id} pose registered`);
+    const base = actor.path.keyframes[1].y;
+    assert.ok(base > 700 && base <= 1080, `${actor.id} base grounded ${base}`);
+  }
+  const evaluate = createMultiRigEvaluators(scene, charConfigs);
+  for (let i = 0; i < 10; i++) {
+    const frame = evaluate(i * 2 + 1.2);
+    assert.ok(frame.length >= 1, `beat ${i} has actors`);
+    for (const a of frame) assert.ok(a.poseState && Number.isFinite(a.poseState.dy));
+  }
 });

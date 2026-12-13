@@ -1,0 +1,226 @@
+{
+  "id": "motion_insert-prop-bercerita",
+  "title": "Motion Insert prop bercerita: ekor bergerak sendiri",
+  "mode": "multi_rig",
+  "character": "characters/poncat/character-full.json",
+  "background": "motion-sets/transparent.png",
+  "width": 800,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 90,
+  "qaFrames": [
+    1,
+    45,
+    90
+  ],
+  "rendering": {
+    "meshSkinning": true,
+    "supersample": 1,
+    "contrast": 1.0,
+    "saturation": 1.0,
+    "brightness": 1.0,
+    "sepia": 0.0,
+    "edgeSoftnessPx": 0.0
+  },
+  "compositing": {
+    "celMultiplyShadow": false,
+    "bodyShadowAlpha": 0,
+    "footShadowAlpha": 0,
+    "topLightAlpha": 0,
+    "floorBounceAlpha": 0,
+    "midHazeAlpha": 0,
+    "midBlurPx": 0,
+    "sceneGlowAlpha": 0
+  },
+  "cuts": [
+    {
+      "id": "main",
+      "label": "Motion Insert prop bercerita: ekor bergerak sendiri",
+      "start": 0,
+      "end": 3.0,
+      "background": "motion-sets/transparent.png",
+      "camera": {
+        "keyframes": [
+          {
+            "t": 0,
+            "zoom": 1,
+            "focusX": 400.0,
+            "focusY": 360.0
+          },
+          {
+            "t": 3.0,
+            "zoom": 1,
+            "focusX": 400.0,
+            "focusY": 360.0
+          }
+        ]
+      },
+      "occlusionMasks": []
+    }
+  ],
+  "actors": [
+    {
+      "id": "poncat",
+      "label": "Poncat",
+      "character": "characters/poncat/character-full.json",
+      "depth": "mid",
+      "accessory": null,
+      "start": 0,
+      "end": 3.0,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 300,
+            "y": 950,
+            "scale": 1.9,
+            "view": "right"
+          },
+          {
+            "t": 1.2,
+            "x": 300,
+            "y": 855,
+            "scale": 1.9,
+            "view": "right"
+          },
+          {
+            "t": 3.0,
+            "x": 300,
+            "y": 875,
+            "scale": 1.9,
+            "view": "right"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.95
+      },
+      "expressions": [
+        [
+          1,
+          "torso_grin_ee"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.05,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "dir",
+            "dx": 0.5,
+            "dy": -0.05
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "cheeky"
+          }
+        ],
+        "triggers": []
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "sandaran",
+      "kind": "cushion",
+      "layer": "front",
+      "sizeWorld": {
+        "w": 1.7,
+        "h": 0.7
+      },
+      "color": "#e88ca0",
+      "trim": "#fff3d6",
+      "shadowOpacity": 0,
+      "track": [
+        {
+          "t": 0,
+          "x": 400,
+          "y": 705,
+          "scale": 1.15,
+          "scaleY": 2.2,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "ekor-insert",
+      "kind": "tail_rope",
+      "layer": "front",
+      "sizeWorld": {
+        "w": 1.9,
+        "h": 0.8
+      },
+      "shadowOpacity": 0,
+      "track": [
+        {
+          "t": 0,
+          "x": 420,
+          "y": 470,
+          "rot": -95,
+          "scale": 1.55,
+          "scaleX": 0.55,
+          "scaleY": 0.8,
+          "visible": true
+        },
+        {
+          "t": 0.6,
+          "x": 435,
+          "y": 450,
+          "rot": -55,
+          "scale": 1.55,
+          "scaleX": 0.8,
+          "scaleY": 0.9,
+          "visible": true
+        },
+        {
+          "t": 1.2,
+          "x": 420,
+          "y": 475,
+          "rot": -105,
+          "scale": 1.55,
+          "scaleX": 0.6,
+          "scaleY": 0.8,
+          "visible": true
+        },
+        {
+          "t": 1.8,
+          "x": 445,
+          "y": 445,
+          "rot": -45,
+          "scale": 1.55,
+          "scaleX": 0.9,
+          "scaleY": 0.95,
+          "visible": true
+        },
+        {
+          "t": 2.4,
+          "x": 425,
+          "y": 470,
+          "rot": -100,
+          "scale": 1.55,
+          "scaleX": 0.65,
+          "scaleY": 0.85,
+          "visible": true
+        },
+        {
+          "t": 3.0,
+          "x": 440,
+          "y": 455,
+          "rot": -60,
+          "scale": 1.55,
+          "scaleX": 0.85,
+          "scaleY": 0.9,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "transcript": []
+}
