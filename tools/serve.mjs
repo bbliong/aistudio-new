@@ -15,6 +15,7 @@ const MIME_TYPES = {
   ".jpeg": "image/jpeg",
   ".css": "text/css; charset=utf-8",
   ".mp4": "video/mp4",
+  ".m4a": "audio/mp4",
   ".webm": "video/webm",
 };
 

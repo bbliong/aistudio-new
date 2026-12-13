@@ -147,6 +147,7 @@
       "chest": [0.56, 0.58],
       "neck": [0.65, 0.64],
       "head": [0.81, 0.53],
+      "ear": [0.612, 0.18],
       "shoulderNear": [0.61, 0.73],
       "elbowNear": [0.65, 0.84],
       "wristNear": [0.75, 0.9],
@@ -185,6 +186,57 @@
       ["M_lf_s", 0.281, 0.872, 0.086],
       ["M_lf_f", 0.188, 0.936, 0.092],
       ["M_t1", 0.134, 0.524, 0.19]
+    ]
+  },
+  "wakeArtwork": {
+    "sprite": "pose_bangun",
+    "blinkSprite": "pose_bangun_blink",
+    "leftWorld": -2.66,
+    "widthWorld": 5.3,
+    "bottomOffset": 0.015,
+    "pins": {
+      "root": [0.35, 0.82],
+      "bodyTurn": [0.43, 0.67],
+      "spine": [0.47, 0.70],
+      "chest": [0.64, 0.73],
+      "neck": [0.61, 0.63],
+      "head": [0.693, 0.46],
+      "ear": [0.577, 0.183],
+      "shoulderNear": [0.54, 0.73],
+      "elbowNear": [0.57, 0.85],
+      "wristNear": [0.62, 0.93],
+      "handNear": [0.66, 0.97],
+      "shoulderFar": [0.69, 0.73],
+      "elbowFar": [0.72, 0.84],
+      "wristFar": [0.75, 0.90],
+      "handFar": [0.77, 0.94],
+      "hipNear": [0.34, 0.80],
+      "kneeNear": [0.33, 0.87],
+      "ankleNear": [0.30, 0.91],
+      "footNear": [0.28, 0.93],
+      "hipFar": [0.33, 0.83],
+      "kneeFar": [0.30, 0.88],
+      "ankleFar": [0.26, 0.92],
+      "footFar": [0.245, 0.925],
+      "tailRoot": [0.32, 0.74],
+      "tail": [0.23, 0.52]
+    },
+    "weights": [
+      ["M_hip", 0.34, 0.76, 0.19],
+      ["M_spine", 0.48, 0.67, 0.18],
+      ["M_chest", 0.63, 0.66, 0.16],
+      ["M_head", 0.69, 0.40, 0.28],
+      ["M_ear", 0.565, 0.16, 0.14],
+      ["M_an_u", 0.55, 0.78, 0.12],
+      ["M_an_f", 0.60, 0.88, 0.12],
+      ["M_an_h", 0.66, 0.97, 0.13],
+      ["M_af_u", 0.69, 0.75, 0.11],
+      ["M_af_f", 0.73, 0.86, 0.10],
+      ["M_af_h", 0.77, 0.94, 0.11],
+      ["M_ln_t", 0.35, 0.80, 0.10],
+      ["M_ln_f", 0.26, 0.92, 0.13],
+      ["M_lf_f", 0.23, 0.94, 0.09],
+      ["M_t1", 0.23, 0.61, 0.18]
     ]
   },
   "sprites": {
@@ -325,6 +377,11 @@
     },
     "pose_bangun": {
       "file": "pose-rig/popo_bangun.png",
+      "width": 1240,
+      "height": 640
+    },
+    "pose_bangun_blink": {
+      "file": "pose-rig/popo_bangun_blink.png",
       "width": 1240,
       "height": 640
     }

@@ -32,4 +32,4 @@ Buka panduan sesuai keputusan yang sedang dikerjakan.
 - [Akting dan gerak karakter](references/character-performance.md) untuk adegan tenang, rig, tumpuan, napas, dialog, dan penanganan gerak yang terasa kaku.
 - [Art direction, warna, dan depth](references/art-direction-depth.md) untuk proporsi, pemilihan swatch, kelompok OKLCH yang se-depth, dan compositing.
 - [Editing, suara, render, dan QA](references/editing-delivery.md) untuk animatic, ritme, audio, ekspor, uji batas shot, dan verifikasi tayangan.
-- [Puppet Studio 2D](references/puppet-studio.md) untuk data scene, file engine yang relevan, verifikasi, dan contoh dua shot Popo tidur.
+- [Puppet Studio 2D](references/puppet-studio.md) untuk data scene, edit rig, dan alur lengkap Popo tidur hingga terbangun karena petir, termasuk sinkronisasi audio dan ekspor.

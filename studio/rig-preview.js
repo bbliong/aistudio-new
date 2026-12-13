@@ -1,6 +1,6 @@
 import { drawRiggedBody } from "../engine/actor_drawer.js";
 import { createWorldProjectors } from "../engine/path.js";
-import { getSleepArtwork } from "../engine/rig_pose_art.js";
+import { getRigArtwork } from "../engine/rig_pose_art.js";
 import { ANCHORS, evaluateManualRig, getRigPoints, LINES } from "./rig-controls.js";
 import { FLOOR, HEIGHT, WIDTH } from "./rig-library.js";
 
@@ -44,11 +44,11 @@ export function createRigPreview(canvas, overlay) {
     const screen = Object.fromEntries(Object.entries(points).map(([id, point]) => [id, toCanvas(point.at)]));
 
     ctx.drawImage(ground, 0, 0);
-    const sleep = getSleepArtwork(R, charConfig);
-    const contact = sleep ? toCanvas(sleep.project(0.5, 1)) : screen.root;
-    const shadowWidth = sleep ? 188 : Math.abs(R.hip_deg) > 50 ? 130 : 83;
+    const artwork = getRigArtwork(R, charConfig);
+    const contact = artwork ? toCanvas(artwork.project(0.5, 1)) : screen.root;
+    const shadowWidth = artwork ? 188 : Math.abs(R.hip_deg) > 50 ? 130 : 83;
     ctx.save();
-    ctx.translate(contact[0], sleep ? contact[1] + 4 : FLOOR + 6);
+    ctx.translate(contact[0], artwork ? contact[1] + 4 : FLOOR + 6);
     ctx.scale(shadowWidth * scale, 13 * scale);
     const shadow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
     shadow.addColorStop(0, "#090e18b3");

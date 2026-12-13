@@ -2,6 +2,7 @@ import { easeInOutCubic, mix } from "./math.js";
 
 export const REST_RIG_POSE = Object.freeze({
   hip_x: 0, hip_z: 0, hip_deg: 0, sleep_art: 0, sleep_breath: 0,
+  wake_art: 0, wake_rise: 1, wake_gaze: 1, wake_blink: 0,
   spine_deg: 0, chest_deg: 0, head_deg: 0, ear_deg: 0,
   an_u: -67, an_f: -12, an_h: -4,
   af_u: 67, af_f: 12, af_h: 4,
@@ -32,7 +33,9 @@ export function sampleRigPose(keys, time, fallback = REST_RIG_POSE) {
   const a = normalizeRigPose(before.pose, fallback);
   const b = normalizeRigPose(after.pose, fallback);
   for (const channel of Object.keys(a)) {
-    if (channel !== "sleep_art") a[channel] = mix(a[channel], b[channel], u);
+    if (channel !== "sleep_art" && channel !== "wake_art") {
+      a[channel] = mix(a[channel], b[channel], u);
+    }
   }
   return a;
 }

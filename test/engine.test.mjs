@@ -4,11 +4,11 @@ import path from "node:path";
 import test from "node:test";
 import { evaluatePoseTrack } from "../engine/pose_track.js";
 import { normalizeRigPose } from "../engine/rig_pose.js";
-import { getSleepArtwork } from "../engine/rig_pose_art.js";
+import { getRigArtwork, getSleepArtwork } from "../engine/rig_pose_art.js";
 import { applyBackgroundColorTable, createBackgroundColorTable } from "../engine/background_palette.js";
 import { dragRigPose, evaluateManualRig, getRigPoints, inverseRigPoint, moveRestAnchor } from "../studio/rig-controls.js";
 import { CHARACTERS, FPS, MOTIONS, POSES, presetForCharacter } from "../studio/rig-library.js";
-import { createRigDocument, exportRigScene, readRigProject, sampleAtFrame, setKey } from "../studio/rig-project.js";
+import { createRigDocument, exportRigScene, readManualRigScene, readRigProject, sampleAtFrame, setKey } from "../studio/rig-project.js";
 import { fileURLToPath } from "node:url";
 import { DEG, clamp01, makeBoneLocalMat, matTransform, plateauC2, sampleSmoothTrack, smootherstep } from "../engine/math.js";
 import { getAccessoryMode, hasAccessory, isAccessoryActiveAt, listAccessories, registerAccessory } from "../engine/accessories/index.js";
@@ -24,7 +24,7 @@ import {
   evaluateTriggerEnvelope,
   getSpeechEnvelope,
 } from "../engine/acting.js";
-import { buildActorFilterString, computeGroundedShadowSpan } from "../engine/compositing.js";
+import { buildActorFilterString, computeGroundedShadowSpan, sampleLightningIntensity } from "../engine/compositing.js";
 import { resolveExpressionProfile, resolveFaceRigProfile, sampleTorsoSurfacePoint } from "../engine/expressions.js";
 import {
   exportTranscriptSrt,
@@ -1817,6 +1817,49 @@ test("Popo sofa demo matches the cut while breath, ear and paw move independentl
   assert.ok(travel(2.53, 2.7, [0.575, 0.115]) > 0.10);
   assert.ok(travel(4.37, 4.75, [0.79, 0.95]) > 0.10);
   assert.ok(travel(4.37, 4.75, [0.46, 0.99]) < 0.003);
+});
+
+test("Popo reacts after the lightning and lifts from planted paws in the stage and rig editor", () => {
+  const scene = readJson("scenes/popo_tidur_petir.json");
+  const config = readJson(scene.character);
+  const evaluate = createMultiRigEvaluators(scene, { [scene.character]: config });
+  const t = (frame) => (frame - 1) / scene.fps;
+  const rigAt = (frame) => evaluate(t(frame))[0].rig;
+  const artwork = (frame) => getRigArtwork(rigAt(frame), config);
+  const pin = (frame, name) => {
+    const art = artwork(frame);
+    return art.project(...art.pins[name]);
+  };
+  const flash = (frame) => sampleLightningIntensity(scene.lightning.keyframes, t(frame));
+
+  assert.equal(scene.frameCount / scene.fps, 8);
+  assert.ok(fs.existsSync(path.join(STUDIO_ROOT, scene.audio)));
+  assert.equal(flash(87), 0);
+  assert.equal(flash(89), 1);
+  assert.equal(flash(96), 0);
+  assert.equal(artwork(89).sprite, "pose_tidur");
+  assert.equal(resolveActiveCut(t(97), scene).id, "reaksi_popo");
+  assert.equal(rigAt(97).ear_deg, 0);
+  assert.ok(rigAt(100).ear_deg > rigAt(98).ear_deg);
+  assert.equal(artwork(101).sprite, "pose_tidur");
+  assert.equal(artwork(102).sprite, "pose_bangun");
+  assert.ok(Math.hypot(...pin(101, "handNear").map((value, i) => value - pin(102, "handNear")[i])) < 0.06);
+  assert.deepEqual(pin(102, "handNear"), pin(108, "handNear"));
+  assert.ok(pin(108, "head")[1] - pin(102, "head")[1] > 0.5);
+  assert.equal(artwork(209).blink, 1);
+  assert.equal(artwork(240).blink, 0);
+
+  const document = readManualRigScene(scene).rigs.popo;
+  assert.equal(document.duration, 239);
+  for (const frame of [1, 89, 98, 102, 108, 133, 145, 209, 240]) {
+    const { pose } = sampleAtFrame(document.keys, frame - 1);
+    for (const [channel, value] of Object.entries(normalizeRigPose(rigAt(frame)))) {
+      assert.ok(Math.abs(value - pose[channel]) < 1e-10, `frame ${frame}, ${channel}`);
+    }
+  }
+  const { pose } = sampleAtFrame(document.keys, 107);
+  const { head } = getRigPoints(evaluateManualRig(pose, config), config);
+  assert.deepEqual(head.at, pin(108, "head"));
 });
 
 test("the Popo demo palette uses living-room swatches and preserves background shading and alpha", () => {

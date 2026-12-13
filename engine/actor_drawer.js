@@ -7,7 +7,7 @@ import { drawProceduralExpressionOverlay } from "./expressions.js";
 import { matTransform } from "./math.js";
 import { drawModularFullRigBody } from "./modular_actor.js";
 import { drawProp } from "./props.js";
-import { drawSleepArtwork, getSleepArtwork } from "./rig_pose_art.js";
+import { drawRigArtwork, getRigArtwork } from "./rig_pose_art.js";
 import {
   drawMeshHorizontalChain,
   drawMeshTorso,
@@ -364,13 +364,13 @@ export function drawRiggedBody(
   };
 
   if (charConfig?.rigMode === "modular_full") {
-    const sleep = getSleepArtwork(R, charConfig);
-    const sleepImage = images[sleep?.sprite];
-    if (sleepImage) {
+    const artwork = getRigArtwork(R, charConfig);
+    const artworkImage = images[artwork?.sprite];
+    if (artworkImage) {
       const attachment = { charConfig, torsoImg, images, pathState, R, projectors, t, accessoryOptions };
       accessoryDef?.renderBehind?.(ctx, attachment);
       drawMotionArcs();
-      drawSleepArtwork(ctx, sleep, sleepImage, projectors, draft);
+      drawRigArtwork(ctx, artwork, artworkImage, projectors, draft, images[artwork.blinkSprite]);
       drawHeldProps();
       accessoryDef?.render?.(ctx, attachment);
       drawJumpImpactFX();

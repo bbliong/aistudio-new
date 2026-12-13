@@ -1,7 +1,7 @@
 import { DEG, matTransform } from "../engine/math.js";
 import { getModularHeadMetrics } from "../engine/modular_rig.js";
 import { evaluateRig } from "../engine/rig.js";
-import { getSleepArtwork } from "../engine/rig_pose_art.js";
+import { getRigArtwork } from "../engine/rig_pose_art.js";
 
 export const ANCHORS = {
   shoulderNear: ["Bahu kiri layar", "sh_near_x", "sh_near_z_offset", [-1.5, 1.5], [0, 2.4]],
@@ -74,8 +74,9 @@ export function getRigPoints(R, charConfig, pins = []) {
       [[`${leg}_f`, ankle], shin, thigh]);
   }
 
-  const art = getSleepArtwork(R, charConfig);
+  const art = getRigArtwork(R, charConfig);
   if (art) {
+    if (art.pins.ear) add("ear", "Telinga dekat", "M_ear", 0, R.headPivotZ, [["ear_deg", "head"]]);
     for (const [id, uv] of Object.entries(art.pins)) {
       const point = points[id];
       if (!point) continue;
@@ -108,7 +109,7 @@ export function dragRigPose(input, charConfig, pins, id, target) {
   }
 
   const controls = initial.controls;
-  if (pose.sleep_art >= 0.5 && charConfig.sleepArtwork?.pins[id]) {
+  if (getRigArtwork(evaluateManualRig(pose, charConfig), charConfig)?.pins[id]) {
     // The same mesh deforms between several bones, so use the visible handle to
     // solve the drag instead of treating it as a rigid segment.
     for (let pass = 0; pass < 8; pass++) {

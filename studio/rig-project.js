@@ -68,6 +68,29 @@ export function readRigProject(raw) {
   return { type: raw.type, version: 1, character: raw.character, rigs };
 }
 
+export function readManualRigScene(scene) {
+  const actor = scene?.actors?.[0];
+  const character = CHARACTERS.find(({ path }) => path === actor?.character);
+  const track = actor?.choreography;
+  if (scene?.mode !== "multi_rig" || scene.actors.length !== 1 || !character ||
+    track?.preset !== "manual" || !Array.isArray(track.rigKeyframes) ||
+    !Number.isInteger(scene.frameCount) || !(scene.fps > 0)) {
+    throw new Error("Pilih adegan Puppet Studio dengan satu karakter dan timeline rig manual.");
+  }
+  const expressions = Array.isArray(actor.expressions) ? actor.expressions : [];
+  const timeScale = FPS / scene.fps;
+  const duration = Math.round((scene.frameCount - 1) * timeScale);
+  const keys = track.rigKeyframes.filter(({ t }) => Number.isFinite(t)).map(({ t, pose }) => ({
+    frame: Math.round(t * FPS),
+    pose: normalizeRigPose(pose, track.rigPose),
+    expression: expressions.findLast(([frame]) => (frame - 1) / scene.fps <= t)?.[1],
+  }));
+  return readRigProject({
+    type: "puppet-studio-rig", version: 1, character: character.id,
+    rigs: { [character.id]: { duration, keys, offsets: actor.proportionOverrides } },
+  });
+}
+
 function sanitizeKey(key) {
   return {
     frame: key.frame,

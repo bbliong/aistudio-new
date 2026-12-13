@@ -4,7 +4,7 @@ import { REST_RIG_POSE } from "../engine/rig_pose.js";
 import { ANCHORS, dragRigPose, inverseRigPoint, moveRestAnchor } from "./rig-controls.js";
 import { CHARACTERS, FPS, MOTIONS, POSES, presetForCharacter } from "./rig-library.js";
 import { createRigPreview } from "./rig-preview.js";
-import { createRigDocument, exportRigScene, MAX_FRAME, readRigProject, sampleAtFrame, setKey } from "./rig-project.js";
+import { createRigDocument, exportRigScene, MAX_FRAME, readManualRigScene, readRigProject, sampleAtFrame, setKey } from "./rig-project.js";
 
 const byId = (id) => document.getElementById(id);
 const stage = byId("stage");
@@ -509,7 +509,8 @@ byId("project-file").addEventListener("change", async (event) => {
   const file = event.target.files[0];
   if (!file) return;
   try {
-    project = readRigProject(JSON.parse(await file.text()));
+    const data = JSON.parse(await file.text());
+    project = data?.mode === "multi_rig" ? readManualRigScene(data) : readRigProject(data);
     await selectCharacter(project.character);
     status("Proyek rig dimuat.");
   } catch (error) {

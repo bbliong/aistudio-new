@@ -13,6 +13,7 @@ import {
   applyActorLightingPass,
   buildActorFilterString,
   drawGroundShadow,
+  drawLightning,
   drawOcclusionMasks,
   drawRainWeather,
   drawSceneAtmosphere,
@@ -97,6 +98,7 @@ export class PuppetStageRenderer {
       durationSec: frameCount / fps,
       qaFrames: this.sceneConfig.qaFrames || [1, frameCount],
       cuts: this.sceneConfig.cuts || [],
+      audio: this.sceneConfig.audio || null,
       transcript: this.sceneConfig.transcript || null,
     };
   }
@@ -421,6 +423,7 @@ export class PuppetStageRenderer {
     } else {
       this.renderSingleRigFrame(ctx, W, H, t);
     }
+    drawLightning(ctx, W, H, t, this.sceneConfig.lightning);
   }
 
   getFrameDataUrl(t) {
