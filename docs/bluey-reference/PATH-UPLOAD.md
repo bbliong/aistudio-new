@@ -65,3 +65,7 @@ Siluet berwarna flat per episode: pose, komposisi, dan palette terbaca, detail w
 | colored-silhouette-mini-bluey.jpg | `~/workspace/aistudio-new/docs/bluey-reference/colored-silhouette/colored-silhouette-mini-bluey.jpg` |
 
 Salinan per episode juga di `~/workspace/your_files/bluey-reference-set/<episode>/colored-silhouette.jpg`. GitHub: `docs/bluey-reference/colored-silhouette/` di branch yang sama.
+
+## Script storyboard 10 episode (tambahan)
+
+Script storyboard per episode disambungkan ke masking/colored silhouette per timestamp, dialog parafrase pendek bukan transkrip verbatim. Lokal: `~/workspace/your_files/bluey-script-storyboard/` (README + 10 episode, 286 beat). GitHub: `docs/bluey-reference/script-storyboard/` di main. Drive: 11 file md di folder Bluey Reference Study yang sama.
