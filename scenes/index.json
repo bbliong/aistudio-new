@@ -105,6 +105,13 @@
       "path": "scenes/yoga_ball_recreate_engine.json",
       "durationSec": 20,
       "fps": 30
+    },
+    {
+      "id": "yoga_ball_story",
+      "title": "Yoga Ball — Cerita Sinyal Berhenti (Storyboard)",
+      "path": "scenes/yoga_ball_story.json",
+      "durationSec": 40,
+      "fps": 30
     }
   ]
 }
