@@ -40,7 +40,9 @@ export function getRigArtwork(R, charConfig) {
 }
 
 function projectArtwork(R, charConfig, art, pose, deform, blink = 0) {
-  const { width, height } = charConfig.sprites[art.sprite];
+  const sprite = charConfig.sprites[art.sprite];
+  const width = sprite.region?.[2] ?? sprite.width;
+  const height = sprite.region?.[3] ?? sprite.height;
   const heightWorld = art.widthWorld * height / width;
   const reference = evaluateRig(0, {
     choreography: { preset: "manual", rigPose: pose },

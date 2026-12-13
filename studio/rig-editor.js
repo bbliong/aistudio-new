@@ -153,7 +153,8 @@ function renderLibrary() {
   byId("pose-library").replaceChildren(...POSES.map((item) => libraryButton(item.name, item.id, () => {
     applyPose(presetForCharacter(item, pack?.config).keys[0], item.id);
   })));
-  byId("motion-library").replaceChildren(...MOTIONS.map((item) => libraryButton(item.name, item.id, () => {
+  const motions = MOTIONS.filter((item) => item.id !== "sleep-breath" || pack?.config.sleepArtwork);
+  byId("motion-library").replaceChildren(...motions.map((item) => libraryButton(item.name, item.id, () => {
     if (!pack) return;
     if (doc.frame + item.duration > MAX_FRAME) {
       status("Geser playhead ke frame lebih awal agar seluruh gerakan muat.");
@@ -164,7 +165,8 @@ function renderLibrary() {
     activePreset = item.id;
     const start = doc.frame;
     if (!doc.keys.length && start > 0) setKey(doc, sampleAtFrame([], 0));
-    for (const key of item.keys) setKey(doc, { ...key, frame: start + key.frame });
+    const motion = presetForCharacter(item, pack.config);
+    for (const key of motion.keys) setKey(doc, { ...key, frame: start + key.frame });
     doc.duration = Math.max(doc.duration, start + item.duration);
     refresh();
     status(`${item.name} ditambahkan pada frame ${start}–${start + item.duration}.`);

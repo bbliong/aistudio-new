@@ -1777,6 +1777,40 @@ test("Popo sleeping artwork preserves the illustrated pose and follows editable 
   assert.equal(generic.keys[0].pose.sleep_art, 0);
 });
 
+test("each editor character has an illustrated sleep preset, editable paws and grounded breathing", () => {
+  const sleep = POSES.find(({ id }) => id === "sleep");
+  const breath = MOTIONS.find(({ id }) => id === "sleep-breath");
+  for (const character of CHARACTERS) {
+    const config = readJson(character.path);
+    const metadata = config.sleepArtwork;
+    const sprite = config.sprites[metadata.sprite];
+    assert.ok(fs.existsSync(path.join(STUDIO_ROOT, path.dirname(character.path), sprite.file)), character.id);
+    const { pose } = presetForCharacter(sleep, config).keys[0];
+    const rig = evaluateManualRig(pose, config);
+    const artwork = getRigArtwork(rig, config);
+    assert.equal(artwork.sprite, metadata.sprite);
+
+    const pins = getRigPoints(rig, config);
+    for (const id of ["head", "ear", "handNear", "footNear"]) {
+      assert.deepEqual(pins[id].at, artwork.project(...metadata.pins[id]), character.id);
+    }
+    const [x, z] = pins.handNear.at;
+    const edited = dragRigPose(pose, config, [], "handNear", [x + 0.04, z + 0.10]);
+    const moved = getRigPoints(evaluateManualRig(edited, config), config).handNear.at;
+    assert.ok(moved[1] - z > 0.06, character.id);
+
+    const motion = presetForCharacter(breath, config);
+    assert.deepEqual(motion.keys[0].pose, motion.keys.at(-1).pose, character.id);
+    assert.equal(motion.keys.at(-1).frame, motion.duration);
+    const raised = getRigArtwork(evaluateManualRig(motion.keys[1].pose, config), config);
+    const { center, topFadeTo } = metadata.breathingRegion;
+    assert.ok(raised.project(center, topFadeTo)[1] - artwork.project(center, topFadeTo)[1] > 0.06, character.id);
+    for (const id of ["head", "ear", "handNear", "footNear"]) {
+      assert.deepEqual(raised.project(...metadata.pins[id]), pins[id].at, character.id);
+    }
+  }
+});
+
 test("Popo sofa demo matches the cut while breath, ear and paw move independently", () => {
   const scene = readJson("scenes/rig_popo_tidur.json");
   const actor = scene.actors[0];

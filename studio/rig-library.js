@@ -43,6 +43,7 @@ export const POSES = [
 ];
 
 export const MOTIONS = [
+  { id: "sleep-breath", name: "Napas saat tidur", duration: 90, keys: [] },
   { id: "walk", name: "Siklus jalan", duration: 36, keys: [
     key(0, walkA), key(9, { ...walkA, hip_z: 0.03, ln_t: -4, lf_t: 8, lf_s: 35 }),
     key(18, walkB), key(27, { ...walkB, hip_z: 0.03, lf_t: -4, ln_t: 8, ln_s: 35 }),
@@ -67,9 +68,12 @@ export const MOTIONS = [
 
 export function presetForCharacter(preset, charConfig) {
   const artwork = charConfig?.sleepArtwork;
-  if (!artwork || preset.id !== "sleep") return preset;
-  return {
-    ...preset,
-    keys: [key(0, { ...artwork.pose, sleep_art: 1 }, "torso_blink")],
-  };
+  if (!artwork) return preset;
+  const asleep = (frame, breath = 0) =>
+    key(frame, { ...artwork.pose, sleep_art: 1, sleep_breath: breath }, "torso_blink");
+  if (preset.id === "sleep") return { ...preset, keys: [asleep(0)] };
+  if (preset.id === "sleep-breath") {
+    return { ...preset, keys: [asleep(0), asleep(40, artwork.breathingRegion?.amplitude ?? 0.10), asleep(preset.duration)] };
+  }
+  return preset;
 }

@@ -67,14 +67,20 @@ export function createRigPreview(canvas, overlay) {
     });
     ctx.restore();
 
+    const onArtwork = (id) => !artwork || Object.hasOwn(artwork.pins, id);
     const visible = showPoints
-      ? Object.keys(points).filter((id) => mode === "rig" ? Object.hasOwn(ANCHORS, id) : id === "root" || points[id].controls.length)
+      ? Object.keys(points).filter((id) => {
+        if (mode === "rig") return Object.hasOwn(ANCHORS, id);
+        if (id.startsWith("pin-")) return true;
+        return onArtwork(id) && (id === "root" || points[id].controls.length);
+      })
       : [];
     if (visible.length) {
       ctx.strokeStyle = mode === "rig" ? "#97dffe9c" : "#adffc6a8";
       ctx.lineWidth = 2;
       ctx.beginPath();
       for (const [a, b] of LINES) {
+        if (!onArtwork(a) || !onArtwork(b)) continue;
         ctx.moveTo(...screen[a]);
         ctx.lineTo(...screen[b]);
       }
