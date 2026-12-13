@@ -7,7 +7,7 @@ import { getRigArtwork, getSleepArtwork } from "../engine/rig_pose_art.js";
 import { applyBackgroundColorTable, createBackgroundColorTable } from "../engine/background_palette.js";
 import { dragRigPose, evaluateManualRig, getRigPoints, inverseRigPoint, moveRestAnchor } from "../studio/rig-controls.js";
 import { CHARACTERS, FPS, MOTIONS, POSES, presetForCharacter } from "../studio/rig-library.js";
-import { createRigDocument, exportRigScene, readManualRigScene, readRigProject, sampleAtFrame, setKey } from "../studio/rig-project.js";
+import { createRigDocument, exportArtworkTracks, exportRigScene, insertMotion, MAX_FRAME, readArtworkTracks, readManualRigScene, readRigProject, sampleAtFrame, setKey } from "../studio/rig-project.js";
 import { fileURLToPath } from "node:url";
 import { DEG, clamp01, makeBoneLocalMat, matTransform, plateauC2, sampleSmoothTrack, smootherstep } from "../engine/math.js";
 import { getAccessoryMode, hasAccessory, isAccessoryActiveAt, listAccessories, registerAccessory } from "../engine/accessories/index.js";
@@ -96,7 +96,7 @@ test("scene and character JSON configs reference valid files on disk", () => {
     }
     for (const prop of scene.props ?? []) {
       assert.ok(prop.id, `Prop without id in ${scene.id}`);
-      assert.ok(["toycar", "image", "cushion", "tail_rope"].includes(prop.kind ?? "image"), `Unknown prop kind in ${scene.id}`);
+      assert.ok(["toycar", "image", "cushion", "tail_rope", "yoga_ball"].includes(prop.kind ?? "image"), `Unknown prop kind in ${scene.id}`);
       if ((prop.kind ?? "image") === "image") {
         assert.ok(prop.file && fs.existsSync(path.join(STUDIO_ROOT, prop.file)), `Missing prop image ${prop.file}`);
       }
@@ -1704,6 +1704,39 @@ test("manual rig keyframes hold endpoints and interpolate existing skeleton chan
   assert.equal(evaluateRig(3, scene, pathState, char).an_u, -22);
 });
 
+test("an illustrated rig pose stays bound to its artwork until the next artwork key", () => {
+  const config = readJson("characters/popo/character-full.json");
+  const asleep = presetForCharacter(POSES.find(({ id }) => id === "sleep"), config).keys[0];
+  const awake = presetForCharacter(MOTIONS.find(({ id }) => id === "get-up"), config).keys.find(({ frame }) => frame === 34);
+  const stand = { frame: 10, pose: normalizeRigPose(), expression: "torso_smile" };
+  assert.deepEqual(sampleAtFrame([asleep, stand], 8).pose, asleep.pose);
+  assert.deepEqual(sampleAtFrame([asleep, stand], 10).pose, stand.pose);
+  assert.deepEqual(sampleAtFrame([stand, awake], 33).pose, stand.pose);
+  assert.deepEqual(sampleAtFrame([asleep, awake], 33.9).pose, asleep.pose);
+  assert.deepEqual(sampleAtFrame([asleep, awake], awake.frame).pose, awake.pose);
+});
+
+test("inserting a motion makes room for its keys without losing existing ones", () => {
+  const config = readJson("characters/popo/character-full.json");
+  const motion = presetForCharacter(MOTIONS.find(({ id }) => id === "get-up"), config);
+  const standing = { frame: 0, pose: normalizeRigPose(), expression: "torso_smile" };
+  const other = { frame: 12, pose: normalizeRigPose({ head_deg: 17 }), expression: "torso_laugh" };
+  const end = { ...other, frame: 100 };
+  const doc = { ...createRigDocument(), frame: 8, keys: [standing, other, end] };
+  const previous = sampleAtFrame(doc.keys, 7);
+  assert.deepEqual(insertMotion(doc, motion), { start: 8, end: 86, shifted: 2 });
+  assert.deepEqual(doc.keys[0], standing);
+  assert.deepEqual(doc.keys[1], previous);
+  assert.deepEqual(doc.keys.slice(2, -2), motion.keys.map((key) => ({ ...key, frame: key.frame + 8 })));
+  assert.deepEqual(doc.keys.slice(-2), [{ ...other, frame: 91 }, { ...end, frame: 179 }]);
+  assert.equal(doc.duration, 199);
+
+  const exceedsLimit = { ...doc, duration: MAX_FRAME, keys: [standing, { ...end, frame: MAX_FRAME }] };
+  const snapshot = structuredClone(exceedsLimit);
+  assert.equal(insertMotion(exceedsLimit, motion), null);
+  assert.deepEqual(exceedsLimit, snapshot);
+});
+
 test("rig editor controls preserve their attachment and solve reachable drag targets", () => {
   const char = readJson("characters/popo/character-full.json");
   const pose = normalizeRigPose();
@@ -1734,11 +1767,11 @@ test("rig editor presets load for each character and export to the scene evaluat
     const char = readJson(character.path);
     const doc = createRigDocument();
     for (const item of POSES) {
-      const pose = item.keys[0].pose;
+      const pose = presetForCharacter(item, char).keys[0].pose;
       const points = getRigPoints(evaluateManualRig(pose, char), char);
       assert.ok(Object.values(points).every((point) => point.at.every(Number.isFinite)));
     }
-    for (const key of motion.keys) setKey(doc, key);
+    for (const key of presetForCharacter(motion, char).keys) setKey(doc, key);
     doc.offsets.sh_near_x = -0.42;
     doc.pins.push({ id: "pin-1", label: "Pipi", source: "head", x: 0.4, z: 4 });
     const project = readRigProject({ type: "puppet-studio-rig", version: 1, character: character.id, rigs: { [character.id]: doc } });
@@ -1749,11 +1782,68 @@ test("rig editor presets load for each character and export to the scene evaluat
     const evaluate = createMultiRigEvaluators(scene, { [character.path]: char });
     const asleep = evaluate(0)[0];
     assert.equal(asleep.exprKey, "torso_blink");
-    assert.equal(asleep.rig.hip_deg, 80);
+    assert.equal(asleep.rig.hip_deg, char.sleepArtwork.pose.hip_deg);
     assert.equal(asleep.rig.sh_near_x, -0.42);
-    assert.equal(evaluate(motion.duration / FPS)[0].rig.hip_deg, 0);
+    assert.equal(evaluate(motion.duration / FPS)[0].rig.wake_art, 1);
     assert.equal(sampleAtFrame(doc.keys, 0).expression, "torso_blink");
     assert.equal(scene.frameCount, doc.duration + 1);
+  }
+});
+
+test("every wake-up preset leads with the ear, lifts from planted hands, blinks and stays awake", () => {
+  const preset = MOTIONS.find(({ id }) => id === "get-up");
+  for (const character of CHARACTERS) {
+    const config = readJson(character.path);
+    const material = config.wakeArtwork;
+    const sprite = config.sprites[material.sprite];
+    assert.ok(fs.existsSync(path.join(STUDIO_ROOT, path.dirname(character.path), sprite.file)), character.id);
+    assert.ok(material.blinkSprite || material.eyelids.length === 2, character.id);
+    const { keys } = presetForCharacter(preset, config);
+    const rigAt = (frame) => evaluateManualRig(sampleAtFrame(keys, frame).pose, config);
+    const artAt = (frame) => getRigArtwork(rigAt(frame), config);
+    const pin = (frame, name) => {
+      const art = artAt(frame);
+      return art.project(...art.pins[name]);
+    };
+    const delta = (a, b, name) => pin(a, name).map((value, i) => value - pin(b, name)[i]);
+    assert.equal(artAt(32).sprite, config.sleepArtwork.sprite);
+    assert.ok(rigAt(32).ear_deg > rigAt(28).ear_deg);
+    assert.equal(artAt(34).sprite, material.sprite);
+    // Naoki lowers the hand his cheek was resting on before pushing up.
+    const handoffLimit = character.id === "naoki" ? 0.23 : 0.11;
+    assert.ok(Math.hypot(...delta(34, 33, "handNear")) < handoffLimit, character.id);
+    for (const name of ["handNear", "handFar", "footNear"]) {
+      assert.ok(Math.hypot(...delta(42, 34, name)) < 0.025, character.id);
+    }
+    assert.ok(delta(42, 34, "head")[1] > 0.34, character.id);
+    assert.ok(delta(42, 34, "chest")[1] > 0.14, character.id);
+    assert.ok(delta(42, preset.duration, "head")[1] > 0.03, character.id);
+    assert.equal(artAt(64).blink, 1);
+    assert.equal(artAt(67).blink, 0);
+    assert.equal(artAt(preset.duration).sprite, material.sprite);
+
+    if (material.lift) {
+      const width = material.widthWorld;
+      const height = width * sprite.region[3] / sprite.region[2];
+      for (const [frame, first, second] of [[34, "head", "ear"], [72, "head", "neck"], [72, "bodyTurn", "root"]]) {
+        const [u1, v1] = material.pins[first];
+        const [u2, v2] = material.pins[second];
+        const sourceLength = Math.hypot((u1 - u2) * width, (v1 - v2) * height);
+        const [x1, z1] = pin(frame, first);
+        const [x2, z2] = pin(frame, second);
+        const ratio = Math.hypot(x1 - x2, z1 - z2) / sourceLength;
+        assert.ok(ratio >= 0.88 && ratio <= 1.15, `${character.id} F${frame} ${first} → ${second}`);
+      }
+      const start = artAt(34);
+      for (let u = 0.1; u < 0.99; u += 0.05) {
+        for (let v = 0.1; v < 0.99; v += 0.05) {
+          const [x, z] = start.project(u, v);
+          const [ax, az] = start.project(u + 0.01, v);
+          const [bx, bz] = start.project(u, v + 0.01);
+          assert.ok((ax - x) * (bz - z) - (az - z) * (bx - x) < 0, `${character.id} mesh folded`);
+        }
+      }
+    }
   }
 });
 
@@ -1973,4 +2063,51 @@ test("yoga ball engine scene: 10 cuts, pose actors grounded in frame", () => {
     assert.ok(frame.length >= 1, `beat ${i} has actors`);
     for (const a of frame) assert.ok(a.poseState && Number.isFinite(a.poseState.dy));
   }
+});
+
+test("Yoga Ball art rigs move their joints and round-trip an edited actor in its original cut", () => {
+  const source = readJson("scenes/yoga_ball_recreate_engine.json");
+  const scene = readJson("scenes/yoga_ball_rigged.json");
+  assert.deepEqual(scene.cuts, source.cuts);
+  assert.equal(scene.frameCount, source.frameCount);
+  const cast = Object.fromEntries(scene.actors.map(({ character }) => [character, readJson(character)]));
+  const tracks = readArtworkTracks(scene);
+  assert.equal(tracks.length, 16);
+  assert.deepEqual(exportArtworkTracks(scene, tracks), scene);
+  const evaluate = createMultiRigEvaluators(scene, cast);
+  for (const def of scene.actors) {
+    const sampled = (time) => evaluate(time).find(({ id }) => id === def.id);
+    assert.equal(sampled(def.end), undefined);
+    const first = sampled(def.start);
+    assert.ok(first.rig.manualPose);
+    assert.ok(!first.poseState);
+    const baseline = getRigArtwork(first.rig, first.charConfig);
+    assert.equal(baseline.sprite, def.artwork.sprite);
+    const [x, z] = baseline.project(...baseline.pins.head);
+    const moves = def.choreography.rigKeyframes.slice(1).some(({ t }) => {
+      const { rig, charConfig } = sampled(t);
+      const art = getRigArtwork(rig, charConfig);
+      const [nextX, nextZ] = art.project(...art.pins.head);
+      return Math.hypot(nextX - x, nextZ - z) > 0.02;
+    });
+    assert.ok(moves, def.id);
+  }
+
+  const track = tracks.find(({ actor }) => actor.id === "poncat_1_44_1");
+  const { actor, start, doc } = track;
+  const config = { ...cast[actor.character], manualArtwork: actor.artwork };
+  const { pose } = sampleAtFrame(doc.keys, 12);
+  const initial = getRigPoints(evaluateManualRig(pose, config), config).head.at;
+  const target = getRigPoints(evaluateManualRig({ ...pose, head_deg: pose.head_deg + 8 }, config), config).head.at;
+  const edited = dragRigPose(pose, config, [], "head", target);
+  assert.ok(edited.head_deg > pose.head_deg + 2);
+  setKey(doc, { frame: 12, pose: edited, expression: "torso_smile" });
+  const exported = exportArtworkTracks(scene, tracks);
+  const changed = exported.actors.filter((item, index) => item !== scene.actors[index]);
+  assert.equal(changed.length, 1);
+  const sceneKey = changed[0].choreography.rigKeyframes.find(({ t }) => Math.abs(t - start - 12 / FPS) < 1e-8);
+  assert.equal(sceneKey.pose.head_deg, edited.head_deg);
+  const sample = createMultiRigEvaluators(exported, cast)(sceneKey.t).find(({ id }) => id === actor.id);
+  const head = getRigPoints(sample.rig, sample.charConfig).head.at;
+  assert.ok(Math.hypot(head[0] - initial[0], head[1] - initial[1]) > 0.02);
 });

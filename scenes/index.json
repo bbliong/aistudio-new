@@ -107,6 +107,20 @@
       "fps": 30
     },
     {
+      "id": "yoga_ball_rigged",
+      "title": "Yoga Ball · Rig karakter",
+      "path": "scenes/yoga_ball_rigged.json",
+      "durationSec": 20,
+      "fps": 30
+    },
+    {
+      "id": "yoga_ball_story_v2",
+      "title": "Yoga Ball — Cerita Sinyal Berhenti (Gerak Kontinu)",
+      "path": "scenes/yoga_ball_story_v2.json",
+      "durationSec": 36,
+      "fps": 30
+    },
+    {
       "id": "yoga_ball_story",
       "title": "Yoga Ball — Cerita Sinyal Berhenti (Storyboard)",
       "path": "scenes/yoga_ball_story.json",

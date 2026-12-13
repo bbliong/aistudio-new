@@ -21,6 +21,7 @@ export function createPropEvaluator(sceneConfig) {
       layer: cfg.layer ?? "behind",
       x: cfg.x ?? 960,
       y: cfg.y ?? 880,
+      groundY: cfg.groundY,
       scale: cfg.scale ?? 1.0,
       scaleX: cfg.scaleX ?? 1.0,
       scaleY: cfg.scaleY ?? 1.0,
@@ -133,12 +134,14 @@ export function drawPropShadow(ctx, state, PPU) {
   if (!state.visible || state.shadowOpacity === 0) return;
   const w = (state.sizeWorld?.w ?? 0.9) * PPU * state.scale;
   if (w < 2) return;
+  const groundY = state.groundY ?? state.y;
+  const lift = Math.max(0, groundY - state.y);
   const h = w * 0.16;
   ctx.save();
-  ctx.translate(state.x, state.y - 0.01 * w);
+  ctx.translate(state.x, groundY - 0.01 * w);
   ctx.scale(w * 0.5, h * 0.5);
   const grad = ctx.createRadialGradient(0, 0, 0.1, 0, 0, 1.0);
-  grad.addColorStop(0, `rgba(61, 36, 28, ${0.26 * state.opacity * (state.shadowOpacity ?? 1)})`);
+  grad.addColorStop(0, `rgba(61, 36, 28, ${0.26 * state.opacity * (state.shadowOpacity ?? 1) / (1 + lift / 120)})`);
   grad.addColorStop(1, "rgba(61, 36, 28, 0)");
   ctx.fillStyle = grad;
   ctx.beginPath();
@@ -368,6 +371,61 @@ export function drawTailRopeSprite(ctx, state, PPU) {
   ctx.restore();
 }
 
+function drawYogaBall(ctx, state, PPU) {
+  const r = (state.sizeWorld?.w ?? 1.15) * PPU * state.scale * 0.5;
+  ctx.save();
+  ctx.translate(state.x, state.y);
+  ctx.scale(state.scaleX, state.scaleY);
+  ctx.translate(0, -r);
+  ctx.globalAlpha *= state.opacity;
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, 2 * Math.PI);
+  ctx.fillStyle = state.color ?? "#8ccea7";
+  ctx.fill();
+  ctx.strokeStyle = "#639d82";
+  ctx.lineWidth = Math.max(2, r * 0.025);
+  ctx.stroke();
+  ctx.save();
+  ctx.clip();
+  ctx.rotate((state.rot ?? 0) * DEG);
+  ctx.strokeStyle = "#6fb593";
+  ctx.lineWidth = r * 0.022;
+  for (const y of [-0.27, -0.12, 0.03]) {
+    ctx.beginPath();
+    ctx.moveTo(-1.03 * r, y * r);
+    ctx.quadraticCurveTo(0, (y + 0.37) * r, 1.03 * r, y * r);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#cee9bf";
+  ctx.beginPath();
+  ctx.ellipse(-0.3 * r, -0.51 * r, 0.41 * r, 0.105 * r, -0.40, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  ctx.restore();
+}
+
+
+/** Bluey-style yoga ball prop (kind: "yoga_ball"), anchored at ground contact. */
+export function drawYogaBallSprite(ctx, state, PPU) {
+  const px = (state.sizeWorld?.w ?? 1.5) * PPU * (state.scale ?? 1.0);
+  if (px < 2) return;
+  ctx.save();
+  ctx.globalAlpha = state.opacity ?? 1.0;
+  ctx.translate(state.x, state.y);
+  ctx.scale((state.flip ?? 1.0) * px * (state.scaleX ?? 1.0), px * (state.scaleY ?? 1.0));
+  ctx.beginPath(); ctx.arc(0, -0.5, 0.5, 0, Math.PI * 2);
+  ctx.fillStyle = state.color || "#7fd8c8"; ctx.fill();
+  ctx.lineWidth = 0.018; ctx.strokeStyle = "#7a4a3a"; ctx.stroke();
+  ctx.save(); ctx.clip();
+  ctx.fillStyle = "rgba(122,74,58,0.16)"; ctx.fillRect(-0.5, -0.22, 1, 0.22);
+  ctx.strokeStyle = state.trim || "#4aa89a"; ctx.lineWidth = 0.035;
+  for (const yy of [-0.78, -0.5, -0.22]) { ctx.beginPath(); ctx.moveTo(-0.5, yy); ctx.quadraticCurveTo(0, yy + 0.12, 0.5, yy); ctx.stroke(); }
+  ctx.restore();
+  ctx.beginPath(); ctx.ellipse(-0.18, -0.78, 0.16, 0.09, -0.5, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.fill();
+  ctx.restore();
+}
+
 export function drawProp(ctx, state, PPU, image) {
   if (!state.visible) return;
   if (state.kind === "toycar") {
@@ -378,8 +436,16 @@ export function drawProp(ctx, state, PPU, image) {
     drawCushionSprite(ctx, state, PPU);
     return;
   }
+  if (state.kind === "yoga_ball") {
+    drawYogaBallSprite(ctx, state, PPU);
+    return;
+  }
   if (state.kind === "tail_rope") {
     drawTailRopeSprite(ctx, state, PPU);
+    return;
+  }
+  if (state.kind === "yoga_ball") {
+    drawYogaBall(ctx, state, PPU);
     return;
   }
   if (!image) return;
