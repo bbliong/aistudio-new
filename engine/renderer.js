@@ -26,7 +26,7 @@ import { evaluateRig, getExpressionAtTime, showMotionArcsAtTime } from "./rig.js
 export class PuppetStageRenderer {
   constructor(canvas, baseUrl = "..", { preview = false } = {}) {
     this.canvas = canvas;
-    this.ctx = canvas.getContext("2d", { alpha: false });
+    this.ctx = canvas.getContext("2d", { alpha: true });
     this.baseUrl = baseUrl.replace(/\/+$/, "");
     this.preview = preview;
     this.renderScale = 1;
@@ -239,7 +239,7 @@ export class PuppetStageRenderer {
     const ps = a.pathState, pose = a.poseState;
     const layers = pose.layers?.length ? pose.layers : [{ pose: pose.pose, alpha: 1, flip: pose.flip }];
     ctx.save();
-    ctx.fillStyle = "rgba(120,60,40,0.28)";
+    ctx.fillStyle = `rgba(120,60,40,${(this.sceneConfig.compositing?.bodyShadowAlpha ?? 0.38) * 0.74})`;
     ctx.beginPath();
     ctx.ellipse(ps.x, ps.y + 6, pose.height * ps.scale * 0.3, 16 * ps.scale, 0, 0, Math.PI * 2);
     ctx.fill();

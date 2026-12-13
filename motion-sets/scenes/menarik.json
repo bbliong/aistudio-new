@@ -1,0 +1,166 @@
+{
+  "id": "motion_menarik",
+  "title": "Motion Menarik lean mundur bergetar",
+  "mode": "multi_rig",
+  "character": "characters/belang/character-full.json",
+  "background": "motion-sets/transparent.png",
+  "width": 800,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 66,
+  "qaFrames": [
+    1,
+    33,
+    66
+  ],
+  "rendering": {
+    "meshSkinning": true,
+    "supersample": 1,
+    "contrast": 1.0,
+    "saturation": 1.0,
+    "brightness": 1.0,
+    "sepia": 0.0,
+    "edgeSoftnessPx": 0.0
+  },
+  "compositing": {
+    "celMultiplyShadow": false,
+    "bodyShadowAlpha": 0,
+    "footShadowAlpha": 0,
+    "topLightAlpha": 0,
+    "floorBounceAlpha": 0,
+    "midHazeAlpha": 0,
+    "midBlurPx": 0,
+    "sceneGlowAlpha": 0
+  },
+  "cuts": [
+    {
+      "id": "main",
+      "label": "Motion Menarik lean mundur bergetar",
+      "start": 0,
+      "end": 2.2,
+      "background": "motion-sets/transparent.png",
+      "camera": {
+        "keyframes": [
+          {
+            "t": 0,
+            "zoom": 1,
+            "focusX": 400.0,
+            "focusY": 360.0
+          },
+          {
+            "t": 2.2,
+            "zoom": 1,
+            "focusX": 400.0,
+            "focusY": 360.0
+          }
+        ]
+      },
+      "occlusionMasks": []
+    }
+  ],
+  "actors": [
+    {
+      "id": "belang",
+      "label": "Belang",
+      "character": "characters/belang/character-full.json",
+      "depth": "front",
+      "accessory": null,
+      "start": 0,
+      "end": 2.2,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 470,
+            "y": 650,
+            "scale": 1.9,
+            "view": "right"
+          },
+          {
+            "t": 0.6,
+            "x": 430,
+            "y": 664,
+            "scale": 1.9,
+            "view": "right"
+          },
+          {
+            "t": 0.85,
+            "x": 438,
+            "y": 660,
+            "scale": 1.9,
+            "view": "right"
+          },
+          {
+            "t": 1.1,
+            "x": 425,
+            "y": 664,
+            "scale": 1.9,
+            "view": "right"
+          },
+          {
+            "t": 1.5,
+            "x": 400,
+            "y": 660,
+            "scale": 1.9,
+            "view": "right"
+          },
+          {
+            "t": 2.2,
+            "x": 360,
+            "y": 666,
+            "scale": 1.9,
+            "view": "right"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.9,
+        "reaches": [
+          [
+            0.1,
+            0.3,
+            1.95,
+            2.15
+          ]
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_worried"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.05,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "dir",
+            "dx": 0.5,
+            "dy": -0.05
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "focused"
+          }
+        ],
+        "triggers": [
+          {
+            "t": 0.5,
+            "type": "lean_in",
+            "amp": 0.7
+          }
+        ]
+      }
+    }
+  ],
+  "props": [],
+  "transcript": []
+}

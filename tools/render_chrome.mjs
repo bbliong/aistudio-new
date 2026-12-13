@@ -147,7 +147,7 @@ async function main() {
       clearTimeout(timer);
     }
     server.close();
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); } catch { /* Chrome child may still flush profile; frames already written */ }
   }
 }
 

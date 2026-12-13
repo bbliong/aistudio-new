@@ -148,6 +148,7 @@ export function drawGroundShadow(
 ) {
   const { PPU, wx, wz } = projectors;
   const isReplaceProp = accessoryMode === "replace";
+  if (comp && (comp.bodyShadowAlpha ?? 1) <= 0 && (comp.footShadowAlpha ?? 1) <= 0) return;
   const shScale = 1.0 / (1.0 + 0.60 * Math.max(0, R.shadowHeight || 0));
 
   sceneCtx.save();
