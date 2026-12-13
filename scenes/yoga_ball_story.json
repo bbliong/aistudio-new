@@ -52,8 +52,8 @@
         "endZoom": 1.12,
         "startFocusX": 700,
         "endFocusX": 700,
-        "startFocusY": 560,
-        "endFocusY": 550
+        "startFocusY": 640,
+        "endFocusY": 630
       }
     },
     {
@@ -65,10 +65,10 @@
       "camera": {
         "startZoom": 1.15,
         "endZoom": 1.35,
-        "startFocusX": 1000,
-        "endFocusX": 1000,
-        "startFocusY": 600,
-        "endFocusY": 590
+        "startFocusX": 1100,
+        "endFocusX": 1100,
+        "startFocusY": 640,
+        "endFocusY": 630
       },
       "occlusionMasks": [
         [
@@ -100,10 +100,10 @@
       "camera": {
         "startZoom": 1.6,
         "endZoom": 2.0,
-        "startFocusX": 900,
-        "endFocusX": 900,
-        "startFocusY": 620,
-        "endFocusY": 610
+        "startFocusX": 650,
+        "endFocusX": 650,
+        "startFocusY": 640,
+        "endFocusY": 630
       },
       "occlusionMasks": [
         [
@@ -135,10 +135,10 @@
       "camera": {
         "startZoom": 1.1,
         "endZoom": 1.3,
-        "startFocusX": 960,
-        "endFocusX": 960,
-        "startFocusY": 560,
-        "endFocusY": 550
+        "startFocusX": 1150,
+        "endFocusX": 1150,
+        "startFocusY": 640,
+        "endFocusY": 630
       }
     },
     {
@@ -167,8 +167,8 @@
         "endZoom": 1.15,
         "startFocusX": 960,
         "endFocusX": 960,
-        "startFocusY": 560,
-        "endFocusY": 550
+        "startFocusY": 640,
+        "endFocusY": 630
       }
     },
     {
@@ -180,10 +180,10 @@
       "camera": {
         "startZoom": 1.4,
         "endZoom": 1.9,
-        "startFocusX": 960,
-        "endFocusX": 960,
-        "startFocusY": 600,
-        "endFocusY": 590
+        "startFocusX": 900,
+        "endFocusX": 900,
+        "startFocusY": 640,
+        "endFocusY": 630
       }
     },
     {
@@ -193,12 +193,12 @@
       "end": 32.0,
       "background": "backgrounds/yoga_4-42.jpg",
       "camera": {
-        "startZoom": 1.7,
-        "endZoom": 2.3,
-        "startFocusX": 900,
-        "endFocusX": 900,
-        "startFocusY": 620,
-        "endFocusY": 610
+        "startZoom": 1.3,
+        "endZoom": 1.7,
+        "startFocusX": 1368,
+        "endFocusX": 1368,
+        "startFocusY": 640,
+        "endFocusY": 630
       }
     },
     {
@@ -210,10 +210,10 @@
       "camera": {
         "startZoom": 2.0,
         "endZoom": 2.6,
-        "startFocusX": 960,
-        "endFocusX": 960,
-        "startFocusY": 600,
-        "endFocusY": 590
+        "startFocusX": 747,
+        "endFocusX": 747,
+        "startFocusY": 640,
+        "endFocusY": 630
       },
       "occlusionMasks": [
         [
@@ -245,10 +245,10 @@
       "camera": {
         "startZoom": 1.05,
         "endZoom": 1.25,
-        "startFocusX": 960,
-        "endFocusX": 960,
-        "startFocusY": 560,
-        "endFocusY": 550
+        "startFocusX": 1160,
+        "endFocusX": 1160,
+        "startFocusY": 640,
+        "endFocusY": 630
       }
     }
   ],
@@ -1479,7 +1479,7 @@
       "voiceStyle": "ceria",
       "start": 24.6,
       "end": 27.2,
-      "text": "Ups! Popo, kamu oke?"
+      "text": "Ups! Bobol, kamu oke?"
     },
     {
       "id": "line_8",
