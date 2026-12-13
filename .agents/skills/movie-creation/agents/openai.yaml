@@ -1,0 +1,4 @@
+interface:
+  display_name: "Movie Creation"
+  short_description: "Storyboard, sinematografi, animasi, dan QA film"
+  default_prompt: "Pakai $movie-creation untuk merancang storyboard, menyusun staging dan gerak karakter, lalu memeriksa hasil render."

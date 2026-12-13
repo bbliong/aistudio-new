@@ -35,6 +35,31 @@ function drawTriangle(ctx, img, src, dst) {
   ctx.restore();
 }
 
+export function drawMeshGrid(ctx, img, cellsX, cellsY, sample) {
+  const imageWidth = img.naturalWidth || img.width;
+  const imageHeight = img.naturalHeight || img.height;
+  const vertices = [];
+  for (let y = 0; y <= cellsY; y++) {
+    for (let x = 0; x <= cellsX; x++) {
+      const u = x / cellsX;
+      const v = y / cellsY;
+      vertices.push({ src: [u * imageWidth, v * imageHeight], dst: sample(u, v) });
+    }
+  }
+  const triangle = (a, b, c) => drawTriangle(ctx, img, [a.src, b.src, c.src], [a.dst, b.dst, c.dst]);
+  for (let y = 0; y < cellsY; y++) {
+    for (let x = 0; x < cellsX; x++) {
+      const i = y * (cellsX + 1) + x;
+      const a = vertices[i];
+      const b = vertices[i + 1];
+      const c = vertices[i + cellsX + 2];
+      const d = vertices[i + cellsX + 1];
+      triangle(a, b, c);
+      triangle(a, c, d);
+    }
+  }
+}
+
 function drawMesh(ctx, img, count, horizontal, flip, sample, uMin = 0) {
   const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
   const rows = [];

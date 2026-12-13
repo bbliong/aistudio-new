@@ -1,0 +1,206 @@
+{
+  "id": "rig_popo_tidur",
+  "title": "Popo Tidur di Sofa · Demo Rig",
+  "mode": "multi_rig",
+  "character": "characters/popo/character-full.json",
+  "background": "backgrounds/naoki_sofa_bluey.png",
+  "backgroundPalette": "backgrounds/palettes/living-room.json",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frameCount": 216,
+  "qaFrames": [
+    1,
+    34,
+    54,
+    55,
+    82,
+    91,
+    144,
+    163,
+    216
+  ],
+  "rendering": {
+    "meshSkinning": true,
+    "contrast": 0.95,
+    "saturation": 0.96,
+    "brightness": 1.02
+  },
+  "compositing": {
+    "celMultiplyShadow": true,
+    "bodyShadowAlpha": 0.3,
+    "footShadowAlpha": 0.18,
+    "topLightAlpha": 0.1,
+    "floorBounceAlpha": 0.06
+  },
+  "cuts": [
+    {
+      "id": "ruang_tamu",
+      "label": "Shot lebar · Popo tidur di sofa",
+      "start": 0,
+      "end": 1.8,
+      "background": "backgrounds/naoki_sofa_bluey.png",
+      "camera": {
+        "zoom": 1.12,
+        "focusX": 1058,
+        "focusY": 575
+      }
+    },
+    {
+      "id": "popo_jarak_dekat",
+      "label": "Shot dekat · Napas, telinga, dan telapak",
+      "start": 1.8,
+      "end": 7.2,
+      "background": "backgrounds/naoki_sofa_bluey.png",
+      "camera": {
+        "zoom": 2.84,
+        "focusX": 1315,
+        "focusY": 652
+      }
+    }
+  ],
+  "actors": [
+    {
+      "id": "popo",
+      "character": "characters/popo/character-full.json",
+      "depth": "front",
+      "path": {
+        "mode": "static",
+        "x": 1317,
+        "y": 746,
+        "scale": 0.56,
+        "view": "right"
+      },
+      "choreography": {
+        "preset": "manual",
+        "rigPose": {
+          "hip_deg": 74,
+          "hip_x": -0.56,
+          "hip_z": 0.1,
+          "spine_deg": 6,
+          "chest_deg": 8,
+          "head_deg": -80,
+          "an_u": -145,
+          "an_f": 56,
+          "an_h": 4,
+          "af_u": 18,
+          "af_f": -45,
+          "af_h": 16,
+          "ln_t": -38,
+          "ln_s": 52,
+          "ln_f": -19,
+          "lf_t": -25,
+          "lf_s": 45,
+          "lf_f": -12,
+          "t1_deg": -102,
+          "t2_deg": -6,
+          "sleep_art": 1
+        },
+        "rigKeyframes": [
+          {
+            "t": 0,
+            "pose": {
+              "sleep_breath": 0.018
+            }
+          },
+          {
+            "t": 1.1,
+            "pose": {
+              "sleep_breath": 0.124
+            }
+          },
+          {
+            "t": 2.16,
+            "pose": {
+              "sleep_breath": 0.018
+            }
+          },
+          {
+            "t": 2.53,
+            "pose": {
+              "sleep_breath": 0.042
+            }
+          },
+          {
+            "t": 2.61,
+            "pose": {
+              "sleep_breath": 0.054,
+              "ear_deg": -3
+            }
+          },
+          {
+            "t": 2.7,
+            "pose": {
+              "sleep_breath": 0.063,
+              "ear_deg": 12
+            }
+          },
+          {
+            "t": 2.8,
+            "pose": {
+              "sleep_breath": 0.081,
+              "ear_deg": -4,
+              "head_deg": -81.2
+            }
+          },
+          {
+            "t": 3.0,
+            "pose": {
+              "sleep_breath": 0.112
+            }
+          },
+          {
+            "t": 3.33,
+            "pose": {
+              "sleep_breath": 0.142
+            }
+          },
+          {
+            "t": 4.37,
+            "pose": {
+              "sleep_breath": 0.028
+            }
+          },
+          {
+            "t": 4.75,
+            "pose": {
+              "sleep_breath": 0.02,
+              "an_f": 58.5,
+              "an_h": -3,
+              "head_deg": -80.9
+            }
+          },
+          {
+            "t": 5.42,
+            "pose": {
+              "sleep_breath": 0.061,
+              "an_f": 57,
+              "an_h": 1,
+              "head_deg": -80.5
+            }
+          },
+          {
+            "t": 5.88,
+            "pose": {
+              "sleep_breath": 0.115,
+              "an_f": 57,
+              "an_h": 2
+            }
+          },
+          {
+            "t": 7.2,
+            "pose": {
+              "sleep_breath": 0.018
+            }
+          }
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_blink"
+        ]
+      ]
+    }
+  ]
+}

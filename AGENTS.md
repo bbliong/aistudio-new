@@ -15,7 +15,7 @@ Read this file **before** creating or modifying any scene, character, accessory,
 
 2. **Scenes Must Be Declarative JSON (`scenes/*.json`)**
    - Put choreography, timing, camera, lighting, occlusion masks, and cast placement in `scenes/<name>.json` — **NEVER** hardcode shot choreography or frame numbers inside `engine/renderer.js`.
-   - Use default single-rig mode for 1-character shots (`shot01`–`shot03`), and `"mode": "multi_rig"` for scenes with 2+ characters, doorway depth layers, or ensemble comedy beats (`shot04+`).
+   - Use default single-rig mode for simple 1-character shots (`shot01`–`shot03`). Use `"mode": "multi_rig"` for scenes that need manual actor tracks across cuts, doorway depth layers, or an ensemble cast. A multi-cut scene can have a single actor, as in `popo_tidur_petir`.
    - Use `"interpolation": "smooth"` on keyframe paths to keep momentum through waypoints without overshooting during pauses.
 
 3. **Character-to-Background Visual Integration Rules (No "Pasted-On" Look)**
@@ -153,7 +153,9 @@ Keep every JS file **small, single-responsibility, and acyclic**. Pure math/eval
 
 ---
 
-## 4. Transcript-to-Storyboard & Scene Authoring Rules (MANDATORY)
+## 4. Storyboard & Scene Authoring Rules (MANDATORY)
+
+### Dialogue-driven scenes
 
 Whenever the user provides a dialogue **transcript** (with or without an existing storyboard brief) and asks an AI agent to generate or update a storyline and `scenes/<project>_shotXX.json`, follow this exact pipeline so the animation, timing, acting, and camera match the storyboard:
 
@@ -197,6 +199,14 @@ Whenever the user provides a dialogue **transcript** (with or without an existin
 
 5. **Storyboard-Matched `qaFrames` & Verification**:
    - Set `qaFrames` to cover at least one representative frame per cut plus peak emotion, turnaround, prop-contact, and dialogue moments, then inspect via Contact Sheet.
+
+### Scenes driven by physical acting and sound
+
+1. Map the initial state, cue, visible reaction, and final pose in the storyboard. Give every camera cut a purpose. Use the established character pack and background palette, and identify which parts of the character support its weight.
+2. Keep cuts, actor keyframes, lighting cues, and soundtrack timing on the same scene clock. Check the actor on both sides of each cut. When changing illustrated pose artwork, align contact points across the change and check that the moving parts can be edited in the rig.
+3. Test the scene in the interactive player with sound, inspect the key frames in a contact sheet, and verify the audio track in the delivered video when the scene includes sound. For manual single-actor scenes, verify the timeline opens via **Impor proyek** in Editor Rig.
+
+Use the [Movie Creation guide for Puppet Studio](.agents/skills/movie-creation/references/puppet-studio.md#contoh-produksi-popo-terbangun-karena-petir) and the [Popo storyboard](storyboards/popo_tidur_petir.md) for a complete example.
 
 ---
 

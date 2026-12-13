@@ -30,6 +30,20 @@
       "fps": 30
     },
     {
+      "id": "popo_tidur_petir",
+      "title": "Popo Terbangun karena Petir",
+      "path": "scenes/popo_tidur_petir.json",
+      "durationSec": 8,
+      "fps": 30
+    },
+    {
+      "id": "rig_popo_tidur",
+      "title": "Popo Tidur di Sofa · Demo Rig",
+      "path": "scenes/rig_popo_tidur.json",
+      "durationSec": 7.2,
+      "fps": 30
+    },
+    {
       "id": "shot01_wave_jump",
       "title": "Shot 01 — Sapaan & Lompat Ceria (Standar POC v4)",
       "path": "scenes/shot01_wave_jump.json",

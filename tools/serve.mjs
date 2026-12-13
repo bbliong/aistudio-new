@@ -15,6 +15,7 @@ const MIME_TYPES = {
   ".jpeg": "image/jpeg",
   ".css": "text/css; charset=utf-8",
   ".mp4": "video/mp4",
+  ".m4a": "audio/mp4",
   ".webm": "video/webm",
 };
 
@@ -30,7 +31,8 @@ function parsePort() {
 const port = parsePort();
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
-  const rel = urlPath === "/" ? "studio/index.html" : urlPath.replace(/^\/+/, "");
+  const isStudioEntry = urlPath === "/" || urlPath === "/demo-popo" || urlPath === "/demo-popo/";
+  const rel = isStudioEntry ? "studio/index.html" : urlPath.replace(/^\/+/, "");
   let filePath = path.resolve(STUDIO_ROOT, rel);
   if (!filePath.startsWith(STUDIO_ROOT)) {
     res.writeHead(403);
@@ -53,7 +55,7 @@ const server = http.createServer((req, res) => {
     const headers = {
       "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
       "Accept-Ranges": "bytes",
-      "Cache-Control": "no-cache",
+      "Cache-Control": ext === ".html" ? "no-cache" : ([".png", ".jpg", ".jpeg", ".mp4", ".webm"].includes(ext) ? "public, max-age=86400" : "public, max-age=300"),
     };
 
     const range = req.headers.range;

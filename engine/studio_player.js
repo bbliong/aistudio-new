@@ -46,6 +46,7 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
   const stageWrap = document.getElementById("stage-wrap");
   const sceneSelect = document.getElementById("scene-select");
   const btnPlay = document.getElementById("btn-play");
+  const btnSceneAudio = document.getElementById("btn-scene-audio");
   const btnPrev = document.getElementById("btn-prev");
   const btnNext = document.getElementById("btn-next");
   const btnCs = document.getElementById("btn-cs");
@@ -61,6 +62,8 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
   const csDownload = document.getElementById("cs-download");
   const csClose = document.getElementById("cs-close");
   const errorBanner = document.getElementById("error-banner");
+  const loadingOverlay = document.getElementById("loading-overlay");
+  const loadingText = document.getElementById("loading-text");
 
   // Optional Transcript & TTS UI elements (present in root index.html)
   const btnTranscript = document.getElementById("btn-transcript");
@@ -87,6 +90,8 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
   let curFrame = 1;
   let fracFrame = 1;
   let lastTs = performance.now();
+  let sceneAudio = null;
+  let sceneAudioEnabled = false;
 
   const tts = createTtsController({
     onStateChange: () => {
@@ -94,6 +99,18 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
       syncAudioButton();
     },
   });
+
+
+  function setLoading(isLoading, message = "Memuat adegan dan aset karakter…") {
+    if (loadingOverlay) loadingOverlay.classList.toggle("visible", isLoading);
+    if (loadingText) loadingText.textContent = message;
+    if (btnPlay) {
+      btnPlay.disabled = isLoading;
+      btnPlay.textContent = isLoading ? "Memuat…" : (playing ? "Pause" : "Play");
+    }
+    if (sceneSelect) sceneSelect.disabled = isLoading;
+    document.body.dataset.loading = isLoading ? "1" : "0";
+  }
 
   function setTtsStatus(message, isError = false) {
     if (!ttsStatus) return;
@@ -112,6 +129,26 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
     const enabled = tts.isAudioEnabled();
     btnAudio.textContent = enabled ? "Suara: Aktif" : "Suara: Mati";
     btnAudio.classList.toggle("active", enabled);
+  }
+
+  function syncSceneAudioButton() {
+    if (!btnSceneAudio) return;
+    btnSceneAudio.hidden = !sceneAudio;
+    btnSceneAudio.textContent = sceneAudioEnabled ? "Matikan suara adegan" : "Putar dengan suara";
+    btnSceneAudio.setAttribute("aria-pressed", String(sceneAudioEnabled));
+  }
+
+  async function playSceneAudio(t) {
+    if (!sceneAudioEnabled || !sceneAudio) return;
+    const audio = sceneAudio;
+    audio.currentTime = t;
+    try {
+      await audio.play();
+    } catch {
+      if (audio !== sceneAudio || !playing) return;
+      sceneAudioEnabled = false;
+      syncSceneAudioButton();
+    }
   }
 
   function setDrawerOpen(open) {
@@ -320,11 +357,20 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
     curFrame = Math.max(1, Math.min(curMeta.frameCount, Math.round(fInt)));
     fracFrame = curFrame;
     const t = (curFrame - 1) / curMeta.fps;
+    if (sceneAudio) {
+      if (!playing) sceneAudio.pause();
+      sceneAudio.currentTime = t;
+    }
     studio.renderFrame(t);
     updateHud(curFrame, t);
   }
 
   async function activateScene(scenePath) {
+    setLoading(true);
+    sceneAudio?.pause();
+    sceneAudio = null;
+    sceneAudioEnabled = false;
+    syncSceneAudioButton();
     try {
       if (errorBanner) {
         errorBanner.classList.remove("visible");
@@ -334,6 +380,12 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
       tts.resetPass();
       setTtsStatus("");
       curMeta = await studio.loadScene(scenePath);
+      if (btnSceneAudio && curMeta.audio) {
+        sceneAudio = new Audio(`${cleanBase}/${curMeta.audio}`);
+        sceneAudio.loop = true;
+        sceneAudio.preload = "auto";
+        syncSceneAudioButton();
+      }
       curLines = getSceneTranscript(curMeta);
       renderTranscriptDrawer();
       if (stageWrap && curMeta.width && curMeta.height) {
@@ -343,7 +395,9 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
       curFrame = 1;
       showFrame(1);
       lastTs = performance.now();
+      setLoading(false);
     } catch (err) {
+      setLoading(false, "Gagal memuat adegan.");
       if (errorBanner) {
         errorBanner.textContent = err instanceof Error ? err.message : "Gagal memuat adegan.";
         errorBanner.classList.add("visible");
@@ -359,9 +413,10 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
   window.getActiveTranscript = () => curLines;
 
   const cleanBase = baseUrl.replace(/\/+$/, "");
+  if (!isHeadless) setLoading(true);
   window.studioReady = (async () => {
-    const requested = params.get("scene");
-    let sceneToLoad = requested;
+    const pagePath = window.location.pathname.replace(/\/$/, "");
+    let sceneToLoad = pagePath === "/demo-popo" ? "scenes/rig_popo_tidur.json" : params.get("scene");
     if (!isHeadless) {
       try {
         const idxResp = await fetch(`${cleanBase}/scenes/index.json`);
@@ -396,10 +451,26 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
       document.body.dataset.state = playing ? "playing" : "paused";
       if (!playing) {
         tts.stopAudio();
+        sceneAudio?.pause();
       } else {
         tts.resetPass();
+        void playSceneAudio((fracFrame - 1) / curMeta.fps);
       }
       lastTs = performance.now();
+    });
+    btnSceneAudio?.addEventListener("click", () => {
+      if (!sceneAudio || !curMeta) return;
+      sceneAudioEnabled = !sceneAudioEnabled;
+      syncSceneAudioButton();
+      if (sceneAudioEnabled) {
+        playing = true;
+        btnPlay.textContent = "Pause";
+        showFrame(1);
+        lastTs = performance.now();
+        void playSceneAudio(0);
+      } else {
+        sceneAudio.pause();
+      }
     });
     btnPrev.addEventListener("click", () => {
       playing = false;
@@ -524,6 +595,7 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
       playing = false;
       btnPlay.textContent = "Play";
       tts.stopAudio();
+      sceneAudio?.pause();
       const url = studio.buildContactSheet(curMeta.qaFrames);
       csImg.src = url;
       csDownload.href = url;
@@ -587,9 +659,10 @@ export function mountStudioPlayer({ baseUrl = ".", defaultFallbackScene = "scene
           if (elapsed >= frameMs) {
             const dt = Math.min(0.1, elapsed / 1000);
             lastTs = now;
-            fracFrame += dt * curMeta.fps;
-            if (fracFrame > curMeta.frameCount) {
-              fracFrame = 1 + ((fracFrame - 1) % curMeta.frameCount);
+            if (sceneAudioEnabled && !sceneAudio.paused && sceneAudio.readyState >= 2) {
+              fracFrame = 1 + (sceneAudio.currentTime % curMeta.durationSec) * curMeta.fps;
+            } else {
+              fracFrame = 1 + ((fracFrame - 1 + dt * curMeta.fps) % curMeta.frameCount);
             }
             const t = (fracFrame - 1) / curMeta.fps;
             const fInt = Math.max(1, Math.min(curMeta.frameCount, Math.floor(fracFrame)));

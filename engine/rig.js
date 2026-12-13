@@ -1,3 +1,4 @@
+import { sampleRigPose } from "./rig_pose.js";
 import { applyLivingBodyPerformance } from "./acting.js";
 import { applyDiningInteraction, applyDiningPosture } from "./dining.js";
 import { DEG, clamp01, makeBoneLocalMat, matMul, mix, plateauC2 } from "./math.js";
@@ -672,6 +673,19 @@ function evaluateCustomAngles(t, pathState, choreoCfg = {}) {
 export function evaluateRig(t, sceneConfig, pathState, charConfig, actingContext = null) {
   const geom = buildRestGeometry(charConfig, pathState.view);
   const preset = sceneConfig.choreography?.preset ?? "wave_jump";
+
+  if (preset === "manual") {
+    const { rigKeyframes, rigPose } = sceneConfig.choreography;
+    const pose = sampleRigPose(rigKeyframes, t, rigPose);
+    const angles = { ...pose, sx: 1, sz: 1, footPlantWeight: 0 };
+    return {
+      ...geom,
+      ...buildFkMatrices(geom, angles),
+      ...angles,
+      shadowHeight: 0,
+      manualPose: true,
+    };
+  }
 
   let angles;
   if (preset === "wave_jump") {

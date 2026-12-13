@@ -127,10 +127,14 @@ async function main() {
     if (!qaOnly) {
       const mp4 = path.resolve(root, arg("--mp4", path.join(outDir, `${meta.id}.mp4`)));
       fs.mkdirSync(path.dirname(mp4), { recursive: true });
+      const audio = meta.audio
+        ? ["-i", path.resolve(root, meta.audio), "-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "160k"]
+        : [];
       await new Promise((resolve, reject) => {
         const encoder = spawn(process.env.FFMPEG_BIN || "ffmpeg", ["-hide_banner", "-loglevel", "error", "-y",
           "-framerate", String(meta.fps), "-start_number", "1", "-i", path.join(framesDir, "f%04d.png"),
-          "-frames:v", String(meta.frameCount), "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], { stdio: "inherit" });
+          ...audio, "-t", String(meta.durationSec), "-c:v", "libx264", "-crf", "18",
+          "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], { stdio: "inherit" });
         encoder.once("error", reject);
         encoder.once("close", (code) => code === 0 ? resolve() : reject(new Error(`FFmpeg keluar: ${code}`)));
       });

@@ -2,7 +2,32 @@
  * Compositing, grounding shadows, environmental lighting, and occlusion masks
  * for Puppet Studio 2D. Keeps character-to-background integration modular and declarative.
  */
-import { DEG, matTransform } from "./math.js";
+import { clamp01, DEG, matTransform, mix } from "./math.js";
+
+export function sampleLightningIntensity(keyframes, t) {
+  if (!keyframes?.length || t < keyframes[0].t || t > keyframes.at(-1).t) return 0;
+  const next = keyframes.findIndex((key) => key.t >= t);
+  if (next === 0) return clamp01(keyframes[0].intensity);
+  const a = keyframes[next - 1];
+  const b = keyframes[next];
+  return clamp01(mix(a.intensity, b.intensity, (t - a.t) / (b.t - a.t)));
+}
+
+export function drawLightning(ctx, W, H, t, lightning) {
+  const intensity = sampleLightningIntensity(lightning?.keyframes, t);
+  if (intensity === 0) return;
+  const x = W * (lightning.sourceX ?? 1);
+  const y = H * (lightning.sourceY ?? 0.28);
+  const gradient = ctx.createRadialGradient(x, y, 0, x, y, W * 1.25);
+  gradient.addColorStop(0, `rgba(226, 242, 255, ${0.85 * intensity})`);
+  gradient.addColorStop(0.48, `rgba(165, 214, 255, ${0.55 * intensity})`);
+  gradient.addColorStop(1, `rgba(120, 180, 241, ${0.09 * intensity})`);
+  ctx.save();
+  ctx.globalCompositeOperation = "screen";
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
 
 /**
  * Pure helper: build the depth-aware CSS Canvas filter string for an actor layer.
@@ -296,6 +321,13 @@ export function applyActorLightingPass(
  * background and actors so they inhabit one shared optical space.
  */
 export function drawSceneAtmosphere(ctx, W, H, comp) {
+  if (comp?.ambientColor && comp.ambientAlpha) {
+    ctx.save();
+    ctx.globalAlpha = clamp01(comp.ambientAlpha);
+    ctx.fillStyle = comp.ambientColor;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
   if (!comp?.sceneGlowAlpha) return;
   ctx.save();
   const ceilingGlow = ctx.createRadialGradient(
