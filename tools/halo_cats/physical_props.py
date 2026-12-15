@@ -266,3 +266,61 @@ def door_leaf(root):
     oval(root, "Gagang pintu belakang", (-1.28, .08, 1.32), (.07, .055, .07), "B56B45")
 
 
+def balustrade(root):
+    # Pastel wooden stair landing + front stair balustrade with wide viewing window (#30).
+    # Popo sits on the rear landing (top z=0.56, y=+0.08..+0.96) behind the front railing (y=-0.82).
+    # Lower panel (z=0..1.28) occludes hips/feet; wide gap x in [-0.52, +0.58] between balusters
+    # keeps Popo's eyes cleanly readable between lower rail (~1.32) and top handrail (~2.68).
+    box(root, "Undakan duduk", (0, .48, .28), (2.28, .92, .56), "C6845E", .03)
+    box(root, "Papan undakan", (0, .47, .54), (2.34, .96, .065), "F1BC84", .022)
+    box(root, "Undakan belakang", (0, 1.12, .48), (2.28, .50, .96), "BA7352", .028)
+    box(root, "Papan belakang", (0, 1.11, .94), (2.34, .54, .065), "EAA86D", .02)
+    # Front stair balustrade at y=-0.82 (gentle upward slope toward +X)
+    box(root, "Panel bawah pagar", (0, -.82, .62), (2.42, .12, 1.24), "EEDCC5", .025)
+    box(root, "Bingkai panel pagar", (0, -.88, .62), (2.22, .035, .96), "F7EAD7", .018)
+    low_rail = box(root, "Rel bawah pagar", (0, -.82, 1.30), (2.48, .14, .11), "C9845B", .022)
+    low_rail.rotation_euler[1] = -.075
+    top_rail = box(root, "Pegangan atas pagar", (0, -.82, 2.74), (2.54, .16, .13), "DFA06A", .028)
+    top_rail.rotation_euler[1] = -.075
+    top_trim = box(root, "Lis pegangan pagar", (0, -.84, 2.79), (2.48, .12, .04), "F5C892", .012)
+    top_trim.rotation_euler[1] = -.075
+    # Newel posts at ends
+    for sx, h in ((-1.18, 2.72), (1.18, 2.90)):
+        box(root, f"Tiang pagar {sx:.2f}", (sx, -.82, h * .5), (.16, .16, h), "BA7352", .025)
+        oval(root, f"Kenop pagar {sx:.2f}", (sx, -.82, h + .07), (.105, .105, .095), "EAA86D")
+    # Vertical balusters framing a wide central eye-line gap [-0.70, +0.70] so eyes never clip bars
+    for bx in (-1.00, -.72, .72, 1.00):
+        slope_z = bx * .075
+        bh = 1.44
+        bz = 2.02 + slope_z
+        box(root, f"Jeruji pagar {bx:.2f}", (bx, -.82, bz), (.072, .072, bh), "D59062", .016)
+    oval(root, "Bayangan pagar", (0, -.15, .001), (1.42, .92, .001), "C1D9CE")
+
+
+def drawing_sheet(root):
+    # Low child-sized pastel drawing desk (top z=0.50) with illustrated paper & two crayons (#33).
+    for sx in (-.48, .48):
+        for sy in (-.32, .32):
+            box(root, f"Kaki meja gambar {sx:.2f}_{sy:.2f}", (sx, sy, .23), (.085, .085, .46), "BA7352", .015)
+            oval(root, f"Bayangan kaki meja gambar {sx:.2f}_{sy:.2f}", (sx, sy, .001), (.09, .085, .001), "B6D1C4")
+    box(root, "Papan meja gambar", (0, 0, .475), (1.16, .82, .055), "F2BD85", .022)
+    box(root, "Lis meja gambar", (0, -.41, .485), (1.10, .02, .02), "FFE1BA", .006)
+    oval(root, "Bayangan meja gambar", (0, 0, .001), (.72, .52, .001), "C1D9CE")
+    z0 = .505
+    box(root, "Kertas gambar", (-.04, 0, z0 + .008), (.82, .62, .014), "FFF8E7", .005)
+    box(root, "Bingkai gambar", (-.04, 0, z0 + .016), (.74, .54, .004), "EEDEC1", .002)
+    # Pastel illustration on the sheet (grass, house, roof, sun, sky cloud)
+    box(root, "Rumput gambar", (-.04, -.15, z0 + .019), (.68, .15, .004), "86C4A6", .002)
+    box(root, "Dinding rumah gambar", (-.12, -.02, z0 + .020), (.24, .18, .004), "F5B88B", .002)
+    box(root, "Atap rumah gambar", (-.12, .10, z0 + .021), (.30, .11, .004), "DF6B57", .002)
+    box(root, "Pintu rumah gambar", (-.12, -.08, z0 + .022), (.065, .085, .004), "A66549", .001)
+    oval(root, "Matahari gambar", (.16, .13, z0 + .021), (.088, .088, .004), "F6C756")
+    oval(root, "Awan gambar", (-.26, .16, z0 + .021), (.10, .06, .004), "84C9D6")
+    # Two pastel crayons resting next to the sheet on desk top
+    c1 = box(root, "Krayon koral", (.44, -.08, z0 + .022), (.20, .042, .042), "E26A54", .012)
+    c1.rotation_euler[2] = .36
+    c2 = box(root, "Krayon toska", (.45, .07, z0 + .022), (.20, .042, .042), "4FA89C", .012)
+    c2.rotation_euler[2] = -.28
+
+
+

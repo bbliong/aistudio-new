@@ -1,0 +1,146 @@
+[
+  {
+    "action": "AN_Popo_prone_follow_ball",
+    "title": "Mata mengikuti bola saat badan rebah",
+    "start": 1,
+    "end": 56,
+    "clips": [
+      10
+    ],
+    "prop": "Mata mengikuti bola saat badan rebah",
+    "qaFrames": [
+      1,
+      16,
+      24,
+      32,
+      42,
+      52
+    ]
+  },
+  {
+    "action": "AN_Popo_hold_doubt_gaze",
+    "title": "Menahan tatapan ketika ragu",
+    "start": 57,
+    "end": 116,
+    "clips": [
+      11
+    ],
+    "prop": "Menahan tatapan ketika ragu",
+    "qaFrames": [
+      57,
+      65,
+      80,
+      95,
+      108,
+      115
+    ]
+  },
+  {
+    "action": "AN_Popo_explain_to_hip",
+    "title": "Menjelaskan lalu bertolak pinggang",
+    "start": 117,
+    "end": 196,
+    "clips": [
+      22
+    ],
+    "prop": "Menjelaskan lalu bertolak pinggang",
+    "qaFrames": [
+      117,
+      130,
+      144,
+      158,
+      174,
+      190
+    ]
+  },
+  {
+    "action": "AN_Popo_balustrade_turn",
+    "title": "Menoleh di balik pagar tangga",
+    "start": 197,
+    "end": 268,
+    "clips": [
+      30
+    ],
+    "prop": "Menoleh di balik pagar tangga",
+    "qaFrames": [
+      197,
+      210,
+      220,
+      228,
+      246,
+      262
+    ]
+  },
+  {
+    "action": "AN_Popo_focus_art_and_person",
+    "title": "Berganti fokus antara gambar dan orang",
+    "start": 269,
+    "end": 340,
+    "clips": [
+      33
+    ],
+    "prop": "Berganti fokus antara gambar dan orang",
+    "qaFrames": [
+      269,
+      281,
+      292,
+      304,
+      316,
+      338
+    ]
+  },
+  {
+    "action": "AN_Popo_plead_hands_cheek",
+    "title": "Memohon sambil menempelkan tangan pipi",
+    "start": 341,
+    "end": 408,
+    "clips": [
+      41
+    ],
+    "prop": "Memohon sambil menempelkan tangan pipi",
+    "qaFrames": [
+      341,
+      354,
+      364,
+      379,
+      394,
+      408
+    ]
+  },
+  {
+    "action": "AN_Popo_redirect_invite_lr",
+    "title": "Mengalihkan ajakan dari kiri ke kanan",
+    "start": 409,
+    "end": 484,
+    "clips": [
+      51
+    ],
+    "prop": "Mengalihkan ajakan dari kiri ke kanan",
+    "qaFrames": [
+      409,
+      426,
+      444,
+      456,
+      464,
+      480
+    ]
+  },
+  {
+    "action": "AN_Popo_seated_answer",
+    "title": "Menjawab sambil tetap duduk",
+    "start": 485,
+    "end": 556,
+    "clips": [
+      65
+    ],
+    "prop": "Menjawab sambil tetap duduk",
+    "qaFrames": [
+      485,
+      496,
+      506,
+      526,
+      544,
+      553
+    ]
+  }
+]

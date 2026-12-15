@@ -15,6 +15,7 @@ import cat_actions as cats
 import locomotion_actions as loco
 import prop_actions as prop_acts
 import interaction_actions as interact
+import acting_actions as acting
 
 SC = bpy.context.scene
 RIG = bpy.data.objects["ARM_Popo"]
@@ -25,11 +26,14 @@ NATURAL = "--cats" in sys.argv
 LOCO = "--locomotion" in sys.argv
 PROPS_MODE = "--props" in sys.argv
 INTERACT = "--interaction" in sys.argv
+ACTING = "--acting" in sys.argv
 SHOTS = (
     cats.SHOTS if NATURAL else (
         loco.SHOTS if LOCO else (
             prop_acts.SHOTS if PROPS_MODE else (
-                interact.SHOTS if INTERACT else moves.SHOTS
+                interact.SHOTS if INTERACT else (
+                    acting.SHOTS if ACTING else moves.SHOTS
+                )
             )
         )
     )
@@ -50,6 +54,10 @@ elif INTERACT:
     OUT = ROOT / "characters/popo/gerak-interaksi"
     MODEL = OUT / "Popo_Interaksi.blend"
     CACHE = ROOT / "out/gerak65/interaksi"
+elif ACTING:
+    OUT = ROOT / "characters/popo/gerak-akting"
+    MODEL = OUT / "Popo_Akting.blend"
+    CACHE = ROOT / "out/gerak65/akting"
 
 
 def clear(rig):
@@ -86,8 +94,9 @@ def place(rig,track,name,start,length,animate,shot_cls=None):
     SC.frame_set(1)
     if shot_cls is None:
         shot_cls = (
-            interact.InteractionShot if INTERACT
-            else (prop_acts.PropShot if PROPS_MODE else (loco.LocoShot if LOCO else moves.Shot))
+            acting.ActingShot if ACTING
+            else (interact.InteractionShot if INTERACT
+                  else (prop_acts.PropShot if PROPS_MODE else (loco.LocoShot if LOCO else moves.Shot)))
         )
     animate(shot_cls(rig,1))
     polish(action)
@@ -220,6 +229,8 @@ PROP_BUILDERS = {
     "rug": props.rug,
     "doorframe": props.doorframe,
     "door_leaf": props.door_leaf,
+    "balustrade": props.balustrade,
+    "drawing_sheet": props.drawing_sheet,
 }
 
 
@@ -231,8 +242,9 @@ def build():
     track = prepare(RIG)
     SC.timeline_markers.clear()
     SC.name = "Popo - Latihan fisik"
-    if INTERACT:
-        partners = {k: load_partner(k, 0.7) for k in ("ido", "bobol", "belang")}
+    if INTERACT or ACTING:
+        partner_keys = ("ido", "bobol", "belang") if INTERACT else ("ido", "bobol")
+        partners = {k: load_partner(k, 0.7) for k in partner_keys}
         partner_tracks = {k: prepare(r) for k, r in partners.items()}
         partner_multi_spans = {k: [] for k in partners}
     elif not NATURAL and not PROPS_MODE:
@@ -252,9 +264,9 @@ def build():
                 obj=props.empty("Bola mini",RIG.parent)
                 props.ball(obj)
                 obj.scale=(.49,)*3
-        elif PROPS_MODE or INTERACT:
-            prop_map = interact.PROPS if INTERACT else prop_acts.PROPS
-            extra_map = interact.EXTRA_PROPS if INTERACT else prop_acts.EXTRA_PROPS
+        elif PROPS_MODE or INTERACT or ACTING:
+            prop_map = acting.PROPS if ACTING else (interact.PROPS if INTERACT else prop_acts.PROPS)
+            extra_map = acting.EXTRA_PROPS if ACTING else (interact.EXTRA_PROPS if INTERACT else prop_acts.EXTRA_PROPS)
             kind, sc, has_sh = prop_map[run]
             obj = props.empty(title, RIG.parent)
             PROP_BUILDERS[kind](obj)
@@ -271,8 +283,9 @@ def build():
                 sub_shadow = props.oval(RIG.parent, f"Kontak {title} - {sub_key}", (0,0,0), (1,1,1), "C4DAD1") if sub_sh else None
                 subs[sub_key] = PropHandle(sub_obj, cursor, end, sub_shadow, sub_sc)
             handle = PropHandle(obj, cursor, end, shadow, sc, subs)
-            if INTERACT:
-                for pkey, pscale, pfn, is_air in interact.PARTNERS.get(run, []):
+            if INTERACT or ACTING:
+                p_map = acting.PARTNERS if ACTING else interact.PARTNERS
+                for pkey, pscale, pfn, is_air in p_map.get(run, []):
                     place(
                         partners[pkey],
                         partner_tracks[pkey],
@@ -301,11 +314,11 @@ def build():
         elif run not in (moves.leap,moves.feline):
             obj = props.empty(title,RIG.parent)
             {moves.pickup:props.star,moves.catch:props.ball,moves.chair:props.chair}[run](obj)
-        if obj and not LOCO and not PROPS_MODE and not INTERACT and run!=moves.chair:
+        if obj and not LOCO and not PROPS_MODE and not INTERACT and not ACTING and run!=moves.chair:
             shadow=props.oval(RIG.parent,"Kontak "+title,(0,0,0),(1,1,1),"C4DAD1")
-        key = handle if (PROPS_MODE or INTERACT) else (stage_item(obj,cursor,end,shadow) if obj else None)
+        key = handle if (PROPS_MODE or INTERACT or ACTING) else (stage_item(obj,cursor,end,shadow) if obj else None)
         place(RIG,track,name,cursor,length,lambda p:run(p,key))
-        if (PROPS_MODE or INTERACT) and handle:
+        if (PROPS_MODE or INTERACT or ACTING) and handle:
             handle.finalize()
         elif obj:
             if not LOCO and run==moves.chair:
@@ -354,7 +367,7 @@ def build():
             for pt in curve.keyframe_points:
                 pt.interpolation = "CONSTANT"
             curve.update()
-    if INTERACT:
+    if INTERACT or ACTING:
         # Stage each partner rig at (0,0,0) with its shot scale during active spans, parked at (0,400,0) otherwise.
         for pkey, prig in partners.items():
             hp = prig.parent
@@ -384,12 +397,12 @@ def build():
                 curve.update()
             prig.animation_data.use_nla = True
     RIG.animation_data.use_nla=True
-    if not NATURAL and not PROPS_MODE and not INTERACT:
+    if not NATURAL and not PROPS_MODE and not INTERACT and not ACTING:
         helper.animation_data.use_nla=True
     # Two additional contact patches under the forepaws during four-foot locomotion.
     SC.render.use_simplify=True
     SC.render.simplify_subdivision=0
-    if not PROPS_MODE and not INTERACT:
+    if not PROPS_MODE and not INTERACT and not ACTING:
         start = 1 if (NATURAL or LOCO) else studies[-1]["start"]
         for side in (".L",".R"):
             paw = props.oval(RIG.parent,"Tumpuan depan"+side,(0,0,0),(1,1,1),"BAD1C7")
@@ -444,12 +457,16 @@ def build():
             cam.location=(-7*sin(radians(deg)),-7*cos(radians(deg)),1.89)
             cam.rotation_euler=(Vector((0,y,z))-cam.location).to_track_quat('-Z','Y').to_euler()
             SC.timeline_markers[studies[i]["title"]].camera=cam
-    elif LOCO or PROPS_MODE or INTERACT:
+    elif LOCO or PROPS_MODE or INTERACT or ACTING:
         SC.render.filepath = (
-            "//../../../out/gerak65/interaksi/full/pose_" if INTERACT
-            else ("//../../../out/gerak65/benda/full/pose_" if PROPS_MODE else "//../../../out/gerak65/lari/full/pose_")
+            "//../../../out/gerak65/akting/full/pose_" if ACTING
+            else ("//../../../out/gerak65/interaksi/full/pose_" if INTERACT
+                  else ("//../../../out/gerak65/benda/full/pose_" if PROPS_MODE else "//../../../out/gerak65/lari/full/pose_"))
         )
-        cam_table = interact.CAMERAS if INTERACT else (prop_acts.CAMERAS if PROPS_MODE else loco.CAMERAS)
+        cam_table = (
+            acting.CAMERAS if ACTING
+            else (interact.CAMERAS if INTERACT else (prop_acts.CAMERAS if PROPS_MODE else loco.CAMERAS))
+        )
         for i,(run,title,_,_,_) in enumerate(SHOTS):
             deg,cz,span,lx,ly,lz = cam_table[run]
             cam = [camera,animal][i] if i<2 else camera.copy()
@@ -480,13 +497,17 @@ def build():
     elif INTERACT:
         SC["latihan"]="Popo - interaksi dua/tiga karakter dan gendong lanjutan (Gelombang 3)"
         SC.name="Popo - Gerak interaksi"
+    elif ACTING:
+        SC["latihan"]="Popo - akting halus, fokus pandang, dan dialog (Gelombang 4)"
+        SC.name="Popo - Gerak akting"
     doc = bpy.data.texts.get("MULAI DI SINI") or bpy.data.texts.new("MULAI DI SINI")
     doc.clear()
     header = (
-        "POPO / GERAK INTERAKSI (GELOMBANG 3)" if INTERACT
-        else ("POPO / GERAK BENDA (GELOMBANG 2)" if PROPS_MODE
-              else ("POPO / GERAK LARI (GELOMBANG 1)" if LOCO
-                    else ("POPO / GERAK KUCING" if NATURAL else "POPO / GERAK FISIK")))
+        "POPO / GERAK AKTING (GELOMBANG 4)" if ACTING
+        else ("POPO / GERAK INTERAKSI (GELOMBANG 3)" if INTERACT
+              else ("POPO / GERAK BENDA (GELOMBANG 2)" if PROPS_MODE
+                    else ("POPO / GERAK LARI (GELOMBANG 1)" if LOCO
+                          else ("POPO / GERAK KUCING" if NATURAL else "POPO / GERAK FISIK"))))
     )
     doc.write(header+"   24 fps\n\n"+"\n".join(
         f"{s['start']:03}-{s['end']:03}  {s['title']}" for s in studies))
@@ -505,7 +526,7 @@ def build():
     bpy.ops.wm.save_as_mainfile(filepath=str(MODEL),compress=True)
     (OUT/"gerak.json").write_text(json.dumps(studies,indent=2)+"\n",encoding="utf8")
     template = Path(__file__).with_name("physical_player.html.in").read_text(encoding="utf8")
-    if NATURAL or LOCO or PROPS_MODE or INTERACT:
+    if NATURAL or LOCO or PROPS_MODE or INTERACT or ACTING:
         template=template.replace("Popo_Fisik",MODEL.stem).replace("current=shots.at(-1)","current=shots[0]")
     (OUT/"index.html").write_text(template.replace("__SHOTS__",json.dumps(studies)),encoding="utf8")
 
@@ -524,6 +545,10 @@ def check():
         assert (strip.frame_start,strip.frame_end)==(s["start"],s["end"])
         errors={}
         previous={}
+        acting_stats = {
+            "head_pts": [], "head_rots": [], "hips_zs": [],
+            "cheek_l_dists": [], "cheek_r_dists": [],
+        }
         for f in range(s["start"],s["end"]+1):
             SC.frame_set(f)
             for side in (".L",".R"):
@@ -534,8 +559,159 @@ def check():
                     distance=(b[limb+side].head-ik.head).length
                     assert distance<.0005,(limb+side,f,distance)
                     errors[limb+side]=max(errors.get(limb+side,(0,0)),(round(distance,4),f))
-            if NATURAL or LOCO or PROPS_MODE or INTERACT:
+            if NATURAL or LOCO or PROPS_MODE or INTERACT or ACTING:
                 assert SC.camera.name=="Kamera - "+s["title"],(s["title"],f,SC.camera.name)
+            if ACTING:
+                inv_popo = RIG.matrix_world.inverted()
+                def bone_pt_a(arm_obj, bname, frac=0.0):
+                    pb = arm_obj.pose.bones[bname]
+                    pt_w = arm_obj.matrix_world @ pb.head.lerp(pb.tail, frac)
+                    return inv_popo @ pt_w
+
+                for side in (".L", ".R"):
+                    fz = b["Foot" + side].head.z
+                    assert fz > .175, ("floor_sink", s["action"], side, f, fz)
+
+                run_fn = next(fn for fn, t, _, _, _ in SHOTS if t == s["title"])
+                active_partners = {pk: (sc, air) for pk, sc, _, air in acting.PARTNERS.get(run_fn, [])}
+                for pk in ("ido", "bobol"):
+                    prig = bpy.data.objects[f"ARM_{pk.capitalize()}"]
+                    if pk in active_partners:
+                        sc, air = active_partners[pk]
+                        assert prig.parent.location.y < 1.0, ("partner_not_staged", s["action"], pk, f)
+                        pb = prig.pose.bones
+                        for side in (".L", ".R"):
+                            for limb in ("Foot", "Hand"):
+                                ik = pb["IK_" + limb + side]
+                                if limb == "Hand" and ik["IK"] < .999:
+                                    continue
+                                d_p = (pb[limb + side].head - ik.head).length
+                                assert d_p < .0005, ("partner_ik", s["action"], pk, limb + side, f, d_p)
+                        if not air:
+                            for side in (".L", ".R"):
+                                pfz = bone_pt_a(prig, "Foot" + side, 0.0).z
+                                assert pfz > 0.175 * sc - 0.02, ("partner_floor_sink", s["action"], pk, side, f, pfz)
+                    else:
+                        if f == (s["start"] + s["end"]) // 2:
+                            assert prig.parent.location.y > 200, ("partner_leak", s["action"], pk, prig.parent.location.y)
+
+                local_f = f - s["start"] + 1
+                if f == (s["start"] + s["end"]) // 2:
+                    for other in studies:
+                        if other["title"] == s["title"]:
+                            continue
+                        pobj = bpy.data.objects.get(other["prop"]) if other.get("prop") else None
+                        if pobj:
+                            assert pobj.location.y > 200, ("prop_leak", s["action"], other["prop"], pobj.location.y)
+
+                # Acting-specific numeric verification (gaze-lead, real contact, non-clipping, pose limits)
+                if s["action"] == "AN_Popo_prone_follow_ball":
+                    acting_stats["head_pts"].append(b["Head"].tail.copy())
+                    ball_obj = bpy.data.objects[s["prop"]]
+                    d_ball = (b["Head"].tail - ball_obj.location).length
+                    assert d_ball >= 0.42, ("ball_face_clip", f, d_ball)
+                    if local_f == 22:
+                        assert b["Gaze"].location.x > 0.05, ("prone_gaze_lead_right", f, b["Gaze"].location.x)
+                    elif local_f == 42:
+                        assert b["Gaze"].location.x < -0.05, ("prone_gaze_track_left", f, b["Gaze"].location.x)
+                elif s["action"] == "AN_Popo_hold_doubt_gaze":
+                    if 1 <= local_f <= 50:
+                        acting_stats["head_rots"].append(b["Head"].rotation_euler.copy())
+                        assert b["Brow.L"].location.y >= 0.013, ("doubt_brow_drop", f, b["Brow.L"].location.y)
+                    if local_f == 9:
+                        assert b["Head"]["Jaw Open"] >= 0.30, ("doubt_mouth_accent", f, b["Head"]["Jaw Open"])
+                    elif local_f == 39:
+                        assert b["Head"]["Jaw Open"] <= 0.02, ("doubt_jaw_not_closed", f, b["Head"]["Jaw Open"])
+                    elif local_f == 48:
+                        assert b["Gaze"].location.y >= 0.05, ("doubt_gaze_not_held", f, b["Gaze"].location.y)
+                    elif local_f == 60:
+                        assert b["Gaze"].location.y < 0.0, ("doubt_gaze_not_released", f, b["Gaze"].location.y)
+                elif s["action"] == "AN_Popo_explain_to_hip":
+                    if local_f == 42:
+                        assert b["Hand.L"].head.z > 1.05 and b["Hand.R"].head.z > 1.05, (
+                            "explain_elbows_low", f, b["Hand.L"].head.z, b["Hand.R"].head.z)
+                    elif 68 <= local_f <= 80:
+                        assert b["IK_Hand.R"]["IK"] > 0.99 and b["IK_Hand.L"]["IK"] < 0.05, ("hip_ik_state", f)
+                        hips_b = b["Hips"]
+                        h_xf = hips_b.matrix @ hips_b.bone.matrix_local.inverted()
+                        waist_pt = h_xf @ Vector((-0.42, -0.05, 0.96))
+                        assert (b["Hand.R"].head - waist_pt).length <= 0.05, ("hip_hand_miss", f)
+                        assert b["Forearm.R"].head.x < -0.52, ("hip_elbow_not_out", f, b["Forearm.R"].head.x)
+                elif s["action"] == "AN_Popo_balustrade_turn":
+                    assert b["Head"].head.y > -0.40, ("balustrade_clip", f, b["Head"].head.y)
+                    eye_z = b["Head"].head.lerp(b["Head"].tail, 0.68).z
+                    assert 1.60 < eye_z < 2.55, ("balustrade_eye_gap", f, eye_z)
+                    if local_f == 23:
+                        assert b["Gaze"].location.x > 0.05 and b["Head"].rotation_euler.y < -radians(10), (
+                            "balustrade_gaze_lead", f, b["Gaze"].location.x, b["Head"].rotation_euler.y)
+                elif s["action"] == "AN_Popo_focus_art_and_person":
+                    assert b["Head"].rotation_euler.x <= radians(16.5), (
+                        "focus_head_pitch_exceeded", f, b["Head"].rotation_euler.x)
+                    bobol_rig = bpy.data.objects["ARM_Bobol"]
+                    assert (bone_pt_a(RIG, "Chest", 0.5) - bone_pt_a(bobol_rig, "Chest", 0.5)).length >= 0.90, (
+                        "focus_partner_clip", f)
+                    if local_f == 10:
+                        assert b["Gaze"].location.y > 0.03 and b["Head"].rotation_euler.x > radians(6), (
+                            "focus_gaze_lead_up1", f)
+                    elif local_f == 44:
+                        assert b["Gaze"].location.y < -0.05 and b["Head"].rotation_euler.x < 0.0, (
+                            "focus_gaze_lead_down", f)
+                    elif local_f == 67:
+                        assert b["Gaze"].location.y > 0.03 and b["Head"].rotation_euler.x > radians(2), (
+                            "focus_gaze_lead_up2", f)
+                elif s["action"] == "AN_Popo_plead_hands_cheek":
+                    assert b["IK_Hand.L"]["IK"] > 0.99 and b["IK_Hand.R"]["IK"] > 0.99, ("plead_ik_off", f)
+                    hb = b["Head"]
+                    h_xf = hb.matrix @ hb.bone.matrix_local.inverted()
+                    cheek_l = h_xf @ Vector((0.48, -0.37, 1.77))
+                    cheek_r = h_xf @ Vector((-0.48, -0.37, 1.77))
+                    dl = (b["Hand.L"].head - cheek_l).length
+                    dr = (b["Hand.R"].head - cheek_r).length
+                    acting_stats["cheek_l_dists"].append(dl)
+                    acting_stats["cheek_r_dists"].append(dr)
+                    assert dl <= 0.05 and dr <= 0.05, ("plead_cheek_miss", f, dl, dr)
+                    if local_f >= 20:
+                        assert b["Brow.L"].location.y >= 0.018, ("plead_brow_low", f, b["Brow.L"].location.y)
+                        assert b["Gaze"].location.y >= 0.06, ("plead_gaze_low", f, b["Gaze"].location.y)
+                    if local_f >= 39:
+                        assert b["Head"].rotation_euler.x <= -radians(10.0), (
+                            "plead_head_not_up", f, b["Head"].rotation_euler.x)
+                elif s["action"] == "AN_Popo_redirect_invite_lr":
+                    ido_rig = bpy.data.objects["ARM_Ido"]
+                    bobol_rig = bpy.data.objects["ARM_Bobol"]
+                    p_ch = bone_pt_a(RIG, "Chest", 0.5)
+                    assert (p_ch - bone_pt_a(ido_rig, "Chest", 0.5)).length >= 1.10, ("invite_ido_clip", f)
+                    assert (p_ch - bone_pt_a(bobol_rig, "Chest", 0.5)).length >= 1.10, ("invite_bobol_clip", f)
+                    if local_f == 13:
+                        assert b["Gaze"].location.x < -0.05 and abs(b["Head"].rotation_euler.y) < radians(8), (
+                            "invite_gaze_lead_left", f)
+                    elif local_f == 18:
+                        assert b["Hand.R"].head.z > 1.02 and b["Hand.R"]["Buka"] > 0.7, (
+                            "invite_left_palm_up", f, b["Hand.R"].head.z)
+                    elif local_f == 36:
+                        assert b["Hand.R"].head.z < 1.00 and b["Head"]["Jaw Open"] > 0.35, (
+                            "invite_mid_low_talk", f, b["Hand.R"].head.z, b["Head"]["Jaw Open"])
+                    elif local_f == 47:
+                        assert b["Gaze"].location.x > 0.05 and abs(b["Head"].rotation_euler.y) < radians(8), (
+                            "invite_gaze_lead_right", f)
+                    elif local_f == 54:
+                        assert b["Hand.L"].head.z > 1.02 and b["Hand.L"]["Buka"] > 0.7, (
+                            "invite_right_palm_up", f, b["Hand.L"].head.z)
+                    elif local_f == 69:
+                        assert b["Gaze"].location.x < -0.04 and b["Head"].rotation_euler.y > radians(6), (
+                            "invite_gaze_lead_back_left", f)
+                elif s["action"] == "AN_Popo_seated_answer":
+                    acting_stats["hips_zs"].append(b["Hips"].head.z)
+                    if local_f == 22:
+                        assert b["Hand.L"].head.x - b["Hand.R"].head.x > 1.20, (
+                            "seated_arms_not_wide", f, b["Hand.L"].head.x - b["Hand.R"].head.x)
+                    elif local_f == 60:
+                        assert b["Head"]["Kelopak Senyum"] > 0.8, ("seated_eyes_not_closed", f)
+                        assert b["Hand.L"].head.z - b["Hand.R"].head.z > 0.25, (
+                            "seated_one_elbow_not_dropped", f, b["Hand.L"].head.z, b["Hand.R"].head.z)
+                        assert b["Hand.L"].head.x > 0.62, ("seated_other_arm_not_open", f, b["Hand.L"].head.x)
+                    elif local_f == 68:
+                        assert b["Head"]["Kelopak Senyum"] < 0.2, ("seated_eyes_not_reopened", f)
             if INTERACT:
                 inv_popo = RIG.matrix_world.inverted()
                 def bone_pt(arm_obj, bname, frac=0.0):
@@ -731,6 +907,24 @@ def check():
                     assert abs(lift)<.001
                 if s["start"]+36<=f<=s["start"]+72:
                     assert lift>.4
+        if ACTING:
+            if s["action"] == "AN_Popo_prone_follow_ball":
+                p0 = acting_stats["head_pts"][0]
+                max_drift = max((pt - p0).length for pt in acting_stats["head_pts"])
+                assert max_drift < 0.08, ("prone_cheek_drift", max_drift)
+            elif s["action"] == "AN_Popo_hold_doubt_gaze":
+                r0 = acting_stats["head_rots"][0]
+                max_ang = max(
+                    max(abs(r.x - r0.x), abs(r.y - r0.y), abs(r.z - r0.z))
+                    for r in acting_stats["head_rots"]
+                )
+                assert max_ang < radians(3.0), ("doubt_head_drift", max_ang)
+            elif s["action"] == "AN_Popo_plead_hands_cheek":
+                assert max(acting_stats["cheek_l_dists"]) - min(acting_stats["cheek_l_dists"]) < 0.025
+                assert max(acting_stats["cheek_r_dists"]) - min(acting_stats["cheek_r_dists"]) < 0.025
+            elif s["action"] == "AN_Popo_seated_answer":
+                span_z = max(acting_stats["hips_zs"]) - min(acting_stats["hips_zs"])
+                assert span_z < 0.02, ("seated_hips_drift", span_z)
         print("CONTACT",s["action"],errors,flush=True)
     return studies
 

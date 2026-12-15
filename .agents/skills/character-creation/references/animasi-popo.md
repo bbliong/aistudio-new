@@ -7,7 +7,7 @@ $bl = 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe'
 $flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1')
 ```
 
-## Ringkasan 8 paket animasi Popo
+## Ringkasan 9 paket animasi Popo
 
 | Paket | Folder hasil | Sumber rig | Generator utama | Rentang |
 | --- | --- | --- | --- | --- |
@@ -19,6 +19,7 @@ $flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1
 | Gerak lari Gelombang 1 (18 latihan) | `characters/popo/gerak-lari/` | `characters/popo/bluey-motion/Popo_Bluey_Expressive.blend` | `tools/halo_cats/build_physical.py --locomotion`, `locomotion_actions.py`, `physical_props.py`, `export_physical.ps1 -Locomotion` | 1–924 (38,5 dtk) |
 | Gerak benda Gelombang 2 (13 latihan) | `characters/popo/gerak-benda/` | `characters/popo/bluey-motion/Popo_Bluey_Expressive.blend` | `tools/halo_cats/build_physical.py --props`, `prop_actions.py`, `physical_props.py`, `export_physical.ps1 -Props` | 1–812 (33,8 dtk) |
 | Gerak interaksi Gelombang 3 (14 latihan) | `characters/popo/gerak-interaksi/` | `characters/popo/bluey-motion/Popo_Bluey_Expressive.blend` | `tools/halo_cats/build_physical.py --interaction`, `interaction_actions.py`, `physical_props.py`, `export_physical.ps1 -Interaction` | 1–860 (35,8 dtk) |
+| Gerak akting Gelombang 4 (8 latihan) | `characters/popo/gerak-akting/` | `characters/popo/bluey-motion/Popo_Bluey_Expressive.blend` | `tools/halo_cats/build_physical.py --acting`, `acting_actions.py`, `physical_props.py`, `export_physical.ps1 -Acting` | 1–556 (23,2 dtk) |
 
 ## 1. Tari ekspresif Bluey (`bluey-motion/`)
 
@@ -130,6 +131,21 @@ $file = 'characters/popo/gerak-interaksi/Popo_Interaksi.blend'
 ```
 
 Koreografi tersimpan di `tools/halo_cats/interaction_actions.py` dengan salinan rig partner `ARM_Ido`, `ARM_Bobol`, dan `ARM_Belang` (tanpa mengubah file sumbernya) serta properti tambahan (`rug`, `doorframe`, `door_leaf`) di `tools/halo_cats/physical_props.py`. Lembar QA 84 pose (`Pose.png`), ringkasan 14 aksi (`Ringkas.png`), dan pratinjau `Popo_Interaksi.mp4` (404×302, 24 fps) dirender via GPU lokal atau Colab T4 OPTIX.
+
+## 9. Akting halus, fokus pandang, & dialog Gelombang 4 (`gerak-akting/`)
+
+Meliputi 8 latihan terakhir Gelombang 4 yang menuntaskan katalog 71/71 `latihan.json` (556 frame, 23,2 dtk pada 24 fps): `AN_Popo_prone_follow_ball` (#10), `AN_Popo_hold_doubt_gaze` (#11), `AN_Popo_explain_to_hip` (#22), `AN_Popo_balustrade_turn` (#30), `AN_Popo_focus_art_and_person` (#33), `AN_Popo_plead_hands_cheek` (#41), `AN_Popo_redirect_invite_lr` (#51), dan `AN_Popo_seated_answer` (#65).
+
+```powershell
+$script = 'tools/halo_cats/build_physical.py'
+$file = 'characters/popo/gerak-akting/Popo_Akting.blend'
+& $bl @flags characters/popo/bluey-motion/Popo_Bluey_Expressive.blend -P $script -- --acting --build
+& $bl @flags $file -P $script -- --acting --check
+& $bl @flags $file -P $script -- --acting --qa --gpu
+& ./tools/halo_cats/export_physical.ps1 -Acting -Ffmpeg 'ffmpeg'
+```
+
+Koreografi tersimpan di `tools/halo_cats/acting_actions.py` dengan salinan rig partner `ARM_Ido` dan `ARM_Bobol` (tanpa mengubah file sumbernya) serta properti tambahan (`balustrade`, `drawing_sheet`) di `tools/halo_cats/physical_props.py`. Lembar QA 48 pose (`Pose.png`), ringkasan 8 aksi (`Ringkas.png`), dan pratinjau `Popo_Akting.mp4` (404×302, 24 fps) dirender via GPU lokal atau Colab T4 OPTIX.
 
 ## Verifikasi otomatis
 

@@ -180,3 +180,37 @@ class GerakFisik(unittest.TestCase):
         for name in ["Popo_Interaksi.blend", "Popo_Interaksi.mp4", "Pose.png", "Ringkas.png",
                      "gerak.json", "index.html", "README.md"]:
             self.assertGreater((folder / name).stat().st_size, 0, f"Empty/missing {name}")
+
+    def test_rangkaian_akting_gelombang4(self):
+        folder = FOLDER.parent / "gerak-akting"
+        shots = json.loads((folder / "gerak.json").read_text(encoding="utf8"))
+        expected_actions = [
+            "AN_Popo_prone_follow_ball",
+            "AN_Popo_hold_doubt_gaze",
+            "AN_Popo_explain_to_hip",
+            "AN_Popo_balustrade_turn",
+            "AN_Popo_focus_art_and_person",
+            "AN_Popo_plead_hands_cheek",
+            "AN_Popo_redirect_invite_lr",
+            "AN_Popo_seated_answer",
+        ]
+        self.assertEqual([s["action"] for s in shots], expected_actions)
+        expected_clips = [[10], [11], [22], [30], [33], [41], [51], [65]]
+        self.assertEqual([s["clips"] for s in shots], expected_clips)
+        cursor = 1
+        for shot in shots:
+            self.assertEqual(shot["start"], cursor)
+            frames = shot["qaFrames"]
+            self.assertEqual(frames, sorted(set(frames)))
+            self.assertEqual(len(frames), 6)
+            self.assertTrue(cursor <= frames[0] < frames[-1] <= shot["end"])
+            self.assertIsNotNone(shot["prop"], f"Missing prop on {shot['action']}")
+            cursor = shot["end"] + 1
+        self.assertEqual(cursor - 1, 556)
+        page = (folder / "index.html").read_text(encoding="utf8")
+        self.assertIn("const shots=" + json.dumps(shots) + ";", page)
+        self.assertIn("Popo_Akting.mp4", page)
+        self.assertNotIn("Popo_Fisik", page)
+        for name in ["Popo_Akting.blend", "Popo_Akting.mp4", "Pose.png", "Ringkas.png",
+                     "gerak.json", "index.html", "README.md"]:
+            self.assertGreater((folder / name).stat().st_size, 0, f"Empty/missing {name}")

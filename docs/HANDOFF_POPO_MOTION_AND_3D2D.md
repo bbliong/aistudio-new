@@ -22,6 +22,7 @@ Baca terlebih dahulu:
 | **Gerak Lari Gelombang 1 — 18 Latihan (924f)** | `characters/popo/gerak-lari/` (`Popo_Lari.blend`, `Popo_Lari.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Ringkas.png`, `README.md`) | `tools/halo_cats/build_physical.py --locomotion`, `locomotion_actions.py`, `physical_props.py`, `export_physical.ps1 -Locomotion` | ✅ Selesai & terverifikasi (`--locomotion --check` lolos ≤ 0,0001 IK error + render QA 108 frame OPTIX T4 + preview MP4 924f) — 7 lokomosi (`#07, #08, #23, #38, #54, #55, #59`), 5 akrobatik (`#13, #54, #63, #64×2`), 4 putaran (`#14, #16, #19, #24`), 2 merangkak (`#09, #20`) |
 | **Gerak Benda Gelombang 2 — 13 Latihan (812f)** | `characters/popo/gerak-benda/` (`Popo_Benda.blend`, `Popo_Benda.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Ringkas.png`, `README.md`) | `tools/halo_cats/build_physical.py --props`, `prop_actions.py`, `physical_props.py`, `export_physical.ps1 -Props` | ✅ Selesai & terverifikasi (`--props --check` lolos ≤ 0,0001 IK error + render QA 78 frame OPTIX T4 + preview MP4 812f) — 6 tumpuan (`#01, #02, #26, #29, #31, #53`), 7 benda (`#03, #27, #28, #40, #44 Benda, #48, #57`) |
 | **Gerak Interaksi Gelombang 3 — 14 Latihan (860f)** | `characters/popo/gerak-interaksi/` (`Popo_Interaksi.blend`, `Popo_Interaksi.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Ringkas.png`, `README.md`) | `tools/halo_cats/build_physical.py --interaction`, `interaction_actions.py`, `physical_props.py`, `export_physical.ps1 -Interaction` | ✅ Selesai & terverifikasi (`--interaction --check` lolos ≤ 0,0004 IK error + validasi numerik kontak/eyeline/anti-tembus + render 860 frame OPTIX T4 + QA 84 pose) — 4 angkat & gendong (`#03, #04×2, #64`), 10 interaksi 2/3 karakter (`#21, #32, #35, #36, #39, #42, #50, #58, #61, #62`) bersama salinan `ARM_Ido`, `ARM_Bobol`, `ARM_Belang` |
+| **Gerak Akting Gelombang 4 — 8 Latihan (556f)** | `characters/popo/gerak-akting/` (`Popo_Akting.blend`, `Popo_Akting.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Ringkas.png`, `README.md`) | `tools/halo_cats/build_physical.py --acting`, `acting_actions.py`, `physical_props.py`, `export_physical.ps1 -Acting` | ✅ Selesai & terverifikasi (`--acting --check` lolos ≤ 0,0001 IK error + validasi numerik gaze-lead/kontak pipi & pinggang/batas pitch/anti-tembus + render 556 frame OPTIX T4 + QA 48 pose) — 8 akting halus & fokus pandang (`#10, #11, #22, #30, #33, #41, #51, #65`) bersama salinan `ARM_Ido`, `ARM_Bobol` & properti baru `balustrade`, `drawing_sheet` |
 
 ### B. Pipeline 3D-to-2D Realtime Three.js & Seluruh Pemeran
 | Komponen | Lokasi | Status |
@@ -33,16 +34,17 @@ Baca terlebih dahulu:
 
 ---
 
-## 2. Progres Katalog 71 Latihan & Daftar 8 Latihan Tersisa
+## 2. Progres Katalog 71 Latihan (71/71 — 100% SELESAI)
 
-- **Sudah diadaptasi dari katalog 71 latihan:** **63 latihan (~88,7%)**
+- **Sudah diadaptasi dari katalog 71 latihan:** **71 latihan (100%)**
   - Studi gerak (`studi-gerak/`): `#06, #12, #25, #43, #44 (Interaksi: mengusap telapak, sumber 44–76), #46, #47, #49` (8)
   - Gerak fisik (`gerak-fisik/`): `#05, #15, #17, #18, #34, #37, #45, #52, #56, #60` (10)
   - Gerak lari Gelombang 1 (`gerak-lari/`): `#07, #08, #23, #38, #54 (lorong), #55, #59, #13, #54 (hindar bola), #63, #64 (melayang), #64 (tengkurap), #14, #16, #19, #24, #09, #20` (18)
   - Gerak benda Gelombang 2 (`gerak-benda/`): `#01, #02, #26, #29, #31, #53, #03 (Benda), #27, #28, #40, #44 (Benda: menahan benda di meja, sumber 0–44), #48, #57` (13)
   - Gerak interaksi Gelombang 3 (`gerak-interaksi/`): `#03 (Gendong), #04 (ayun), #04 (angkat dari bola), #64 (kursi ke pelukan), #21, #32, #35, #36, #39, #42, #50, #58, #61, #62` (14)
+  - Gerak akting Gelombang 4 (`gerak-akting/`): `#10, #11, #22, #30, #33, #41, #51, #65` (8)
 - **Gerakan alami kucing tambahan:** **5 rangkaian** (`AN_Popo_feline`, `AN_Popo_wake`, `AN_Popo_stretch`, `AN_Popo_wash`, `AN_Popo_pounce`)
-- **Belum diimplementasikan:** **8 latihan** (Gelombang 4 = 8; total tepat `63 + 8 = 71`).
+- **Belum diimplementasikan:** **0 latihan** (`8 + 10 + 18 + 13 + 14 + 8 = 71/71`).
   > **Catatan audit daftar Gelombang 2:** Revisi sebelumnya menulis header Gelombang 2 = 14 (Tumpuan 6 + Benda "8") dengan 12 baris tertulis. Audit silang terhadap seluruh 71 entri `docs/bluey-reference/gerak-65/latihan.json` membuktikan sisa Tumpuan = **6** dan sisa Benda = **7** (10 total Benda dikurangi 3 di `gerak-fisik` [`#18, #37, #56`], karena `#44` di `studi-gerak` hanya mencakup `#44 Interaksi` frame 44–76, belum `#44 Benda` frame 0–44 *Menahan benda di meja sambil berbicara*). Dengan memasukkan `#44` Benda, Gelombang 2 genap **13 latihan** dan jumlah katalog pas `36 + 13 + 14 + 8 = 71`.
 
 ### Gelombang 1 — Locomotion, Akrobatik, & Merangkak (Prioritas Tertinggi · 18/18 ✅ SELESAI)
@@ -110,21 +112,22 @@ Paket terverifikasi di `characters/popo/gerak-interaksi/` (`Popo_Interaksi.blend
   - ✅ `#61` `AN_Popo_hug_two_stairs` (F749–804) — Merangkul dua anak di tangga (partner `ARM_Ido` 0,62 + `ARM_Bobol` 0,62 + tangga)
   - ✅ `#62` `AN_Popo_join_group_huddle` (F805–860) — Masuk ke kelompok dan merapat (partner `ARM_Bobol` 0,90 + `ARM_Ido` 0,78)
 
-### Gelombang 4 — Akting Halus, Dialog, & Ekspansi Rig Bicara (8 latihan + Ekspansi Cast)
-Target output: `characters/popo/gerak-akting/` + perluasan `build_popo_speech.py` menjadi multi-karakter.
+### Gelombang 4 — Akting Halus, Fokus Pandang, & Dialog (8/8 ✅ SELESAI — Katalog 71/71 Lengkap!)
+Paket terverifikasi di `characters/popo/gerak-akting/` (`Popo_Akting.blend`, `Popo_Akting.mp4`, `Pose.png`, `Ringkas.png`, `gerak.json`, `index.html`, `README.md`) via `tools/halo_cats/acting_actions.py` + `build_physical.py --acting`, memakai salinan rig sekunder `ARM_Ido` dan `ARM_Bobol` serta properti baru `balustrade` dan `drawing_sheet` tanpa mengubah paket sumber.
 
-- **Akting & Fokus Pandang (8 tersisa):**
-  - `#10` Mata mengikuti bola saat badan rebah
-  - `#11` Menahan tatapan ketika ragu
-  - `#22` Menjelaskan lalu bertolak pinggang
-  - `#30` Menoleh di balik pagar tangga
-  - `#33` Berganti fokus antara gambar dan orang
-  - `#41` Memohon sambil menempelkan tangan ke pipi
-  - `#51` Mengalihkan ajakan dari kiri ke kanan
-  - `#65` Menjawab sambil tetap duduk
-- **Ekspansi Rig Bicara & Pustaka Klip Reusable di Three.js:**
-  1. Terapkan shape keys viseme `SM_Rongga mulut` (`build_popo_speech.py`) dan koordinator emosi (`engine/popo_face_rig.js`, `engine/popo_expression.js`, `engine/halo_mouth.js`) ke 10 kucing Halo lainnya + Naoki (buka mulut bicara A/I/U/E/O).
-  2. Ekspor setiap Action Popo (`AN_Popo_leap`, `AN_Popo_feline`, `AN_Popo_wake`, `AN_Popo_pounce`, dst.) menjadi pustaka klip animasi ringan terpisah (`animations/*.glb` atau JSON track tulang) yang bisa di-*load* dan di-*crossfade* di `engine/three_2d_stage.js` pada seluruh 11 kucing Halo.
+- **Akting & Fokus Pandang (8/8 ✅):**
+  - ✅ `#10` `AN_Popo_prone_follow_ball` (F1–56) — Mata mengikuti bola saat badan rebah (bola + karpet)
+  - ✅ `#11` `AN_Popo_hold_doubt_gaze` (F57–116) — Menahan tatapan ketika ragu (karpet)
+  - ✅ `#22` `AN_Popo_explain_to_hip` (F117–196) — Menjelaskan lalu bertolak pinggang (karpet; `IK_Hand.R` mengikuti `Hips`)
+  - ✅ `#30` `AN_Popo_balustrade_turn` (F197–268) — Menoleh di balik pagar tangga (pagar tangga `balustrade`)
+  - ✅ `#33` `AN_Popo_focus_art_and_person` (F269–340) — Berganti fokus antara gambar dan orang (partner `ARM_Bobol` 0,94 + meja gambar `drawing_sheet` + karpet)
+  - ✅ `#41` `AN_Popo_plead_hands_cheek` (F341–408) — Memohon sambil menempelkan tangan ke pipi (karpet; `IK_Hand.L/R` mengikuti tulang `Head`)
+  - ✅ `#51` `AN_Popo_redirect_invite_lr` (F409–484) — Mengalihkan ajakan dari kiri ke kanan (partner `ARM_Ido` 0,78 di kiri + `ARM_Bobol` 0,86 di kanan + karpet)
+  - ✅ `#65` `AN_Popo_seated_answer` (F485–556) — Menjawab sambil tetap duduk (kasur `mattress`)
+
+### Tahap Lanjutan Berikutnya — Ekspansi Rig Bicara & Pustaka Klip Reusable di Three.js
+1. Terapkan shape keys viseme `SM_Rongga mulut` (`build_popo_speech.py`) dan koordinator emosi (`engine/popo_face_rig.js`, `engine/popo_expression.js`, `engine/halo_mouth.js`) ke 10 kucing Halo lainnya + Naoki (buka mulut bicara A/I/U/E/O).
+2. Ekspor setiap Action Popo (`AN_Popo_leap`, `AN_Popo_feline`, `AN_Popo_wake`, `AN_Popo_pounce`, dst.) menjadi pustaka klip animasi ringan terpisah (`animations/*.glb` atau JSON track tulang) yang bisa di-*load* dan di-*crossfade* di `engine/three_2d_stage.js` pada seluruh 11 kucing Halo.
 
 ---
 
