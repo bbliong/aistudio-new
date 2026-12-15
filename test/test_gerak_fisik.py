@@ -101,3 +101,42 @@ class GerakFisik(unittest.TestCase):
         for name in ["Popo_Lari.blend", "Popo_Lari.mp4", "Pose.png", "Ringkas.png",
                      "gerak.json", "index.html", "README.md"]:
             self.assertGreater((folder / name).stat().st_size, 0, f"Empty/missing {name}")
+
+    def test_rangkaian_benda_gelombang2(self):
+        folder = FOLDER.parent / "gerak-benda"
+        shots = json.loads((folder / "gerak.json").read_text(encoding="utf8"))
+        expected_actions = [
+            "AN_Popo_ball_stand",
+            "AN_Popo_table_peek",
+            "AN_Popo_ball_balance",
+            "AN_Popo_chair_ride",
+            "AN_Popo_cheek_talk",
+            "AN_Popo_low_rise_cross",
+            "AN_Popo_ball_bounce_duo",
+            "AN_Popo_ball_push",
+            "AN_Popo_ball_stairs",
+            "AN_Popo_ball_peek",
+            "AN_Popo_table_hold_talk",
+            "AN_Popo_book_release",
+            "AN_Popo_push_chair_board",
+        ]
+        self.assertEqual([s["action"] for s in shots], expected_actions)
+        expected_clips = [[1], [2], [26], [29], [31], [53], [3], [27], [28], [40], [44], [48], [57]]
+        self.assertEqual([s["clips"] for s in shots], expected_clips)
+        cursor = 1
+        for shot in shots:
+            self.assertEqual(shot["start"], cursor)
+            frames = shot["qaFrames"]
+            self.assertEqual(frames, sorted(set(frames)))
+            self.assertEqual(len(frames), 6)
+            self.assertTrue(cursor <= frames[0] < frames[-1] <= shot["end"])
+            self.assertIsNotNone(shot["prop"], f"Missing prop on {shot['action']}")
+            cursor = shot["end"] + 1
+        self.assertEqual(cursor - 1, 812)
+        page = (folder / "index.html").read_text(encoding="utf8")
+        self.assertIn("const shots=" + json.dumps(shots) + ";", page)
+        self.assertIn("Popo_Benda.mp4", page)
+        self.assertNotIn("Popo_Fisik", page)
+        for name in ["Popo_Benda.blend", "Popo_Benda.mp4", "Pose.png", "Ringkas.png",
+                     "gerak.json", "index.html", "README.md"]:
+            self.assertGreater((folder / name).stat().st_size, 0, f"Empty/missing {name}")

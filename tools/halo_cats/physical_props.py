@@ -143,3 +143,97 @@ def bench(root):
     box(root, "Papan bangku", (0, -.01, 2.22), (2.72, 1.06, .09), "F4C389", .03)
     box(root, "Sandaran bangku", (0, .52, 2.74), (2.72, .14, .56), "E4A56B", .04)
     oval(root, "Bayangan kolong", (0, 0, .001), (1.45, .72, .001), "BDD5CA")
+
+
+def counter(root):
+    # Kitchen counter/table for crouch-and-peek (#02). Top surface z=1.80.
+    # Solid pastel front panel occludes crouched Popo cleanly from front camera.
+    box(root, "Kabinet meja", (0, .04, .85), (2.42, .74, 1.70), "EEDCC5", .03)
+    box(root, "Bingkai depan", (0, -.34, .85), (2.28, .05, 1.54), "DFC5A4", .02)
+    for sx in (-.58, .58):
+        box(root, f"Pintu kabinet {sx:.2f}", (sx, -.36, .85), (1.02, .04, 1.38), "F7EAD7", .022)
+        oval(root, f"Gagang kabinet {sx:.2f}", (sx + (-.34 if sx > 0 else .34), -.40, .94), (.045, .035, .045), "C6845E")
+    box(root, "Daun meja bawah", (0, 0, 1.70), (2.58, .90, .12), "C6845E", .035)
+    box(root, "Daun meja atas", (0, -.01, 1.76), (2.60, .92, .08), "F3BE86", .028)
+    box(root, "Lis meja", (0, -.46, 1.78), (2.54, .03, .03), "FFE1BA", .008)
+    oval(root, "Bayangan meja", (0, 0, .001), (1.50, .70, .001), "C1D9CE")
+
+
+def work_table(root):
+    # Waist-height table (top z=1.14) with a pastel green jar/object on top (#44).
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = sx * .92, sy * .36
+            box(root, f"Kaki meja {sx}_{sy}", (x, y, .54), (.12, .12, 1.08), "B77056", .02)
+            oval(root, f"Bayangan kaki meja {sx}_{sy}", (x, y, .001), (.13, .12, .001), "B6D1C4")
+    box(root, "Rangka meja", (0, 0, 1.02), (1.98, .82, .10), "C6845E", .025)
+    box(root, "Permukaan meja", (0, 0, 1.10), (2.14, .92, .08), "F2BD85", .028)
+    box(root, "Lis meja kerja", (0, -.46, 1.12), (2.08, .025, .025), "FFE1BA", .008)
+    # Green ceramic kitchen jar/canister held steady by Popo's right paw.
+    gx, gy = -.34, -.02
+    box(root, "Benda hijau dasar", (gx, gy, 1.29), (.34, .32, .30), "3D8E6B", .065)
+    box(root, "Benda hijau utama", (gx, gy - .01, 1.30), (.31, .30, .27), "63BD91", .06)
+    box(root, "Tutup benda hijau", (gx, gy, 1.46), (.30, .28, .06), "EAA46C", .022)
+    oval(root, "Kilau benda hijau", (gx - .09, gy - .16, 1.35), (.045, .018, .065), "C2F2D6")
+    oval(root, "Bayangan meja kerja", (0, 0, .001), (1.28, .68, .001), "C1D9CE")
+
+
+def cushion(root):
+    # Cozy pastel floor cushion landmark for #53 (low rise & cross).
+    box(root, "Bantal lantai bawah", (0, 0, .10), (.84, .78, .18), "D97A64", .065)
+    box(root, "Bantal lantai atas", (0, 0, .19), (.80, .74, .14), "F8B195", .06)
+    oval(root, "Kancing bantal", (0, 0, .265), (.065, .065, .022), "FDE09B")
+    oval(root, "Bayangan bantal", (0, 0, .001), (.56, .52, .001), "C1D9CE")
+
+
+def stairs_sofa(root):
+    # Stairs descending along -Y plus a pastel living-room sofa past the bottom step (#28).
+    stairs(root)
+    sx, sy = -.22, -1.72
+    for dx in (-.78, .78):
+        for dy in (-.34, .34):
+            box(root, f"Kaki sofa {dx:.2f}_{dy:.2f}", (sx + dx, sy + dy, .09), (.11, .11, .18), "A66549", .02)
+    box(root, "Rangka sofa", (sx, sy, .24), (1.76, .84, .18), "C6845E", .035)
+    box(root, "Dudukan sofa", (sx, sy - .02, .40), (1.62, .76, .20), "6EAFA5", .06)
+    box(root, "Bantal duduk sofa", (sx, sy - .04, .47), (1.56, .70, .12), "92CEC4", .05)
+    box(root, "Sandaran sofa", (sx, sy + .34, .72), (1.72, .22, .62), "5C9C93", .065)
+    for side in (-1, 1):
+        box(root, f"Lengan sofa {side}", (sx + side * .84, sy, .52), (.20, .82, .46), "5C9C93", .055)
+    oval(root, "Bayangan sofa", (sx, sy, .001), (1.12, .62, .001), "C1D9CE")
+
+
+def side_stool(root):
+    # Low wooden bedside stool (top surface z=0.78) for placing the book in #48.
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = sx * .29, sy * .23
+            box(root, f"Kaki nakas {sx}_{sy}", (x, y, .36), (.095, .095, .72), "B77056", .018)
+            oval(root, f"Bayangan kaki nakas {sx}_{sy}", (x, y, .001), (.10, .095, .001), "B6D1C4")
+    box(root, "Rak nakas", (0, 0, .28), (.60, .48, .05), "DFA16B", .015)
+    box(root, "Papan nakas", (0, 0, .74), (.78, .64, .08), "F2BD85", .025)
+    box(root, "Lis nakas", (0, -.32, .76), (.74, .02, .02), "FFE1BA", .006)
+    oval(root, "Bayangan nakas", (0, 0, .001), (.50, .44, .001), "C1D9CE")
+
+
+def book(root):
+    # Illustrated hardcover picture book (~0.62 wide x 0.44 tall) for #48 — high contrast coral/teal!
+    box(root, "Sampul buku", (0, .016, 0), (.64, .038, .44), "C85645", .014)
+    box(root, "Sampul depan", (0, -.004, 0), (.59, .026, .40), "E87660", .010)
+    box(root, "Halaman kiri", (-.14, -.020, 0), (.26, .022, .36), "FFF3D6", .008)
+    box(root, "Halaman kanan", (.14, -.020, 0), (.26, .022, .36), "FFF3D6", .008)
+    box(root, "Punggung buku", (0, .016, 0), (.052, .048, .445), "9E3F32", .008)
+    box(root, "Ilustrasi buku", (-.14, -.034, .04), (.19, .008, .17), "4DA89C", .003)
+    box(root, "Aksen buku", (-.14, -.038, -.08), (.17, .006, .06), "F2B857", .002)
+    box(root, "Teks buku", (.14, -.034, .06), (.18, .008, .05), "9E7654", .002)
+    box(root, "Teks buku 2", (.14, -.034, -.04), (.17, .008, .05), "9E7654", .002)
+
+
+def board(root):
+    # Flat pastel wooden/cork drawing board (~0.70 wide x 0.56 tall) for #57 — bold contrasting colors!
+    box(root, "Bingkai papan", (0, 0, 0), (.70, .060, .56), "A85E3D", .020)
+    box(root, "Panel papan", (0, -.016, 0), (.59, .040, .46), "79C6B8", .012)
+    box(root, "Kertas papan", (0, -.032, -.02), (.48, .016, .35), "FFF5DA", .006)
+    box(root, "Jepit papan", (0, -.034, .23), (.22, .036, .065), "E26A54", .012)
+    box(root, "Gambar papan 1", (-.10, -.044, .02), (.17, .008, .15), "E87C64", .003)
+    box(root, "Gambar papan 2", (.10, -.044, -.05), (.16, .008, .14), "F4BA4E", .003)
+

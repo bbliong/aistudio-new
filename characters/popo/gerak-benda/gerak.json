@@ -1,0 +1,236 @@
+[
+  {
+    "action": "AN_Popo_ball_stand",
+    "title": "Berdiri dari bola menggelinding",
+    "start": 1,
+    "end": 48,
+    "clips": [
+      1
+    ],
+    "prop": "Berdiri dari bola menggelinding",
+    "qaFrames": [
+      1,
+      10,
+      18,
+      24,
+      34,
+      46
+    ]
+  },
+  {
+    "action": "AN_Popo_table_peek",
+    "title": "Jongkok belakang meja lalu muncul",
+    "start": 49,
+    "end": 136,
+    "clips": [
+      2
+    ],
+    "prop": "Jongkok belakang meja lalu muncul",
+    "qaFrames": [
+      49,
+      72,
+      86,
+      106,
+      120,
+      134
+    ]
+  },
+  {
+    "action": "AN_Popo_ball_balance",
+    "title": "Menjaga keseimbangan di atas bola",
+    "start": 137,
+    "end": 196,
+    "clips": [
+      26
+    ],
+    "prop": "Menjaga keseimbangan di atas bola",
+    "qaFrames": [
+      137,
+      149,
+      156,
+      170,
+      182,
+      194
+    ]
+  },
+  {
+    "action": "AN_Popo_chair_ride",
+    "title": "Duduk di kursi bergerak",
+    "start": 197,
+    "end": 244,
+    "clips": [
+      29
+    ],
+    "prop": "Duduk di kursi bergerak",
+    "qaFrames": [
+      197,
+      210,
+      220,
+      226,
+      232,
+      242
+    ]
+  },
+  {
+    "action": "AN_Popo_cheek_talk",
+    "title": "Berbicara dengan pipi menempel",
+    "start": 245,
+    "end": 316,
+    "clips": [
+      31
+    ],
+    "prop": "Berbicara dengan pipi menempel",
+    "qaFrames": [
+      245,
+      260,
+      272,
+      293,
+      304,
+      314
+    ]
+  },
+  {
+    "action": "AN_Popo_low_rise_cross",
+    "title": "Bangkit dari rendah lalu melintas",
+    "start": 317,
+    "end": 364,
+    "clips": [
+      53
+    ],
+    "prop": "Bangkit dari rendah lalu melintas",
+    "qaFrames": [
+      317,
+      329,
+      334,
+      340,
+      350,
+      360
+    ]
+  },
+  {
+    "action": "AN_Popo_ball_bounce_duo",
+    "title": "Pantulan bersama di atas bola",
+    "start": 365,
+    "end": 412,
+    "clips": [
+      3
+    ],
+    "prop": "Pantulan bersama di atas bola",
+    "qaFrames": [
+      365,
+      369,
+      377,
+      385,
+      397,
+      408
+    ]
+  },
+  {
+    "action": "AN_Popo_ball_push",
+    "title": "Mendorong dan melepas bola",
+    "start": 413,
+    "end": 452,
+    "clips": [
+      27
+    ],
+    "prop": "Mendorong dan melepas bola",
+    "qaFrames": [
+      413,
+      420,
+      425,
+      430,
+      438,
+      450
+    ]
+  },
+  {
+    "action": "AN_Popo_ball_stairs",
+    "title": "Bola turun tangga dan memantul",
+    "start": 453,
+    "end": 536,
+    "clips": [
+      28
+    ],
+    "prop": "Bola turun tangga dan memantul",
+    "qaFrames": [
+      453,
+      470,
+      484,
+      503,
+      514,
+      530
+    ]
+  },
+  {
+    "action": "AN_Popo_ball_peek",
+    "title": "Mengintip berulang di atas bola",
+    "start": 537,
+    "end": 588,
+    "clips": [
+      40
+    ],
+    "prop": "Mengintip berulang di atas bola",
+    "qaFrames": [
+      537,
+      541,
+      545,
+      552,
+      564,
+      579
+    ]
+  },
+  {
+    "action": "AN_Popo_table_hold_talk",
+    "title": "Menahan benda di meja sambil bicara",
+    "start": 589,
+    "end": 640,
+    "clips": [
+      44
+    ],
+    "prop": "Menahan benda di meja sambil bicara",
+    "qaFrames": [
+      589,
+      597,
+      604,
+      608,
+      612,
+      631
+    ]
+  },
+  {
+    "action": "AN_Popo_book_release",
+    "title": "Dari memegang bacaan ke tangan bebas",
+    "start": 641,
+    "end": 704,
+    "clips": [
+      48
+    ],
+    "prop": "Dari memegang bacaan ke tangan bebas",
+    "qaFrames": [
+      641,
+      656,
+      668,
+      676,
+      684,
+      700
+    ]
+  },
+  {
+    "action": "AN_Popo_push_chair_board",
+    "title": "Mendorong kursi sambil bawa papan",
+    "start": 705,
+    "end": 812,
+    "clips": [
+      57
+    ],
+    "prop": "Mendorong kursi sambil bawa papan",
+    "qaFrames": [
+      705,
+      720,
+      740,
+      770,
+      792,
+      808
+    ]
+  }
+]

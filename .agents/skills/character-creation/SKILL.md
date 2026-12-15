@@ -19,7 +19,7 @@ Untuk gerak fisik, jalankan `python tools/studi_gerak.py --latihan <kata atau ID
 | Koreksi satu karakter | Bandingkan paket saat ini dengan referensi. Pilih perubahan terkecil lewat [peta UV dan rig](references/tekstur-rig.md). Jika ada suntingan manual di Blender, pertahankan pada salinan paket atau pindahkan ke generator sebelum membangun ulang. |
 | Tekstur saja | Gunakan uji terisolasi di bawah. Serahkan PNG yang diminta dan jelaskan jika hasil juga memerlukan material, UV, atau geometri baru. |
 | Rig, ekspresi atau video | Baca [peta UV dan rig](references/tekstur-rig.md) serta [uji dan penyerahan](references/verifikasi.md). Jika pengguna meminta rig netral, buat salinan terpisah, nonaktifkan NLA pada salinan, kosongkan aksi aktif, pulihkan pose dan properti kontrol, lalu periksa IK dan ekspresi. Simpan performa Halo asli. |
-| Membuat ulang animasi Popo | Ikuti [panduan animasi Popo](references/animasi-popo.md) untuk membangun ulang, memeriksa (`--check`/`--qa`), dan mengekspor paket `bluey-motion`, `studi-gerak`, `bicara`, `gerak-fisik`, `gerak-kucing`, atau `gerak-lari` (Gelombang 1: 18 latihan). |
+| Membuat ulang animasi Popo | Ikuti [panduan animasi Popo](references/animasi-popo.md) untuk membangun ulang, memeriksa (`--check`/`--qa`), dan mengekspor paket `bluey-motion`, `studi-gerak`, `bicara`, `gerak-fisik`, `gerak-kucing`, `gerak-lari` (Gelombang 1: 18 latihan), atau `gerak-benda` (Gelombang 2: 13 latihan). |
 | Model manusia seperti Naoki | Jalur terpisah di `tools/naoki_v2/`. Jangan salin indeks mesh, jumlah tulang, driver, atau pengujian Naoki ke kucing. |
 | Adegan pemain web | Ikuti aturan paket ilustrasi, rig dan skinning di `AGENTS.md`. Berkas Blender tidak mendaftarkan karakter ke pemain web. |
 
