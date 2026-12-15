@@ -1,0 +1,996 @@
+{
+  "id": "video_bingo_recreate",
+  "title": "Masalah Bagus Popo",
+  "sourceBeatDoc": "docs/bluey-reference/script-storyboard/bingo.md",
+  "storyboardDoc": "docs/VIDEO-BINGO-RECREATE.md",
+  "fps": 24,
+  "totalFrames": 2880,
+  "durationSec": 120.0,
+  "resolution": {
+    "width": 404,
+    "height": 302,
+    "baseWidth": 962,
+    "baseHeight": 720,
+    "percentage": 42
+  },
+  "cast": {
+    "popo": {
+      "name": "Popo",
+      "role": "Anak kecil pemeran utama",
+      "scale": 0.7,
+      "source": "characters/popo/bicara/Popo_Bicara.blend"
+    },
+    "bambang": {
+      "name": "Bambang",
+      "role": "Ayah / dewasa sibuk memperbaiki tangki",
+      "scale": 1.18,
+      "source": "characters/bambang/gerak-popo/Bambang_Gerak_Popo.blend"
+    },
+    "belang": {
+      "name": "Belang",
+      "role": "Ibu / dewasa hangat yang membingkai ulang rasa bosan",
+      "scale": 0.98,
+      "source": "characters/belang/gerak-popo/Belang_Gerak_Popo.blend"
+    },
+    "bobol": {
+      "name": "Bobol",
+      "role": "Kakak / teman main yang pergi lalu kembali",
+      "scale": 0.72,
+      "source": "characters/bobol/gerak-popo/Bobol_Gerak_Popo.blend"
+    },
+    "ido": {
+      "name": "Ido",
+      "role": "Adik / teman main yang ikut pergi lalu kembali",
+      "scale": 0.7,
+      "source": "characters/ido/gerak-popo/Ido_Gerak_Popo.blend"
+    }
+  },
+  "usedCatalogActions": [
+    "AN_Popo_06_sway",
+    "AN_Popo_12_kicks",
+    "AN_Popo_25_glance",
+    "AN_Popo_43_explain",
+    "AN_Popo_44_rub",
+    "AN_Popo_46_soften",
+    "AN_Popo_47_point",
+    "AN_Popo_49_present",
+    "AN_Popo_ball_push",
+    "AN_Popo_chair",
+    "AN_Popo_explain_to_hip",
+    "AN_Popo_eye_level_talk",
+    "AN_Popo_feline",
+    "AN_Popo_focus_art_and_person",
+    "AN_Popo_head_pat_receive",
+    "AN_Popo_hold_doubt_gaze",
+    "AN_Popo_kneel_touch_shoulder",
+    "AN_Popo_laugh_together",
+    "AN_Popo_leap",
+    "AN_Popo_palms_respond",
+    "AN_Popo_pickup",
+    "AN_Popo_plead_hands_cheek",
+    "AN_Popo_prone_follow_ball",
+    "AN_Popo_seated_answer",
+    "AN_Popo_spin_star",
+    "AN_Popo_stairs_hesitate",
+    "AN_Popo_table_hold_talk",
+    "AN_Popo_table_peek",
+    "AN_Popo_wait_left_behind"
+  ],
+  "shotCount": 16,
+  "shots": [
+    {
+      "id": "S01",
+      "title": "Pembuka Keluarga Menari",
+      "beatRef": "0:15 Pembuka keluarga — lompat menari",
+      "start": 1,
+      "end": 180,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Wide",
+      "zone": "A",
+      "camera": "Kamera_S01",
+      "qaFrame": 76,
+      "characters": [
+        "popo",
+        "bobol",
+        "ido",
+        "belang",
+        "bambang"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_spin_star",
+          "AN_Popo_leap",
+          "AN_Popo_06_sway"
+        ],
+        "bobol": [
+          "AN_Popo_06_sway",
+          "AN_Popo_laugh_together"
+        ],
+        "ido": [
+          "AN_Popo_12_kicks",
+          "AN_Popo_06_sway"
+        ],
+        "belang": [
+          "AN_Popo_laugh_together"
+        ],
+        "bambang": [
+          "AN_Popo_laugh_together"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 38,
+          "end": 162,
+          "text": "Pagi semuanya! Ayo kita main bareng hari ini!"
+        }
+      ],
+      "cardText": null,
+      "props": []
+    },
+    {
+      "id": "S02",
+      "title": "Teman Main Pamit Pergi",
+      "beatRef": "0:30–0:45 Teman main pergi meninggalkan Popo",
+      "start": 181,
+      "end": 360,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Medium",
+      "zone": "B",
+      "camera": "Kamera_S02",
+      "qaFrame": 245,
+      "characters": [
+        "popo",
+        "bobol",
+        "ido",
+        "belang"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_wait_left_behind"
+        ],
+        "bobol": [
+          "AN_Popo_47_point",
+          "AN_Popo_49_present"
+        ],
+        "ido": [
+          "AN_Popo_06_sway",
+          "AN_Popo_47_point"
+        ],
+        "belang": [
+          "AN_Popo_49_present"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "bobol",
+          "start": 195,
+          "end": 278,
+          "text": "Popo, aku sama Ido ikut Ibu sebentar ya!"
+        },
+        {
+          "speaker": "popo",
+          "start": 286,
+          "end": 350,
+          "text": "Lho, terus aku main sama siapa?"
+        }
+      ],
+      "cardText": null,
+      "props": []
+    },
+    {
+      "id": "S03",
+      "title": "Ayah Sibuk Betulkan Tangki",
+      "beatRef": "1:00–1:15 Dewasa tangan pinggang cemas & pegang tangki datar",
+      "start": 361,
+      "end": 540,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Medium",
+      "zone": "C1",
+      "camera": "Kamera_S03",
+      "qaFrame": 450,
+      "characters": [
+        "bambang",
+        "popo"
+      ],
+      "actions": {
+        "bambang": [
+          "AN_Popo_table_hold_talk",
+          "AN_Popo_explain_to_hip"
+        ],
+        "popo": [
+          "AN_Popo_hold_doubt_gaze",
+          "AN_Popo_25_glance"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "bambang",
+          "start": 380,
+          "end": 524,
+          "text": "Maaf ya, Po. Tangki air ini bocor, Ayah betulkan dulu."
+        }
+      ],
+      "cardText": null,
+      "props": []
+    },
+    {
+      "id": "S04",
+      "title": "Sendiri di Ruang Keluarga Luas",
+      "beatRef": "1:30–1:45 Sendiri terkejut & main sendiri canggung melirik",
+      "start": 541,
+      "end": 720,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Wide",
+      "zone": "A",
+      "camera": "Kamera_S04",
+      "qaFrame": 632,
+      "characters": [
+        "popo"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_25_glance",
+          "AN_Popo_44_rub",
+          "AN_Popo_hold_doubt_gaze"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 562,
+          "end": 706,
+          "text": "Sepi sekali... Semua sibuk. Ya sudah, aku main sendiri saja."
+        }
+      ],
+      "cardText": null,
+      "props": []
+    },
+    {
+      "id": "S05",
+      "title": "Gagal #1 — Main Bola Dua Orang Sendiri",
+      "beatRef": "Eskalasi awal — permainan dua orang gagal dimainkan sendiri",
+      "start": 721,
+      "end": 900,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Medium",
+      "zone": "A",
+      "camera": "Kamera_S05",
+      "qaFrame": 815,
+      "characters": [
+        "popo"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_ball_push",
+          "AN_Popo_prone_follow_ball"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 738,
+          "end": 886,
+          "text": "Lempar bola, lalu tangkap sendiri! Yah, malah menggelinding jauh..."
+        }
+      ],
+      "cardText": null,
+      "props": [
+        "bola_toska"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Gagal #2 — Main Kursi Canggung Sendiri",
+      "beatRef": "Eskalasi awal — rutinitas bermain di kursi tanpa lawan",
+      "start": 901,
+      "end": 1080,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Medium",
+      "zone": "A",
+      "camera": "Kamera_S06",
+      "qaFrame": 945,
+      "characters": [
+        "popo"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_chair",
+          "AN_Popo_hold_doubt_gaze"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 920,
+          "end": 1066,
+          "text": "Main tebak-tebakan di kursi juga aneh kalau tidak ada lawannya..."
+        }
+      ],
+      "cardText": null,
+      "props": [
+        "kursi_pastel",
+        "bantal_lantai"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Gagal #3 — Kulkas & Wadah Tidak Kooperatif",
+      "beatRef": "2:30–3:00 Frustrasi kulkas, mengintip, & wadah buah rewel",
+      "start": 1081,
+      "end": 1260,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Medium",
+      "zone": "C2",
+      "camera": "Kamera_S07",
+      "qaFrame": 1175,
+      "characters": [
+        "popo"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_table_peek",
+          "AN_Popo_plead_hands_cheek"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 1098,
+          "end": 1246,
+          "text": "Aduh, wadah buah di kulkas susah dibuka! Kenapa semua rewel sih?"
+        }
+      ],
+      "cardText": null,
+      "props": []
+    },
+    {
+      "id": "S08",
+      "title": "Ayah Lelah & Popo Menengadah Khawatir",
+      "beatRef": "2:00 & 4:00 Dewasa kelopak setengah lelah & anak menengadah khawatir",
+      "start": 1261,
+      "end": 1440,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Medium",
+      "zone": "C1",
+      "camera": "Kamera_S08",
+      "qaFrame": 1350,
+      "characters": [
+        "bambang",
+        "popo"
+      ],
+      "actions": {
+        "bambang": [
+          "AN_Popo_table_hold_talk",
+          "AN_Popo_43_explain"
+        ],
+        "popo": [
+          "AN_Popo_plead_hands_cheek",
+          "AN_Popo_hold_doubt_gaze"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 1276,
+          "end": 1344,
+          "text": "Ayah, aku bosan sekali..."
+        },
+        {
+          "speaker": "bambang",
+          "start": 1352,
+          "end": 1430,
+          "text": "Tunggu sebentar ya, Po. Pipa ini hampir beres."
+        }
+      ],
+      "cardText": null,
+      "props": []
+    },
+    {
+      "id": "S09",
+      "title": "Reframe Bosan — Masalah Bagus",
+      "beatRef": "2:15 & 3:45 Berlutut menenangkan, sejajar mata, membingkai ulang bosan",
+      "start": 1441,
+      "end": 1656,
+      "length": 216,
+      "durationSec": 9.0,
+      "framing": "Medium-CU",
+      "zone": "A",
+      "camera": "Kamera_S09",
+      "qaFrame": 1548,
+      "characters": [
+        "belang",
+        "popo"
+      ],
+      "actions": {
+        "belang": [
+          "AN_Popo_kneel_touch_shoulder",
+          "AN_Popo_eye_level_talk"
+        ],
+        "popo": [
+          "AN_Popo_head_pat_receive",
+          "AN_Popo_46_soften"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "belang",
+          "start": 1460,
+          "end": 1552,
+          "text": "Bosan itu wajar, Po. Ibu juga kadang begitu."
+        },
+        {
+          "speaker": "belang",
+          "start": 1558,
+          "end": 1646,
+          "text": "Kamu cuma butuh satu masalah bagus untuk dipecahkan."
+        }
+      ],
+      "cardText": null,
+      "props": []
+    },
+    {
+      "id": "S10",
+      "title": "Duduk Sendiri Mengamati Puzzle",
+      "beatRef": "4:45–5:00 Duduk lantai main puzzle sendiri, dewasa jauh di latar",
+      "start": 1657,
+      "end": 1836,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Wide",
+      "zone": "A",
+      "camera": "Kamera_S10",
+      "qaFrame": 1755,
+      "characters": [
+        "popo",
+        "bambang"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_feline",
+          "AN_Popo_seated_answer"
+        ],
+        "bambang": [
+          "AN_Popo_table_hold_talk"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 1678,
+          "end": 1824,
+          "text": "Masalah bagus... Coba lihat puzzle ini. Loh, satu kepingannya hilang!"
+        }
+      ],
+      "cardText": null,
+      "props": [
+        "papan_puzzle_kosong",
+        "bantal_lantai"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Titik Balik — Menemukan Kartu Petunjuk",
+      "beatRef": "5:15–5:20 Berdiri terkejut & memegang kartu petunjuk",
+      "start": 1837,
+      "end": 2016,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Medium",
+      "zone": "A",
+      "camera": "Kamera_S11",
+      "qaFrame": 1935,
+      "characters": [
+        "popo"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_pickup",
+          "AN_Popo_47_point",
+          "AN_Popo_49_present"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 1854,
+          "end": 2004,
+          "text": "Aha! Ada kartu petunjuk di dekat bantal! Ini dia masalah bagusku!"
+        }
+      ],
+      "cardText": null,
+      "props": [
+        "papan_puzzle_kosong",
+        "bantal_lantai",
+        "kartu_petunjuk"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Menelusuri Misi di Tangga & Pagar",
+      "beatRef": "5:30–5:45 Tangga & mengintip mencari petunjuk",
+      "start": 2017,
+      "end": 2196,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Medium",
+      "zone": "D",
+      "camera": "Kamera_S12",
+      "qaFrame": 2110,
+      "characters": [
+        "popo"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_stairs_hesitate",
+          "AN_Popo_25_glance"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 2036,
+          "end": 2184,
+          "text": "Coba cek tangga dulu... lalu dekat dapur! Pasti kepingannya di sekitar sini."
+        }
+      ],
+      "cardText": null,
+      "props": [
+        "kartu_tangga"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "CU Fokus — Semut Kecil di Piring Hijau",
+      "beatRef": "6:00 CU wajah menunduk fokus ke semut di piring hijau",
+      "start": 2197,
+      "end": 2376,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "CU",
+      "zone": "A",
+      "camera": "Kamera_S13",
+      "qaFrame": 2290,
+      "characters": [
+        "popo"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_prone_follow_ball"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 2216,
+          "end": 2364,
+          "text": "Wah... lihat semut kecil di piring hijau ini! Kepingan puzzle-nya di sebelahnya!"
+        }
+      ],
+      "cardText": null,
+      "props": [
+        "piring_semut"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Bantuan Datang, Popo Sudah Bisa Memilih",
+      "beatRef": "6:15–6:23 Menoleh bangga pegang temuan saat bantuan akhirnya datang",
+      "start": 2377,
+      "end": 2556,
+      "length": 180,
+      "durationSec": 7.5,
+      "framing": "Medium",
+      "zone": "A",
+      "camera": "Kamera_S14",
+      "qaFrame": 2475,
+      "characters": [
+        "popo",
+        "bambang"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_49_present",
+          "AN_Popo_explain_to_hip"
+        ],
+        "bambang": [
+          "AN_Popo_43_explain",
+          "AN_Popo_laugh_together"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "bambang",
+          "start": 2390,
+          "end": 2456,
+          "text": "Tangkinya beres! Yuk Ayah temani main!"
+        },
+        {
+          "speaker": "popo",
+          "start": 2464,
+          "end": 2546,
+          "text": "Aku sudah ketemu sendiri, Yah! Sini lihat!"
+        }
+      ],
+      "cardText": null,
+      "props": [
+        "papan_puzzle_lengkap",
+        "piring_semut_samping"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Penutup — Keluarga Berkumpul di Puzzle",
+      "beatRef": "6:30 Keluarga berkumpul di puzzle lantai",
+      "start": 2557,
+      "end": 2760,
+      "length": 204,
+      "durationSec": 8.5,
+      "framing": "Wide",
+      "zone": "A",
+      "camera": "Kamera_S15",
+      "qaFrame": 2665,
+      "characters": [
+        "popo",
+        "bobol",
+        "ido",
+        "belang",
+        "bambang"
+      ],
+      "actions": {
+        "popo": [
+          "AN_Popo_focus_art_and_person",
+          "AN_Popo_laugh_together"
+        ],
+        "bobol": [
+          "AN_Popo_palms_respond",
+          "AN_Popo_laugh_together"
+        ],
+        "ido": [
+          "AN_Popo_06_sway",
+          "AN_Popo_laugh_together"
+        ],
+        "belang": [
+          "AN_Popo_palms_respond"
+        ],
+        "bambang": [
+          "AN_Popo_laugh_together"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "bobol",
+          "start": 2572,
+          "end": 2634,
+          "text": "Wah, Popo hebat! Puzzle-nya lengkap!"
+        },
+        {
+          "speaker": "popo",
+          "start": 2642,
+          "end": 2748,
+          "text": "Ternyata bosan jadi seru kalau ketemu masalah bagus!"
+        }
+      ],
+      "cardText": null,
+      "props": [
+        "papan_puzzle_lengkap"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Kartu Penutup Oranye-Pastel",
+      "beatRef": "6:45 Kartu kredit oranye tanpa pose",
+      "start": 2761,
+      "end": 2880,
+      "length": 120,
+      "durationSec": 5.0,
+      "framing": "Insert",
+      "zone": "E",
+      "camera": "Kamera_S16",
+      "qaFrame": 2820,
+      "characters": [],
+      "actions": {},
+      "dialog": [],
+      "cardText": "Masalah Bagus Popo — Selesai",
+      "props": []
+    }
+  ],
+  "subtitles": [
+    {
+      "index": 1,
+      "shotId": "S01",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 38,
+      "endFrame": 162,
+      "startSec": 1.54,
+      "endSec": 6.75,
+      "text": "Pagi semuanya! Ayo kita main bareng hari ini!"
+    },
+    {
+      "index": 2,
+      "shotId": "S02",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 195,
+      "endFrame": 278,
+      "startSec": 8.08,
+      "endSec": 11.58,
+      "text": "Popo, aku sama Ido ikut Ibu sebentar ya!"
+    },
+    {
+      "index": 3,
+      "shotId": "S02",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 286,
+      "endFrame": 350,
+      "startSec": 11.88,
+      "endSec": 14.58,
+      "text": "Lho, terus aku main sama siapa?"
+    },
+    {
+      "index": 4,
+      "shotId": "S03",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 380,
+      "endFrame": 524,
+      "startSec": 15.79,
+      "endSec": 21.83,
+      "text": "Maaf ya, Po. Tangki air ini bocor, Ayah betulkan dulu."
+    },
+    {
+      "index": 5,
+      "shotId": "S04",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 562,
+      "endFrame": 706,
+      "startSec": 23.38,
+      "endSec": 29.42,
+      "text": "Sepi sekali... Semua sibuk. Ya sudah, aku main sendiri saja."
+    },
+    {
+      "index": 6,
+      "shotId": "S05",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 738,
+      "endFrame": 886,
+      "startSec": 30.71,
+      "endSec": 36.92,
+      "text": "Lempar bola, lalu tangkap sendiri! Yah, malah menggelinding jauh..."
+    },
+    {
+      "index": 7,
+      "shotId": "S06",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 920,
+      "endFrame": 1066,
+      "startSec": 38.29,
+      "endSec": 44.42,
+      "text": "Main tebak-tebakan di kursi juga aneh kalau tidak ada lawannya..."
+    },
+    {
+      "index": 8,
+      "shotId": "S07",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1098,
+      "endFrame": 1246,
+      "startSec": 45.71,
+      "endSec": 51.92,
+      "text": "Aduh, wadah buah di kulkas susah dibuka! Kenapa semua rewel sih?"
+    },
+    {
+      "index": 9,
+      "shotId": "S08",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1276,
+      "endFrame": 1344,
+      "startSec": 53.12,
+      "endSec": 56.0,
+      "text": "Ayah, aku bosan sekali..."
+    },
+    {
+      "index": 10,
+      "shotId": "S08",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 1352,
+      "endFrame": 1430,
+      "startSec": 56.29,
+      "endSec": 59.58,
+      "text": "Tunggu sebentar ya, Po. Pipa ini hampir beres."
+    },
+    {
+      "index": 11,
+      "shotId": "S09",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 1460,
+      "endFrame": 1552,
+      "startSec": 60.79,
+      "endSec": 64.67,
+      "text": "Bosan itu wajar, Po. Ibu juga kadang begitu."
+    },
+    {
+      "index": 12,
+      "shotId": "S09",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 1558,
+      "endFrame": 1646,
+      "startSec": 64.88,
+      "endSec": 68.58,
+      "text": "Kamu cuma butuh satu masalah bagus untuk dipecahkan."
+    },
+    {
+      "index": 13,
+      "shotId": "S10",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1678,
+      "endFrame": 1824,
+      "startSec": 69.88,
+      "endSec": 76.0,
+      "text": "Masalah bagus... Coba lihat puzzle ini. Loh, satu kepingannya hilang!"
+    },
+    {
+      "index": 14,
+      "shotId": "S11",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1854,
+      "endFrame": 2004,
+      "startSec": 77.21,
+      "endSec": 83.5,
+      "text": "Aha! Ada kartu petunjuk di dekat bantal! Ini dia masalah bagusku!"
+    },
+    {
+      "index": 15,
+      "shotId": "S12",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 2036,
+      "endFrame": 2184,
+      "startSec": 84.79,
+      "endSec": 91.0,
+      "text": "Coba cek tangga dulu... lalu dekat dapur! Pasti kepingannya di sekitar sini."
+    },
+    {
+      "index": 16,
+      "shotId": "S13",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 2216,
+      "endFrame": 2364,
+      "startSec": 92.29,
+      "endSec": 98.5,
+      "text": "Wah... lihat semut kecil di piring hijau ini! Kepingan puzzle-nya di sebelahnya!"
+    },
+    {
+      "index": 17,
+      "shotId": "S14",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 2390,
+      "endFrame": 2456,
+      "startSec": 99.54,
+      "endSec": 102.33,
+      "text": "Tangkinya beres! Yuk Ayah temani main!"
+    },
+    {
+      "index": 18,
+      "shotId": "S14",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 2464,
+      "endFrame": 2546,
+      "startSec": 102.62,
+      "endSec": 106.08,
+      "text": "Aku sudah ketemu sendiri, Yah! Sini lihat!"
+    },
+    {
+      "index": 19,
+      "shotId": "S15",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 2572,
+      "endFrame": 2634,
+      "startSec": 107.12,
+      "endSec": 109.75,
+      "text": "Wah, Popo hebat! Puzzle-nya lengkap!"
+    },
+    {
+      "index": 20,
+      "shotId": "S15",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 2642,
+      "endFrame": 2748,
+      "startSec": 110.04,
+      "endSec": 114.5,
+      "text": "Ternyata bosan jadi seru kalau ketemu masalah bagus!"
+    }
+  ],
+  "qaFrames": [
+    76,
+    245,
+    450,
+    632,
+    815,
+    945,
+    1175,
+    1350,
+    1548,
+    1755,
+    1935,
+    2110,
+    2290,
+    2475,
+    2665,
+    2820
+  ],
+  "poseQaFrames": [
+    {
+      "id": "P01",
+      "shot": "S01",
+      "frame": 62,
+      "label": "P01 S01 · Popo Bicara (Viseme)"
+    },
+    {
+      "id": "P02",
+      "shot": "S03",
+      "frame": 420,
+      "label": "P02 S03 · Bambang Tangki Lelah"
+    },
+    {
+      "id": "P03",
+      "shot": "S05",
+      "frame": 845,
+      "label": "P03 S05 · Bola Menggelinding"
+    },
+    {
+      "id": "P04",
+      "shot": "S07",
+      "frame": 1150,
+      "label": "P04 S07 · Kulkas & Wadah"
+    },
+    {
+      "id": "P05",
+      "shot": "S09",
+      "frame": 1510,
+      "label": "P05 S09 · Belang Reframe Bosan"
+    },
+    {
+      "id": "P06",
+      "shot": "S11",
+      "frame": 1900,
+      "label": "P06 S11 · Kartu Petunjuk"
+    },
+    {
+      "id": "P07",
+      "shot": "S13",
+      "frame": 2275,
+      "label": "P07 S13 · CU Semut Piring Hijau"
+    },
+    {
+      "id": "P08",
+      "shot": "S14",
+      "frame": 2495,
+      "label": "P08 S14 · Popo Bangga Memilih"
+    }
+  ]
+}

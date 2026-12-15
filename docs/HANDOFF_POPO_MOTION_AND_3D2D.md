@@ -136,6 +136,15 @@ Audit lengkap 16 karakter (di luar referensi `bluey/` & `bingo/`) terdokumentasi
 - **1 Karakter Tidak Kompatibel Langsung (Rig Manusia Terpisah):** `naoki` (`ARM_Naoki` 31 tulang; hilang 8 tulang telinga/ekor `Ear.L/R`, `EarTip.L/R`, `Tail.01..04`; ekstra `Neck`; rest-pose berbeda besar `0,258–0,307`; sudut A-pose lengan lebar; tidak memiliki `SM_Kepala`, `SM_Rongga mulut`, `SM_Mata.L/R`, `SM_Lengan.L/R`, 7 properti kelopak, dan 4 properti jari; harus memakai jalur manusia terpisah di `tools/naoki_v2/` + retarget FK world-space seperti `build_naoki_2d.py`).
 - **5 Karakter Tidak Kompatibel (Sprite-Only 2D Tanpa `.blend`):** `babi` (Landak), `cimpuis` (Sugar Glider Abu-Abu), `gemas` (Mazz), `kukka` (Kukka), `maung` (Maung) — hanya memiliki aset sprite PNG 2D untuk `engine/rig.js`.
 
+### Tahap 4 — Film Pendek 2 Menit *"Masalah Bagus Popo"* (Recreate Beat "Bingo", ✅ SELESAI)
+Dokumentasi storyboard & shot list lengkap di `docs/VIDEO-BINGO-RECREATE.md`, generator reproduksibel di `tools/halo_cats/build_bingo_recreate.py`, komposer subtitle & contact sheet di `tools/halo_cats/compose_bingo_video.py`, streaming renderer hemat disk di `tools/halo_cats/render_bingo_mp4.py`, serta unit test di `test/test_video_bingo.py`:
+
+- **Paket Produksi (`characters/popo/video-bingo/`):**
+  - `Bingo_Recreate.blend` (`4,38 MB`, 20 tekstur ter-pack, 5 rig lengkap salinan `Popo`/`Bambang`/`Belang`/`Bobol`/`Ido` tanpa mengubah file sumber, 5 zona latar flat pastel bergaya `living_room.jpg`, 16 kamera ortografik menjaga sumbu 180°, timeline `1–2880` @ `24 fps` = `120,0 detik`).
+  - Memakai **22 Action pustaka Popo** (`studi-gerak`, `gerak-fisik`, `gerak-lari`, `gerak-benda`, `gerak-interaksi`, `gerak-akting`) + lip-sync viseme Bahasa Indonesia (`SM_Rongga mulut`, kurva `LINEAR` anti-tumpuk) + gaze-lead + kedip berkala.
+  - `shot.json`, `subtitles.srt`, `README.md`, `Ringkas.png` (`4×4` = 16 shot), `Pose.png` (`4×2` = 8 detail ekspresi/viseme/kontak), dan `Bingo_Recreate.mp4` (`H.264`, `404×302`, `24 fps`, `2880` frame = `120,0 detik`, subtitle parafrase orisinal ID).
+- **Validasi Numerik (`--check`):** **LOLOS** (`maxFootIK = 0,00005`, `maxHandIK = 0,00005`, `minFootWorldZ = 0,1470`, `minCharSep = 0,805`, `visemeHits = 17`, total bobot viseme ≤ `1,05`, 20/20 tekstur ter-pack).
+
 ### Tahap Lanjutan Berikutnya — Ekspor Pustaka Klip Reusable & Rig Bicara Web (Three.js)
 1. Ekspor setiap Action Popo (`AN_Popo_leap`, `AN_Popo_feline`, `AN_Popo_wake`, `AN_Popo_pounce`, dst.) menjadi pustaka klip animasi ringan terpisah (`animations/*.glb` atau JSON track tulang) yang bisa di-*load* dan di-*crossfade* di `engine/three_2d_stage.js` pada seluruh 11 kucing Halo.
 2. Sambungkan shape keys viseme `SM_Rongga mulut` pada 10 kucing Halo ke ekspor GLB web (`engine/popo_face_rig.js`, `engine/halo_mouth.js`) serta buat jalur retarget FK & viseme manusia khusus untuk Naoki di `tools/naoki_v2/`.
