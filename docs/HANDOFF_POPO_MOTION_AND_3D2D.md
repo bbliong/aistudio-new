@@ -145,6 +145,16 @@ Dokumentasi storyboard & shot list lengkap di `docs/VIDEO-BINGO-RECREATE.md`, ge
   - `shot.json`, `subtitles.srt`, `README.md`, `Ringkas.png` (`4×4` = 16 shot), `Pose.png` (`4×2` = 8 detail ekspresi/viseme/kontak), dan `Bingo_Recreate.mp4` (`H.264`, `404×302`, `24 fps`, `2880` frame = `120,0 detik`, subtitle parafrase orisinal ID).
 - **Validasi Numerik (`--check`):** **LOLOS** (`maxFootIK = 0,00005`, `maxHandIK = 0,00005`, `minFootWorldZ = 0,1470`, `minCharSep = 0,805`, `visemeHits = 17`, total bobot viseme ≤ `1,05`, 20/20 tekstur ter-pack).
 
+### Tahap 5 — Pustaka Scene Gaya Bluey *"Peta Bintang Ruang Tamu"* (16 Shot · 6 Framing · 3 Angle · Sumbu 180°, ✅ SELESAI)
+Dokumentasi shot list, aturan sumbu 180°/eyeline, dan panduan pakai ulang di `docs/SCENE-LIBRARY.md`, generator + validator reproduksibel di `tools/halo_cats/build_scene_library.py`, serta unit test di `test/test_scene_library.py`:
+
+- **Paket Produksi (`characters/popo/scene-library/`):**
+  - `Scene_Library.blend` (`3,21 MB`, 16 tekstur ter-pack, 4 rig lengkap salinan `Popo`/`Cupi` heterokromia/`Bambang`/`Bobol` tanpa mengubah file sumber, 1 lokasi tunggal Ruang Keluarga Pastel lengkap dengan langit-langit & lis mahkota untuk sudut rendah/tinggi, 16 kamera perspektif telephoto `46–116 mm`, timeline `1–960` @ `24 fps` = `40,0 detik`).
+  - **Cakupan lengkap 6 framing:** Wide (`2`), Long (`2`), Medium (`3`), MCU (`4`), CU (`3`), Insert (`2`); **3 angle:** Sejajar Mata (`9`), Rendah (`3`, `+13°..+15°`), Tinggi (`4`, `-34°..-16°`).
+  - **Kontinuitas sumbu 180° & eyeline match:** Seluruh 16 kamera pada sisi Selatan (`Y ≤ -2,91 < 0,35`), arah layar konsisten (`Popo`/`Bobol` kiri → kanan, `Cupi`/`Bambang` kanan → kiri), **3 pasangan shot/reverse-shot** (`S04↔S05`, `S08↔S09↔S10`, `S13↔S14`) + **2 rantai insert** (`S05→S06`, `S11→S12`), memakai **18 Action unik** dari katalog 71 gerak Popo + rig viseme bicara.
+  - `shot.json`, `README.md`, `Ringkas.png` (`4×4` = 16 shot berlabel framing + angle + arah eyeline), `Pose.png` (`4×2` = 8 panel pasangan eyeline/angle/insert).
+- **Validasi Numerik (`--check`):** **LOLOS** (`maxCamY = -2,91 < 0,35`, `maxFootIK = 0,00004`, `maxHandIK = 0,00007`, `minFootWorldZ = 0,1470`, `minCharSep = 0,785`, sightline raycast bersih, proyeksi 3D head/gaze eyeline lolos, `visemeHits = 13`, 16/16 tekstur ter-pack).
+
 ### Tahap Lanjutan Berikutnya — Ekspor Pustaka Klip Reusable & Rig Bicara Web (Three.js)
 1. Ekspor setiap Action Popo (`AN_Popo_leap`, `AN_Popo_feline`, `AN_Popo_wake`, `AN_Popo_pounce`, dst.) menjadi pustaka klip animasi ringan terpisah (`animations/*.glb` atau JSON track tulang) yang bisa di-*load* dan di-*crossfade* di `engine/three_2d_stage.js` pada seluruh 11 kucing Halo.
 2. Sambungkan shape keys viseme `SM_Rongga mulut` pada 10 kucing Halo ke ekspor GLB web (`engine/popo_face_rig.js`, `engine/halo_mouth.js`) serta buat jalur retarget FK & viseme manusia khusus untuk Naoki di `tools/naoki_v2/`.
