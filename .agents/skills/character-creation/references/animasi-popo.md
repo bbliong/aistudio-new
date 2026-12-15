@@ -1,0 +1,93 @@
+# Membuat ulang animasi dan studi gerak Popo
+
+Semua perintah dijalankan dari root repositori dengan Blender 5.3, Python, Node.js, dan FFmpeg. Simpan salinan file `.blend` terlebih dahulu bila ada suntingan manual sebelum menjalankan perintah `--build`.
+
+```powershell
+$bl = 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1')
+```
+
+## Ringkasan 5 paket animasi Popo
+
+| Paket | Folder hasil | Sumber rig | Generator utama | Rentang |
+| --- | --- | --- | --- | --- |
+| Tari ekspresif Bluey | `characters/popo/bluey-motion/` | `characters/popo/halo-mata-hitam/Popo_Halo.blend` | `tools/halo_cats/bluey_popo_motion.py`, `popo_dance.py`, `popo_paws.py`, `render_bluey_popo.py` | 1–192 (8 dtk) |
+| Studi gerak 8 klip | `characters/popo/studi-gerak/` | `characters/popo/bluey-motion/Popo_Bluey_Expressive.blend` | `tools/halo_cats/build_studies.py`, `study_actions.py`, `tools/studi_gerak.py` | 1–406 (17 dtk) |
+| Popo bicara & emosi | `characters/popo/bicara/` | `characters/popo/studi-gerak/Popo_Studi.blend` | `tools/halo_cats/build_popo_speech.py`, `package_speech.mjs`, `engine/halo_mouth.js`, `popo_face_rig.js`, `popo_expression.js` | 406f + audio |
+| Gerak fisik (6 latihan) | `characters/popo/gerak-fisik/` | `characters/popo/bluey-motion/Popo_Bluey_Expressive.blend` | `tools/halo_cats/build_physical.py`, `physical_actions.py`, `physical_props.py`, `export_physical.ps1` | 1–518 (21,6 dtk) |
+| Gerak alami kucing (4 latihan) | `characters/popo/gerak-kucing/` | `characters/popo/bluey-motion/Popo_Bluey_Expressive.blend` | `tools/halo_cats/build_physical.py --cats`, `cat_actions.py`, `export_physical.ps1 -Cats` | 1–312 (13 dtk) |
+
+## 1. Tari ekspresif Bluey (`bluey-motion/`)
+
+Salin dulu empat tekstur (`Body.png`, `Body_Outline.png`, `Popo_Eye.png`, `eye_outline.png`) dari `characters/popo/halo-mata-hitam/` ke folder tujuan bila membuat folder baru. Gunakan `--block` sebelum path tujuan untuk pose bertahap.
+
+```powershell
+& $bl @flags characters/popo/halo-mata-hitam/Popo_Halo.blend -P tools/halo_cats/bluey_popo_motion.py -- characters/popo/bluey-motion/Popo_Bluey_Expressive.blend
+& $bl @flags characters/popo/bluey-motion/Popo_Bluey_Expressive.blend -P tools/halo_cats/render_bluey_popo.py -- --check out/bluey_popo
+```
+
+Ganti `--check` dengan `--movie` untuk merender 192 frame penuh (24 fps), atau hilangkan opsi tersebut untuk lembar 36 pose. Detail kontrol tangan (`Tunjuk`, `Kepal`, `Buka`, `Genggam`) dan `Kelopak Senyum` ada di [README bluey-motion](../../../../characters/popo/bluey-motion/README.md).
+
+## 2. Studi gerak 8 klip (`studi-gerak/`)
+
+Membuat `Popo_Studi.blend` (406 frame) dan `studi.json` dari `Popo_Bluey_Expressive.blend`. Tambahkan `--check` setelah `--` untuk pemeriksaan rig saja atau `--qa` untuk 40 sampel kecil.
+
+```powershell
+$script = 'tools/halo_cats/build_studies.py'
+$out = 'characters/popo/studi-gerak'
+& $bl @flags characters/popo/bluey-motion/Popo_Bluey_Expressive.blend -P $script -- --build
+& $bl @flags "$out/Popo_Studi.blend" -P $script --
+$length = (Get-Content "$out/studi.json" -Raw | ConvertFrom-Json).studies[-1].end
+ffmpeg -y -framerate 24 -start_number 1 -i out/gerak65/render/full/popo_%03d.png -frames:v $length -c:v libx264 -crf 15 -g 1 -pix_fmt yuv420p -movflags +faststart -an "$out/Popo_Studi.mp4"
+python tools/studi_gerak.py --cek --html
+```
+
+## 3. Popo bicara dan emosi (`bicara/`)
+
+Membangun `Popo_Bicara.blend`, `popo_bicara.glb`, dan `popo_bicara.json` dari `Popo_Studi.blend`, lalu membungkus pemutar offline ke `out/mulut/Popo_Bicara.html`.
+
+```powershell
+& $bl @flags -P tools/halo_cats/build_popo_speech.py
+node tools/halo_cats/package_speech.mjs
+```
+
+Kontrol manual di Blender: atur `ARM_Popo` → `Head` → `Mulut Manual = 1`, lalu ubah shape keys pada `SM_Rongga mulut`. Untuk integrasi Three.js (`engine/halo_mouth.js`, `engine/popo_face_rig.js`, `engine/popo_expression.js`), lihat [README bicara](../../../../characters/popo/bicara/README.md).
+
+## 4. Gerak fisik 6 latihan (`gerak-fisik/`)
+
+Meliputi lompat (1–48), mengambil bintang (49–114), menangkap bola (115–190), naik-turun kursi (191–270), menggendong Ido (271–374), dan rangkaian empat kaki/duduk/rebah `AN_Popo_feline` (375–518).
+
+```powershell
+$script = 'tools/halo_cats/build_physical.py'
+$file = 'characters/popo/gerak-fisik/Popo_Fisik.blend'
+& $bl @flags characters/popo/bluey-motion/Popo_Bluey_Expressive.blend -P $script -- --build
+& $bl @flags $file -P $script -- --check
+& $bl @flags $file -P $script -- --gpu
+& ./tools/halo_cats/export_physical.ps1 -Ffmpeg 'ffmpeg'
+```
+
+Ganti `--gpu` dengan `--qa` untuk 36 frame uji, atau hilangkan `--gpu` bila merender lewat CPU.
+
+## 5. Gerak alami kucing 4 latihan (`gerak-kucing/`)
+
+Meliputi bangun (`AN_Popo_wake`, 1–68), menggeliat & menguap (`AN_Popo_stretch`, 69–136), membersihkan pipi (`AN_Popo_wash`, 137–222), dan menerkam bola (`AN_Popo_pounce`, 223–312).
+
+```powershell
+$script = 'tools/halo_cats/build_physical.py'
+$file = 'characters/popo/gerak-kucing/Popo_Kucing.blend'
+& $bl @flags characters/popo/bluey-motion/Popo_Bluey_Expressive.blend -P $script -- --cats --build
+& $bl @flags $file -P $script -- --cats --check
+& $bl @flags $file -P $script -- --cats --gpu
+& ./tools/halo_cats/export_physical.ps1 -Cats -Ffmpeg 'ffmpeg'
+```
+
+Ganti `--gpu` dengan `--qa` untuk 24 frame pilihan. Koreografi tersimpan di `tools/halo_cats/cat_actions.py`.
+
+## Verifikasi otomatis
+
+Jalankan setelah mengubah katalog gerak, skrip latihan, atau modul ekspresi/bicara Popo:
+
+```powershell
+python -m unittest discover -s test -p "test_*.py"
+node --test --test-name-pattern="Popo" test/engine.test.mjs
+```

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Popo bicara · Puppet Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#163c36;font:15px/1.4 "Segoe UI",sans-serif}
+header, .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:16px 4vw;background:#113c37;color:white;justify-content:space-between}
+header strong{font:600 21px Georgia,serif}header span{font-size:13px;color:#cde7de}
+main{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(340px,1fr);gap:3vw;max-width:1350px;margin:auto;padding:26px 4vw}
+h1{font:normal 34px Georgia,serif;margin:0 0 16px}h2,label.title{display:block;font:700 12px "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:1.3px;color:#347368;margin:18px 0 9px}
+canvas{display:block;width:100%;height:clamp(365px,68vh,735px);border-radius:16px;background:#dbebe4}
+button,select{border:1px solid #cbdad1;border-radius:9px;padding:9px 12px;background:white;color:inherit;font:inherit;cursor:pointer}
+button:hover{background:#e2efe6}button[aria-pressed=true],#play{color:white;background:#15574b;border-color:#15574b}
+button:focus-visible,select:focus-visible{outline:3px solid #df9960}button:disabled{opacity:.55;cursor:wait}
+.keys{display:flex;flex-wrap:wrap;gap:6px}.keys button{flex:auto;font-size:14px}
+#vowels{display:grid;grid-template-columns:repeat(5,1fr);margin:7px 0}
+#vowels button{padding:7px 0;font-weight:600;font-size:16px}
+input[type=range]{accent-color:#15574b;min-width:50px;flex:1;cursor:pointer}#time{font-variant-numeric:tabular-nums;font-size:14px}
+#clip{width:100%}#play{min-width:88px}#status,small{font-size:13px;color:#516d65}
+#status{margin:9px 0;overflow-wrap:anywhere}#status.error{color:#a63425}
+.audio{background:#e5eee4;border-radius:13px;padding:14px;margin-top:19px}.audio h2{margin-top:0}
+.audio button{font-size:14px;padding:8px 11px}.audio small{display:block;margin-top:9px}
+.transport{margin-top:12px}fieldset{border:0;margin:0;padding:0;min-width:0}#view{margin-left:auto}
+@media(max-width:780px){main{grid-template-columns:1fr;gap:16px;padding:16px}canvas{height:44vh}h1{font-size:26px;margin-bottom:8px}.transport{gap:6px}#time{font-size:12px}}
+details{margin-top:16px}summary{font-weight:600;cursor:pointer}details .keys{margin-top:8px}
+#emotionName{font-weight:600;background:#daebdf;color:#165346;padding:4px 12px;border-radius:24px;margin-left:auto}
+#coordinated{accent-color:#15574b}.row.compare{margin:16px 0 10px}
+#emotions{display:grid;grid-template-columns:repeat(3,1fr)}#emotions button{padding:8px 2px}
+@media(min-width:781px){main section{position:sticky;align-self:start;top:18px}}
+</style></head>
+<body>
+<header><strong>Puppet Studio &nbsp; / &nbsp; Popo bicara</strong><span>8 gerakan &nbsp; · &nbsp; 24 fps &nbsp; · &nbsp; Three.js</span></header>
+<main>
+<section>
+<canvas id="stage" aria-label="Pratinjau model Popo"></canvas>
+<div class="row transport">
+<button id="play" disabled>Putar</button><input type="range" id="seek" min="0" value="0" step="any" aria-label="Waktu" disabled>
+<output id="time"></output>
+</div>
+<div class="row transport"><label><input id="loop" type="checkbox" checked> Ulangi</label>
+<select id="view" aria-label="Jarak kamera"><option value="near">Wajah</option><option value="full">Seluruh badan</option></select>
+<select id="yaw" aria-label="Sudut kamera"><option value="0">Depan</option><option value="-35">Kiri ¾</option><option value="35">Kanan ¾</option></select></div>
+</section>
+<fieldset id="controls" disabled>
+<h1>Ekspresi Popo</h1>
+<label for="clip" class="title">Gerakan tubuh</label><select id="clip"></select>
+<div class="row compare"><label><input id="coordinated" type="checkbox" checked> Koordinasi wajah dan kepala</label><output id="emotionName"></output></div>
+<div id="emotions" class="keys"></div>
+<div class="row transport"><label for="intensity">Intensitas</label><input id="intensity" type="range" min="0" max="100" value="85"><output id="amount">85%</output></div>
+<div class="audio">
+<h2>Lip-sync dari suara</h2>
+<div class="row"><button id="demo">Putar contoh</button><button id="upload">Pilih audio…</button>
+<input id="audioFile" type="file" accept="audio/*" hidden></div>
+<small>Gunakan rekaman dialog tanpa musik. Audio diproses di perangkat ini. Pilih vokal atau konsonan untuk menguji bentuknya secara manual.</small>
+<audio id="audio" preload="auto"></audio>
+</div>
+<div id="status" role="status">Memuat rig Popo…</div>
+<details><summary>Kontrol mulut manual</summary>
+<div id="source" class="keys"></div>
+<div id="vowels" class="keys"></div>
+<div id="consonants" class="keys"></div>
+<h2>Ekspresi mulut</h2>
+<div id="moods" class="keys"></div>
+</details>
+</fieldset></main>
+<script type="module" src="./player.js"></script>
+</body></html>

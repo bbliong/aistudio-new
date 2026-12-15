@@ -1,0 +1,113 @@
+[
+  {
+    "action": "AN_Popo_leap",
+    "title": "Lompat dan mendarat",
+    "start": 1,
+    "end": 48,
+    "clips": [
+      15
+    ],
+    "prop": null,
+    "qaFrames": [
+      1,
+      12,
+      21,
+      27,
+      30,
+      41
+    ]
+  },
+  {
+    "action": "AN_Popo_pickup",
+    "title": "Ambil bintang",
+    "start": 49,
+    "end": 114,
+    "clips": [
+      37
+    ],
+    "prop": "Ambil bintang",
+    "qaFrames": [
+      56,
+      70,
+      75,
+      80,
+      96,
+      103
+    ]
+  },
+  {
+    "action": "AN_Popo_catch",
+    "title": "Tangkap dan bawa bola",
+    "start": 115,
+    "end": 190,
+    "clips": [
+      18,
+      56
+    ],
+    "prop": "Tangkap dan bawa bola",
+    "qaFrames": [
+      120,
+      128,
+      130,
+      134,
+      158,
+      184
+    ]
+  },
+  {
+    "action": "AN_Popo_chair",
+    "title": "Naik dan turun kursi",
+    "start": 191,
+    "end": 270,
+    "clips": [
+      60,
+      17,
+      34
+    ],
+    "prop": "Naik dan turun kursi",
+    "qaFrames": [
+      207,
+      216,
+      222,
+      235,
+      250,
+      258
+    ]
+  },
+  {
+    "action": "AN_Popo_cradle",
+    "title": "Angkat, gendong dan turunkan",
+    "start": 271,
+    "end": 374,
+    "clips": [
+      52,
+      5,
+      45
+    ],
+    "prop": "Ido \u2022 Skala",
+    "qaFrames": [
+      271,
+      291,
+      305,
+      326,
+      354,
+      369
+    ]
+  },
+  {
+    "action": "AN_Popo_feline",
+    "title": "Empat kaki, duduk dan rebah",
+    "start": 375,
+    "end": 518,
+    "clips": [],
+    "prop": null,
+    "qaFrames": [
+      380,
+      398,
+      429,
+      455,
+      487,
+      510
+    ]
+  }
+]

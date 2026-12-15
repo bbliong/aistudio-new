@@ -1,16 +1,43 @@
 ---
 name: character-creation
-description: Buat atau revisi karakter kucing Blender untuk Puppet Studio dari ilustrasi referensi dengan rig Popo. Gunakan untuk permintaan tekstur tubuh dan mata, perbedaan corak, ukuran, blush, pose, atau animasi Halo pada karakter baru.
+description: Buat atau revisi karakter kucing Blender untuk Puppet Studio dari ilustrasi referensi dengan rig Popo. Gunakan untuk membuat file .blend kucing lain seperti Popo, atlas Body dan Eye beserta outline, varian ekor, ukuran, blush, ekspresi, pose, atau animasi Halo.
 ---
 
 # Membuat karakter kucing di Puppet Studio
 
 Baca `AGENTS.md` di root proyek. Gunakan [katalog Halo](../../../HALO_KUCING.md) untuk membandingkan hasil, [ilustrasi Popo](../../../characters/popo/popo-reference.png) untuk melihat sudut pandang, dan [generator](../../../tools/halo_cats/) untuk membuat varian. Semua perintah dijalankan dari root repo.
 
+## Pilih jalur kerja
+
+Untuk gerak, gestur tangan dan mimik kucing, cari padanan di [studi 65 klip dan penerapan pada rig Popo](../../../docs/bluey-reference/gerak-65/README.md). Jalankan `python tools/studi_gerak.py <kata>` dari root. Pilih pose berdasarkan tumpuan dan maksud gerak. Cek kontrol yang benar-benar ada pada file Blender tujuan, terutama kelopak dan tangan.
+
+Untuk gerak fisik, jalankan `python tools/studi_gerak.py --latihan <kata atau ID>` dan baca [panduan latihan](../../../docs/bluey-reference/gerak-65/README.md#latihan-fisik-untuk-rig). Mulai dari 15 untuk lompat, 18 dan 27 untuk menangkap dan melepas bola, 52 dan 45 untuk mengangkat dan menurunkan anak, 60 untuk naik kursi. Bedakan pose yang terlihat dari bagian tertutup kamera. Tentukan kapan telapak, benda atau karakter lain menanggung beban. Periksa satu frame sebelum dan sesudah perpindahan tumpuan, termasuk saat dua penanda membulat ke frame Blender yang sama.
+
+| Permintaan | Langkah dan hasil |
+| --- | --- |
+| Kucing baru seperti Popo | Ikuti [contoh Moka](references/kucing-baru.md) untuk mendaftarkan ID, membuat corak dan menguji satu varian sebelum bekerja secara bertahap. |
+| Koreksi satu karakter | Bandingkan paket saat ini dengan referensi. Pilih perubahan terkecil lewat [peta UV dan rig](references/tekstur-rig.md). Jika ada suntingan manual di Blender, pertahankan pada salinan paket atau pindahkan ke generator sebelum membangun ulang. |
+| Tekstur saja | Gunakan uji terisolasi di bawah. Serahkan PNG yang diminta dan jelaskan jika hasil juga memerlukan material, UV, atau geometri baru. |
+| Rig, ekspresi atau video | Baca [peta UV dan rig](references/tekstur-rig.md) serta [uji dan penyerahan](references/verifikasi.md). Jika pengguna meminta rig netral, buat salinan terpisah, nonaktifkan NLA pada salinan, kosongkan aksi aktif, pulihkan pose dan properti kontrol, lalu periksa IK dan ekspresi. Simpan performa Halo asli. |
+| Membuat ulang animasi Popo | Ikuti [panduan animasi Popo](references/animasi-popo.md) untuk membangun ulang, memeriksa (`--check`/`--qa`), dan mengekspor paket `bluey-motion`, `studi-gerak`, `bicara`, `gerak-fisik`, atau `gerak-kucing`. |
+| Model manusia seperti Naoki | Jalur terpisah di `tools/naoki_v2/`. Jangan salin indeks mesh, jumlah tulang, driver, atau pengujian Naoki ke kucing. |
+| Adegan pemain web | Ikuti aturan paket ilustrasi, rig dan skinning di `AGENTS.md`. Berkas Blender tidak mendaftarkan karakter ke pemain web. |
+
+## Pose alami kucing
+
+Gunakan [gerak fisik Popo](../../../characters/popo/gerak-fisik/README.md) dan [gerak alami kucing Popo](../../../characters/popo/gerak-kucing/README.md) sebagai acuan dasar untuk perilaku kucing. Saat berjalan santai, menunggu atau beristirahat, pertimbangkan empat kaki, duduk bertumpu pada pinggul dan rebah. Pertahankan pose dua kaki saat aksi atau arahan adegan memerlukannya. Di [skrip gerak fisik](../../../tools/halo_cats/physical_actions.py), lihat `feline` dan Action `AN_Popo_feline` pada frame 375–518. Di [skrip gerak kucing](../../../tools/halo_cats/cat_actions.py), lihat empat Action `AN_Popo_wake`, `AN_Popo_stretch`, `AN_Popo_wash`, dan `AN_Popo_pounce` pada frame 1–312. Untuk perintah `--build`, `--check`, `--qa`, `--gpu`, dan ekspor MP4, baca [panduan membuat ulang animasi Popo](references/animasi-popo.md).
+
+- Saat berjalan, gerakkan kaki depan dan kaki belakang sisi berlawanan secara bergantian. Periksa telapak yang tetap menapak, arah kepala dan lengkung ekor dari samping serta tiga perempat.
+- Saat duduk, lipat kaki belakang ke samping, rapatkan telapak depan dan turunkan ekor. Satu telapak depan bisa memberi isyarat bila kaki depan lain dan pinggul tetap menopang badan.
+- Saat rebah, turunkan bahu, majukan kaki depan, dekatkan kepala ke telapak dan beri jeda pada ekor. Cek batas bawah mesh dada dan pipi terhadap lantai selain posisi kontrol IK.
+- Terapkan gerak di ruang lokal rig masing-masing. Sesuaikan jangkauan, panjang ekor, jarak telapak, ukuran kepala dan bayangan. Skala kecil Ido di latihan menggendong hanya berlaku di file studi Popo.
+
 ## Tetapkan desain dari referensi
 
+Untuk varian terbaru kucing Halo, buka [paket mata putih dan pupil hitam](../../../HALO_KUCING.md#mata-putih-dan-pupil-hitam). Cupi tetap bermata dua warna. Ido, Pobi dan Pobo adalah kembar tiga. Gunakan kepala Ido di `characters/ido/halo-mata-hitam/` sebagai acuan bersama lewat `tools/halo_cats/monochrome.py`. Jaga warna, corak, ekor dan profil tiap karakter. Perintah `build.py` di bawah membuat versi awal di folder `halo/`.
+
 1. Buka ilustrasi pengguna atau gambar di `characters/<id>/`. Periksa tampak depan dan tiga perempat. Catat sisi telinga yang gelap, bercak wajah, ujung ekor, kaus kaki, warna kedua mata, dan aksesori. Bedakan sisi tubuh karakter dari sisi layar. Jika belum ada gambar, gunakan deskripsi eksplisit pengguna atau minta referensi yang diperlukan.
-2. Cocokkan ukuran dan ciri wajah dengan profil resmi. Pertahankan skala per karakter. Pada pemeran Halo, karakter perempuan memakai blush dan bulu mata. Pakai profil atau arahan pengguna untuk karakter baru, jangan menebak dari warna.
+2. Untuk Blender, gunakan skala dari `profiles.py` melalui `profile(key)`. Poncat, Pontu, Pobo, Pobi, dan Ido sama-sama berskala 0,70. Cek bentuk ekor terhadap katalog Halo. Belang mengikuti Ireng, Bobol mengikuti Popo, dan Ido berekor ramping melengkung. Pertahankan corak masing-masing. Pada pemeran Halo, karakter perempuan memakai blush dan bulu mata. Ikuti profil atau arahan pengguna untuk karakter baru.
 3. Pilih keluaran sesuai permintaan. Untuk tekstur saja, uji pada salinan rig dan serahkan PNG yang dibutuhkan. Untuk paket animasi, gunakan sumber `characters/popo/Popo_Halo.blend` beserta empat PNG di sebelahnya. Folder `characters/popo/halo/` berisi varian hasil. Untuk anatomi lain, evaluasi rig yang cocok sebelum memakai ulang peta UV dan kontrol kucing.
 
 ## Daftarkan varian baru
@@ -22,9 +49,20 @@ Pakai ID huruf kecil yang sesuai dengan nama folder. Untuk karakter yang sudah t
 - **`details.py`** — Jika `blush` aktif, daftarkan warna pipi di tabel `tint` dalam `makeup()` agar pencarian berdasarkan ID berhasil. Ikuti bentuk kepala untuk pipi dan shape key kedipan untuk bulu mata. Ubah `silhouette()` jika volume pipi atau ekor berbeda. Pertahankan bobot skinning dan urutan verteks yang dipakai rig.
 - **`build.py`** — Mata memakai tekstur dasar Popo yang disalin dengan nama baru. Untuk warna mata berbeda, lihat material per sisi milik Cupi. Pasang aksesori pada kontrol yang sesuai seperti lonceng Bambang. Pertahankan induk skala, kontrol kaki, bayangan, dan jalur relatif tekstur.
 
+## Uji varian tanpa menimpa hasil
+
+Jalankan [preview-cat.ps1](scripts/preview-cat.ps1) setelah ID terdaftar. Contoh berikut membangun ulang Belang **di salinan** dari kode generator saat ini. Skrip menyalin sumber Popo, modul Python dan profil yang diperlukan, lalu menjalankan build, poses, check dan preview. Tidak ada video yang dibuat. Gunakan direktori uji baru yang dicetak skrip setiap kali memeriksa perubahan.
+
+```powershell
+$bl = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+& ./.agents/skills/character-creation/scripts/preview-cat.ps1 -Id belang -Blender $bl
+```
+
+Buka `preview/<id>1.png`, `<id>35.png`, `<id>133.png` di folder uji. Bandingkan dengan referensi dan dengan versi sebelumnya. Untuk menguji hasil produksi yang sudah ada tanpa membangunnya kembali, pilih perintah `check` dan `preview` langsung di bawah. Periksa [cakupan tes dan penyerahan](references/verifikasi.md) sebelum mengganti paket.
+
 ## Bangun dan periksa
 
-Gunakan Blender 5.3. Contoh PowerShell ini mengasumsikan folder tujuan `characters/<id>/halo/` kosong dan ID telah terdaftar. Ganti nilai `$id` sesuai target. Jika Blender tersedia di PATH, gunakan `$bl = 'blender'`.
+Gunakan Blender 5.3. Perintah berikut menulis ke paket produksi. Contoh PowerShell ini mengasumsikan folder tujuan `characters/<id>/halo/` kosong dan ID telah terdaftar. Ganti nilai `$id` sesuai target. Jika Blender tersedia di PATH, gunakan `$bl = 'blender'`.
 
 ```powershell
 $bl = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'

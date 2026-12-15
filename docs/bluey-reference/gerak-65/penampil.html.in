@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studi gerak · Puppet Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ed;color:#173934;font:15px/1.45 "Segoe UI",sans-serif}
+header{color:white;background:#113c37;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;gap:14px;flex-wrap:wrap}
+header strong{font:600 21px Georgia,serif}header span{color:#cde7de;font-size:13px}
+header a{color:white;font-size:14px}
+#limits{border-left:3px solid #c98e56;padding-left:12px;margin:14px 0}
+#overlap{display:block;margin-top:6px}
+.training #beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px}
+.training #beats button{margin:0}
+main{max-width:1560px;margin:auto;padding:28px 4vw;display:grid;grid-template-columns:minmax(240px,26%) 1fr;gap:3vw}
+h1{font:normal clamp(25px,2.5vw,40px)/1.1 Georgia,serif;margin:5px 0 14px}p{margin:6px 0}
+button,input,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #cfdbd5;border-radius:8px;background:white;padding:8px 11px}
+input[type=search],aside select{width:100%;margin-bottom:8px}input[type=search]{cursor:text}
+button:hover{background:#e4eee6}button:focus-visible{outline:3px solid #bb7241}
+small,#count{color:#526b63;font-size:13px}#count{margin:5px 0 10px}
+nav{overflow-y:auto;max-height:calc(100vh - 237px);padding-right:6px}
+nav button{display:flex;gap:12px;background:transparent;padding:12px 9px;width:100%;text-align:left;border:0;border-bottom:1px solid #dce3db;border-radius:0}
+nav b{color:#618078;font-size:13px;font-variant-numeric:tabular-nums}nav small{display:block;margin-top:3px}
+button[aria-current=true]{background:#d6e9d9;border-radius:8px;color:#103b34}
+#meta,h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.35px;color:#347368;margin:0 0 6px}
+section,article{min-width:0}.workspace{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+video{display:block;width:100%;height:clamp(305px,48vh,570px);object-fit:contain;background:#0d2424;border-radius:14px}
+#cue{padding:13px 15px;border-radius:10px;background:#ffe6c2;color:#54381c;margin-top:15px}
+#cue b{display:block;margin-bottom:3px}#beats button{display:block;text-align:left;margin:6px 0;padding:9px 12px;width:100%;font-size:14px}
+#beats small{display:block;font-weight:600;font-variant-numeric:tabular-nums;color:#386a60}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:10px 0;font-size:14px}
+#play{color:white;background:#15574b;border-color:#15574b}#slider{width:100%;padding:0;accent-color:#176556}
+#time{display:block;margin-top:7px;font-size:14px;font-variant-numeric:tabular-nums}
+a{color:#24675a;overflow-wrap:anywhere;font-size:12px}#error{color:#90381c}label{display:flex;align-items:center;gap:4px}
+@media(max-width:1080px){.workspace{grid-template-columns:1fr}video{height:360px}}
+@media(max-width:730px){main{display:flex;flex-direction:column;gap:16px}nav{max-height:140px}video{height:300px}}
+[hidden]{display:none!important}
+#filter{font-weight:600;accent-color:#15574b}
+nav em{font:600 12px "Segoe UI",sans-serif;color:#185248;background:#c4e6d7;border-radius:6px;padding:2px 6px;margin-left:6px}
+.compare{grid-template-columns:1fr;gap:12px}
+.compare .screens{display:grid;grid-template-columns:1.28fr 1fr;gap:10px}
+.compare video{height:min(38vh,29vw,435px);cursor:pointer}
+#model{background:#d9e8e3}
+.compare #beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:6px}
+.compare #beats button{margin:0}
+#reel{font-size:14px;font-weight:600;display:inline-block;margin-left:auto}
+@media(max-width:730px){.compare .screens{grid-template-columns:1fr 1fr}.compare video{height:44vw}#reel{margin-left:0}}
+</style>
+<header><strong id="heading">Puppet Studio &nbsp; / &nbsp; Studi gerak</strong><span id="stats"></span><a id="switch" href="gerak-fisik.html">Latihan fisik →</a></header>
+<main>
+<aside>
+<input type="search" id="search" aria-label="Cari gerak" placeholder="Cari pose, tokoh, atau nomor…">
+<select id="group" aria-label="Kategori"><option value="">Semua kategori</option></select>
+<label id="filter" hidden><input id="only" type="checkbox"><span></span></label>
+<div id="count"></div><nav id="list" aria-label="Klip pilihan"></nav>
+</aside>
+<section>
+<div id="meta"></div><h1 id="title"></h1>
+<div class="workspace">
+<article>
+<div class="screens">
+<div><h2>Referensi</h2><video muted playsinline preload="metadata" id="video"></video></div>
+<div id="pair" hidden><h2 id="modelLabel">Popo</h2><video muted playsinline preload="auto" id="model"></video></div>
+</div>
+<div id="error" role="alert"></div>
+<output id="time"></output><input type="range" id="slider" min="0" step="1" aria-label="Frame sumber">
+<div class="controls">
+<button id="play">Putar</button><button id="prev" aria-label="Mundur satu frame">−1</button>
+<button id="next" aria-label="Maju satu frame">+1</button>
+<select id="speed" aria-label="Kecepatan"><option value=".25">0,25×</option><option selected value=".5">0,5×</option><option value="1">1×</option></select>
+<label><input type="checkbox" id="loop" checked> Ulangi rentang</label>
+<a id="reel" target="_blank" rel="noopener" hidden>Tonton semua gerakan Popo ↗</a>
+</div>
+<p><small>Spasi untuk memutar atau jeda. Gunakan ← dan → untuk melangkah saat fokus di luar kontrol. Video diputar tanpa suara.</small></p>
+<a id="source" target="_blank" rel="noopener"></a>
+<div id="limits" hidden><b>Batas pengamatan</b><p id="limit"></p><small id="overlap"></small></div>
+<a id="csv" hidden>Unduh tabel waktu Blender</a>
+</article>
+<article>
+<h2 id="legend"></h2><div id="beats"></div>
+<div id="cue"><b>Arahan untuk Popo</b><span id="note"></span></div>
+</article>
+</div>
+</section>
+</main>
+<script>
+const {clips,folder,fps,target,start,popo,latihan}=__DATA__;
+const el=id=>document.getElementById(id), v=el('video'), list=el('list'), beats=el('beats');
+const pv=el('model'), studies=new Map(popo?.studies.map(s=>[s.id,s]));
+let clip,first,last,segment,shown,ready=false;
+if(studies.size){
+ el('filter').hidden=el('reel').hidden=false;
+ el('filter').querySelector('span').textContent='Hanya yang ada Popo ('+studies.size+')';
+ el('reel').href=pv.src=popo.url;
+ pv.onloadedmetadata=()=>syncModel(Number(el('slider').value));
+ pv.onerror=()=>el('modelLabel').textContent='Video Popo tidak terbaca';
+ pv.onclick=toggle;
+}
+// One clock for both players, including when the reference is paused or scrubbed.
+function syncModel(f){
+ if(!segment||pv.readyState<1)return;
+ const frame=Math.max(segment.start,Math.min(segment.end,segment.start+Math.round((f-first)*popo.fps/fps)));
+ el('modelLabel').textContent='Popo · F'+frame+((f<first||f>last)?' · jeda':'');
+ if(frame===shown)return;
+ shown=frame;
+ pv.currentTime=(frame-1+.12)/popo.fps;
+}
+const fmt=i=>String(i).padStart(2,'0');
+const mapped=f=>start+Math.round((f-first)*target/fps);
+if(latihan){
+ document.title=el('heading').textContent='Puppet Studio / Latihan gerak fisik';
+ document.querySelector('.workspace').classList.add('training');
+ el('switch').textContent='Studi gerak dan Popo →';el('switch').href='index.html';
+ el('limits').hidden=el('csv').hidden=false;
+ el('csv').href=el('csv').download='latihan-'+target+'fps.csv';
+ el('limits').before(el('cue'));
+}
+el('stats').textContent=(latihan?clips.length+' latihan  ·  ':'')+new Set(clips.map(c=>c.id)).size+' klip  ·  '+clips.reduce((n,c)=>n+c.pose.length,0)+' penanda  ·  '+fps+' fps sumber';
+el('legend').textContent='Pose sumber → Blender '+target+' fps';
+for(const type of new Set(clips.map(c=>c.jenis)))el('group').add(new Option(type,type));
+function button(parent,fn){
+ const b=document.createElement('button'); b.onclick=fn; parent.append(b);return b;
+}
+function write(parent,tag,str){const item=document.createElement(tag);item.textContent=str;parent.append(item);return item}
+function drawList(){
+ const terms=el('search').value.toLowerCase().trim().split(/\s+/);
+ list.replaceChildren();
+ for(const [key,c] of clips.entries()){
+  if(el('only').checked&&!studies.has(c.id))continue;
+  if(el('group').value && c.jenis!==el('group').value)continue;
+  if(!terms.every(t=>/^\d+$/.test(t)?Number(t)===c.id:JSON.stringify(c).toLowerCase().includes(t)))continue;
+  const b=button(list,()=>pick(c));
+  b.dataset.id=c.id;b.dataset.key=key;b.setAttribute('aria-current',c===clip);
+  write(b,'b',fmt(c.id));const title=write(b,'span',c.judul);
+  if(studies.has(c.id))write(title,'em','Popo');
+  write(title,'small',c.pelaku+' · '+c.jenis);
+ }
+ el('count').textContent=list.childElementCount+' dari '+clips.length+(latihan?' latihan':' klip');
+ if(list.childElementCount&&!list.querySelector('[aria-current=true]'))list.firstElementChild.click();
+}
+function pick(c){
+ v.pause();ready=false;clip=c;first=c.pose[0][0];last=c.pose.at(-1)[0];
+ segment=studies.get(c.id);shown=null;
+ el('pair').hidden=!segment;
+ document.querySelector('.workspace').classList.toggle('compare',!!segment);
+ el('title').textContent=c.judul;el('meta').textContent=fmt(c.id)+'  /  '+c.jenis+'  ·  '+c.pelaku+(segment?'  ·  Popo F'+segment.start+'–'+segment.end:'  ·  Referensi saja');
+ el('error').textContent='';el('note').textContent=c.arahan;el('slider').max=c.n-1;
+ if(latihan){
+  el('limit').textContent=c.batas;
+  el('overlap').textContent=c.irisan?'Irisan dalam berkas · '+c.irisan:'';
+ }
+ el('source').textContent=c.file;v.src=el('source').href=folder+c.file;
+ for(const b of list.children)b.setAttribute('aria-current',clips[Number(b.dataset.key)]===c);
+ beats.replaceChildren();
+ for(const [frame,note] of c.pose){
+  const b=button(beats,()=>jump(frame));b.dataset.f=frame;
+  const shared=c.pose.some(([i])=>i!==frame&&mapped(i)===mapped(frame));
+  write(b,'small',(frame/fps).toFixed(2)+' dtk · '+frame+' → F'+mapped(frame)+(shared?' (bersama)':''));write(b,'span',note);
+ }
+ show(first);
+}
+function show(f){
+ el('slider').value=f;
+ syncModel(f);
+ el('time').textContent=(f/fps).toFixed(2)+' dtk  ·  Sumber '+f+' / '+(clip.n-1)+(f>=first&&f<=last?'  ·  Blender lokal F'+mapped(f):'  ·  Di luar rentang studi');
+ const active=clip.pose.filter(([i])=>i<=f).at(-1)?.[0];
+ for(const b of beats.children)b.setAttribute('aria-current',f<=last&&Number(b.dataset.f)===active);
+}
+function jump(f,pause=true){
+ if(!ready)return;
+ if(pause)v.pause();
+ f=Math.max(0,Math.min(clip.n-1,f));v.currentTime=(f+.12)/fps;show(f);
+}
+function step(dir){jump(Number(el('slider').value)+dir)}
+function toggle(){
+ if(!ready)return;
+ if(!v.paused){v.pause();return}
+ if(el('loop').checked&&(v.currentTime<first/fps||v.currentTime>=(last+1)/fps))jump(first);
+ v.playbackRate=Number(el('speed').value);v.play().catch(()=>{});
+}
+function tick(){
+ if(v.paused)return;
+ if(el('loop').checked && v.currentTime>=(last+1)/fps)jump(first,false);
+ show(Math.min(clip.n-1,Math.floor(v.currentTime*fps)));
+ requestAnimationFrame(tick);
+}
+v.onloadedmetadata=()=>{ready=true;jump(first)};
+v.onplay=()=>{el('play').textContent='Jeda';tick()};
+v.onpause=()=>{el('play').textContent='Putar'};
+v.onended=()=>{if(el('loop').checked){jump(first);toggle()}};
+v.onerror=()=>{el('error').textContent='Video tidak terbaca. Buka HTML dari disk lokal dan periksa lokasi dataset. Catatan tetap tersedia.'};
+v.onclick=el('play').onclick=toggle;
+el('speed').onchange=()=>v.playbackRate=Number(el('speed').value);
+el('next').onclick=()=>step(1);el('prev').onclick=()=>step(-1);
+el('slider').oninput=e=>jump(Number(e.target.value));
+el('search').oninput=el('group').onchange=el('only').onchange=drawList;
+document.onkeydown=e=>{
+ if(e.target.matches('input,button,select,a'))return;
+ if(!['ArrowRight','ArrowLeft',' '].includes(e.key))return;
+ e.preventDefault();if(e.key===' ')toggle();else step(e.key==='ArrowRight'?1:-1)
+};
+const requested=Number(location.hash.slice(1));
+pick(clips.find(c=>c.id===requested)||clips.find(c=>c.id===(latihan?52:12)));drawList();
+list.querySelector('[aria-current=true]').scrollIntoView({block:'nearest'});
+</script>
+</html>

@@ -1,0 +1,66 @@
+[
+  {
+    "action": "AN_Popo_wake",
+    "title": "Terbangun dan mencari suara",
+    "start": 1,
+    "end": 68,
+    "clips": [],
+    "prop": null,
+    "qaFrames": [
+      1,
+      14,
+      23,
+      33,
+      48,
+      61
+    ]
+  },
+  {
+    "action": "AN_Popo_stretch",
+    "title": "Menggeliat dan menguap",
+    "start": 69,
+    "end": 136,
+    "clips": [],
+    "prop": null,
+    "qaFrames": [
+      69,
+      81,
+      92,
+      102,
+      118,
+      130
+    ]
+  },
+  {
+    "action": "AN_Popo_wash",
+    "title": "Membersihkan wajah",
+    "start": 137,
+    "end": 222,
+    "clips": [],
+    "prop": null,
+    "qaFrames": [
+      142,
+      153,
+      171,
+      182,
+      203,
+      217
+    ]
+  },
+  {
+    "action": "AN_Popo_pounce",
+    "title": "Mengintai dan menerkam bola",
+    "start": 223,
+    "end": 312,
+    "clips": [],
+    "prop": "Bola mini",
+    "qaFrames": [
+      230,
+      255,
+      270,
+      276,
+      288,
+      303
+    ]
+  }
+]

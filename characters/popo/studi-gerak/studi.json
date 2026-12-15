@@ -1,0 +1,85 @@
+{
+  "fps": 24,
+  "studies": [
+    {
+      "id": 47,
+      "start": 1,
+      "end": 28,
+      "source": [
+        68,
+        96
+      ],
+      "action": "AN_Popo_47_point"
+    },
+    {
+      "id": 44,
+      "start": 29,
+      "end": 60,
+      "source": [
+        44,
+        76
+      ],
+      "action": "AN_Popo_44_rub"
+    },
+    {
+      "id": 12,
+      "start": 61,
+      "end": 82,
+      "source": [
+        30,
+        52
+      ],
+      "action": "AN_Popo_12_kicks"
+    },
+    {
+      "id": 25,
+      "start": 83,
+      "end": 103,
+      "source": [
+        10,
+        31
+      ],
+      "action": "AN_Popo_25_glance"
+    },
+    {
+      "id": 6,
+      "start": 104,
+      "end": 142,
+      "source": [
+        16,
+        56
+      ],
+      "action": "AN_Popo_06_sway"
+    },
+    {
+      "id": 46,
+      "start": 143,
+      "end": 183,
+      "source": [
+        42,
+        84
+      ],
+      "action": "AN_Popo_46_soften"
+    },
+    {
+      "id": 43,
+      "start": 184,
+      "end": 298,
+      "source": [
+        75,
+        194
+      ],
+      "action": "AN_Popo_43_explain"
+    },
+    {
+      "id": 49,
+      "start": 299,
+      "end": 406,
+      "source": [
+        12,
+        123
+      ],
+      "action": "AN_Popo_49_present"
+    }
+  ]
+}

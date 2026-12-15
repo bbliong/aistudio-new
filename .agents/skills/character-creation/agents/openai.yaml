@@ -1,4 +1,4 @@
 interface:
-  display_name: "Karakter Blender Puppet Studio"
-  short_description: "Buat karakter kucing dari ilustrasi dengan rig Popo"
-  default_prompt: "Gunakan $character-creation untuk membuat karakter kucing dari ilustrasi saya dengan tekstur, rig Blender, dan pratinjau animasi Halo."
+  display_name: "Kucing Blender Puppet Studio"
+  short_description: "Buat atau revisi kucing Blender dengan rig dan tekstur Popo"
+  default_prompt: "Gunakan $character-creation untuk membuat karakter kucing dari referensi saya, uji tekstur dan rig Popo di salinan, lalu siapkan file .blend dan pratinjau Halo."
