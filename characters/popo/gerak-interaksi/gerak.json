@@ -1,0 +1,254 @@
+[
+  {
+    "action": "AN_Popo_carry_to_prone",
+    "title": "Dari gendongan tegak ke tengkurap",
+    "start": 1,
+    "end": 64,
+    "clips": [
+      3
+    ],
+    "prop": "Dari gendongan tegak ke tengkurap",
+    "qaFrames": [
+      1,
+      16,
+      32,
+      42,
+      50,
+      60
+    ]
+  },
+  {
+    "action": "AN_Popo_swing_child",
+    "title": "Mengayun anak dengan dua tangan",
+    "start": 65,
+    "end": 128,
+    "clips": [
+      4
+    ],
+    "prop": "Mengayun anak dengan dua tangan",
+    "qaFrames": [
+      65,
+      82,
+      94,
+      100,
+      112,
+      124
+    ]
+  },
+  {
+    "action": "AN_Popo_lift_from_ball",
+    "title": "Angkat dari bola lalu baringkan lagi",
+    "start": 129,
+    "end": 188,
+    "clips": [
+      4
+    ],
+    "prop": "Angkat dari bola lalu baringkan lagi",
+    "qaFrames": [
+      129,
+      148,
+      158,
+      168,
+      176,
+      186
+    ]
+  },
+  {
+    "action": "AN_Popo_chair_to_hug",
+    "title": "Dari kursi ke pelukan sebelum layang",
+    "start": 189,
+    "end": 236,
+    "clips": [
+      64
+    ],
+    "prop": "Dari kursi ke pelukan sebelum layang",
+    "qaFrames": [
+      189,
+      196,
+      208,
+      216,
+      224,
+      234
+    ]
+  },
+  {
+    "action": "AN_Popo_eye_level_talk",
+    "title": "Menemani anak sejajar mata",
+    "start": 237,
+    "end": 300,
+    "clips": [
+      21
+    ],
+    "prop": "Menemani anak sejajar mata",
+    "qaFrames": [
+      237,
+      252,
+      268,
+      280,
+      290,
+      298
+    ]
+  },
+  {
+    "action": "AN_Popo_wait_left_behind",
+    "title": "Menunggu saat ditinggal",
+    "start": 301,
+    "end": 364,
+    "clips": [
+      32
+    ],
+    "prop": "Menunggu saat ditinggal",
+    "qaFrames": [
+      301,
+      314,
+      324,
+      336,
+      348,
+      362
+    ]
+  },
+  {
+    "action": "AN_Popo_laugh_together",
+    "title": "Tertawa bersahutan",
+    "start": 365,
+    "end": 428,
+    "clips": [
+      35
+    ],
+    "prop": "Tertawa bersahutan",
+    "qaFrames": [
+      365,
+      380,
+      388,
+      400,
+      410,
+      424
+    ]
+  },
+  {
+    "action": "AN_Popo_kneel_touch_shoulder",
+    "title": "Berlutut dan menyentuh bahu anak",
+    "start": 429,
+    "end": 500,
+    "clips": [
+      36
+    ],
+    "prop": "Berlutut dan menyentuh bahu anak",
+    "qaFrames": [
+      429,
+      444,
+      456,
+      468,
+      484,
+      498
+    ]
+  },
+  {
+    "action": "AN_Popo_head_pat_receive",
+    "title": "Menerima sentuhan di kepala",
+    "start": 501,
+    "end": 572,
+    "clips": [
+      39
+    ],
+    "prop": "Menerima sentuhan di kepala",
+    "qaFrames": [
+      501,
+      518,
+      529,
+      540,
+      554,
+      568
+    ]
+  },
+  {
+    "action": "AN_Popo_door_peek_turns",
+    "title": "Mengintip dari pintu bergiliran",
+    "start": 573,
+    "end": 624,
+    "clips": [
+      42
+    ],
+    "prop": "Mengintip dari pintu bergiliran",
+    "qaFrames": [
+      573,
+      586,
+      594,
+      604,
+      614,
+      622
+    ]
+  },
+  {
+    "action": "AN_Popo_palms_respond",
+    "title": "Menanggapi teman dengan dua telapak",
+    "start": 625,
+    "end": 688,
+    "clips": [
+      50
+    ],
+    "prop": "Menanggapi teman dengan dua telapak",
+    "qaFrames": [
+      625,
+      640,
+      652,
+      662,
+      672,
+      684
+    ]
+  },
+  {
+    "action": "AN_Popo_let_runner_pass",
+    "title": "Membiarkan pelari lewat lalu diam",
+    "start": 689,
+    "end": 748,
+    "clips": [
+      58
+    ],
+    "prop": "Membiarkan pelari lewat lalu diam",
+    "qaFrames": [
+      689,
+      704,
+      712,
+      724,
+      734,
+      744
+    ]
+  },
+  {
+    "action": "AN_Popo_hug_two_stairs",
+    "title": "Merangkul dua anak di tangga",
+    "start": 749,
+    "end": 804,
+    "clips": [
+      61
+    ],
+    "prop": "Merangkul dua anak di tangga",
+    "qaFrames": [
+      749,
+      758,
+      764,
+      774,
+      784,
+      800
+    ]
+  },
+  {
+    "action": "AN_Popo_join_group_huddle",
+    "title": "Masuk ke kelompok dan merapat",
+    "start": 805,
+    "end": 860,
+    "clips": [
+      62
+    ],
+    "prop": "Masuk ke kelompok dan merapat",
+    "qaFrames": [
+      805,
+      816,
+      828,
+      836,
+      846,
+      858
+    ]
+  }
+]

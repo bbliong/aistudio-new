@@ -237,3 +237,32 @@ def board(root):
     box(root, "Gambar papan 1", (-.10, -.044, .02), (.17, .008, .15), "E87C64", .003)
     box(root, "Gambar papan 2", (.10, -.044, -.05), (.16, .008, .14), "F4BA4E", .003)
 
+
+def rug(root):
+    # Soft pastel living-room floor rug for grounded two/three-character interactions.
+    oval(root, "Karpet luar", (0, 0, .003), (1.72, 1.18, .004), "D9BE9A")
+    oval(root, "Karpet tengah", (0, 0, .006), (1.50, 1.00, .004), "F2DFC4")
+    oval(root, "Karpet dalam", (0, 0, .008), (1.06, .70, .004), "E3B492")
+
+
+def doorframe(root):
+    # Pastel interior wall & wooden doorframe on the right (+X) side of the opening (#42).
+    # Opening is to the left (x < 0); wall stands x in [0.06, 2.30], door hinge sits at (0.02, -0.02, 0).
+    box(root, "Dinding pintu", (1.22, .06, 1.72), (2.28, .22, 3.44), "F6EAD7", .02)
+    box(root, "Plin dinding", (1.22, -.05, .11), (2.28, .04, .22), "E6CFAF", .01)
+    box(root, "Kusen kanan", (.05, 0, 1.62), (.14, .28, 3.24), "C9845B", .022)
+    box(root, "Kusen atas", (-.82, 0, 3.18), (1.88, .28, .14), "C9845B", .022)
+    box(root, "Lis kusen", (.05, -.14, 1.62), (.10, .03, 3.18), "EAA974", .008)
+    oval(root, "Bayangan kusen", (.95, .04, .001), (1.30, .42, .001), "C1D9CE")
+
+
+def door_leaf(root):
+    # Hinged wooden door panel pivoted at local origin (0, 0, 0), extending toward -X (width 1.48).
+    # Rotating Z negative swings the door open toward -Y (toward camera), occluding lower bodies.
+    box(root, "Daun pintu", (-.74, 0, 1.54), (1.48, .10, 3.06), "DFA06A", .022)
+    box(root, "Panel pintu atas", (-.74, -.052, 2.24), (1.08, .025, 1.04), "F0BE8A", .015)
+    box(root, "Panel pintu bawah", (-.74, -.052, .88), (1.08, .025, 1.12), "F0BE8A", .015)
+    oval(root, "Gagang pintu", (-1.28, -.08, 1.32), (.07, .055, .07), "B56B45")
+    oval(root, "Gagang pintu belakang", (-1.28, .08, 1.32), (.07, .055, .07), "B56B45")
+
+

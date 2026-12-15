@@ -14,6 +14,7 @@ import physical_props as props
 import cat_actions as cats
 import locomotion_actions as loco
 import prop_actions as prop_acts
+import interaction_actions as interact
 
 SC = bpy.context.scene
 RIG = bpy.data.objects["ARM_Popo"]
@@ -23,7 +24,16 @@ CACHE = ROOT / "out/gerak65/aksi"
 NATURAL = "--cats" in sys.argv
 LOCO = "--locomotion" in sys.argv
 PROPS_MODE = "--props" in sys.argv
-SHOTS = cats.SHOTS if NATURAL else (loco.SHOTS if LOCO else (prop_acts.SHOTS if PROPS_MODE else moves.SHOTS))
+INTERACT = "--interaction" in sys.argv
+SHOTS = (
+    cats.SHOTS if NATURAL else (
+        loco.SHOTS if LOCO else (
+            prop_acts.SHOTS if PROPS_MODE else (
+                interact.SHOTS if INTERACT else moves.SHOTS
+            )
+        )
+    )
+)
 if NATURAL:
     OUT = ROOT / "characters/popo/gerak-kucing"
     MODEL = OUT / "Popo_Kucing.blend"
@@ -36,6 +46,10 @@ elif PROPS_MODE:
     OUT = ROOT / "characters/popo/gerak-benda"
     MODEL = OUT / "Popo_Benda.blend"
     CACHE = ROOT / "out/gerak65/benda"
+elif INTERACT:
+    OUT = ROOT / "characters/popo/gerak-interaksi"
+    MODEL = OUT / "Popo_Interaksi.blend"
+    CACHE = ROOT / "out/gerak65/interaksi"
 
 
 def clear(rig):
@@ -65,12 +79,16 @@ def polish(action):
         curve.update()
 
 
-def place(rig,track,name,start,length,animate):
+def place(rig,track,name,start,length,animate,shot_cls=None):
     clear(rig)
     action = bpy.data.actions.new(name)
     rig.animation_data.action = action
     SC.frame_set(1)
-    shot_cls = prop_acts.PropShot if PROPS_MODE else (loco.LocoShot if LOCO else moves.Shot)
+    if shot_cls is None:
+        shot_cls = (
+            interact.InteractionShot if INTERACT
+            else (prop_acts.PropShot if PROPS_MODE else (loco.LocoShot if LOCO else moves.Shot))
+        )
     animate(shot_cls(rig,1))
     polish(action)
     assert tuple(action.frame_range)==(1,length),(name,action.frame_range)
@@ -93,6 +111,23 @@ def load_kitten(scale=.417):
     rig = bpy.data.objects["ARM_Ido"]
     rig.parent.parent = RIG.parent
     rig.parent.scale = (scale,)*3
+    return rig
+
+
+def load_partner(key, scale=.7):
+    cap = key.capitalize()
+    src = ROOT / f"characters/{key}/halo-mata-hitam/{cap}_Halo.blend"
+    with bpy.data.libraries.load(str(src), link=False) as (old, new):
+        new.objects = [name for name in old.objects if not name.startswith(
+            ("WGT_", "Kamera", "SM_Bayangan", "SM_Kontak"))]
+    coll = bpy.data.collections.new(f"Partner {cap}")
+    SC.collection.children.link(coll)
+    for obj in new.objects:
+        if obj:
+            coll.objects.link(obj)
+    rig = bpy.data.objects[f"ARM_{cap}"]
+    rig.parent.parent = RIG.parent
+    rig.parent.scale = (scale,) * 3
     return rig
 
 
@@ -182,6 +217,9 @@ PROP_BUILDERS = {
     "side_stool": props.side_stool,
     "book": props.book,
     "board": props.board,
+    "rug": props.rug,
+    "doorframe": props.doorframe,
+    "door_leaf": props.door_leaf,
 }
 
 
@@ -193,7 +231,11 @@ def build():
     track = prepare(RIG)
     SC.timeline_markers.clear()
     SC.name = "Popo - Latihan fisik"
-    if not NATURAL and not PROPS_MODE:
+    if INTERACT:
+        partners = {k: load_partner(k, 0.7) for k in ("ido", "bobol", "belang")}
+        partner_tracks = {k: prepare(r) for k, r in partners.items()}
+        partner_multi_spans = {k: [] for k in partners}
+    elif not NATURAL and not PROPS_MODE:
         helper = load_kitten(.84 if LOCO else .417)
         other_track = prepare(helper)
     studies = []
@@ -210,8 +252,10 @@ def build():
                 obj=props.empty("Bola mini",RIG.parent)
                 props.ball(obj)
                 obj.scale=(.49,)*3
-        elif PROPS_MODE:
-            kind, sc, has_sh = prop_acts.PROPS[run]
+        elif PROPS_MODE or INTERACT:
+            prop_map = interact.PROPS if INTERACT else prop_acts.PROPS
+            extra_map = interact.EXTRA_PROPS if INTERACT else prop_acts.EXTRA_PROPS
+            kind, sc, has_sh = prop_map[run]
             obj = props.empty(title, RIG.parent)
             PROP_BUILDERS[kind](obj)
             if sc != 1.0:
@@ -219,7 +263,7 @@ def build():
             if has_sh:
                 shadow = props.oval(RIG.parent, "Kontak "+title, (0,0,0), (1,1,1), "C4DAD1")
             subs = {}
-            for sub_key, sub_kind, sub_sc, sub_sh in prop_acts.EXTRA_PROPS.get(run, []):
+            for sub_key, sub_kind, sub_sc, sub_sh in extra_map.get(run, []):
                 sub_obj = props.empty(f"{title} - {sub_key}", RIG.parent)
                 PROP_BUILDERS[sub_kind](sub_obj)
                 if sub_sc != 1.0:
@@ -227,6 +271,18 @@ def build():
                 sub_shadow = props.oval(RIG.parent, f"Kontak {title} - {sub_key}", (0,0,0), (1,1,1), "C4DAD1") if sub_sh else None
                 subs[sub_key] = PropHandle(sub_obj, cursor, end, sub_shadow, sub_sc)
             handle = PropHandle(obj, cursor, end, shadow, sc, subs)
+            if INTERACT:
+                for pkey, pscale, pfn, is_air in interact.PARTNERS.get(run, []):
+                    place(
+                        partners[pkey],
+                        partner_tracks[pkey],
+                        f"AN_{pkey.capitalize()}_{run.__name__}",
+                        cursor,
+                        length,
+                        pfn,
+                        shot_cls=interact.PartnerShot,
+                    )
+                    partner_multi_spans[pkey].append((cursor, end, pscale, is_air))
         elif LOCO:
             if run in loco.PARTNERS:
                 place(helper,other_track,"AN_Ido_"+run.__name__,cursor,length,loco.PARTNERS[run])
@@ -245,11 +301,11 @@ def build():
         elif run not in (moves.leap,moves.feline):
             obj = props.empty(title,RIG.parent)
             {moves.pickup:props.star,moves.catch:props.ball,moves.chair:props.chair}[run](obj)
-        if obj and not LOCO and not PROPS_MODE and run!=moves.chair:
+        if obj and not LOCO and not PROPS_MODE and not INTERACT and run!=moves.chair:
             shadow=props.oval(RIG.parent,"Kontak "+title,(0,0,0),(1,1,1),"C4DAD1")
-        key = handle if PROPS_MODE else (stage_item(obj,cursor,end,shadow) if obj else None)
+        key = handle if (PROPS_MODE or INTERACT) else (stage_item(obj,cursor,end,shadow) if obj else None)
         place(RIG,track,name,cursor,length,lambda p:run(p,key))
-        if PROPS_MODE and handle:
+        if (PROPS_MODE or INTERACT) and handle:
             handle.finalize()
         elif obj:
             if not LOCO and run==moves.chair:
@@ -298,13 +354,42 @@ def build():
             for pt in curve.keyframe_points:
                 pt.interpolation = "CONSTANT"
             curve.update()
+    if INTERACT:
+        # Stage each partner rig at (0,0,0) with its shot scale during active spans, parked at (0,400,0) otherwise.
+        for pkey, prig in partners.items():
+            hp = prig.parent
+            spans = partner_multi_spans[pkey]
+            active_starts = {s0 for s0, _, _, _ in spans}
+            active_ends = {s1 for _, s1, _, _ in spans}
+            hp.location = (0, 400, 0)
+            hp.scale = (0.7, 0.7, 0.7)
+            hp.keyframe_insert(data_path="location", frame=0)
+            hp.keyframe_insert(data_path="scale", frame=0)
+            for s0, s1, pscale, _ in spans:
+                if (s0 - 1) not in active_ends:
+                    hp.location = (0, 400, 0)
+                    hp.keyframe_insert(data_path="location", frame=s0 - 1)
+                hp.location = (0, 0, 0)
+                hp.scale = (pscale, pscale, pscale)
+                hp.keyframe_insert(data_path="location", frame=s0)
+                hp.keyframe_insert(data_path="scale", frame=s0)
+                hp.keyframe_insert(data_path="location", frame=s1)
+                hp.keyframe_insert(data_path="scale", frame=s1)
+                if (s1 + 1) not in active_starts:
+                    hp.location = (0, 400, 0)
+                    hp.keyframe_insert(data_path="location", frame=s1 + 1)
+            for curve in hp.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
+                for pt in curve.keyframe_points:
+                    pt.interpolation = "CONSTANT"
+                curve.update()
+            prig.animation_data.use_nla = True
     RIG.animation_data.use_nla=True
-    if not NATURAL and not PROPS_MODE:
+    if not NATURAL and not PROPS_MODE and not INTERACT:
         helper.animation_data.use_nla=True
     # Two additional contact patches under the forepaws during four-foot locomotion.
     SC.render.use_simplify=True
     SC.render.simplify_subdivision=0
-    if not PROPS_MODE:
+    if not PROPS_MODE and not INTERACT:
         start = 1 if (NATURAL or LOCO) else studies[-1]["start"]
         for side in (".L",".R"):
             paw = props.oval(RIG.parent,"Tumpuan depan"+side,(0,0,0),(1,1,1),"BAD1C7")
@@ -359,9 +444,12 @@ def build():
             cam.location=(-7*sin(radians(deg)),-7*cos(radians(deg)),1.89)
             cam.rotation_euler=(Vector((0,y,z))-cam.location).to_track_quat('-Z','Y').to_euler()
             SC.timeline_markers[studies[i]["title"]].camera=cam
-    elif LOCO or PROPS_MODE:
-        SC.render.filepath = "//../../../out/gerak65/benda/full/pose_" if PROPS_MODE else "//../../../out/gerak65/lari/full/pose_"
-        cam_table = prop_acts.CAMERAS if PROPS_MODE else loco.CAMERAS
+    elif LOCO or PROPS_MODE or INTERACT:
+        SC.render.filepath = (
+            "//../../../out/gerak65/interaksi/full/pose_" if INTERACT
+            else ("//../../../out/gerak65/benda/full/pose_" if PROPS_MODE else "//../../../out/gerak65/lari/full/pose_")
+        )
+        cam_table = interact.CAMERAS if INTERACT else (prop_acts.CAMERAS if PROPS_MODE else loco.CAMERAS)
         for i,(run,title,_,_,_) in enumerate(SHOTS):
             deg,cz,span,lx,ly,lz = cam_table[run]
             cam = [camera,animal][i] if i<2 else camera.copy()
@@ -389,12 +477,16 @@ def build():
     elif PROPS_MODE:
         SC["latihan"]="Popo - tumpuan, furnitur, dan interaksi benda (Gelombang 2)"
         SC.name="Popo - Gerak benda"
+    elif INTERACT:
+        SC["latihan"]="Popo - interaksi dua/tiga karakter dan gendong lanjutan (Gelombang 3)"
+        SC.name="Popo - Gerak interaksi"
     doc = bpy.data.texts.get("MULAI DI SINI") or bpy.data.texts.new("MULAI DI SINI")
     doc.clear()
     header = (
-        "POPO / GERAK BENDA (GELOMBANG 2)" if PROPS_MODE
-        else ("POPO / GERAK LARI (GELOMBANG 1)" if LOCO
-              else ("POPO / GERAK KUCING" if NATURAL else "POPO / GERAK FISIK"))
+        "POPO / GERAK INTERAKSI (GELOMBANG 3)" if INTERACT
+        else ("POPO / GERAK BENDA (GELOMBANG 2)" if PROPS_MODE
+              else ("POPO / GERAK LARI (GELOMBANG 1)" if LOCO
+                    else ("POPO / GERAK KUCING" if NATURAL else "POPO / GERAK FISIK")))
     )
     doc.write(header+"   24 fps\n\n"+"\n".join(
         f"{s['start']:03}-{s['end']:03}  {s['title']}" for s in studies))
@@ -413,7 +505,7 @@ def build():
     bpy.ops.wm.save_as_mainfile(filepath=str(MODEL),compress=True)
     (OUT/"gerak.json").write_text(json.dumps(studies,indent=2)+"\n",encoding="utf8")
     template = Path(__file__).with_name("physical_player.html.in").read_text(encoding="utf8")
-    if NATURAL or LOCO or PROPS_MODE:
+    if NATURAL or LOCO or PROPS_MODE or INTERACT:
         template=template.replace("Popo_Fisik",MODEL.stem).replace("current=shots.at(-1)","current=shots[0]")
     (OUT/"index.html").write_text(template.replace("__SHOTS__",json.dumps(studies)),encoding="utf8")
 
@@ -442,8 +534,117 @@ def check():
                     distance=(b[limb+side].head-ik.head).length
                     assert distance<.0005,(limb+side,f,distance)
                     errors[limb+side]=max(errors.get(limb+side,(0,0)),(round(distance,4),f))
-            if NATURAL or LOCO or PROPS_MODE:
+            if NATURAL or LOCO or PROPS_MODE or INTERACT:
                 assert SC.camera.name=="Kamera - "+s["title"],(s["title"],f,SC.camera.name)
+            if INTERACT:
+                inv_popo = RIG.matrix_world.inverted()
+                def bone_pt(arm_obj, bname, frac=0.0):
+                    pb = arm_obj.pose.bones[bname]
+                    pt_w = arm_obj.matrix_world @ pb.head.lerp(pb.tail, frac)
+                    return inv_popo @ pt_w
+
+                for side in (".L", ".R"):
+                    fz = b["Foot" + side].head.z
+                    assert fz > .175, ("floor_sink", s["action"], side, f, fz)
+
+                run_fn = next(fn for fn, t, _, _, _ in SHOTS if t == s["title"])
+                active_partners = {pk: (sc, air) for pk, sc, _, air in interact.PARTNERS.get(run_fn, [])}
+                for pk in ("ido", "bobol", "belang"):
+                    prig = bpy.data.objects[f"ARM_{pk.capitalize()}"]
+                    if pk in active_partners:
+                        sc, air = active_partners[pk]
+                        assert prig.parent.location.y < 1.0, ("partner_not_staged", s["action"], pk, f)
+                        pb = prig.pose.bones
+                        for side in (".L", ".R"):
+                            for limb in ("Foot", "Hand"):
+                                ik = pb["IK_" + limb + side]
+                                if limb == "Hand" and ik["IK"] < .999:
+                                    continue
+                                d_p = (pb[limb + side].head - ik.head).length
+                                assert d_p < .0005, ("partner_ik", s["action"], pk, limb + side, f, d_p)
+                        if not air:
+                            for side in (".L", ".R"):
+                                pfz = bone_pt(prig, "Foot" + side, 0.0).z
+                                assert pfz > 0.175 * sc - 0.02, ("partner_floor_sink", s["action"], pk, side, f, pfz)
+                    else:
+                        if f == (s["start"] + s["end"]) // 2:
+                            assert prig.parent.location.y > 200, ("partner_leak", s["action"], pk, prig.parent.location.y)
+
+                local_f = f - s["start"] + 1
+                if f == (s["start"] + s["end"]) // 2:
+                    for other in studies:
+                        if other["title"] == s["title"]:
+                            continue
+                        pobj = bpy.data.objects.get(other["prop"]) if other.get("prop") else None
+                        if pobj:
+                            assert pobj.location.y > 200, ("prop_leak", s["action"], other["prop"], pobj.location.y)
+
+                # Interaction-specific contact, non-clipping, eyeline, and staging checks
+                ido_rig = bpy.data.objects["ARM_Ido"]
+                bobol_rig = bpy.data.objects["ARM_Bobol"]
+                belang_rig = bpy.data.objects["ARM_Belang"]
+                if s["action"] in ("AN_Popo_carry_to_prone", "AN_Popo_swing_child", "AN_Popo_lift_from_ball", "AN_Popo_chair_to_hug"):
+                    if s["action"] != "AN_Popo_chair_to_hug" or local_f >= 24:
+                        p_chest = bone_pt(RIG, "Chest", 0.5)
+                        i_chest = bone_pt(ido_rig, "Chest", 0.5)
+                        sep = (p_chest - i_chest).length
+                        assert sep >= 0.34, ("carry_body_clip", s["action"], f, sep)
+                        for side in (".L", ".R"):
+                            palm = bone_pt(RIG, "Hand" + side, 0.5)
+                            cdist = (palm - i_chest).length
+                            assert cdist <= 0.38, ("carry_hand_miss", s["action"], side, f, cdist)
+                elif s["action"] == "AN_Popo_eye_level_talk" and local_f == 32:
+                    p_eye = bone_pt(RIG, "Head", 0.68).z
+                    i_eye = bone_pt(ido_rig, "Head", 0.68).z
+                    assert abs(p_eye - i_eye) <= 0.22, ("eyeline_mismatch", f, p_eye, i_eye)
+                elif s["action"] == "AN_Popo_wait_left_behind":
+                    if local_f == 60:
+                        assert bone_pt(belang_rig, "Root", 0.0).x > 4.5, ("adult_not_offscreen", f)
+                    assert abs(bone_pt(RIG, "Hips", 0.0).x - (-0.78)) < 0.03, ("wait_hips_drift", f)
+                elif s["action"] == "AN_Popo_laugh_together":
+                    if local_f == 22:
+                        assert b["Head"]["Kelopak Senyum"] > 0.8 and bobol_rig.pose.bones["Head"]["Blink.L"] < 0.2, ("laugh_sync_1", f)
+                    if local_f == 42:
+                        assert b["Head"]["Kelopak Senyum"] < 0.2 and bobol_rig.pose.bones["Head"]["Blink.L"] > 0.8, ("laugh_sync_2", f)
+                elif s["action"] == "AN_Popo_kneel_touch_shoulder" and 28 <= local_f <= 70:
+                    palm = bone_pt(RIG, "Hand.L", 0.5)
+                    ish = bone_pt(ido_rig, "UpperArm.R", 0.15)
+                    assert (palm - ish).length <= 0.26, ("shoulder_touch_miss", f, (palm - ish).length)
+                elif s["action"] == "AN_Popo_head_pat_receive" and 48 <= local_f <= 64:
+                    palm = bone_pt(belang_rig, "Hand.L", 0.5)
+                    crown = bone_pt(RIG, "Head", 1.0) + Vector((0.0, 0.0, 0.20))
+                    assert (palm - crown).length <= 0.28, ("head_pat_miss", f, (palm - crown).length)
+                    ear_l = bone_pt(RIG, "Ear.L", 0.2).x
+                    ear_r = bone_pt(RIG, "Ear.R", 0.2).x
+                    assert min(ear_l, ear_r) < palm.x < max(ear_l, ear_r), ("head_pat_ear_clip", f, palm.x, ear_r, ear_l)
+                elif s["action"] == "AN_Popo_door_peek_turns" and local_f == 44:
+                    door_obj = bpy.data.objects[f"{s['title']} - door"]
+                    assert door_obj.rotation_euler.z < -0.8, ("door_not_open", f, door_obj.rotation_euler.z)
+                    assert bone_pt(ido_rig, "Head", 0.5).z < bone_pt(RIG, "Head", 0.5).z - 0.5, ("door_child_height", f)
+                elif s["action"] == "AN_Popo_palms_respond":
+                    if local_f == 37:
+                        d_l = (bone_pt(RIG, "Hand.L", 0.5) - bone_pt(bobol_rig, "Hand.R", 0.5)).length
+                        d_r = (bone_pt(RIG, "Hand.R", 0.5) - bone_pt(bobol_rig, "Hand.L", 0.5)).length
+                        assert max(d_l, d_r) <= 0.26, ("palms_miss", f, d_l, d_r)
+                    elif local_f == 56:
+                        d_l = (bone_pt(RIG, "Hand.L", 0.5) - bone_pt(bobol_rig, "Hand.R", 0.5)).length
+                        assert d_l >= 0.40, ("palms_not_separated", f, d_l)
+                elif s["action"] == "AN_Popo_let_runner_pass":
+                    if local_f == 1:
+                        assert bone_pt(ido_rig, "Root", 0.0).x < -2.0
+                    elif local_f == 45:
+                        assert bone_pt(ido_rig, "Root", 0.0).x > 2.0
+                elif s["action"] == "AN_Popo_hug_two_stairs" and 28 <= local_f <= 54:
+                    d_i = (bone_pt(RIG, "Hand.L", 0.5) - bone_pt(ido_rig, "UpperArm.L", 0.15)).length
+                    d_b = (bone_pt(RIG, "Hand.R", 0.5) - bone_pt(bobol_rig, "UpperArm.R", 0.15)).length
+                    assert d_i <= 0.28 and d_b <= 0.28, ("stairs_hug_miss", f, d_i, d_b)
+                    p_hd = bone_pt(RIG, "Head", 0.5)
+                    assert (p_hd - bone_pt(ido_rig, "Head", 0.5)).length >= 0.40, ("stairs_head_clip_ido", f)
+                    assert (p_hd - bone_pt(bobol_rig, "Head", 0.5)).length >= 0.40, ("stairs_head_clip_bobol", f)
+                elif s["action"] == "AN_Popo_join_group_huddle" and 38 <= local_f <= 54:
+                    d_sh = (bone_pt(RIG, "Hand.L", 0.5) - bone_pt(bobol_rig, "UpperArm.R", 0.15)).length
+                    assert d_sh <= 0.30, ("group_hug_miss", f, d_sh)
+                    assert abs(bone_pt(bobol_rig, "Root", 0.0).x - 0.10) < 0.02, ("group_partner_shifted", f)
             if PROPS_MODE:
                 for side in (".L",".R"):
                     fz = b["Foot"+side].head.z

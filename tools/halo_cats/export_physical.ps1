@@ -1,5 +1,5 @@
 # Run from repository root after rendering the full Blender timeline.
-param([string]$Ffmpeg = 'ffmpeg', [switch]$Cats, [switch]$Locomotion, [switch]$Props)
+param([string]$Ffmpeg = 'ffmpeg', [switch]$Cats, [switch]$Locomotion, [switch]$Props, [switch]$Interaction)
 $ErrorActionPreference='Stop'
 $ff=$Ffmpeg
 $dir="characters/popo/gerak-fisik"
@@ -17,6 +17,10 @@ if ($Cats) {
     $dir='characters/popo/gerak-benda'
     $cache='out/gerak65/benda'
     $name='Popo_Benda'
+} elseif ($Interaction) {
+    $dir='characters/popo/gerak-interaksi'
+    $cache='out/gerak65/interaksi'
+    $name='Popo_Interaksi'
 }
 $shots=Get-Content "$dir/gerak.json" -Raw -Encoding utf8 | ConvertFrom-Json
 1..$shots[-1].end | ForEach-Object {
@@ -34,7 +38,7 @@ if ($Cats) {
     if ($LASTEXITCODE) { throw 'Gagal ekspor ringkasan.' }
     return
 }
-if ($Locomotion -or $Props) {
+if ($Locomotion -or $Props -or $Interaction) {
     return
 }
 & $ff -v error -y -framerate 24 -start_number $shots[-1].start -i "$cache/full/pose_%03d.png" -frames:v ($shots[-1].end-$shots[-1].start+1) @opts "$dir/Popo_Empat_Kaki.mp4"

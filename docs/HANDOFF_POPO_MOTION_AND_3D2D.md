@@ -21,6 +21,7 @@ Baca terlebih dahulu:
 | **Gerak Alami Kucing 4 Latihan (312f)** | `characters/popo/gerak-kucing/` (`Popo_Kucing.blend`, `.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Ringkas.png`) | `tools/halo_cats/build_physical.py --cats`, `cat_actions.py`, `export_physical.ps1 -Cats` | ✅ Selesai — `AN_Popo_wake` (1–68), `AN_Popo_stretch` (69–136), `AN_Popo_wash` (137–222), `AN_Popo_pounce` (223–312) |
 | **Gerak Lari Gelombang 1 — 18 Latihan (924f)** | `characters/popo/gerak-lari/` (`Popo_Lari.blend`, `Popo_Lari.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Ringkas.png`, `README.md`) | `tools/halo_cats/build_physical.py --locomotion`, `locomotion_actions.py`, `physical_props.py`, `export_physical.ps1 -Locomotion` | ✅ Selesai & terverifikasi (`--locomotion --check` lolos ≤ 0,0001 IK error + render QA 108 frame OPTIX T4 + preview MP4 924f) — 7 lokomosi (`#07, #08, #23, #38, #54, #55, #59`), 5 akrobatik (`#13, #54, #63, #64×2`), 4 putaran (`#14, #16, #19, #24`), 2 merangkak (`#09, #20`) |
 | **Gerak Benda Gelombang 2 — 13 Latihan (812f)** | `characters/popo/gerak-benda/` (`Popo_Benda.blend`, `Popo_Benda.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Ringkas.png`, `README.md`) | `tools/halo_cats/build_physical.py --props`, `prop_actions.py`, `physical_props.py`, `export_physical.ps1 -Props` | ✅ Selesai & terverifikasi (`--props --check` lolos ≤ 0,0001 IK error + render QA 78 frame OPTIX T4 + preview MP4 812f) — 6 tumpuan (`#01, #02, #26, #29, #31, #53`), 7 benda (`#03, #27, #28, #40, #44 Benda, #48, #57`) |
+| **Gerak Interaksi Gelombang 3 — 14 Latihan (860f)** | `characters/popo/gerak-interaksi/` (`Popo_Interaksi.blend`, `Popo_Interaksi.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Ringkas.png`, `README.md`) | `tools/halo_cats/build_physical.py --interaction`, `interaction_actions.py`, `physical_props.py`, `export_physical.ps1 -Interaction` | ✅ Selesai & terverifikasi (`--interaction --check` lolos ≤ 0,0004 IK error + validasi numerik kontak/eyeline/anti-tembus + render 860 frame OPTIX T4 + QA 84 pose) — 4 angkat & gendong (`#03, #04×2, #64`), 10 interaksi 2/3 karakter (`#21, #32, #35, #36, #39, #42, #50, #58, #61, #62`) bersama salinan `ARM_Ido`, `ARM_Bobol`, `ARM_Belang` |
 
 ### B. Pipeline 3D-to-2D Realtime Three.js & Seluruh Pemeran
 | Komponen | Lokasi | Status |
@@ -32,15 +33,16 @@ Baca terlebih dahulu:
 
 ---
 
-## 2. Progres Katalog 71 Latihan & Daftar 22 Latihan Tersisa
+## 2. Progres Katalog 71 Latihan & Daftar 8 Latihan Tersisa
 
-- **Sudah diadaptasi dari katalog 71 latihan:** **49 latihan (~69,0%)**
+- **Sudah diadaptasi dari katalog 71 latihan:** **63 latihan (~88,7%)**
   - Studi gerak (`studi-gerak/`): `#06, #12, #25, #43, #44 (Interaksi: mengusap telapak, sumber 44–76), #46, #47, #49` (8)
   - Gerak fisik (`gerak-fisik/`): `#05, #15, #17, #18, #34, #37, #45, #52, #56, #60` (10)
   - Gerak lari Gelombang 1 (`gerak-lari/`): `#07, #08, #23, #38, #54 (lorong), #55, #59, #13, #54 (hindar bola), #63, #64 (melayang), #64 (tengkurap), #14, #16, #19, #24, #09, #20` (18)
   - Gerak benda Gelombang 2 (`gerak-benda/`): `#01, #02, #26, #29, #31, #53, #03 (Benda), #27, #28, #40, #44 (Benda: menahan benda di meja, sumber 0–44), #48, #57` (13)
+  - Gerak interaksi Gelombang 3 (`gerak-interaksi/`): `#03 (Gendong), #04 (ayun), #04 (angkat dari bola), #64 (kursi ke pelukan), #21, #32, #35, #36, #39, #42, #50, #58, #61, #62` (14)
 - **Gerakan alami kucing tambahan:** **5 rangkaian** (`AN_Popo_feline`, `AN_Popo_wake`, `AN_Popo_stretch`, `AN_Popo_wash`, `AN_Popo_pounce`)
-- **Belum diimplementasikan:** **22 latihan** (Gelombang 3: 14 + Gelombang 4: 8 = 22; total tepat `49 + 22 = 71`).
+- **Belum diimplementasikan:** **8 latihan** (Gelombang 4 = 8; total tepat `63 + 8 = 71`).
   > **Catatan audit daftar Gelombang 2:** Revisi sebelumnya menulis header Gelombang 2 = 14 (Tumpuan 6 + Benda "8") dengan 12 baris tertulis. Audit silang terhadap seluruh 71 entri `docs/bluey-reference/gerak-65/latihan.json` membuktikan sisa Tumpuan = **6** dan sisa Benda = **7** (10 total Benda dikurangi 3 di `gerak-fisik` [`#18, #37, #56`], karena `#44` di `studi-gerak` hanya mencakup `#44 Interaksi` frame 44–76, belum `#44 Benda` frame 0–44 *Menahan benda di meja sambil berbicara*). Dengan memasukkan `#44` Benda, Gelombang 2 genap **13 latihan** dan jumlah katalog pas `36 + 13 + 14 + 8 = 71`.
 
 ### Gelombang 1 — Locomotion, Akrobatik, & Merangkak (Prioritas Tertinggi · 18/18 ✅ SELESAI)
@@ -88,25 +90,25 @@ Paket terverifikasi di `characters/popo/gerak-benda/` (`Popo_Benda.blend`, `Popo
   - ✅ `#48` `AN_Popo_book_release` (F641–704) — Dari memegang bacaan ke tangan bebas
   - ✅ `#57` `AN_Popo_push_chair_board` (F705–812) — Mendorong kursi sambil membawa papan
 
-### Gelombang 3 — Interaksi Dua/Tiga Karakter & Gendong Lanjutan (14 latihan)
-Target output: `characters/popo/gerak-interaksi/` (modul `interaction_actions.py`, memakai salinan rig sekunder seperti Ido/Belang/Naoki tanpa mengubah paket aslinya).
+### Gelombang 3 — Interaksi Dua/Tiga Karakter & Gendong Lanjutan (14/14 ✅ SELESAI)
+Paket terverifikasi di `characters/popo/gerak-interaksi/` (`Popo_Interaksi.blend`, `Popo_Interaksi.mp4`, `Pose.png`, `Ringkas.png`, `gerak.json`, `index.html`, `README.md`) via `tools/halo_cats/interaction_actions.py` + `build_physical.py --interaction`, memakai salinan rig sekunder `ARM_Ido`, `ARM_Bobol`, dan `ARM_Belang` tanpa mengubah paket aslinya.
 
-- **Angkat & Gendong (4 tersisa):**
-  - `#03` Dari gendongan tegak ke posisi tengkurap
-  - `#04` Mengayun anak dengan dua tangan
-  - `#04` Mengangkat dari bola lalu membaringkan lagi
-  - `#64` Dari kursi ke pelukan sebelum melayang
-- **Interaksi Sosial & Reaksi Bersama (10 tersisa):**
-  - `#21` Menemani anak sejajar mata
-  - `#32` Menunggu saat ditinggal
-  - `#35` Tertawa bersahutan
-  - `#36` Berlutut dan menyentuh bahu anak
-  - `#39` Menerima sentuhan di kepala
-  - `#42` Mengintip dari pintu secara bergiliran
-  - `#50` Menanggapi teman dengan kedua telapak
-  - `#58` Membiarkan pelari lewat lalu diam
-  - `#61` Merangkul dua anak di tangga
-  - `#62` Masuk ke kelompok dan merapat
+- **Angkat & Gendong (4/4 ✅):**
+  - ✅ `#03` `AN_Popo_carry_to_prone` (F1–64) — Dari gendongan tegak ke posisi tengkurap (partner `ARM_Ido` 0,48 + bola yoga)
+  - ✅ `#04` `AN_Popo_swing_child` (F65–128) — Mengayun anak dengan dua tangan (partner `ARM_Ido` 0,48 + bola yoga)
+  - ✅ `#04` `AN_Popo_lift_from_ball` (F129–188) — Mengangkat dari bola lalu membaringkan lagi (partner `ARM_Ido` 0,48 + bola yoga)
+  - ✅ `#64` `AN_Popo_chair_to_hug` (F189–236) — Dari kursi ke pelukan sebelum melayang (partner `ARM_Ido` 0,48 + kursi)
+- **Interaksi Sosial & Reaksi Bersama (10/10 ✅):**
+  - ✅ `#21` `AN_Popo_eye_level_talk` (F237–300) — Menemani anak sejajar mata (partner `ARM_Ido` 0,76)
+  - ✅ `#32` `AN_Popo_wait_left_behind` (F301–364) — Menunggu saat ditinggal (partner dewasa `ARM_Belang` 1,16)
+  - ✅ `#35` `AN_Popo_laugh_together` (F365–428) — Tertawa bersahutan (partner `ARM_Bobol` 0,92)
+  - ✅ `#36` `AN_Popo_kneel_touch_shoulder` (F429–500) — Berlutut dan menyentuh bahu anak (partner `ARM_Ido` 0,68)
+  - ✅ `#39` `AN_Popo_head_pat_receive` (F501–572) — Menerima sentuhan di kepala (partner dewasa `ARM_Belang` 1,32)
+  - ✅ `#42` `AN_Popo_door_peek_turns` (F573–624) — Mengintip dari pintu secara bergiliran (partner `ARM_Ido` 0,62 + kusen & daun pintu berengsel)
+  - ✅ `#50` `AN_Popo_palms_respond` (F625–688) — Menanggapi teman dengan kedua telapak (partner `ARM_Bobol` 0,92)
+  - ✅ `#58` `AN_Popo_let_runner_pass` (F689–748) — Membiarkan pelari lewat lalu diam (partner `ARM_Ido` 0,78 + bola yoga)
+  - ✅ `#61` `AN_Popo_hug_two_stairs` (F749–804) — Merangkul dua anak di tangga (partner `ARM_Ido` 0,62 + `ARM_Bobol` 0,62 + tangga)
+  - ✅ `#62` `AN_Popo_join_group_huddle` (F805–860) — Masuk ke kelompok dan merapat (partner `ARM_Bobol` 0,90 + `ARM_Ido` 0,78)
 
 ### Gelombang 4 — Akting Halus, Dialog, & Ekspansi Rig Bicara (8 latihan + Ekspansi Cast)
 Target output: `characters/popo/gerak-akting/` + perluasan `build_popo_speech.py` menjadi multi-karakter.
