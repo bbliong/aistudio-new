@@ -1,0 +1,184 @@
+# Handoff & Roadmap Implementasi Animasi Popo, Rig Bicara, & Pipeline 3D-to-2D
+
+Dokumen ini disiapkan sebagai panduan lengkap untuk melanjutkan pekerjaan di server / agen AI berikutnya pada branch `feature/shorts-pipeline`.
+
+Baca terlebih dahulu:
+- `AGENTS.md` (aturan kualitas animasi & verifikasi proyek)
+- `.agents/skills/character-creation/SKILL.md` dan `.agents/skills/character-creation/references/animasi-popo.md`
+- `docs/bluey-reference/gerak-65/README.md` (katalog 65 klip / 71 latihan fisik)
+
+---
+
+## 1. Status Pekerjaan yang Sudah Selesai & Terverifikasi
+
+### A. Paket Animasi, Studi Gerak, & Rig Bicara Popo
+| Modul / Paket | Lokasi Hasil | Generator & Rig | Status |
+| --- | --- | --- | --- |
+| **Popo Expressive (192f)** | `characters/popo/bluey-motion/` (`Popo_Bluey_Expressive.blend`, `.mp4`, `Tangan.png`, `Kelopak-Senyum.png`, `Gerakan.png`) | `tools/halo_cats/bluey_popo_motion.py`, `popo_dance.py`, `popo_paws.py`, `render_bluey_popo.py`, `add_bingo_eyelids_popo.py` | ✅ Selesai (tangan 4 jari + shape keys `Tunjuk/Kepal/Buka/Genggam` + kelopak atas/bawah ala Bingo & `Kelopak Senyum`) |
+| **Studi Gerak 8 Klip (406f)** | `characters/popo/studi-gerak/` (`Popo_Studi.blend`, `.mp4`, `studi.json`, `Pose.png`) | `tools/halo_cats/build_studies.py`, `study_actions.py`, `tools/studi_gerak.py` | ✅ Selesai — Klip `#06, #12, #25, #43, #44, #46, #47, #49` |
+| **Popo Bicara & Emosi (GLB + Three.js)** | `characters/popo/bicara/` (`Popo_Bicara.blend`, `popo_bicara.glb`, `popo_bicara.json`, `ekspresi.json`, `index.html`, `player.js`, `Popo_Bicara.mp4`, `Popo_Ekspresi.mp4`) | `tools/halo_cats/build_popo_speech.py`, `package_speech.mjs`, `engine/halo_mouth.js`, `engine/popo_face_rig.js`, `engine/popo_expression.js`, `engine/lipsync.js` | ✅ Selesai (viseme A/I/U/E/O + konsonan + 8 emosi + lip-sync PCM audio + koordinasi tatapan/alis/kepala/telinga) |
+| **Gerak Fisik 6 Latihan (518f)** | `characters/popo/gerak-fisik/` (`Popo_Fisik.blend`, `Popo_Fisik.mp4`, `Popo_Empat_Kaki.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Empat_Kaki.png`) | `tools/halo_cats/build_physical.py`, `physical_actions.py`, `physical_props.py`, `physical_player.html.in`, `export_physical.ps1` | ✅ Selesai — Klip `#15` (lompat), `#37` (ambil bintang), `#18/#56` (tangkap & bawa bola), `#60/#17/#34` (naik-turun kursi), `#52/#05/#45` (gendong Ido), + `AN_Popo_feline` (4 kaki, duduk, rebah) |
+| **Gerak Alami Kucing 4 Latihan (312f)** | `characters/popo/gerak-kucing/` (`Popo_Kucing.blend`, `.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Ringkas.png`) | `tools/halo_cats/build_physical.py --cats`, `cat_actions.py`, `export_physical.ps1 -Cats` | ✅ Selesai — `AN_Popo_wake` (1–68), `AN_Popo_stretch` (69–136), `AN_Popo_wash` (137–222), `AN_Popo_pounce` (223–312) |
+
+### B. Pipeline 3D-to-2D Realtime Three.js & Seluruh Pemeran
+| Komponen | Lokasi | Status |
+| --- | --- | --- |
+| **Engine 3D-to-2D NPR** | `engine/three_2d_stage.js`, `engine/three_2d_director.js`, `poc-bingo-3d-2d.html` | ✅ Selesai — kamera telephoto 150mm, stepped 12 fps (*on twos*), screen-space 2D outline adaptif, bahu menyatu mulus ke badan (gradien 3D bind-pose lengan), garis dalam (poni, jaket–popok, lengan), kelopak mata ala Bingo per sisi (calico & bulu gelap), bayangan dagu |
+| **11 Kucing Halo Expressive (192f)** | `characters/<id>/<id>_2d.glb` & `_meta.json` (`popo`, `bambang`, `belang`, `bobol`, `cupi`, `ido`, `ireng`, `pobi`, `pobo`, `poncat`, `pontu`) | ✅ Selesai — sumber `halo-mata-hitam/` (kecuali Cupi heterokromia yang sudah di-bake 2 tekstur mata kiri/kanan), tangan 4 jari berartikulasi, UV mata `Popo UV` utuh, swatch mulut/alis solid, kelopak mata per sisi |
+| **Naoki v2 Pastel (192f)** | `characters/naoki/naoki_2d.glb` & `naoki_2d_meta.json`, `tools/halo_cats/build_naoki_2d.py` | ✅ Selesai — palet pastel serasi `backgrounds/living_room.jpg` + kulit lebih cerah, normal mata diperbaiki, iris vektor 1024 px, jari kaki mungil, garis dalam poni & jaket–popok, sinkronisasi `Kelopak.L/R`, gerak 192f |
+| **Bingo v1 & v2 NPR** | `characters/bingo/bingo_2d.glb`, `bingo_2d_npr.glb` | ✅ Selesai — versi v1 tetap utuh, versi v2 NPR terpisah |
+
+---
+
+## 2. Progres Katalog 71 Latihan & Daftar 53 Latihan Tersisa
+
+- **Sudah diadaptasi dari katalog 71 latihan:** **18 latihan (~25,4%)**
+  - Studi gerak (`studi-gerak/`): `#06, #12, #25, #43, #44, #46, #47, #49`
+  - Gerak fisik (`gerak-fisik/`): `#05, #15, #17, #18, #34, #37, #45, #52, #56, #60`
+- **Gerakan alami kucing tambahan:** **5 rangkaian** (`AN_Popo_feline`, `AN_Popo_wake`, `AN_Popo_stretch`, `AN_Popo_wash`, `AN_Popo_pounce`)
+- **Belum diimplementasikan:** **53 latihan** (dikelompokkan menjadi 4 gelombang implementasi di bawah).
+
+### Gelombang 1 — Locomotion, Akrobatik, & Merangkak (Prioritas Tertinggi · 18 latihan)
+Target output: paket baru `characters/popo/gerak-lari/` (atau modul `tools/halo_cats/locomotion_actions.py` + flag `--locomotion` pada `build_physical.py`).
+
+- **Langkah & Lari (7):**
+  - `#07` Lari samping dengan ancaman mendekat
+  - `#08` Menuruni tangga lalu ragu
+  - `#23` Berangkat disusul setelah jeda
+  - `#38` Lari ke arah kamera melewati tepi layar
+  - `#54` Dua pelari dalam satu lorong
+  - `#55` Membaca fase lari dari depan
+  - `#59` Bersiap lalu menyusul dari posisi diam
+- **Lompatan & Akrobatik (5 tersisa):**
+  - `#13` Berputar lalu membuka pose bintang
+  - `#54` Melompat menyamping menghindari bola
+  - `#63` Luncuran dibantu dan pendaratan di kasur
+  - `#64` Melayang dari sudut bawah
+  - `#64` Tengkurap setelah melayang
+- **Putaran & Pivot (4):**
+  - `#14` Menendang sambil berpindah poros
+  - `#16` Putar berulang lalu rem dengan lengan
+  - `#19` Langkah dari belakang ke samping
+  - `#24` Berayun dengan tangan tetap tinggi
+- **Transisi Merangkak / 2 Kaki ↔ 4 Kaki (2):**
+  - `#09` Dari jalan ke merangkak masuk kolong
+  - `#20` Keluar dari kolong dan bangun dari jongkok
+
+### Gelombang 2 — Tumpuan, Furnitur, & Interaksi Benda (14 latihan)
+Target output: `characters/popo/gerak-benda/` (modul `prop_actions.py`).
+
+- **Tumpuan & Keseimbangan (6 tersisa):**
+  - `#01` Berdiri dari bola yang menggelinding
+  - `#02` Jongkok di belakang meja lalu muncul
+  - `#26` Menjaga keseimbangan di atas bola
+  - `#29` Duduk di kursi bergerak dengan tangan merapat
+  - `#31` Berbicara dengan pipi menempel
+  - `#53` Bangkit dari posisi rendah lalu melintas
+- **Benda (8 tersisa):**
+  - `#03` Pantulan bersama di atas bola
+  - `#27` Mendorong dan melepas bola
+  - `#28` Bola turun tangga dan memantul di lantai
+  - `#40` Mengintip berulang di atas bola
+  - `#48` Dari memegang bacaan ke tangan bebas
+  - `#57` Mendorong kursi sambil membawa papan
+
+### Gelombang 3 — Interaksi Dua/Tiga Karakter & Gendong Lanjutan (14 latihan)
+Target output: `characters/popo/gerak-interaksi/` (modul `interaction_actions.py`, memakai salinan rig sekunder seperti Ido/Belang/Naoki tanpa mengubah paket aslinya).
+
+- **Angkat & Gendong (4 tersisa):**
+  - `#03` Dari gendongan tegak ke posisi tengkurap
+  - `#04` Mengayun anak dengan dua tangan
+  - `#04` Mengangkat dari bola lalu membaringkan lagi
+  - `#64` Dari kursi ke pelukan sebelum melayang
+- **Interaksi Sosial & Reaksi Bersama (10 tersisa):**
+  - `#21` Menemani anak sejajar mata
+  - `#32` Menunggu saat ditinggal
+  - `#35` Tertawa bersahutan
+  - `#36` Berlutut dan menyentuh bahu anak
+  - `#39` Menerima sentuhan di kepala
+  - `#42` Mengintip dari pintu secara bergiliran
+  - `#50` Menanggapi teman dengan kedua telapak
+  - `#58` Membiarkan pelari lewat lalu diam
+  - `#61` Merangkul dua anak di tangga
+  - `#62` Masuk ke kelompok dan merapat
+
+### Gelombang 4 — Akting Halus, Dialog, & Ekspansi Rig Bicara (8 latihan + Ekspansi Cast)
+Target output: `characters/popo/gerak-akting/` + perluasan `build_popo_speech.py` menjadi multi-karakter.
+
+- **Akting & Fokus Pandang (8 tersisa):**
+  - `#10` Mata mengikuti bola saat badan rebah
+  - `#11` Menahan tatapan ketika ragu
+  - `#22` Menjelaskan lalu bertolak pinggang
+  - `#30` Menoleh di balik pagar tangga
+  - `#33` Berganti fokus antara gambar dan orang
+  - `#41` Memohon sambil menempelkan tangan ke pipi
+  - `#51` Mengalihkan ajakan dari kiri ke kanan
+  - `#65` Menjawab sambil tetap duduk
+- **Ekspansi Rig Bicara & Pustaka Klip Reusable di Three.js:**
+  1. Terapkan shape keys viseme `SM_Rongga mulut` (`build_popo_speech.py`) dan koordinator emosi (`engine/popo_face_rig.js`, `engine/popo_expression.js`, `engine/halo_mouth.js`) ke 10 kucing Halo lainnya + Naoki (buka mulut bicara A/I/U/E/O).
+  2. Ekspor setiap Action Popo (`AN_Popo_leap`, `AN_Popo_feline`, `AN_Popo_wake`, `AN_Popo_pounce`, dst.) menjadi pustaka klip animasi ringan terpisah (`animations/*.glb` atau JSON track tulang) yang bisa di-*load* dan di-*crossfade* di `engine/three_2d_stage.js` pada seluruh 11 kucing Halo.
+
+---
+
+## 3. Panduan Kerja & Perintah Siap Pakai untuk Agen Server
+
+### A. Menggali Penanda Pose Sebelum Membuat Action Baru
+```powershell
+# Cari latihan berdasarkan kata kunci atau ID (tidak butuh file video sumber)
+python tools/studi_gerak.py --latihan lari
+python tools/studi_gerak.py --latihan 07 --fps 24 --awal 1
+python tools/studi_gerak.py --latihan 13 --fps 24 --awal 1
+```
+
+### B. Standar Rig & Konvensi Animasi Popo (`ARM_Popo`, 38 Tulang)
+- **Sumber rig dasar untuk semua latihan baru:** `characters/popo/bluey-motion/Popo_Bluey_Expressive.blend` (jangan menimpa file sumber ini; selalu bangun ke folder latihan baru).
+- **Kontrol utama:**
+  - `Root` (translasi lompatan/putar global) dan `Hips` (pergeseran tumpuan berat lokal)
+  - `IK_Foot.L` / `IK_Foot.R` + `Pole_Knee.L/R` (kunci telapak kaki di lantai, cek 1 frame sebelum & sesudah kontak)
+  - `IK_Hand.L` / `IK_Hand.R` (`IK = 1` saat memegang/menumpu) + `Pole_Elbow.L/R`
+  - `Hand.L` / `Hand.R` Custom Properties: `Tunjuk`, `Kepal`, `Buka`, `Genggam` (0–1)
+  - `Head` Custom Properties: `Kelopak Senyum`, `Kelopak Atas.L/R`, `Kelopak Bawah.L/R`, `Squint Bawah.L/R`, `Blink.L/R`, `Jaw Open`, `Mulut Manual`
+  - `Gaze` (arahkan tatapan 2–3 frame mendahului rotasi kepala)
+  - `Tail.01..04` & `Ear.L/R` (follow-through & settle dengan jeda bertahap)
+- **Pola implementasi yang disarankan:**
+  1. Tambahkan modul koreografi baru (mis. `tools/halo_cats/locomotion_actions.py`) mengikuti struktur `physical_actions.py` & `cat_actions.py` (tiap Action mulai frame 1, disusun ke NLA track + kamera marker + `gerak.json` + `index.html` dari `physical_player.html.in`).
+  2. Daftarkan mode baru di `tools/halo_cats/build_physical.py` (seperti `--cats`) dan `tools/halo_cats/export_physical.ps1`.
+  3. Tambahkan unit test di `test/test_gerak_fisik.py` yang memeriksa rentang frame, kontak kaki, dan kelengkapan file.
+
+### C. Membangun & Merender Paket Latihan (Blender 5.3 + FFmpeg)
+```powershell
+$bl = 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1')
+
+# Contoh: bangun ulang, check, render QA/penuh, dan ekspor MP4 gerak kucing
+& $bl @flags characters/popo/bluey-motion/Popo_Bluey_Expressive.blend -P tools/halo_cats/build_physical.py -- --cats --build
+& $bl @flags characters/popo/gerak-kucing/Popo_Kucing.blend -P tools/halo_cats/build_physical.py -- --cats --check
+& $bl @flags characters/popo/gerak-kucing/Popo_Kucing.blend -P tools/halo_cats/build_physical.py -- --cats --gpu   # hapus --gpu bila CPU-only
+& ./tools/halo_cats/export_physical.ps1 -Cats -Ffmpeg 'ffmpeg'
+
+# Rebuild 10 kucing Halo expressive GLB (mempertahankan Popo utuh)
+& $bl @flags -P tools/halo_cats/build_all_expressive.py
+
+# Rebuild Naoki v2 pastel 192f GLB
+& $bl @flags -P tools/halo_cats/build_naoki_2d.py
+```
+
+### D. Verifikasi Wajib Sebelum Commit
+```powershell
+# 1. Tes Python untuk studi gerak & latihan fisik/kucing
+python -m unittest discover -s test -p "test_*.py"
+
+# 2. Tes Node untuk Popo speech/expression & Three.js 3D-to-2D stage (11 kucing + Naoki + Bingo)
+node --test --test-name-pattern="Popo|three_2d_stage" test/engine.test.mjs
+
+# 3. TypeScript lint & production Vite build
+npm run lint
+npm run build
+```
+
+---
+
+## 4. Catatan Penting & Known Issues
+- **12 kegagalan pre-existing pada `npm test` penuh:** folder `characters/bluey/` sudah dipindahkan ke `characters/non-cats/bluey/` di workspace lokal, sehingga 12 subtest lama yang mengacu langsung ke `characters/bluey/character.json` gagal `ENOENT`. Jangan menganggap kegagalan tersebut akibat perubahan animasi Popo/3D-to-2D; gunakan filter `--test-name-pattern="Popo|three_2d_stage"` atau perbaiki referensi path Bluey hanya jika diminta khusus.
+- **Jangan commit file sementara:** hindari meng-commit `*.blend1`, `*_backup.blend`, `__pycache__/`, dan folder `out/`.
+- **Aturan skill:** setiap kali menambah rangkaian latihan baru (Gelombang 1–4), perbarui juga `.agents/skills/character-creation/references/animasi-popo.md` dan `SKILL.md` agar agen berikutnya selalu punya referensi terbaru.

@@ -14,6 +14,7 @@ import { getAccessoryMode, hasAccessory, isAccessoryActiveAt, listAccessories, r
 import { evaluateCamera } from "../engine/camera.js";
 import {
   BROW_MOOD_PRESETS,
+  applyLivingBodyPerformance,
   evaluateAnatomicalLegPhase,
   evaluateAsymmetricArc,
   evaluateAutoBlink,
@@ -50,8 +51,124 @@ import { evaluateRig, getExpressionAtTime, showMotionArcsAtTime } from "../engin
 import { applyDiningInteraction, evaluateDiningState } from "../engine/dining.js";
 import { selectSupportedVideoMimeType } from "../engine/video_export.js";
 import { buildKeyframeTurnPlan, evaluateTurnaroundState } from "../engine/turnaround.js";
+import { analyzePcmLipSync, decodeWavPcm, sampleMouthEnvelopeAt, sliceMouthTrack } from "../engine/lipsync.js";
+import { mouthWeights, speechAt, VISEMES, MOUTH_MOODS } from "../engine/halo_mouth.js";
+import { popoExpression, speechAccents, emotionalMouth, POPO_EMOTIONS } from "../engine/popo_expression.js";
+import { createPopoFaceRig } from "../engine/popo_face_rig.js";
+import { buildFfmpegAudioMix, collectSceneSfxEvents, planSceneSfx } from "../engine/sfx_plan.js";
+import { encodeMonoWav16, synthesizeSfxKit } from "../engine/sfx_synth.js";
+import { buildCaptionTimeline, evaluateCaptionsAtTime } from "../engine/captions.js";
+import { checkSceneGeometry } from "../engine/qa_check.js";
+import { STAGE_PRESETS, compileSemanticScene } from "../engine/scene_compiler.js";
+import { solveFootTargetIK, solveHandTargetIK } from "../engine/ik.js";
+import { retargetPoseSequence } from "../engine/motion_retarget.js";
 
 const STUDIO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+test("Popo gaze leads the head, ear tips settle later and all study cues are valid", () => {
+  const timeline = readJson("characters/popo/bicara/ekspresi.json");
+  const meta = readJson("characters/popo/bicara/popo_bicara.json");
+  for (const {id,start,end} of meta.studies) {
+    assert.equal(timeline[id][0][0], 0);
+    let last = -1;
+    for (const [time, emotion] of timeline[id]) {
+      assert.ok(time > last && time < (end - start + 1) / meta.fps);
+      assert.ok(Object.hasOwn(POPO_EMOTIONS, emotion));
+      last = time;
+    }
+  }
+  const cues = [[0,"shy"],[.5,"surprise"]];
+  const sample = seconds => popoExpression({cues, seconds});
+  assert.equal(popoExpression({cues,intensity:0}), null);
+  assert.ok(sample(.58).gaze[0] > 8); // short overshoot during the first glance
+  assert.equal(sample(.58).gaze[1],14);
+  assert.equal(sample(.58).head[2],7);
+  assert.equal(sample(.63).tips[0],-4.8);
+  assert.equal(sample(.95).head[2],0);
+  assert.ok(Math.abs(sample(1.12).tips[0]-12*.48)<1e-6);
+});
+
+test("Popo speech onsets and mouth shapes remain deterministic when seeking", () => {
+  const frames = Array.from({length:24},(_,i)=>[i<3 || i===14 ? 0 : .9,0,0]);
+  const accents = speechAccents({fps:24,frames});
+  assert.deepEqual(accents.map(e=>e.t),[3/24,15/24]);
+  const cues = readJson("characters/popo/bicara/ekspresi.json").contoh;
+  const sample = seconds => popoExpression({cues,seconds,accents});
+  assert.ok(sample(.22).head[0] > popoExpression({cues,seconds:.22}).head[0]);
+  const before = sample(.63);
+  for(let f=0; f<170; f++) {
+    const t = f/24;
+    for(const audio of [null,{open:0,wide:0,round:0},{open:.7,wide:.4,round:.3}]) {
+      const w = emotionalMouth({audio},.6,t,sample(t));
+      assert.ok(Object.values(w).every(v=>v>=0 && v<=1));
+      assert.ok(Object.values(w).reduce((a,b)=>a+b,0) <= 1.000001);
+    }
+  }
+  assert.deepEqual(before, sample(.63));
+  assert.deepEqual(emotionalMouth({viseme:"I"},.6,3.18,sample(3.18)),{"Mouth I":1});
+  assert.deepEqual(emotionalMouth({mood:"Frown",viseme:"rest"},0,0,sample(0)),{Frown:1});
+});
+
+test("Popo additive facial rig accepts sanitized GLB names and restores every transform", async () => {
+  const {Bone} = await import("three");
+  const names = ["Head","BrowL","BrowR","EarL","EarR","EarTipL","EarTipR"];
+  const map = new Map(names.map(name=>[name,{bone:new Bone()}]));
+  const rig = createPopoFaceRig(map);
+  const snapshot = () => Array.from(map.values(),({bone})=>[...bone.position,...bone.quaternion]);
+  const original = snapshot();
+  const pose = popoExpression({cues:[[0,"annoyed"]],seconds:.4});
+  rig.apply(pose);
+  const active = snapshot();
+  for (let i=0; i<names.length; i++) assert.notDeepEqual(active[i],original[i]);
+  rig.apply(pose);
+  assert.deepEqual(snapshot(),active);
+  rig.restore();
+  assert.deepEqual(snapshot(),original);
+});
+
+test("Popo speech controls match the GLB and the original study timeline", () => {
+  const meta = readJson("characters/popo/bicara/popo_bicara.json");
+  const file = fs.readFileSync(path.join(STUDIO_ROOT, meta.glb));
+  const gltf = JSON.parse(file.toString("utf8", 20, 20 + file.readUInt32LE(12)));
+  const mouth = gltf.meshes.find(m => m.extras?.targetNames?.includes("Mouth MBP"));
+  assert.deepEqual(mouth.extras.targetNames, meta.mouthShapes);
+  assert.ok(!mouth.weights?.some(w => w !== 0));
+  assert.equal(mouth.primitives.length, 4);
+  for (const part of mouth.primitives) assert.equal(part.targets.length, meta.mouthShapes.length);
+  assert.equal(meta.frameCount, meta.jawKeys.length);
+  assert.deepEqual(meta.studies, readJson("characters/popo/studi-gerak/studi.json").studies);
+  assert.ok(meta.jawKeys.some(([, value]) => value > .5));
+  for (const viseme of VISEMES) {
+    assert.deepEqual(mouthWeights({viseme}), {["Mouth " + viseme]: 1});
+    for (const mood of Object.keys(MOUTH_MOODS)) {
+      const weights = mouthWeights({viseme, mood, intensity: 1.4});
+      assert.ok(Object.keys(weights).every(name => meta.mouthShapes.includes(name)));
+      assert.ok(Object.values(weights).reduce((a,b) => a + b, 0) <= 1.000001);
+    }
+  }
+  assert.deepEqual(mouthWeights({viseme:"rest"}, 1), {});
+  assert.deepEqual(mouthWeights({face:{mouthA:.25,mouthO:1}}), {"Mouth O":1});
+  assert.deepEqual(mouthWeights({face:{sad:1}}), {Frown:1});
+  assert.deepEqual(mouthWeights({}, .75), {"Jaw Mid":.5,"Jaw Open":.5});
+  assert.deepEqual(mouthWeights({mood:"Quiver"}, 0, 1/24), {Quiver:1});
+});
+
+test("Popo lip sync samples PCM at audio time, closes after speech and preserves emotion", () => {
+  const silence = {open:0, wide:0, round:0};
+  assert.deepEqual(speechAt(null, 0), silence);
+  assert.deepEqual(speechAt({fps:24,frames:[[1,0,0]]},0), {...silence,open:1});
+  const track = {fps:24,frames:[[0,0,0],[1,0,1]]};
+  assert.deepEqual(speechAt(track,1/48), {open:.5,wide:0,round:.5});
+  assert.deepEqual(speechAt(track,2/24), silence);
+  assert.deepEqual(mouthWeights({audio:silence},1), {"Mouth MBP":1});
+  const control = {mood:"Smile",audio:speechAt(track,1/24)};
+  assert.ok(mouthWeights(control).Smile > 0);
+  assert.ok(mouthWeights(control)["Mouth O"] > 0);
+  const wav = fs.readFileSync(path.join(STUDIO_ROOT, "characters/popo/bicara/contoh.wav"));
+  const {samples, sampleRate} = decodeWavPcm(wav);
+  const {frames} = analyzePcmLipSync(samples, {sampleRate, fps:24});
+  assert.ok(frames.some(([o])=>o>.7) && frames.some(([o])=>o===0));
+});
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(STUDIO_ROOT, relPath), "utf8"));
@@ -1973,4 +2090,407 @@ test("yoga ball engine scene: 10 cuts, pose actors grounded in frame", () => {
     assert.ok(frame.length >= 1, `beat ${i} has actors`);
     for (const a of frame) assert.ok(a.poseState && Number.isFinite(a.poseState.dy));
   }
+});
+
+test("DSP lip-sync analyzer extracts [open, wide, round] and drives composite jaw & round vowels", () => {
+  const sr = 16000;
+  const total = sr * 1.2;
+  const samples = new Float32Array(total);
+  // First 0.4s silent, middle 0.4s low/round vowel (~450Hz), last 0.4s bright/wide vowel (~3200Hz)
+  for (let i = Math.floor(sr * 0.4); i < Math.floor(sr * 0.8); i++) {
+    samples[i] = 0.65 * Math.sin((2 * Math.PI * 450 * i) / sr);
+  }
+  for (let i = Math.floor(sr * 0.8); i < total; i++) {
+    samples[i] = 0.65 * Math.sin((2 * Math.PI * 3200 * i) / sr);
+  }
+
+  const wavBytes = encodeMonoWav16(samples, sr);
+  const decoded = decodeWavPcm(wavBytes);
+  assert.equal(decoded.sampleRate, sr);
+  assert.equal(decoded.samples.length, total);
+
+  const mouth = analyzePcmLipSync(decoded.samples, { sampleRate: sr, fps: 30 });
+  assert.equal(mouth.fps, 30);
+  assert.ok(mouth.frameCount >= 35);
+  // Silent start should stay closed
+  assert.equal(mouth.frames[2][0], 0);
+  // Low tone has higher round component than high tone; high tone has higher wide component
+  const roundPhase = mouth.frames[18];
+  const widePhase = mouth.frames[30];
+  assert.ok(roundPhase[0] > 0.25, "voiced low segment opens mouth");
+  assert.ok(roundPhase[2] > widePhase[2], "low formant produces rounder shape than high sibilant");
+  assert.ok(widePhase[1] > roundPhase[1], "bright high formant produces wider shape");
+
+  const sliced = sliceMouthTrack(mouth, 0.4, 1.2);
+  assert.ok(sliced.mouthOpen.length >= 20);
+  const env = sampleMouthEnvelopeAt(0.4, 0.8, sliced.mouthOpen, sliced.mouthWide, sliced.mouthRound);
+  assert.ok(env && env.open > 0);
+
+  // Acting speech envelope + composite jawOpen modulation during non-dining speech
+  const tr = [{ actorId: "poncat", start: 0.0, end: 1.0, mouthOpen: [0.1, 0.5, 0.8], mouthWide: [0.1, 0.1, 0.7], mouthRound: [0.0, 0.6, 0.1] }];
+  const speechMid = getSpeechEnvelope(0.5, "poncat", tr, "torso_talk");
+  assert.ok(speechMid.speaking > 0.8 && speechMid.round > 0.45);
+  const roundFace = selectModularFaceSprites({
+    exprKey: "torso_talk",
+    faceState: { enabled: true, mood: "happy", speaking: 1, speechOpen: 0.5, speechRound: 0.55 },
+  });
+  assert.equal(roundFace.mouthKey, "mouth_surprised_o", "rounded DSP vowel maps cleanly to O-mouth");
+  assert.ok(Math.abs(roundFace.jawOpen - 0.5) < 1e-6, "composite jaw tracks live speechOpen without requiring dining");
+});
+
+test("Auto SFX planner enforces 0.18s gap, builds FFmpeg mix graph, and WAV kit synthesizes cleanly", () => {
+  const kit = synthesizeSfxKit(44100);
+  assert.equal(Object.keys(kit).length, 11);
+  assert.ok(kit["whoosh-1.wav"].length > 4000);
+
+  const scene = readJson("scenes/shorts01_demo_balon.json");
+  const events = collectSceneSfxEvents(scene);
+  assert.ok(events.length >= 5, "collects cuts, actor pop, big words, and explicit sfxCues");
+
+  const plan = planSceneSfx(events);
+  assert.ok(plan.length >= 3);
+  for (let i = 1; i < plan.length; i++) {
+    assert.ok(plan[i].at - plan[i - 1].at >= 0.179, "keeps >= 0.18s breathing room between consecutive SFX");
+  }
+  const graph = buildFfmpegAudioMix({ plan, durationSec: 6.0, voiceInputIndex: 1, musicInputIndex: null, firstSfxInputIndex: 2 });
+  assert.ok(graph && graph.filterComplex.includes("[voice_a]") && graph.audioMapLabel === "[aout]");
+});
+
+test("Shorts captions & pre-render geometry QA check validate shorts01_demo_balon and catch errors", () => {
+  const scene = readJson("scenes/shorts01_demo_balon.json");
+  const timeline = buildCaptionTimeline(scene);
+  assert.ok(timeline.length >= 8);
+
+  const capAt1 = evaluateCaptionsAtTime(1.72, scene);
+  assert.ok(capAt1 && capAt1.words.length > 0);
+  assert.ok(capAt1.words.some((w) => w.highlight), "highlights rule keyword in caption");
+  assert.equal(capAt1.bigText?.toUpperCase(), "BALON", "triggers big upper-third pop text on bigWords");
+
+  const charConfigs = Object.fromEntries(
+    scene.actors.map((a) => [a.character, readJson(a.character)]),
+  );
+  const okReport = checkSceneGeometry(scene, charConfigs);
+  assert.equal(okReport.ok, true, `shorts01 demo must pass QA geometry check cleanly: ${JSON.stringify(okReport.issues)}`);
+
+  const broken = {
+    id: "broken_test",
+    mode: "multi_rig",
+    width: 1080,
+    height: 1920,
+    fps: 30,
+    frameCount: 60,
+    captions: { enabled: true, yRatio: 0.66 },
+    transcript: [{ actorId: "a", start: 0, end: 2, text: "halo dunia" }],
+    actors: [
+      { id: "a", character: "characters/popo/character-full.json", depth: "front", path: { mode: "static", x: 540, y: 1650, scale: 1.5, view: "right" } },
+      { id: "b", character: "characters/poncat/character-full.json", depth: "front", path: { mode: "static", x: 560, y: 1650, scale: 1.5, view: "left" } },
+    ],
+  };
+  const badReport = checkSceneGeometry(broken, charConfigs);
+  assert.equal(badReport.ok, false);
+  assert.ok(badReport.summary.overlaps >= 1, "detects closely stacked actors in same depth layer");
+});
+
+test("Bluey intro/gap triggers (dance_groove, star_jump, shrug, think_chin, ear_twitch, freeze_hold) and Scene Compiler", () => {
+  const baseAngles = () => ({
+    hip_x: 0, hip_z: 0, hip_deg: 0, spine_deg: 0, chest_deg: 0, head_deg: 0, ear_deg: 0,
+    an_u: 0, an_f: 0, an_h: 0, af_u: 0, af_f: 0, af_h: 0,
+    ln_t: 0, ln_s: 0, ln_f: 0, lf_t: 0, lf_s: 0, lf_f: 0, t1_deg: 0, t2_deg: 0, t3_deg: 0,
+    sx: 1, sz: 1,
+  });
+  const pathState = { x: 960, y: 940, scale: 1, view: "right", fx: 1, speed: 0, dist: 0 };
+
+  // Dance groove produces rhythmic horizontal/vertical bounce & airborne hop
+  const danceCfg = {
+    acting: { enabled: true, triggers: [{ t: 0, type: "dance_groove", style: "skip", bpm: 138, attack: 0.1, hold: 3.0, release: 0.1 }] },
+  };
+  const dA = applyLivingBodyPerformance(baseAngles(), 0.22, pathState, danceCfg, { actorId: "a" });
+  const dB = applyLivingBodyPerformance(baseAngles(), 0.44, pathState, danceCfg, { actorId: "a" });
+  assert.ok(Math.abs(dA.hip_x - dB.hip_x) > 0.02 || Math.abs(dA.spine_deg - dB.spine_deg) > 2.0, "dance_groove grooves rhythmically");
+  assert.ok(dA.shadowHeight > 0.08 || dB.shadowHeight > 0.08, "skip style lifts paws off ground on the beat");
+
+  // Star jump lifts character high with symmetric arms
+  const jumpCfg = {
+    acting: { enabled: true, triggers: [{ t: 1.0, type: "star_jump", airStart: 1.18, airEnd: 1.72, peakHeight: 1.0 }] },
+  };
+  const jApex = applyLivingBodyPerformance(baseAngles(), 1.43, pathState, jumpCfg, { actorId: "a" });
+  assert.ok(jApex.hip_z > 0.5 && jApex.shadowHeight > 0.5, "star_jump launches cleanly above ground");
+
+  // Shrug, think_chin, ear_twitch, freeze_hold all resolve finite non-zero kinematics
+  const gapCfg = {
+    acting: {
+      enabled: true,
+      triggers: [
+        { t: 0.0, type: "shrug", hold: 1.0 },
+        { t: 2.0, type: "think_chin", hold: 1.0 },
+        { t: 4.0, type: "ear_twitch" },
+        { t: 5.0, type: "freeze_hold", hold: 1.0 },
+      ],
+    },
+  };
+  const sh = applyLivingBodyPerformance(baseAngles(), 0.5, pathState, gapCfg, { actorId: "b" });
+  assert.ok(Math.abs(sh.an_f) > 20 && Math.abs(sh.head_deg) > 3, "shrug flares forearms and tilts head");
+  const th = applyLivingBodyPerformance(baseAngles(), 2.4, pathState, gapCfg, { actorId: "b" });
+  assert.ok(th.an_f < -40, "think_chin bends near forearm up toward chin");
+  const et = applyLivingBodyPerformance(baseAngles(), 4.07, pathState, gapCfg, { actorId: "b" });
+  assert.ok(Math.abs(et.ear_deg) > 4, "ear_twitch flicks ear cleanly");
+  const fr = applyLivingBodyPerformance(baseAngles(), 5.5, pathState, gapCfg, { actorId: "b" });
+  assert.equal(fr.freezeAmt > 0.8, true);
+
+  // Scene Compiler & compiled 30-second intro01_keluarga_goyang.json pass QA checks cleanly
+  assert.ok(STAGE_PRESETS.sky_intro_stage.spots.mom_right);
+  const compiled = compileSemanticScene({
+    id: "unit_compile_test",
+    stage: "sky_intro_stage",
+    durationSec: 4,
+    cast: { popo: { character: "characters/popo/character-full.json", scale: 0.7 } },
+    cuts: [{ id: "c1", start: 0, end: 4, framing: "WS", actions: { popo: { spot: "center_front", view: "right", dance: true } } }],
+  });
+  assert.equal(compiled.frameCount, 120);
+  assert.equal(compiled.actors[0].acting.triggers[0].type, "dance_groove");
+
+  const intro = readJson("scenes/intro01_keluarga_goyang.json");
+  assert.equal(intro.frameCount, 900);
+  assert.equal(intro.cuts.length, 6);
+  assert.equal(intro.actors.length, 4);
+  assert.ok(intro.actors[0].acting.vocals?.length > 0, "intro01 actors include vocal beats for mouth engine");
+  const vocalMidT = (intro.actors[0].acting.vocals[0].start + intro.actors[0].acting.vocals[0].end) * 0.5;
+  const vocalFace = evaluateFacePerformance(vocalMidT, intro.actors[0], { pathState, allActors: [], transcript: [], exprKey: "torso_grin_ee" });
+  assert.ok(vocalFace.speaking > 0.5 && vocalFace.speechOpen >= 0, "vocals drive active mouth performance without transcript");
+  const dadBump = applyLivingBodyPerformance(baseAngles(), 0.9, pathState, { acting: { enabled: true, triggers: [{ t: 0, type: "dance_groove", style: "dad_pump", bpm: 142, hold: 3.0 }] } }, { actorId: "dad" });
+  const momChill = applyLivingBodyPerformance(baseAngles(), 0.9, pathState, { acting: { enabled: true, triggers: [{ t: 0, type: "dance_groove", style: "mom_chill", bpm: 142, hold: 3.0 }] } }, { actorId: "mom" });
+  const kidWild = applyLivingBodyPerformance(baseAngles(), 0.22, pathState, { acting: { enabled: true, triggers: [{ t: 0, type: "dance_groove", style: "kid_wild", bpm: 142, hold: 3.0 }] } }, { actorId: "kid" });
+  assert.ok(dadBump.an_f < -30 && momChill.an_f < -40 && Math.abs(kidWild.hip_x) > 0.16, "each Bluey dance personality produces distinct lateral sway & arm kinematics");
+  const sereneFace = selectModularFaceSprites({ exprKey: "torso_smile", faceState: { enabled: true, mood: "serene", lids: { closedHappy: true } } });
+  assert.ok(sereneFace.eyesKey === "eyes_happy_laugh" && sereneFace.mouthKey === "mouth_smile", "serene mood pairs happy closed eyelids with gentle smile");
+  const introChars = Object.fromEntries(intro.actors.map((a) => [a.character, readJson(a.character)]));
+  const qa = checkSceneGeometry(intro, introChars);
+  assert.equal(qa.ok, true, `intro01_keluarga_goyang must pass checkSceneGeometry: ${JSON.stringify(qa.issues)}`);
+});
+
+test("Analytical 2-bone Foot-Lock & Hand-Reach IK (squat_hold, sit_pose, drink_sip) + pose retargeter", () => {
+  const bambangCfg = readJson("characters/bambang/character-full.json");
+  const pathState = { x: 960, y: 940, scale: 1.0, view: "right", fx: 1, speed: 0, dist: 0 };
+
+  // 1. Squat hold keeps both paws pinned to floor_z while lowering hip_z cleanly
+  const squatRig = evaluateRig(
+    0.6,
+    { acting: { enabled: true, triggers: [{ t: 0.1, type: "squat_hold", depth: 0.44, hold: 1.2 }] } },
+    pathState,
+    bambangCfg,
+  );
+  const nearAnklePt = matTransform(squatRig.M_ln_f, squatRig.leg_near_cx, squatRig.floor_z + 0.22);
+  const farAnklePt = matTransform(squatRig.M_lf_f, squatRig.leg_far_cx, squatRig.floor_z + 0.22);
+  assert.ok(Math.abs(nearAnklePt[1] - (squatRig.floor_z + 0.22)) < 0.015, `Near ankle stays glued to floor (${nearAnklePt[1]})`);
+  assert.ok(Math.abs(farAnklePt[1] - (squatRig.floor_z + 0.22)) < 0.015, `Far ankle stays glued to floor (${farAnklePt[1]})`);
+
+  // 2. Drink sip raises near hand cleanly to mouth height via chest-space 2-bone arm IK
+  const baseRig = evaluateRig(0.0, { acting: { enabled: true } }, pathState, bambangCfg);
+  const baseWristZ = matTransform(baseRig.M_an_h, baseRig.sh_near_x - 0.78 * baseRig.arm_len, baseRig.sh_near_z)[1];
+  const sipRig = evaluateRig(
+    0.6,
+    { acting: { enabled: true, triggers: [{ t: 0.1, type: "drink_sip", hold: 1.2 }] } },
+    pathState,
+    bambangCfg,
+  );
+  const sipWristZ = matTransform(sipRig.M_an_h, sipRig.sh_near_x - 0.78 * sipRig.arm_len, sipRig.sh_near_z)[1];
+  assert.ok(sipWristZ > baseWristZ + 0.35, `drink_sip lifts wrist cleanly toward mouth (${sipWristZ} vs rest ${baseWristZ})`);
+
+  // 3. Sit pose drops hips cleanly without NaN/Inf matrices
+  const sitRig = evaluateRig(
+    0.6,
+    { acting: { enabled: true, triggers: [{ t: 0.1, type: "sit_pose", drop: 0.44, hold: 1.2 }] } },
+    pathState,
+    bambangCfg,
+  );
+  assert.ok(sitRig.hip_z < baseRig.hip_z - 0.25 && Number.isFinite(sitRig.M_ln_f.tx));
+
+  // 4. Direct solveFootTargetIK & solveHandTargetIK helpers handle reachable targets smoothly
+  const directAngles = {
+    hip_z: 0, hip_x: 0, hip_deg: 0, spine_deg: 0, chest_deg: 0, head_deg: 0, ear_deg: 0,
+    an_u: 0, an_f: 0, an_h: 0, af_u: 0, af_f: 0, af_h: 0,
+    ln_t: 0, ln_s: 0, ln_f: 0, lf_t: 0, lf_s: 0, lf_f: 0, t1_deg: 0, t2_deg: 0, t3_deg: 0,
+    sx: 1, sz: 1,
+  };
+  const legIk = solveFootTargetIK(directAngles, baseRig, { side: "near", targetX: 0.35, targetZ: baseRig.floor_z });
+  const armIk = solveHandTargetIK(directAngles, baseRig, { side: "far", targetX: 0.65, targetZ: baseRig.sh_far_z + 0.15 });
+  assert.ok(legIk && armIk && Number.isFinite(legIk.thighDeg) && Number.isFinite(armIk.upperDeg));
+
+  // 5. Retarget 2D Pose sequence converts landmark frames cleanly into rigKeyframes JSON
+  const retargeted = retargetPoseSequence([
+    {
+      t: 0.0,
+      joints: {
+        midHip: [0.50, 0.55], shoulderMid: [0.50, 0.36], head: [0.50, 0.24],
+        nearShoulder: [0.46, 0.37], nearElbow: [0.38, 0.42], nearWrist: [0.33, 0.46],
+        farShoulder: [0.54, 0.37], farElbow: [0.62, 0.42], farWrist: [0.67, 0.46],
+        nearHip: [0.47, 0.55], nearKnee: [0.47, 0.72], nearAnkle: [0.47, 0.88],
+        farHip: [0.53, 0.55], farKnee: [0.53, 0.72], farAnkle: [0.53, 0.88],
+      },
+    },
+    {
+      t: 0.5,
+      joints: {
+        midHip: [0.54, 0.60], shoulderMid: [0.56, 0.42], head: [0.55, 0.30],
+        nearShoulder: [0.52, 0.43], nearElbow: [0.46, 0.40], nearWrist: [0.49, 0.32],
+        farShoulder: [0.60, 0.43], farElbow: [0.68, 0.40], farWrist: [0.72, 0.35],
+        nearHip: [0.51, 0.60], nearKnee: [0.56, 0.74], nearAnkle: [0.51, 0.88],
+        farHip: [0.57, 0.60], farKnee: [0.62, 0.74], farAnkle: [0.57, 0.88],
+      },
+    },
+  ]);
+  assert.equal(retargeted.length, 2);
+  assert.ok(retargeted[1].ln_s > 15 && retargeted[1].spine_deg > 2, "retargeted crouch bends knees & leans spine");
+  const manualEval = evaluateRig(0.45, { choreography: { preset: "manual", rigKeyframes: retargeted } }, pathState, bambangCfg);
+  assert.ok(manualEval.ln_s > 12 && Number.isFinite(manualEval.M_ln_f.tx), "retargeted rigKeyframes drive manual preset cleanly");
+  assert.equal(hasAccessory("drink_cup"), true);
+  assert.equal(getAccessoryMode("drink_cup"), "overlay");
+});
+
+test("motionClips blend retargeted video keyframes with acting & 2-bone footLock in test_retarget_bluey_intro", () => {
+  const scene = readJson("scenes/test_retarget_bluey_intro.json");
+  assert.equal(scene.mode, "multi_rig");
+  assert.equal(scene.actors.length, 4);
+  for (const actor of scene.actors) {
+    assert.ok(Array.isArray(actor.choreography?.motionClips) && actor.choreography.motionClips.length >= 1, `${actor.id} has motionClips`);
+    assert.equal(actor.acting?.enabled, true, `${actor.id} keeps living acting enabled`);
+  }
+  const cupiCfg = readJson("characters/cupi/character-full.json");
+  const clipRig = evaluateRig(
+    1.2,
+    {
+      choreography: scene.actors.find((a) => a.id === "cupi").choreography,
+      acting: scene.actors.find((a) => a.id === "cupi").acting,
+    },
+    { x: 785, y: 942, scale: 0.88, view: "right", fx: 1, speed: 0, dist: 0 },
+    cupiCfg,
+  );
+  const nearAnklePt = matTransform(clipRig.M_ln_f, clipRig.leg_near_cx, clipRig.floor_z + 0.22);
+  assert.ok(Number.isFinite(clipRig.M_spine.tx) && Number.isFinite(nearAnklePt[1]));
+  if (clipRig.hip_z <= 0.02) {
+    assert.ok(Math.abs(nearAnklePt[1] - (clipRig.floor_z + 0.22)) < 0.04, `footLock keeps paw grounded (${nearAnklePt[1]})`);
+  }
+  const retargetChars = Object.fromEntries(scene.actors.map((a) => [a.character, readJson(a.character)]));
+  const qa = checkSceneGeometry(scene, retargetChars);
+  assert.equal(qa.ok, true, `test_retarget_bluey_intro must pass checkSceneGeometry: ${JSON.stringify(qa.issues)}`);
+});
+
+test("three_2d_stage.js pure helpers and Bingo 3D-to-2D PoC assets validate cleanly", async () => {
+  const { sampleEyeLookAtFrame, computeCelShadowTransform } = await import("../engine/three_2d_stage.js");
+  const meta = readJson("characters/bingo/bingo_2d_meta.json");
+  assert.equal(meta.frameCount, 156);
+  assert.equal(meta.fps, 24);
+  assert.ok(fs.existsSync(path.join(STUDIO_ROOT, "characters/bingo/bingo_2d.glb")));
+  assert.ok(fs.existsSync(path.join(STUDIO_ROOT, "characters/bingo/Body_Outline.png")));
+  assert.ok(fs.existsSync(path.join(STUDIO_ROOT, "poc-bingo-3d-2d.html")));
+
+  const gFreeze = sampleEyeLookAtFrame(meta.eyeLookKeys, 45);
+  assert.ok(Math.abs(gFreeze.x - (-0.115)) < 1e-6 && Math.abs(gFreeze.y - 0.035) < 1e-6);
+  const gMid = sampleEyeLookAtFrame(meta.eyeLookKeys, 7);
+  assert.ok(gMid.x > -0.06 && gMid.x < 0.06, "linearly interpolates eye gaze between keyframes");
+
+  const shGround = computeCelShadowTransform(0.12, 0.0);
+  const shJump = computeCelShadowTransform(0.12, 0.4);
+  assert.equal(shGround.x, 0.12);
+  assert.ok(shJump.scaleX < shGround.scaleX && shJump.scaleZ < shGround.scaleZ, "cel shadow shrinks smoothly on jump");
+
+  const { SHOT05_BINGO_SCENE, evaluateShot05Camera, evaluateShot05Bingo, mapBgPixelToThreeWorld } =
+    await import("../engine/three_2d_director.js");
+  assert.ok(fs.existsSync(path.join(STUDIO_ROOT, SHOT05_BINGO_SCENE.background.replace(/^\//, ""))));
+  assert.equal(SHOT05_BINGO_SCENE.cuts.length, 2);
+  const cam1 = evaluateShot05Camera(1.0);
+  const cam2 = evaluateShot05Camera(5.5);
+  assert.equal(cam1.cutId, "cut1_door_closeup");
+  assert.equal(cam2.cutId, "cut2_foyer_wide");
+  assert.ok(cam1.zoom > 1.8 && cam2.zoom >= 1.0 && cam2.zoom <= 1.05);
+
+  const stBack = evaluateShot05Bingo(0.35);
+  const stSusp = evaluateShot05Bingo(1.40);
+  const stHop = evaluateShot05Bingo(4.46);
+  const stSit = evaluateShot05Bingo(6.80);
+  assert.ok(stBack.yawDeg < -120, "Beat 1 faces 3/4 back-left toward doorway frame");
+  assert.ok(stSusp.face.blinkTopL < 0.65 && stSusp.face.browSad > 0.3, "Beat 2 shows sleepy/suspicious half-lids");
+  assert.ok(stHop.hipsLoc[2] > 0.25 && stHop.face.mouthA2 > 0.4, "Beat 5 hops clearly into the air with wide mouth");
+  assert.ok(stSit.hipsLoc[2] < -0.30 && stSit.bones["thigh.L"][2] > 55 && stSit.face.smile > 0.45 && stSit.face.mouthA2 > 0.3, "Beat 7-8 settles into smiling wide-mouth puppy sit");
+  const mapped = mapBgPixelToThreeWorld(stSit.x, stSit.y, stSit.scale, stSit.camera, { dist: 16.66, fovDeg: 13.6, aspect: 16 / 9, centerY: 1.44 });
+  assert.ok(Number.isFinite(mapped.worldX) && Number.isFinite(mapped.worldY) && mapped.worldScale > 0.5);
+
+  const {
+    computeTelephotoCamera,
+    quantizeSteppedTime,
+    mapBingoBoneToHalo,
+    resolveHaloMeshRole,
+    sampleScalarAtFrame,
+    computeHaloEyelidWeights,
+    computeHaloEyelidPalette,
+  } = await import("../engine/three_2d_stage.js");
+  const cam85 = computeTelephotoCamera(85);
+  const cam150 = computeTelephotoCamera(150);
+  assert.ok(Math.abs(cam85.fovDeg - 13.6) < 1e-4 && Math.abs(cam85.dist - 16.66) < 1e-4);
+  assert.ok(cam150.fovDeg < 8.0 && cam150.dist > 29.0);
+  assert.equal(quantizeSteppedTime(0.11, 12), 1 / 12);
+  assert.equal(quantizeSteppedTime(0.11, 0), 0.11);
+  assert.equal(sampleScalarAtFrame([[1, 0], [3, 1]], 2), 0.5);
+  assert.ok(computeHaloEyelidWeights(0.4, 0).squint > 0.7);
+  assert.ok(computeHaloEyelidWeights(0.7, 0).lid > 0.5);
+  assert.equal(computeHaloEyelidWeights(1.0, 0).blink, 1);
+  assert.equal(computeHaloEyelidWeights(1.0, 1).blink, 0);
+  const lightPal = computeHaloEyelidPalette([0.996, 0.953, 0.894]);
+  const darkPal = computeHaloEyelidPalette([0.224, 0.204, 0.196]);
+  assert.ok(lightPal.ink[0] > darkPal.ink[0], "dark fur uses deeper eyelid crease ink than light fur");
+  assert.ok(darkPal.smileLid[0] > darkPal.fur[0], "dark fur lifts smile lid slightly so closed arc stays readable");
+  const mappedArm = mapBingoBoneToHalo("UpperArm.L", [48, 0, -16]);
+  assert.equal(mappedArm.name, "UpperArm.L");
+  assert.equal(mappedArm.rotDeg[2], 62);
+  assert.equal(mapBingoBoneToHalo("Spine.002", [5, 0, 0]).name, "Chest");
+  assert.equal(resolveHaloMeshRole("SM_Lengan.L").outlineId, 0.45);
+  assert.equal(resolveHaloMeshRole("SM_Kepala").outlineId, 0.3);
+  assert.equal(resolveHaloMeshRole("SM_Torso").outlineId, 0.2);
+  assert.equal(resolveHaloMeshRole("SM_Ekor • utama").role, "tail");
+  assert.equal(resolveHaloMeshRole("MataL_1", "SM_MataL").role, "eye");
+  assert.equal(resolveHaloMeshRole("MataR_2", "SM_MataR").role, "eye");
+  assert.equal(resolveHaloMeshRole("Alis.L").role, "overlay");
+
+  const popoMeta = readJson("characters/popo/popo_2d_meta.json");
+  assert.equal(popoMeta.id, "popo_2d");
+  assert.equal(popoMeta.frameCount, 192);
+  assert.equal(popoMeta.eyeShader, "popo_expressive");
+  assert.equal(popoMeta.smileLidKeys.length, 192);
+  assert.equal(popoMeta.blinkCoverKeys.length, 192);
+  assert.ok(fs.existsSync(path.join(STUDIO_ROOT, "characters/popo/popo_2d.glb")));
+
+  for (const catId of ["bambang", "belang", "bobol", "cupi", "ido", "ireng", "pobi", "pobo", "poncat", "pontu"]) {
+    const cm = readJson(`characters/${catId}/${catId}_2d_meta.json`);
+    assert.equal(cm.id, `${catId}_2d`);
+    assert.equal(cm.rigType, "halo_cat");
+    assert.equal(cm.eyeShader, "halo_expressive");
+    assert.equal(cm.frameCount, 192, `${catId} has full 192f expressive motion`);
+    assert.equal(cm.smileLidKeys?.length, 192, `${catId} has smileLidKeys`);
+    assert.equal(cm.blinkCoverKeys?.length, 192, `${catId} has blinkCoverKeys`);
+    assert.equal(cm.eyelidColors?.L?.length, 3, `${catId} has L eyelid fur color`);
+    assert.equal(cm.eyelidColors?.R?.length, 3, `${catId} has R eyelid fur color`);
+    assert.ok(fs.existsSync(path.join(STUDIO_ROOT, `characters/${catId}/${catId}_2d.glb`)), `${catId}_2d.glb exists`);
+  }
+
+  const naokiMeta = readJson("characters/naoki/naoki_2d_meta.json");
+  assert.equal(naokiMeta.id, "naoki_2d");
+  assert.equal(naokiMeta.frameCount, 192);
+  assert.equal(naokiMeta.eyeShader, "halo_expressive");
+  assert.equal(naokiMeta.smileLidKeys?.length, 192);
+  assert.equal(naokiMeta.outlineColor?.length, 3);
+  assert.ok(fs.existsSync(path.join(STUDIO_ROOT, "characters/naoki/naoki_2d.glb")));
+  assert.equal(resolveHaloMeshRole("Naoki • jaket").outlineId, 0.2);
+  assert.equal(resolveHaloMeshRole("Naoki • kepala dan telinga").outlineId, 0.3);
+  assert.equal(resolveHaloMeshRole("Naoki • tangan").outlineId, 0.54);
+  assert.equal(resolveHaloMeshRole("Naoki • popok").outlineId, 0.76);
+  assert.equal(resolveHaloMeshRole("Naoki • rambut").outlineId, 0.9);
+  assert.equal(resolveHaloMeshRole("Jari kaki 1.L").role, "overlay");
+  assert.equal(resolveHaloMeshRole("Popok • perekat.L").role, "overlay");
+
+  const nprMeta = readJson("characters/bingo/bingo_2d_npr_meta.json");
+  assert.equal(nprMeta.id, "bingo_2d_npr");
+  assert.equal(nprMeta.npr.cameraLensMm, 150);
+  assert.equal(nprMeta.npr.steppedFps, 12);
+  assert.equal(nprMeta.npr.eyebrowOutline, true);
+  assert.ok(fs.existsSync(path.join(STUDIO_ROOT, "characters/bingo/bingo_2d_npr.glb")));
 });
