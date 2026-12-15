@@ -7,7 +7,7 @@ $bl = 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe'
 $flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1')
 ```
 
-## Ringkasan 5 paket animasi Popo
+## Ringkasan 6 paket animasi Popo
 
 | Paket | Folder hasil | Sumber rig | Generator utama | Rentang |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ $flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1
 | Popo bicara & emosi | `characters/popo/bicara/` | `characters/popo/studi-gerak/Popo_Studi.blend` | `tools/halo_cats/build_popo_speech.py`, `package_speech.mjs`, `engine/halo_mouth.js`, `popo_face_rig.js`, `popo_expression.js` | 406f + audio |
 | Gerak fisik (6 latihan) | `characters/popo/gerak-fisik/` | `characters/popo/bluey-motion/Popo_Bluey_Expressive.blend` | `tools/halo_cats/build_physical.py`, `physical_actions.py`, `physical_props.py`, `export_physical.ps1` | 1–518 (21,6 dtk) |
 | Gerak alami kucing (4 latihan) | `characters/popo/gerak-kucing/` | `characters/popo/bluey-motion/Popo_Bluey_Expressive.blend` | `tools/halo_cats/build_physical.py --cats`, `cat_actions.py`, `export_physical.ps1 -Cats` | 1–312 (13 dtk) |
+| Gerak lari Gelombang 1 (18 latihan) | `characters/popo/gerak-lari/` | `characters/popo/bluey-motion/Popo_Bluey_Expressive.blend` | `tools/halo_cats/build_physical.py --locomotion`, `locomotion_actions.py`, `physical_props.py`, `export_physical.ps1 -Locomotion` | 1–924 (38,5 dtk) |
 
 ## 1. Tari ekspresif Bluey (`bluey-motion/`)
 
@@ -82,6 +83,21 @@ $file = 'characters/popo/gerak-kucing/Popo_Kucing.blend'
 ```
 
 Ganti `--gpu` dengan `--qa` untuk 24 frame pilihan. Koreografi tersimpan di `tools/halo_cats/cat_actions.py`.
+
+## 6. Gerak lari, akrobatik, putaran, & merangkak Gelombang 1 (`gerak-lari/`)
+
+Meliputi 18 latihan Gelombang 1 (924 frame, 38,5 dtk pada 24 fps): 7 lokomosi (`AN_Popo_run_chase` #07, `AN_Popo_stairs_hesitate` #08, `AN_Popo_delayed_chase` #23, `AN_Popo_run_to_cam` #38, `AN_Popo_hallway_duo` #54, `AN_Popo_run_front_read` #55, `AN_Popo_start_sprint` #59), 5 akrobatik (`AN_Popo_spin_star` #13, `AN_Popo_side_dodge` #54, `AN_Popo_bed_glide` #63, `AN_Popo_air_float` #64, `AN_Popo_prone_land` #64), 4 putaran/pivot (`AN_Popo_kick_pivot` #14, `AN_Popo_spin_brake` #16, `AN_Popo_back_to_side` #19, `AN_Popo_high_arm_sway` #24), dan 2 transisi merangkak 2 kaki ↔ 4 kaki (`AN_Popo_walk_to_crawl` #09, `AN_Popo_crawl_to_stand` #20).
+
+```powershell
+$script = 'tools/halo_cats/build_physical.py'
+$file = 'characters/popo/gerak-lari/Popo_Lari.blend'
+& $bl @flags characters/popo/bluey-motion/Popo_Bluey_Expressive.blend -P $script -- --locomotion --build
+& $bl @flags $file -P $script -- --locomotion --check
+& $bl @flags $file -P $script -- --locomotion --qa --gpu
+& ./tools/halo_cats/export_physical.ps1 -Locomotion -Ffmpeg 'ffmpeg'
+```
+
+Koreografi tersimpan di `tools/halo_cats/locomotion_actions.py` dengan properti tambahan (`stairs`, `mattress`, `bench`) di `tools/halo_cats/physical_props.py` serta partner rig `ARM_Ido` untuk `#23` dan `#54`. Lembar QA 108 pose (`Pose.png`), ringkasan 18 aksi (`Ringkas.png`), dan pratinjau `Popo_Lari.mp4` dapat dirender via GPU lokal atau Colab T4 OPTIX (42%, 8 samples).
 
 ## Verifikasi otomatis
 

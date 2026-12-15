@@ -101,3 +101,45 @@ def chair(root):
     box(root,"Puncak bantalan",(0,-.008,.71),(1.55,1.28,.11),"FFA48A",.053)
     box(root,"Lis",(0,-.647,.693),(1.42,.014,.018),"FFDBC0",.006)
     oval(root,"Bayangan kursi",(0,0,.001),(.98,.79,.001),"C1D9CE")
+
+
+def stairs(root):
+    # Three child-sized pastel wooden steps descending toward -Y with a far-side handrail.
+    # Step tops: top landing z=.54 (y=.56..1.04), step 1 z=.36 (y=.08..0.56),
+    # step 2 z=.18 (y=-.40..0.08), floor z=0.0 (y < -.40).
+    for name, y, h in [("Undak atas", .80, .54), ("Undak tengah", .32, .36), ("Undak bawah", -.16, .18)]:
+        box(root, name, (0, y, h/2), (1.72, .50, h), "C6845E", .028)
+        box(root, name+" papan", (0, y-.01, h-.024), (1.78, .53, .062), "F1BC84", .020)
+        box(root, name+" lis", (0, y-.26, h-.016), (1.72, .03, .03), "FFE1BA", .008)
+    # Far-side posts & rail (+X) so camera on -X sees Popo's feet unobstructed.
+    for i, (y, z) in enumerate([(.95, .54), (.32, .36), (-.30, .18)]):
+        box(root, f"Tiang tangga {i}", (.80, y, z+.52), (.10, .10, 1.04), "BA7352", .022)
+    rail = box(root, "Pegangan tangga", (.80, .32, 1.40), (.11, 1.56, .10), "ECA86F", .025)
+    rail.rotation_euler[0] = -.27
+    oval(root, "Bayangan tangga", (0, .32, .001), (1.02, .98, .001), "C1D9CE")
+
+
+def mattress(root):
+    # Soft pastel bed cushion pad (top surface z=.36).
+    box(root, "Rangka kasur", (0, 0, .09), (2.46, 1.66, .18), "C6845E", .04)
+    box(root, "Kasur bawah", (0, 0, .21), (2.42, 1.62, .20), "7BB9AE", .06)
+    box(root, "Kasur atas", (0, 0, .31), (2.38, 1.58, .12), "FFF5E1", .055)
+    box(root, "Selimut lipat", (.55, 0, .355), (1.15, 1.56, .045), "F2A488", .022)
+    box(root, "Bantal", (-.82, 0, .42), (.56, 1.12, .16), "FDE09B", .065)
+    oval(root, "Bayangan kasur", (0, 0, .001), (1.42, 1.02, .001), "C1D9CE")
+
+
+def bench(root):
+    # Garden bench with open clearance under z=2.08 so Popo (standing ~3.07)
+    # must duck & crawl underneath (crawling top ~1.80-1.95).
+    # Bench spans along X from -1.45 to +1.45; Popo crawls along -Y under it.
+    for side in (-1, 1):
+        x = side * 1.24
+        for y in (-.46, .46):
+            box(root, f"Kaki bangku {side}_{y:.1f}", (x, y, 1.04), (.14, .14, 2.08), "9C664C", .028)
+            oval(root, f"Bayangan kaki bangku {side}_{y:.1f}", (x, y, .001), (.15, .14, .001), "B6D1C4")
+        box(root, f"Palang bangku {side}", (x, 0, .38), (.10, .92, .10), "B87C5C", .02)
+    box(root, "Dudukan bangku", (0, 0, 2.17), (2.78, 1.12, .18), "D58B5B", .045)
+    box(root, "Papan bangku", (0, -.01, 2.22), (2.72, 1.06, .09), "F4C389", .03)
+    box(root, "Sandaran bangku", (0, .52, 2.74), (2.72, .14, .56), "E4A56B", .04)
+    oval(root, "Bayangan kolong", (0, 0, .001), (1.45, .72, .001), "BDD5CA")

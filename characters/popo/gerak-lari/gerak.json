@@ -1,0 +1,326 @@
+[
+  {
+    "action": "AN_Popo_run_chase",
+    "title": "Lari samping dikejar bola",
+    "start": 1,
+    "end": 48,
+    "clips": [
+      7
+    ],
+    "prop": "Lari samping dikejar bola",
+    "qaFrames": [
+      1,
+      13,
+      21,
+      27,
+      36,
+      42
+    ]
+  },
+  {
+    "action": "AN_Popo_stairs_hesitate",
+    "title": "Menuruni tangga lalu ragu",
+    "start": 49,
+    "end": 120,
+    "clips": [
+      8
+    ],
+    "prop": "Menuruni tangga lalu ragu",
+    "qaFrames": [
+      49,
+      64,
+      80,
+      92,
+      104,
+      116
+    ]
+  },
+  {
+    "action": "AN_Popo_delayed_chase",
+    "title": "Berangkat disusul setelah jeda",
+    "start": 121,
+    "end": 184,
+    "clips": [
+      23
+    ],
+    "prop": "Ido \u2022 Skala",
+    "qaFrames": [
+      121,
+      134,
+      150,
+      164,
+      172,
+      180
+    ]
+  },
+  {
+    "action": "AN_Popo_run_to_cam",
+    "title": "Lari ke kamera melewati tepi",
+    "start": 185,
+    "end": 236,
+    "clips": [
+      38
+    ],
+    "prop": null,
+    "qaFrames": [
+      185,
+      197,
+      212,
+      220,
+      228,
+      234
+    ]
+  },
+  {
+    "action": "AN_Popo_hallway_duo",
+    "title": "Dua pelari dalam satu lorong",
+    "start": 237,
+    "end": 288,
+    "clips": [
+      54
+    ],
+    "prop": "Ido \u2022 Skala",
+    "qaFrames": [
+      237,
+      246,
+      257,
+      268,
+      278,
+      284
+    ]
+  },
+  {
+    "action": "AN_Popo_run_front_read",
+    "title": "Membaca fase lari dari depan",
+    "start": 289,
+    "end": 340,
+    "clips": [
+      55
+    ],
+    "prop": null,
+    "qaFrames": [
+      289,
+      296,
+      306,
+      316,
+      326,
+      336
+    ]
+  },
+  {
+    "action": "AN_Popo_start_sprint",
+    "title": "Bersiap lalu menyusul dari diam",
+    "start": 341,
+    "end": 384,
+    "clips": [
+      59
+    ],
+    "prop": null,
+    "qaFrames": [
+      341,
+      351,
+      355,
+      360,
+      368,
+      378
+    ]
+  },
+  {
+    "action": "AN_Popo_spin_star",
+    "title": "Berputar lalu buka pose bintang",
+    "start": 385,
+    "end": 428,
+    "clips": [
+      13
+    ],
+    "prop": null,
+    "qaFrames": [
+      385,
+      390,
+      397,
+      402,
+      412,
+      424
+    ]
+  },
+  {
+    "action": "AN_Popo_side_dodge",
+    "title": "Melompat menyamping hindari bola",
+    "start": 429,
+    "end": 472,
+    "clips": [
+      54
+    ],
+    "prop": "Melompat menyamping hindari bola",
+    "qaFrames": [
+      429,
+      436,
+      443,
+      450,
+      458,
+      468
+    ]
+  },
+  {
+    "action": "AN_Popo_bed_glide",
+    "title": "Luncuran dan mendarat di kasur",
+    "start": 473,
+    "end": 520,
+    "clips": [
+      63
+    ],
+    "prop": "Luncuran dan mendarat di kasur",
+    "qaFrames": [
+      473,
+      480,
+      486,
+      494,
+      503,
+      514
+    ]
+  },
+  {
+    "action": "AN_Popo_air_float",
+    "title": "Melayang dari sudut bawah",
+    "start": 521,
+    "end": 560,
+    "clips": [
+      64
+    ],
+    "prop": null,
+    "qaFrames": [
+      521,
+      526,
+      534,
+      542,
+      550,
+      558
+    ]
+  },
+  {
+    "action": "AN_Popo_prone_land",
+    "title": "Tengkurap setelah melayang",
+    "start": 561,
+    "end": 596,
+    "clips": [
+      64
+    ],
+    "prop": "Tengkurap setelah melayang",
+    "qaFrames": [
+      561,
+      565,
+      570,
+      575,
+      582,
+      594
+    ]
+  },
+  {
+    "action": "AN_Popo_kick_pivot",
+    "title": "Menendang sambil berpindah poros",
+    "start": 597,
+    "end": 660,
+    "clips": [
+      14
+    ],
+    "prop": null,
+    "qaFrames": [
+      597,
+      606,
+      614,
+      624,
+      640,
+      654
+    ]
+  },
+  {
+    "action": "AN_Popo_spin_brake",
+    "title": "Putar berulang lalu rem lengan",
+    "start": 661,
+    "end": 700,
+    "clips": [
+      16
+    ],
+    "prop": null,
+    "qaFrames": [
+      661,
+      666,
+      672,
+      678,
+      684,
+      696
+    ]
+  },
+  {
+    "action": "AN_Popo_back_to_side",
+    "title": "Langkah dari belakang ke samping",
+    "start": 701,
+    "end": 744,
+    "clips": [
+      19
+    ],
+    "prop": null,
+    "qaFrames": [
+      701,
+      710,
+      718,
+      727,
+      733,
+      742
+    ]
+  },
+  {
+    "action": "AN_Popo_high_arm_sway",
+    "title": "Berayun dengan tangan tetap tinggi",
+    "start": 745,
+    "end": 808,
+    "clips": [
+      24
+    ],
+    "prop": null,
+    "qaFrames": [
+      745,
+      758,
+      772,
+      786,
+      798,
+      806
+    ]
+  },
+  {
+    "action": "AN_Popo_walk_to_crawl",
+    "title": "Dari jalan ke merangkak kolong",
+    "start": 809,
+    "end": 876,
+    "clips": [
+      9
+    ],
+    "prop": "Dari jalan ke merangkak kolong",
+    "qaFrames": [
+      809,
+      824,
+      836,
+      846,
+      858,
+      872
+    ]
+  },
+  {
+    "action": "AN_Popo_crawl_to_stand",
+    "title": "Keluar kolong dan bangun jongkok",
+    "start": 877,
+    "end": 924,
+    "clips": [
+      20
+    ],
+    "prop": "Keluar kolong dan bangun jongkok",
+    "qaFrames": [
+      877,
+      886,
+      894,
+      900,
+      908,
+      920
+    ]
+  }
+]

@@ -12,6 +12,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import physical_actions as moves
 import physical_props as props
 import cat_actions as cats
+import locomotion_actions as loco
 
 SC = bpy.context.scene
 RIG = bpy.data.objects["ARM_Popo"]
@@ -19,11 +20,16 @@ OUT = ROOT / "characters/popo/gerak-fisik"
 MODEL = OUT / "Popo_Fisik.blend"
 CACHE = ROOT / "out/gerak65/aksi"
 NATURAL = "--cats" in sys.argv
-SHOTS = cats.SHOTS if NATURAL else moves.SHOTS
+LOCO = "--locomotion" in sys.argv
+SHOTS = cats.SHOTS if NATURAL else (loco.SHOTS if LOCO else moves.SHOTS)
 if NATURAL:
     OUT = ROOT / "characters/popo/gerak-kucing"
     MODEL = OUT / "Popo_Kucing.blend"
     CACHE = ROOT / "out/gerak65/kucing"
+elif LOCO:
+    OUT = ROOT / "characters/popo/gerak-lari"
+    MODEL = OUT / "Popo_Lari.blend"
+    CACHE = ROOT / "out/gerak65/lari"
 
 
 def clear(rig):
@@ -58,7 +64,8 @@ def place(rig,track,name,start,length,animate):
     action = bpy.data.actions.new(name)
     rig.animation_data.action = action
     SC.frame_set(1)
-    animate(moves.Shot(rig,1))
+    shot_cls = loco.LocoShot if LOCO else moves.Shot
+    animate(shot_cls(rig,1))
     polish(action)
     assert tuple(action.frame_range)==(1,length),(name,action.frame_range)
     rig.animation_data.action = None
@@ -67,7 +74,7 @@ def place(rig,track,name,start,length,animate):
     clear(rig)
 
 
-def load_kitten():
+def load_kitten(scale=.417):
     src = ROOT / "characters/ido/halo-mata-hitam/Ido_Halo.blend"
     with bpy.data.libraries.load(str(src),link=False) as (old,new):
         new.objects = [name for name in old.objects if not name.startswith(
@@ -79,7 +86,7 @@ def load_kitten():
             coll.objects.link(obj)
     rig = bpy.data.objects["ARM_Ido"]
     rig.parent.parent = RIG.parent
-    rig.parent.scale = (.417,)*3
+    rig.parent.scale = (scale,)*3
     return rig
 
 
@@ -94,8 +101,9 @@ def stage_item(obj,start,end,shadow=None):
             shadow.scale = (.39/(1+z),.34/(1+z),.002)
             shadow.keyframe_insert(data_path="scale",frame=start+t-1)
     # One-frame cuts, no change of scale or visibility on the rig itself.
-    key(0,(0,40,0))
-    key(end-start+2,(0,40,0))
+    park = (0,400,0) if LOCO else (0,40,0)
+    key(0,park)
+    key(end-start+2,park)
     return key
 
 
@@ -108,9 +116,10 @@ def build():
     SC.timeline_markers.clear()
     SC.name = "Popo - Latihan fisik"
     if not NATURAL:
-        helper = load_kitten()
+        helper = load_kitten(.84 if LOCO else .417)
         other_track = prepare(helper)
     studies = []
+    partner_spans = []
     cursor = 1
     for run,title,length,refs,frames in SHOTS:
         end = cursor+length-1
@@ -122,40 +131,82 @@ def build():
                 obj=props.empty("Bola mini",RIG.parent)
                 props.ball(obj)
                 obj.scale=(.49,)*3
+        elif LOCO:
+            if run in loco.PARTNERS:
+                place(helper,other_track,"AN_Ido_"+run.__name__,cursor,length,loco.PARTNERS[run])
+                partner_spans.append((cursor,end))
+            if run in loco.PROPS:
+                kind,sc = loco.PROPS[run]
+                obj = props.empty(title,RIG.parent)
+                {"ball":props.ball,"stairs":props.stairs,"mattress":props.mattress,"bench":props.bench}[kind](obj)
+                if sc != 1.0:
+                    obj.scale = (sc,)*3
+                if kind == "ball":
+                    shadow = props.oval(RIG.parent,"Kontak "+title,(0,0,0),(1,1,1),"C4DAD1")
         elif run==moves.cradle:
             obj = helper.parent
             place(helper,other_track,"AN_Ido_cradle",cursor,length,moves.kitten)
         elif run not in (moves.leap,moves.feline):
             obj = props.empty(title,RIG.parent)
             {moves.pickup:props.star,moves.catch:props.ball,moves.chair:props.chair}[run](obj)
-        if obj and run!=moves.chair:
+        if obj and not LOCO and run!=moves.chair:
             shadow=props.oval(RIG.parent,"Kontak "+title,(0,0,0),(1,1,1),"C4DAD1")
         key = stage_item(obj,cursor,end,shadow) if obj else None
         place(RIG,track,name,cursor,length,lambda p:run(p,key))
         if obj:
-            if run==moves.chair:
+            if not LOCO and run==moves.chair:
                 key(length,(0,.765,0))
-            if run==cats.pounce:
+            if NATURAL and run==cats.pounce:
                 curve = obj.animation_data.action.layers[0].strips[0].channelbags[0].fcurves.find("location",index=1)
                 for pt in curve.keyframe_points:
                     f,y=pt.co
                     if cursor<=f<=end:
                         obj.rotation_euler.x=-(y+1.91)/.172
                         obj.keyframe_insert(data_path="rotation_euler",frame=f)
+            if LOCO and loco.PROPS.get(run,("",1))[0] == "ball":
+                rad = .349 * loco.PROPS[run][1]
+                axis_idx = 0 if run == loco.run_chase else 1
+                curve = obj.animation_data.action.layers[0].strips[0].channelbags[0].fcurves.find("location",index=axis_idx)
+                for pt in curve.keyframe_points:
+                    f,val = pt.co
+                    if cursor<=f<=end:
+                        if axis_idx == 0:
+                            obj.rotation_euler.y = val / rad
+                        else:
+                            obj.rotation_euler.x = -val / rad
+                        obj.keyframe_insert(data_path="rotation_euler",frame=f)
             polish(obj.animation_data.action)
             if shadow:
                 polish(shadow.animation_data.action)
         SC.timeline_markers.new(title,frame=cursor)
+        prop_name = obj.name if obj else (helper.parent.name if (LOCO and run in loco.PARTNERS) else None)
         studies.append(dict(action=name,title=title,start=cursor,end=end,clips=refs,
-                            prop=obj.name if obj else None,qaFrames=[cursor+i-1 for i in frames]))
+                            prop=prop_name,qaFrames=[cursor+i-1 for i in frames]))
         cursor=end+1
+    if LOCO and partner_spans:
+        # Stage Ido partner visibly only during partner shots, parked beyond camera clip_end otherwise.
+        hp = helper.parent
+        hp.location = (0,400,0)
+        hp.keyframe_insert(data_path="location",frame=0)
+        for s0,s1 in partner_spans:
+            hp.location = (0,400,0)
+            hp.keyframe_insert(data_path="location",frame=s0-1)
+            hp.location = (0,0,0)
+            hp.keyframe_insert(data_path="location",frame=s0)
+            hp.keyframe_insert(data_path="location",frame=s1)
+            hp.location = (0,400,0)
+            hp.keyframe_insert(data_path="location",frame=s1+1)
+        for curve in hp.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
+            for pt in curve.keyframe_points:
+                pt.interpolation = "CONSTANT"
+            curve.update()
     RIG.animation_data.use_nla=True
     if not NATURAL:
         helper.animation_data.use_nla=True
     # Two additional contact patches under the forepaws during four-foot locomotion.
     SC.render.use_simplify=True
     SC.render.simplify_subdivision=0
-    start = 1 if NATURAL else studies[-1]["start"]
+    start = 1 if (NATURAL or LOCO) else studies[-1]["start"]
     for side in (".L",".R"):
         paw = props.oval(RIG.parent,"Tumpuan depan"+side,(0,0,0),(1,1,1),"BAD1C7")
         con = paw.constraints.new("COPY_LOCATION")
@@ -167,8 +218,11 @@ def build():
         paw.keyframe_insert(data_path="scale",frame=start-1)
         for f in range(start,cursor):
             SC.frame_set(f)
-            strength=max(0,min(1,(.328-RIG.pose.bones["Hand"+side].head.z)/.115))
-            paw.scale=(.191*strength,.214*strength,.001)
+            if LOCO and RIG.pose.bones["IK_Hand"+side]["IK"] < .5:
+                strength = 0.0
+            else:
+                strength=max(0,min(1,(.328-RIG.pose.bones["Hand"+side].head.z)/.115))
+            paw.scale=(max(.001,.191*strength),max(.001,.214*strength),.001)
             paw.keyframe_insert(data_path="scale",frame=f)
     SC.render.simplify_subdivision=1
     SC.render.simplify_subdivision_render=1
@@ -206,6 +260,19 @@ def build():
             cam.location=(-7*sin(radians(deg)),-7*cos(radians(deg)),1.89)
             cam.rotation_euler=(Vector((0,y,z))-cam.location).to_track_quat('-Z','Y').to_euler()
             SC.timeline_markers[studies[i]["title"]].camera=cam
+    elif LOCO:
+        SC.render.filepath="//../../../out/gerak65/lari/full/pose_"
+        for i,(run,title,_,_,_) in enumerate(SHOTS):
+            deg,cz,span,lx,ly,lz = loco.CAMERAS[run]
+            cam = [camera,animal][i] if i<2 else camera.copy()
+            if i>=2:
+                cam.data=camera.data.copy()
+                SC.collection.objects.link(cam)
+            cam.name="Kamera - "+title
+            cam.data.ortho_scale=span
+            cam.location=(-7*sin(radians(deg)),-7*cos(radians(deg)),cz)
+            cam.rotation_euler=(Vector((lx,ly,lz))-cam.location).to_track_quat('-Z','Y').to_euler()
+            SC.timeline_markers[title].camera=cam
     SC.frame_set(1)
     for image in bpy.data.images:
         if image.source=="FILE" and not image.packed_file:
@@ -216,9 +283,13 @@ def build():
     if NATURAL:
         SC["latihan"]="Popo - gerak alami kucing"
         SC.name="Popo - Gerak kucing"
+    elif LOCO:
+        SC["latihan"]="Popo - gerak lari, akrobatik, putaran, dan merangkak (Gelombang 1)"
+        SC.name="Popo - Gerak lari"
     doc = bpy.data.texts.get("MULAI DI SINI") or bpy.data.texts.new("MULAI DI SINI")
     doc.clear()
-    doc.write("POPO / GERAK FISIK   24 fps\n\n"+"\n".join(
+    header = "POPO / GERAK LARI (GELOMBANG 1)" if LOCO else ("POPO / GERAK KUCING" if NATURAL else "POPO / GERAK FISIK")
+    doc.write(header+"   24 fps\n\n"+"\n".join(
         f"{s['start']:03}-{s['end']:03}  {s['title']}" for s in studies))
     doc.write("\n\nSpasi untuk memutar. Edit strip ARM_Popo di NLA. Properti panggung memakai waktu global.")
     bpy.ops.object.select_all(action='DESELECT')
@@ -235,7 +306,7 @@ def build():
     bpy.ops.wm.save_as_mainfile(filepath=str(MODEL),compress=True)
     (OUT/"gerak.json").write_text(json.dumps(studies,indent=2)+"\n",encoding="utf8")
     template = Path(__file__).with_name("physical_player.html.in").read_text(encoding="utf8")
-    if NATURAL:
+    if NATURAL or LOCO:
         template=template.replace("Popo_Fisik",MODEL.stem).replace("current=shots.at(-1)","current=shots[0]")
     (OUT/"index.html").write_text(template.replace("__SHOTS__",json.dumps(studies)),encoding="utf8")
 
@@ -264,8 +335,28 @@ def check():
                     distance=(b[limb+side].head-ik.head).length
                     assert distance<.0005,(limb+side,f,distance)
                     errors[limb+side]=max(errors.get(limb+side,(0,0)),(round(distance,4),f))
+            if NATURAL or LOCO:
+                assert SC.camera.name=="Kamera - "+s["title"],(s["title"],f,SC.camera.name)
+            if LOCO:
+                for side in (".L",".R"):
+                    # Foot must never sink below floor plane (armature z=0.21; allow tiny Bezier margin 0.175)
+                    fz = b["Foot"+side].head.z
+                    assert fz > .175,("floor_sink",s["action"],side,f,fz)
+                if s["action"] in ("AN_Popo_delayed_chase","AN_Popo_hallway_duo"):
+                    ido = bpy.data.objects["ARM_Ido"]
+                    for side in (".L",".R"):
+                        ib = ido.pose.bones
+                        dist_i = (ib["Foot"+side].head - ib["IK_Foot"+side].head).length
+                        assert dist_i < .0005,("ido_foot",s["action"],side,f,dist_i)
+                if s["action"] in ("AN_Popo_walk_to_crawl","AN_Popo_crawl_to_stand"):
+                    # Verify ears clear bench underside (z=2.08) while crawling under the bench
+                    local_f = f - s["start"] + 1
+                    under = (s["action"]=="AN_Popo_walk_to_crawl" and local_f >= 42) or (
+                        s["action"]=="AN_Popo_crawl_to_stand" and local_f <= 14)
+                    if under:
+                        max_ear = max(b["EarTip.L"].tail.z, b["EarTip.R"].tail.z)
+                        assert max_ear < 2.08,("bench_clip",s["action"],f,max_ear)
             if NATURAL:
-                assert SC.camera.name=="Kamera - "+s["title"]
                 for segment in ("UpperArm","Forearm","Hand"):
                     for side in (".L",".R"):
                         name = segment+side

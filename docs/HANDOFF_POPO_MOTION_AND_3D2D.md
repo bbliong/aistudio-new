@@ -19,6 +19,7 @@ Baca terlebih dahulu:
 | **Popo Bicara & Emosi (GLB + Three.js)** | `characters/popo/bicara/` (`Popo_Bicara.blend`, `popo_bicara.glb`, `popo_bicara.json`, `ekspresi.json`, `index.html`, `player.js`, `Popo_Bicara.mp4`, `Popo_Ekspresi.mp4`) | `tools/halo_cats/build_popo_speech.py`, `package_speech.mjs`, `engine/halo_mouth.js`, `engine/popo_face_rig.js`, `engine/popo_expression.js`, `engine/lipsync.js` | ✅ Selesai (viseme A/I/U/E/O + konsonan + 8 emosi + lip-sync PCM audio + koordinasi tatapan/alis/kepala/telinga) |
 | **Gerak Fisik 6 Latihan (518f)** | `characters/popo/gerak-fisik/` (`Popo_Fisik.blend`, `Popo_Fisik.mp4`, `Popo_Empat_Kaki.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Empat_Kaki.png`) | `tools/halo_cats/build_physical.py`, `physical_actions.py`, `physical_props.py`, `physical_player.html.in`, `export_physical.ps1` | ✅ Selesai — Klip `#15` (lompat), `#37` (ambil bintang), `#18/#56` (tangkap & bawa bola), `#60/#17/#34` (naik-turun kursi), `#52/#05/#45` (gendong Ido), + `AN_Popo_feline` (4 kaki, duduk, rebah) |
 | **Gerak Alami Kucing 4 Latihan (312f)** | `characters/popo/gerak-kucing/` (`Popo_Kucing.blend`, `.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Ringkas.png`) | `tools/halo_cats/build_physical.py --cats`, `cat_actions.py`, `export_physical.ps1 -Cats` | ✅ Selesai — `AN_Popo_wake` (1–68), `AN_Popo_stretch` (69–136), `AN_Popo_wash` (137–222), `AN_Popo_pounce` (223–312) |
+| **Gerak Lari Gelombang 1 — 18 Latihan (924f)** | `characters/popo/gerak-lari/` (`Popo_Lari.blend`, `Popo_Lari.mp4`, `index.html`, `gerak.json`, `Pose.png`, `Ringkas.png`, `README.md`) | `tools/halo_cats/build_physical.py --locomotion`, `locomotion_actions.py`, `physical_props.py`, `export_physical.ps1 -Locomotion` | ✅ Selesai & terverifikasi (`--locomotion --check` lolos ≤ 0,0001 IK error + render QA 108 frame OPTIX T4 + preview MP4 924f) — 7 lokomosi (`#07, #08, #23, #38, #54, #55, #59`), 5 akrobatik (`#13, #54, #63, #64×2`), 4 putaran (`#14, #16, #19, #24`), 2 merangkak (`#09, #20`) |
 
 ### B. Pipeline 3D-to-2D Realtime Three.js & Seluruh Pemeran
 | Komponen | Lokasi | Status |
@@ -30,39 +31,40 @@ Baca terlebih dahulu:
 
 ---
 
-## 2. Progres Katalog 71 Latihan & Daftar 53 Latihan Tersisa
+## 2. Progres Katalog 71 Latihan & Daftar 35 Latihan Tersisa
 
-- **Sudah diadaptasi dari katalog 71 latihan:** **18 latihan (~25,4%)**
-  - Studi gerak (`studi-gerak/`): `#06, #12, #25, #43, #44, #46, #47, #49`
-  - Gerak fisik (`gerak-fisik/`): `#05, #15, #17, #18, #34, #37, #45, #52, #56, #60`
+- **Sudah diadaptasi dari katalog 71 latihan:** **36 latihan (~50,7%)**
+  - Studi gerak (`studi-gerak/`): `#06, #12, #25, #43, #44, #46, #47, #49` (8)
+  - Gerak fisik (`gerak-fisik/`): `#05, #15, #17, #18, #34, #37, #45, #52, #56, #60` (10)
+  - Gerak lari Gelombang 1 (`gerak-lari/`): `#07, #08, #23, #38, #54 (lorong), #55, #59, #13, #54 (hindar bola), #63, #64 (melayang), #64 (tengkurap), #14, #16, #19, #24, #09, #20` (18)
 - **Gerakan alami kucing tambahan:** **5 rangkaian** (`AN_Popo_feline`, `AN_Popo_wake`, `AN_Popo_stretch`, `AN_Popo_wash`, `AN_Popo_pounce`)
-- **Belum diimplementasikan:** **53 latihan** (dikelompokkan menjadi 4 gelombang implementasi di bawah).
+- **Belum diimplementasikan:** **35 latihan** (Gelombang 2–4 di bawah).
 
-### Gelombang 1 — Locomotion, Akrobatik, & Merangkak (Prioritas Tertinggi · 18 latihan)
-Target output: paket baru `characters/popo/gerak-lari/` (atau modul `tools/halo_cats/locomotion_actions.py` + flag `--locomotion` pada `build_physical.py`).
+### Gelombang 1 — Locomotion, Akrobatik, & Merangkak (Prioritas Tertinggi · 18/18 ✅ SELESAI)
+Paket terverifikasi di `characters/popo/gerak-lari/` (`Popo_Lari.blend`, `Popo_Lari.mp4`, `Pose.png`, `Ringkas.png`, `gerak.json`, `index.html`, `README.md`) via `tools/halo_cats/locomotion_actions.py` + `build_physical.py --locomotion`.
 
-- **Langkah & Lari (7):**
-  - `#07` Lari samping dengan ancaman mendekat
-  - `#08` Menuruni tangga lalu ragu
-  - `#23` Berangkat disusul setelah jeda
-  - `#38` Lari ke arah kamera melewati tepi layar
-  - `#54` Dua pelari dalam satu lorong
-  - `#55` Membaca fase lari dari depan
-  - `#59` Bersiap lalu menyusul dari posisi diam
-- **Lompatan & Akrobatik (5 tersisa):**
-  - `#13` Berputar lalu membuka pose bintang
-  - `#54` Melompat menyamping menghindari bola
-  - `#63` Luncuran dibantu dan pendaratan di kasur
-  - `#64` Melayang dari sudut bawah
-  - `#64` Tengkurap setelah melayang
-- **Putaran & Pivot (4):**
-  - `#14` Menendang sambil berpindah poros
-  - `#16` Putar berulang lalu rem dengan lengan
-  - `#19` Langkah dari belakang ke samping
-  - `#24` Berayun dengan tangan tetap tinggi
-- **Transisi Merangkak / 2 Kaki ↔ 4 Kaki (2):**
-  - `#09` Dari jalan ke merangkak masuk kolong
-  - `#20` Keluar dari kolong dan bangun dari jongkok
+- **Langkah & Lari (7/7 ✅):**
+  - ✅ `#07` `AN_Popo_run_chase` (F1–48) — Lari samping dengan ancaman mendekat
+  - ✅ `#08` `AN_Popo_stairs_hesitate` (F49–120) — Menuruni tangga lalu ragu
+  - ✅ `#23` `AN_Popo_delayed_chase` (F121–184) — Berangkat disusul setelah jeda (partner `ARM_Ido`)
+  - ✅ `#38` `AN_Popo_run_to_cam` (F185–236) — Lari ke arah kamera melewati tepi layar
+  - ✅ `#54` `AN_Popo_hallway_duo` (F237–288) — Dua pelari dalam satu lorong (partner `ARM_Ido`)
+  - ✅ `#55` `AN_Popo_run_front_read` (F289–340) — Membaca fase lari dari depan
+  - ✅ `#59` `AN_Popo_start_sprint` (F341–384) — Bersiap lalu menyusul dari posisi diam
+- **Lompatan & Akrobatik (5/5 ✅):**
+  - ✅ `#13` `AN_Popo_spin_star` (F385–428) — Berputar lalu membuka pose bintang
+  - ✅ `#54` `AN_Popo_side_dodge` (F429–472) — Melompat menyamping menghindari bola
+  - ✅ `#63` `AN_Popo_bed_glide` (F473–520) — Luncuran dibantu dan pendaratan di kasur
+  - ✅ `#64` `AN_Popo_air_float` (F521–560) — Melayang dari sudut bawah
+  - ✅ `#64` `AN_Popo_prone_land` (F561–596) — Tengkurap setelah melayang
+- **Putaran & Pivot (4/4 ✅):**
+  - ✅ `#14` `AN_Popo_kick_pivot` (F597–660) — Menendang sambil berpindah poros
+  - ✅ `#16` `AN_Popo_spin_brake` (F661–700) — Putar berulang lalu rem dengan lengan
+  - ✅ `#19` `AN_Popo_back_to_side` (F701–744) — Langkah dari belakang ke samping
+  - ✅ `#24` `AN_Popo_high_arm_sway` (F745–808) — Berayun dengan tangan tetap tinggi
+- **Transisi Merangkak / 2 Kaki ↔ 4 Kaki (2/2 ✅):**
+  - ✅ `#09` `AN_Popo_walk_to_crawl` (F809–876) — Dari jalan ke merangkak masuk kolong
+  - ✅ `#20` `AN_Popo_crawl_to_stand` (F877–924) — Keluar dari kolong dan bangun dari jongkok
 
 ### Gelombang 2 — Tumpuan, Furnitur, & Interaksi Benda (14 latihan)
 Target output: `characters/popo/gerak-benda/` (modul `prop_actions.py`).

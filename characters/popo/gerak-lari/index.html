@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Popo · Latihan gerak</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#173e39;--teal:#15574b;--pale:#d8e9e3;--line:#ccdad4}
+body{margin:0;background:#f9f7ef;color:var(--ink);font:16px/1.45 "Segoe UI",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 5vw;background:var(--ink);color:white;flex-wrap:wrap}
+header strong{font:22px Georgia,serif}
+header span{font-size:14px;color:#d4e5dd}
+main{max-width:1350px;margin:auto;padding:24px 4vw 38px;display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,28%);gap:3vw}
+h1{font:normal clamp(24px,3vw,40px)/1.15 Georgia,serif;margin:6px 0 17px}
+h2,#label{margin:0;font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#356b60}
+video{display:block;width:100%;height:min(56vh,44vw);object-fit:contain;background:#d8e8e3;border-radius:16px;cursor:pointer}
+button,select{border:1px solid var(--line);color:var(--ink);background:#fff;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+button:hover{background:#e1eee7}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cd7841}
+button[aria-current=true],#play{background:var(--teal);border-color:var(--teal);color:white}
+nav{display:grid;gap:8px;margin:13px 0}
+nav button{display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;column-gap:14px;font-weight:600;padding:12px 14px}
+nav small{display:block;font-size:13px;font-weight:400;opacity:.8}
+nav b{font:23px Georgia,serif;color:#49766d}
+nav [aria-current=true] b{color:#ffe3af}
+#timeline{display:flex;align-items:center;gap:15px;margin:12px 0}
+input{accent-color:var(--teal);cursor:pointer}#bar{flex:1;min-width:50px}
+output{font-variant-numeric:tabular-nums;font-size:14px}
+.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#play{min-width:88px}
+#marks{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 17px}
+#marks button{padding:6px 9px;font-size:14px}
+#warning{color:#9d3713}
+a{color:var(--teal);font-weight:600}
+p{font-size:14px;margin:10px 0}
+aside p{margin-top:18px}label{font-size:14px}
+@media(max-width:820px){main{display:block;padding:17px 5vw}aside{margin-top:24px}video{height:min(51vh,67vw)}nav{grid-template-columns:1fr 1fr}nav button{font-size:14px;padding:9px;column-gap:8px}nav b{font-size:16px}}
+@media(max-width:410px){nav{grid-template-columns:1fr}}
+</style>
+<header><strong>Puppet Studio &nbsp; / &nbsp; Popo</strong><span>Latihan gerak &nbsp; · &nbsp; 24 fps</span></header>
+<main>
+<section>
+<div id="label"></div><h1 id="title"></h1>
+<video id="movie" muted playsinline preload="auto" src="Popo_Lari.mp4" aria-label="Animasi Popo"></video>
+<p id="warning" hidden>Video belum terbaca. Buka file ini dari folder yang sama dengan Popo_Lari.mp4.</p>
+<div id="timeline"><input id="bar" type="range" aria-label="Frame Blender"><output id="position"></output></div>
+<div class="row">
+<button id="play">Putar</button>
+<button id="prev" aria-label="Mundur satu frame">−1</button><button id="next" aria-label="Maju satu frame">+1</button>
+<select id="speed" aria-label="Kecepatan"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option></select>
+<label><input type="checkbox" id="loop" checked> Ulangi</label>
+</div>
+<p>Spasi untuk putar atau jeda. Gunakan ← dan → untuk berpindah satu frame.</p>
+</section>
+<aside>
+<h2>Pilih gerakan</h2>
+<nav id="list" aria-label="Gerakan"></nav>
+<h2>Pose pilihan</h2>
+<div id="marks"></div>
+<p><a href="Pose.png">Lembar pose</a> &nbsp; · &nbsp; <a href="Popo_Lari.blend" download>File Blender</a></p>
+</aside>
+</main>
+<script>
+const shots=[{"action": "AN_Popo_run_chase", "title": "Lari samping dikejar bola", "start": 1, "end": 48, "clips": [7], "prop": "Lari samping dikejar bola", "qaFrames": [1, 13, 21, 27, 36, 42]}, {"action": "AN_Popo_stairs_hesitate", "title": "Menuruni tangga lalu ragu", "start": 49, "end": 120, "clips": [8], "prop": "Menuruni tangga lalu ragu", "qaFrames": [49, 64, 80, 92, 104, 116]}, {"action": "AN_Popo_delayed_chase", "title": "Berangkat disusul setelah jeda", "start": 121, "end": 184, "clips": [23], "prop": "Ido \u2022 Skala", "qaFrames": [121, 134, 150, 164, 172, 180]}, {"action": "AN_Popo_run_to_cam", "title": "Lari ke kamera melewati tepi", "start": 185, "end": 236, "clips": [38], "prop": null, "qaFrames": [185, 197, 212, 220, 228, 234]}, {"action": "AN_Popo_hallway_duo", "title": "Dua pelari dalam satu lorong", "start": 237, "end": 288, "clips": [54], "prop": "Ido \u2022 Skala", "qaFrames": [237, 246, 257, 268, 278, 284]}, {"action": "AN_Popo_run_front_read", "title": "Membaca fase lari dari depan", "start": 289, "end": 340, "clips": [55], "prop": null, "qaFrames": [289, 296, 306, 316, 326, 336]}, {"action": "AN_Popo_start_sprint", "title": "Bersiap lalu menyusul dari diam", "start": 341, "end": 384, "clips": [59], "prop": null, "qaFrames": [341, 351, 355, 360, 368, 378]}, {"action": "AN_Popo_spin_star", "title": "Berputar lalu buka pose bintang", "start": 385, "end": 428, "clips": [13], "prop": null, "qaFrames": [385, 390, 397, 402, 412, 424]}, {"action": "AN_Popo_side_dodge", "title": "Melompat menyamping hindari bola", "start": 429, "end": 472, "clips": [54], "prop": "Melompat menyamping hindari bola", "qaFrames": [429, 436, 443, 450, 458, 468]}, {"action": "AN_Popo_bed_glide", "title": "Luncuran dan mendarat di kasur", "start": 473, "end": 520, "clips": [63], "prop": "Luncuran dan mendarat di kasur", "qaFrames": [473, 480, 486, 494, 503, 514]}, {"action": "AN_Popo_air_float", "title": "Melayang dari sudut bawah", "start": 521, "end": 560, "clips": [64], "prop": null, "qaFrames": [521, 526, 534, 542, 550, 558]}, {"action": "AN_Popo_prone_land", "title": "Tengkurap setelah melayang", "start": 561, "end": 596, "clips": [64], "prop": "Tengkurap setelah melayang", "qaFrames": [561, 565, 570, 575, 582, 594]}, {"action": "AN_Popo_kick_pivot", "title": "Menendang sambil berpindah poros", "start": 597, "end": 660, "clips": [14], "prop": null, "qaFrames": [597, 606, 614, 624, 640, 654]}, {"action": "AN_Popo_spin_brake", "title": "Putar berulang lalu rem lengan", "start": 661, "end": 700, "clips": [16], "prop": null, "qaFrames": [661, 666, 672, 678, 684, 696]}, {"action": "AN_Popo_back_to_side", "title": "Langkah dari belakang ke samping", "start": 701, "end": 744, "clips": [19], "prop": null, "qaFrames": [701, 710, 718, 727, 733, 742]}, {"action": "AN_Popo_high_arm_sway", "title": "Berayun dengan tangan tetap tinggi", "start": 745, "end": 808, "clips": [24], "prop": null, "qaFrames": [745, 758, 772, 786, 798, 806]}, {"action": "AN_Popo_walk_to_crawl", "title": "Dari jalan ke merangkak kolong", "start": 809, "end": 876, "clips": [9], "prop": "Dari jalan ke merangkak kolong", "qaFrames": [809, 824, 836, 846, 858, 872]}, {"action": "AN_Popo_crawl_to_stand", "title": "Keluar kolong dan bangun jongkok", "start": 877, "end": 924, "clips": [20], "prop": "Keluar kolong dan bangun jongkok", "qaFrames": [877, 886, 894, 900, 908, 920]}];
+const el=id=>document.getElementById(id),v=el('movie'),bar=el('bar'),fps=24;
+const all={title:'Semua gerakan',start:1,end:shots.at(-1).end,qaFrames:shots.map(s=>s.start)};
+const groups=[...shots,all];
+let current=shots[0],frame=current.start,animation;
+function button(parent,fn){
+ const b=document.createElement('button'); b.onclick=fn; parent.append(b); return b;
+}
+function show(n){
+ frame=Math.min(current.end,Math.max(current.start,n));
+ bar.value=frame;
+ el('position').textContent='F'+frame+' / '+current.end;
+ for(const b of el('marks').children)b.setAttribute('aria-current',Number(b.dataset.frame)===frame);
+}
+function seek(n,pause=true){
+ if(pause)v.pause();
+ show(n);
+ if(v.readyState>=1)v.currentTime=(frame-1+.08)/fps;
+}
+function choose(s){
+ current=s;
+ const num=shots.indexOf(s);
+ el('label').textContent=num<0?'Kompilasi':'Gerakan '+String(num+1).padStart(2,'0');
+ el('title').textContent=s.title;
+ bar.min=s.start;bar.max=s.end;
+ [...el('list').children].forEach((b,i)=>b.setAttribute('aria-current',groups[i]===s));
+ el('marks').replaceChildren();
+ for(const n of s.qaFrames){
+  const b=button(el('marks'),()=>seek(n));b.dataset.frame=n;b.textContent='F'+n;
+ }
+ seek(s.start);
+}
+function boundary(){
+ if(el('loop').checked){
+  seek(current.start,false);
+  if(v.paused)v.play().catch(()=>{});
+ }else seek(current.end);
+}
+function tick(){
+ if(v.paused)return;
+ if(v.currentTime>=current.end/fps)boundary();
+ else show(Math.floor(v.currentTime*fps)+1);
+ if(!v.paused)animation=requestAnimationFrame(tick);
+}
+function toggle(){
+ if(!v.paused){v.pause();return}
+ if(frame>=current.end)seek(current.start);
+ v.play().catch(()=>{el('warning').hidden=false});
+}
+for(const [i,s] of groups.entries()){
+ const b=button(el('list'),()=>choose(s));
+ const number=document.createElement('b'),text=document.createElement('span'),time=document.createElement('small');
+ number.textContent=s===all?'▶':String(i+1).padStart(2,'0');
+ text.textContent=s.title;
+ time.textContent='F'+s.start+'–'+s.end+' · '+((s.end-s.start+1)/fps).toLocaleString('id-ID',{maximumFractionDigits:2})+' dtk';
+ text.append(time);b.append(number,text);
+}
+v.onloadedmetadata=()=>seek(frame);
+v.onerror=()=>el('warning').hidden=false;
+v.onplay=()=>{el('play').textContent='Jeda';cancelAnimationFrame(animation);tick()};
+v.onpause=()=>{cancelAnimationFrame(animation);el('play').textContent='Putar'};
+v.onended=boundary;
+v.onclick=el('play').onclick=toggle;
+el('prev').onclick=()=>seek(frame-1);
+el('next').onclick=()=>seek(frame+1);
+el('speed').onchange=e=>v.playbackRate=Number(e.target.value);
+bar.oninput=()=>seek(Number(bar.value));
+document.onkeydown=e=>{
+ if(e.target.matches('input,select,a')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(![' ','ArrowRight','ArrowLeft'].includes(e.key))return;
+ e.preventDefault();
+ if(e.key===' ')toggle();else seek(frame+(e.key==='ArrowRight'?1:-1));
+};
+choose(current);
+</script>
+</html>

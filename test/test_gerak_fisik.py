@@ -53,3 +53,51 @@ class GerakFisik(unittest.TestCase):
         self.assertNotIn("Popo_Fisik",page)
         for name in ["Popo_Kucing.mp4","Popo_Kucing.blend","Pose.png","Ringkas.png"]:
             self.assertGreater((folder / name).stat().st_size,0)
+
+    def test_rangkaian_lari_gelombang1(self):
+        folder = FOLDER.parent / "gerak-lari"
+        shots = json.loads((folder / "gerak.json").read_text(encoding="utf8"))
+        expected_actions = [
+            "AN_Popo_run_chase",
+            "AN_Popo_stairs_hesitate",
+            "AN_Popo_delayed_chase",
+            "AN_Popo_run_to_cam",
+            "AN_Popo_hallway_duo",
+            "AN_Popo_run_front_read",
+            "AN_Popo_start_sprint",
+            "AN_Popo_spin_star",
+            "AN_Popo_side_dodge",
+            "AN_Popo_bed_glide",
+            "AN_Popo_air_float",
+            "AN_Popo_prone_land",
+            "AN_Popo_kick_pivot",
+            "AN_Popo_spin_brake",
+            "AN_Popo_back_to_side",
+            "AN_Popo_high_arm_sway",
+            "AN_Popo_walk_to_crawl",
+            "AN_Popo_crawl_to_stand",
+        ]
+        self.assertEqual([s["action"] for s in shots], expected_actions)
+        expected_clips = [[7],[8],[23],[38],[54],[55],[59],[13],[54],[63],[64],[64],[14],[16],[19],[24],[9],[20]]
+        self.assertEqual([s["clips"] for s in shots], expected_clips)
+        cursor = 1
+        for shot in shots:
+            self.assertEqual(shot["start"], cursor)
+            frames = shot["qaFrames"]
+            self.assertEqual(frames, sorted(set(frames)))
+            self.assertEqual(len(frames), 6)
+            self.assertTrue(cursor <= frames[0] < frames[-1] <= shot["end"])
+            cursor = shot["end"] + 1
+        self.assertEqual(cursor - 1, 924)
+        props_by_action = {s["action"]: s["prop"] for s in shots}
+        for act in ("AN_Popo_run_chase", "AN_Popo_stairs_hesitate", "AN_Popo_delayed_chase",
+                    "AN_Popo_hallway_duo", "AN_Popo_side_dodge", "AN_Popo_bed_glide",
+                    "AN_Popo_prone_land", "AN_Popo_walk_to_crawl", "AN_Popo_crawl_to_stand"):
+            self.assertIsNotNone(props_by_action[act], f"Missing prop/partner on {act}")
+        page = (folder / "index.html").read_text(encoding="utf8")
+        self.assertIn("const shots=" + json.dumps(shots) + ";", page)
+        self.assertIn("Popo_Lari.mp4", page)
+        self.assertNotIn("Popo_Fisik", page)
+        for name in ["Popo_Lari.blend", "Popo_Lari.mp4", "Pose.png", "Ringkas.png",
+                     "gerak.json", "index.html", "README.md"]:
+            self.assertGreater((folder / name).stat().st_size, 0, f"Empty/missing {name}")
