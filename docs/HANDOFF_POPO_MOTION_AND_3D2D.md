@@ -125,9 +125,20 @@ Paket terverifikasi di `characters/popo/gerak-akting/` (`Popo_Akting.blend`, `Po
   - ✅ `#51` `AN_Popo_redirect_invite_lr` (F409–484) — Mengalihkan ajakan dari kiri ke kanan (partner `ARM_Ido` 0,78 di kiri + `ARM_Bobol` 0,86 di kanan + karpet)
   - ✅ `#65` `AN_Popo_seated_answer` (F485–556) — Menjawab sambil tetap duduk (kasur `mattress`)
 
-### Tahap Lanjutan Berikutnya — Ekspansi Rig Bicara & Pustaka Klip Reusable di Three.js
-1. Terapkan shape keys viseme `SM_Rongga mulut` (`build_popo_speech.py`) dan koordinator emosi (`engine/popo_face_rig.js`, `engine/popo_expression.js`, `engine/halo_mouth.js`) ke 10 kucing Halo lainnya + Naoki (buka mulut bicara A/I/U/E/O).
-2. Ekspor setiap Action Popo (`AN_Popo_leap`, `AN_Popo_feline`, `AN_Popo_wake`, `AN_Popo_pounce`, dst.) menjadi pustaka klip animasi ringan terpisah (`animations/*.glb` atau JSON track tulang) yang bisa di-*load* dan di-*crossfade* di `engine/three_2d_stage.js` pada seluruh 11 kucing Halo.
+### Tahap 3 — Adaptasi Pustaka Gerak Popo (71 Action) & Rig Bicara/Viseme ke Seluruh Karakter Kompatibel (✅ SELESAI)
+Audit lengkap 16 karakter (di luar referensi `bluey/` & `bingo/`) terdokumentasi di `docs/ADAPTASI-KARAKTER.md`, dengan generator & validator di `tools/halo_cats/adapt_popo_motion.py` serta unit test di `test/test_adaptasi_karakter.py`:
+
+- **10 Karakter Kompatibel Penuh (✅ 10/10 SELESAI):** `bambang` (1,18), `belang` (0,98), `bobol` (0,72), `cupi` (0,96 — heterokromia utuh), `ido` (0,70), `ireng` (1,00), `pobi` (0,70), `pobo` (0,70), `poncat` (0,70), `pontu` (0,70).
+  - Seluruhnya memiliki 38/38 tulang identik `ARM_Popo` (`max_loc_diff = 0.0000`, constraint IK identik).
+  - Hasil per karakter di `characters/<nama>/gerak-popo/`: `<Nama>_Gerak_Popo.blend` (`1,98–2,18 MB`, tekstur ter-pack, 71 Action `AN_Popo_*` di NLA track `Gerak Popo` frame `1–4388`, 21 shape key viseme `SM_Rongga mulut`, tangan 4 jari `SM_Lengan.L/R`, kelopak `BingoLid_*` + `Kelopak Senyum`), `gerak.json`, `README.md` (termasuk daftar Action yang membutuhkan properti/partner di adegan), dan `Ringkas.png` (`4×4` = 16 pose QA: 14 sampel dari 7 paket gerak + 2 close-up viseme `Mouth A`/`Mouth O`).
+  - File sumber `<Nama>_Halo.blend` di `halo/` maupun `halo-mata-hitam/` **tidak diubah**.
+  - Validasi `--check` **10/10 LOLOS** (`footIK <= 0,00006`, `handIK <= 0,00008`, `minFootLocalZ = 0,2099`, 0 tulang hilang, viseme & driver 4 jari & rantai shader mata `TEX_IMAGE` lolos).
+- **1 Karakter Tidak Kompatibel Langsung (Rig Manusia Terpisah):** `naoki` (`ARM_Naoki` 31 tulang; hilang 8 tulang telinga/ekor `Ear.L/R`, `EarTip.L/R`, `Tail.01..04`; ekstra `Neck`; rest-pose berbeda besar `0,258–0,307`; sudut A-pose lengan lebar; tidak memiliki `SM_Kepala`, `SM_Rongga mulut`, `SM_Mata.L/R`, `SM_Lengan.L/R`, 7 properti kelopak, dan 4 properti jari; harus memakai jalur manusia terpisah di `tools/naoki_v2/` + retarget FK world-space seperti `build_naoki_2d.py`).
+- **5 Karakter Tidak Kompatibel (Sprite-Only 2D Tanpa `.blend`):** `babi` (Landak), `cimpuis` (Sugar Glider Abu-Abu), `gemas` (Mazz), `kukka` (Kukka), `maung` (Maung) — hanya memiliki aset sprite PNG 2D untuk `engine/rig.js`.
+
+### Tahap Lanjutan Berikutnya — Ekspor Pustaka Klip Reusable & Rig Bicara Web (Three.js)
+1. Ekspor setiap Action Popo (`AN_Popo_leap`, `AN_Popo_feline`, `AN_Popo_wake`, `AN_Popo_pounce`, dst.) menjadi pustaka klip animasi ringan terpisah (`animations/*.glb` atau JSON track tulang) yang bisa di-*load* dan di-*crossfade* di `engine/three_2d_stage.js` pada seluruh 11 kucing Halo.
+2. Sambungkan shape keys viseme `SM_Rongga mulut` pada 10 kucing Halo ke ekspor GLB web (`engine/popo_face_rig.js`, `engine/halo_mouth.js`) serta buat jalur retarget FK & viseme manusia khusus untuk Naoki di `tools/naoki_v2/`.
 
 ---
 

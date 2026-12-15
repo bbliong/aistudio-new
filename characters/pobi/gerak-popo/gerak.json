@@ -1,0 +1,1455 @@
+{
+  "character": "pobi",
+  "title": "Pobi · Pustaka Gerak Popo (71 Action + Bicara)",
+  "armature": "ARM_Pobi",
+  "scale": 0.7,
+  "sourceBlend": "characters/pobi/halo-mata-hitam/Pobi_Halo.blend",
+  "blend": "Pobi_Gerak_Popo.blend",
+  "fps": 24,
+  "totalFrames": 4388,
+  "actionCount": 71,
+  "speech": {
+    "mesh": "SM_Rongga mulut",
+    "mouthManualProp": "Mulut Manual",
+    "visemes": [
+      "Mouth A",
+      "Mouth I",
+      "Mouth U",
+      "Mouth E",
+      "Mouth O",
+      "Mouth MBP",
+      "Mouth FV",
+      "Mouth SZ",
+      "Mouth L",
+      "Mouth TD"
+    ],
+    "expressions": [
+      "Smile",
+      "Grin",
+      "Laugh",
+      "Frown",
+      "Quiver",
+      "Snarl",
+      "Smirk.L",
+      "Smirk.R"
+    ],
+    "shapeKeyCount": 21
+  },
+  "qaContactSheet": [
+    {
+      "id": "01",
+      "kind": "action",
+      "pack": "studi-gerak",
+      "action": "AN_Popo_47_point",
+      "localFrame": 14,
+      "label": "01 Studi · Tunjuk 4 Jari",
+      "frame": 14
+    },
+    {
+      "id": "02",
+      "kind": "action",
+      "pack": "studi-gerak",
+      "action": "AN_Popo_43_explain",
+      "localFrame": 55,
+      "label": "02 Studi · Jelaskan",
+      "frame": 238
+    },
+    {
+      "id": "03",
+      "kind": "action",
+      "pack": "gerak-fisik",
+      "action": "AN_Popo_leap",
+      "localFrame": 24,
+      "label": "03 Fisik · Lompat",
+      "frame": 430
+    },
+    {
+      "id": "04",
+      "kind": "action",
+      "pack": "gerak-fisik",
+      "action": "AN_Popo_feline",
+      "localFrame": 48,
+      "label": "04 Fisik · 4 Kaki",
+      "frame": 828
+    },
+    {
+      "id": "05",
+      "kind": "action",
+      "pack": "gerak-kucing",
+      "action": "AN_Popo_stretch",
+      "localFrame": 34,
+      "label": "05 Kucing · Menggeliat",
+      "frame": 1026
+    },
+    {
+      "id": "06",
+      "kind": "action",
+      "pack": "gerak-kucing",
+      "action": "AN_Popo_pounce",
+      "localFrame": 52,
+      "label": "06 Kucing · Menerkam",
+      "frame": 1198
+    },
+    {
+      "id": "07",
+      "kind": "action",
+      "pack": "gerak-lari",
+      "action": "AN_Popo_run_chase",
+      "localFrame": 24,
+      "label": "07 Lari · Lari Samping",
+      "frame": 1260
+    },
+    {
+      "id": "08",
+      "kind": "action",
+      "pack": "gerak-lari",
+      "action": "AN_Popo_spin_star",
+      "localFrame": 24,
+      "label": "08 Lari · Pose Bintang",
+      "frame": 1644
+    },
+    {
+      "id": "09",
+      "kind": "action",
+      "pack": "gerak-lari",
+      "action": "AN_Popo_walk_to_crawl",
+      "localFrame": 54,
+      "label": "09 Lari · Merangkak",
+      "frame": 2098
+    },
+    {
+      "id": "10",
+      "kind": "action",
+      "pack": "gerak-benda",
+      "action": "AN_Popo_ball_balance",
+      "localFrame": 30,
+      "label": "10 Benda · Seimbang",
+      "frame": 2326
+    },
+    {
+      "id": "11",
+      "kind": "action",
+      "pack": "gerak-benda",
+      "action": "AN_Popo_table_peek",
+      "localFrame": 50,
+      "label": "11 Benda · Mengintip",
+      "frame": 2258
+    },
+    {
+      "id": "12",
+      "kind": "action",
+      "pack": "gerak-interaksi",
+      "action": "AN_Popo_laugh_together",
+      "localFrame": 32,
+      "label": "12 Interaksi · Tertawa",
+      "frame": 3368
+    },
+    {
+      "id": "13",
+      "kind": "action",
+      "pack": "gerak-akting",
+      "action": "AN_Popo_explain_to_hip",
+      "localFrame": 72,
+      "label": "13 Akting · Tolak Pinggang",
+      "frame": 4020
+    },
+    {
+      "id": "14",
+      "kind": "action",
+      "pack": "gerak-akting",
+      "action": "AN_Popo_plead_hands_cheek",
+      "localFrame": 40,
+      "label": "14 Akting · Tangan Pipi",
+      "frame": 4212
+    },
+    {
+      "id": "15",
+      "kind": "viseme",
+      "pack": "bicara",
+      "viseme": "Mouth A",
+      "label": "15 Bicara · Viseme A"
+    },
+    {
+      "id": "16",
+      "kind": "viseme",
+      "pack": "bicara",
+      "viseme": "Mouth O",
+      "label": "16 Bicara · Viseme O"
+    }
+  ],
+  "actions": [
+    {
+      "index": 1,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_47_point",
+      "title": "Menunjuk dengan jari dan arah pandang",
+      "clips": [
+        47
+      ],
+      "length": 28,
+      "start": 1,
+      "end": 28,
+      "qaLocalFrame": 14,
+      "qaFrame": 14,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 2,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_44_rub",
+      "title": "Mengusap telapak tangan",
+      "clips": [
+        44
+      ],
+      "length": 32,
+      "start": 29,
+      "end": 60,
+      "qaLocalFrame": 16,
+      "qaFrame": 44,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 3,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_12_kicks",
+      "title": "Tendangan kecil bergantian",
+      "clips": [
+        12
+      ],
+      "length": 22,
+      "start": 61,
+      "end": 82,
+      "qaLocalFrame": 11,
+      "qaFrame": 71,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 4,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_25_glance",
+      "title": "Melirik cepat ke samping",
+      "clips": [
+        25
+      ],
+      "length": 21,
+      "start": 83,
+      "end": 103,
+      "qaLocalFrame": 10,
+      "qaFrame": 92,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 5,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_06_sway",
+      "title": "Mengayun badan santai",
+      "clips": [
+        6
+      ],
+      "length": 39,
+      "start": 104,
+      "end": 142,
+      "qaLocalFrame": 19,
+      "qaFrame": 122,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 6,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_46_soften",
+      "title": "Melembutkan gestur dan tatapan",
+      "clips": [
+        46
+      ],
+      "length": 41,
+      "start": 143,
+      "end": 183,
+      "qaLocalFrame": 20,
+      "qaFrame": 162,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 7,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_43_explain",
+      "title": "Menjelaskan dengan kedua tangan",
+      "clips": [
+        43
+      ],
+      "length": 115,
+      "start": 184,
+      "end": 298,
+      "qaLocalFrame": 57,
+      "qaFrame": 240,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 8,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_49_present",
+      "title": "Menawarkan atau mempersembahkan",
+      "clips": [
+        49
+      ],
+      "length": 108,
+      "start": 299,
+      "end": 406,
+      "qaLocalFrame": 54,
+      "qaFrame": 352,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 9,
+      "pack": "gerak-fisik",
+      "sourceBlend": "characters/popo/gerak-fisik/Popo_Fisik.blend",
+      "action": "AN_Popo_leap",
+      "title": "Lompat dan mendarat",
+      "clips": [
+        15
+      ],
+      "length": 48,
+      "start": 407,
+      "end": 454,
+      "qaLocalFrame": 27,
+      "qaFrame": 433,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 10,
+      "pack": "gerak-fisik",
+      "sourceBlend": "characters/popo/gerak-fisik/Popo_Fisik.blend",
+      "action": "AN_Popo_pickup",
+      "title": "Ambil bintang",
+      "clips": [
+        37
+      ],
+      "length": 66,
+      "start": 455,
+      "end": 520,
+      "qaLocalFrame": 32,
+      "qaFrame": 486,
+      "requiresProp": "Bintang / benda kecil lantai",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 11,
+      "pack": "gerak-fisik",
+      "sourceBlend": "characters/popo/gerak-fisik/Popo_Fisik.blend",
+      "action": "AN_Popo_catch",
+      "title": "Tangkap dan bawa bola",
+      "clips": [
+        18,
+        56
+      ],
+      "length": 76,
+      "start": 521,
+      "end": 596,
+      "qaLocalFrame": 20,
+      "qaFrame": 540,
+      "requiresProp": "Bola",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 12,
+      "pack": "gerak-fisik",
+      "sourceBlend": "characters/popo/gerak-fisik/Popo_Fisik.blend",
+      "action": "AN_Popo_chair",
+      "title": "Naik dan turun kursi",
+      "clips": [
+        60,
+        17,
+        34
+      ],
+      "length": 80,
+      "start": 597,
+      "end": 676,
+      "qaLocalFrame": 45,
+      "qaFrame": 641,
+      "requiresProp": "Kursi",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 13,
+      "pack": "gerak-fisik",
+      "sourceBlend": "characters/popo/gerak-fisik/Popo_Fisik.blend",
+      "action": "AN_Popo_cradle",
+      "title": "Angkat, gendong dan turunkan",
+      "clips": [
+        52,
+        5,
+        45
+      ],
+      "length": 104,
+      "start": 677,
+      "end": 780,
+      "qaLocalFrame": 56,
+      "qaFrame": 732,
+      "requiresProp": null,
+      "requiresPartner": "Partner kucing kecil (pola Popo memakai Ido skala 0,417)",
+      "soloClean": false
+    },
+    {
+      "index": 14,
+      "pack": "gerak-fisik",
+      "sourceBlend": "characters/popo/gerak-fisik/Popo_Fisik.blend",
+      "action": "AN_Popo_feline",
+      "title": "Empat kaki, duduk dan rebah",
+      "clips": [],
+      "length": 144,
+      "start": 781,
+      "end": 924,
+      "qaLocalFrame": 81,
+      "qaFrame": 861,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 15,
+      "pack": "gerak-kucing",
+      "sourceBlend": "characters/popo/gerak-kucing/Popo_Kucing.blend",
+      "action": "AN_Popo_wake",
+      "title": "Terbangun dan mencari suara",
+      "clips": [],
+      "length": 68,
+      "start": 925,
+      "end": 992,
+      "qaLocalFrame": 33,
+      "qaFrame": 957,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 16,
+      "pack": "gerak-kucing",
+      "sourceBlend": "characters/popo/gerak-kucing/Popo_Kucing.blend",
+      "action": "AN_Popo_stretch",
+      "title": "Menggeliat dan menguap",
+      "clips": [],
+      "length": 68,
+      "start": 993,
+      "end": 1060,
+      "qaLocalFrame": 34,
+      "qaFrame": 1026,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 17,
+      "pack": "gerak-kucing",
+      "sourceBlend": "characters/popo/gerak-kucing/Popo_Kucing.blend",
+      "action": "AN_Popo_wash",
+      "title": "Membersihkan wajah",
+      "clips": [],
+      "length": 86,
+      "start": 1061,
+      "end": 1146,
+      "qaLocalFrame": 46,
+      "qaFrame": 1106,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 18,
+      "pack": "gerak-kucing",
+      "sourceBlend": "characters/popo/gerak-kucing/Popo_Kucing.blend",
+      "action": "AN_Popo_pounce",
+      "title": "Mengintai dan menerkam bola",
+      "clips": [],
+      "length": 90,
+      "start": 1147,
+      "end": 1236,
+      "qaLocalFrame": 54,
+      "qaFrame": 1200,
+      "requiresProp": "Bola mini",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 19,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_run_chase",
+      "title": "Lari samping dikejar bola",
+      "clips": [
+        7
+      ],
+      "length": 48,
+      "start": 1237,
+      "end": 1284,
+      "qaLocalFrame": 27,
+      "qaFrame": 1263,
+      "requiresProp": "Bola pengejar",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 20,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_stairs_hesitate",
+      "title": "Menuruni tangga lalu ragu",
+      "clips": [
+        8
+      ],
+      "length": 72,
+      "start": 1285,
+      "end": 1356,
+      "qaLocalFrame": 44,
+      "qaFrame": 1328,
+      "requiresProp": "Tangga",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 21,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_delayed_chase",
+      "title": "Berangkat disusul setelah jeda",
+      "clips": [
+        23
+      ],
+      "length": 64,
+      "start": 1357,
+      "end": 1420,
+      "qaLocalFrame": 44,
+      "qaFrame": 1400,
+      "requiresProp": null,
+      "requiresPartner": "Partner pelari pengejar (pola Popo memakai Ido)",
+      "soloClean": false
+    },
+    {
+      "index": 22,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_run_to_cam",
+      "title": "Lari ke kamera melewati tepi",
+      "clips": [
+        38
+      ],
+      "length": 52,
+      "start": 1421,
+      "end": 1472,
+      "qaLocalFrame": 36,
+      "qaFrame": 1456,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 23,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_hallway_duo",
+      "title": "Dua pelari dalam satu lorong",
+      "clips": [
+        54
+      ],
+      "length": 52,
+      "start": 1473,
+      "end": 1524,
+      "qaLocalFrame": 32,
+      "qaFrame": 1504,
+      "requiresProp": null,
+      "requiresPartner": "Partner pelari lorong (pola Popo memakai Ido)",
+      "soloClean": false
+    },
+    {
+      "index": 24,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_run_front_read",
+      "title": "Membaca fase lari dari depan",
+      "clips": [
+        55
+      ],
+      "length": 52,
+      "start": 1525,
+      "end": 1576,
+      "qaLocalFrame": 28,
+      "qaFrame": 1552,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 25,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_start_sprint",
+      "title": "Bersiap lalu menyusul dari diam",
+      "clips": [
+        59
+      ],
+      "length": 44,
+      "start": 1577,
+      "end": 1620,
+      "qaLocalFrame": 20,
+      "qaFrame": 1596,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 26,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_spin_star",
+      "title": "Berputar lalu buka pose bintang",
+      "clips": [
+        13
+      ],
+      "length": 44,
+      "start": 1621,
+      "end": 1664,
+      "qaLocalFrame": 18,
+      "qaFrame": 1638,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 27,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_side_dodge",
+      "title": "Melompat menyamping hindari bola",
+      "clips": [
+        54
+      ],
+      "length": 44,
+      "start": 1665,
+      "end": 1708,
+      "qaLocalFrame": 22,
+      "qaFrame": 1686,
+      "requiresProp": "Bola melintas",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 28,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_bed_glide",
+      "title": "Luncuran dan mendarat di kasur",
+      "clips": [
+        63
+      ],
+      "length": 48,
+      "start": 1709,
+      "end": 1756,
+      "qaLocalFrame": 22,
+      "qaFrame": 1730,
+      "requiresProp": "Kasur",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 29,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_air_float",
+      "title": "Melayang dari sudut bawah",
+      "clips": [
+        64
+      ],
+      "length": 40,
+      "start": 1757,
+      "end": 1796,
+      "qaLocalFrame": 22,
+      "qaFrame": 1778,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 30,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_prone_land",
+      "title": "Tengkurap setelah melayang",
+      "clips": [
+        64
+      ],
+      "length": 36,
+      "start": 1797,
+      "end": 1832,
+      "qaLocalFrame": 15,
+      "qaFrame": 1811,
+      "requiresProp": "Kasur",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 31,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_kick_pivot",
+      "title": "Menendang sambil berpindah poros",
+      "clips": [
+        14
+      ],
+      "length": 64,
+      "start": 1833,
+      "end": 1896,
+      "qaLocalFrame": 28,
+      "qaFrame": 1860,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 32,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_spin_brake",
+      "title": "Putar berulang lalu rem lengan",
+      "clips": [
+        16
+      ],
+      "length": 40,
+      "start": 1897,
+      "end": 1936,
+      "qaLocalFrame": 18,
+      "qaFrame": 1914,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 33,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_back_to_side",
+      "title": "Langkah dari belakang ke samping",
+      "clips": [
+        19
+      ],
+      "length": 44,
+      "start": 1937,
+      "end": 1980,
+      "qaLocalFrame": 27,
+      "qaFrame": 1963,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 34,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_high_arm_sway",
+      "title": "Berayun dengan tangan tetap tinggi",
+      "clips": [
+        24
+      ],
+      "length": 64,
+      "start": 1981,
+      "end": 2044,
+      "qaLocalFrame": 42,
+      "qaFrame": 2022,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 35,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_walk_to_crawl",
+      "title": "Dari jalan ke merangkak kolong",
+      "clips": [
+        9
+      ],
+      "length": 68,
+      "start": 2045,
+      "end": 2112,
+      "qaLocalFrame": 38,
+      "qaFrame": 2082,
+      "requiresProp": "Meja / kolong rendah",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 36,
+      "pack": "gerak-lari",
+      "sourceBlend": "characters/popo/gerak-lari/Popo_Lari.blend",
+      "action": "AN_Popo_crawl_to_stand",
+      "title": "Keluar kolong dan bangun jongkok",
+      "clips": [
+        20
+      ],
+      "length": 48,
+      "start": 2113,
+      "end": 2160,
+      "qaLocalFrame": 24,
+      "qaFrame": 2136,
+      "requiresProp": "Meja / kolong rendah",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 37,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_ball_stand",
+      "title": "Berdiri dari bola menggelinding",
+      "clips": [
+        1
+      ],
+      "length": 48,
+      "start": 2161,
+      "end": 2208,
+      "qaLocalFrame": 24,
+      "qaFrame": 2184,
+      "requiresProp": "Bola yoga",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 38,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_table_peek",
+      "title": "Jongkok belakang meja lalu muncul",
+      "clips": [
+        2
+      ],
+      "length": 88,
+      "start": 2209,
+      "end": 2296,
+      "qaLocalFrame": 58,
+      "qaFrame": 2266,
+      "requiresProp": "Meja",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 39,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_ball_balance",
+      "title": "Menjaga keseimbangan di atas bola",
+      "clips": [
+        26
+      ],
+      "length": 60,
+      "start": 2297,
+      "end": 2356,
+      "qaLocalFrame": 34,
+      "qaFrame": 2330,
+      "requiresProp": "Bola yoga",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 40,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_chair_ride",
+      "title": "Duduk di kursi bergerak",
+      "clips": [
+        29
+      ],
+      "length": 48,
+      "start": 2357,
+      "end": 2404,
+      "qaLocalFrame": 30,
+      "qaFrame": 2386,
+      "requiresProp": "Kursi bergerak",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 41,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_cheek_talk",
+      "title": "Berbicara dengan pipi menempel",
+      "clips": [
+        31
+      ],
+      "length": 72,
+      "start": 2405,
+      "end": 2476,
+      "qaLocalFrame": 49,
+      "qaFrame": 2453,
+      "requiresProp": "Meja / tumpuan pipi",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 42,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_low_rise_cross",
+      "title": "Bangkit dari rendah lalu melintas",
+      "clips": [
+        53
+      ],
+      "length": 48,
+      "start": 2477,
+      "end": 2524,
+      "qaLocalFrame": 24,
+      "qaFrame": 2500,
+      "requiresProp": "Meja / kolong rendah",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 43,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_ball_bounce_duo",
+      "title": "Pantulan bersama di atas bola",
+      "clips": [
+        3
+      ],
+      "length": 48,
+      "start": 2525,
+      "end": 2572,
+      "qaLocalFrame": 21,
+      "qaFrame": 2545,
+      "requiresProp": "Bola yoga",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 44,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_ball_push",
+      "title": "Mendorong dan melepas bola",
+      "clips": [
+        27
+      ],
+      "length": 40,
+      "start": 2573,
+      "end": 2612,
+      "qaLocalFrame": 18,
+      "qaFrame": 2590,
+      "requiresProp": "Bola yoga",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 45,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_ball_stairs",
+      "title": "Bola turun tangga dan memantul",
+      "clips": [
+        28
+      ],
+      "length": 84,
+      "start": 2613,
+      "end": 2696,
+      "qaLocalFrame": 51,
+      "qaFrame": 2663,
+      "requiresProp": "Tangga + bola",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 46,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_ball_peek",
+      "title": "Mengintip berulang di atas bola",
+      "clips": [
+        40
+      ],
+      "length": 52,
+      "start": 2697,
+      "end": 2748,
+      "qaLocalFrame": 16,
+      "qaFrame": 2712,
+      "requiresProp": "Bola yoga",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 47,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_table_hold_talk",
+      "title": "Menahan benda di meja sambil bicara",
+      "clips": [
+        44
+      ],
+      "length": 52,
+      "start": 2749,
+      "end": 2800,
+      "qaLocalFrame": 20,
+      "qaFrame": 2768,
+      "requiresProp": "Meja + benda kecil",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 48,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_book_release",
+      "title": "Dari memegang bacaan ke tangan bebas",
+      "clips": [
+        48
+      ],
+      "length": 64,
+      "start": 2801,
+      "end": 2864,
+      "qaLocalFrame": 36,
+      "qaFrame": 2836,
+      "requiresProp": "Buku bacaan",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 49,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_push_chair_board",
+      "title": "Mendorong kursi sambil bawa papan",
+      "clips": [
+        57
+      ],
+      "length": 108,
+      "start": 2865,
+      "end": 2972,
+      "qaLocalFrame": 66,
+      "qaFrame": 2930,
+      "requiresProp": "Kursi + papan",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 50,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_carry_to_prone",
+      "title": "Dari gendongan tegak ke tengkurap",
+      "clips": [
+        3
+      ],
+      "length": 64,
+      "start": 2973,
+      "end": 3036,
+      "qaLocalFrame": 42,
+      "qaFrame": 3014,
+      "requiresProp": "Bola yoga",
+      "requiresPartner": "Partner kucing kecil digendong (Ido 0,48)",
+      "soloClean": false
+    },
+    {
+      "index": 51,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_swing_child",
+      "title": "Mengayun anak dengan dua tangan",
+      "clips": [
+        4
+      ],
+      "length": 64,
+      "start": 3037,
+      "end": 3100,
+      "qaLocalFrame": 36,
+      "qaFrame": 3072,
+      "requiresProp": "Bola yoga",
+      "requiresPartner": "Partner kucing kecil diayun (Ido 0,48)",
+      "soloClean": false
+    },
+    {
+      "index": 52,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_lift_from_ball",
+      "title": "Angkat dari bola lalu baringkan lagi",
+      "clips": [
+        4
+      ],
+      "length": 60,
+      "start": 3101,
+      "end": 3160,
+      "qaLocalFrame": 40,
+      "qaFrame": 3140,
+      "requiresProp": "Bola yoga",
+      "requiresPartner": "Partner kucing kecil diangkat dari bola (Ido 0,48)",
+      "soloClean": false
+    },
+    {
+      "index": 53,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_chair_to_hug",
+      "title": "Dari kursi ke pelukan sebelum layang",
+      "clips": [
+        64
+      ],
+      "length": 48,
+      "start": 3161,
+      "end": 3208,
+      "qaLocalFrame": 28,
+      "qaFrame": 3188,
+      "requiresProp": "Kursi",
+      "requiresPartner": "Partner kucing kecil dipeluk (Ido 0,48)",
+      "soloClean": false
+    },
+    {
+      "index": 54,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_eye_level_talk",
+      "title": "Menemani anak sejajar mata",
+      "clips": [
+        21
+      ],
+      "length": 64,
+      "start": 3209,
+      "end": 3272,
+      "qaLocalFrame": 44,
+      "qaFrame": 3252,
+      "requiresProp": null,
+      "requiresPartner": "Partner anak sejajar mata (Ido 0,76)",
+      "soloClean": false
+    },
+    {
+      "index": 55,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_wait_left_behind",
+      "title": "Menunggu saat ditinggal",
+      "clips": [
+        32
+      ],
+      "length": 64,
+      "start": 3273,
+      "end": 3336,
+      "qaLocalFrame": 36,
+      "qaFrame": 3308,
+      "requiresProp": null,
+      "requiresPartner": "Partner dewasa berjalan pergi (Belang 1,16)",
+      "soloClean": false
+    },
+    {
+      "index": 56,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_laugh_together",
+      "title": "Tertawa bersahutan",
+      "clips": [
+        35
+      ],
+      "length": 64,
+      "start": 3337,
+      "end": 3400,
+      "qaLocalFrame": 36,
+      "qaFrame": 3372,
+      "requiresProp": null,
+      "requiresPartner": "Partner tertawa bersahutan (Bobol 0,92)",
+      "soloClean": false
+    },
+    {
+      "index": 57,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_kneel_touch_shoulder",
+      "title": "Berlutut dan menyentuh bahu anak",
+      "clips": [
+        36
+      ],
+      "length": 72,
+      "start": 3401,
+      "end": 3472,
+      "qaLocalFrame": 40,
+      "qaFrame": 3440,
+      "requiresProp": null,
+      "requiresPartner": "Partner anak disentuh bahunya (Ido 0,68)",
+      "soloClean": false
+    },
+    {
+      "index": 58,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_head_pat_receive",
+      "title": "Menerima sentuhan di kepala",
+      "clips": [
+        39
+      ],
+      "length": 72,
+      "start": 3473,
+      "end": 3544,
+      "qaLocalFrame": 40,
+      "qaFrame": 3512,
+      "requiresProp": null,
+      "requiresPartner": "Partner dewasa menepuk kepala (Belang 1,32)",
+      "soloClean": false
+    },
+    {
+      "index": 59,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_door_peek_turns",
+      "title": "Mengintip dari pintu bergiliran",
+      "clips": [
+        42
+      ],
+      "length": 52,
+      "start": 3545,
+      "end": 3596,
+      "qaLocalFrame": 32,
+      "qaFrame": 3576,
+      "requiresProp": "Kusen & daun pintu berengsel",
+      "requiresPartner": "Partner mengintip bergiliran (Ido 0,62)",
+      "soloClean": false
+    },
+    {
+      "index": 60,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_palms_respond",
+      "title": "Menanggapi teman dengan dua telapak",
+      "clips": [
+        50
+      ],
+      "length": 64,
+      "start": 3597,
+      "end": 3660,
+      "qaLocalFrame": 38,
+      "qaFrame": 3634,
+      "requiresProp": null,
+      "requiresPartner": "Partner lawan bicara (Bobol 0,92)",
+      "soloClean": false
+    },
+    {
+      "index": 61,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_let_runner_pass",
+      "title": "Membiarkan pelari lewat lalu diam",
+      "clips": [
+        58
+      ],
+      "length": 60,
+      "start": 3661,
+      "end": 3720,
+      "qaLocalFrame": 36,
+      "qaFrame": 3696,
+      "requiresProp": "Bola yoga",
+      "requiresPartner": "Partner pelari melintas (Ido 0,78)",
+      "soloClean": false
+    },
+    {
+      "index": 62,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_hug_two_stairs",
+      "title": "Merangkul dua anak di tangga",
+      "clips": [
+        61
+      ],
+      "length": 56,
+      "start": 3721,
+      "end": 3776,
+      "qaLocalFrame": 26,
+      "qaFrame": 3746,
+      "requiresProp": "Tangga",
+      "requiresPartner": "Dua partner anak di tangga (Ido 0,62 + Bobol 0,62)",
+      "soloClean": false
+    },
+    {
+      "index": 63,
+      "pack": "gerak-interaksi",
+      "sourceBlend": "characters/popo/gerak-interaksi/Popo_Interaksi.blend",
+      "action": "AN_Popo_join_group_huddle",
+      "title": "Masuk ke kelompok dan merapat",
+      "clips": [
+        62
+      ],
+      "length": 56,
+      "start": 3777,
+      "end": 3832,
+      "qaLocalFrame": 32,
+      "qaFrame": 3808,
+      "requiresProp": null,
+      "requiresPartner": "Dua partner kelompok (Bobol 0,90 + Ido 0,78)",
+      "soloClean": false
+    },
+    {
+      "index": 64,
+      "pack": "gerak-akting",
+      "sourceBlend": "characters/popo/gerak-akting/Popo_Akting.blend",
+      "action": "AN_Popo_prone_follow_ball",
+      "title": "Mata mengikuti bola saat badan rebah",
+      "clips": [
+        10
+      ],
+      "length": 56,
+      "start": 3833,
+      "end": 3888,
+      "qaLocalFrame": 32,
+      "qaFrame": 3864,
+      "requiresProp": "Bola + karpet",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 65,
+      "pack": "gerak-akting",
+      "sourceBlend": "characters/popo/gerak-akting/Popo_Akting.blend",
+      "action": "AN_Popo_hold_doubt_gaze",
+      "title": "Menahan tatapan ketika ragu",
+      "clips": [
+        11
+      ],
+      "length": 60,
+      "start": 3889,
+      "end": 3948,
+      "qaLocalFrame": 39,
+      "qaFrame": 3927,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 66,
+      "pack": "gerak-akting",
+      "sourceBlend": "characters/popo/gerak-akting/Popo_Akting.blend",
+      "action": "AN_Popo_explain_to_hip",
+      "title": "Menjelaskan lalu bertolak pinggang",
+      "clips": [
+        22
+      ],
+      "length": 80,
+      "start": 3949,
+      "end": 4028,
+      "qaLocalFrame": 42,
+      "qaFrame": 3990,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 67,
+      "pack": "gerak-akting",
+      "sourceBlend": "characters/popo/gerak-akting/Popo_Akting.blend",
+      "action": "AN_Popo_balustrade_turn",
+      "title": "Menoleh di balik pagar tangga",
+      "clips": [
+        30
+      ],
+      "length": 72,
+      "start": 4029,
+      "end": 4100,
+      "qaLocalFrame": 32,
+      "qaFrame": 4060,
+      "requiresProp": "Pagar tangga (balustrade)",
+      "requiresPartner": null,
+      "soloClean": false
+    },
+    {
+      "index": 68,
+      "pack": "gerak-akting",
+      "sourceBlend": "characters/popo/gerak-akting/Popo_Akting.blend",
+      "action": "AN_Popo_focus_art_and_person",
+      "title": "Berganti fokus antara gambar dan orang",
+      "clips": [
+        33
+      ],
+      "length": 72,
+      "start": 4101,
+      "end": 4172,
+      "qaLocalFrame": 36,
+      "qaFrame": 4136,
+      "requiresProp": "Meja gambar (drawing_sheet)",
+      "requiresPartner": "Partner lawan bicara di meja gambar (Bobol 0,94)",
+      "soloClean": false
+    },
+    {
+      "index": 69,
+      "pack": "gerak-akting",
+      "sourceBlend": "characters/popo/gerak-akting/Popo_Akting.blend",
+      "action": "AN_Popo_plead_hands_cheek",
+      "title": "Memohon sambil menempelkan tangan pipi",
+      "clips": [
+        41
+      ],
+      "length": 68,
+      "start": 4173,
+      "end": 4240,
+      "qaLocalFrame": 39,
+      "qaFrame": 4211,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true
+    },
+    {
+      "index": 70,
+      "pack": "gerak-akting",
+      "sourceBlend": "characters/popo/gerak-akting/Popo_Akting.blend",
+      "action": "AN_Popo_redirect_invite_lr",
+      "title": "Mengalihkan ajakan dari kiri ke kanan",
+      "clips": [
+        51
+      ],
+      "length": 76,
+      "start": 4241,
+      "end": 4316,
+      "qaLocalFrame": 48,
+      "qaFrame": 4288,
+      "requiresProp": null,
+      "requiresPartner": "Dua partner di kiri & kanan (Ido 0,78 + Bobol 0,86)",
+      "soloClean": false
+    },
+    {
+      "index": 71,
+      "pack": "gerak-akting",
+      "sourceBlend": "characters/popo/gerak-akting/Popo_Akting.blend",
+      "action": "AN_Popo_seated_answer",
+      "title": "Menjawab sambil tetap duduk",
+      "clips": [
+        65
+      ],
+      "length": 72,
+      "start": 4317,
+      "end": 4388,
+      "qaLocalFrame": 42,
+      "qaFrame": 4358,
+      "requiresProp": "Kasur (mattress)",
+      "requiresPartner": null,
+      "soloClean": false
+    }
+  ]
+}
