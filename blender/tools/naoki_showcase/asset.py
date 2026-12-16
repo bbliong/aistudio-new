@@ -68,11 +68,13 @@ class Asset:
             dict(joints=list(range(len(ids))), skeleton=0, inverseBindMatrices=self.access(inv, "MAT4"))
         ]
 
-    def access(self, values, kind, integer=False):
+    def access(self, values, kind, integer=False, target=None):
         data = np.asarray(values, dtype="<u2" if integer else "<f4")
         assert np.isfinite(data).all()
         views = self.doc["bufferViews"]
         views.append(dict(buffer=0, byteOffset=len(self.bin), byteLength=data.nbytes))
+        if target is not None:
+            views[-1]["target"] = target
         self.bin.extend(data.tobytes())
         self.bin.extend(bytes(-len(self.bin) % 4))
         a = dict(
@@ -88,12 +90,17 @@ class Asset:
         joints, weights = [], []
         for p in points:
             v = binding(p) if callable(binding) else {binding: 1}
-            joints.append(([self.names.index(k) for k in v] + [0] * 4)[:4])
+            joints.append(([self.names.index(k) if w else 0 for k, w in v.items()] + [0] * 4)[:4])
             weights.append((list(v.values()) + [0] * 4)[:4])
+
+        # glTF ARRAY_BUFFER and ELEMENT_ARRAY_BUFFER usages apply to geometry only.
+        def attribute(values, kind, integer=False):
+            return self.access(values, kind, integer, target=34962)
+
         attrs = dict(
-            POSITION=self.access(xyz, "VEC3"),
-            JOINTS_0=self.access(joints, "VEC4", True),
-            WEIGHTS_0=self.access(weights, "VEC4"),
+            POSITION=attribute(xyz, "VEC3"),
+            JOINTS_0=attribute(joints, "VEC4", True),
+            WEIGHTS_0=attribute(weights, "VEC4"),
         )
         mats = self.doc["materials"]
         if not any(m["name"] == color for m in mats):
@@ -108,14 +115,14 @@ class Asset:
             )
         prim = dict(
             attributes=attrs,
-            indices=self.access(np.ravel(faces), "SCALAR", True),
+            indices=self.access(np.ravel(faces), "SCALAR", True, target=34963),
             material=next(i for i, m in enumerate(mats) if m["name"] == color),
         )
         mesh = dict(name=name, primitives=[prim])
         if shapes:
             mesh["extras"] = dict(targetNames=list(shapes))
             prim["targets"] = [
-                dict(POSITION=self.access(np.array(ps) * UNIT - xyz, "VEC3")) for ps in shapes.values()
+                dict(POSITION=attribute(np.array(ps) * UNIT - xyz, "VEC3")) for ps in shapes.values()
             ]
         self.doc["scenes"][0]["nodes"].append(len(self.doc["nodes"]))
         self.doc["nodes"].append(dict(name=name, mesh=len(self.doc["meshes"]), skin=0))
