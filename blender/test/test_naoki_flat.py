@@ -155,6 +155,8 @@ class NaokiFlat(unittest.TestCase):
             "Naoki • tudung", "Blush.L", "Blush.R", "Air mata.L", "Air mata.R",
             "Air mata tepi.L", "Air mata tepi.R", "Resleting", "Resleting tarikan",
             "Perekat popok biru.L", "Perekat popok biru.R",
+            "Petir rambut.L", "Petir rambut.R", "Petir rambut tepi.L", "Petir rambut tepi.R",
+            "Lesung pipit.L", "Lesung pipit.R",
         ):
             self.assertIn(need, extra)
         # semua mesh baru terikat ke skin yang sama sehingga ikut 76 klip
@@ -169,6 +171,8 @@ class NaokiFlat(unittest.TestCase):
         from tools.naoki_showcase.flatten_v2 import srgb_to_linear
         expected = {
             "Blush": (255, 168, 158),  # r9 lebih tipis
+            "Petir rambut": (255, 213, 79),  # r11 petir kuning
+            "Lesung pipit": (165, 102, 63),  # r11 cokelat lembut
             "Naoki • tudung": (255, 213, 79),
             "Air mata": (179, 229, 252), "Popok • perekat": (100, 181, 246),
         }
@@ -189,7 +193,7 @@ class NaokiFlat(unittest.TestCase):
             self.assertTrue((joints < len(slots)).all())
             self.assertTrue((weights >= 0).all())
             np.testing.assert_allclose(weights.sum(axis=1), 1, atol=1e-6)
-            if mesh["name"].startswith(("Air mata", "Blush", "Garis ")):
+            if mesh["name"].startswith(("Air mata", "Blush", "Garis ", "Petir rambut", "Lesung pipit")):
                 self.assertEqual({self.doc["nodes"][slots[j]]["name"] for j in joints[weights > 0]}, {"Head"})
             if "tudung" in mesh["name"]:
                 self.assertEqual({self.doc["nodes"][slots[j]]["name"] for j in joints[weights > 0]}, {"Chest"})
@@ -360,6 +364,42 @@ class NaokiFlat(unittest.TestCase):
             self.assertEqual(mat["emissiveTexture"]["texCoord"], 1)
             uv = accessor_data(self.doc, prim["attributes"]["TEXCOORD_1"], self.data)
             self.assertEqual({round(float(v), 2) for v in uv[:, 0]}, {.17, .5, .83})
+
+    def test_r11_mullet_petir_lesung(self):
+        from tools.naoki_showcase.naoki_cel import face_delta
+        from tools.naoki_showcase.naoki_extras import bolt_zy, load_geometry
+        geo = load_geometry(NAOKI / "naoki_2d.glb")
+        pos = np.array(geo["Naoki \u2022 rambut"][0]["pos"]).reshape(-1, 3)
+        new = pos + face_delta("Naoki \u2022 rambut", pos)
+        # belakang mullet lebih panjang dari r10 (ymin lama 1.064)
+        back = pos[:, 2] < -0.3
+        self.assertLess(float(new[back, 1].min()), 0.98)
+        # sisi lebih tipis: lebar sisi depan-samping menyusut
+        side = (np.abs(pos[:, 0]) > 0.38) & (pos[:, 1] < 1.75) & (pos[:, 2] > -0.2)
+        self.assertLess(float(np.abs(new[side, 0]).max()), float(np.abs(pos[side, 0]).max()))
+        # poni depan tidak ikut berubah bentuk mullet
+        fringe = (pos[:, 2] > 0.25) & (np.abs(pos[:, 0]) < 0.2)
+        np.testing.assert_allclose(new[fringe], pos[fringe], atol=1e-9)
+        mesh = next(m for m in self.doc["meshes"] if m["name"] == "Naoki \u2022 rambut")
+        self.assertEqual(mesh["extras"]["targetNames"][-1], "Rambut mullet")
+        # petir dua sisi di atas kuping, lesung pipit di sudut mulut
+        for name, sx in (("Petir rambut.L", 1), ("Petir rambut.R", -1)):
+            m = next(m for m in self.doc["meshes"] if m["name"] == name)
+            p = accessor_data(self.doc, m["primitives"][0]["attributes"]["POSITION"], self.data)
+            self.assertTrue((p[:, 0] * sx > 0.3).all(), name)
+            self.assertGreater(float(p[:, 1].min()), 1.42, name)  # di atas kuping
+            self.assertGreater(float(np.ptp(p[:, 1])), 0.25, name)  # petir memanjang
+        for name, sx in (("Lesung pipit.L", 1), ("Lesung pipit.R", -1)):
+            m = next(m for m in self.doc["meshes"] if m["name"] == name)
+            p = accessor_data(self.doc, m["primitives"][0]["attributes"]["POSITION"], self.data)
+            self.assertTrue((p[:, 0] * sx > 0.09).all(), name)
+            self.assertLess(float(np.abs(p[:, 0]).max()), 0.17, name)  # dalam blush
+            self.assertGreater(float(p[:, 1].min()), 1.12, name)
+            self.assertLess(float(p[:, 1].max()), 1.23, name)
+        for sx in (1, -1):
+            zy, tris = bolt_zy(sx)
+            self.assertGreater(len(tris), 100)
+            self.assertLess(tris.max(), len(zy))
 
     def test_morph_mulut(self):
         mouth = next(m for m in self.doc["meshes"] if m["name"].startswith("Mulut"))

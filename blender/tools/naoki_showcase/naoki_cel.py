@@ -1,4 +1,4 @@
-"""Naoki r10. Morph koreksi di atas Draco v2, lalu lukis warna cel dalam pose bind."""
+"""Naoki r11. Morph koreksi di atas Draco v2, lalu lukis warna cel dalam pose bind."""
 
 import numpy as np
 
@@ -50,6 +50,19 @@ def face_delta(name, points):
         lift = side**2 * (3 - 2 * side) * low * front
         delta[:, 1] = .23 * lift
         delta[:, 0] = .07 * np.sign(x) * lift
+        # r11 mullet: sisi kanan-kiri lebih tipis/pendek rapi (ditarik masuk
+        # ke kepala + tepi bawah sisi diangkat di atas kuping), belakang
+        # lebih panjang menjuntai. Poni/atas dan wajah tidak diubah.
+        thin = np.clip((np.abs(x) - .30) / .14, 0, 1)
+        thin = thin**2 * (3 - 2 * thin)
+        thin *= np.clip((1.80 - y) / .45, 0, 1) * np.clip((z + .32) / .30, 0, 1)
+        delta[:, 0] -= .060 * np.sign(x) * thin
+        delta[:, 1] += .11 * thin * np.clip((1.58 - y) / .38, 0, 1)
+        back = np.clip((-.16 - z) / .22, 0, 1) * np.clip((1.52 - y) / .42, 0, 1)
+        # Tengah belakang paling panjang, ujung bergelombang khas mullet.
+        taper = (1 - .38 * np.clip(np.abs(x) / .42, 0, 1)) * (.88 + .12 * np.cos(x * 34))
+        delta[:, 1] -= .22 * back * taper
+        delta[:, 2] -= .035 * back
     else:
         side = 1 if name.endswith(".L") else -1
         dx = x - side * .183
@@ -70,7 +83,7 @@ def shape_face(doc, app, geo):
             continue
         mesh.setdefault("extras", {}).setdefault("targetNames", []).append(
             "Dagu bulat" if name == HEAD else
-            "Rambut sisi terbuka" if name == "Naoki \u2022 rambut" else "Mata oval naik")
+            "Rambut mullet" if name == "Naoki \u2022 rambut" else "Mata oval naik")
         mesh.setdefault("weights", []).append(1)
         for prim, src in zip(mesh["primitives"], geo[name]):
             pos = np.array(src["pos"]).reshape(-1, 3)

@@ -176,7 +176,7 @@ test("Naoki R4 preserves v2 Draco and bind data with every catalog action plus D
   assert.deepEqual(flat.gltf.meshes.slice(0, liveNames.length).map((m) => m.name), liveNames);
   // Revisi r3: hanya mesh tambahan (tudung, blush, air mata, resleting, perekat) di belakang mesh v2.
   const extraNames = flat.gltf.meshes.slice(liveNames.length).map((m) => m.name);
-  for (const need of ["Naoki • tudung", "Blush.L", "Blush.R", "Air mata.L", "Air mata.R", "Resleting", "Perekat popok biru.L", "Perekat popok biru.R"]) {
+  for (const need of ["Naoki • tudung", "Blush.L", "Blush.R", "Air mata.L", "Air mata.R", "Resleting", "Perekat popok biru.L", "Perekat popok biru.R", "Petir rambut.L", "Petir rambut.R", "Lesung pipit.L", "Lesung pipit.R"]) {
     assert.ok(extraNames.includes(need), `mesh r3 hilang: ${need}`);
   }
   assert.equal(flat.gltf.skins[0].joints.length, 31);
