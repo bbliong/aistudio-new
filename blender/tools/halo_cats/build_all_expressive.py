@@ -273,9 +273,11 @@ def prepare_eyes_preserve_uv0():
                 else:
                     emis.inputs["Color"].default_value = orig_col
 
-            # If Emission.Color comes from a Color Ramp (VALTORGB) driven by TEX_IMAGE (like Cupi's heterochromia),
-            # bake the Color Ramp directly into an sRGB image so glTF preserves the distinct left/right eye colors!
+            # Cupi's master also mixes a legacy lid over the open eye. Follow
+            # Color1 to the base ramp, leaving non-ramp materials untouched.
             color_links = emis.inputs["Color"].links
+            if color_links and color_links[0].from_node.type == "MIX_RGB":
+                color_links = color_links[0].from_node.inputs["Color1"].links
             if color_links and color_links[0].from_node.type == "VALTORGB":
                 ramp_node = color_links[0].from_node
                 fac_links = ramp_node.inputs["Fac"].links

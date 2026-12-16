@@ -175,6 +175,16 @@ def export_one_cat_showcase(cat_id: str):
     if "Head" in arm.pose.bones:
         arm.pose.bones["Head"]["Mulut Manual"] = 1.0
 
+    # Showcase uses black pupils and neutral white on Cupi's left. Keep the
+    # right eye's original blue and the master .blend's warm palette on disk.
+    if cat_id == "cupi":
+        for side in ("L", "R"):
+            mat = bpy.data.objects[f"SM_Mata.{side}"].data.materials[0]
+            ramp = next(n.color_ramp for n in mat.node_tree.nodes if n.type == "VALTORGB")
+            ramp.elements[0].color = (0, 0, 0, 1)
+            if side == "L":
+                ramp.elements[-1].color = (1, 1, 1, 1)
+
     # Preserve Popo UV0, write UVMap_Senyum (uv1), bypass BingoLid_*, bake Cupi heterochromia & COMBXYZ swatches
     expr_mod.prepare_eyes_preserve_uv0()
     expr_mod.bake_combxyz_swatch_materials()

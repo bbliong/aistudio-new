@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { inflateSync } from "node:zlib";
 
 import {
   SHOWCASE_CHARACTERS,
@@ -46,6 +47,39 @@ test("all 12 showcase characters reference existing meta JSON, GLB, outline text
       assert.ok(names.some((n) => /kepala/i.test(n)), `${c.id}_showcase.glb missing Kepala mesh`);
       assert.ok(names.some((n) => /mata/i.test(n)), `${c.id}_showcase.glb missing Mata mesh`);
     }
+  }
+});
+
+test("Cupi showcase binds blue to Mata.R (screen left) and white to Mata.L", () => {
+  const cupi = SHOWCASE_CHARACTERS.find((c) => c.id === "cupi");
+  const meta = JSON.parse(fs.readFileSync(resolveMount(cupi.metaUrl), "utf8"));
+  const glb = fs.readFileSync(resolveMount(meta.glb));
+  const jsonEnd = 20 + glb.readUInt32LE(12);
+  const gltf = JSON.parse(glb.subarray(20, jsonEnd).toString("utf8"));
+  const bin = glb.subarray(jsonEnd + 8);
+
+  for (const [side, rgb] of [["R", [193, 222, 234]], ["L", [255, 255, 255]]]) {
+    const eye = gltf.meshes.find((mesh) => mesh.name === `Mata.${side}`);
+    const material = gltf.materials[eye.primitives[0].material];
+    const texture = gltf.textures[material.emissiveTexture.index];
+    const image = gltf.images[texture.source];
+    assert.equal(image.mimeType, "image/png");
+    const { byteOffset = 0, byteLength } = gltf.bufferViews[image.bufferView];
+    const png = bin.subarray(byteOffset, byteOffset + byteLength);
+    // The atlas corner is open-eye color. For the first pixel every PNG
+    // filter has zero predictors, so its RGB follows the row filter byte.
+    assert.equal(png[24], 8);
+    assert.ok([2, 6].includes(png[25]), "expected RGB or RGBA");
+    const chunks = [];
+    for (let offset = 8; offset < png.length; ) {
+      const length = png.readUInt32BE(offset);
+      if (png.toString("ascii", offset + 4, offset + 8) === "IDAT") {
+        chunks.push(png.subarray(offset + 8, offset + 8 + length));
+      }
+      offset += length + 12;
+    }
+    const pixels = inflateSync(Buffer.concat(chunks));
+    assert.deepEqual([...pixels.subarray(1, 4)], rgb, eye.name);
   }
 });
 
