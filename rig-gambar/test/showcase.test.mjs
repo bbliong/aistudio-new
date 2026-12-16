@@ -262,7 +262,7 @@ test("Naoki R4 keeps jaw and oval eye corrections active without changing the li
 test("Naoki flat renders with quantized pastel textures, dark Halo ink and 20 mouth morphs", () => {
   const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
   const { gltf } = readGltfRaw(meta.glb);
-  assert.deepEqual(meta.outlineColor, [0.24, 0.11, 0.07], "tinta cokelat tua r3");
+  assert.deepEqual(meta.outlineColor, [0.20, 0.09, 0.05], "tinta garis muka/kuping r10 lebih tegas");
   assert.equal(meta.npr.outlineGain, 1.45);
   assert.ok(meta.npr.browSadGain > 1);
   assert.equal(meta.npr.steppedFps, 0, "default 12fps mati");

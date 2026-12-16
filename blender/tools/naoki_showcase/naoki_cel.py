@@ -1,4 +1,4 @@
-"""Naoki r9. Morph koreksi di atas Draco v2, lalu lukis warna cel dalam pose bind."""
+"""Naoki r10. Morph koreksi di atas Draco v2, lalu lukis warna cel dalam pose bind."""
 
 import numpy as np
 
@@ -97,6 +97,13 @@ def cel_colors(part, group, points):
         ear = (z < -.078) & (u > .389) & (y < 1.3)
         rgb[(y < jaw) | ear] = PEACH
         rgb[(y > fringe) & (z > .075)] = SKIN_SHADE
+        # r10: garis dalam kuping tegas cokelat tua ala gambar 2D referensi.
+        # Elips di bidang (y,z) pada permukaan samping kuping; isi dalamnya
+        # peach lebih dalam agar kuping terbaca berlapis, bukan bidang polos.
+        ear_r = np.sqrt(((y - 1.335) / .082) ** 2 + ((z + .052) / .072) ** 2)
+        ear_zone = (u > .402) & (z < .03) & (y > 1.20) & (y < 1.48)
+        rgb[ear_zone & (ear_r < .78)] = (238, 183, 143)
+        rgb[ear_zone & (np.abs(ear_r - .88) < .17)] = (74, 47, 36)
     elif part == HANDS:
         rgb[:] = SKIN
         rgb[(y > .55 + .28 * (u - .47)) | (z < -.114)] = PEACH

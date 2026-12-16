@@ -90,7 +90,7 @@ class NaokiFlat(unittest.TestCase):
         cls.manifest = json.loads((SHARED / "animations/halo_clips_manifest.json").read_text())
 
     def test_meta_flat_2d(self):
-        self.assertEqual(self.meta["outlineColor"], [0.24, 0.11, 0.07])
+        self.assertEqual(self.meta["outlineColor"], [0.20, 0.09, 0.05])  # r10 tinta lebih tegas
         self.assertGreater(self.meta["npr"]["outlineGain"], 1.0)
         self.assertGreater(self.meta["npr"]["browSadGain"], 1.0)
         self.assertEqual(self.meta["npr"]["steppedFps"], 0)
@@ -253,7 +253,9 @@ class NaokiFlat(unittest.TestCase):
         self.assertGreater(mata[PUPIL], 40_000, "pupil hitam besar")
 
         # Blush mengikuti permukaan pipi melalui decal r3.
-        self.assertEqual(set(color_set("Naoki_Kepala_Baked_Flat")), {SKIN, PEACH, (247, 209, 176)})
+        # r10: + isi kuping peach dalam + garis dalam kuping cokelat tua
+        self.assertEqual(set(color_set("Naoki_Kepala_Baked_Flat")),
+                         {SKIN, PEACH, (247, 209, 176), (238, 183, 143), (74, 47, 36)})
         for name in ("Naoki_Tangan_Baked_Flat", "Kulit \u2022 aprikot_Flat"):
             self.assertEqual(set(color_set(name)), {SKIN, PEACH})
         self.assertEqual(set(color_set("Popok • katun_Flat")), {(255, 255, 255), (201, 223, 235)})

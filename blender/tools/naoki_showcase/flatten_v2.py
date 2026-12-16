@@ -353,6 +353,23 @@ def shade_hair(doc, app, geo):
         prim["attributes"]["TEXCOORD_1"] = app.floats(uv, "VEC2", 34962)
         prim["material"] = mat
 
+def center_pupils(doc, app, geo):
+    """r10: bola mata terasa ke pinggir -> pupil digeser ke tengah oval.
+
+    Tekstur mata dipakai bersama dua sisi dan UV-nya bercermin, jadi geser
+    dilakukan per mata pada TEXCOORD_0 primitif sklera: pola pupil bergerak
+    ke dalam (menuju hidung) dan sedikit ke atas seperti referensi. Kilau
+    ikut karena satu tekstur. Gaze shader tetap bekerja di atasnya.
+    """
+    for name, du in (("Mata.L", .034), ("Mata.R", -.034)):
+        mesh = next(m for m in doc["meshes"] if m["name"] == name)
+        prim, src = mesh["primitives"][0], geo[name][0]
+        uv = np.asarray(src["uv"], dtype=np.float64).reshape(-1, 2).copy()
+        uv[:, 0] = np.clip(uv[:, 0] + du, .001, .999)
+        uv[:, 1] = np.clip(uv[:, 1] - .022, .001, .999)
+        prim["attributes"]["TEXCOORD_0"] = app.floats(uv, "VEC2", 34962)
+
+
 def update_solid_materials(doc):
     """Pindahkan material polos ke palet user (emissiveFactor linear)."""
     updated = []
@@ -595,7 +612,7 @@ def write_meta():
     meta = {
         "id": "naoki_2d_flat",
         "characterId": "naoki",
-        "title": "Naoki · R9 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
+        "title": "Naoki · R10 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
         "rigType": "halo_cat",
         "defaultScene": "intro_clip",
         "defaultClip": DANCE,
@@ -605,7 +622,7 @@ def write_meta():
             "L": [round(c / 255.0, 4) for c in SKIN],
             "R": [round(c / 255.0, 4) for c in SKIN],
         },
-        "outlineColor": [0.24, 0.11, 0.07],  # cokelat tua tegas (r3)
+        "outlineColor": [0.20, 0.09, 0.05],  # r10: tinta garis muka/kuping lebih tegas
         "glb": "/shared/characters/naoki/naoki_2d_flat.glb",
         "outlineTexture": None,
         "scale": 0.68,
@@ -649,6 +666,7 @@ def main():
 
     shade_lower_body(doc, Appender(doc, data), geo)
     shade_hair(doc, Appender(doc, data), geo)
+    center_pupils(doc, Appender(doc, data), geo)
 
     print("1c) Naikkan mulut mendekati hidung (r8) ...")
     raise_mouth_bind(doc, data, geo)
@@ -695,7 +713,10 @@ def main():
         if m_src["name"].startswith("Mulut"):
             continue  # r7/r8: bind mulut digeser, primitif dilepas dari Draco
         for p_check, p_src in zip(m_check["primitives"], m_src["primitives"]):
-            assert p_src["attributes"].items() <= p_check["attributes"].items()
+            # r10: TEXCOORD_0 sklera digeser agar pupil pas di tengah oval
+            src_attrs = {k: v for k, v in p_src["attributes"].items()
+                         if not (m_src["name"].startswith("Mata.") and k == "TEXCOORD_0")}
+            assert src_attrs.items() <= p_check["attributes"].items()
     print("   Draco & bind v2 asli dipertahankan (kecuali bind mulut r7/r8): OK")
 
     print("Selesai. Ukuran:", OUT_GLB.stat().st_size, "byte")

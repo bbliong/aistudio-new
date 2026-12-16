@@ -309,8 +309,12 @@ const COMPOSITE_FRAG = /* glsl */ `
     if (uOutlinePx > 0.05) {
       vec2 texel = 1.0 / uResolution;
       float minOuterDist = 999.0;
+      float outerLimit = uOutlinePx;
       vec3 outerCol = vec3(0.54, 0.25, 0.09);
       int outerHits = 0;
+      // r10 Naoki: garis muka + kuping (id kepala 0.30) lebih tebal/tegas
+      // ala gambar 2D referensi, tanpa menebalkan outline badan.
+      float headPx = (uHaloInnerLines == 2) ? uOutlinePx * 1.9 : uOutlinePx;
 
       float bestInnerEdge = 0.0;
       vec3 innerCol = vec3(0.54, 0.25, 0.09);
@@ -324,17 +328,21 @@ const COMPOSITE_FRAG = /* glsl */ `
 
         for (int rStep = 1; rStep <= 3; rStep++) {
           float frac = float(rStep) / 3.0;
-          float rad = uOutlinePx * frac;
+          float rad = headPx * frac;
           vec2 suv = vUv + dir * rad * texel;
           vec4 nMask = texture2D(tMask, suv);
 
           if (nMask.a > 0.05) {
             // Case 1: Outer character silhouette (ignore Eye/Eyes 0.10 so outer silhouette stays Body/Face)
             if (centerMask.a < 0.05 && beauty.a < 0.96 && nMask.a > 0.15) {
-              outerHits++;
-              if (rad < minOuterDist) {
-                minOuterDist = rad;
-                outerCol = nMask.rgb;
+              float lim = (abs(nMask.a - 0.30) < 0.04) ? headPx : uOutlinePx;
+              if (rad <= lim + 0.55) {
+                outerHits++;
+                if (rad < minOuterDist) {
+                  minOuterDist = rad;
+                  outerLimit = lim;
+                  outerCol = nMask.rgb;
+                }
               }
             } else if (centerMask.a > 0.05) {
               // Case 2: Inner part overlap (e.g. Arm over Body, Chin over Torso, Poni over Head, Jacket over Diaper, or EyeLids over Eye!)
@@ -345,9 +353,11 @@ const COMPOSITE_FRAG = /* glsl */ `
               if (idDiff > 0.08 || isSelfJacketEdge) {
                 if (uHaloInnerLines == 2) {
                   // Naoki uses one solid ink at garment boundaries, no tint or cel shadow.
-                  if (depthGap >= 0.0 && rad < uOutlinePx + 0.01 && !(isCenterHand(centerMask.a) && isCenterHand(nMask.a))) {
+                  float lim = (abs(centerMask.a - 0.30) < 0.04 || abs(nMask.a - 0.30) < 0.04)
+                    ? headPx : uOutlinePx;
+                  if (depthGap >= 0.0 && rad < lim + 0.01 && !(isCenterHand(centerMask.a) && isCenterHand(nMask.a))) {
                     innerHits++;
-                    bestInnerEdge = max(bestInnerEdge, smoothstep(0.0, 0.65, uOutlinePx + 0.3 - rad));
+                    bestInnerEdge = max(bestInnerEdge, smoothstep(0.0, 0.65, lim + 0.3 - rad));
                     innerCol = nMask.rgb;
                   }
                   continue;
@@ -406,7 +416,7 @@ const COMPOSITE_FRAG = /* glsl */ `
       }
 
       if (outerHits >= 2 && minOuterDist < 900.0) {
-        float aa = smoothstep(uOutlinePx + 0.55, max(0.0, uOutlinePx - 0.55), minOuterDist);
+        float aa = smoothstep(outerLimit + 0.55, max(0.0, outerLimit - 0.55), minOuterDist);
         col = mix(col, outerCol, clamp(aa, 0.0, 1.0));
       } else if (innerHits >= 3 && bestInnerEdge > 0.02) {
         col = mix(col, innerCol, clamp(bestInnerEdge, 0.0, 1.0));

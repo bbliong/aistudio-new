@@ -65,14 +65,14 @@
 <body>
   <header>
     <b>🐾 Naoki v2 Flat 2D — Review Visual (bukan katalog live)</b>
-    <span class="pill">R9 · kuping naik · blush tipis naik · tanpa alis ganda · kulit #F9D7B8</span>
+    <span class="pill">R10 · garis muka+kuping tegas 2D · pupil di tengah · kulit #F9D7B8</span>
     <span class="note">Patokan: references/naoki/naoki-turnaround-user.png. Katalog live tetap Naoki lama sampai disetujui.</span>
   </header>
   <main>
     <div class="controls" id="controls">
       <label>Meta</label>
       <select id="selMeta">
-        <option value="/shared/characters/naoki/naoki_2d_flat_meta.json">R9 — v2 Flat 2D</option>
+        <option value="/shared/characters/naoki/naoki_2d_flat_meta.json">R10 — v2 Flat 2D</option>
         <option value="/shared/characters/naoki/naoki_2d_meta.json">SEBELUM — v2 live sekarang</option>
       </select>
       <label>Klip</label>
@@ -346,7 +346,7 @@
       const before = await captureColumn(baseline, postMode ? "R3" : "V2");
       reportStatus("menangkap kolom SESUDAH …");
       stopExtreme();
-      const after = await captureColumn(FLAT, "R9");
+      const after = await captureColumn(FLAT, "R10");
       reportStatus("menyusun contact sheet …");
       const url = await composeSheetAsync([before, after], refImg);
       $("sheetImg").src = url;
@@ -391,7 +391,7 @@
       }
       const col = (i) => margin + (size + gap) * i;
       label("Naoki", margin, 74, 54);
-      label("R9   /   TINJAUAN VISUAL", margin + 201, 72, 23, blue);
+      label("R10   /   TINJAUAN VISUAL", margin + 201, 72, 23, blue);
       ["#2d2322", "#64b5f6", "#ffd54f", "#fce4d6", "#ff8a80", "#ffffff"].forEach((color, i) => {
         ctx.beginPath();
         ctx.arc(c.width - margin - 18 - (5 - i) * 47, 57, 17, 0, 2 * Math.PI);
@@ -400,7 +400,7 @@
         ctx.strokeStyle = "#39251c26";
         ctx.stroke();
       });
-      ["TURNAROUND PENGGUNA", postMode ? "R3  ·  PILIHAN AWAL" : "V2  ·  LIVE", "R9  ·  PRATINJAU"].forEach((s, i) =>
+      ["TURNAROUND PENGGUNA", postMode ? "R3  ·  PILIHAN AWAL" : "V2  ·  LIVE", "R10  ·  PRATINJAU"].forEach((s, i) =>
         label(s, col(i) + size / 2, 139, 21, i === 2 ? blue : ink, "center"));
       const refScale = refImg.naturalWidth / 2720;
       const angles = [[0, 580, "Depan"], [1, 1360, "Profil"], [2, 2136, "Belakang"]];
@@ -427,8 +427,8 @@
         label(title, col(1) + 18, y + 34, 19, "#183f60");
       });
       const notesY = yFace + size + gap;
-      label("Revisi R9", margin + 24, notesY + 76, 33, blue);
-      ["Kuping naik sejajar mata", "Blush tipis dan naik", "Terpejam tanpa alis ganda", "Mata bakpao ala referensi", "Dagu kecil, mulut naik", "Rambut cel 3 tingkat"].forEach((s, i) =>
+      label("Revisi R10", margin + 24, notesY + 76, 33, blue);
+      ["Garis muka tegas kayak 2D", "Garis kuping + dalam kuping", "Pupil pas di tengah mata", "Mata bakpao ala referensi", "Dagu kecil, mulut naik", "Rambut cel 3 tingkat"].forEach((s, i) =>
         label(s, margin + 24, notesY + 139 + 43 * i, 22, ink));
       label("Ekspresi", margin + 24, notesY + 550, 33, blue);
       ["Turnaround hanya memuat", "wajah netral. Tawa dan tangis", "diambil pada puncak klip EX."].forEach((s, i) =>
