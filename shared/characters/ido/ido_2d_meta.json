@@ -17,7 +17,7 @@
     ]
   },
   "glb": "/shared/characters/ido/ido_2d.glb",
-  "outlineTexture": "/blender/characters/ido/halo-mata-hitam/Body_Outline.png",
+  "outlineTexture": "/blender/characters/ido/Body_Outline.png",
   "fps": 24,
   "frameCount": 192,
   "duration": 8.0,

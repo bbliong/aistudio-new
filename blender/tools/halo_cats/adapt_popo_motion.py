@@ -37,7 +37,9 @@ import profiles
 import upgrade_halo_eyelids as eyelids
 
 POPO_DIR = ROOT / "characters" / "popo"
-POPO_EXPR_BLEND = POPO_DIR / "bluey-motion" / "Popo_Bluey_Expressive.blend"
+PACKS_DIR = ROOT / "packs"
+SCENES_DIR = ROOT / "scenes"
+POPO_EXPR_BLEND = POPO_DIR / "Popo.blend"
 
 COMPATIBLE_CATS = [
     "bambang",
@@ -54,13 +56,13 @@ COMPATIBLE_CATS = [
 
 # Source packs in canonical order (total = 71 Actions covering 71/71 catalog exercises + 5 feline actions)
 POPO_PACKS = [
-    ("studi-gerak", POPO_DIR / "studi-gerak" / "Popo_Studi.blend", POPO_DIR / "studi-gerak" / "studi.json"),
-    ("gerak-fisik", POPO_DIR / "gerak-fisik" / "Popo_Fisik.blend", POPO_DIR / "gerak-fisik" / "gerak.json"),
-    ("gerak-kucing", POPO_DIR / "gerak-kucing" / "Popo_Kucing.blend", POPO_DIR / "gerak-kucing" / "gerak.json"),
-    ("gerak-lari", POPO_DIR / "gerak-lari" / "Popo_Lari.blend", POPO_DIR / "gerak-lari" / "gerak.json"),
-    ("gerak-benda", POPO_DIR / "gerak-benda" / "Popo_Benda.blend", POPO_DIR / "gerak-benda" / "gerak.json"),
-    ("gerak-interaksi", POPO_DIR / "gerak-interaksi" / "Popo_Interaksi.blend", POPO_DIR / "gerak-interaksi" / "gerak.json"),
-    ("gerak-akting", POPO_DIR / "gerak-akting" / "Popo_Akting.blend", POPO_DIR / "gerak-akting" / "gerak.json"),
+    ("studi-gerak", PACKS_DIR / "studi-gerak" / "Popo_Studi.blend", PACKS_DIR / "studi-gerak" / "studi.json"),
+    ("gerak-fisik", PACKS_DIR / "gerak-fisik" / "Popo_Fisik.blend", PACKS_DIR / "gerak-fisik" / "gerak.json"),
+    ("gerak-kucing", PACKS_DIR / "gerak-kucing" / "Popo_Kucing.blend", PACKS_DIR / "gerak-kucing" / "gerak.json"),
+    ("gerak-lari", PACKS_DIR / "gerak-lari" / "Popo_Lari.blend", PACKS_DIR / "gerak-lari" / "gerak.json"),
+    ("gerak-benda", PACKS_DIR / "gerak-benda" / "Popo_Benda.blend", PACKS_DIR / "gerak-benda" / "gerak.json"),
+    ("gerak-interaksi", PACKS_DIR / "gerak-interaksi" / "Popo_Interaksi.blend", PACKS_DIR / "gerak-interaksi" / "gerak.json"),
+    ("gerak-akting", PACKS_DIR / "gerak-akting" / "Popo_Akting.blend", PACKS_DIR / "gerak-akting" / "gerak.json"),
 ]
 
 STUDI_TITLES = {
@@ -683,9 +685,9 @@ def build_cat(cat_id: str, catalog: list[dict]):
         bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
     bpy.ops.file.pack_all()
 
-    out_dir = ROOT / "characters" / cat_id / "gerak-popo"
+    out_dir = ROOT / "characters" / cat_id
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_blend = out_dir / f"{cap}_Gerak_Popo.blend"
+    out_blend = out_dir / f"{cap}.blend"
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(out_blend), compress=True)
 
@@ -709,7 +711,7 @@ def build_cat(cat_id: str, catalog: list[dict]):
         "armature": arm.name,
         "scale": scale,
         "sourceBlend": src_rel,
-        "blend": f"{cap}_Gerak_Popo.blend",
+        "blend": f"{cap}.blend",
         "fps": 24,
         "totalFrames": catalog[-1]["end"],
         "actionCount": len(catalog),
@@ -730,10 +732,10 @@ def build_cat(cat_id: str, catalog: list[dict]):
 
 
 def check_cat(cat_id: str) -> dict:
-    """Run strict numerical validation on characters/<cat_id>/gerak-popo/<Cat>_Gerak_Popo.blend."""
+    """Run strict numerical validation on characters/<cat_id>/<Cat>.blend."""
     cap = cat_id.capitalize()
-    out_dir = ROOT / "characters" / cat_id / "gerak-popo"
-    blend_path = out_dir / f"{cap}_Gerak_Popo.blend"
+    out_dir = ROOT / "characters" / cat_id
+    blend_path = out_dir / f"{cap}.blend"
     json_path = out_dir / "gerak.json"
     assert blend_path.exists(), f"Missing {blend_path}"
     assert json_path.exists(), f"Missing {json_path}"
@@ -969,8 +971,8 @@ def aim_camera(cam: bpy.types.Object, target: Vector, az_deg: float, dist: float
 def render_qa_frames(cat_id: str, out_dir: Path, use_gpu: bool):
     """Render all 16 QA tiles (14 motion poses + 2 close-up visemes) for one character."""
     cap = cat_id.capitalize()
-    char_dir = ROOT / "characters" / cat_id / "gerak-popo"
-    blend_path = char_dir / f"{cap}_Gerak_Popo.blend"
+    char_dir = ROOT / "characters" / cat_id
+    blend_path = char_dir / f"{cap}.blend"
     meta = json.loads((char_dir / "gerak.json").read_text(encoding="utf-8"))
 
     bpy.ops.wm.open_mainfile(filepath=str(blend_path))

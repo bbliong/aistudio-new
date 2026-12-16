@@ -41,7 +41,7 @@ if not _COMPOSE_ONLY:
     import physical_props as props  # noqa: E402
     from profiles import rgba  # noqa: E402
 
-OUT_DIR = ROOT / "characters" / "popo" / "scene-library"
+OUT_DIR = ROOT / "scenes" / "scene-library"
 BLEND_OUT = OUT_DIR / "Scene_Library.blend"
 SHOT_JSON = OUT_DIR / "shot.json"
 README_OUT = OUT_DIR / "README.md"
@@ -52,14 +52,15 @@ TOTAL_FRAMES = 16 * SHOT_LEN  # 960 frames = 40.0s @ 24 fps
 AXIS_Y = 0.35  # 180-degree East-West action line; ALL cameras strictly at Y < AXIS_Y (-Y side)
 
 POPO_DIR = ROOT / "characters" / "popo"
-POPO_BICARA_BLEND = POPO_DIR / "bicara" / "Popo_Bicara.blend"
+PACKS_DIR = ROOT / "packs"
+POPO_BICARA_BLEND = POPO_DIR / "Popo.blend"
 
 CAST_SPECS = {
     "popo": {
         "name": "Popo",
         "role": "Anak kecil utama — pemimpin Peta Bintang (sisi kiri sumbu)",
         "scale": 0.70,
-        "source": "characters/popo/bicara/Popo_Bicara.blend",
+        "source": "characters/popo/Popo.blend",
         "color": (255, 248, 232),
         "screenSide": "left",
     },
@@ -67,7 +68,7 @@ CAST_SPECS = {
         "name": "Cupi",
         "role": "Kakak kreatif bermata heterokromia — pemandu peta (sisi kanan meja)",
         "scale": 0.96,
-        "source": "characters/cupi/gerak-popo/Cupi_Gerak_Popo.blend",
+        "source": "characters/cupi/Cupi.blend",
         "color": (196, 232, 255),
         "screenSide": "right",
     },
@@ -75,7 +76,7 @@ CAST_SPECS = {
         "name": "Bambang",
         "role": "Ayah/dewasa tinggi — membawa bintang kayu (sisi kanan belakang)",
         "scale": 1.18,
-        "source": "characters/bambang/gerak-popo/Bambang_Gerak_Popo.blend",
+        "source": "characters/bambang/Bambang.blend",
         "color": (255, 214, 138),
         "screenSide": "right",
     },
@@ -83,20 +84,20 @@ CAST_SPECS = {
         "name": "Bobol",
         "role": "Sahabat kecil ceria — masuk dari pintu kiri membawa bola toska",
         "scale": 0.72,
-        "source": "characters/bobol/gerak-popo/Bobol_Gerak_Popo.blend",
+        "source": "characters/bobol/Bobol.blend",
         "color": (255, 186, 114),
         "screenSide": "left",
     },
 }
 
 POPO_PACK_BLENDS = [
-    POPO_DIR / "studi-gerak" / "Popo_Studi.blend",
-    POPO_DIR / "gerak-fisik" / "Popo_Fisik.blend",
-    POPO_DIR / "gerak-kucing" / "Popo_Kucing.blend",
-    POPO_DIR / "gerak-lari" / "Popo_Lari.blend",
-    POPO_DIR / "gerak-benda" / "Popo_Benda.blend",
-    POPO_DIR / "gerak-interaksi" / "Popo_Interaksi.blend",
-    POPO_DIR / "gerak-akting" / "Popo_Akting.blend",
+    PACKS_DIR / "studi-gerak" / "Popo_Studi.blend",
+    PACKS_DIR / "gerak-fisik" / "Popo_Fisik.blend",
+    PACKS_DIR / "gerak-kucing" / "Popo_Kucing.blend",
+    PACKS_DIR / "gerak-lari" / "Popo_Lari.blend",
+    PACKS_DIR / "gerak-benda" / "Popo_Benda.blend",
+    PACKS_DIR / "gerak-interaksi" / "Popo_Interaksi.blend",
+    PACKS_DIR / "gerak-akting" / "Popo_Akting.blend",
 ]
 
 VISEME_NAMES = [

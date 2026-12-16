@@ -17,7 +17,7 @@
     ]
   },
   "glb": "/shared/characters/belang/belang_2d.glb",
-  "outlineTexture": "/blender/characters/belang/halo-mata-hitam/Body_Outline.png",
+  "outlineTexture": "/blender/characters/belang/Body_Outline.png",
   "fps": 24,
   "frameCount": 192,
   "duration": 8.0,

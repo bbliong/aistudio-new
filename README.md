@@ -21,10 +21,9 @@ Repositori ini berisi **dua workflow produksi animasi 2D bergaya *Bluey*** untuk
 
 ### 1. `blender/` — Workflow Blender (3D-to-2D Rig & Animasi)
 Semua file `.blend`, tekstur atlas Blender, paket gerak 71 aksi Popo, adaptasi 10 kucing Halo, dialog, ekspresi ekstrem, scene library, dan skrip generator Python Blender:
-- `blender/characters/` — Model, rig, tekstur, dan paket produksi `.blend` untuk 11 kucing Halo (`popo`, `bambang`, `belang`, `bobol`, `cupi`, `ido`, `ireng`, `pobi`, `pobo`, `poncat`, `pontu`) dan `naoki`:
-  - `popo/Popo_Master.blend` (71 Action NLA konsolidasi + rig mulut bicara)
-  - `popo/{bluey-motion,studi-gerak,gerak-fisik,gerak-kucing,gerak-lari,gerak-benda,gerak-interaksi,gerak-akting,bicara,dialog,ekspresi-ekstrem,scene-library,sutradara,video-bingo}/`
-  - `<kucing>/{halo,halo-mata-hitam,gerak-popo}/` (struktur relatif `.blend` ↔ tekstur tetap utuh)
+- `blender/characters/` — **Tepat 1 file `.blend` master terbaru (ter-pack penuh) per karakter** untuk 11 kucing Halo (`bambang/Bambang.blend`, `belang/Belang.blend`, `bobol/Bobol.blend`, `cupi/Cupi.blend` heterokromia, `ido/Ido.blend`, `ireng/Ireng.blend`, `pobi/Pobi.blend`, `pobo/Pobo.blend`, `poncat/Poncat.blend`, `pontu/Pontu.blend`, `popo/Popo.blend` — 38 tulang, tangan 4 jari, kelopak ala Bingo, 21 viseme mulut, + 71 Action di NLA) dan `naoki/Naoki.blend` (v2 terbaru).
+- `blender/scenes/` — Proyek & demo adegan multi-karakter/web (`dialog/`, `ekspresi-ekstrem/`, `scene-library/`, `sutradara/`, `video-bingo/`, `bicara/`).
+- `blender/packs/` — 7 paket sumber properti & partner untuk 71 Action (`studi-gerak/`, `gerak-fisik/`, `gerak-kucing/`, `gerak-lari/`, `gerak-benda/`, `gerak-interaksi/`, `gerak-akting/`).
 - `blender/tools/` — Generator Python Blender (`halo_cats/`, `naoki/`, `naoki_v2/`, `studi_gerak.py`, `encode_mp4.py`, `prepare_sprites.py`, `cut_turnaround.py`).
 - `blender/docs/` — Dokumentasi produksi Blender (`HALO_KUCING.md`, `ADAPTASI-KARAKTER.md`, `HANDOFF_POPO_DIALOG.md`, `HANDOFF_POPO_MOTION_AND_3D2D.md`, `SCENE-LIBRARY.md`, `VIDEO-BINGO-RECREATE.md`, dan render pembanding `halo_cats/`).
 - `blender/test/` — 9 suite unit test Python (`test_*.py`, 37 tes).

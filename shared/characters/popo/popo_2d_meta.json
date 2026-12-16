@@ -5,7 +5,7 @@
   "defaultScene": "intro_clip",
   "eyeShader": "popo_expressive",
   "glb": "/shared/characters/popo/popo_2d.glb",
-  "outlineTexture": "/blender/characters/popo/bluey-motion/Body_Outline.png",
+  "outlineTexture": "/blender/characters/popo/Body_Outline.png",
   "fps": 24,
   "frameCount": 192,
   "duration": 8.0,

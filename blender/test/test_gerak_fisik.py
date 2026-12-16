@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FOLDER = ROOT / "characters/popo/gerak-fisik"
+FOLDER = ROOT / "packs/gerak-fisik"
 
 
 class GerakFisik(unittest.TestCase):

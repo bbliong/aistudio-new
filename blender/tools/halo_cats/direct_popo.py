@@ -13,11 +13,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import physical_props as props
 import physical_actions as moves
 from popo_plan import plan
-from adapt_popo_motion import POPO_DIR, clear_pose, setup_render
+from adapt_popo_motion import POPO_DIR, ROOT, clear_pose, setup_render
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--script", type=Path, default=POPO_DIR / "sutradara/naskah.json")
-parser.add_argument("--out", type=Path, default=POPO_DIR / "sutradara")
+parser.add_argument("--script", type=Path, default=ROOT / "scenes/sutradara/naskah.json")
+parser.add_argument("--out", type=Path, default=ROOT / "scenes/sutradara")
 parser.add_argument("--qa", action="store_true")
 args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
 out = args.out.resolve()
@@ -32,7 +32,7 @@ if not (.8 <= size <= 1.15 and -.79 <= x <= -.64 and -.61 <= y <= -.51):
 ground = Vector((x, y, .184*size))
 offset = Vector((.128, .116, .144)) * size
 high = Vector((-.87, -.53, 1.54))
-bpy.ops.wm.open_mainfile(filepath=str(POPO_DIR / "Popo_Master.blend"))
+bpy.ops.wm.open_mainfile(filepath=str(POPO_DIR / "Popo.blend"))
 scene = bpy.context.scene
 scene.timeline_markers.clear()
 rig = bpy.data.objects["ARM_Popo"]

@@ -30,7 +30,7 @@ import bpy
 sys.dont_write_bytecode = True
 THIS_DIR = Path(__file__).resolve().parent
 ROOT = THIS_DIR.parents[1]
-SHOT_JSON = ROOT / "characters" / "popo" / "video-bingo" / "shot.json"
+SHOT_JSON = ROOT / "scenes" / "video-bingo" / "shot.json"
 
 ZONES = {
     "A": "Zona_A_RuangKeluarga",

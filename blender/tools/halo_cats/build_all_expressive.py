@@ -25,7 +25,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[2]
 REPO_ROOT = ROOT.parent
 SHARED_CHARS = REPO_ROOT / "shared" / "characters"
-POPO_EXPR_BLEND = ROOT / "characters" / "popo" / "bluey-motion" / "Popo_Bluey_Expressive.blend"
+POPO_EXPR_BLEND = ROOT / "characters" / "popo" / "Popo.blend"
 OUT_EXPRESSIVE_DIR = ROOT / "out" / "expressive_cats"
 
 CAT_IDS = [
@@ -408,15 +408,9 @@ def build_template_from_popo(template_blend: Path) -> dict:
 def build_cat_expressive(cat_id: str, template_blend: Path, tpl_info: dict):
     cat_title = cat_id.capitalize()
     char_dir = ROOT / "characters" / cat_id
-    mh_dir = char_dir / "halo-mata-hitam"
-    halo_dir = char_dir / "halo"
-    if (mh_dir / f"{cat_title}_Halo.blend").exists():
-        src_dir = mh_dir
-        src_rel_dir = "halo-mata-hitam"
-    else:
-        src_dir = halo_dir
-        src_rel_dir = "halo"
-    src_blend = src_dir / f"{cat_title}_Halo.blend"
+    src_blend = char_dir / f"{cat_title}.blend"
+    src_dir = char_dir
+    src_rel_dir = ""
     if not src_blend.exists():
         print(f"[{cat_id}] SKIP: missing {src_blend}")
         return
@@ -585,7 +579,7 @@ def build_cat_expressive(cat_id: str, template_blend: Path, tpl_info: dict):
         "eyeShader": "halo_expressive",
         "eyelidColors": eyelid_colors,
         "glb": f"/shared/characters/{cat_id}/{cat_id}_2d.glb",
-        "outlineTexture": f"/blender/characters/{cat_id}/{src_rel_dir}/{outline_file}",
+        "outlineTexture": f"/blender/characters/{cat_id}/{outline_file}",
         "fps": 24,
         "frameCount": 192,
         "duration": 8.0,

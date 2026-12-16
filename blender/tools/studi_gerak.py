@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = ROOT.parent
 STUDY = REPO_ROOT / "references/bluey-reference/gerak-65"
-POPO = ROOT / "characters/popo/studi-gerak"
+POPO = ROOT / "packs/studi-gerak"
 
 
 def preview(folder=POPO):

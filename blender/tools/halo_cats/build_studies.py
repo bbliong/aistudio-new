@@ -10,7 +10,7 @@ REPO_ROOT = ROOT.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from study_actions import Pose, STUDIES
 
-OUT = ROOT / "characters/popo/studi-gerak"
+OUT = ROOT / "packs/studi-gerak"
 MODEL = OUT / "Popo_Studi.blend"
 CACHE = ROOT / "out/gerak65/render"
 SCENE = bpy.context.scene

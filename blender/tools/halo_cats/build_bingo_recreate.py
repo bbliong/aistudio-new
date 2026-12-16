@@ -36,7 +36,7 @@ if str(THIS_DIR) not in sys.path:
 import physical_props as props  # noqa: E402
 from profiles import rgba  # noqa: E402
 
-OUT_DIR = ROOT / "characters" / "popo" / "video-bingo"
+OUT_DIR = ROOT / "scenes" / "video-bingo"
 BLEND_OUT = OUT_DIR / "Bingo_Recreate.blend"
 SHOT_JSON = OUT_DIR / "shot.json"
 SRT_OUT = OUT_DIR / "subtitles.srt"
@@ -46,54 +46,55 @@ FPS = 24
 TOTAL_FRAMES = 2880  # 120.0 seconds exact
 
 POPO_DIR = ROOT / "characters" / "popo"
-POPO_BICARA_BLEND = POPO_DIR / "bicara" / "Popo_Bicara.blend"
+PACKS_DIR = ROOT / "packs"
+POPO_BICARA_BLEND = POPO_DIR / "Popo.blend"
 
 CAST_SPECS = {
     "popo": {
         "name": "Popo",
         "role": "Anak kecil pemeran utama",
         "scale": 0.70,
-        "source": "characters/popo/bicara/Popo_Bicara.blend",
+        "source": "characters/popo/Popo.blend",
         "color": (255, 248, 232),
     },
     "bambang": {
         "name": "Bambang",
         "role": "Ayah / dewasa sibuk memperbaiki tangki",
         "scale": 1.18,
-        "source": "characters/bambang/gerak-popo/Bambang_Gerak_Popo.blend",
+        "source": "characters/bambang/Bambang.blend",
         "color": (255, 214, 138),
     },
     "belang": {
         "name": "Belang",
         "role": "Ibu / dewasa hangat yang membingkai ulang rasa bosan",
         "scale": 0.98,
-        "source": "characters/belang/gerak-popo/Belang_Gerak_Popo.blend",
+        "source": "characters/belang/Belang.blend",
         "color": (255, 198, 178),
     },
     "bobol": {
         "name": "Bobol",
         "role": "Kakak / teman main yang pergi lalu kembali",
         "scale": 0.72,
-        "source": "characters/bobol/gerak-popo/Bobol_Gerak_Popo.blend",
+        "source": "characters/bobol/Bobol.blend",
         "color": (255, 186, 114),
     },
     "ido": {
         "name": "Ido",
         "role": "Adik / teman main yang ikut pergi lalu kembali",
         "scale": 0.70,
-        "source": "characters/ido/gerak-popo/Ido_Gerak_Popo.blend",
+        "source": "characters/ido/Ido.blend",
         "color": (182, 224, 245),
     },
 }
 
 POPO_PACK_BLENDS = [
-    POPO_DIR / "studi-gerak" / "Popo_Studi.blend",
-    POPO_DIR / "gerak-fisik" / "Popo_Fisik.blend",
-    POPO_DIR / "gerak-kucing" / "Popo_Kucing.blend",
-    POPO_DIR / "gerak-lari" / "Popo_Lari.blend",
-    POPO_DIR / "gerak-benda" / "Popo_Benda.blend",
-    POPO_DIR / "gerak-interaksi" / "Popo_Interaksi.blend",
-    POPO_DIR / "gerak-akting" / "Popo_Akting.blend",
+    PACKS_DIR / "studi-gerak" / "Popo_Studi.blend",
+    PACKS_DIR / "gerak-fisik" / "Popo_Fisik.blend",
+    PACKS_DIR / "gerak-kucing" / "Popo_Kucing.blend",
+    PACKS_DIR / "gerak-lari" / "Popo_Lari.blend",
+    PACKS_DIR / "gerak-benda" / "Popo_Benda.blend",
+    PACKS_DIR / "gerak-interaksi" / "Popo_Interaksi.blend",
+    PACKS_DIR / "gerak-akting" / "Popo_Akting.blend",
 ]
 
 VISEME_NAMES = [

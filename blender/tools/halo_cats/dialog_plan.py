@@ -10,14 +10,14 @@ CUES = {"dorong bola":44, "ambil bintang":10, "tangkap bola":11, "baca buku":48,
 
 
 def catalog():
-    path = ROOT / "characters/ido/gerak-popo/gerak.json"
+    path = ROOT / "characters/ido/gerak.json"
     entries = json.loads(path.read_text(encoding="utf8"))["actions"]
     starts = {}
     for item in entries:
         pack = item["pack"]
         if pack not in starts:
             file = "studi.json" if pack=="studi-gerak" else "gerak.json"
-            data = json.loads((ROOT/"characters/popo"/pack/file).read_text(encoding="utf8"))
+            data = json.loads((ROOT/"packs"/pack/file).read_text(encoding="utf8"))
             if isinstance(data, dict):
                 data = data["studies"]
             starts[pack] = {a["action"]:a for a in data}

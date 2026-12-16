@@ -9,12 +9,12 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import adapt_popo_motion as motion
 
-target = motion.POPO_DIR / "Popo_Master.blend"
+target = motion.POPO_DIR / "Popo.blend"
 catalog = motion.load_catalog()
 assert len(catalog) == len({e["action"] for e in catalog}) == 71
 
 if "--check" not in sys.argv:
-    bpy.ops.wm.open_mainfile(filepath=str(motion.POPO_DIR / "bicara/Popo_Bicara.blend"))
+    bpy.ops.wm.open_mainfile(filepath=str(target))
     sc = bpy.context.scene
     arm = bpy.data.objects["ARM_Popo"]
     motion.install_all_popo_actions(arm, catalog)

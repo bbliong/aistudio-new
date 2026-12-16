@@ -1,12 +1,12 @@
 # Popo Master dan dialog kucing Halo
 
-Jalankan dari root proyek. Baca AGENTS.md dan [handoff](../../../../blender/blender/docs/HANDOFF_POPO_DIALOG.md) sebelum memilih generator. Pertahankan hasil suntingan manual di luar folder keluaran yang akan ditulis ulang.
+Jalankan dari root proyek. Baca AGENTS.md dan [handoff](../../../../blender/docs/HANDOFF_POPO_DIALOG.md) sebelum memilih generator. Pertahankan hasil suntingan manual di luar folder keluaran yang akan ditulis ulang.
 
 ## Pilih sumber
 
-- Untuk menyunting satu karakter, buka blender/characters/popo/Popo_Master.blend. Pilih ARM_Popo dan NLA Editor → Gerak Popo. Teks Panduan Popo memetakan 71 Action ke frame dan file asal. Total 4.388 frame pada 24 fps. Jangan hapus tujuh paket asal karena generator masih membuka adegan dengan properti dan karakter lain.
-- Untuk memeriksa master tanpa menulis ulang, gunakan --check. Tanpa opsi itu generator mengganti master dari bicara/Popo_Bicara.blend dan tujuh paket. Periksa 38 tulang, 21 bentuk mulut termasuk Basis, strip dan slot, jalur kurva, tekstur terkemas dan awal, tengah QA serta akhir tiap Action.
-- Untuk Popo sendiri dengan bintang, gunakan direct_popo.py dan [format solo](../../../../blender/characters/popo/sutradara/README.md). Untuk dua pemeran gunakan direct_dialog.py dan [format dialog](../../../../blender/characters/popo/dialog/README.md). Format naskah keduanya berbeda.
+- Untuk menyunting satu karakter, buka `blender/characters/<id>/<Nama>.blend` (mis. `blender/characters/popo/Popo.blend` — tepat 1 `.blend` master terbaru per karakter). Pilih `ARM_<Nama>` dan NLA Editor → Gerak Popo. Total 4.388 frame pada 24 fps (71 Action + 21 shape key mulut). Tujuh paket sumber properti/partner tersimpan terpisah di `blender/packs/`.
+- Untuk memeriksa master tanpa menulis ulang, gunakan `--check` pada `build_popo_master.py`. Periksa 38 tulang, 21 bentuk mulut termasuk Basis, strip dan slot, jalur kurva, tekstur terkemas dan awal, tengah QA serta akhir tiap Action.
+- Untuk Popo sendiri dengan bintang, gunakan `direct_popo.py` dan [format solo](../../../../blender/scenes/sutradara/README.md). Untuk dua pemeran gunakan `direct_dialog.py` dan [format dialog](../../../../blender/scenes/dialog/README.md). Format naskah keduanya berbeda.
 
 ## Bangun salinan uji
 
@@ -14,8 +14,8 @@ Jalankan dari root proyek. Baca AGENTS.md dan [handoff](../../../../blender/blen
 $bl = 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe'
 $flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1')
 & $bl @flags -P blender/tools/halo_cats/build_popo_master.py -- --check
-& $bl @flags -P blender/tools/halo_cats/direct_popo.py -- --script blender/characters/popo/sutradara/naskah.json --out out/solo-qa --qa
-& $bl @flags -P blender/tools/halo_cats/direct_dialog.py -- --script blender/characters/popo/dialog/naskah.json --out out/dialog-qa --qa --gpu
+& $bl @flags -P blender/tools/halo_cats/direct_popo.py -- --script blender/scenes/sutradara/naskah.json --out out/solo-qa --qa
+& $bl @flags -P blender/tools/halo_cats/direct_dialog.py -- --script blender/scenes/dialog/naskah.json --out out/dialog-qa --qa --gpu
 & $bl @flags -P blender/tools/halo_cats/build_extreme_expressions.py -- --build --check --render-qa --mp4 --gpu
 ```
 

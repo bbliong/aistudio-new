@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.halo_cats.dialog_acting import CATS, EXTREME_EMOTIONS
-PKG_DIR = ROOT / "characters" / "popo" / "ekspresi-ekstrem"
+PKG_DIR = ROOT / "scenes" / "ekspresi-ekstrem"
 
 
 class EkspresiEkstremTest(unittest.TestCase):

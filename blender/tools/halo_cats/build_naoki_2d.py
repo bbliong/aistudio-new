@@ -26,8 +26,8 @@ from mathutils import Matrix, Quaternion, Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 REPO_ROOT = ROOT.parent
-POPO_EXPR_BLEND = ROOT / "characters" / "popo" / "bluey-motion" / "Popo_Bluey_Expressive.blend"
-SRC_BLEND = ROOT / "characters" / "naoki" / "v2" / "Naoki_Halo.blend"
+POPO_EXPR_BLEND = ROOT / "characters" / "popo" / "Popo.blend"
+SRC_BLEND = ROOT / "characters" / "naoki" / "Naoki.blend"
 OUT_BLEND = ROOT / "out" / "expressive_cats" / "naoki_Bluey_Expressive.blend"
 OUT_GLB = REPO_ROOT / "shared" / "characters" / "naoki" / "naoki_2d.glb"
 OUT_META = REPO_ROOT / "shared" / "characters" / "naoki" / "naoki_2d_meta.json"

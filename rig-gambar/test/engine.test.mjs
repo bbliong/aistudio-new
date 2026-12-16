@@ -72,8 +72,8 @@ function resolveAsset(relPath) {
 }
 
 test("Popo gaze leads the head, ear tips settle later and all study cues are valid", () => {
-  const timeline = readJson("blender/characters/popo/bicara/ekspresi.json");
-  const meta = readJson("blender/characters/popo/bicara/popo_bicara.json");
+  const timeline = readJson("blender/scenes/bicara/ekspresi.json");
+  const meta = readJson("blender/scenes/bicara/popo_bicara.json");
   for (const {id,start,end} of meta.studies) {
     assert.equal(timeline[id][0][0], 0);
     let last = -1;
@@ -98,7 +98,7 @@ test("Popo speech onsets and mouth shapes remain deterministic when seeking", ()
   const frames = Array.from({length:24},(_,i)=>[i<3 || i===14 ? 0 : .9,0,0]);
   const accents = speechAccents({fps:24,frames});
   assert.deepEqual(accents.map(e=>e.t),[3/24,15/24]);
-  const cues = readJson("blender/characters/popo/bicara/ekspresi.json").contoh;
+  const cues = readJson("blender/scenes/bicara/ekspresi.json").contoh;
   const sample = seconds => popoExpression({cues,seconds,accents});
   assert.ok(sample(.22).head[0] > popoExpression({cues,seconds:.22}).head[0]);
   const before = sample(.63);
@@ -133,7 +133,7 @@ test("Popo additive facial rig accepts sanitized GLB names and restores every tr
 });
 
 test("Popo speech controls match the GLB and the original study timeline", () => {
-  const meta = readJson("blender/characters/popo/bicara/popo_bicara.json");
+  const meta = readJson("blender/scenes/bicara/popo_bicara.json");
   const file = fs.readFileSync(resolveAsset(meta.glb));
   const gltf = JSON.parse(file.toString("utf8", 20, 20 + file.readUInt32LE(12)));
   const mouth = gltf.meshes.find(m => m.extras?.targetNames?.includes("Mouth MBP"));
@@ -142,7 +142,7 @@ test("Popo speech controls match the GLB and the original study timeline", () =>
   assert.equal(mouth.primitives.length, 4);
   for (const part of mouth.primitives) assert.equal(part.targets.length, meta.mouthShapes.length);
   assert.equal(meta.frameCount, meta.jawKeys.length);
-  assert.deepEqual(meta.studies, readJson("blender/characters/popo/studi-gerak/studi.json").studies);
+  assert.deepEqual(meta.studies, readJson("blender/packs/studi-gerak/studi.json").studies);
   assert.ok(meta.jawKeys.some(([, value]) => value > .5));
   for (const viseme of VISEMES) {
     assert.deepEqual(mouthWeights({viseme}), {["Mouth " + viseme]: 1});
@@ -170,7 +170,7 @@ test("Popo lip sync samples PCM at audio time, closes after speech and preserves
   const control = {mood:"Smile",audio:speechAt(track,1/24)};
   assert.ok(mouthWeights(control).Smile > 0);
   assert.ok(mouthWeights(control)["Mouth O"] > 0);
-  const wav = fs.readFileSync(resolveAsset("blender/characters/popo/bicara/contoh.wav"));
+  const wav = fs.readFileSync(resolveAsset("blender/scenes/bicara/contoh.wav"));
   const {samples, sampleRate} = decodeWavPcm(wav);
   const {frames} = analyzePcmLipSync(samples, {sampleRate, fps:24});
   assert.ok(frames.some(([o])=>o>.7) && frames.some(([o])=>o===0));

@@ -11,9 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_popo_expressive as export
 
 POPO = export.ROOT / "characters/popo"
-OUT = POPO / "bicara"
-MODEL = OUT / "Popo_Bicara.blend"
-SOURCE = POPO / "studi-gerak/Popo_Studi.blend"
+OUT = export.ROOT / "scenes/bicara"
+MODEL = POPO / "Popo.blend"
+SOURCE = export.ROOT / "packs/studi-gerak/Popo_Studi.blend"
 COLS = 49
 # width, gape, muzzle dip, corner lift, upper teeth, tongue, asymmetry, roundness
 POSES = {

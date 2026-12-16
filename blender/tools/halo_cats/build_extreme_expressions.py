@@ -47,7 +47,7 @@ from dialog_acting import CATS, EXTREME_EMOTIONS, EXTREME_LABELS, ease, extreme_
 from adapt_popo_motion import POPO_DIR, aim_camera, clear_pose
 from build_scene_library import EXPR_MOUTH_NAMES, VISEME_NAMES
 
-OUT_DIR = POPO_DIR / "ekspresi-ekstrem"
+OUT_DIR = ROOT / "scenes" / "ekspresi-ekstrem"
 BLEND_OUT = OUT_DIR / "Ekspresi_Ekstrem.blend"
 META_OUT = OUT_DIR / "ekspresi.json"
 README_OUT = OUT_DIR / "README.md"
@@ -67,7 +67,7 @@ CAST_SPECS = [
         "id": "popo",
         "name": "Popo",
         "note": "Kucing putih mungil (pemeran utama)",
-        "blend": "characters/popo/Popo_Master.blend",
+        "blend": "characters/popo/Popo.blend",
         "scale": 0.70,
         "bayX": 0.0,
         "color": [255, 248, 232],
@@ -76,7 +76,7 @@ CAST_SPECS = [
         "id": "cupi",
         "name": "Cupi",
         "note": "Kucing putih medium (mata heterokromia biru/putih-krem terjaga)",
-        "blend": "characters/cupi/gerak-popo/Cupi_Gerak_Popo.blend",
+        "blend": "characters/cupi/Cupi.blend",
         "scale": 0.96,
         "bayX": 8.0,
         "color": [190, 232, 255],
@@ -85,7 +85,7 @@ CAST_SPECS = [
         "id": "bambang",
         "name": "Bambang",
         "note": "Kucing besar oranye-krem (proporsi dewasa besar)",
-        "blend": "characters/bambang/gerak-popo/Bambang_Gerak_Popo.blend",
+        "blend": "characters/bambang/Bambang.blend",
         "scale": 1.18,
         "bayX": 16.0,
         "color": [255, 214, 138],
@@ -94,7 +94,7 @@ CAST_SPECS = [
         "id": "ido",
         "name": "Ido",
         "note": "Kucing hitam-belang mungil (uji kontras kelopak & alis bulu gelap)",
-        "blend": "characters/ido/gerak-popo/Ido_Gerak_Popo.blend",
+        "blend": "characters/ido/Ido.blend",
         "scale": 0.70,
         "bayX": 24.0,
         "color": [182, 224, 245],
@@ -593,10 +593,7 @@ def check_blend():
 
     # 1. Verify all 11 Halo cat source packs exist on disk
     for cid in sorted(CATS):
-        if cid == "popo":
-            p = POPO_DIR / "Popo_Master.blend"
-        else:
-            p = ROOT / "characters" / cid / "gerak-popo" / f"{cid.title()}_Gerak_Popo.blend"
+        p = ROOT / "characters" / cid / f"{cid.title()}.blend"
         assert p.is_file(), f"Missing Halo cat rig: {p}"
 
     # 2. Verify all 4 showcase armatures, mouths, and Cupi heterochromia shader chain!

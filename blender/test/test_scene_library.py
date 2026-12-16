@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG_DIR = ROOT / "characters" / "popo" / "scene-library"
+PKG_DIR = ROOT / "scenes" / "scene-library"
 DOC_PATH = ROOT / "docs" / "SCENE-LIBRARY.md"
 GEN_PATH = ROOT / "tools" / "halo_cats" / "build_scene_library.py"
 
@@ -69,7 +69,7 @@ class PopoSceneLibraryTest(unittest.TestCase):
 
         # Every used action must belong to the verified 71-action Popo catalog
         catalog = json.loads(
-            (ROOT / "characters" / "bambang" / "gerak-popo" / "gerak.json").read_text(encoding="utf-8")
+            (ROOT / "characters" / "bambang" / "gerak.json").read_text(encoding="utf-8")
         )
         catalog_actions = {a["action"] for a in catalog["actions"]}
         self.assertGreaterEqual(len(meta["usedCatalogActions"]), 14)

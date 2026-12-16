@@ -8,7 +8,7 @@ Read this file **before** creating or modifying any scene, character, accessory,
 
 ## 0. Repository Layout (Two Workflows + Shared + References)
 
-- **`blender/`** — **Workflow Blender (3D-to-2D):** `.blend` character rigs, 71-action Popo master/motion/dialog/scene packages (`blender/characters/`), Python Blender generators (`blender/tools/`), Blender docs (`blender/docs/`), and Python unit tests (`blender/test/`).
+- **`blender/`** — **Workflow Blender (3D-to-2D):** 1 `.blend` master terbaru per karakter (`blender/characters/<id>/<Nama>.blend` untuk 11 kucing Halo + Naoki), adegan & demo (`blender/scenes/`), 7 paket sumber properti/partner (`blender/packs/`), Python Blender generators (`blender/tools/`), Blender docs (`blender/docs/`), and Python unit tests (`blender/test/`).
 - **`rig-gambar/`** — **Workflow Rig Manual Gambar 2D (JS Studio + Three.js preview):** HTML5 Canvas 2D puppet engine (`rig-gambar/engine/`), declarative JSON scenes (`rig-gambar/scenes/`), interactive studio & manual rig editor (`rig-gambar/studio/`), Three.js 3D-to-2D preview (`rig-gambar/poc-bingo-3d-2d.html`), Express/Vite server (`rig-gambar/server.ts`, `rig-gambar/vite.config.ts`), Node CLI tools (`rig-gambar/tools/`), and Node tests (`rig-gambar/test/`).
 - **`shared/`** — **Shared Assets (no duplication):** 2D character sprite packs, `character.json`/`character-full.json`, and Blender→WebGL `<id>_2d.glb` exports (`shared/characters/`), plus shared production backgrounds & palettes (`shared/backgrounds/`).
 - **`references/`** — **Reference Materials (separate from Halo/Popo production):** `references/bluey-reference/`, `references/characters/{bingo,bluey}/`, `references/backgrounds/yoga_*.jpg`, `references/motion-sets/`, and `references/storyboards/`.

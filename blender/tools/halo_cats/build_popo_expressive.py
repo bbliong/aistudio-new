@@ -20,7 +20,7 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 REPO_ROOT = ROOT.parent
-SRC_BLEND = ROOT / "characters" / "popo" / "bluey-motion" / "Popo_Bluey_Expressive.blend"
+SRC_BLEND = ROOT / "characters" / "popo" / "Popo.blend"
 OUT_GLB = REPO_ROOT / "shared" / "characters" / "popo" / "popo_2d.glb"
 OUT_META = REPO_ROOT / "shared" / "characters" / "popo" / "popo_2d_meta.json"
 
@@ -330,7 +330,7 @@ def main(source=SRC_BLEND, glb=OUT_GLB, metadata=OUT_META, frames=192, beats=BEA
         "defaultScene": "intro_clip",
         "eyeShader": "popo_expressive",
         "glb": "/" + glb.relative_to(REPO_ROOT).as_posix(),
-        "outlineTexture": "/blender/characters/popo/bluey-motion/Body_Outline.png",
+        "outlineTexture": "/blender/characters/popo/Body_Outline.png",
         "fps": 24,
         "frameCount": frame_end,
         "duration": frame_end / 24,

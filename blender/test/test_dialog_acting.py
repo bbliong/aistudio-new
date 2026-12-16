@@ -60,10 +60,10 @@ class DialogActingTest(unittest.TestCase):
         for name in CATS-{"popo"}:
             b=schedule({"partner":name,"lines":[{"speaker":name,"text":"Eh?"}]})[0]
             self.assertEqual(b["shot"],"wide")
-            self.assertTrue((ROOT/f"characters/{name}/gerak-popo/{name.title()}_Gerak_Popo.blend").is_file())
+            self.assertTrue((ROOT/f"characters/{name}/{name.title()}.blend").is_file())
 
     def test_audio(self):
-        path = ROOT/"characters/popo/bicara/contoh.wav"
+        path = ROOT/"scenes/bicara/contoh.wav"
         values = envelope(path)
         self.assertTrue(0 in values and max(values)>.8)
         b=schedule({"lines":[{"speaker":"ido","text":"Halo","audio":path.name}]},path.parent)[0]

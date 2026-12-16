@@ -17,7 +17,7 @@
     ]
   },
   "glb": "/shared/characters/poncat/poncat_2d.glb",
-  "outlineTexture": "/blender/characters/poncat/halo-mata-hitam/Body_Outline.png",
+  "outlineTexture": "/blender/characters/poncat/Body_Outline.png",
   "fps": 24,
   "frameCount": 192,
   "duration": 8.0,

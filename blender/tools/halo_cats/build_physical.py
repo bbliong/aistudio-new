@@ -19,7 +19,7 @@ import acting_actions as acting
 
 SC = bpy.context.scene
 RIG = bpy.data.objects["ARM_Popo"]
-OUT = ROOT / "characters/popo/gerak-fisik"
+OUT = ROOT / "packs/gerak-fisik"
 MODEL = OUT / "Popo_Fisik.blend"
 CACHE = ROOT / "out/gerak65/aksi"
 NATURAL = "--cats" in sys.argv
@@ -39,23 +39,23 @@ SHOTS = (
     )
 )
 if NATURAL:
-    OUT = ROOT / "characters/popo/gerak-kucing"
+    OUT = ROOT / "packs/gerak-kucing"
     MODEL = OUT / "Popo_Kucing.blend"
     CACHE = ROOT / "out/gerak65/kucing"
 elif LOCO:
-    OUT = ROOT / "characters/popo/gerak-lari"
+    OUT = ROOT / "packs/gerak-lari"
     MODEL = OUT / "Popo_Lari.blend"
     CACHE = ROOT / "out/gerak65/lari"
 elif PROPS_MODE:
-    OUT = ROOT / "characters/popo/gerak-benda"
+    OUT = ROOT / "packs/gerak-benda"
     MODEL = OUT / "Popo_Benda.blend"
     CACHE = ROOT / "out/gerak65/benda"
 elif INTERACT:
-    OUT = ROOT / "characters/popo/gerak-interaksi"
+    OUT = ROOT / "packs/gerak-interaksi"
     MODEL = OUT / "Popo_Interaksi.blend"
     CACHE = ROOT / "out/gerak65/interaksi"
 elif ACTING:
-    OUT = ROOT / "characters/popo/gerak-akting"
+    OUT = ROOT / "packs/gerak-akting"
     MODEL = OUT / "Popo_Akting.blend"
     CACHE = ROOT / "out/gerak65/akting"
 
@@ -108,7 +108,7 @@ def place(rig,track,name,start,length,animate,shot_cls=None):
 
 
 def load_kitten(scale=.417):
-    src = ROOT / "characters/ido/halo-mata-hitam/Ido_Halo.blend"
+    src = ROOT / "characters/ido/Ido.blend"
     with bpy.data.libraries.load(str(src),link=False) as (old,new):
         new.objects = [name for name in old.objects if not name.startswith(
             ("WGT_","Kamera","SM_Bayangan","SM_Kontak"))]
@@ -125,7 +125,7 @@ def load_kitten(scale=.417):
 
 def load_partner(key, scale=.7):
     cap = key.capitalize()
-    src = ROOT / f"characters/{key}/halo-mata-hitam/{cap}_Halo.blend"
+    src = ROOT / f"characters/{key}/{cap}.blend"
     with bpy.data.libraries.load(str(src), link=False) as (old, new):
         new.objects = [name for name in old.objects if not name.startswith(
             ("WGT_", "Kamera", "SM_Bayangan", "SM_Kontak"))]

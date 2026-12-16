@@ -34,7 +34,7 @@ sys.dont_write_bytecode = True
 
 THIS_DIR = Path(__file__).resolve().parent
 ROOT = THIS_DIR.parents[1]
-SCENE_DIR = ROOT / "characters" / "popo" / "scene-library"
+SCENE_DIR = ROOT / "scenes" / "scene-library"
 SHOT_JSON = SCENE_DIR / "shot.json"
 
 CAST_ROOTS = (

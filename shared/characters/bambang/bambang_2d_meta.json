@@ -17,7 +17,7 @@
     ]
   },
   "glb": "/shared/characters/bambang/bambang_2d.glb",
-  "outlineTexture": "/blender/characters/bambang/halo-mata-hitam/Body_Outline.png",
+  "outlineTexture": "/blender/characters/bambang/Body_Outline.png",
   "fps": 24,
   "frameCount": 192,
   "duration": 8.0,

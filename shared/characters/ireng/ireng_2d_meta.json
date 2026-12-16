@@ -17,7 +17,7 @@
     ]
   },
   "glb": "/shared/characters/ireng/ireng_2d.glb",
-  "outlineTexture": "/blender/characters/ireng/halo-mata-hitam/Body_Outline.png",
+  "outlineTexture": "/blender/characters/ireng/Body_Outline.png",
   "fps": 24,
   "frameCount": 192,
   "duration": 8.0,

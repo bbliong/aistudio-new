@@ -17,7 +17,7 @@
     ]
   },
   "glb": "/shared/characters/bobol/bobol_2d.glb",
-  "outlineTexture": "/blender/characters/bobol/halo-mata-hitam/Body_Outline.png",
+  "outlineTexture": "/blender/characters/bobol/Body_Outline.png",
   "fps": 24,
   "frameCount": 192,
   "duration": 8.0,

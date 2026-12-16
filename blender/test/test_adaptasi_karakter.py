@@ -42,18 +42,18 @@ class AdaptasiKarakter(unittest.TestCase):
     def test_tidak_ada_paket_di_karakter_tidak_kompatibel(self):
         for cid in INCOMPATIBLE_CATS:
             self.assertFalse(
-                (ROOT / "characters" / cid / "gerak-popo").exists(),
-                f"Incompatible character {cid} must not have gerak-popo/",
+                (ROOT / "characters" / cid / "gerak.json").exists(),
+                f"Incompatible character {cid} must not have gerak.json",
             )
 
     def test_semua_paket_karakter_kompatibel(self):
         ref_actions = None
         for cid, expected_scale in COMPATIBLE_CATS:
             cap = cid.capitalize()
-            folder = ROOT / "characters" / cid / "gerak-popo"
+            folder = ROOT / "characters" / cid
             self.assertTrue(folder.is_dir(), f"Missing {folder}")
 
-            blend = folder / f"{cap}_Gerak_Popo.blend"
+            blend = folder / f"{cap}.blend"
             self.assertTrue(blend.is_file(), f"Missing {blend}")
             size_mb = blend.stat().st_size / (1024 * 1024)
             self.assertGreater(size_mb, 0.5, f"{blend} too small")

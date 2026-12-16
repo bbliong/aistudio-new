@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG_DIR = ROOT / "characters" / "popo" / "video-bingo"
+PKG_DIR = ROOT / "scenes" / "video-bingo"
 STORYBOARD_DOC = ROOT / "docs" / "VIDEO-BINGO-RECREATE.md"
 ALLOWED_CAST = {"popo", "bambang", "belang", "bobol", "ido"}
 
@@ -52,7 +52,7 @@ class VideoBingoRecreate(unittest.TestCase):
 
         # Load canonical 71 Popo action catalog from Bambang's verified manifest
         catalog_meta = json.loads(
-            (ROOT / "characters" / "bambang" / "gerak-popo" / "gerak.json").read_text(encoding="utf-8")
+            (ROOT / "characters" / "bambang" / "gerak.json").read_text(encoding="utf-8")
         )
         catalog_actions = {a["action"] for a in catalog_meta["actions"]}
         self.assertGreaterEqual(len(meta["usedCatalogActions"]), 18)

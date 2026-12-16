@@ -1,0 +1,1737 @@
+{
+  "id": "popo_bluey_scene_library",
+  "title": "Peta Bintang Ruang Tamu — Pustaka Scene Gaya Bluey",
+  "location": "Ruang Keluarga Pastel (1 lokasi tunggal bergaya backgrounds/living_room.jpg)",
+  "docPath": "docs/SCENE-LIBRARY.md",
+  "generator": "tools/halo_cats/build_scene_library.py",
+  "fps": 24,
+  "totalFrames": 960,
+  "durationSec": 40.0,
+  "resolution": {
+    "width": 480,
+    "height": 360,
+    "baseWidth": 960,
+    "baseHeight": 720,
+    "percentage": 50
+  },
+  "axis180": {
+    "lineY": 0.35,
+    "axisDir": "east_west_x",
+    "cameraSide": "south_minus_y",
+    "rule": "Seluruh kamera berada pada Y < 0.35 (-Y) menghadap +Y; Popo & Bobol konsisten di sisi kiri menatap kanan, Cupi & Bambang di sisi kanan menatap kiri."
+  },
+  "coverage": {
+    "framings": {
+      "Wide": 2,
+      "Long": 2,
+      "Medium": 3,
+      "MCU": 4,
+      "Insert": 2,
+      "CU": 3
+    },
+    "angles": {
+      "eye_level": 9,
+      "high_angle": 4,
+      "low_angle": 3
+    }
+  },
+  "eyelinePairs": [
+    {
+      "pairId": "pair_A",
+      "shots": [
+        "S04",
+        "S05"
+      ],
+      "type": "shot_reverse_shot_eye_level",
+      "description": "MCU Popo (kiri, tatap screen_right) ↔ MCU Cupi (kanan, tatap screen_left) di sisi -Y yang sama."
+    },
+    {
+      "pairId": "pair_B",
+      "shots": [
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "type": "vertical_eyeline_low_high",
+      "description": "MS Rendah Bambang (kanan, screen_left_down) ↔ CU Rendah Popo (kiri, screen_right_up) ↔ CU Tinggi Bambang (kanan, screen_left_down)."
+    },
+    {
+      "pairId": "pair_C",
+      "shots": [
+        "S13",
+        "S14"
+      ],
+      "type": "shot_reverse_shot_angle_contrast",
+      "description": "MCU Sejajar Bobol (kiri, screen_right) ↔ MCU Rendah Cupi (kanan, screen_left)."
+    },
+    {
+      "pairId": "insert_A",
+      "shots": [
+        "S05",
+        "S06"
+      ],
+      "type": "look_to_insert",
+      "description": "Cupi merujuk meja gambar di S05 → Insert sudut tinggi kertas peta & krayon di S06."
+    },
+    {
+      "pairId": "insert_B",
+      "shots": [
+        "S11",
+        "S12"
+      ],
+      "type": "insert_to_match_action",
+      "description": "Insert sejajar bintang emas di meja (S11) → MS Popo memasang bintang ke peta (S12)."
+    }
+  ],
+  "cast": {
+    "popo": {
+      "name": "Popo",
+      "role": "Anak kecil utama — pemimpin Peta Bintang (sisi kiri sumbu)",
+      "scale": 0.7,
+      "source": "characters/popo/Popo.blend",
+      "screenSide": "left"
+    },
+    "cupi": {
+      "name": "Cupi",
+      "role": "Kakak kreatif bermata heterokromia — pemandu peta (sisi kanan meja)",
+      "scale": 0.96,
+      "source": "characters/cupi/Cupi.blend",
+      "screenSide": "right"
+    },
+    "bambang": {
+      "name": "Bambang",
+      "role": "Ayah/dewasa tinggi — membawa bintang kayu (sisi kanan belakang)",
+      "scale": 1.18,
+      "source": "characters/bambang/Bambang.blend",
+      "screenSide": "right"
+    },
+    "bobol": {
+      "name": "Bobol",
+      "role": "Sahabat kecil ceria — masuk dari pintu kiri membawa bola toska",
+      "scale": 0.72,
+      "source": "characters/bobol/Bobol.blend",
+      "screenSide": "left"
+    }
+  },
+  "usedCatalogActions": [
+    "AN_Popo_06_sway",
+    "AN_Popo_12_kicks",
+    "AN_Popo_25_glance",
+    "AN_Popo_43_explain",
+    "AN_Popo_44_rub",
+    "AN_Popo_46_soften",
+    "AN_Popo_47_point",
+    "AN_Popo_49_present",
+    "AN_Popo_ball_peek",
+    "AN_Popo_catch",
+    "AN_Popo_explain_to_hip",
+    "AN_Popo_focus_art_and_person",
+    "AN_Popo_head_pat_receive",
+    "AN_Popo_hold_doubt_gaze",
+    "AN_Popo_join_group_huddle",
+    "AN_Popo_laugh_together",
+    "AN_Popo_pickup",
+    "AN_Popo_plead_hands_cheek",
+    "AN_Popo_redirect_invite_lr",
+    "AN_Popo_spin_star",
+    "AN_Popo_table_hold_talk"
+  ],
+  "shotCount": 16,
+  "shots": [
+    {
+      "id": "S01",
+      "title": "Pembuka Ruang Keluarga",
+      "beat": "Menetapkan geografi ruang keluarga pastel, sumbu aksi, meja gambar, dan tiga pemeran awal.",
+      "start": 1,
+      "end": 60,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 34,
+      "framing": "Wide",
+      "framingCode": "WS",
+      "angle": "eye_level",
+      "angleLabel": "Sejajar Mata",
+      "camera": "Kamera_S01",
+      "cameraPos": [
+        0.15,
+        -10.144,
+        1.85
+      ],
+      "targetPos": [
+        0.15,
+        0.45,
+        1.48
+      ],
+      "azimuthDeg": 0.0,
+      "pitchDeg": -2.0,
+      "dist": 10.6,
+      "lensMm": 48.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "left_to_right",
+      "eyeline": {
+        "subject": "popo",
+        "screenSide": "left",
+        "lookDir": "screen_right",
+        "pairId": null,
+        "note": "Establishing sumbu 180°: Popo kiri menghadap kanan ke Cupi & Bambang"
+      },
+      "characters": [
+        "popo",
+        "cupi",
+        "bambang"
+      ],
+      "actorStaging": {
+        "popo": {
+          "pos": [
+            -1.05,
+            0.25,
+            0.0
+          ],
+          "rotZ": 26.0,
+          "gaze": [
+            0.052,
+            0.0
+          ],
+          "screenRightDot": 0.438
+        },
+        "cupi": {
+          "pos": [
+            1.52,
+            0.45,
+            0.0
+          ],
+          "rotZ": -26.0,
+          "gaze": [
+            -0.052,
+            -0.01
+          ],
+          "screenRightDot": -0.438
+        },
+        "bambang": {
+          "pos": [
+            2.72,
+            1.05,
+            0.0
+          ],
+          "rotZ": -22.0,
+          "gaze": [
+            -0.048,
+            -0.025
+          ],
+          "screenRightDot": -0.375
+        }
+      },
+      "actions": {
+        "popo": [
+          "AN_Popo_06_sway"
+        ],
+        "cupi": [
+          "AN_Popo_focus_art_and_person"
+        ],
+        "bambang": [
+          "AN_Popo_46_soften"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 10,
+          "end": 54,
+          "text": "Wah, ruang tamu cerah sekali! Ayo bikin peta bintang!"
+        }
+      ],
+      "props": {
+        "bola": "hidden",
+        "bintang": "shelf"
+      }
+    },
+    {
+      "id": "S02",
+      "title": "Bobol Masuk dari Pintu Kiri",
+      "beat": "Bobol berlari masuk dari pintu lorong kiri membawa bola toska; arah layar kiri-ke-kanan konsisten.",
+      "start": 61,
+      "end": 120,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 94,
+      "framing": "Long",
+      "framingCode": "LS",
+      "angle": "eye_level",
+      "angleLabel": "Sejajar Mata",
+      "camera": "Kamera_S02",
+      "cameraPos": [
+        -2.325,
+        -10.143,
+        1.657
+      ],
+      "targetPos": [
+        -0.85,
+        0.35,
+        1.38
+      ],
+      "azimuthDeg": -8.0,
+      "pitchDeg": -1.5,
+      "dist": 10.6,
+      "lensMm": 56.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "left_to_right",
+      "eyeline": {
+        "subject": "bobol",
+        "screenSide": "left",
+        "lookDir": "screen_right",
+        "pairId": null,
+        "note": "Gerak masuk dari pintu kiri ke kanan layar; Popo menoleh menyambut lalu tatap ke meja"
+      },
+      "characters": [
+        "bobol",
+        "popo",
+        "cupi"
+      ],
+      "actorStaging": {
+        "bobol": {
+          "pos": [
+            -2.75,
+            0.22,
+            0.0
+          ],
+          "rotZ": 42.0,
+          "gaze": [
+            0.06,
+            0.0
+          ],
+          "screenRightDot": 0.766
+        },
+        "popo": {
+          "pos": [
+            -0.75,
+            0.28,
+            0.0
+          ],
+          "rotZ": -26.0,
+          "gaze": [
+            -0.055,
+            0.0
+          ],
+          "screenRightDot": -0.309
+        },
+        "cupi": {
+          "pos": [
+            1.55,
+            0.48,
+            0.0
+          ],
+          "rotZ": -28.0,
+          "gaze": [
+            -0.055,
+            0.0
+          ],
+          "screenRightDot": -0.342
+        }
+      },
+      "actions": {
+        "bobol": [
+          "AN_Popo_12_kicks"
+        ],
+        "popo": [
+          "AN_Popo_25_glance"
+        ],
+        "cupi": [
+          "AN_Popo_49_present"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "bobol",
+          "start": 70,
+          "end": 114,
+          "text": "Tunggu aku! Aku bawa bola toska buat main bareng!"
+        }
+      ],
+      "props": {
+        "bola": "entry_left",
+        "bintang": "shelf"
+      }
+    },
+    {
+      "id": "S03",
+      "title": "Dua Sahabat di Meja Peta",
+      "beat": "Two-shot Popo (kiri) dan Cupi (kanan) mengapit meja gambar, mengunci posisi sumbu 180°.",
+      "start": 121,
+      "end": 180,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 152,
+      "framing": "Medium",
+      "framingCode": "MS",
+      "angle": "eye_level",
+      "angleLabel": "Sejajar Mata",
+      "camera": "Kamera_S03",
+      "cameraPos": [
+        0.961,
+        -8.792,
+        1.881
+      ],
+      "targetPos": [
+        0.32,
+        0.38,
+        1.56
+      ],
+      "azimuthDeg": 4.0,
+      "pitchDeg": -2.0,
+      "dist": 9.2,
+      "lensMm": 68.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "left_to_right",
+      "eyeline": {
+        "subject": "popo",
+        "screenSide": "left",
+        "lookDir": "screen_right",
+        "pairId": null,
+        "note": "Two-shot seimbang: Popo kiri tatap kanan, Cupi kanan tatap kiri"
+      },
+      "characters": [
+        "popo",
+        "cupi"
+      ],
+      "actorStaging": {
+        "popo": {
+          "pos": [
+            -0.88,
+            0.25,
+            0.0
+          ],
+          "rotZ": 34.0,
+          "gaze": [
+            0.058,
+            0.01
+          ],
+          "screenRightDot": 0.5
+        },
+        "cupi": {
+          "pos": [
+            1.45,
+            0.42,
+            0.0
+          ],
+          "rotZ": -36.0,
+          "gaze": [
+            -0.058,
+            -0.015
+          ],
+          "screenRightDot": -0.643
+        }
+      },
+      "actions": {
+        "popo": [
+          "AN_Popo_43_explain"
+        ],
+        "cupi": [
+          "AN_Popo_table_hold_talk"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 130,
+          "end": 174,
+          "text": "Kita taruh tanda bintang di tengah kertas ini ya!"
+        }
+      ],
+      "props": {
+        "bola": "left_rug",
+        "bintang": "shelf"
+      }
+    },
+    {
+      "id": "S04",
+      "title": "Popo Bertanya ke Kanan",
+      "beat": "Pasangan Eyeline A1: MCU Popo di sisi kiri bingkai menatap ke kanan layar menuju Cupi.",
+      "start": 181,
+      "end": 240,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 212,
+      "framing": "MCU",
+      "framingCode": "MCU",
+      "angle": "eye_level",
+      "angleLabel": "Sejajar Mata",
+      "camera": "Kamera_S04",
+      "cameraPos": [
+        1.337,
+        -6.574,
+        1.544
+      ],
+      "targetPos": [
+        -0.62,
+        0.25,
+        1.42
+      ],
+      "azimuthDeg": 16.0,
+      "pitchDeg": -1.0,
+      "dist": 7.1,
+      "lensMm": 92.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "left_to_right",
+      "eyeline": {
+        "subject": "popo",
+        "screenSide": "left",
+        "lookDir": "screen_right",
+        "pairId": "pair_A",
+        "note": "Pasangan Eyeline A1 (MCU Popo ↔ S05 MCU Cupi): kamera sisi -Y, Popo kiri menatap kanan"
+      },
+      "characters": [
+        "popo",
+        "cupi"
+      ],
+      "actorStaging": {
+        "popo": {
+          "pos": [
+            -0.88,
+            0.25,
+            0.0
+          ],
+          "rotZ": 48.0,
+          "gaze": [
+            0.064,
+            0.008
+          ],
+          "screenRightDot": 0.53
+        },
+        "cupi": {
+          "pos": [
+            1.45,
+            0.42,
+            0.0
+          ],
+          "rotZ": -36.0,
+          "gaze": [
+            -0.058,
+            -0.01
+          ],
+          "screenRightDot": -0.788
+        }
+      },
+      "actions": {
+        "popo": [
+          "AN_Popo_49_present"
+        ],
+        "cupi": [
+          "AN_Popo_46_soften"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 190,
+          "end": 234,
+          "text": "Tapi keping bintang kayunya di mana ya, Cupi?"
+        }
+      ],
+      "props": {
+        "bola": "left_rug",
+        "bintang": "shelf"
+      }
+    },
+    {
+      "id": "S05",
+      "title": "Cupi Menjawab ke Kiri",
+      "beat": "Pasangan Eyeline A2 (reverse shot di sisi -Y yang sama): MCU Cupi di kanan menatap kiri ke Popo.",
+      "start": 241,
+      "end": 300,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 272,
+      "framing": "MCU",
+      "framingCode": "MCU",
+      "angle": "eye_level",
+      "angleLabel": "Sejajar Mata",
+      "camera": "Kamera_S05",
+      "cameraPos": [
+        -1.12,
+        -7.461,
+        2.163
+      ],
+      "targetPos": [
+        1.14,
+        0.42,
+        2.02
+      ],
+      "azimuthDeg": -16.0,
+      "pitchDeg": -1.0,
+      "dist": 8.2,
+      "lensMm": 88.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "right_to_left",
+      "eyeline": {
+        "subject": "cupi",
+        "screenSide": "right",
+        "lookDir": "screen_left",
+        "pairId": "pair_A",
+        "note": "Pasangan Eyeline A2 (reverse S04, tetap sisi -Y): Cupi kanan menatap kiri, heterokromia tajam"
+      },
+      "characters": [
+        "popo",
+        "cupi"
+      ],
+      "actorStaging": {
+        "popo": {
+          "pos": [
+            -0.88,
+            0.25,
+            0.0
+          ],
+          "rotZ": 38.0,
+          "gaze": [
+            0.06,
+            0.01
+          ],
+          "screenRightDot": 0.809
+        },
+        "cupi": {
+          "pos": [
+            1.45,
+            0.42,
+            0.0
+          ],
+          "rotZ": -54.0,
+          "gaze": [
+            -0.064,
+            -0.012
+          ],
+          "screenRightDot": -0.616
+        }
+      },
+      "actions": {
+        "popo": [
+          "AN_Popo_hold_doubt_gaze"
+        ],
+        "cupi": [
+          "AN_Popo_43_explain"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "cupi",
+          "start": 250,
+          "end": 294,
+          "text": "Coba cek dekat meja gambar dan bantal dulu, Po!"
+        }
+      ],
+      "props": {
+        "bola": "left_rug",
+        "bintang": "shelf"
+      }
+    },
+    {
+      "id": "S06",
+      "title": "Insert Peta & Krayon di Meja",
+      "beat": "Cut-in sudut tinggi memperlihatkan kertas peta gambar & krayon di meja sesuai arah pandang S05.",
+      "start": 301,
+      "end": 360,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 330,
+      "framing": "Insert",
+      "framingCode": "INS",
+      "angle": "high_angle",
+      "angleLabel": "Tinggi",
+      "camera": "Kamera_S06",
+      "cameraPos": [
+        0.814,
+        -2.913,
+        2.709
+      ],
+      "targetPos": [
+        0.45,
+        0.55,
+        0.36
+      ],
+      "azimuthDeg": 6.0,
+      "pitchDeg": -34.0,
+      "dist": 4.2,
+      "lensMm": 108.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "neutral_insert",
+      "eyeline": {
+        "subject": "meja_gambar",
+        "screenSide": "center",
+        "lookDir": "down_to_prop",
+        "pairId": "insert_A",
+        "note": "Cut-in dari S05 ke meja gambar (top-down high angle); kertas peta + krayon koral/toska utuh"
+      },
+      "characters": [
+        "popo",
+        "cupi"
+      ],
+      "actorStaging": {
+        "popo": {
+          "pos": [
+            -1.25,
+            0.25,
+            0.0
+          ],
+          "rotZ": 30.0,
+          "gaze": [
+            0.055,
+            -0.02
+          ],
+          "screenRightDot": 0.407
+        },
+        "cupi": {
+          "pos": [
+            1.65,
+            0.42,
+            0.0
+          ],
+          "rotZ": -30.0,
+          "gaze": [
+            -0.055,
+            -0.03
+          ],
+          "screenRightDot": -0.588
+        }
+      },
+      "actions": {
+        "popo": [
+          "AN_Popo_hold_doubt_gaze"
+        ],
+        "cupi": [
+          "AN_Popo_focus_art_and_person"
+        ]
+      },
+      "dialog": [],
+      "props": {
+        "bola": "left_rug",
+        "bintang": "shelf"
+      }
+    },
+    {
+      "id": "S07",
+      "title": "Mencari di Karpet dari Atas",
+      "beat": "Long shot sudut tinggi memperlihatkan blocking lantai, bola toska menggelinding, dan posisi tiga anak.",
+      "start": 361,
+      "end": 420,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 392,
+      "framing": "Long",
+      "framingCode": "LS",
+      "angle": "high_angle",
+      "angleLabel": "Tinggi",
+      "camera": "Kamera_S07",
+      "cameraPos": [
+        -1.498,
+        -9.239,
+        5.551
+      ],
+      "targetPos": [
+        -0.15,
+        0.35,
+        1.24
+      ],
+      "azimuthDeg": -8.0,
+      "pitchDeg": -24.0,
+      "dist": 10.6,
+      "lensMm": 58.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "left_to_right",
+      "eyeline": {
+        "subject": "bobol",
+        "screenSide": "left",
+        "lookDir": "screen_right",
+        "pairId": null,
+        "note": "Sudut tinggi mengungkap ruang lantai & karpet oval penuh; Bobol kiri dorong bola ke arah Popo"
+      },
+      "characters": [
+        "bobol",
+        "popo",
+        "cupi"
+      ],
+      "actorStaging": {
+        "bobol": {
+          "pos": [
+            -2.05,
+            0.15,
+            0.0
+          ],
+          "rotZ": 18.0,
+          "gaze": [
+            0.058,
+            -0.025
+          ],
+          "screenRightDot": 0.438
+        },
+        "popo": {
+          "pos": [
+            -0.72,
+            0.3,
+            0.0
+          ],
+          "rotZ": 22.0,
+          "gaze": [
+            0.045,
+            -0.02
+          ],
+          "screenRightDot": 0.5
+        },
+        "cupi": {
+          "pos": [
+            1.55,
+            0.5,
+            0.0
+          ],
+          "rotZ": -30.0,
+          "gaze": [
+            -0.055,
+            -0.02
+          ],
+          "screenRightDot": -0.375
+        }
+      },
+      "actions": {
+        "bobol": [
+          "AN_Popo_catch"
+        ],
+        "popo": [
+          "AN_Popo_ball_peek"
+        ],
+        "cupi": [
+          "AN_Popo_explain_to_hip"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "bobol",
+          "start": 370,
+          "end": 414,
+          "text": "Eh, bolaku menggelinding dekat bantal, bukan bintangnya!"
+        }
+      ],
+      "props": {
+        "bola": "roll_rug",
+        "bintang": "shelf"
+      }
+    },
+    {
+      "id": "S08",
+      "title": "Bambang Tiba Membawa Bintang",
+      "beat": "Pasangan Eyeline B1: Medium sudut rendah (POV anak) menengadah ke Bambang yang tinggi di sisi kanan.",
+      "start": 421,
+      "end": 480,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 452,
+      "framing": "Medium",
+      "framingCode": "MS",
+      "angle": "low_angle",
+      "angleLabel": "Rendah",
+      "camera": "Kamera_S08",
+      "cameraPos": [
+        -0.45,
+        -7.747,
+        0.051
+      ],
+      "targetPos": [
+        1.8,
+        0.65,
+        2.38
+      ],
+      "azimuthDeg": -15.0,
+      "pitchDeg": 15.0,
+      "dist": 9.0,
+      "lensMm": 72.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "right_to_left",
+      "eyeline": {
+        "subject": "bambang",
+        "screenSide": "right",
+        "lookDir": "screen_left_down",
+        "pairId": "pair_B",
+        "note": "Pasangan Eyeline B1 (Sudut Rendah): kamera rendah menengadah ke Bambang kanan yang menunduk ke kiri"
+      },
+      "characters": [
+        "bambang",
+        "popo"
+      ],
+      "actorStaging": {
+        "bambang": {
+          "pos": [
+            2.05,
+            0.65,
+            0.0
+          ],
+          "rotZ": -54.0,
+          "gaze": [
+            -0.06,
+            -0.048
+          ],
+          "screenRightDot": -0.629
+        },
+        "popo": {
+          "pos": [
+            -0.88,
+            0.25,
+            0.0
+          ],
+          "rotZ": 34.0,
+          "gaze": [
+            0.06,
+            0.048
+          ],
+          "screenRightDot": 0.755
+        }
+      },
+      "actions": {
+        "bambang": [
+          "AN_Popo_49_present"
+        ],
+        "popo": [
+          "AN_Popo_06_sway"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "bambang",
+          "start": 430,
+          "end": 474,
+          "text": "Aha! Lihat apa yang Ayah temukan di rak buku!"
+        }
+      ],
+      "props": {
+        "bola": "front_left",
+        "bintang": "bambang_hand"
+      }
+    },
+    {
+      "id": "S09",
+      "title": "Popo Kagum Menengadah",
+      "beat": "Pasangan Eyeline B2: CU Popo sudut rendah dari kiri menengadah ke kanan-atas menyambung S08.",
+      "start": 481,
+      "end": 540,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 512,
+      "framing": "CU",
+      "framingCode": "CU",
+      "angle": "low_angle",
+      "angleLabel": "Rendah",
+      "camera": "Kamera_S09",
+      "cameraPos": [
+        0.958,
+        -5.463,
+        0.168
+      ],
+      "targetPos": [
+        -0.68,
+        0.25,
+        1.54
+      ],
+      "azimuthDeg": 16.0,
+      "pitchDeg": 13.0,
+      "dist": 6.1,
+      "lensMm": 106.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "left_to_right",
+      "eyeline": {
+        "subject": "popo",
+        "screenSide": "left",
+        "lookDir": "screen_right_up",
+        "pairId": "pair_B",
+        "note": "Pasangan Eyeline B2 (match vertikal S08 & S10): Popo kiri menengadah kanan-atas ke Bambang"
+      },
+      "characters": [
+        "popo",
+        "bambang"
+      ],
+      "actorStaging": {
+        "popo": {
+          "pos": [
+            -0.88,
+            0.25,
+            0.0
+          ],
+          "rotZ": 36.0,
+          "gaze": [
+            0.062,
+            0.05
+          ],
+          "screenRightDot": 0.342
+        },
+        "bambang": {
+          "pos": [
+            2.05,
+            0.65,
+            0.0
+          ],
+          "rotZ": -34.0,
+          "gaze": [
+            -0.058,
+            -0.048
+          ],
+          "screenRightDot": -0.766
+        }
+      },
+      "actions": {
+        "popo": [
+          "AN_Popo_plead_hands_cheek"
+        ],
+        "bambang": [
+          "AN_Popo_46_soften"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 490,
+          "end": 534,
+          "text": "Wah! Itu bintang emas untuk peta kita!"
+        }
+      ],
+      "props": {
+        "bola": "front_left",
+        "bintang": "bambang_hand"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Senyum Bambang Menunduk",
+      "beat": "Pasangan Eyeline B3: CU Bambang sudut tinggi menunduk ke kiri-bawah menjawab Popo.",
+      "start": 541,
+      "end": 600,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 572,
+      "framing": "CU",
+      "framingCode": "CU",
+      "angle": "high_angle",
+      "angleLabel": "Tinggi",
+      "camera": "Kamera_S10",
+      "cameraPos": [
+        -0.695,
+        -7.029,
+        4.695
+      ],
+      "targetPos": [
+        1.8,
+        0.65,
+        2.38
+      ],
+      "azimuthDeg": -18.0,
+      "pitchDeg": -16.0,
+      "dist": 8.4,
+      "lensMm": 82.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "right_to_left",
+      "eyeline": {
+        "subject": "bambang",
+        "screenSide": "right",
+        "lookDir": "screen_left_down",
+        "pairId": "pair_B",
+        "note": "Pasangan Eyeline B3 (reverse S09, tetap sisi -Y): Bambang kanan menunduk kiri-bawah ke Popo"
+      },
+      "characters": [
+        "bambang",
+        "popo"
+      ],
+      "actorStaging": {
+        "bambang": {
+          "pos": [
+            2.05,
+            0.65,
+            0.0
+          ],
+          "rotZ": -56.0,
+          "gaze": [
+            -0.064,
+            -0.052
+          ],
+          "screenRightDot": -0.616
+        },
+        "popo": {
+          "pos": [
+            -0.88,
+            0.25,
+            0.0
+          ],
+          "rotZ": 36.0,
+          "gaze": [
+            0.06,
+            0.048
+          ],
+          "screenRightDot": 0.809
+        }
+      },
+      "actions": {
+        "bambang": [
+          "AN_Popo_46_soften"
+        ],
+        "popo": [
+          "AN_Popo_06_sway"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "bambang",
+          "start": 550,
+          "end": 594,
+          "text": "Ayo pasang sama-sama, tapi Popo yang memimpin ya."
+        }
+      ],
+      "props": {
+        "bola": "front_left",
+        "bintang": "desk_center"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Insert Bintang Emas di Meja",
+      "beat": "Cut-in sejajar permukaan meja memperlihatkan bintang kayu emas tepat di atas kertas peta.",
+      "start": 601,
+      "end": 660,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 630,
+      "framing": "Insert",
+      "framingCode": "INS",
+      "angle": "eye_level",
+      "angleLabel": "Sejajar Mata",
+      "camera": "Kamera_S11",
+      "cameraPos": [
+        0.123,
+        -3.833,
+        0.79
+      ],
+      "targetPos": [
+        0.43,
+        0.55,
+        0.56
+      ],
+      "azimuthDeg": -4.0,
+      "pitchDeg": -3.0,
+      "dist": 4.4,
+      "lensMm": 112.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "neutral_insert",
+      "eyeline": {
+        "subject": "bintang_kayu",
+        "screenSide": "center",
+        "lookDir": "eye_level_prop",
+        "pairId": "insert_B",
+        "note": "Tabletop insert sejajar mata: bintang emas + kertas peta + krayon tanpa tertutup teks"
+      },
+      "characters": [
+        "popo",
+        "cupi"
+      ],
+      "actorStaging": {
+        "popo": {
+          "pos": [
+            -1.45,
+            0.25,
+            0.0
+          ],
+          "rotZ": 32.0,
+          "gaze": [
+            0.055,
+            -0.02
+          ],
+          "screenRightDot": 0.588
+        },
+        "cupi": {
+          "pos": [
+            2.25,
+            0.45,
+            0.0
+          ],
+          "rotZ": -32.0,
+          "gaze": [
+            -0.055,
+            -0.02
+          ],
+          "screenRightDot": -0.469
+        }
+      },
+      "actions": {
+        "popo": [
+          "AN_Popo_06_sway"
+        ],
+        "cupi": [
+          "AN_Popo_46_soften"
+        ]
+      },
+      "dialog": [],
+      "props": {
+        "bola": "front_left",
+        "bintang": "desk_center"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Popo Memasang Bintang",
+      "beat": "Match on action dari S11: Medium shot Popo gembira memasang bintang disambut Bobol dan Cupi.",
+      "start": 661,
+      "end": 720,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 692,
+      "framing": "Medium",
+      "framingCode": "MS",
+      "angle": "eye_level",
+      "angleLabel": "Sejajar Mata",
+      "camera": "Kamera_S12",
+      "cameraPos": [
+        -0.943,
+        -9.065,
+        1.749
+      ],
+      "targetPos": [
+        0.05,
+        0.38,
+        1.5
+      ],
+      "azimuthDeg": -6.0,
+      "pitchDeg": -1.5,
+      "dist": 9.5,
+      "lensMm": 66.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "left_to_right",
+      "eyeline": {
+        "subject": "popo",
+        "screenSide": "left",
+        "lookDir": "screen_right",
+        "pairId": "insert_B",
+        "note": "Match on action dari Insert S11: Popo kiri mengarah ke bintang di meja tengah, Cupi kanan ikut senang"
+      },
+      "characters": [
+        "bobol",
+        "popo",
+        "cupi"
+      ],
+      "actorStaging": {
+        "bobol": {
+          "pos": [
+            -1.95,
+            0.35,
+            0.0
+          ],
+          "rotZ": 28.0,
+          "gaze": [
+            0.055,
+            0.0
+          ],
+          "screenRightDot": 0.559
+        },
+        "popo": {
+          "pos": [
+            -0.72,
+            0.25,
+            0.0
+          ],
+          "rotZ": 28.0,
+          "gaze": [
+            0.055,
+            -0.01
+          ],
+          "screenRightDot": 0.559
+        },
+        "cupi": {
+          "pos": [
+            1.55,
+            0.45,
+            0.0
+          ],
+          "rotZ": -30.0,
+          "gaze": [
+            -0.055,
+            -0.01
+          ],
+          "screenRightDot": -0.407
+        }
+      },
+      "actions": {
+        "bobol": [
+          "AN_Popo_12_kicks"
+        ],
+        "popo": [
+          "AN_Popo_pickup"
+        ],
+        "cupi": [
+          "AN_Popo_laugh_together"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 670,
+          "end": 714,
+          "text": "Hore! Bintangnya pas sekali di tengah peta!"
+        }
+      ],
+      "props": {
+        "bola": "front_left",
+        "bintang": "desk_center"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Bobol Mengajak Bertualang",
+      "beat": "Pasangan Eyeline C1: MCU Bobol di sisi kiri bingkai mengajak Cupi & Bambang di kanan.",
+      "start": 721,
+      "end": 780,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 752,
+      "framing": "MCU",
+      "framingCode": "MCU",
+      "angle": "eye_level",
+      "angleLabel": "Sejajar Mata",
+      "camera": "Kamera_S13",
+      "cameraPos": [
+        0.635,
+        -6.622,
+        1.587
+      ],
+      "targetPos": [
+        -1.62,
+        0.32,
+        1.46
+      ],
+      "azimuthDeg": 18.0,
+      "pitchDeg": -1.0,
+      "dist": 7.3,
+      "lensMm": 90.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "left_to_right",
+      "eyeline": {
+        "subject": "bobol",
+        "screenSide": "left",
+        "lookDir": "screen_right",
+        "pairId": "pair_C",
+        "note": "Pasangan Eyeline C1 (MCU Bobol ↔ S14 MCU Rendah Cupi): Bobol kiri menatap kanan"
+      },
+      "characters": [
+        "bobol",
+        "cupi"
+      ],
+      "actorStaging": {
+        "bobol": {
+          "pos": [
+            -1.92,
+            0.32,
+            0.0
+          ],
+          "rotZ": 44.0,
+          "gaze": [
+            0.064,
+            0.008
+          ],
+          "screenRightDot": 0.438
+        },
+        "cupi": {
+          "pos": [
+            1.5,
+            0.45,
+            0.0
+          ],
+          "rotZ": -34.0,
+          "gaze": [
+            -0.058,
+            0.0
+          ],
+          "screenRightDot": -0.788
+        }
+      },
+      "actions": {
+        "bobol": [
+          "AN_Popo_redirect_invite_lr"
+        ],
+        "cupi": [
+          "AN_Popo_46_soften"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "bobol",
+          "start": 730,
+          "end": 774,
+          "text": "Sekarang kita main petualangan ruang tamu, yuk!"
+        }
+      ],
+      "props": {
+        "bola": "front_left",
+        "bintang": "desk_center"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Cupi Siap Memandu Peta",
+      "beat": "Pasangan Eyeline C2 (reverse shot sudut rendah, tetap sisi -Y): MCU Cupi di kanan menatap kiri.",
+      "start": 781,
+      "end": 840,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 812,
+      "framing": "MCU",
+      "framingCode": "MCU",
+      "angle": "low_angle",
+      "angleLabel": "Rendah",
+      "camera": "Kamera_S14",
+      "cameraPos": [
+        -1.189,
+        -6.963,
+        0.28
+      ],
+      "targetPos": [
+        1.22,
+        0.45,
+        2.08
+      ],
+      "azimuthDeg": -18.0,
+      "pitchDeg": 13.0,
+      "dist": 8.0,
+      "lensMm": 88.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "right_to_left",
+      "eyeline": {
+        "subject": "cupi",
+        "screenSide": "right",
+        "lookDir": "screen_left",
+        "pairId": "pair_C",
+        "note": "Pasangan Eyeline C2 (reverse S13): Cupi kanan menatap kiri dengan sudut rendah penuh semangat"
+      },
+      "characters": [
+        "bobol",
+        "cupi"
+      ],
+      "actorStaging": {
+        "bobol": {
+          "pos": [
+            -1.92,
+            0.32,
+            0.0
+          ],
+          "rotZ": 38.0,
+          "gaze": [
+            0.055,
+            0.0
+          ],
+          "screenRightDot": 0.829
+        },
+        "cupi": {
+          "pos": [
+            1.5,
+            0.45,
+            0.0
+          ],
+          "rotZ": -28.0,
+          "gaze": [
+            -0.064,
+            -0.01
+          ],
+          "screenRightDot": -0.174
+        }
+      },
+      "actions": {
+        "bobol": [
+          "AN_Popo_06_sway"
+        ],
+        "cupi": [
+          "AN_Popo_47_point"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "cupi",
+          "start": 790,
+          "end": 834,
+          "text": "Setuju! Aku jadi pemandu peta bintangnya!"
+        }
+      ],
+      "props": {
+        "bola": "front_left",
+        "bintang": "desk_center"
+      }
+    },
+    {
+      "id": "S15",
+      "title": "Popo Siap Berangkat",
+      "beat": "Close-up sejajar mata Popo tersenyum bangga dengan viseme bicara & tatapan hangat ke tim.",
+      "start": 841,
+      "end": 900,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 872,
+      "framing": "CU",
+      "framingCode": "CU",
+      "angle": "eye_level",
+      "angleLabel": "Sejajar Mata",
+      "camera": "Kamera_S15",
+      "cameraPos": [
+        0.868,
+        -5.959,
+        1.328
+      ],
+      "targetPos": [
+        -0.68,
+        0.25,
+        1.44
+      ],
+      "azimuthDeg": 14.0,
+      "pitchDeg": 1.0,
+      "dist": 6.4,
+      "lensMm": 100.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "left_to_right",
+      "eyeline": {
+        "subject": "popo",
+        "screenSide": "left",
+        "lookDir": "screen_right",
+        "pairId": null,
+        "note": "CU puncak emosi Popo di sisi kiri menghadap kanan ke tim sebelum wide penutup"
+      },
+      "characters": [
+        "popo"
+      ],
+      "actorStaging": {
+        "popo": {
+          "pos": [
+            -0.85,
+            0.25,
+            0.0
+          ],
+          "rotZ": 32.0,
+          "gaze": [
+            0.054,
+            0.005
+          ],
+          "screenRightDot": 0.309
+        }
+      },
+      "actions": {
+        "popo": [
+          "AN_Popo_44_rub"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 850,
+          "end": 894,
+          "text": "Tim Bintang Ruang Tamu siap berangkat!"
+        }
+      ],
+      "props": {
+        "bola": "front_left",
+        "bintang": "desk_center"
+      }
+    },
+    {
+      "id": "S16",
+      "title": "Penutup Empat Sahabat dari Atas",
+      "beat": "Wide shot sudut tinggi (bookend S01): keempat karakter berkumpul mengelilingi peta bintang.",
+      "start": 901,
+      "end": 960,
+      "length": 60,
+      "durationSec": 2.5,
+      "qaFrame": 932,
+      "framing": "Wide",
+      "framingCode": "WS",
+      "angle": "high_angle",
+      "angleLabel": "Tinggi",
+      "camera": "Kamera_S16",
+      "cameraPos": [
+        0.15,
+        -9.699,
+        5.074
+      ],
+      "targetPos": [
+        0.15,
+        0.45,
+        1.38
+      ],
+      "azimuthDeg": 0.0,
+      "pitchDeg": -20.0,
+      "dist": 10.8,
+      "lensMm": 46.0,
+      "axisSide": "south_minus_y",
+      "axisY": 0.35,
+      "screenDir": "left_to_right",
+      "eyeline": {
+        "subject": "popo",
+        "screenSide": "left",
+        "lookDir": "screen_right",
+        "pairId": null,
+        "note": "Bookend Wide High-Angle: Bobol & Popo kiri, meja peta tengah, Cupi & Bambang kanan — sumbu 180° utuh"
+      },
+      "characters": [
+        "bobol",
+        "popo",
+        "cupi",
+        "bambang"
+      ],
+      "actorStaging": {
+        "bobol": {
+          "pos": [
+            -2.52,
+            0.25,
+            0.0
+          ],
+          "rotZ": 26.0,
+          "gaze": [
+            0.05,
+            0.0
+          ],
+          "screenRightDot": 0.438
+        },
+        "popo": {
+          "pos": [
+            -1.12,
+            0.15,
+            0.0
+          ],
+          "rotZ": 22.0,
+          "gaze": [
+            0.045,
+            0.008
+          ],
+          "screenRightDot": 0.375
+        },
+        "cupi": {
+          "pos": [
+            1.62,
+            0.25,
+            0.0
+          ],
+          "rotZ": -24.0,
+          "gaze": [
+            -0.048,
+            -0.005
+          ],
+          "screenRightDot": -0.407
+        },
+        "bambang": {
+          "pos": [
+            3.02,
+            0.72,
+            0.0
+          ],
+          "rotZ": -26.0,
+          "gaze": [
+            -0.052,
+            -0.025
+          ],
+          "screenRightDot": -0.438
+        }
+      },
+      "actions": {
+        "bobol": [
+          "AN_Popo_join_group_huddle"
+        ],
+        "popo": [
+          "AN_Popo_spin_star"
+        ],
+        "cupi": [
+          "AN_Popo_laugh_together"
+        ],
+        "bambang": [
+          "AN_Popo_head_pat_receive"
+        ]
+      },
+      "dialog": [
+        {
+          "speaker": "popo",
+          "start": 910,
+          "end": 954,
+          "text": "Ayo mulai petualangannya, semuanya!"
+        }
+      ],
+      "props": {
+        "bola": "front_left",
+        "bintang": "desk_center"
+      }
+    }
+  ],
+  "qaFrames": [
+    34,
+    94,
+    152,
+    212,
+    272,
+    330,
+    392,
+    452,
+    512,
+    572,
+    630,
+    692,
+    752,
+    812,
+    872,
+    932
+  ],
+  "poseQaFrames": [
+    {
+      "id": "P01",
+      "shot": "S04",
+      "frame": 204,
+      "label": "P01 S04 · Pair A1: Popo MCU -> Kanan"
+    },
+    {
+      "id": "P02",
+      "shot": "S05",
+      "frame": 264,
+      "label": "P02 S05 · Pair A2: Cupi MCU <- Kiri"
+    },
+    {
+      "id": "P03",
+      "shot": "S08",
+      "frame": 444,
+      "label": "P03 S08 · Pair B1: Bambang MS Rendah"
+    },
+    {
+      "id": "P04",
+      "shot": "S09",
+      "frame": 506,
+      "label": "P04 S09 · Pair B2: Popo CU Rendah"
+    },
+    {
+      "id": "P05",
+      "shot": "S10",
+      "frame": 564,
+      "label": "P05 S10 · Pair B3: Bambang CU Tinggi"
+    },
+    {
+      "id": "P06",
+      "shot": "S11",
+      "frame": 630,
+      "label": "P06 S11 · Insert Bintang (Sejajar)"
+    },
+    {
+      "id": "P07",
+      "shot": "S13",
+      "frame": 744,
+      "label": "P07 S13 · Pair C1: Bobol MCU -> Kanan"
+    },
+    {
+      "id": "P08",
+      "shot": "S14",
+      "frame": 804,
+      "label": "P08 S14 · Pair C2: Cupi MCU Rendah <-"
+    }
+  ]
+}

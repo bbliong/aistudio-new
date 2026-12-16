@@ -6,21 +6,21 @@ Branch feature/shorts-pipeline. Lanjutkan dari [panduan generator dan QA](../.ag
 
 | Kebutuhan | File dan cara pakai |
 | --- | --- |
-| Rig | [Popo Master](../characters/popo/Popo_Master.blend) dengan 71 Action dari tujuh paket, 38 tulang dan 21 shape key mulut. Pilih Gerak Popo di NLA Editor. |
-| Solo | [Popo Naskah](../characters/popo/sutradara/Popo_Naskah.blend) dan [naskah](../characters/popo/sutradara/naskah.json). Gerak spontan, mengambil dan meletakkan bintang. |
-| Percakapan | [Popo dan Ido](../characters/popo/dialog/Popo_Ido.blend) dan [naskah](../characters/popo/dialog/naskah.json). Putar Dialog untuk playback, Percakapan untuk menyunting rig. |
-| Tonton | [MP4](../characters/popo/dialog/Popo_Ido.mp4) berisi 265 frame pada 24 fps, 672×504, 11,04 detik dengan subtitle tanpa audio (framing medium bersih 0 intrusi tepi). [Lembar pose](../characters/popo/dialog/Ringkas.jpg). |
-| Ekspresi Ekstrem | [Ekspresi_Ekstrem.blend](../characters/popo/ekspresi-ekstrem/Ekspresi_Ekstrem.blend), [MP4 27s](../characters/popo/ekspresi-ekstrem/Ekspresi_Ekstrem.mp4), [Matriks 4×5](../characters/popo/ekspresi-ekstrem/Ringkas.png), [Fase Popo](../characters/popo/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Popo.png), dan [Fase Cupi (heterokromia)](../characters/popo/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png) — 5 emosi ekstrem (*tertawa lepas, menangis, marah, takut, malu*) × 3 fase (*Sebelum → Puncak → Pulih*). |
-| Scene Library MP4 | [Scene_Library.mp4](../characters/popo/scene-library/Scene_Library.mp4) (`720×540`, 24 fps, 40,0s, badge framing/angle/sumbu 180° + subtitle) dan [subtitles.srt](../characters/popo/scene-library/subtitles.srt). |
-| Web | Jalankan npx vite --host 127.0.0.1 --port 5188 lalu buka [studio dialog](http://127.0.0.1:5188/characters/popo/dialog/). Pilih satu bagian dan geser intensitas atau sudut wajah. Panel Three.js memakai rig bicara Popo dan gestur pendek yang mendekati dialog. Kedua karakter tampil bersama dalam video. |
+| Rig | [Popo.blend](../characters/popo/Popo.blend) (+ `<Nama>.blend` pada 10 kucing Halo lain & `naoki/Naoki.blend` — tepat 1 `.blend` master terbaru per karakter) dengan 71 Action, 38 tulang, dan 21 shape key mulut. Pilih Gerak Popo di NLA Editor. |
+| Solo | [Popo Naskah](../scenes/sutradara/Popo_Naskah.blend) dan [naskah](../scenes/sutradara/naskah.json). Gerak spontan, mengambil dan meletakkan bintang. |
+| Percakapan | [Popo dan Ido](../scenes/dialog/Popo_Ido.blend) dan [naskah](../scenes/dialog/naskah.json). Putar Dialog untuk playback, Percakapan untuk menyunting rig. |
+| Tonton | [MP4](../scenes/dialog/Popo_Ido.mp4) berisi 265 frame pada 24 fps, 672×504, 11,04 detik dengan subtitle tanpa audio (framing medium bersih 0 intrusi tepi). [Lembar pose](../scenes/dialog/Ringkas.jpg). |
+| Ekspresi Ekstrem | [Ekspresi_Ekstrem.blend](../scenes/ekspresi-ekstrem/Ekspresi_Ekstrem.blend), [MP4 27s](../scenes/ekspresi-ekstrem/Ekspresi_Ekstrem.mp4), [Matriks 4×5](../scenes/ekspresi-ekstrem/Ringkas.png), [Fase Popo](../scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Popo.png), dan [Fase Cupi (heterokromia)](../scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png) — 5 emosi ekstrem (*tertawa lepas, menangis, marah, takut, malu*) × 3 fase (*Sebelum → Puncak → Pulih*). |
+| Scene Library MP4 | [Scene_Library.mp4](../scenes/scene-library/Scene_Library.mp4) (`720×540`, 24 fps, 40,0s, badge framing/angle/sumbu 180° + subtitle) dan [subtitles.srt](../scenes/scene-library/subtitles.srt). |
+| Web | Jalankan dari `rig-gambar/`: `npx vite --host 127.0.0.1 --port 5188` lalu buka [studio dialog](http://127.0.0.1:5188/blender/scenes/dialog/). Pilih satu bagian dan geser intensitas atau sudut wajah. Panel Three.js memakai rig bicara Popo dan gestur pendek yang mendekati dialog. Kedua karakter tampil bersama dalam video. |
 
 ## Peta pekerjaan
 
 - tools/halo_cats/build_popo_master.py menyusun master dari rig bicara dan tujuh paket asli. direct_popo.py dan popo_plan.py menangani naskah solo.
-- dialog_plan.py membaca katalog Ido dan rentang lokal paket Popo. dialog_acting.py mengatur emosi, tatapan, respons dan amplitudo WAV. direct_dialog.py membangun rig, kamera, kontak bola, subtitle, suara dan Sequencer. Hasil penjadwalan ada di [timeline](../characters/popo/dialog/timeline.json).
+- dialog_plan.py membaca katalog Ido (`blender/characters/ido/gerak.json`) dan rentang lokal paket di `blender/packs/`. dialog_acting.py mengatur emosi, tatapan, respons dan amplitudo WAV. direct_dialog.py membangun rig, kamera, kontak bola, subtitle, suara dan Sequencer. Hasil penjadwalan ada di [timeline](../scenes/dialog/timeline.json).
 - Pilihan emosi memakai kata, tanda baca dan konteks pertanyaan sebelumnya. Transisi antarpose dialog memakai bobot bertahap. Potongan sumber lainnya masih memakai cut langsung. Ada 25 pilihan solo dan 46 gerak dengan ketergantungan. Dorongan bola pertama memakai dua rig aktif.
 - Popo menjadi pemeran utama. Satu dari sepuluh kucing lain dapat menjadi pasangan dalam setiap pembuatan dialog. Semua pasangan telah melalui uji pembuatan singkat. Peninjauan visual lengkap diprioritaskan untuk Popo–Ido.
-- WAV contoh sintetis di characters/popo/bicara/contoh.wav hanya untuk menguji input. Uji terpisah memeriksa 170 frame audio, 105 frame hening dan kemasan suara di Blender. Belum ada rekaman asli untuk lima kalimat demo.
+- WAV contoh sintetis di `blender/scenes/bicara/contoh.wav` hanya untuk menguji input. Uji terpisah memeriksa 170 frame audio, 105 frame hening dan kemasan suara di Blender. Belum ada rekaman asli untuk lima kalimat demo.
 
 ## Pemeriksaan dan pekerjaan berikutnya
 

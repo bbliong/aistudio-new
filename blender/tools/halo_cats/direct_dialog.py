@@ -17,8 +17,8 @@ from adapt_popo_motion import POPO_DIR, aim_camera, clear_pose, setup_render
 from build_scene_library import text_to_visemes, VISEME_NAMES, EXPR_MOUTH_NAMES
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--script", type=Path, default=POPO_DIR/"dialog/naskah.json")
-parser.add_argument("--out", type=Path, default=POPO_DIR/"dialog")
+parser.add_argument("--script", type=Path, default=ROOT/"scenes/dialog/naskah.json")
+parser.add_argument("--out", type=Path, default=ROOT/"scenes/dialog")
 parser.add_argument("--qa", action="store_true")
 parser.add_argument("--gpu", action="store_true")
 parser.add_argument("--mp4", action="store_true")
@@ -26,13 +26,13 @@ args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
 script = json.loads(args.script.read_text(encoding="utf-8-sig"))
 beats = schedule(script,args.script.parent)
 partner = script.get("partner","ido")
-pack = ROOT/"characters"/partner/"gerak-popo"
+pack = ROOT/"characters"/partner
 size = json.loads((pack/"gerak.json").read_text(encoding="utf8"))["scale"]
 spacing = max(.98, .65*(size+.7))
 
 out = args.out.resolve()
 out.mkdir(exist_ok=True,parents=True)
-bpy.ops.wm.open_mainfile(filepath=str(POPO_DIR/"Popo_Master.blend"))
+bpy.ops.wm.open_mainfile(filepath=str(POPO_DIR/"Popo.blend"))
 stage = bpy.context.scene
 stage.name = "Percakapan"
 stage.timeline_markers.clear()
@@ -40,7 +40,7 @@ stage.frame_end = beats[-1]["end"]
 stage.camera.constraints.clear()
 aim_camera(stage.camera, Vector((0,0,1.01)),0,11,.3,4.7)
 popo = list(stage.objects)
-with bpy.data.libraries.load(str(pack/f"{partner.title()}_Gerak_Popo.blend"),link=False) as (src,dst):
+with bpy.data.libraries.load(str(pack/f"{partner.title()}.blend"),link=False) as (src,dst):
     dst.objects = [n for n in src.objects if not n.startswith(("WGT_", "Kamera"))]
 ido = list(dst.objects)
 for obj in ido:
