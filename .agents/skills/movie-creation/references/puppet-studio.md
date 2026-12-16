@@ -1,22 +1,22 @@
 # Puppet Studio 2D
 
 Gunakan panduan ini ketika sedang mengerjakan repo Puppet Studio. Baca `AGENTS.md`, `README.md`, dan skema yang dipakai scene versi workspace. Sesuaikan dengan rute, aset, dan jalur render yang tersedia di versi itu.
-Untuk produksi dialog Blender dengan Popo dan satu kucing Halo, gunakan [alur penyutradaraan dan uji dialog](../../character-creation/references/dialog-halo.md). Periksa [handoff Popo](../../../../docs/HANDOFF_POPO_DIALOG.md) sebelum meneruskan adegan.
+Untuk produksi dialog Blender dengan Popo dan satu kucing Halo, gunakan [alur penyutradaraan dan uji dialog](../../character-creation/references/dialog-halo.md). Periksa [handoff Popo](../../../../blender/docs/HANDOFF_POPO_DIALOG.md) sebelum meneruskan adegan.
 
 ## Peta keputusan ke file proyek
 
 | Keputusan | Lokasi yang diperiksa |
 | --- | --- |
-| Shot, background, FPS, durasi, dan QA | `scenes/*.json` dengan `cuts`, `background`, `fps`, `frameCount`, dan `qaFrames` |
-| Cut aktif dan kamera antar shot | `engine/multi_rig.js` pada scene multi-rig |
-| Cast, posisi, skala, arah, dan lintasan | `actors[]` dan `path` di scene. Evaluator jalurnya di `engine/path.js` |
-| Pose manual dan interpolation | `choreography.preset` bernilai `manual`, `rigPose`, `rigKeyframes`, `engine/rig.js`, `engine/rig_pose.js` |
-| Aksi dengan preset, wajah, atau dialog | Track yang dipakai oleh scene, `engine/acting.js`, evaluator rig dan ekspresi |
-| Artwork pose dan kontrol editornya | `characters/<id>/character-full.json`, `engine/rig_pose_art.js`, `studio/rig-controls.js` |
-| Palette latar | `backgroundPalette` di scene, `backgrounds/palettes/`, `engine/assets.js`, `engine/background_palette.js` |
-| Tumpang tindih, efek cel, dan shadow | `actors[].depth`, `occlusionMasks`, `compositing`, dan `engine/compositing.js` |
-| Kilat dan trek suara adegan | `lightning.keyframes` dan `audio` di scene, `engine/compositing.js`, `engine/studio_player.js`, dan `tools/render_chrome.mjs` |
-| Inspect waktu dan Contact Sheet QA | `studio/index.html`, `engine/studio_player.js`, dan `engine/renderer.js` |
+| Shot, background, FPS, durasi, dan QA | `rig-gambar/scenes/*.json` dengan `cuts`, `background`, `fps`, `frameCount`, dan `qaFrames` |
+| Cut aktif dan kamera antar shot | `rig-gambar/engine/multi_rig.js` pada scene multi-rig |
+| Cast, posisi, skala, arah, dan lintasan | `actors[]` dan `path` di scene. Evaluator jalurnya di `rig-gambar/engine/path.js` |
+| Pose manual dan interpolation | `choreography.preset` bernilai `manual`, `rigPose`, `rigKeyframes`, `rig-gambar/engine/rig.js`, `rig-gambar/engine/rig_pose.js` |
+| Aksi dengan preset, wajah, atau dialog | Track yang dipakai oleh scene, `rig-gambar/engine/acting.js`, evaluator rig dan ekspresi |
+| Artwork pose dan kontrol editornya | `shared/characters/<id>/character-full.json`, `rig-gambar/engine/rig_pose_art.js`, `rig-gambar/studio/rig-controls.js` |
+| Palette latar | `backgroundPalette` di scene, `shared/backgrounds/palettes/`, `rig-gambar/engine/assets.js`, `rig-gambar/engine/background_palette.js` |
+| Tumpang tindih, efek cel, dan shadow | `actors[].depth`, `occlusionMasks`, `compositing`, dan `rig-gambar/engine/compositing.js` |
+| Kilat dan trek suara adegan | `lightning.keyframes` dan `audio` di scene, `rig-gambar/engine/compositing.js`, `rig-gambar/engine/studio_player.js`, dan `rig-gambar/tools/render_chrome.mjs` |
+| Inspect waktu dan Contact Sheet QA | `rig-gambar/studio/index.html`, `rig-gambar/engine/studio_player.js`, dan `rig-gambar/engine/renderer.js` |
 
 ## Authoring scene
 
@@ -38,7 +38,7 @@ Untuk produksi dialog Blender dengan Popo dan satu kucing Halo, gunakan [alur pe
 
 ```sh
 qa_dir="$(mktemp -d)"
-npm run qa:chrome -- --scene scenes/rig_popo_tidur.json --out "$qa_dir"
+cd rig-gambar && npm run qa:chrome -- --scene scenes/rig_popo_tidur.json --out "$qa_dir"
 ```
 
 - Miliki satu atau lebih frame QA per cut, kedua sisi transisi penting, puncak gerak sekunder, bagian referensi yang menentukan grounding, dan frame akhir.
@@ -59,11 +59,11 @@ npm run qa:chrome -- --scene scenes/rig_popo_tidur.json --out "$qa_dir"
 - Audit perubahan warna melalui palet OKLCH latar jauh, tengah, dekat, dan bayangan. Terapkan warna sesuai material dan level, lalu cek hubungan Popo dengan set pada wide serta close.
 - Ukuran shot, waktu, skala, dan amplitudo di tabel ini berasal dari shot Popo. Pilih nilainya lagi sesuai brief dan aset setiap adegan.
 
-Contoh implementasi pada `scenes/rig_popo_tidur.json`. [Demo Popo](https://studio.bbliong.io/demo-popo) · [Palet Depth Ruang Tamu](https://studio.bbliong.io/backgrounds/palettes/living-room.html)
+Contoh implementasi pada `rig-gambar/scenes/rig_popo_tidur.json`. [Demo Popo](https://studio.bbliong.io/demo-popo) · [Palet Depth Ruang Tamu](https://studio.bbliong.io/shared/backgrounds/palettes/living-room.html)
 
 ## Contoh produksi Popo terbangun karena petir
 
-Gunakan `storyboards/popo_tidur_petir.md` dan gambar panelnya untuk melihat maksud tiap shot. Cocokkan panel dengan `scenes/popo_tidur_petir.json`, paket karakter `characters/popo/character-full.json`, dan trek stereo `scenes/audio/popo_tidur_petir.m4a`. Durasi 8 detik terdiri dari 240 frame pada 30 FPS. Nilai waktu di bawah adalah contoh untuk adegan ini.
+Gunakan `references/storyboards/popo_tidur_petir.md` dan gambar panelnya untuk melihat maksud tiap shot. Cocokkan panel dengan `rig-gambar/scenes/popo_tidur_petir.json`, paket karakter `shared/characters/popo/character-full.json`, dan trek stereo `rig-gambar/scenes/audio/popo_tidur_petir.m4a`. Durasi 8 detik terdiri dari 240 frame pada 30 FPS. Nilai waktu di bawah adalah contoh untuk adegan ini.
 
 | Beat | Shot dan frame player | Hal yang dijaga |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ Gunakan `storyboards/popo_tidur_petir.md` dan gambar panelnya untuk melihat maks
 4. **Suara.** Susun ambience, cue guntur, dan ekornya pada satu trek mulai dari detik nol. Tempatkan guntur sekitar sepertiga detik setelah awal kilat agar pemicu dan respons terbaca. Isi `audio` dengan path relatif repo. Studio memulai adegan dari awal saat pengguna memilih **Putar dengan suara**. Jalur `render:chrome` menyertakan trek ini di MP4.
 5. **Edit dan QA.** Impor JSON scene dengan **Impor proyek** di Editor Rig. Impor mendukung satu aktor manual dan memuat keyframe pose. Kamera, palet, dan audio tetap merujuk ke JSON adegan. Frame editor mulai dari 0, sehingga F108 di player adalah F107 di editor pada 30 FPS. Uji scrub, play/pause, dan tarik salah satu pin pada pose bangun. Periksa F54/55 dan F96/97 untuk perpindahan shot, F88/89 untuk kilat, F98–108 untuk urutan respons, lalu F209 dan F240 untuk kedipan dan pose akhir.
 
-Jalankan dari root checkout. Preview dilayani oleh `npm run preview:studio` pada `http://127.0.0.1:4175/studio/index.html?scene=scenes/popo_tidur_petir.json`. Gunakan Node 22+, Chrome/Chromium, dan FFmpeg untuk jalur render ini.
+Jalankan dari folder `rig-gambar/`. Preview dilayani oleh `npm run preview:studio` pada `http://127.0.0.1:4175/studio/index.html?scene=scenes/popo_tidur_petir.json`. Gunakan Node 22+, Chrome/Chromium, dan FFmpeg untuk jalur render ini.
 
 ```sh
 npm run sync:scenes

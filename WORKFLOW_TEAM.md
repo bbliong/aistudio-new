@@ -3,7 +3,7 @@
 Dokumen ini adalah panduan operasional standar untuk produksi animasi 2D di **Muse Connect Studio** menggunakan `puppet-studio` (`https://github.com/bbliong/puppet-studio.git`) dengan seluruh koordinasi terpusat di **Kanban** dan **GitHub**:
 
 - **1 Lead (`@Tori Kara`):** Pengatur proyek di Kanban, pembuat **Storyboard**, pembuat **Character Sheet** (latar `#FFFFFF` polos, 6 komponen terpisah + turnaround depan/belakang) & **Background 16:9** (via Google Gemini App / Nano Banana), pengunggah aset karakter & latar ke GitHub `puppet-studio`, serta gerbang **QA Akhir** (`SHIP` / `NO-SHIP`).
-- **3 Pekerja Paralel (`@Shoyu`, `@Curry`, `@Miso`):** **2D Shot Animator (`puppet-studio`)** yang masing-masing mengambil 1 tiket Kanban per *shot* dan mengerjakan file `scenes/<proyek>_shotXX.json` miliknya secara paralel di VM masing-masing.
+- **3 Pekerja Paralel (`@Shoyu`, `@Curry`, `@Miso`):** **2D Shot Animator (`rig-gambar/`)** yang masing-masing mengambil 1 tiket Kanban per *shot* dan mengerjakan file `rig-gambar/scenes/<proyek>_shotXX.json` miliknya secara paralel di VM masing-masing.
 
 ---
 
@@ -11,23 +11,23 @@ Dokumen ini adalah panduan operasional standar untuk produksi animasi 2D di **Mu
 
 1. **Persiapan Proyek, Aset & Storyboard (`@Tori Kara` — Lead):**
    - Siapkan **Character Sheet** (latar `#FFFFFF` polos, 6 komponen terpisah: `torso`, `arm_near`, `arm_far`, `leg_near`, `leg_far`, `tail`, plus turnaround depan/belakang bila scene butuh rotasi sudut) dan **Background 16:9** via Google Gemini App (Nano Banana).
-   - Pastikan paket karakter (`characters/<nama>/character.json` + `sprites/*.png`) dan latar (`backgrounds/<nama_bg>.jpg`) sudah ter-commit & ter-push ke `https://github.com/bbliong/puppet-studio.git` (`main`).
+   - Pastikan paket karakter (`shared/characters/<nama>/character.json` + `sprites/*.png`) dan latar (`shared/backgrounds/<nama_bg>.jpg`) sudah ter-commit & ter-push ke `https://github.com/bbliong/puppet-studio.git` (`main`).
    - Susun **Storyboard** dan pecah menjadi **1 tiket Kanban per shot** (`[TASK_CREATE ...]` untuk `@Shoyu`, `@Curry`, `@Miso`), berisi:
-     - Nama file target: `scenes/<proyek>_shotXX.json`
+     - Nama file target: `rig-gambar/scenes/<proyek>_shotXX.json`
      - Karakter & Background yang dipakai
      - Durasi (`fps`, `frameCount`), `path` / lintasan, `camera`, `choreography`, daftar `expressions`, serta `motionArcs`.
 
 2. **Pengerjaan Shot Paralel (`@Shoyu`, `@Curry`, `@Miso`):**
    - Ambil tiket Kanban yang ditugaskan (`status=running` otomatis atau mulai bekerja sesuai brief tiket).
    - Jalankan `git pull origin main` pada repo `puppet-studio` sebelum mulai.
-   - Buat atau ubah **hanya** file `scenes/<proyek>_shotXX.json` sesuai tiket Kanban masing-masing:
+   - Buat atau ubah **hanya** file `rig-gambar/scenes/<proyek>_shotXX.json` sesuai tiket Kanban masing-masing:
      - Contoh paralel:
-       - `@Shoyu` → `scenes/ep01_shot01.json`
-       - `@Curry` → `scenes/ep01_shot02.json`
-       - `@Miso` → `scenes/ep01_shot03.json`
-   - **Larangan Anti-Konflik (WAJIB):** Dilarang mengedit `scenes/index.json` atau file `scenes/*.json` milik pekerja lain.
-   - Jalankan `npm test` (`node --test test/engine.test.mjs`) untuk memverifikasi validitas JSON, ketersediaan sprite/background di disk, path, dan FK rig.
-   - `git add scenes/<proyek>_shotXX.json` → `git commit` → `git push origin main` (bila terjadi non-fast-forward karena pekerja lain baru saja push, jalankan `git pull --rebase origin main` lalu `git push origin main`).
+       - `@Shoyu` → `rig-gambar/scenes/ep01_shot01.json`
+       - `@Curry` → `rig-gambar/scenes/ep01_shot02.json`
+       - `@Miso` → `rig-gambar/scenes/ep01_shot03.json`
+   - **Larangan Anti-Konflik (WAJIB):** Dilarang mengedit `rig-gambar/scenes/index.json` atau file `rig-gambar/scenes/*.json` milik pekerja lain.
+   - Jalankan `cd rig-gambar && npm test` (`node --test test/engine.test.mjs`) untuk memverifikasi validitas JSON, ketersediaan sprite/background di disk, path, dan FK rig.
+   - `git add rig-gambar/scenes/<proyek>_shotXX.json` → `git commit` → `git push origin main` (bila terjadi non-fast-forward karena pekerja lain baru saja push, jalankan `git pull --rebase origin main` lalu `git push origin main`).
    - Perbarui tiket Kanban ke `review` via `[TASK_UPDATE status=review note="..."]` dengan menyertakan hash commit GitHub dan ringkasan test.
 
 3. **Review & Approval Akhir (`@Tori Kara` — Lead):**

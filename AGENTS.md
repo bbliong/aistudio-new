@@ -6,20 +6,29 @@ Read this file **before** creating or modifying any scene, character, accessory,
 
 ---
 
+## 0. Repository Layout (Two Workflows + Shared + References)
+
+- **`blender/`** — **Workflow Blender (3D-to-2D):** `.blend` character rigs, 71-action Popo master/motion/dialog/scene packages (`blender/characters/`), Python Blender generators (`blender/tools/`), Blender docs (`blender/docs/`), and Python unit tests (`blender/test/`).
+- **`rig-gambar/`** — **Workflow Rig Manual Gambar 2D (JS Studio + Three.js preview):** HTML5 Canvas 2D puppet engine (`rig-gambar/engine/`), declarative JSON scenes (`rig-gambar/scenes/`), interactive studio & manual rig editor (`rig-gambar/studio/`), Three.js 3D-to-2D preview (`rig-gambar/poc-bingo-3d-2d.html`), Express/Vite server (`rig-gambar/server.ts`, `rig-gambar/vite.config.ts`), Node CLI tools (`rig-gambar/tools/`), and Node tests (`rig-gambar/test/`).
+- **`shared/`** — **Shared Assets (no duplication):** 2D character sprite packs, `character.json`/`character-full.json`, and Blender→WebGL `<id>_2d.glb` exports (`shared/characters/`), plus shared production backgrounds & palettes (`shared/backgrounds/`).
+- **`references/`** — **Reference Materials (separate from Halo/Popo production):** `references/bluey-reference/`, `references/characters/{bingo,bluey}/`, `references/backgrounds/yoga_*.jpg`, `references/motion-sets/`, and `references/storyboards/`.
+
+---
+
 ## 1. Golden Rules for 2D Animation Quality (MANDATORY)
 
-1. **Always Use Real Illustrated Character Packs (`characters/*/character.json`)**
-   - **NEVER** draw procedural vector characters (stick figures, primitive oval heads/limbs) when rigged sprite packs exist under `characters/`.
-   - Every character must animate through `engine/rig.js` + `engine/skinning.js` with `rendering.meshSkinning: true` so limbs, tails, and torsos deform organically without rigid seams.
-   - Five-sprite character packs (e.g., `bambang`, `popo`) omit `arm_far.png`; `engine/actor_drawer.js` automatically falls back to `arm_near_open.png`.
+1. **Always Use Real Illustrated Character Packs (`shared/characters/*/character.json` or `character-full.json`)**
+   - **NEVER** draw procedural vector characters (stick figures, primitive oval heads/limbs) when rigged sprite packs exist under `shared/characters/`.
+   - Every character must animate through `rig-gambar/engine/rig.js` + `rig-gambar/engine/skinning.js` with `rendering.meshSkinning: true` so limbs, tails, and torsos deform organically without rigid seams.
+   - Five-sprite character packs (e.g., `bambang`, `popo`) omit `arm_far.png`; `rig-gambar/engine/actor_drawer.js` automatically falls back to `arm_near_open.png`.
 
-2. **Scenes Must Be Declarative JSON (`scenes/*.json`)**
-   - Put choreography, timing, camera, lighting, occlusion masks, and cast placement in `scenes/<name>.json` — **NEVER** hardcode shot choreography or frame numbers inside `engine/renderer.js`.
+2. **Scenes Must Be Declarative JSON (`rig-gambar/scenes/*.json`)**
+   - Put choreography, timing, camera, lighting, occlusion masks, and cast placement in `rig-gambar/scenes/<name>.json` — **NEVER** hardcode shot choreography or frame numbers inside `rig-gambar/engine/renderer.js`.
    - Use default single-rig mode for simple 1-character shots (`shot01`–`shot03`). Use `"mode": "multi_rig"` for scenes that need manual actor tracks across cuts, doorway depth layers, or an ensemble cast. A multi-cut scene can have a single actor, as in `popo_tidur_petir`.
    - Use `"interpolation": "smooth"` on keyframe paths to keep momentum through waypoints without overshooting during pauses.
 
 3. **Character-to-Background Visual Integration Rules (No "Pasted-On" Look)**
-   - **Bluey illustration reference for every set**: Before creating or revising a background, layout, foreground layer, prop, or accessory, open the relevant illustration in `backgrounds/`. Use `living_room.jpg` as an interior reference and `shot07_garden_lunch.png` for outdoor picnic staging. Match the Bluey-style palette, shape language, line weight, perspective, and simple cel shadows throughout the shot. Carry the same treatment from large furniture down to food and handheld objects. Check a rendered wide frame for layout and a close-up for prop detail against the reference.
+   - **Bluey illustration reference for every set**: Before creating or revising a background, layout, foreground layer, prop, or accessory, open the relevant illustration in `shared/backgrounds/`. Use `shared/backgrounds/living_room.jpg` as an interior reference and `shared/backgrounds/shot07_garden_lunch.png` for outdoor picnic staging. Match the Bluey-style palette, shape language, line weight, perspective, and simple cel shadows throughout the shot. Carry the same treatment from large furniture down to food and handheld objects. Check a rendered wide frame for layout and a close-up for prop detail against the reference.
    - **Cel-Multiply Contact Shadows**: Always enable `compositing.celMultiplyShadow: true`. Warm mahogany/terracotta `multiply` shadows allow rug/floor patterns to show richly through the shadow, paired with FK-tracked per-foot contact shadows that soften when paws lift mid-stride.
    - **Per-Actor `source-atop` Environmental Lighting**: Always set `compositing.topLightAlpha` (overhead ceiling/sky light rim) and `compositing.floorBounceAlpha` (warm floor/rug bounce light onto paws and lower legs).
    - **Depth Atmosphere**: Mid-depth actors (`"depth": "mid"`) must receive subtle atmospheric lift (`compositing.midHazeAlpha` and `compositing.midBlurPx`) so they visually recede behind foreground occlusion planes.
@@ -75,14 +84,14 @@ Keep every JS file **small, single-responsibility, and acyclic**. Pure math/eval
 
 ## 3. How to Add a New Scene or Accessory
 
-### A. Adding a New `multi_rig` Scene (`scenes/<project>_shotXX.json`)
+### A. Adding a New `multi_rig` Scene (`rig-gambar/scenes/<project>_shotXX.json`)
 ```json
 {
   "id": "ep02_shot01_example",
   "title": "Shot Example — Multi-Rig Cast",
   "mode": "multi_rig",
-  "character": "characters/bluey/character.json",
-  "background": "backgrounds/living_room.jpg",
+  "character": "references/characters/bluey/character.json",
+  "background": "shared/backgrounds/living_room.jpg",
   "width": 1920,
   "height": 1080,
   "fps": 30,
@@ -112,7 +121,7 @@ Keep every JS file **small, single-responsibility, and acyclic**. Pure math/eval
     {
       "id": "bluey_lead",
       "label": "Bluey",
-      "character": "characters/bluey/character.json",
+      "character": "references/characters/bluey/character.json",
       "depth": "front",
       "accessory": null,
       "start": 0.0,
@@ -137,7 +146,7 @@ Keep every JS file **small, single-responsibility, and acyclic**. Pure math/eval
 ```
 
 ### B. Adding a New Pluggable Accessory
-1. Create `engine/accessories/<my_prop>.js`:
+1. Create `rig-gambar/engine/accessories/<my_prop>.js`:
    ```js
    export const myPropAccessory = {
      id: "my_prop",
@@ -147,9 +156,9 @@ Keep every JS file **small, single-responsibility, and acyclic**. Pure math/eval
      },
    };
    ```
-2. Import and call `registerAccessory(myPropAccessory)` inside `engine/accessories/index.js`.
-3. Reference `"accessory": "my_prop"` inside any actor in `scenes/*.json`.
-4. Add a unit test asserting `hasAccessory("my_prop")` in `test/engine.test.mjs`.
+2. Import and call `registerAccessory(myPropAccessory)` inside `rig-gambar/engine/accessories/index.js`.
+3. Reference `"accessory": "my_prop"` inside any actor in `rig-gambar/scenes/*.json`.
+4. Add a unit test asserting `hasAccessory("my_prop")` in `rig-gambar/test/engine.test.mjs`.
 
 ---
 
@@ -206,24 +215,24 @@ Whenever the user provides a dialogue **transcript** (with or without an existin
 2. Keep cuts, actor keyframes, lighting cues, and soundtrack timing on the same scene clock. Check the actor on both sides of each cut. When changing illustrated pose artwork, align contact points across the change and check that the moving parts can be edited in the rig.
 3. Test the scene in the interactive player with sound, inspect the key frames in a contact sheet, and verify the audio track in the delivered video when the scene includes sound. For manual single-actor scenes, verify the timeline opens via **Impor proyek** in Editor Rig.
 
-Use the [Movie Creation guide for Puppet Studio](.agents/skills/movie-creation/references/puppet-studio.md#contoh-produksi-popo-terbangun-karena-petir) and the [Popo storyboard](storyboards/popo_tidur_petir.md) for a complete example.
+Use the [Movie Creation guide for Puppet Studio](.agents/skills/movie-creation/references/puppet-studio.md#contoh-produksi-popo-terbangun-karena-petir) and the [Popo storyboard](references/storyboards/popo_tidur_petir.md) for a complete example.
 
 ---
 
 ## 5. Multi-Agent Team Coordination Rules (Kanban + GitHub)
 
 When working in parallel with other AI animators (see `WORKFLOW_TEAM.md`):
-- **Shot Animators** edit **ONLY** their assigned `scenes/<project>_shotXX.json`.
-- **NEVER** edit `scenes/index.json` or another worker's `scenes/*.json` unless acting as the Studio Lead running `npm run sync:scenes`.
-- **NEVER** break backwards compatibility of Shots 01–04 when evolving `engine/`.
+- **Shot Animators** edit **ONLY** their assigned `rig-gambar/scenes/<project>_shotXX.json`.
+- **NEVER** edit `rig-gambar/scenes/index.json` or another worker's `rig-gambar/scenes/*.json` unless acting as the Studio Lead running `cd rig-gambar && npm run sync:scenes`.
+- **NEVER** break backwards compatibility of Shots 01–04 when evolving `rig-gambar/engine/`.
 
 ---
 
 ## 6. Mandatory Verification Checklist Before Finishing Any Task
 
 Every AI agent MUST run and pass all checks after the final edit:
-1. `npm test` — All `node --test test/engine.test.mjs` suites pass (0 failures). Add tests for every new pure function, scene, or registered accessory.
-2. `npm run lint` (`tsc --noEmit`) and `npm run build` — Clean build with 0 errors.
+1. **Blender workflow**: `cd blender && python3 -B -m unittest discover -s test -p "test_*.py"` — all Python unit tests pass (0 failures).
+2. **Rig-gambar workflow**: `cd rig-gambar && npm test` (`node --test test/engine.test.mjs`), `npm run lint` (`tsc --noEmit`), and `npm run build` — verify no new failures or build errors. Add tests for every new pure function, scene, or registered accessory.
 3. **Visual QA**: Verify the rendered Contact Sheet (`qaFrames`) covers every key storyboard beat and inspect for:
    - Grounded contact shadows (no floating feet)
    - Seamless hip/limb joins (no gaps on non-Bluey packs)

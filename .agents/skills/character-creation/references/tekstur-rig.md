@@ -2,9 +2,9 @@
 
 ## Sumber dan urutan transformasi
 
-Mulai dengan [Popo_Halo.blend](../../../../characters/popo/Popo_Halo.blend) di samping empat PNG aslinya. File ini sudah memiliki mesh, bobot, kontrol, driver, pose, kamera dan klip. Alur ini memerlukan sumber Popo yang utuh. File model, rig 3D, animasi 2D dan varian dalam `popo/halo/` punya fungsi berbeda. Bila sumber hilang, pulihkan sumber yang kompatibel dari proyek sebelum menjalankan generator.
+Mulai dengan [Popo_Halo.blend](../../../../blender/characters/popo/Popo_Halo.blend) di samping empat PNG aslinya. File ini sudah memiliki mesh, bobot, kontrol, driver, pose, kamera dan klip. Alur ini memerlukan sumber Popo yang utuh. File model, rig 3D, animasi 2D dan varian dalam `popo/halo/` punya fungsi berbeda. Bila sumber hilang, pulihkan sumber yang kompatibel dari proyek sebelum menjalankan generator.
 
-Urutan di [build.py](../../../../tools/halo_cats/build.py) menentukan apakah corak dan kontrol tetap selaras.
+Urutan di [build.py](../../../../blender/tools/halo_cats/build.py) menentukan apakah corak dan kontrol tetap selaras.
 
 1. `bake()` membuat dua atlas pada scene terpisah. Setelah itu buka ulang sumber untuk setiap ID agar perubahan karakter sebelumnya tidak terbawa.
 2. Pada frame 1, ganti armature ke REST dan perbarui view layer. Terapkan `silhouette()` sebelum `uv_and_color()`. Dengan begitu proyeksi menggunakan bentuk final tanpa distorsi animasi.
@@ -14,7 +14,7 @@ Urutan di [build.py](../../../../tools/halo_cats/build.py) menentukan apakah cor
 
 ## Atlas dan outline
 
-[coats.py](../../../../tools/halo_cats/coats.py) memakai bidang desain 1024 × 1024 dengan titik nol di kiri atas. Atlas RGB 2048 × 2048 menggunakan dua piksel per unit. Untuk berpindah dari contoh piksel PNG ke koordinat desain, bagi kedua koordinat dengan dua. Di mesh, koordinat tekstur adalah `(u / 1024, 1 - v / 1024)`. Jangan membalik V dua kali.
+[coats.py](../../../../blender/tools/halo_cats/coats.py) memakai bidang desain 1024 × 1024 dengan titik nol di kiri atas. Atlas RGB 2048 × 2048 menggunakan dua piksel per unit. Untuk berpindah dari contoh piksel PNG ke koordinat desain, bagi kedua koordinat dengan dua. Di mesh, koordinat tekstur adalah `(u / 1024, 1 - v / 1024)`. Jangan membalik V dua kali.
 
 `paint_uv(name,x,y,z)` menerima posisi REST `(ob.matrix_world @ v.co) * 200`. Pada mesh simetris, `.L` berada di X positif dan `.R` di X negatif. Periksa tampak depan dan tiga perempat sebelum menyimpulkan sisi dari ilustrasi yang mungkin dicerminkan.
 
@@ -35,7 +35,7 @@ Render warna memakai emission, transform Standard dan konversi sRGB lewat `rgba(
 ## Ekor, pipi dan aksesori
 
 - **Tebal seperti Popo atau Bobol.** Pertahankan jumbai ekor. Cek faktor tinggi opsional untuk Pobi, Pobo, Poncat, Pontu dan Cupi. Bedakan jumbai ekor `SM_Ekor` dari `SM_Rumbai` di dada.
-- **Ramping seperti Belang dan Ireng.** Di [details.py](../../../../tools/halo_cats/details.py) tambahkan ID ke kelompok ramping di `silhouette()`. Sembunyikan jumbai di viewport dan render. Ubah juga predikat `slim` dalam [render.py](../../../../tools/halo_cats/render.py) agar tes memeriksa bentuk yang diinginkan. Pertahankan jumlah dan urutan verteks. Sumber saat ini memakai sepuluh cincin, masing-masing 32 verteks pada ekor utama.
+- **Ramping seperti Belang dan Ireng.** Di [details.py](../../../../blender/tools/halo_cats/details.py) tambahkan ID ke kelompok ramping di `silhouette()`. Sembunyikan jumbai di viewport dan render. Ubah juga predikat `slim` dalam [render.py](../../../../blender/tools/halo_cats/render.py) agar tes memeriksa bentuk yang diinginkan. Pertahankan jumlah dan urutan verteks. Sumber saat ini memakai sepuluh cincin, masing-masing 32 verteks pada ekor utama.
 - **Kecil melengkung seperti Ido.** Selain kelompok ramping, gunakan pilihan Ido untuk ketiga nilai `radii`, `spine` dan `f`. Untuk menambah varian sejenis, gunakan satu kondisi bersama bagi ketiga pilihan itu. Menyalin hanya radius mengubah ketebalan tanpa mengikuti lengkung.
 - **Pipi dan dada.** Periksa faktor pipi di `silhouette()`, daftar penyembunyian `SM_Rumbai` dan aturan `Bintik` di `uv_and_color()`. Bila menambah ID ke daftar dengan kamus faktor, isi juga nilai dalam kamus. Pasang aksesori mengikuti contoh `bell()` dan panggil dari `customize()` khusus bagi pemiliknya. Cek apakah aksesori mengikuti tulang saat menoleh dan melompat.
 
@@ -45,7 +45,7 @@ Untuk heterokromia, tiru Cupi dengan menyalin material per sisi setelah normalis
 
 Blush diproyeksikan ke `SM_Kepala` dengan ray cast dan mengikuti induk `Kepala`. Bila proyeksi gagal setelah perubahan pipi, periksa titik awal dan posisi hit. Bulu mata memakai shape key dari masing-masing mata melalui driver. Cek kelopak kiri dan kanan terpisah saat berkedip.
 
-Untuk ekspresi baru seperti tatapan menyipit, pelajari [ekspresi Naoki](../../../../tools/naoki_v2/expression.py) sebagai contoh konsep kontrol 0–1. Inventarisasi shape key, material dan driver **pada mata kucing** terlebih dahulu. Pertahankan Basis dan urutan verteks. Buat target pada mata dan alis sesuai anatomi, beri kontrol di rig, lalu kurangi pengaruh bentuk mata dengan faktor `1 - kedip_sisi` jika kedua bentuk saling menimpa. Ikutkan bulu mata pada target yang sama. Uji nilai 0, 0,5, 1, kedipan penuh dan perpindahan pandangan. Bila ekspresi harus masuk animasi, simpan kurva di aksi yang diputar NLA dan cek batas loop. Simpan pose baru hanya bila diminta dan sesuaikan asumsi jumlah serta urutan aset dalam poses.py dan render.py bila jumlah pose berubah.
+Untuk ekspresi baru seperti tatapan menyipit, pelajari [ekspresi Naoki](../../../../blender/tools/naoki_v2/expression.py) sebagai contoh konsep kontrol 0–1. Inventarisasi shape key, material dan driver **pada mata kucing** terlebih dahulu. Pertahankan Basis dan urutan verteks. Buat target pada mata dan alis sesuai anatomi, beri kontrol di rig, lalu kurangi pengaruh bentuk mata dengan faktor `1 - kedip_sisi` jika kedua bentuk saling menimpa. Ikutkan bulu mata pada target yang sama. Uji nilai 0, 0,5, 1, kedipan penuh dan perpindahan pandangan. Bila ekspresi harus masuk animasi, simpan kurva di aksi yang diputar NLA dan cek batas loop. Simpan pose baru hanya bila diminta dan sesuaikan asumsi jumlah serta urutan aset dalam poses.py dan render.py bila jumlah pose berubah.
 
 ## Ukuran dan kontak kaki
 

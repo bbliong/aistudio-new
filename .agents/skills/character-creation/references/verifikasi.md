@@ -10,7 +10,7 @@
 $bl = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
 $flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
 $ids = @('bambang','belang','popo','bobol','cupi','ido','ireng','pobi','pobo','poncat','pontu')
-& $bl @flags tools/halo_cats/render.py -- check out/halo_cats/qa @ids
+& $bl @flags blender/tools/halo_cats/render.py -- check out/halo_cats/qa @ids
 if ($LASTEXITCODE) { throw 'Periksa ID terakhir dan traceback Blender' }
 ```
 
@@ -40,6 +40,6 @@ Buka ketiga frame preview secara berdampingan. Periksa pose diam, kedipan dan lo
 
 Untuk revisi, simpan salinan folder sebelumnya di lokasi terpisah. `--replace` menulis ulang .blend dan PNG. `poses.py` juga menyimpan ulang .blend. Jika sumber generator belum memuat pekerjaan manual, jangan mengganti berkas itu tanpa menggabungkan perubahannya. Hentikan proses pada tahap yang gagal dan pertahankan paket terakhir yang berfungsi.
 
-Untuk video lengkap, ikuti [contoh FFmpeg](../../../../HALO_KUCING.md#pemeriksaan-di-repositori). Ganti ID dan nama tampilan, pastikan urutan `halo_0001.png` sampai `halo_0192.png` lengkap. Hasil Halo standar adalah MP4 H.264, 24 fps, delapan detik tanpa audio. Setelah verifikasi, tempatkan video bersama .blend dan empat PNG dalam `characters/<id>/halo/`. Bila hanya memperbarui model, jelaskan jika video sebelumnya belum diperbarui.
+Untuk video lengkap, ikuti [contoh FFmpeg](../../../../blender/docs/HALO_KUCING.md#pemeriksaan-di-repositori). Ganti ID dan nama tampilan, pastikan urutan `halo_0001.png` sampai `halo_0192.png` lengkap. Hasil Halo standar adalah MP4 H.264, 24 fps, delapan detik tanpa audio. Setelah verifikasi, tempatkan video bersama .blend dan empat PNG dalam `blender/characters/<id>/halo/`. Bila hanya memperbarui model, jelaskan jika video sebelumnya belum diperbarui.
 
 Jalankan tes proyek dari root sesuai AGENTS.md. Laporkan ID, path paket, referensi desain, hasil check dan frame yang ditinjau. Nyatakan bagian yang masih perkiraan atau belum diverifikasi. Bedakan paket uji di out dari paket akhir yang benar-benar sudah dipasang.

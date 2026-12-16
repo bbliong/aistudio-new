@@ -1,0 +1,1334 @@
+{
+  "id": "naoki_ep01_page1_popo_test",
+  "title": "Page 1 Popo Tidur di Sofa · Poncat Sembunyi (10-19s)",
+  "mode": "multi_rig",
+  "character": "shared/characters/popo/character-full.json",
+  "background": "shared/backgrounds/naoki_sofa_bluey.png",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frameCount": 300,
+  "qaFrames": [
+    8,
+    30,
+    55,
+    80,
+    105,
+    130,
+    155,
+    175,
+    195,
+    215,
+    240,
+    265,
+    290
+  ],
+  "rendering": {
+    "meshSkinning": true,
+    "supersample": 2,
+    "contrast": 0.94,
+    "saturation": 0.97,
+    "brightness": 1.02,
+    "sepia": 0.05,
+    "edgeSoftnessPx": 0.35
+  },
+  "compositing": {
+    "celMultiplyShadow": true,
+    "bodyShadowAlpha": 0.38,
+    "footShadowAlpha": 0.3,
+    "topLightAlpha": 0.14,
+    "floorBounceAlpha": 0.2,
+    "midHazeAlpha": 0.08,
+    "midBlurPx": 0.35,
+    "sceneGlowAlpha": 0.08
+  },
+  "cuts": [
+    {
+      "id": "p1_sleep",
+      "label": "Popo tidur di sofa, Poncat sembunyi ekor mengganggu",
+      "start": 0,
+      "end": 5.6,
+      "camera": {
+        "keyframes": [
+          {
+            "t": 0,
+            "zoom": 1.15,
+            "focusX": 880,
+            "focusY": 575
+          },
+          {
+            "t": 1.4,
+            "zoom": 1.7,
+            "focusX": 920,
+            "focusY": 525
+          },
+          {
+            "t": 2.6,
+            "zoom": 2.25,
+            "focusX": 980,
+            "focusY": 495
+          },
+          {
+            "t": 4.4,
+            "zoom": 2.3,
+            "focusX": 990,
+            "focusY": 495
+          },
+          {
+            "t": 5.6,
+            "zoom": 1.9,
+            "focusX": 940,
+            "focusY": 555
+          }
+        ]
+      },
+      "occlusionMasks": [
+        [
+          [
+            280,
+            900
+          ],
+          [
+            300,
+            330
+          ],
+          [
+            430,
+            275
+          ],
+          [
+            1480,
+            275
+          ],
+          [
+            1580,
+            345
+          ],
+          [
+            1600,
+            900
+          ]
+        ]
+      ],
+      "background": "shared/backgrounds/naoki_sofa_bluey.png",
+      "compositing": {
+        "celMultiplyShadow": true,
+        "bodyShadowAlpha": 0.38,
+        "footShadowAlpha": 0.3,
+        "topLightAlpha": 0.14,
+        "floorBounceAlpha": 0.2,
+        "midHazeAlpha": 0.08,
+        "midBlurPx": 0.35,
+        "sceneGlowAlpha": 0.08
+      }
+    },
+    {
+      "id": "p1_wake",
+      "label": "Popo terbangun, Belang memperingatkan, Poncat ketahuan",
+      "start": 5.6,
+      "end": 8,
+      "camera": {
+        "keyframes": [
+          {
+            "t": 5.6,
+            "zoom": 1.55,
+            "focusX": 900,
+            "focusY": 560
+          },
+          {
+            "t": 7,
+            "zoom": 1.6,
+            "focusX": 980,
+            "focusY": 650
+          },
+          {
+            "t": 8,
+            "zoom": 1.7,
+            "focusX": 1080,
+            "focusY": 720
+          }
+        ]
+      },
+      "occlusionMasks": [
+        [
+          [
+            280,
+            900
+          ],
+          [
+            300,
+            330
+          ],
+          [
+            430,
+            275
+          ],
+          [
+            1480,
+            275
+          ],
+          [
+            1580,
+            345
+          ],
+          [
+            1600,
+            900
+          ]
+        ]
+      ],
+      "background": "shared/backgrounds/naoki_sofa_bluey.png",
+      "compositing": {
+        "celMultiplyShadow": true,
+        "bodyShadowAlpha": 0.38,
+        "footShadowAlpha": 0.3,
+        "topLightAlpha": 0.14,
+        "floorBounceAlpha": 0.2,
+        "midHazeAlpha": 0.08,
+        "midBlurPx": 0.35,
+        "sceneGlowAlpha": 0.08
+      }
+    },
+    {
+      "id": "p1_chase",
+      "label": "Popo turun sofa mengejar Poncat",
+      "start": 8,
+      "end": 10,
+      "camera": {
+        "keyframes": [
+          {
+            "t": 8,
+            "zoom": 1.7,
+            "focusX": 1080,
+            "focusY": 720
+          },
+          {
+            "t": 9,
+            "zoom": 1.85,
+            "focusX": 1200,
+            "focusY": 740
+          },
+          {
+            "t": 10,
+            "zoom": 2.0,
+            "focusX": 1300,
+            "focusY": 730
+          }
+        ]
+      },
+      "occlusionMasks": [],
+      "background": "shared/backgrounds/naoki_sofa_bluey.png",
+      "compositing": {
+        "celMultiplyShadow": true,
+        "bodyShadowAlpha": 0.38,
+        "footShadowAlpha": 0.3,
+        "topLightAlpha": 0.14,
+        "floorBounceAlpha": 0.2,
+        "midHazeAlpha": 0.08,
+        "midBlurPx": 0.35,
+        "sceneGlowAlpha": 0.08
+      }
+    }
+  ],
+  "actors": [
+    {
+      "id": "belang",
+      "label": "Belang",
+      "character": "shared/characters/belang/character-full.json",
+      "depth": "front",
+      "accessory": null,
+      "start": 0,
+      "end": 10,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 250,
+            "y": 972,
+            "scale": 0.8,
+            "view": "right"
+          },
+          {
+            "t": 1.6,
+            "x": 300,
+            "y": 972,
+            "scale": 0.8,
+            "view": "right"
+          },
+          {
+            "t": 3.2,
+            "x": 260,
+            "y": 972,
+            "scale": 0.8,
+            "view": "right"
+          },
+          {
+            "t": 4.8,
+            "x": 340,
+            "y": 972,
+            "scale": 0.8,
+            "view": "right"
+          },
+          {
+            "t": 5.8,
+            "x": 470,
+            "y": 972,
+            "scale": 0.8,
+            "view": "right"
+          },
+          {
+            "t": 6.8,
+            "x": 560,
+            "y": 972,
+            "scale": 0.8,
+            "view": "right"
+          },
+          {
+            "t": 8.0,
+            "x": 700,
+            "y": 1015,
+            "scale": 0.8,
+            "view": "right"
+          },
+          {
+            "t": 9.0,
+            "x": 820,
+            "y": 1015,
+            "scale": 0.8,
+            "view": "right"
+          },
+          {
+            "t": 10,
+            "x": 900,
+            "y": 1015,
+            "scale": 0.8,
+            "view": "right"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.9,
+        "runs": [
+          [
+            0.4,
+            0.55,
+            1.45,
+            1.6
+          ],
+          [
+            2.6,
+            2.75,
+            3.05,
+            3.2
+          ],
+          [
+            4.2,
+            4.35,
+            5.65,
+            5.8
+          ],
+          [
+            6.0,
+            6.15,
+            6.65,
+            6.8
+          ],
+          [
+            7.2,
+            7.35,
+            8.85,
+            9.0
+          ]
+        ],
+        "reaches": [
+          [
+            5.9,
+            6.15,
+            6.9,
+            7.15
+          ]
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_worried"
+        ],
+        [
+          95,
+          "torso_surprised"
+        ],
+        [
+          150,
+          "torso_worried"
+        ],
+        [
+          181,
+          "torso_talk"
+        ],
+        [
+          225,
+          "torso_worried"
+        ],
+        [
+          270,
+          "torso_surprised"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.0,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "actor:popo"
+          },
+          {
+            "t": 4.2,
+            "target": "actor:poncat",
+            "dur": 0.1
+          },
+          {
+            "t": 5.6,
+            "target": "actor:popo",
+            "dur": 0.1
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "worried"
+          },
+          {
+            "t": 3,
+            "mood": "curious",
+            "dur": 0.16
+          },
+          {
+            "t": 5.8,
+            "mood": "worried",
+            "dur": 0.16
+          },
+          {
+            "t": 8.6,
+            "mood": "curious",
+            "dur": 0.16
+          }
+        ],
+        "triggers": [
+          {
+            "t": 1.3,
+            "type": "alert_look",
+            "amp": 0.8
+          },
+          {
+            "t": 3.3,
+            "type": "weight_shift",
+            "dir": 1,
+            "attack": 0.2,
+            "hold": 0.5,
+            "release": 0.3,
+            "amp": 0.7
+          },
+          {
+            "t": 6.1,
+            "type": "point_gesture",
+            "amp": 1.0
+          },
+          {
+            "t": 7.5,
+            "type": "lean_in",
+            "amp": 0.8
+          },
+          {
+            "t": 9.2,
+            "type": "hop_settle",
+            "amp": 0.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "popo",
+      "label": "Popo",
+      "character": "shared/characters/popo/character-full.json",
+      "depth": "front",
+      "accessory": null,
+      "start": 0,
+      "end": 10,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 760,
+            "y": 685,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 1.2,
+            "x": 762,
+            "y": 687,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 2.4,
+            "x": 758,
+            "y": 685,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 3.4,
+            "x": 764,
+            "y": 681,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 4.4,
+            "x": 770,
+            "y": 675,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 5.2,
+            "x": 790,
+            "y": 668,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 5.9,
+            "x": 830,
+            "y": 683,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 6.5,
+            "x": 880,
+            "y": 650,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 7.1,
+            "x": 940,
+            "y": 770,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 7.7,
+            "x": 1010,
+            "y": 910,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 8.2,
+            "x": 1040,
+            "y": 1015,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 8.7,
+            "x": 1120,
+            "y": 1015,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 9.2,
+            "x": 1200,
+            "y": 1015,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 9.7,
+            "x": 1265,
+            "y": 1015,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 10,
+            "x": 1290,
+            "y": 1015,
+            "scale": 0.72,
+            "view": "right"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.82,
+        "lounges": [
+          [
+            5.9,
+            6.2,
+            6.6,
+            7.0,
+            -18,
+            -52
+          ]
+        ],
+        "sits": [
+          [
+            6.2,
+            6.4,
+            6.8,
+            7.1
+          ]
+        ],
+        "runs": [
+          [
+            7.0,
+            7.15,
+            8.05,
+            8.25
+          ],
+          [
+            8.25,
+            8.4,
+            9.55,
+            9.75
+          ]
+        ],
+        "jumps": [
+          [
+            7.7,
+            7.86,
+            8.06,
+            8.26
+          ]
+        ],
+        "landings": [
+          [
+            8.26,
+            8.34,
+            8.46,
+            8.57
+          ]
+        ],
+        "reaches": [
+          [
+            6.3,
+            6.55,
+            7.2,
+            7.45
+          ],
+          [
+            9.55,
+            9.75,
+            10.0,
+            10.1
+          ]
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_blink"
+        ],
+        [
+          80,
+          "torso_halfblink"
+        ],
+        [
+          145,
+          "torso_laugh"
+        ],
+        [
+          170,
+          "torso_surprised"
+        ],
+        [
+          195,
+          "torso_grin_ee"
+        ],
+        [
+          225,
+          "torso_talk"
+        ],
+        [
+          260,
+          "torso_grin_ee"
+        ],
+        [
+          290,
+          "torso_surprised"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.1,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "dir",
+            "dx": 0.3,
+            "dy": -0.05
+          },
+          {
+            "t": 3.9,
+            "target": "actor:poncat",
+            "dur": 0.1
+          },
+          {
+            "t": 6.0,
+            "target": "actor:belang",
+            "dur": 0.1
+          },
+          {
+            "t": 6.8,
+            "target": "actor:poncat",
+            "dur": 0.1
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "relaxed"
+          },
+          {
+            "t": 2.2,
+            "mood": "curious",
+            "dur": 0.16
+          },
+          {
+            "t": 4.0,
+            "mood": "surprised",
+            "dur": 0.14
+          },
+          {
+            "t": 5.0,
+            "mood": "excited",
+            "dur": 0.16
+          },
+          {
+            "t": 8.4,
+            "mood": "cheeky",
+            "dur": 0.16
+          },
+          {
+            "t": 9.6,
+            "mood": "excited",
+            "dur": 0.14
+          }
+        ],
+        "triggers": [
+          {
+            "t": 2.35,
+            "type": "weight_shift",
+            "dir": 1,
+            "attack": 0.18,
+            "hold": 0.45,
+            "release": 0.3,
+            "amp": 0.9
+          },
+          {
+            "t": 3.1,
+            "type": "warm_laugh",
+            "amp": 1.0
+          },
+          {
+            "t": 4.1,
+            "type": "alert_look",
+            "amp": 1.0
+          },
+          {
+            "t": 5.1,
+            "type": "point_gesture",
+            "amp": 1.0
+          },
+          {
+            "t": 6.45,
+            "type": "lean_in",
+            "amp": 0.9
+          },
+          {
+            "t": 8.32,
+            "type": "hop_settle",
+            "amp": 0.9
+          },
+          {
+            "t": 9.62,
+            "type": "point_gesture",
+            "amp": 0.9
+          }
+        ]
+      },
+      "poseTrack": [
+        {
+          "t": 0,
+          "pose": "pose_tidur",
+          "height": 330,
+          "lean": 0,
+          "blend": 0.12,
+          "life": {
+            "breath": 1.6,
+            "sway": 0.25
+          }
+        },
+        {
+          "t": 2.6,
+          "pose": "pose_geli",
+          "height": 330,
+          "lean": -1,
+          "blend": 0.12,
+          "life": {
+            "breath": 1.2,
+            "shake": 0.7
+          }
+        },
+        {
+          "t": 3.8,
+          "pose": "pose_tidur",
+          "height": 330,
+          "lean": 0,
+          "blend": 0.12,
+          "life": {
+            "breath": 1.8,
+            "sway": 0.4
+          }
+        },
+        {
+          "t": 4.8,
+          "pose": "pose_geli",
+          "height": 335,
+          "lean": -1.5,
+          "blend": 0.12,
+          "life": {
+            "breath": 1.4,
+            "shake": 1.1
+          }
+        },
+        {
+          "t": 5.6,
+          "pose": "pose_bangun",
+          "height": 360,
+          "lean": 0,
+          "blend": 0.12,
+          "life": {
+            "breath": 0.8,
+            "sway": 0.5
+          }
+        },
+        {
+          "t": 6.4,
+          "pose": "__modular__",
+          "height": 360,
+          "lean": 0,
+          "blend": 0.12,
+          "life": {}
+        }
+      ]
+    },
+    {
+      "id": "poncat",
+      "label": "Poncat",
+      "character": "shared/characters/poncat/character-full.json",
+      "depth": "mid",
+      "accessory": null,
+      "start": 0,
+      "end": 10,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 1210,
+            "y": 582,
+            "scale": 0.6,
+            "view": "left"
+          },
+          {
+            "t": 1.2,
+            "x": 1210,
+            "y": 582,
+            "scale": 0.6,
+            "view": "left"
+          },
+          {
+            "t": 2.4,
+            "x": 1210,
+            "y": 582,
+            "scale": 0.6,
+            "view": "left"
+          },
+          {
+            "t": 3.6,
+            "x": 1210,
+            "y": 582,
+            "scale": 0.6,
+            "view": "left"
+          },
+          {
+            "t": 4.8,
+            "x": 1210,
+            "y": 582,
+            "scale": 0.6,
+            "view": "left"
+          },
+          {
+            "t": 5.6,
+            "x": 1210,
+            "y": 582,
+            "scale": 0.6,
+            "view": "left"
+          },
+          {
+            "t": 6.4,
+            "x": 1400,
+            "y": 880,
+            "scale": 0.68,
+            "view": "left"
+          },
+          {
+            "t": 7.2,
+            "x": 1520,
+            "y": 820,
+            "scale": 0.78,
+            "view": "left"
+          },
+          {
+            "t": 8.0,
+            "x": 1560,
+            "y": 968,
+            "scale": 0.8,
+            "view": "left"
+          },
+          {
+            "t": 8.7,
+            "x": 1500,
+            "y": 968,
+            "scale": 0.8,
+            "view": "left"
+          },
+          {
+            "t": 9.4,
+            "x": 1540,
+            "y": 968,
+            "scale": 0.8,
+            "view": "left"
+          },
+          {
+            "t": 10,
+            "x": 1510,
+            "y": 968,
+            "scale": 0.8,
+            "view": "left"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.95,
+        "runs": [
+          [
+            6.2,
+            6.35,
+            7.9,
+            8.1
+          ],
+          [
+            8.3,
+            8.45,
+            9.3,
+            9.45
+          ]
+        ],
+        "jumps": [
+          [
+            5.7,
+            5.85,
+            6.05,
+            6.25
+          ],
+          [
+            9.55,
+            9.68,
+            9.85,
+            10.0
+          ]
+        ],
+        "landings": [
+          [
+            6.25,
+            6.33,
+            6.45,
+            6.55
+          ]
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_grin_ee"
+        ],
+        [
+          90,
+          "torso_halfblink"
+        ],
+        [
+          150,
+          "torso_grin_ee"
+        ],
+        [
+          175,
+          "torso_surprised"
+        ],
+        [
+          215,
+          "torso_worried"
+        ],
+        [
+          285,
+          "torso_surprised"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.0,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "dir",
+            "dx": -0.4,
+            "dy": 0.05
+          },
+          {
+            "t": 4.3,
+            "target": "actor:popo",
+            "dur": 0.1
+          },
+          {
+            "t": 8,
+            "target": "actor:popo",
+            "dur": 0.1
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "cheeky"
+          },
+          {
+            "t": 3,
+            "mood": "smug",
+            "dur": 0.16
+          },
+          {
+            "t": 5.7,
+            "mood": "surprised",
+            "dur": 0.14
+          },
+          {
+            "t": 7,
+            "mood": "worried",
+            "dur": 0.16
+          },
+          {
+            "t": 9.5,
+            "mood": "surprised",
+            "dur": 0.14
+          }
+        ],
+        "triggers": [
+          {
+            "t": 1.6,
+            "type": "alert_look",
+            "amp": 0.7
+          },
+          {
+            "t": 3.4,
+            "type": "lean_in",
+            "amp": 0.8
+          },
+          {
+            "t": 5.75,
+            "type": "alert_look",
+            "amp": 1.0
+          },
+          {
+            "t": 8.6,
+            "type": "weight_shift",
+            "dir": -1,
+            "attack": 0.15,
+            "hold": 0.4,
+            "release": 0.3,
+            "amp": 0.8
+          }
+        ]
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "poncat_tail",
+      "kind": "image",
+      "file": "shared/characters/poncat/full-rig/10_semua_potongan_master/29_ekor_tegak.png",
+      "sizeWorld": {
+        "w": 1.05,
+        "h": 0.58
+      },
+      "layer": "front",
+      "shadowOpacity": 0,
+      "track": [
+        {
+          "t": 0.0,
+          "x": 1040,
+          "y": 555,
+          "rot": -77,
+          "visible": true
+        },
+        {
+          "t": 0.25,
+          "x": 1059,
+          "y": 550,
+          "rot": -60,
+          "visible": true
+        },
+        {
+          "t": 0.5,
+          "x": 1060,
+          "y": 539,
+          "rot": -60,
+          "visible": true
+        },
+        {
+          "t": 0.75,
+          "x": 1040,
+          "y": 533,
+          "rot": -77,
+          "visible": true
+        },
+        {
+          "t": 1.0,
+          "x": 1017,
+          "y": 539,
+          "rot": -94,
+          "visible": true
+        },
+        {
+          "t": 1.25,
+          "x": 1016,
+          "y": 552,
+          "rot": -94,
+          "visible": true
+        },
+        {
+          "t": 1.5,
+          "x": 1040,
+          "y": 560,
+          "rot": -77,
+          "visible": true
+        },
+        {
+          "t": 1.75,
+          "x": 1067,
+          "y": 553,
+          "rot": -59,
+          "visible": true
+        },
+        {
+          "t": 2.0,
+          "x": 1068,
+          "y": 537,
+          "rot": -60,
+          "visible": true
+        },
+        {
+          "t": 2.25,
+          "x": 1039,
+          "y": 528,
+          "rot": -78,
+          "visible": true
+        },
+        {
+          "t": 2.5,
+          "x": 1008,
+          "y": 536,
+          "rot": -95,
+          "visible": true
+        },
+        {
+          "t": 2.75,
+          "x": 1008,
+          "y": 555,
+          "rot": -94,
+          "visible": true
+        },
+        {
+          "t": 3.0,
+          "x": 1041,
+          "y": 564,
+          "rot": -76,
+          "visible": true
+        },
+        {
+          "t": 3.25,
+          "x": 1076,
+          "y": 554,
+          "rot": -59,
+          "visible": true
+        },
+        {
+          "t": 3.5,
+          "x": 1076,
+          "y": 534,
+          "rot": -60,
+          "visible": true
+        },
+        {
+          "t": 3.75,
+          "x": 1038,
+          "y": 523,
+          "rot": -78,
+          "visible": true
+        },
+        {
+          "t": 4.0,
+          "x": 1000,
+          "y": 535,
+          "rot": -95,
+          "visible": true
+        },
+        {
+          "t": 4.25,
+          "x": 1001,
+          "y": 558,
+          "rot": -94,
+          "visible": true
+        },
+        {
+          "t": 4.5,
+          "x": 1042,
+          "y": 569,
+          "rot": -76,
+          "visible": true
+        },
+        {
+          "t": 4.75,
+          "x": 1085,
+          "y": 556,
+          "rot": -59,
+          "visible": true
+        },
+        {
+          "t": 5.0,
+          "x": 1083,
+          "y": 531,
+          "rot": -60,
+          "visible": true
+        },
+        {
+          "t": 5.25,
+          "x": 1037,
+          "y": 518,
+          "rot": -78,
+          "visible": true
+        },
+        {
+          "t": 5.5,
+          "x": 991,
+          "y": 533,
+          "rot": -95,
+          "visible": true
+        },
+        {
+          "t": 5.75,
+          "x": 993,
+          "y": 561,
+          "rot": -94,
+          "visible": true
+        },
+        {
+          "t": 6.0,
+          "x": 1044,
+          "y": 574,
+          "rot": -76,
+          "visible": true
+        },
+        {
+          "t": 6.4,
+          "x": 1180,
+          "y": 540,
+          "rot": -70,
+          "visible": true
+        },
+        {
+          "t": 7.2,
+          "x": 1400,
+          "y": 700,
+          "rot": -35,
+          "visible": true
+        },
+        {
+          "t": 8.0,
+          "x": 1500,
+          "y": 850,
+          "rot": -15,
+          "visible": false
+        },
+        {
+          "t": 10,
+          "x": 1500,
+          "y": 850,
+          "rot": -15,
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "transcript": [
+    {
+      "id": "p1_geli",
+      "cutId": "p1_wake",
+      "actorId": "popo",
+      "speaker": "Popo",
+      "voiceName": "Puck",
+      "voiceStyle": "Anak kucing geli mengantuk",
+      "start": 2.2,
+      "end": 3.0,
+      "text": "Hmm... geli..."
+    },
+    {
+      "id": "p1_tali",
+      "cutId": "p1_wake",
+      "actorId": "popo",
+      "speaker": "Popo",
+      "voiceName": "Puck",
+      "voiceStyle": "Takjub",
+      "start": 5.2,
+      "end": 5.9,
+      "text": "Ooh... tali!"
+    },
+    {
+      "id": "p1_belang",
+      "cutId": "p1_warn",
+      "actorId": "belang",
+      "speaker": "Belang",
+      "voiceName": "Kore",
+      "voiceStyle": "Lembut memperingatkan",
+      "start": 6.1,
+      "end": 6.9,
+      "text": "Ekor bukan tali, Popo."
+    }
+  ]
+}

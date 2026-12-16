@@ -1,0 +1,1518 @@
+{
+  "id": "yoga_ball_story",
+  "title": "Yoga Ball — Cerita Sinyal Berhenti (Storyboard)",
+  "mode": "multi_rig",
+  "character": "shared/characters/popo/character-full.json",
+  "background": "references/backgrounds/yoga_0-20.jpg",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frameCount": 1200,
+  "qaFrames": [
+    30,
+    150,
+    270,
+    390,
+    510,
+    570,
+    690,
+    810,
+    930,
+    1050,
+    1170
+  ],
+  "rendering": {
+    "meshSkinning": true,
+    "supersample": 2,
+    "contrast": 0.95,
+    "saturation": 0.97,
+    "brightness": 1.02,
+    "sepia": 0.04,
+    "edgeSoftnessPx": 0.3
+  },
+  "compositing": {
+    "celMultiplyShadow": true,
+    "bodyShadowAlpha": 0.3,
+    "footShadowAlpha": 0.25,
+    "topLightAlpha": 0.1,
+    "floorBounceAlpha": 0.12,
+    "midHazeAlpha": 0.02,
+    "midBlurPx": 0.1,
+    "sceneGlowAlpha": 0.06
+  },
+  "cuts": [
+    {
+      "id": "hook_wide",
+      "label": "WS geografi · ajakan main bola",
+      "start": 0.0,
+      "end": 4.0,
+      "background": "references/backgrounds/yoga_0-20.jpg",
+      "camera": {
+        "startZoom": 1.0,
+        "endZoom": 1.12,
+        "startFocusX": 700,
+        "endFocusX": 700,
+        "startFocusY": 640,
+        "endFocusY": 630
+      }
+    },
+    {
+      "id": "aturan_medium",
+      "label": "MS gestur · aturan level",
+      "start": 4.0,
+      "end": 8.0,
+      "background": "references/backgrounds/yoga_0-37.jpg",
+      "camera": {
+        "startZoom": 1.15,
+        "endZoom": 1.35,
+        "startFocusX": 1100,
+        "endFocusX": 1100,
+        "startFocusY": 640,
+        "endFocusY": 630
+      },
+      "occlusionMasks": [
+        [
+          [
+            0,
+            850
+          ],
+          [
+            1920,
+            850
+          ],
+          [
+            1920,
+            1080
+          ],
+          [
+            0,
+            1080
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "sembunyi_cu",
+      "label": "CU intip · Popo ragu",
+      "start": 8.0,
+      "end": 12.0,
+      "background": "references/backgrounds/yoga_1-04.jpg",
+      "camera": {
+        "startZoom": 1.6,
+        "endZoom": 2.0,
+        "startFocusX": 650,
+        "endFocusX": 650,
+        "startFocusY": 640,
+        "endFocusY": 630
+      },
+      "occlusionMasks": [
+        [
+          [
+            0,
+            850
+          ],
+          [
+            1920,
+            850
+          ],
+          [
+            1920,
+            1080
+          ],
+          [
+            0,
+            1080
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "angkat_medium",
+      "label": "MS angkat · level naik",
+      "start": 12.0,
+      "end": 16.0,
+      "background": "references/backgrounds/yoga_1-44.jpg",
+      "camera": {
+        "startZoom": 1.1,
+        "endZoom": 1.3,
+        "startFocusX": 1150,
+        "endFocusX": 1150,
+        "startFocusY": 640,
+        "endFocusY": 630
+      }
+    },
+    {
+      "id": "rebah_rig",
+      "label": "CU rig rebah · Popo lelah, napas lokal",
+      "start": 16.0,
+      "end": 20.0,
+      "background": "shared/backgrounds/naoki_sofa_bluey.png",
+      "camera": {
+        "startZoom": 1.2,
+        "endZoom": 2.2,
+        "startFocusX": 1250,
+        "endFocusX": 1250,
+        "startFocusY": 640,
+        "endFocusY": 630
+      }
+    },
+    {
+      "id": "ranjang_wide",
+      "label": "WS ranjang · sinyal belum terdengar",
+      "start": 20.0,
+      "end": 24.0,
+      "background": "references/backgrounds/yoga_3-25.jpg",
+      "camera": {
+        "startZoom": 1.0,
+        "endZoom": 1.15,
+        "startFocusX": 960,
+        "endFocusX": 960,
+        "startFocusY": 640,
+        "endFocusY": 630
+      }
+    },
+    {
+      "id": "jatuh_insert",
+      "label": "Insert jatuh · komedi, lalu sadar",
+      "start": 24.0,
+      "end": 28.0,
+      "background": "references/backgrounds/yoga_4-27.jpg",
+      "camera": {
+        "startZoom": 1.4,
+        "endZoom": 1.9,
+        "startFocusX": 900,
+        "endFocusX": 900,
+        "startFocusY": 640,
+        "endFocusY": 630
+      }
+    },
+    {
+      "id": "jalan_cu",
+      "label": "CU jalan pelan · Popo menjauh",
+      "start": 28.0,
+      "end": 32.0,
+      "background": "references/backgrounds/yoga_4-42.jpg",
+      "camera": {
+        "startZoom": 1.3,
+        "endZoom": 1.7,
+        "startFocusX": 1368,
+        "endFocusX": 1368,
+        "startFocusY": 640,
+        "endFocusY": 630
+      }
+    },
+    {
+      "id": "sembunyi_sedih_cu",
+      "label": "CU sedih · sinyal jelas dihormati",
+      "start": 32.0,
+      "end": 36.0,
+      "background": "references/backgrounds/yoga_4-47.jpg",
+      "camera": {
+        "startZoom": 2.0,
+        "endZoom": 2.6,
+        "startFocusX": 747,
+        "endFocusX": 747,
+        "startFocusY": 640,
+        "endFocusY": 630
+      },
+      "occlusionMasks": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1920,
+            0
+          ],
+          [
+            1920,
+            380
+          ],
+          [
+            0,
+            380
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "payoff_wide",
+      "label": "WS payoff · latihan level bersama",
+      "start": 36.0,
+      "end": 40.0,
+      "background": "references/backgrounds/yoga_6-23.jpg",
+      "camera": {
+        "startZoom": 1.05,
+        "endZoom": 1.25,
+        "startFocusX": 1160,
+        "endFocusX": 1160,
+        "startFocusY": 640,
+        "endFocusY": 630
+      }
+    }
+  ],
+  "actors": [
+    {
+      "id": "popo_0_20_1",
+      "label": "popo",
+      "character": "shared/characters/popo/character-full.json",
+      "depth": "front",
+      "start": 0.0,
+      "end": 4.0,
+      "lifePhase": 0.0,
+      "poseTrack": [
+        {
+          "t": 0.0,
+          "pose": "pose_yoga_0_20_1",
+          "height": 419,
+          "life": "bounce"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0.0,
+            "x": 391,
+            "y": 952,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 1.3333333333333333,
+            "x": 407,
+            "y": 944,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 2.6666666666666665,
+            "x": 407,
+            "y": 944,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 4.0,
+            "x": 407,
+            "y": 944,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "belang_0_20_2",
+      "label": "belang",
+      "character": "shared/characters/belang/character-full.json",
+      "depth": "front",
+      "start": 0.0,
+      "end": 4.0,
+      "lifePhase": 0.7,
+      "poseTrack": [
+        {
+          "t": 0.0,
+          "pose": "pose_yoga_0_20_2",
+          "height": 760,
+          "life": "bounce"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0.0,
+            "x": 1064,
+            "y": 958,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 1.3333333333333333,
+            "x": 1080,
+            "y": 950,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 2.6666666666666665,
+            "x": 1080,
+            "y": 950,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 4.0,
+            "x": 1080,
+            "y": 950,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "bobol_0_37_1",
+      "label": "bobol",
+      "character": "shared/characters/bobol/character-full.json",
+      "depth": "mid",
+      "start": 4.0,
+      "end": 8.0,
+      "lifePhase": 0.3,
+      "poseTrack": [
+        {
+          "t": 4.0,
+          "pose": "pose_yoga_0_37_1",
+          "height": 559,
+          "life": "breath"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 4.0,
+            "x": 602,
+            "y": 928,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 5.333333333333333,
+            "x": 618,
+            "y": 920,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 6.666666666666666,
+            "x": 618,
+            "y": 920,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 8.0,
+            "x": 618,
+            "y": 920,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "poncat_0_37_2",
+      "label": "poncat",
+      "character": "shared/characters/poncat/character-full.json",
+      "depth": "mid",
+      "start": 4.0,
+      "end": 8.0,
+      "lifePhase": 1.0,
+      "poseTrack": [
+        {
+          "t": 4.0,
+          "pose": "pose_yoga_0_37_2",
+          "height": 796,
+          "life": "breath"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 4.0,
+            "x": 1390,
+            "y": 894,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 5.333333333333333,
+            "x": 1406,
+            "y": 886,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 6.666666666666666,
+            "x": 1406,
+            "y": 886,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 8.0,
+            "x": 1406,
+            "y": 886,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "bobol_1_04_1",
+      "label": "bobol",
+      "character": "shared/characters/bobol/character-full.json",
+      "depth": "mid",
+      "start": 8.0,
+      "end": 12.0,
+      "lifePhase": 0.6,
+      "poseTrack": [
+        {
+          "t": 8.0,
+          "pose": "pose_yoga_1_04_1",
+          "height": 580,
+          "life": "breath"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 8.0,
+            "x": 486,
+            "y": 958,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 9.333333333333334,
+            "x": 502,
+            "y": 950,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 10.666666666666666,
+            "x": 502,
+            "y": 950,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 12.0,
+            "x": 502,
+            "y": 950,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "poncat_1_44_1",
+      "label": "poncat",
+      "character": "shared/characters/poncat/character-full.json",
+      "depth": "front",
+      "start": 12.0,
+      "end": 16.0,
+      "lifePhase": 0.8999999999999999,
+      "poseTrack": [
+        {
+          "t": 12.0,
+          "pose": "pose_yoga_1_44_1",
+          "height": 880,
+          "life": "bounce"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 12.0,
+            "x": 1191,
+            "y": 1018,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 13.333333333333334,
+            "x": 1207,
+            "y": 1010,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 14.666666666666666,
+            "x": 1207,
+            "y": 1010,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 16.0,
+            "x": 1207,
+            "y": 1010,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "poncat_2_26_2",
+      "label": "poncat",
+      "character": "shared/characters/poncat/character-full.json",
+      "depth": "front",
+      "start": 16.0,
+      "end": 20.0,
+      "lifePhase": 1.9,
+      "poseTrack": [
+        {
+          "t": 16.0,
+          "pose": "pose_yoga_2_26_2",
+          "height": 601,
+          "life": "breath"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 16.0,
+            "x": 946,
+            "y": 970,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 17.333333333333332,
+            "x": 962,
+            "y": 962,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 18.666666666666668,
+            "x": 962,
+            "y": 962,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 20.0,
+            "x": 962,
+            "y": 962,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "popo_rig_rebah",
+      "character": "shared/characters/popo/character-full.json",
+      "depth": "front",
+      "path": {
+        "mode": "static",
+        "x": 1317,
+        "y": 746,
+        "scale": 0.56,
+        "view": "right"
+      },
+      "choreography": {
+        "preset": "manual",
+        "rigPose": {
+          "hip_deg": 74,
+          "hip_x": -0.56,
+          "hip_z": 0.1,
+          "spine_deg": 6,
+          "chest_deg": 8,
+          "head_deg": -80,
+          "an_u": -145,
+          "an_f": 56,
+          "an_h": 4,
+          "af_u": 18,
+          "af_f": -45,
+          "af_h": 16,
+          "ln_t": -38,
+          "ln_s": 52,
+          "ln_f": -19,
+          "lf_t": -25,
+          "lf_s": 45,
+          "lf_f": -12,
+          "t1_deg": -102,
+          "t2_deg": -6,
+          "sleep_art": 1
+        },
+        "rigKeyframes": [
+          {
+            "t": 16.0,
+            "pose": {
+              "sleep_breath": 0.018
+            }
+          },
+          {
+            "t": 16.61111111111111,
+            "pose": {
+              "sleep_breath": 0.124
+            }
+          },
+          {
+            "t": 17.2,
+            "pose": {
+              "sleep_breath": 0.018
+            }
+          },
+          {
+            "t": 17.405555555555555,
+            "pose": {
+              "sleep_breath": 0.042
+            }
+          },
+          {
+            "t": 17.45,
+            "pose": {
+              "sleep_breath": 0.054,
+              "ear_deg": -3
+            }
+          },
+          {
+            "t": 17.5,
+            "pose": {
+              "sleep_breath": 0.063,
+              "ear_deg": 12
+            }
+          },
+          {
+            "t": 17.555555555555557,
+            "pose": {
+              "sleep_breath": 0.081,
+              "ear_deg": -4,
+              "head_deg": -81.2
+            }
+          },
+          {
+            "t": 17.666666666666668,
+            "pose": {
+              "sleep_breath": 0.112
+            }
+          },
+          {
+            "t": 17.85,
+            "pose": {
+              "sleep_breath": 0.142
+            }
+          },
+          {
+            "t": 18.427777777777777,
+            "pose": {
+              "sleep_breath": 0.028
+            }
+          },
+          {
+            "t": 18.63888888888889,
+            "pose": {
+              "sleep_breath": 0.02,
+              "an_f": 58.5,
+              "an_h": -3,
+              "head_deg": -80.9
+            }
+          },
+          {
+            "t": 19.011111111111113,
+            "pose": {
+              "sleep_breath": 0.061,
+              "an_f": 57,
+              "an_h": 1,
+              "head_deg": -80.5
+            }
+          },
+          {
+            "t": 19.266666666666666,
+            "pose": {
+              "sleep_breath": 0.115,
+              "an_f": 57,
+              "an_h": 2
+            }
+          },
+          {
+            "t": 20.0,
+            "pose": {
+              "sleep_breath": 0.018
+            }
+          }
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_blink"
+        ]
+      ],
+      "start": 16.0,
+      "end": 20.0
+    },
+    {
+      "id": "belang_3_25_1",
+      "label": "belang",
+      "character": "shared/characters/belang/character-full.json",
+      "depth": "front",
+      "start": 20.0,
+      "end": 24.0,
+      "lifePhase": 1.5,
+      "poseTrack": [
+        {
+          "t": 20.0,
+          "pose": "pose_yoga_3_25_1",
+          "height": 766,
+          "life": "breath"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 20.0,
+            "x": 367,
+            "y": 964,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 21.333333333333332,
+            "x": 383,
+            "y": 956,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 22.666666666666668,
+            "x": 383,
+            "y": 956,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 24.0,
+            "x": 383,
+            "y": 956,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "bobol_3_25_2",
+      "label": "bobol",
+      "character": "shared/characters/bobol/character-full.json",
+      "depth": "front",
+      "start": 20.0,
+      "end": 24.0,
+      "lifePhase": 2.2,
+      "poseTrack": [
+        {
+          "t": 20.0,
+          "pose": "pose_yoga_3_25_2",
+          "height": 248,
+          "life": "breath"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 20.0,
+            "x": 921,
+            "y": 808,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 21.333333333333332,
+            "x": 937,
+            "y": 800,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 22.666666666666668,
+            "x": 937,
+            "y": 800,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 24.0,
+            "x": 937,
+            "y": 800,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "poncat_3_25_3",
+      "label": "poncat",
+      "character": "shared/characters/poncat/character-full.json",
+      "depth": "front",
+      "start": 20.0,
+      "end": 24.0,
+      "lifePhase": 2.9,
+      "poseTrack": [
+        {
+          "t": 20.0,
+          "pose": "pose_yoga_3_25_3",
+          "height": 552,
+          "life": "breath"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 20.0,
+            "x": 1476,
+            "y": 855,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 21.333333333333332,
+            "x": 1492,
+            "y": 847,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 22.666666666666668,
+            "x": 1492,
+            "y": 847,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 24.0,
+            "x": 1492,
+            "y": 847,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "bobol_4_27_1",
+      "label": "bobol",
+      "character": "shared/characters/bobol/character-full.json",
+      "depth": "front",
+      "start": 24.0,
+      "end": 28.0,
+      "lifePhase": 1.7999999999999998,
+      "poseTrack": [
+        {
+          "t": 24.0,
+          "pose": "pose_yoga_4_27_1",
+          "height": 372,
+          "life": "still"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 24.0,
+            "x": 652,
+            "y": 1018,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 25.333333333333332,
+            "x": 668,
+            "y": 1010,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 26.666666666666668,
+            "x": 668,
+            "y": 1010,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 28.0,
+            "x": 668,
+            "y": 1010,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "belang_4_27_2",
+      "label": "belang",
+      "character": "shared/characters/belang/character-full.json",
+      "depth": "front",
+      "start": 24.0,
+      "end": 28.0,
+      "lifePhase": 2.5,
+      "poseTrack": [
+        {
+          "t": 24.0,
+          "pose": "pose_yoga_4_27_2",
+          "height": 692,
+          "life": "still"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 24.0,
+            "x": 1292,
+            "y": 970,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 25.333333333333332,
+            "x": 1308,
+            "y": 962,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 26.666666666666668,
+            "x": 1308,
+            "y": 962,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 28.0,
+            "x": 1308,
+            "y": 962,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "bobol_4_42_1",
+      "label": "bobol",
+      "character": "shared/characters/bobol/character-full.json",
+      "depth": "front",
+      "start": 28.0,
+      "end": 32.0,
+      "lifePhase": 2.1,
+      "poseTrack": [
+        {
+          "t": 28.0,
+          "pose": "pose_yoga_4_42_1",
+          "height": 460,
+          "life": "walk"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 28.0,
+            "x": 1368,
+            "y": 1038,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 29.333333333333332,
+            "x": 1384,
+            "y": 1030,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 30.666666666666668,
+            "x": 1438,
+            "y": 1030,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 32.0,
+            "x": 1474,
+            "y": 1030,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "bobol_4_47_1",
+      "label": "bobol",
+      "character": "shared/characters/bobol/character-full.json",
+      "depth": "mid",
+      "start": 32.0,
+      "end": 36.0,
+      "lifePhase": 2.4,
+      "poseTrack": [
+        {
+          "t": 32.0,
+          "pose": "pose_yoga_4_47_1",
+          "height": 560,
+          "life": "still"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 32.0,
+            "x": 747,
+            "y": 988,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 33.333333333333336,
+            "x": 763,
+            "y": 980,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 34.666666666666664,
+            "x": 763,
+            "y": 980,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 36.0,
+            "x": 763,
+            "y": 980,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "belang_6_23_1",
+      "label": "belang",
+      "character": "shared/characters/belang/character-full.json",
+      "depth": "front",
+      "start": 36.0,
+      "end": 40.0,
+      "lifePhase": 2.6999999999999997,
+      "poseTrack": [
+        {
+          "t": 36.0,
+          "pose": "pose_yoga_6_23_1",
+          "height": 850,
+          "life": "bounce"
+        }
+      ],
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 36.0,
+            "x": 1160,
+            "y": 1038,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 37.333333333333336,
+            "x": 1176,
+            "y": 1030,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 38.666666666666664,
+            "x": 1176,
+            "y": 1030,
+            "scale": 1,
+            "view": "front"
+          },
+          {
+            "t": 40.0,
+            "x": 1176,
+            "y": 1030,
+            "scale": 1,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom"
+      },
+      "acting": {
+        "enabled": true,
+        "eyeLeadSec": 0.1,
+        "gaze": [],
+        "brows": [],
+        "triggers": []
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ]
+    }
+  ],
+  "transcript": [
+    {
+      "id": "line_1",
+      "cutId": "hook_wide",
+      "actorId": "popo",
+      "speaker": "Popo",
+      "voiceName": "Puck",
+      "voiceStyle": "ceria",
+      "start": 0.6,
+      "end": 3.2,
+      "text": "Poncat, main bola yuk! Level satu dulu."
+    },
+    {
+      "id": "line_2",
+      "cutId": "aturan_medium",
+      "actorId": "poncat",
+      "speaker": "Poncat",
+      "voiceName": "Fenrir",
+      "voiceStyle": "ceria",
+      "start": 4.6,
+      "end": 7.2,
+      "text": "Oke. Naik level pelan-pelan, ya."
+    },
+    {
+      "id": "line_3",
+      "cutId": "sembunyi_cu",
+      "actorId": "popo",
+      "speaker": "Popo",
+      "voiceName": "Puck",
+      "voiceStyle": "ceria",
+      "start": 8.6,
+      "end": 11.2,
+      "text": "Eh... aku di sini saja."
+    },
+    {
+      "id": "line_4",
+      "cutId": "angkat_medium",
+      "actorId": "bobol",
+      "speaker": "Bobol",
+      "voiceName": "Puck",
+      "voiceStyle": "ceria",
+      "start": 12.6,
+      "end": 15.2,
+      "text": "Level dua! Lebih tinggi!"
+    },
+    {
+      "id": "line_5",
+      "cutId": "rebah_rig",
+      "actorId": "popo",
+      "speaker": "Popo",
+      "voiceName": "Puck",
+      "voiceStyle": "ceria",
+      "start": 16.6,
+      "end": 19.2,
+      "text": "...berhenti..."
+    },
+    {
+      "id": "line_6",
+      "cutId": "ranjang_wide",
+      "actorId": "belang",
+      "speaker": "Belang",
+      "voiceName": "Kore",
+      "voiceStyle": "ceria",
+      "start": 20.6,
+      "end": 23.2,
+      "text": "Satu kali lagi, level tiga!"
+    },
+    {
+      "id": "line_7",
+      "cutId": "jatuh_insert",
+      "actorId": "belang",
+      "speaker": "Belang",
+      "voiceName": "Kore",
+      "voiceStyle": "ceria",
+      "start": 24.6,
+      "end": 27.2,
+      "text": "Ups! Bobol, kamu oke?"
+    },
+    {
+      "id": "line_8",
+      "cutId": "jalan_cu",
+      "actorId": "popo",
+      "speaker": "Popo",
+      "voiceName": "Puck",
+      "voiceStyle": "lembut, jelas",
+      "start": 28.6,
+      "end": 31.2,
+      "text": "Aku mau berhenti."
+    },
+    {
+      "id": "line_9",
+      "cutId": "sembunyi_sedih_cu",
+      "actorId": "poncat",
+      "speaker": "Poncat",
+      "voiceName": "Fenrir",
+      "voiceStyle": "lembut, jelas",
+      "start": 32.6,
+      "end": 35.2,
+      "text": "Maaf ya. Kalau bilang berhenti, kita berhenti."
+    },
+    {
+      "id": "line_10",
+      "cutId": "payoff_wide",
+      "actorId": "popo",
+      "speaker": "Popo",
+      "voiceName": "Puck",
+      "voiceStyle": "lembut, jelas",
+      "start": 36.6,
+      "end": 39.2,
+      "text": "Level satu lagi. Pelan, ya!"
+    }
+  ]
+}

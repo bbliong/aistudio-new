@@ -1,0 +1,1837 @@
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { emotionalMouth, popoExpression } from "./popo_expression.js";
+import { createPopoFaceRig } from "./popo_face_rig.js";
+import {
+  SHOT05_BINGO_SCENE,
+  evaluateShot05Bingo,
+  mapBgPixelToThreeWorld,
+} from "./three_2d_director.js";
+
+/**
+ * Pure math helper: linearly sample [frame, x, y] gaze keyframes.
+ */
+export function sampleEyeLookAtFrame(keys, frame) {
+  if (!Array.isArray(keys) || keys.length === 0) return { x: 0, y: 0 };
+  if (frame <= keys[0][0]) return { x: keys[0][1], y: keys[0][2] };
+  const last = keys[keys.length - 1];
+  if (frame >= last[0]) return { x: last[1], y: last[2] };
+  for (let i = 0; i < keys.length - 1; i++) {
+    const a = keys[i];
+    const b = keys[i + 1];
+    if (frame >= a[0] && frame <= b[0]) {
+      const span = Math.max(1e-5, b[0] - a[0]);
+      const t = (frame - a[0]) / span;
+      return {
+        x: a[1] + (b[1] - a[1]) * t,
+        y: a[2] + (b[2] - a[2]) * t,
+      };
+    }
+  }
+  return { x: 0, y: 0 };
+}
+
+/**
+ * Pure math helper: linearly sample [frame, value] scalar keyframes.
+ */
+export function sampleScalarAtFrame(keys, frame, fallback = 0) {
+  if (!Array.isArray(keys) || keys.length === 0) return fallback;
+  if (frame <= keys[0][0]) return keys[0][1];
+  const last = keys[keys.length - 1];
+  if (frame >= last[0]) return last[1];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const a = keys[i];
+    const b = keys[i + 1];
+    if (frame >= a[0] && frame <= b[0]) {
+      const span = Math.max(1e-5, b[0] - a[0]);
+      const t = (frame - a[0]) / span;
+      return a[1] + (b[1] - a[1]) * t;
+    }
+  }
+  return fallback;
+}
+
+/**
+ * Pure math helper: compute 2D cel oval contact shadow placement from Hips bone offset.
+ */
+export function computeCelShadowTransform(hipsX, hipsLiftY) {
+  const s = Math.max(0.65, 1.0 - Math.max(0.0, hipsLiftY) * 0.65);
+  return {
+    x: hipsX,
+    scaleX: 0.58 * s,
+    scaleZ: 0.78 * s,
+  };
+}
+
+/**
+ * Pure math helper: compute Three.js camera FOV and Z distance for a given focal length (baseline 85mm -> 13.6 deg @ 16.66m).
+ */
+export function computeTelephotoCamera(lensMm = 85) {
+  const safeLens = Math.max(24, Math.min(300, Number(lensMm) || 85));
+  const ratio = safeLens / 85.0;
+  const baseHalfRad = ((13.6 * Math.PI) / 180) * 0.5;
+  const fovDeg = ((2 * Math.atan(Math.tan(baseHalfRad) / ratio)) * 180) / Math.PI;
+  const dist = 16.66 * ratio;
+  const camY = 1.44 + 0.12 * ratio;
+  const far = Math.max(60.0, dist * 3.0);
+  return { lensMm: safeLens, fovDeg, dist, camY, far };
+}
+
+/**
+ * Pure math helper: quantize continuous playback time (seconds) to stepped cartoon cadence (e.g. 12 fps on twos).
+ */
+export function quantizeSteppedTime(seconds, steppedFps = 0) {
+  const t = Math.max(0, Number(seconds) || 0);
+  const fps = Number(steppedFps) || 0;
+  if (fps <= 0) return t;
+  return Math.floor(t * fps + 1e-6) / fps;
+}
+
+// Per-mesh Object IDs for Screen-Space 2D Outline Pass (0.0 = background/lineless)
+const MESH_OUTLINE_IDS = {
+  Eye: 0.1,
+  "Eye.001": 0.1,
+  Eyes: 0.1,
+  Body: 0.2,
+  EyeLids: 0.2, // shares ID with Body (0.2) -> zero forehead box, draws border against Eye/Eyes (0.1)!
+  EyeBrow: 0.3, // optional warm outline in NPR v2
+  Arm: 0.4,
+  Leg: 0.6,
+  Ear: 0.8,
+  Cube: 1.0, // Tail
+};
+
+function resolveBaseMeshName(obj) {
+  const raw = obj.name || "";
+  if (raw === "Eye001" || raw === "Eye.001" || raw === "Eye_001") return "Eye.001";
+  // Handle GLTF multi-primitive splits like Body_1 / Arm_1
+  const stripped = raw.replace(/_\d+$/, "");
+  if (stripped === "Eye001" || stripped === "Eye.001") return "Eye.001";
+  return stripped;
+}
+
+const HALO_BONE_ALIASES = {
+  "Spine.002": "Chest",
+  "shoulder.L": "Shoulder.L",
+  "forearm.L": "Forearm.L",
+  "shoulder.R": "Shoulder.R",
+  "forearm.R": "Forearm.R",
+  "thigh.L": "Thigh.L",
+  "shin.L": "Shin.L",
+  "thigh.R": "Thigh.R",
+  "shin.R": "Shin.R",
+  Tail: "Tail.01",
+  "Tail.001": "Tail.02",
+  "Tail.002": "Tail.03",
+  "Tail.003": "Tail.04",
+};
+
+/**
+ * Pure helper: map a Bingo procedural bone name + rotation to Halo Cat bone name + rotation.
+ */
+export function mapBingoBoneToHalo(boneName, rotDeg) {
+  const target = HALO_BONE_ALIASES[boneName] || boneName;
+  if (boneName === "UpperArm.L") {
+    return { name: target, rotDeg: [rotDeg[0], rotDeg[1], rotDeg[2] + 78] };
+  }
+  if (boneName === "UpperArm.R") {
+    return { name: target, rotDeg: [rotDeg[0], rotDeg[1], rotDeg[2] - 78] };
+  }
+  return { name: target, rotDeg };
+}
+
+/**
+ * Pure helper: compute Halo Cat staged eyelid shape key weights (Squint, Lid, Blink)
+ * matching Popo_Bluey_Expressive.blend's Blender drivers.
+ */
+export function computeHaloEyelidWeights(blinkValue, smileValue = 0) {
+  const v = Math.max(0, Math.min(1, Number(blinkValue) || 0));
+  const keep = 1.0 - Math.max(0, Math.min(1, Number(smileValue) || 0));
+  const squint = Math.max(0, Math.min(1, Math.min(v / 0.52, (0.86 - v) / 0.34))) * keep;
+  const lid = Math.max(0, Math.min(1, Math.min((v - 0.52) / 0.34, (1.0 - v) / 0.14))) * keep;
+  const blink = Math.max(0, Math.min(1, (v - 0.86) / 0.14)) * keep;
+  return { squint, lid, blink };
+}
+
+/**
+ * Pure helper: compute sRGB eyelid palette (fur cover, crease ink, happy closed smile lid & arc)
+ * from a character's sampled head-fur sRGB color so light, colored, calico, and dark cats all read cleanly.
+ */
+export function computeHaloEyelidPalette(furRgb = [0.996, 0.953, 0.894]) {
+  const r = Math.max(0, Math.min(1, Number(furRgb?.[0] ?? 0.996)));
+  const g = Math.max(0, Math.min(1, Number(furRgb?.[1] ?? 0.953)));
+  const b = Math.max(0, Math.min(1, Number(furRgb?.[2] ?? 0.894)));
+  const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  if (luma < 0.30) {
+    return {
+      fur: [r, g, b],
+      ink: [0.045, 0.040, 0.042],
+      smileLid: [Math.min(1, r * 1.18 + 0.02), Math.min(1, g * 1.16 + 0.02), Math.min(1, b * 1.15 + 0.02)],
+      smileLine: [0.045, 0.040, 0.042],
+    };
+  }
+  return {
+    fur: [r, g, b],
+    ink: [0.123, 0.090, 0.071],
+    smileLid: [
+      Math.min(1, r * 0.92 + 0.064),
+      Math.min(1, g * 0.84 + 0.045),
+      Math.min(1, b * 0.78 + 0.032),
+    ],
+    smileLine: [0.184, 0.106, 0.086],
+  };
+}
+
+/**
+ * Pure helper: classify Halo Cat mesh names (including GLTF multi-primitive splits like MataL_1)
+ * for 2D unlit rendering & screen-space outline IDs.
+ */
+export function resolveHaloMeshRole(name = "", parentName = "") {
+  for (const raw of [name, parentName]) {
+    const n = String(raw || "");
+    if (!n) continue;
+    if (/perekat|karet|kelopak|alis|hidung|mulut|senyum|bintik|lash|blush|jari/i.test(n)) {
+      return { role: "overlay", outlineId: 0.0 };
+    }
+    if (/^(SM_)?Lengan/i.test(n) || /^Lipatan bahu/i.test(n)) return { role: "part", outlineId: 0.45 };
+    if (/tangan/i.test(n)) return { role: "part", outlineId: 0.54 };
+    if (/^(SM_)?Kaki/i.test(n) || /kaki/i.test(n)) return { role: "part", outlineId: 0.65 };
+    if (/^(SM_)?Telinga/i.test(n)) return { role: "part", outlineId: 0.82 };
+    if (/^(SM_)?Ekor/i.test(n)) return { role: "tail", outlineId: 1.0 };
+    if (/rambut|jambul/i.test(n)) return { role: "part", outlineId: 0.90 };
+    if (/popok|pinggang/i.test(n)) return { role: "part", outlineId: 0.76 };
+    if (/^(SM_)?(Kepala|Pipi)/i.test(n) || /kepala/i.test(n)) return { role: "part", outlineId: 0.3 };
+    if (/^(SM_)?Torso/i.test(n) || /jaket|leher/i.test(n)) return { role: "part", outlineId: 0.2 };
+    if (/^(SM_)?Mata/i.test(n)) return { role: "eye", outlineId: 0.1 };
+  }
+  return { role: "overlay", outlineId: 0.0 };
+}
+
+const COMPOSITE_VERT = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = vec4(position.xy, 0.0, 1.0);
+  }
+`;
+
+const COMPOSITE_FRAG = /* glsl */ `
+  precision highp float;
+
+  uniform sampler2D tBeauty;
+  uniform sampler2D tMask;
+  uniform sampler2D tDepth;
+  uniform sampler2D tBgTex;
+  uniform int uBgMode;          // 0 = Bluey Sky Gradient, 1 = Image Texture
+  uniform vec4 uBgCrop;         // (uMin, vMin, uSpan, vSpan) for multi-cut camera zoom/pan
+  uniform int uDoorOcclusion;   // 1 = replay foreground door-leaf pixels over character (Shot 05)
+  uniform int uHaloInnerLines;  // 1 = crisp inner part separation + subtle chin cel shadow for Halo cats
+  uniform vec2 uResolution;
+  uniform float uOutlinePx;
+  uniform float uNear;
+  uniform float uFar;
+
+  varying vec2 vUv;
+
+  float linearizeDepth(float d) {
+    float z = d * 2.0 - 1.0;
+    return (2.0 * uNear * uFar) / (uFar + uNear - z * (uFar - uNear));
+  }
+
+  vec3 blueySkyGradient(float y) {
+    // 5-stop sRGB palette matching media_1797228310974_27df4e65.jpg
+    vec3 c0 = vec3(0.737, 0.925, 0.914); // #BCECE9 bottom
+    vec3 c1 = vec3(0.804, 0.969, 0.949); // #CDF7F2 floor glow @ 0.24
+    vec3 c2 = vec3(0.604, 0.859, 0.976); // #9ADBF9 mid @ 0.45
+    vec3 c3 = vec3(0.482, 0.761, 0.980); // #7BC2FA sky @ 0.75
+    vec3 c4 = vec3(0.439, 0.729, 0.980); // #70BAFA top @ 1.00
+
+    if (y < 0.24) return mix(c0, c1, smoothstep(0.0, 0.24, y));
+    if (y < 0.45) return mix(c1, c2, smoothstep(0.24, 0.45, y));
+    if (y < 0.75) return mix(c2, c3, smoothstep(0.45, 0.75, y));
+    return mix(c3, c4, smoothstep(0.75, 1.0, y));
+  }
+
+  void main() {
+    vec4 beauty = texture2D(tBeauty, vUv);
+    vec4 centerMask = texture2D(tMask, vUv);
+    float cDepth = linearizeDepth(texture2D(tDepth, vUv).r);
+
+    // Background layer (supports multi-cut UV crop & zoom)
+    vec2 bgUv = uBgCrop.xy + vUv * uBgCrop.zw;
+    vec3 bgCol = (uBgMode == 1)
+      ? texture2D(tBgTex, bgUv).rgb
+      : blueySkyGradient(vUv.y);
+
+    // Composite premultiplied beauty (character + 2D cel shadow) over background
+    vec3 col = bgCol * (1.0 - beauty.a) + beauty.rgb;
+
+    // Subtle warm environmental bounce on illustrated room/garden sets (bottom-up harmony)
+    if (uBgMode == 1 && centerMask.a > 0.05) {
+      float floorBounce = smoothstep(0.55, 0.12, vUv.y) * 0.045;
+      col = mix(col, col * vec3(1.04, 1.01, 0.94) + vec3(0.03, 0.02, 0.005), floorBounce);
+    }
+
+    // Subtle 2D flat chin cel-shadow cast by Head (0.30) onto upper Torso (0.20) for Halo white-fur readability
+    if (uHaloInnerLines == 1 && abs(centerMask.a - 0.20) < 0.04) {
+      vec2 texel = 1.0 / uResolution;
+      vec4 above1 = texture2D(tMask, vUv + vec2(0.0, 7.0 * texel.y));
+      vec4 above2 = texture2D(tMask, vUv + vec2(0.0, 13.0 * texel.y));
+      if (abs(above1.a - 0.30) < 0.04 || abs(above2.a - 0.30) < 0.04) {
+        col *= vec3(0.955, 0.935, 0.915);
+      }
+    }
+
+    if (uOutlinePx > 0.05) {
+      vec2 texel = 1.0 / uResolution;
+      float minOuterDist = 999.0;
+      vec3 outerCol = vec3(0.54, 0.25, 0.09);
+      int outerHits = 0;
+
+      float bestInnerEdge = 0.0;
+      vec3 innerCol = vec3(0.54, 0.25, 0.09);
+      int innerHits = 0;
+
+      // 16 angles x 3 radial rings for silky-smooth anti-aliased 2D vector ink
+      const int TAPS = 16;
+      for (int i = 0; i < TAPS; i++) {
+        float ang = float(i) * (6.2831853 / float(TAPS));
+        vec2 dir = vec2(cos(ang), sin(ang));
+
+        for (int rStep = 1; rStep <= 3; rStep++) {
+          float frac = float(rStep) / 3.0;
+          float rad = uOutlinePx * frac;
+          vec2 suv = vUv + dir * rad * texel;
+          vec4 nMask = texture2D(tMask, suv);
+
+          if (nMask.a > 0.05) {
+            // Case 1: Outer character silhouette (ignore Eye/Eyes 0.10 so outer silhouette stays Body/Face)
+            if (centerMask.a < 0.05 && beauty.a < 0.96 && nMask.a > 0.15) {
+              outerHits++;
+              if (rad < minOuterDist) {
+                minOuterDist = rad;
+                outerCol = nMask.rgb;
+              }
+            } else if (centerMask.a > 0.05) {
+              // Case 2: Inner part overlap (e.g. Arm over Body, Chin over Torso, Poni over Head, Jacket over Diaper, or EyeLids over Eye!)
+              float idDiff = abs(nMask.a - centerMask.a);
+              float nDepth = linearizeDepth(texture2D(tDepth, suv).r);
+              float depthGap = cDepth - nDepth;
+              bool isSelfJacketEdge = (uHaloInnerLines == 1 && idDiff <= 0.08 && abs(centerMask.a - 0.20) < 0.04 && abs(nMask.a - 0.20) < 0.04 && depthGap > 0.13);
+              if (idDiff > 0.08 || isSelfJacketEdge) {
+                bool isEyeLidEdge = (centerMask.a < 0.14 && abs(nMask.a - 0.2) < 0.04);
+                bool isHaloPartSeam = (uHaloInnerLines == 1 && centerMask.a > 0.15 && nMask.a > 0.15);
+                bool isCenterArm = (centerMask.a >= 0.40 && centerMask.a <= 0.56);
+                bool isNeighborArm = (nMask.a >= 0.40 && nMask.a <= 0.56);
+                if (!isSelfJacketEdge && isHaloPartSeam && isCenterArm && isNeighborArm) {
+                  // Never draw a seam inside the arm across the shoulder-to-forearm mask gradient
+                  continue;
+                }
+                bool isHaloChinSeam = (isHaloPartSeam && abs(centerMask.a - 0.20) < 0.04 && abs(nMask.a - 0.30) < 0.04);
+                bool isHaloArmOnTorso = (isHaloPartSeam && abs(centerMask.a - 0.20) < 0.04 && isNeighborArm);
+                bool isHaloTorsoOnArm = (isHaloPartSeam && isCenterArm && abs(nMask.a - 0.20) < 0.04);
+                bool isHaloLegOnTorso = (isHaloPartSeam && abs(centerMask.a - 0.20) < 0.04 && abs(nMask.a - 0.65) < 0.05);
+                bool isHaloEarOnHead = (isHaloPartSeam && abs(centerMask.a - 0.30) < 0.04 && abs(nMask.a - 0.82) < 0.05);
+                bool isHaloHairOnHead = (isHaloPartSeam && abs(centerMask.a - 0.30) < 0.04 && abs(nMask.a - 0.90) < 0.04);
+                bool isHaloJacketOnDiaper = (isHaloPartSeam && abs(centerMask.a - 0.76) < 0.04 && abs(nMask.a - 0.20) < 0.04);
+                bool isHaloDiaperOnLeg = (isHaloPartSeam && abs(centerMask.a - 0.65) < 0.05 && abs(nMask.a - 0.76) < 0.04);
+                if (isHaloEarOnHead) {
+                  // Keep ears seamlessly joined to top of head (like Bluey/Popo illustration)
+                  continue;
+                }
+                // Bind-pose shoulder-to-elbow gradient encoded in arm mask alpha [0.42..0.54]:
+                // 0.42 = upper shoulder dome/socket -> seamlessly fused into torso (no detached joint cut!),
+                // tapering smoothly below the armpit to full crisp separation at elbow/forearm/hand (0.54).
+                float armSeamFade = 1.0;
+                if (isHaloArmOnTorso || isHaloTorsoOnArm) {
+                  float armId = isHaloArmOnTorso ? nMask.a : centerMask.a;
+                  armSeamFade = clamp((armId - 0.425) / 0.115, 0.0, 1.0);
+                  if (armSeamFade <= 0.01) {
+                    continue;
+                  }
+                }
+                float minGap = isSelfJacketEdge ? 0.13 : (isEyeLidEdge ? 0.010 : (isHaloPartSeam ? 0.008 : 0.075));
+                float maxGap = isSelfJacketEdge ? 0.22 : (isEyeLidEdge ? 0.040 : (isHaloPartSeam ? 0.045 : 0.15));
+                // Allow flush front-view arms/legs/chin/poni/jacket-diaper seams to get a crisp 2D separation line
+                bool forceFlush = (isHaloArmOnTorso || isHaloLegOnTorso || isHaloChinSeam || isHaloHairOnHead || isHaloJacketOnDiaper || isHaloDiaperOnLeg);
+                float effGap = forceFlush ? max(depthGap, 0.032) : depthGap;
+                float hairThin = isHaloHairOnHead ? 0.76 : 1.0;
+                float effRadLimit = isHaloPartSeam ? (uOutlinePx * 0.72 * hairThin * mix(0.40, 1.0, armSeamFade)) : uOutlinePx;
+                if (effGap > minGap && rad <= effRadLimit + 0.35) {
+                  innerHits++;
+                  float distFade = smoothstep(effRadLimit + 0.45, effRadLimit * 0.30, rad);
+                  float w = smoothstep(minGap, maxGap, effGap) * distFade * (isHaloPartSeam ? (isHaloHairOnHead ? 0.78 : 0.88) : 1.0) * armSeamFade;
+                  if (w > bestInnerEdge) {
+                    bestInnerEdge = w;
+                    innerCol = isEyeLidEdge ? vec3(0.243, 0.114, 0.055) : nMask.rgb;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      if (outerHits >= 2 && minOuterDist < 900.0) {
+        float aa = smoothstep(uOutlinePx + 0.55, max(0.0, uOutlinePx - 0.55), minOuterDist);
+        col = mix(col, outerCol, clamp(aa, 0.0, 1.0));
+      } else if (innerHits >= 3 && bestInnerEdge > 0.02) {
+        col = mix(col, innerCol, clamp(bestInnerEdge, 0.0, 1.0));
+      }
+    }
+
+    // Foreground wooden door-leaf occlusion mask for Shot 05 doorway (1920x1080 space)
+    if (uDoorOcclusion == 1 && uBgMode == 1) {
+      float bgPx = bgUv.x * 1920.0;
+      float bgPy = (1.0 - bgUv.y) * 1080.0;
+      float doorLeftEdge = (bgPy > 760.0) ? (1598.0 + (bgPy - 760.0) * 0.50) : 1602.0;
+      if (bgPx > doorLeftEdge && bgPy < 860.0) {
+        col = bgCol;
+      }
+    }
+
+    gl_FragColor = vec4(col, 1.0);
+  }
+`;
+
+function createPastelFurMaterial(baseMap) {
+  const mat = new THREE.MeshBasicMaterial({
+    map: baseMap,
+    side: THREE.FrontSide,
+  });
+  mat.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <map_fragment>",
+      /* glsl */ `
+      #include <map_fragment>
+      // Official 2D Bluey palette calibration:
+      // Warm caramel-orange head (#E0752D), fresh golden-peach torso (#F9A860),
+      // clean ivory cream belly/snout (#FFF7DC), and rich dark chocolate nose (no grey wash!)
+      vec3 srgb = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(1.0 / 2.2));
+      float luma = dot(srgb, vec3(0.2126, 0.7152, 0.0722));
+      float isDark = 1.0 - smoothstep(0.18, 0.34, luma);
+      float isOrange = smoothstep(0.08, 0.28, srgb.r - srgb.b) * (1.0 - isDark);
+
+      // Boost warm golden vibrancy on orange/peach fur while keeping cream clean
+      vec3 boosted = mix(vec3(luma), srgb, 1.13);
+      boosted *= mix(vec3(1.0), vec3(1.02, 1.03, 0.91), isOrange);
+      boosted = pow(clamp(boosted, 0.0, 1.0), vec3(0.98));
+
+      // Keep dark nose & mouth slit rich dark chocolate-black (never washed out grey)
+      vec3 richDark = srgb * vec3(0.74, 0.68, 0.64);
+      diffuseColor.rgb = clamp(mix(boosted, richDark, isDark), 0.0, 1.0);
+      `,
+    );
+  };
+  return mat;
+}
+
+function createEyebrowMaterial(baseMap) {
+  const mat = new THREE.MeshBasicMaterial({
+    map: baseMap,
+    side: THREE.FrontSide,
+  });
+  mat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `
+        #include <common>
+        varying vec3 vBrowViewNormal;
+        varying vec3 vBrowViewDir;
+        `,
+      )
+      .replace(
+        "#include <project_vertex>",
+        /* glsl */ `
+        #include <project_vertex>
+        #if defined ( USE_ENVMAP ) || defined ( USE_SKINNING )
+          vBrowViewNormal = normalize( transformedNormal );
+        #else
+          vBrowViewNormal = normalize( normalMatrix * normal );
+        #endif
+        vBrowViewDir = normalize( -mvPosition.xyz );
+        `,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `
+        #include <common>
+        varying vec3 vBrowViewNormal;
+        varying vec3 vBrowViewDir;
+        `,
+      )
+      .replace(
+        "#include <map_fragment>",
+        /* glsl */ `
+        #include <map_fragment>
+        vec3 srgb = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(1.0 / 2.2));
+        // Soft warm cream-tan outer edge so eyebrows stay visible even against white clouds!
+        float facing = 1.0 - abs(dot(normalize(vBrowViewNormal), normalize(vBrowViewDir)));
+        float softRim = smoothstep(0.56, 0.78, facing) * 0.58;
+        vec3 warmCreamEdge = vec3(0.80, 0.71, 0.50);
+        diffuseColor.rgb = mix(srgb * vec3(1.01, 1.00, 0.96), warmCreamEdge, softRim);
+        `,
+      );
+  };
+  return mat;
+}
+
+function createEyeMaterial(eyeMap, eyeLookUniform, drawRim = true) {
+  if (eyeMap) {
+    // Strip any baked Frame-1 KHR_texture_transform offset from GLB so uEyeLook is centered at (0,0)!
+    eyeMap.offset.set(0, 0);
+    eyeMap.repeat.set(1, 1);
+    eyeMap.rotation = 0;
+    eyeMap.wrapS = THREE.ClampToEdgeWrapping;
+    eyeMap.wrapT = THREE.ClampToEdgeWrapping;
+    eyeMap.needsUpdate = true;
+  }
+  const mat = new THREE.MeshBasicMaterial({
+    map: eyeMap,
+    side: THREE.FrontSide,
+  });
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uEyeLook = eyeLookUniform;
+    shader.uniforms.uDrawRim = { value: drawRim ? 1.0 : 0.0 };
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `
+        #include <common>
+        varying vec3 vEyeViewNormal;
+        varying vec3 vEyeViewDir;
+        `,
+      )
+      .replace(
+        "#include <project_vertex>",
+        /* glsl */ `
+        #include <project_vertex>
+        #if defined ( USE_ENVMAP ) || defined ( USE_SKINNING )
+          vEyeViewNormal = normalize( transformedNormal );
+        #else
+          vEyeViewNormal = normalize( normalMatrix * normal );
+        #endif
+        vEyeViewDir = normalize( -mvPosition.xyz );
+        `,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `
+        #include <common>
+        uniform vec2 uEyeLook;
+        uniform float uDrawRim;
+        varying vec3 vEyeViewNormal;
+        varying vec3 vEyeViewDir;
+        `,
+      )
+      .replace(
+        "#include <map_fragment>",
+        /* glsl */ `
+        #ifdef USE_MAP
+          vec2 safeLook = clamp(uEyeLook, vec2(-0.055, -0.042), vec2(0.055, 0.042));
+          vec2 gazeUv = clamp(vMapUv + vec2(-safeLook.x, safeLook.y), vec2(0.002), vec2(0.998));
+          vec4 sampledDiffuseColor = texture2D( map, gazeUv );
+          vec3 eyeSrgb = pow(max(sampledDiffuseColor.rgb, vec3(0.0)), vec3(1.0 / 2.2));
+          // Crisp dark Bluey 2D eye outline ring (#281208) when drawRim is enabled
+          float facing = 1.0 - abs(dot(normalize(vEyeViewNormal), normalize(vEyeViewDir)));
+          float rim = smoothstep(0.55, 0.63, facing) * uDrawRim;
+          vec3 inkCol = vec3(0.157, 0.071, 0.031); // #281208
+          diffuseColor.rgb *= mix(eyeSrgb, inkCol, rim);
+        #endif
+        `,
+      );
+  };
+  return mat;
+}
+
+function createHaloExpressiveEyeMaterial(
+  eyeMap,
+  eyeLookUniform,
+  smileLidUniform,
+  blinkCoverUniform,
+  topCloseUniform,
+  botCloseUniform,
+  squintUniform,
+  furRgb = [0.996, 0.953, 0.894],
+) {
+  if (eyeMap) {
+    eyeMap.offset.set(0, 0);
+    eyeMap.repeat.set(1, 1);
+    eyeMap.rotation = 0;
+    eyeMap.wrapS = THREE.ClampToEdgeWrapping;
+    eyeMap.wrapT = THREE.ClampToEdgeWrapping;
+    eyeMap.needsUpdate = true;
+  }
+  const pal = computeHaloEyelidPalette(furRgb);
+  const mat = new THREE.MeshBasicMaterial({
+    map: eyeMap,
+    side: THREE.FrontSide,
+  });
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uEyeLook = eyeLookUniform;
+    shader.uniforms.uSmileLid = smileLidUniform;
+    shader.uniforms.uBlinkCover = blinkCoverUniform;
+    shader.uniforms.uTopClose = topCloseUniform;
+    shader.uniforms.uBotClose = botCloseUniform;
+    shader.uniforms.uSquint = squintUniform;
+    shader.uniforms.uHeadFurCol = { value: new THREE.Vector3(...pal.fur) };
+    shader.uniforms.uLidInkCol = { value: new THREE.Vector3(...pal.ink) };
+    shader.uniforms.uSmileLidCol = { value: new THREE.Vector3(...pal.smileLid) };
+    shader.uniforms.uSmileLineCol = { value: new THREE.Vector3(...pal.smileLine) };
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `
+        #include <common>
+        #ifndef USE_UV1
+          attribute vec2 uv1;
+        #endif
+        varying vec2 vSenyumUv;
+        `,
+      )
+      .replace(
+        "#include <uv_vertex>",
+        /* glsl */ `
+        #include <uv_vertex>
+        vSenyumUv = uv1;
+        `,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `
+        #include <common>
+        uniform vec2 uEyeLook;
+        uniform float uSmileLid;
+        uniform float uBlinkCover;
+        uniform float uTopClose;
+        uniform float uBotClose;
+        uniform float uSquint;
+        uniform vec3 uHeadFurCol;
+        uniform vec3 uLidInkCol;
+        uniform vec3 uSmileLidCol;
+        uniform vec3 uSmileLineCol;
+        varying vec2 vSenyumUv;
+        `,
+      )
+      .replace(
+        "#include <map_fragment>",
+        /* glsl */ `
+        #ifdef USE_MAP
+          vec2 safeLook = clamp(uEyeLook, vec2(-0.08, -0.06), vec2(0.08, 0.06));
+          vec2 gazeUv = clamp(vMapUv + vec2(safeLook.x, -safeLook.y), vec2(0.002), vec2(0.998));
+          vec3 eyeSrgb = pow(max(texture2D(map, gazeUv).rgb, vec3(0.0)), vec3(1.0 / 2.2));
+          float blinkCov = clamp((uBlinkCover - 0.90) * 10.0, 0.0, 1.0);
+          eyeSrgb = mix(eyeSrgb, vec3(0.0), blinkCov);
+
+          // Existing Kelopak Senyum (happy closed smile lid adapted to character fur)
+          float smileGap = 0.31 * (1.0 - clamp(uSmileLid, 0.0, 1.0));
+          float dSmile = abs(vSenyumUv.x) - smileGap;
+          float lineMask = clamp(dSmile * 180.0 - 0.65, 0.0, 1.0);
+          float lidMask = clamp(dSmile * 180.0 + 1.65, 0.0, 1.0);
+          vec3 closedLid = mix(uSmileLineCol, uSmileLidCol, lineMask);
+          vec3 col = mix(eyeSrgb, closedLid, lidMask);
+
+          // Bingo/Bluey-style sliding Upper & Lower fur-colored eyelids with crisp dark crease
+          float notSmile = clamp(1.0 - uSmileLid * 2.0, 0.0, 1.0);
+          float zNorm = 1.0 - vSenyumUv.y; // glTF flips V: v_gltf = 1 - zNorm => zNorm = 1 - uv1.y
+          float topOn = step(0.005, uTopClose) * notSmile;
+          float botOn = step(0.005, max(uBotClose, uSquint)) * notSmile;
+          float zTop = 1.05 - uTopClose * 1.10;
+          float zBot = -1.05 + uBotClose * 1.10 + uSquint * 0.18;
+          float dTop = zNorm - zTop;
+          float dBot = zBot - zNorm;
+          float topLine = clamp((dTop + 0.060) * 90.0, 0.0, 1.0) * topOn;
+          float botLine = clamp((dBot + 0.060) * 90.0, 0.0, 1.0) * botOn;
+          float topFur = clamp(dTop * 90.0, 0.0, 1.0) * topOn;
+          float botFur = clamp(dBot * 90.0, 0.0, 1.0) * botOn;
+          float lidLineM = max(topLine, botLine);
+          float lidFurM = max(topFur, botFur);
+          col = mix(col, uLidInkCol, lidLineM);
+          col = mix(col, uHeadFurCol, lidFurM);
+          diffuseColor.rgb = col;
+        #endif
+        `,
+      );
+  };
+  return mat;
+}
+
+function createHaloExpressiveRimMaterial(
+  origMat,
+  smileLidUniform,
+  topCloseUniform,
+  botCloseUniform,
+  squintUniform,
+  furRgb = [0.996, 0.953, 0.894],
+) {
+  const pal = computeHaloEyelidPalette(furRgb);
+  const baseCol = new THREE.Color(0.01, 0.005, 0.003);
+  const mat = new THREE.MeshBasicMaterial({
+    color: baseCol,
+    side: THREE.FrontSide,
+  });
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uSmileLid = smileLidUniform;
+    shader.uniforms.uTopClose = topCloseUniform;
+    shader.uniforms.uBotClose = botCloseUniform;
+    shader.uniforms.uSquint = squintUniform;
+    shader.uniforms.uHeadFurCol = { value: new THREE.Vector3(...pal.fur) };
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `
+        #include <common>
+        #ifndef USE_UV1
+          attribute vec2 uv1;
+        #endif
+        varying vec2 vSenyumUv;
+        `,
+      )
+      .replace(
+        "#include <uv_vertex>",
+        /* glsl */ `
+        #include <uv_vertex>
+        vSenyumUv = uv1;
+        `,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `
+        #include <common>
+        uniform float uSmileLid;
+        uniform float uTopClose;
+        uniform float uBotClose;
+        uniform float uSquint;
+        uniform vec3 uHeadFurCol;
+        varying vec2 vSenyumUv;
+        `,
+      )
+      .replace(
+        "#include <map_fragment>",
+        /* glsl */ `
+        #include <map_fragment>
+        vec3 col = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(1.0 / 2.2));
+        float notSmile = clamp(1.0 - uSmileLid * 2.0, 0.0, 1.0);
+        float zNorm = 1.0 - vSenyumUv.y;
+        float topOn = step(0.005, uTopClose) * notSmile;
+        float botOn = step(0.005, max(uBotClose, uSquint)) * notSmile;
+        float zTop = 1.08 - uTopClose * 1.12;
+        float zBot = -1.08 + uBotClose * 1.12 + uSquint * 0.18;
+        float topFur = clamp((zNorm - zTop) * 90.0, 0.0, 1.0) * topOn;
+        float botFur = clamp((zBot - zNorm) * 90.0, 0.0, 1.0) * botOn;
+        diffuseColor.rgb = mix(col, uHeadFurCol, max(topFur, botFur));
+        `,
+      );
+  };
+  return mat;
+}
+
+function createHaloUnlitMaterial(origMat, opts = {}) {
+  const { doubleSide = false, polygonOffset = false, shadeTint = [1.0, 1.0, 1.0] } = opts;
+  const origMap = origMat?.map || origMat?.emissiveMap || null;
+  if (origMap) {
+    origMap.colorSpace = THREE.SRGBColorSpace;
+    origMap.needsUpdate = true;
+  }
+  const baseCol = origMap
+    ? new THREE.Color(0xffffff)
+    : origMat?.emissive && origMat.emissive.r + origMat.emissive.g + origMat.emissive.b > 0.001
+      ? origMat.emissive.clone()
+      : origMat?.color
+        ? origMat.color.clone()
+        : new THREE.Color(0xffffff);
+  const mat = new THREE.MeshBasicMaterial({
+    map: origMap,
+    color: baseCol,
+    side: doubleSide || origMat?.side === THREE.DoubleSide ? THREE.DoubleSide : THREE.FrontSide,
+    transparent: Boolean(origMat?.transparent),
+    opacity: origMat?.opacity ?? 1.0,
+    polygonOffset,
+    polygonOffsetFactor: polygonOffset ? -4 : 0,
+    polygonOffsetUnits: polygonOffset ? -4 : 0,
+  });
+  // Renderer uses LinearSRGBColorSpace (shaders output sRGB directly), so encode linear -> sRGB!
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uShadeTint = { value: new THREE.Vector3(...shadeTint) };
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `
+        #include <common>
+        uniform vec3 uShadeTint;
+        `,
+      )
+      .replace(
+        "#include <map_fragment>",
+        /* glsl */ `
+        #include <map_fragment>
+        diffuseColor.rgb = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(1.0 / 2.2)) * uShadeTint;
+        `,
+      );
+  };
+  return mat;
+}
+
+function createOutlineMaskMaterial(outlineMap, meshId, overrideColor = null, options = null) {
+  const armYRange = Array.isArray(options?.armYRange) && options.armYRange.length === 2 ? options.armYRange : null;
+  const useArmGrad = armYRange && armYRange[1] > armYRange[0] ? 1.0 : 0.0;
+  const mat = new THREE.MeshBasicMaterial({
+    map: overrideColor ? null : outlineMap,
+    side: THREE.FrontSide,
+    transparent: false,
+  });
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uMeshId = { value: meshId };
+    shader.uniforms.uOverrideCol = { value: overrideColor ? new THREE.Vector3(...overrideColor) : new THREE.Vector3(-1, -1, -1) };
+    shader.uniforms.uArmYRange = { value: new THREE.Vector2(armYRange ? armYRange[0] : 0.0, armYRange ? armYRange[1] : 1.0) };
+    shader.uniforms.uUseArmGrad = { value: useArmGrad };
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `
+        #include <common>
+        uniform float uMeshId;
+        uniform vec2 uArmYRange;
+        uniform float uUseArmGrad;
+        varying float vMaskId;
+        `,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        /* glsl */ `
+        #include <begin_vertex>
+        float armAlong = clamp((uArmYRange.y - position.y) / max(0.001, uArmYRange.y - uArmYRange.x), 0.0, 1.0);
+        // 0.00..0.32 = shoulder cap & socket -> 0.42 (seamless with torso), 0.32..0.48 = tapered armpit -> 0.54 (full crisp lower arm)
+        float armGradId = mix(0.42, 0.54, smoothstep(0.32, 0.48, armAlong));
+        vMaskId = mix(uMeshId, armGradId, uUseArmGrad);
+        `,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        /* glsl */ `
+        #include <common>
+        uniform vec3 uOverrideCol;
+        varying float vMaskId;
+        `,
+      )
+      .replace(
+        "#include <map_fragment>",
+        /* glsl */ `
+        #include <map_fragment>
+        if (uOverrideCol.x >= 0.0) {
+          diffuseColor = vec4(uOverrideCol, vMaskId);
+        } else {
+          // Rich warm Bluey 2D ink: chestnut-brown (#893E18) on orange, warm olive-khaki (#ACA074) on cream paws/hands
+          vec3 srgb = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(1.0 / 2.2));
+          float luma = dot(srgb, vec3(0.2126, 0.7152, 0.0722));
+          srgb = mix(vec3(luma), srgb, 1.18) * vec3(0.79, 0.73, 0.65);
+          diffuseColor = vec4(clamp(srgb, 0.0, 1.0), vMaskId);
+        }
+        `,
+      )
+      .replace(
+        "#include <opaque_fragment>",
+        /* glsl */ `
+        gl_FragColor = vec4( diffuseColor.rgb, vMaskId );
+        `,
+      );
+  };
+  return mat;
+}
+
+export function createThree2DStage(canvas) {
+  const width = canvas.clientWidth || 1280;
+  const height = canvas.clientHeight || 720;
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: false,
+    preserveDrawingBuffer: true,
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(width, height, false);
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // shader outputs sRGB directly!
+  renderer.toneMapping = THREE.NoToneMapping;
+
+  const rtWidth = Math.max(2, Math.floor(width * renderer.getPixelRatio()));
+  const rtHeight = Math.max(2, Math.floor(height * renderer.getPixelRatio()));
+
+  const beautyTarget = new THREE.WebGLRenderTarget(rtWidth, rtHeight, {
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    format: THREE.RGBAFormat,
+    samples: 4,
+  });
+
+  const maskDepthTex = new THREE.DepthTexture(rtWidth, rtHeight);
+  maskDepthTex.type = THREE.UnsignedIntType;
+  const maskTarget = new THREE.WebGLRenderTarget(rtWidth, rtHeight, {
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter,
+    format: THREE.RGBAFormat,
+    depthTexture: maskDepthTex,
+  });
+
+  // Main 3D scene (Y-up glTF)
+  const scene = new THREE.Scene();
+
+  // 85mm telephoto camera matching Blender's exact framing (vfov ~ 13.6 deg at 16:9)
+  const camera = new THREE.PerspectiveCamera(13.6, width / height, 0.5, 60.0);
+  camera.position.set(0, 1.56, 16.66);
+  camera.lookAt(0, 1.44, 0);
+
+  // Turntable pivot so user can spin Bingo 360 deg live!
+  const pivot = new THREE.Group();
+  scene.add(pivot);
+
+  // 2D Flat Cel Oval Contact Shadow
+  const shadowGeo = new THREE.CircleGeometry(1.0, 64);
+  shadowGeo.rotateX(-Math.PI / 2);
+  const shadowMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(0.47, 0.70, 0.81), // #78B3CE
+    transparent: true,
+    opacity: 0.78,
+    depthWrite: false,
+  });
+  const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
+  shadowMesh.position.set(0, -0.024, 0.05);
+  shadowMesh.scale.set(0.58, 1.0, 0.78);
+  pivot.add(shadowMesh);
+
+  // Fullscreen composite quad
+  const compScene = new THREE.Scene();
+  const compCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const compUniforms = {
+    tBeauty: { value: beautyTarget.texture },
+    tMask: { value: maskTarget.texture },
+    tDepth: { value: maskDepthTex },
+    tBgTex: { value: null },
+    uBgMode: { value: 0 },
+    uBgCrop: { value: new THREE.Vector4(0, 0, 1, 1) },
+    uDoorOcclusion: { value: 0 },
+    uHaloInnerLines: { value: 0 },
+    uResolution: { value: new THREE.Vector2(rtWidth, rtHeight) },
+    uOutlinePx: { value: 3.0 * renderer.getPixelRatio() },
+    uNear: { value: camera.near },
+    uFar: { value: camera.far },
+  };
+  const compMat = new THREE.ShaderMaterial({
+    vertexShader: COMPOSITE_VERT,
+    fragmentShader: COMPOSITE_FRAG,
+    uniforms: compUniforms,
+    depthTest: false,
+    depthWrite: false,
+  });
+  compScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat));
+
+  // State
+  const eyeLookUniform = { value: new THREE.Vector2(0, 0) };
+  const smileLidUniform = { value: 0 };
+  const blinkCoverUniform = { value: 0 };
+  const topCloseLUniform = { value: 0 };
+  const topCloseRUniform = { value: 0 };
+  const botCloseLUniform = { value: 0 };
+  const botCloseRUniform = { value: 0 };
+  const squintLUniform = { value: 0 };
+  const squintRUniform = { value: 0 };
+  const beautyMats = new Map();
+  const maskMats = new Map();
+  const boneMap = new Map(); // normalized bone name -> { bone, restPos, restQuat }
+  const nonMaskObjects = [];
+  let meta = null;
+  let characterRoot = null;
+  let outlineTexCached = null;
+  let mixer = null;
+  let actions = [];
+  let rootBone = null;
+  let hipsBone = null;
+  let hipsRestPos = new THREE.Vector3(0, 0.72, 0);
+  let bodyMesh = null;
+  let browMesh = null;
+  let lidsMesh = null;
+  let eyeRingsMesh = null;
+  let closedSmileMesh = null;
+  let haloMataL = [];
+  let haloMataR = [];
+  let haloLashL = [];
+  let haloLashR = [];
+  let haloKelopakL = [];
+  let haloKelopakR = [];
+  let haloMouthCavity = [];
+  let playing = true;
+  let speed = 1.0;
+  let currentTime = 0;
+  let duration = 6.5;
+  let sceneMode = "intro_clip"; // "intro_clip" | "shot05_doorway"
+  let userYawOffsetDeg = 0;
+  let userScaleMul = 1.0;
+  let userPosX = 0;
+  let userPosY = 0;
+  let manualFace = null; // null = follow animation, object = override
+  let mouthControl = null;
+  let popoRig = null;
+  let baseOutlinePx = 3.0;
+  let nprConfig = {
+    cameraLensMm: 85,
+    steppedFps: 0,
+    eyebrowOutline: false,
+  };
+  let bgTexCache = new Map();
+  let onFrameCallback = null;
+  let rafId = 0;
+  let lastTs = 0;
+  const tmpEuler = new THREE.Euler(0, 0, 0, "ZYX");
+  const tmpQuat = new THREE.Quaternion();
+
+  const texLoader = new THREE.TextureLoader();
+
+  function applyCameraLens(lensMm) {
+    const camCfg = computeTelephotoCamera(lensMm);
+    nprConfig.cameraLensMm = camCfg.lensMm;
+    camera.fov = camCfg.fovDeg;
+    camera.far = camCfg.far;
+    camera.position.set(0, camCfg.camY, camCfg.dist);
+    camera.lookAt(0, 1.44, 0);
+    camera.updateProjectionMatrix();
+    compUniforms.uFar.value = camera.far;
+  }
+
+  function syncEyebrowOutlineMode() {
+    if (!browMesh || !outlineTexCached) return;
+    const idx = nonMaskObjects.indexOf(browMesh);
+    if (nprConfig.eyebrowOutline) {
+      if (idx !== -1) nonMaskObjects.splice(idx, 1);
+      maskMats.set(
+        browMesh,
+        createOutlineMaskMaterial(outlineTexCached, MESH_OUTLINE_IDS.EyeBrow, [0.54, 0.39, 0.21]),
+      );
+    } else {
+      if (idx === -1) nonMaskObjects.push(browMesh);
+      maskMats.delete(browMesh);
+    }
+  }
+
+  async function loadCharacter(metaUrl = "/references/characters/bingo/bingo_2d_meta.json") {
+    meta = typeof metaUrl === "string" ? await (await fetch(metaUrl)).json() : metaUrl;
+    mouthControl = null;
+    popoRig = null;
+    duration = meta.duration || (meta.frameCount - 1) / (meta.fps || 24);
+
+    if (characterRoot) {
+      pivot.remove(characterRoot);
+      characterRoot = null;
+    }
+    if (mixer) {
+      mixer.stopAllAction();
+      mixer = null;
+      actions = [];
+    }
+    beautyMats.clear();
+    maskMats.clear();
+    boneMap.clear();
+    nonMaskObjects.length = 0;
+    rootBone = null;
+    hipsBone = null;
+    bodyMesh = null;
+    browMesh = null;
+    lidsMesh = null;
+    eyeRingsMesh = null;
+    closedSmileMesh = null;
+    haloMataL = [];
+    haloMataR = [];
+    haloLashL = [];
+    haloLashR = [];
+    haloKelopakL = [];
+    haloKelopakR = [];
+    haloMouthCavity = [];
+
+    const isHaloCat = meta?.rigType === "halo_cat";
+    const [outlineTex, fallbackBodyTex, fallbackEyeTex] = await Promise.all([
+      meta.outlineTexture ? texLoader.loadAsync(meta.outlineTexture) : Promise.resolve(null),
+      ...(isHaloCat ? [] : [
+        texLoader.loadAsync("/references/characters/bingo/Body.png"),
+        texLoader.loadAsync("/references/characters/bingo/Bingo_Eye.png"),
+      ]),
+    ]);
+    for (const tex of [outlineTex, fallbackBodyTex, fallbackEyeTex].filter(Boolean)) {
+      tex.flipY = false;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.needsUpdate = true;
+    }
+    outlineTexCached = outlineTex;
+
+    nprConfig.cameraLensMm = meta?.npr?.cameraLensMm ?? 85;
+    nprConfig.steppedFps = meta?.npr?.steppedFps ?? 0;
+    nprConfig.eyebrowOutline = Boolean(meta?.npr?.eyebrowOutline);
+    applyCameraLens(nprConfig.cameraLensMm);
+
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath("/studio/draco/");
+    const loader = new GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
+    const gltf = await loader.loadAsync(meta.glb);
+    dracoLoader.dispose();
+    const root = gltf.scene;
+    characterRoot = root;
+    pivot.add(root);
+
+    compUniforms.uHaloInnerLines.value = isHaloCat ? 1 : 0;
+    let capturedSkeleton = null;
+    root.traverse((obj) => {
+      if (obj.isBone && obj.name === "Root") {
+        rootBone = obj;
+      }
+      if (obj.isBone && obj.name === "Hips") {
+        hipsBone = obj;
+      }
+      if (!obj.isMesh) return;
+      if (obj.isSkinnedMesh && obj.skeleton && !capturedSkeleton) {
+        capturedSkeleton = obj.skeleton;
+      }
+
+      const name = resolveBaseMeshName(obj);
+      obj.frustumCulled = false;
+
+      if (isHaloCat) {
+        const meshName = obj.name || name;
+        const parentName = obj.parent?.name || "";
+        const origMat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+        const matName = origMat?.name || "";
+        const origMap = origMat?.map || origMat?.emissiveMap || null;
+        const info = resolveHaloMeshRole(meshName, parentName);
+
+        const isRightSide = /\.R$/i.test(matName) || /R(?:_\d+)?$/i.test(meshName) || /R$/i.test(parentName);
+        if (info.role === "eye") {
+          if (isRightSide) haloMataR.push(obj);
+          else haloMataL.push(obj);
+        } else if (/^Lash/i.test(meshName) || /^Lash/i.test(parentName)) {
+          obj.userData.restY = obj.position.y;
+          if (isRightSide) haloLashR.push(obj);
+          else haloLashL.push(obj);
+        } else if (/^Kelopak/i.test(meshName) || /^Kelopak/i.test(parentName)) {
+          if (isRightSide) haloKelopakR.push(obj);
+          else haloKelopakL.push(obj);
+        } else if (
+          /^(SM_)?Rongga/i.test(meshName) ||
+          /^(SM_)?Rongga/i.test(parentName) ||
+          /^Mulut/i.test(meshName) ||
+          /^Mulut/i.test(parentName)
+        ) {
+          haloMouthCavity.push(obj);
+        }
+
+        const tU = isRightSide ? topCloseRUniform : topCloseLUniform;
+        const bU = isRightSide ? botCloseRUniform : botCloseLUniform;
+        const sU = isRightSide ? squintRUniform : squintLUniform;
+        const hasUv1 = Boolean(obj.geometry?.attributes?.uv1);
+        const isExprEyeShader = meta?.eyeShader === "popo_expressive" || meta?.eyeShader === "halo_expressive";
+        const useExprEye = isExprEyeShader && info.role === "eye" && hasUv1;
+        const lidFurRgb = meta?.eyelidColors?.[isRightSide ? "R" : "L"] || [0.996, 0.953, 0.894];
+        const isRimMat = /Tepi mata/i.test(matName);
+        const isFacialOverlay =
+          info.role === "overlay" && !/^(SM_)?Rumbai/i.test(meshName) && !/^(SM_)?Rumbai/i.test(parentName);
+        const shadeTint = info.role === "tail" ? [0.955, 0.935, 0.91] : [1.0, 1.0, 1.0];
+        const bMat =
+          useExprEye && isRimMat
+            ? createHaloExpressiveRimMaterial(origMat, smileLidUniform, tU, bU, sU, lidFurRgb)
+            : useExprEye && origMap
+              ? createHaloExpressiveEyeMaterial(origMap, eyeLookUniform, smileLidUniform, blinkCoverUniform, tU, bU, sU, lidFurRgb)
+              : info.role === "eye" && origMap && !isRimMat
+                ? createEyeMaterial(origMap, eyeLookUniform, false)
+                : createHaloUnlitMaterial(origMat, {
+                    doubleSide: isFacialOverlay,
+                    polygonOffset: isFacialOverlay,
+                    shadeTint,
+                  });
+        if (info.role === "overlay") {
+          nonMaskObjects.push(obj);
+        } else {
+          let maskOpts = null;
+          const isCatArm = /^(SM_)?Lengan/i.test(meshName) || /^(SM_)?Lengan/i.test(parentName);
+          if (isCatArm && Math.abs(info.outlineId - 0.45) < 0.02 && obj.geometry) {
+            obj.geometry.computeBoundingBox();
+            const bb = obj.geometry.boundingBox;
+            if (bb && bb.max.y > bb.min.y) {
+              maskOpts = { armYRange: [bb.min.y, bb.max.y] };
+            }
+          }
+          const overrideInk = Array.isArray(meta?.outlineColor) ? meta.outlineColor : null;
+          maskMats.set(obj, createOutlineMaskMaterial(outlineTex, info.outlineId, overrideInk, maskOpts));
+        }
+        beautyMats.set(obj, bMat);
+        obj.material = bMat;
+        return;
+      }
+
+      if (name === "Body") bodyMesh = obj;
+      if (name === "EyeBrow") browMesh = obj;
+      if (name === "EyeLids") lidsMesh = obj;
+      if (name === "Bingo_EyeRings_2D") eyeRingsMesh = obj;
+      if (name === "Bingo_ClosedEyeSmile_2D") closedSmileMesh = obj;
+
+      const origMat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+      // Blender Emission-only shaders export their texture into emissiveMap (not map)!
+      const origMap = origMat?.map || origMat?.emissiveMap || null;
+
+      let bMat;
+      if (name === "Eye" || name === "Eye.001") {
+        bMat = createEyeMaterial(origMap || fallbackEyeTex, eyeLookUniform);
+        // Include Eye in mask pass at id=0.10 so EyeLids (0.20) draws a crisp 2D eyelid edge border on half-blinks!
+        maskMats.set(obj, createOutlineMaskMaterial(outlineTex, MESH_OUTLINE_IDS[name] ?? 0.1));
+      } else if (name === "Eyes") {
+        bMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        maskMats.set(obj, createOutlineMaskMaterial(outlineTex, MESH_OUTLINE_IDS.Eyes));
+      } else if (name === "Bingo_EyeRings_2D" || name === "Bingo_ClosedEyeSmile_2D") {
+        bMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(0.173, 0.078, 0.039), // #2C140A
+        });
+        nonMaskObjects.push(obj);
+      } else if (name === "EyeBrow") {
+        // Soft cream eyebrows with gentle warm cream-tan rim so they stay readable over white clouds
+        bMat = createEyebrowMaterial(origMap || fallbackBodyTex);
+        nonMaskObjects.push(obj);
+      } else {
+        bMat = createPastelFurMaterial(origMap || fallbackBodyTex);
+        const id = MESH_OUTLINE_IDS[name] ?? 0.2;
+        maskMats.set(obj, createOutlineMaskMaterial(outlineTex, id));
+      }
+
+      beautyMats.set(obj, bMat);
+      obj.material = bMat;
+    });
+    syncEyebrowOutlineMode();
+
+    // Reconstruct exact Blender bind-pose rest transforms (restPos, restQuat) from skeleton.boneInverses!
+    if (capturedSkeleton) {
+      const bindWorld = new Map();
+      for (let i = 0; i < capturedSkeleton.bones.length; i++) {
+        const b = capturedSkeleton.bones[i];
+        const inv = capturedSkeleton.boneInverses[i];
+        if (b && inv) {
+          bindWorld.set(b, inv.clone().invert());
+        }
+      }
+      const pos = new THREE.Vector3();
+      const quat = new THREE.Quaternion();
+      const scl = new THREE.Vector3();
+      for (const b of capturedSkeleton.bones) {
+        const bw = bindWorld.get(b);
+        if (!bw) continue;
+        const parentBw = b.parent && bindWorld.get(b.parent);
+        const localMat = parentBw ? parentBw.clone().invert().multiply(bw) : bw.clone();
+        localMat.decompose(pos, quat, scl);
+        const entry = {
+          bone: b,
+          restPos: pos.clone(),
+          restQuat: quat.clone(),
+        };
+        boneMap.set(b.name, entry);
+        boneMap.set(b.name.replace(/\./g, ""), entry);
+        if (b.name === "Hips") {
+          hipsRestPos.copy(pos);
+        }
+      }
+    }
+
+    if (meta.id === "popo_bicara") popoRig = createPopoFaceRig(boneMap);
+    if (gltf.animations && gltf.animations.length > 0) {
+      mixer = new THREE.AnimationMixer(root);
+      const isExprClips = meta?.eyeShader === "popo_expressive" || meta?.eyeShader === "halo_expressive";
+      const clips =
+        isHaloCat && !isExprClips
+          ? [gltf.animations.find((c) => /BingoDance/i.test(c.name)) || gltf.animations[0]]
+          : gltf.animations;
+      duration = meta?.duration || clips[0].duration || duration;
+      actions = clips.map((clip) => {
+        const act = mixer.clipAction(clip);
+        act.play();
+        return act;
+      });
+    }
+
+    setFrame(1);
+    return meta;
+  }
+
+  function resetAllBonesToBindPose() {
+    const visited = new Set();
+    for (const entry of boneMap.values()) {
+      if (visited.has(entry.bone)) continue;
+      visited.add(entry.bone);
+      entry.bone.position.copy(entry.restPos);
+      entry.bone.quaternion.copy(entry.restQuat);
+    }
+  }
+
+  function resetAllMorphs() {
+    for (const m of [bodyMesh, browMesh, lidsMesh]) {
+      if (m && m.morphTargetInfluences) {
+        m.morphTargetInfluences.fill(0);
+      }
+    }
+  }
+
+  function setMorph(mesh, keyName, val) {
+    if (!mesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return;
+    const idx = mesh.morphTargetDictionary[keyName];
+    if (idx !== undefined) mesh.morphTargetInfluences[idx] = val;
+  }
+
+  function getMorph(mesh, keyName) {
+    if (!mesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return 0;
+    const idx = mesh.morphTargetDictionary[keyName];
+    return idx !== undefined ? mesh.morphTargetInfluences[idx] : 0;
+  }
+
+  function applyFaceControls(face) {
+    eyeLookUniform.value.set(face.eyeLookX ?? 0, face.eyeLookY ?? 0);
+    setMorph(bodyMesh, "Smile", face.smile ?? 0);
+    setMorph(bodyMesh, "Sad", face.sad ?? 0);
+    setMorph(bodyMesh, "Mouth A", face.mouthA ?? 0);
+    setMorph(bodyMesh, "Mouth A2", face.mouthA2 ?? 0);
+    setMorph(bodyMesh, "Mouth I", face.mouthI ?? 0);
+    setMorph(bodyMesh, "Mouth U", face.mouthU ?? 0);
+    setMorph(bodyMesh, "Mouth E", face.mouthE ?? 0);
+    setMorph(bodyMesh, "Mouth O", face.mouthO ?? 0);
+    setMorph(bodyMesh, "MouthWide", face.mouthWide ?? 0);
+    setMorph(bodyMesh, "MouthClose", face.mouthClose ?? 0);
+    setMorph(bodyMesh, "TeethDown", face.teethDown ?? 0);
+    setMorph(bodyMesh, "TeethHide", face.teethHide ?? 0);
+    setMorph(bodyMesh, "TeethBottomUp", face.teethBottomUp ?? 0);
+
+    setMorph(browMesh, "BrowHappy", face.browHappy ?? 0);
+    setMorph(browMesh, "BrowSad", face.browSad ?? 0);
+    setMorph(browMesh, "BrowMad", face.browMad ?? 0);
+
+    if (face.eyesClosed) {
+      setMorph(lidsMesh, "BlinkTopL", 0.0);
+      setMorph(lidsMesh, "BlinkTopR", 0.0);
+      setMorph(lidsMesh, "BlinkBottomL", 0.0);
+      setMorph(lidsMesh, "BlinkBottomR", 0.0);
+    } else {
+      setMorph(lidsMesh, "BlinkTopL", face.blinkTopL ?? face.blinkTop ?? 1.0);
+      setMorph(lidsMesh, "BlinkTopR", face.blinkTopR ?? face.blinkTop ?? 1.0);
+      setMorph(lidsMesh, "BlinkBottomL", face.blinkBotL ?? face.blinkBot ?? 0.9);
+      setMorph(lidsMesh, "BlinkBottomR", face.blinkBotR ?? face.blinkBot ?? 0.9);
+    }
+    setMorph(lidsMesh, "SquntL", face.squntL ?? 0);
+    setMorph(lidsMesh, "SquntR", face.squntR ?? 0);
+
+    if (meta?.rigType === "halo_cat") {
+      const smile = face.eyesClosed ? 1.0 : 0.0;
+      const topL = face.blinkTopL ?? face.blinkTop ?? 1.0;
+      const topR = face.blinkTopR ?? face.blinkTop ?? 1.0;
+      const botL = face.blinkBotL ?? face.blinkBot ?? 0.9;
+      const botR = face.blinkBotR ?? face.blinkBot ?? 0.9;
+
+      if (meta?.eyeShader === "popo_expressive" || meta?.eyeShader === "halo_expressive") {
+        // Drive Bingo/Bluey-style sliding Upper & Lower eyelids directly in eye & rim shaders!
+        const closeTopL = Math.max(0, Math.min(1, 1.0 - topL));
+        const closeTopR = Math.max(0, Math.min(1, 1.0 - topR));
+        const closeBotL = Math.max(0, Math.min(1, (0.9 - botL) / 0.9));
+        const closeBotR = Math.max(0, Math.min(1, (0.9 - botR) / 0.9));
+        topCloseLUniform.value = smile > 0.5 ? 0 : closeTopL;
+        topCloseRUniform.value = smile > 0.5 ? 0 : closeTopR;
+        botCloseLUniform.value = smile > 0.5 ? 0 : closeBotL;
+        botCloseRUniform.value = smile > 0.5 ? 0 : closeBotR;
+        squintLUniform.value = smile > 0.5 ? 0 : (face.squntL ?? closeBotL * 0.45);
+        squintRUniform.value = smile > 0.5 ? 0 : (face.squntR ?? closeBotR * 0.45);
+        smileLidUniform.value = smile;
+        blinkCoverUniform.value = 0.0;
+        // Keep eyeball un-squished so Bingo-style flat lids slice cleanly across the oval eye
+        for (const m of [...haloMataL, ...haloLashL]) {
+          setMorph(m, "Squint.L", 0);
+          setMorph(m, "Lid.L", 0);
+          setMorph(m, "Blink.L", 0);
+        }
+        for (const m of [...haloMataR, ...haloLashR]) {
+          setMorph(m, "Squint.R", 0);
+          setMorph(m, "Lid.R", 0);
+          setMorph(m, "Blink.R", 0);
+        }
+        for (const m of haloLashL) {
+          if (m.userData.restY !== undefined) m.position.y = m.userData.restY - (smile > 0.5 ? 0 : closeTopL) * 0.24;
+        }
+        for (const m of haloLashR) {
+          if (m.userData.restY !== undefined) m.position.y = m.userData.restY - (smile > 0.5 ? 0 : closeTopR) * 0.24;
+        }
+        // Hide Naoki's separate upper-lash Kelopak curve whenever shader upper lid or smile-lid is active (no double line!)
+        for (const m of haloKelopakL) m.visible = smile < 0.25 && closeTopL <= 0.02;
+        for (const m of haloKelopakR) m.visible = smile < 0.25 && closeTopR <= 0.02;
+      } else {
+        const vL = Math.max(1.0 - topL, Math.max(0, 0.9 - botL) * 0.55);
+        const vR = Math.max(1.0 - topR, Math.max(0, 0.9 - botR) * 0.55);
+        const wL = computeHaloEyelidWeights(vL, smile);
+        const wR = computeHaloEyelidWeights(vR, smile);
+
+        for (const m of [...haloMataL, ...haloLashL]) {
+          setMorph(m, "Squint.L", wL.squint);
+          setMorph(m, "Lid.L", wL.lid);
+          setMorph(m, "Blink.L", wL.blink);
+        }
+        for (const m of [...haloMataR, ...haloLashR]) {
+          setMorph(m, "Squint.R", wR.squint);
+          setMorph(m, "Lid.R", wR.lid);
+          setMorph(m, "Blink.R", wR.blink);
+        }
+        smileLidUniform.value = smile;
+        blinkCoverUniform.value = face.eyesClosed ? 0.0 : Math.max(wL.blink, wR.blink);
+      }
+
+      const jaw = Math.max(0, Math.min(1, Math.max(face.mouthA ?? 0, face.mouthO ?? 0, face.mouthA2 ?? 0)));
+      const jawMid = Math.max(0, Math.min(1, Math.min(jaw / 0.5, (1.0 - jaw) / 0.5)));
+      const jawOpen = Math.max(0, Math.min(1, (jaw - 0.5) / 0.5));
+      for (const m of haloMouthCavity) {
+        setMorph(m, "Jaw Mid", jawMid);
+        setMorph(m, "Jaw Open", jawOpen);
+        setMorph(m, "Tertawa", jaw);
+      }
+
+      const browHappy = face.browHappy ?? 0;
+      const browSad = face.browSad ?? 0;
+      const browLift = browHappy * 0.07 - browSad * 0.04;
+      const browTilt = browHappy * 0.14 - browSad * 0.22;
+      for (const [bName, sign] of [
+        ["Brow.L", 1],
+        ["Brow.R", -1],
+      ]) {
+        const bEntry = boneMap.get(bName);
+        if (!bEntry) continue;
+        bEntry.bone.position.set(bEntry.restPos.x, bEntry.restPos.y + browLift, bEntry.restPos.z);
+        tmpEuler.set(0, 0, sign * browTilt, "ZYX");
+        tmpQuat.setFromEuler(tmpEuler);
+        bEntry.bone.quaternion.copy(bEntry.restQuat).multiply(tmpQuat);
+      }
+    }
+  }
+
+  function applyMouth(frame, face, pose = null) {
+    if (!meta?.mouthShapes) return;
+    const jaw = face ? Math.max(face.mouthA ?? 0, face.mouthA2 ?? 0, face.mouthO ?? 0)
+      : sampleScalarAtFrame(meta.jawKeys, frame, 0);
+    const weights = emotionalMouth(mouthControl ?? {face}, jaw, mouthControl?.seconds ?? currentTime, pose);
+    for (const mesh of haloMouthCavity) {
+      for (const key of meta.mouthShapes) setMorph(mesh, key, weights[key] ?? 0);
+    }
+  }
+
+  function applyPopoEyes(pose) {
+    const { gaze, lids, blink, smile, gain } = pose;
+    eyeLookUniform.value.x = THREE.MathUtils.clamp(eyeLookUniform.value.x + gaze[0]/1000, -.05,.05);
+    eyeLookUniform.value.y = THREE.MathUtils.clamp(eyeLookUniform.value.y - gaze[1]/1000, -.043,.043);
+    const keepSmile = ["laugh","joy","shy"].includes(pose.name);
+    const baked = smileLidUniform.value * (keepSmile ? 1 : 1-gain);
+    smileLidUniform.value = Math.max(smile,baked);
+    const lower = Math.max(lids[2], blink*.87);
+    topCloseLUniform.value = Math.max(lids[0], blink);
+    topCloseRUniform.value = Math.max(lids[1], blink);
+    botCloseLUniform.value = botCloseRUniform.value = lower;
+    squintLUniform.value = squintRUniform.value = lower*.48;
+    for (const lash of haloLashL) lash.position.y -= topCloseLUniform.value*.23;
+    for (const lash of haloLashR) lash.position.y -= topCloseRUniform.value*.23;
+  }
+
+  function applyStateAtTime(t) {
+    popoRig?.restore();
+    const activeDur = sceneMode === "shot05_doorway" ? SHOT05_BINGO_SCENE.duration : duration;
+    currentTime = ((t % activeDur) + activeDur) % activeDur;
+    const evalTime = playing ? quantizeSteppedTime(currentTime, nprConfig.steppedFps) : currentTime;
+    const fps = sceneMode === "shot05_doorway" ? SHOT05_BINGO_SCENE.fps : meta?.fps || 24;
+    const frame = 1 + evalTime * fps;
+    const pr = renderer.getPixelRatio();
+    const isHaloCat = meta?.rigType === "halo_cat";
+
+    if (sceneMode === "shot05_doorway") {
+      // 100% Procedural JS Storyboard Director on foyer_entryway_bg_1796987106783.jpg!
+      const st = evaluateShot05Bingo(evalTime);
+      resetAllBonesToBindPose();
+      resetAllMorphs();
+
+      // Apply procedural bone rotations relative to exact bind-pose rest transforms
+      for (const [rawName, rawRotDeg] of Object.entries(st.bones)) {
+        const mappedBone = isHaloCat ? mapBingoBoneToHalo(rawName, rawRotDeg) : { name: rawName, rotDeg: rawRotDeg };
+        const entry = boneMap.get(mappedBone.name) || boneMap.get(mappedBone.name.replace(/\./g, ""));
+        if (!entry) continue;
+        tmpEuler.set(
+          THREE.MathUtils.degToRad(mappedBone.rotDeg[0]),
+          THREE.MathUtils.degToRad(mappedBone.rotDeg[1]),
+          THREE.MathUtils.degToRad(mappedBone.rotDeg[2]),
+          "ZYX",
+        );
+        tmpQuat.setFromEuler(tmpEuler);
+        entry.bone.quaternion.copy(entry.restQuat).multiply(tmpQuat);
+      }
+      if (isHaloCat) {
+        const gazeEntry = boneMap.get("Gaze");
+        if (gazeEntry) {
+          gazeEntry.bone.position.set(
+            gazeEntry.restPos.x + (st.gaze?.x || 0) * 1.4,
+            gazeEntry.restPos.y + (st.gaze?.y || 0) * 1.4,
+            gazeEntry.restPos.z,
+          );
+        }
+      }
+
+      // Apply procedural Hips vertical lift/drop (hipsLoc[2] = world +Y up in glTF!)
+      const hipsEntry = boneMap.get("Hips");
+      if (hipsEntry) {
+        hipsEntry.bone.position.set(
+          hipsEntry.restPos.x + st.hipsLoc[0],
+          hipsEntry.restPos.y + st.hipsLoc[2],
+          hipsEntry.restPos.z + st.hipsLoc[1],
+        );
+      }
+
+      // Update background UV crop for Cut 1 (Close-Up) vs Cut 2 (Wide Foyer)
+      const { zoom, focusX, focusY } = st.camera;
+      const halfW = SHOT05_BINGO_SCENE.width / (2 * zoom);
+      const halfH = SHOT05_BINGO_SCENE.height / (2 * zoom);
+      const uMin = (focusX - halfW) / SHOT05_BINGO_SCENE.width;
+      const uSpan = (2 * halfW) / SHOT05_BINGO_SCENE.width;
+      const vTop = 1 - (focusY - halfH) / SHOT05_BINGO_SCENE.height;
+      const vSpan = (2 * halfH) / SHOT05_BINGO_SCENE.height;
+      const vMin = vTop - vSpan;
+      compUniforms.uBgCrop.value.set(uMin, vMin, uSpan, vSpan);
+      compUniforms.uDoorOcclusion.value = 1;
+      compUniforms.uOutlinePx.value = baseOutlinePx * (0.68 + 0.32 * zoom) * pr;
+
+      // Project pixel coordinates (st.x, st.y, st.scale) cleanly into Three.js camera frustum
+      const mapped = mapBgPixelToThreeWorld(st.x, st.y, st.scale, st.camera, {
+        dist: camera.position.z,
+        fovDeg: camera.fov,
+        aspect: camera.aspect,
+        centerY: 1.44,
+      });
+      pivot.position.set(mapped.worldX + userPosX, mapped.worldY + userPosY, 0);
+      pivot.scale.setScalar(mapped.worldScale * userScaleMul);
+      pivot.rotation.y = THREE.MathUtils.degToRad(st.yawDeg + userYawOffsetDeg);
+
+      // Apply procedural face & gaze (or manual override)
+      if (manualFace) {
+        applyFaceControls(manualFace);
+      } else {
+        applyFaceControls({
+          ...st.face,
+          eyeLookX: st.gaze.x,
+          eyeLookY: st.gaze.y,
+        });
+        smileLidUniform.value = (st.face.blinkTopL ?? 1.0) < 0.25 ? 1.0 : 0.0;
+        blinkCoverUniform.value = 0.0;
+      }
+
+      applyMouth(frame, manualFace ?? st.face);
+      const topL = getMorph(lidsMesh, "BlinkTopL");
+      const topR = getMorph(lidsMesh, "BlinkTopR");
+      const isClosed = manualFace ? Boolean(manualFace.eyesClosed) : topL < 0.18 && topR < 0.18;
+      if (eyeRingsMesh) eyeRingsMesh.visible = isClosed;
+      if (closedSmileMesh) closedSmileMesh.visible = isClosed;
+
+      // Grounded flat mahogany contact shadow tracks hop height cleanly
+      const sh = computeCelShadowTransform(0, Math.max(0, st.hipsLoc[2]));
+      shadowMesh.position.set(0, -0.024, 0.02);
+      shadowMesh.scale.set(sh.scaleX * 1.15, 1.0, sh.scaleZ * 1.15);
+
+      if (onFrameCallback) onFrameCallback(frame, currentTime, st.camera.cutLabel);
+      return;
+    }
+
+    // --- Default "intro_clip" mode (GLB AN_Bingo_IntroDance) ---
+    compUniforms.uBgCrop.value.set(0, 0, 1, 1);
+    compUniforms.uDoorOcclusion.value = 0;
+    compUniforms.uOutlinePx.value = baseOutlinePx * pr;
+    pivot.position.set(userPosX, userPosY, 0);
+    pivot.scale.setScalar(userScaleMul);
+    pivot.rotation.y = THREE.MathUtils.degToRad(userYawOffsetDeg);
+
+    if (mixer && actions.length > 0) {
+      for (const act of actions) {
+        act.time = evalTime;
+      }
+      mixer.update(0);
+    }
+
+    if (manualFace) {
+      applyFaceControls(manualFace);
+    } else {
+      if (meta?.eyeLookKeys) {
+        const g = sampleEyeLookAtFrame(meta.eyeLookKeys, frame);
+        eyeLookUniform.value.set(g.x, g.y);
+      }
+      smileLidUniform.value = meta?.smileLidKeys ? sampleScalarAtFrame(meta.smileLidKeys, frame, 0) : 0;
+      blinkCoverUniform.value = meta?.blinkCoverKeys ? sampleScalarAtFrame(meta.blinkCoverKeys, frame, 0) : 0;
+      topCloseLUniform.value = 0;
+      topCloseRUniform.value = 0;
+      botCloseLUniform.value = 0;
+      botCloseRUniform.value = 0;
+      squintLUniform.value = 0;
+      squintRUniform.value = 0;
+      for (const m of [...haloLashL, ...haloLashR]) {
+        if (m.userData.restY !== undefined) m.position.y = m.userData.restY;
+      }
+      for (const m of [...haloKelopakL, ...haloKelopakR]) {
+        m.visible = smileLidUniform.value < 0.25;
+      }
+      if (!isHaloCat && frame >= 80 && frame <= 105) {
+        setMorph(bodyMesh, "Mouth A", 0.72);
+        setMorph(bodyMesh, "Mouth A2", 0.58);
+        setMorph(bodyMesh, "MouthWide", 0.45);
+        setMorph(bodyMesh, "Smile", 0.45);
+      }
+    }
+
+    const pose = popoRig && !manualFace && mouthControl?.acting
+      ? popoExpression({...mouthControl.acting, seconds:mouthControl.seconds ?? currentTime}) : null;
+    if (pose) {
+      popoRig.apply(pose);
+      applyPopoEyes(pose);
+    }
+    applyMouth(frame, manualFace, pose);
+    const hasBlinkKey = Boolean(lidsMesh?.morphTargetDictionary && "BlinkTopL" in lidsMesh.morphTargetDictionary);
+    const topOpen = getMorph(lidsMesh, "BlinkTopL");
+    const closedByTimeline = frame >= 56.5 && frame <= 112.5;
+    const isClosed = manualFace
+      ? Boolean(manualFace.eyesClosed)
+      : hasBlinkKey
+        ? topOpen < 0.25
+        : closedByTimeline;
+    if (eyeRingsMesh) eyeRingsMesh.visible = isClosed;
+    if (closedSmileMesh) closedSmileMesh.visible = isClosed;
+
+    if (hipsBone || rootBone) {
+      const rx = rootBone ? rootBone.position.x : 0;
+      const ry = rootBone ? rootBone.position.y : 0;
+      const hx = hipsBone ? hipsBone.position.x : 0;
+      const hy = hipsBone ? hipsBone.position.y - hipsRestPos.y : 0;
+      const sh = computeCelShadowTransform(rx + hx, Math.max(0, ry + hy));
+      const shadowScaleMul = isHaloCat ? 1.35 : 1.0;
+      shadowMesh.position.set(sh.x, -0.024, 0.05);
+      shadowMesh.scale.set(sh.scaleX * shadowScaleMul, 1.0, sh.scaleZ * shadowScaleMul);
+    }
+
+    if (onFrameCallback) onFrameCallback(frame, currentTime, "Intro Dance (GLB)");
+  }
+
+  function renderFrame() {
+    // 1. Render Mask + Depth target (ONLY outlined body/limb meshes, zero eyebrows/eyes/shadow!)
+    const savedVis = nonMaskObjects.map((o) => o.visible);
+    shadowMesh.visible = false;
+    for (const o of nonMaskObjects) o.visible = false;
+    for (const [mesh, mMat] of maskMats.entries()) {
+      mesh.material = mMat;
+    }
+
+    renderer.setRenderTarget(maskTarget);
+    renderer.setClearColor(0x000000, 0.0);
+    renderer.clear(true, true, false);
+    renderer.render(scene, camera);
+
+    // 2. Render Beauty target (all visible Bingo meshes + flat cel oval shadow, transparent bg)
+    shadowMesh.visible = true;
+    for (let i = 0; i < nonMaskObjects.length; i++) {
+      nonMaskObjects[i].visible = savedVis[i];
+    }
+    for (const [mesh, bMat] of beautyMats.entries()) {
+      mesh.material = bMat;
+    }
+
+    renderer.setRenderTarget(beautyTarget);
+    renderer.setClearColor(0x000000, 0.0);
+    renderer.clear(true, true, false);
+    renderer.render(scene, camera);
+
+    // 3. Final Screen-Space 2D Composite + Uniform Outline Pass
+    renderer.setRenderTarget(null);
+    renderer.render(compScene, compCam);
+  }
+
+  function tick(ts) {
+    rafId = requestAnimationFrame(tick);
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.1, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (playing && mixer) {
+      applyStateAtTime(currentTime + dt * speed);
+    }
+    renderFrame();
+  }
+
+  function setFrame(frameNum) {
+    const fps = sceneMode === "shot05_doorway" ? SHOT05_BINGO_SCENE.fps : meta?.fps || 24;
+    const t = Math.max(0, (frameNum - 1) / fps);
+    applyStateAtTime(t);
+    renderFrame();
+  }
+
+  function setTime(seconds, mouth = mouthControl) {
+    mouthControl = mouth;
+    applyStateAtTime(Math.max(0, Number(seconds) || 0));
+    renderFrame();
+  }
+
+  async function setSceneMode(mode) {
+    sceneMode = mode === "shot05_doorway" ? "shot05_doorway" : "intro_clip";
+    currentTime = 0;
+    if (sceneMode === "shot05_doorway") {
+      await setBackground("foyer");
+      userScaleMul = 1.0;
+      userPosX = 0;
+      userPosY = 0;
+      userYawOffsetDeg = 0;
+    } else {
+      await setBackground("bluey_sky");
+    }
+    applyStateAtTime(0);
+    renderFrame();
+  }
+
+  function setPlaying(p) {
+    playing = Boolean(p);
+    lastTs = 0;
+  }
+
+  function setSpeed(s) {
+    speed = Number(s) || 1.0;
+  }
+
+  function setOrbitYaw(deg) {
+    userYawOffsetDeg = Number(deg) || 0;
+    applyStateAtTime(currentTime);
+    renderFrame();
+  }
+
+  function setTransform({ scale, posX, posY } = {}) {
+    if (scale !== undefined) {
+      userScaleMul = Math.max(0.2, Math.min(2.0, Number(scale) || 1.0));
+    }
+    if (posX !== undefined) {
+      userPosX = Number(posX) || 0;
+    }
+    if (posY !== undefined) {
+      userPosY = Number(posY) || 0;
+    }
+    applyStateAtTime(currentTime);
+    renderFrame();
+  }
+
+  function setOutlineWidth(px) {
+    baseOutlinePx = Math.max(0, Number(px) || 0);
+    applyStateAtTime(currentTime);
+    renderFrame();
+  }
+
+  function setManualFace(overrideObj) {
+    manualFace = overrideObj;
+    applyStateAtTime(currentTime);
+    renderFrame();
+  }
+
+  function setNprConfig({ cameraLensMm, steppedFps, eyebrowOutline } = {}) {
+    if (cameraLensMm !== undefined) applyCameraLens(cameraLensMm);
+    if (steppedFps !== undefined) nprConfig.steppedFps = Math.max(0, Number(steppedFps) || 0);
+    if (eyebrowOutline !== undefined) {
+      nprConfig.eyebrowOutline = Boolean(eyebrowOutline);
+      syncEyebrowOutlineMode();
+    }
+    applyStateAtTime(currentTime);
+    renderFrame();
+  }
+
+  async function setBackground(preset) {
+    if (preset === "bluey_sky") {
+      compUniforms.uBgMode.value = 0;
+      shadowMat.color.setRGB(0.47, 0.70, 0.81);
+      shadowMat.opacity = 0.78;
+      renderFrame();
+      return;
+    }
+    const urlMap = {
+      foyer: SHOT05_BINGO_SCENE.background,
+      living_room: "/shared/backgrounds/living_room.jpg",
+      garden: "/shared/backgrounds/shot07_garden_lunch.png",
+    };
+    const url = urlMap[preset];
+    if (!url) return;
+    let tex = bgTexCache.get(url);
+    if (!tex) {
+      tex = await texLoader.loadAsync(url);
+      tex.colorSpace = THREE.NoColorSpace; // keep sRGB bytes directly for composite shader
+      bgTexCache.set(url, tex);
+    }
+    compUniforms.tBgTex.value = tex;
+    compUniforms.uBgMode.value = 1;
+    // Warm mahogany floor contact shadow on illustrated room/garden sets
+    shadowMat.color.setRGB(0.36, 0.21, 0.16);
+    shadowMat.opacity = 0.36;
+    renderFrame();
+  }
+
+  function resize() {
+    const w = canvas.clientWidth || 1280;
+    const h = canvas.clientHeight || 720;
+    const pr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(pr);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    const rtw = Math.max(2, Math.floor(w * pr));
+    const rth = Math.max(2, Math.floor(h * pr));
+    beautyTarget.setSize(rtw, rth);
+    maskTarget.setSize(rtw, rth);
+    compUniforms.uResolution.value.set(rtw, rth);
+    compUniforms.uOutlinePx.value = baseOutlinePx * pr;
+    renderFrame();
+  }
+
+  function start() {
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  function dispose() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    beautyTarget.dispose();
+    maskTarget.dispose();
+    renderer.dispose();
+  }
+
+  return {
+    loadCharacter,
+    setSceneMode,
+    setFrame,
+    setTime,
+    setPlaying,
+    setSpeed,
+    setOrbitYaw,
+    setTransform,
+    setOutlineWidth,
+    setManualFace,
+    setMouth(control) {
+      setTime(currentTime, control);
+    },
+    setNprConfig,
+    setBackground,
+    onFrame(cb) {
+      onFrameCallback = cb;
+    },
+    resize,
+    start,
+    dispose,
+    getState: () => ({
+      sceneMode,
+      playing,
+      currentTime,
+      duration: sceneMode === "shot05_doorway" ? SHOT05_BINGO_SCENE.duration : duration,
+      fps: sceneMode === "shot05_doorway" ? SHOT05_BINGO_SCENE.fps : meta?.fps || 24,
+      npr: { ...nprConfig },
+      characterId: meta?.id || "bingo_2d",
+    }),
+  };
+}

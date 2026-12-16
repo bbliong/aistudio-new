@@ -2,9 +2,10 @@
 # Single source of truth: read and follow AGENTS.md and WORKFLOW_TEAM.md before making any changes.
 
 - Always follow all rules in AGENTS.md.
-- Never draw procedural vector characters when real rigged sprite packs exist under characters/.
-- Keep scene choreography declarative in scenes/*.json (single-rig or mode: "multi_rig").
-- Keep engine/ modules small, single-responsibility, and acyclic; keep pure math/evaluation modules DOM-free for `npm test`.
-- Register any new bone-tracked accessory as a standalone file in engine/accessories/<id>.js and register it in engine/accessories/index.js (never add accessory if-branches to engine/renderer.js).
+- Repo is organized into 2 workflows + shared + references: `blender/` (3D-to-2D Blender workflow), `rig-gambar/` (2D manual image-rig JS workflow + Three.js preview), `shared/` (shared sprites/profiles/GLB/backgrounds), `references/` (Bluey/Bingo/motion-sets/storyboards).
+- Never draw procedural vector characters when real rigged sprite packs exist under `shared/characters/`.
+- Keep scene choreography declarative in `rig-gambar/scenes/*.json` (single-rig or mode: "multi_rig").
+- Keep `rig-gambar/engine/` modules small, single-responsibility, and acyclic; keep pure math/evaluation modules DOM-free for `npm test`.
+- Register any new bone-tracked accessory as a standalone file in `rig-gambar/engine/accessories/<id>.js` and register it in `rig-gambar/engine/accessories/index.js` (never add accessory if-branches to `rig-gambar/engine/renderer.js`).
 - Always apply cel-multiply shadows, source-atop environmental lighting, depth atmosphere, and architectural scale per AGENTS.md.
-- Run `npm test` and `npm run build` after changes and verify visual QA via Contact Sheet frames.
+- Run Python tests (`cd blender && python3 -B -m unittest discover -s test -p "test_*.py"`) and Node tests/build (`cd rig-gambar && npm test && npm run build`) after changes and verify visual QA via Contact Sheet frames.

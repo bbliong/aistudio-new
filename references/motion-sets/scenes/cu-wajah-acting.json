@@ -1,0 +1,209 @@
+{
+  "id": "motion_cu-wajah-acting",
+  "title": "Motion CU wajah acting: emosi berganti mata/alis/mulut",
+  "mode": "multi_rig",
+  "character": "shared/characters/belang/character-full.json",
+  "background": "motion-sets/transparent.png",
+  "width": 800,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 96,
+  "qaFrames": [
+    1,
+    48,
+    96
+  ],
+  "rendering": {
+    "meshSkinning": true,
+    "supersample": 1,
+    "contrast": 1.0,
+    "saturation": 1.0,
+    "brightness": 1.0,
+    "sepia": 0.0,
+    "edgeSoftnessPx": 0.0
+  },
+  "compositing": {
+    "celMultiplyShadow": false,
+    "bodyShadowAlpha": 0,
+    "footShadowAlpha": 0,
+    "topLightAlpha": 0,
+    "floorBounceAlpha": 0,
+    "midHazeAlpha": 0,
+    "midBlurPx": 0,
+    "sceneGlowAlpha": 0
+  },
+  "cuts": [
+    {
+      "id": "main",
+      "label": "Motion CU wajah acting: emosi berganti mata/alis/mulut",
+      "start": 0,
+      "end": 3.2,
+      "background": "motion-sets/transparent.png",
+      "camera": {
+        "keyframes": [
+          {
+            "t": 0,
+            "zoom": 1.25,
+            "focusX": 400,
+            "focusY": 330
+          },
+          {
+            "t": 1.6,
+            "zoom": 1.65,
+            "focusX": 400,
+            "focusY": 315
+          },
+          {
+            "t": 3.2,
+            "zoom": 1.45,
+            "focusX": 400,
+            "focusY": 325
+          }
+        ]
+      },
+      "occlusionMasks": []
+    }
+  ],
+  "actors": [
+    {
+      "id": "belang",
+      "label": "Belang",
+      "character": "shared/characters/belang/character-full.json",
+      "depth": "front",
+      "accessory": null,
+      "start": 0,
+      "end": 3.2,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 400,
+            "y": 710,
+            "scale": 1.9,
+            "view": "front"
+          },
+          {
+            "t": 1.6,
+            "x": 400,
+            "y": 702,
+            "scale": 1.9,
+            "view": "front"
+          },
+          {
+            "t": 3.2,
+            "x": 400,
+            "y": 710,
+            "scale": 1.9,
+            "view": "front"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.9
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ],
+        [
+          24,
+          "torso_worried"
+        ],
+        [
+          50,
+          "torso_surprised"
+        ],
+        [
+          74,
+          "torso_grin_ee"
+        ],
+        [
+          90,
+          "torso_blink"
+        ],
+        [
+          95,
+          "torso_grin_ee"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.05,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "dir",
+            "dx": 0.5,
+            "dy": 0
+          },
+          {
+            "t": 0.8,
+            "target": "dir",
+            "dx": -0.7,
+            "dy": 0.2,
+            "dur": 0.1
+          },
+          {
+            "t": 1.65,
+            "target": "dir",
+            "dx": 0.8,
+            "dy": -0.2,
+            "dur": 0.08
+          },
+          {
+            "t": 2.45,
+            "target": "dir",
+            "dx": 0,
+            "dy": 0,
+            "dur": 0.12
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "neutral"
+          },
+          {
+            "t": 0.75,
+            "mood": "worried",
+            "dur": 0.15
+          },
+          {
+            "t": 1.6,
+            "mood": "surprised",
+            "dur": 0.12
+          },
+          {
+            "t": 2.4,
+            "mood": "happy",
+            "dur": 0.18
+          }
+        ],
+        "triggers": [
+          {
+            "t": 0.8,
+            "type": "chest_tuck",
+            "amp": 0.8
+          },
+          {
+            "t": 1.65,
+            "type": "alert_look",
+            "amp": 1.1
+          },
+          {
+            "t": 2.5,
+            "type": "hop_settle",
+            "amp": 0.6
+          }
+        ]
+      }
+    }
+  ],
+  "props": [],
+  "transcript": []
+}

@@ -1,0 +1,165 @@
+{
+  "id": "motion_turnaround",
+  "title": "Motion Turnaround di beat tumpuan",
+  "mode": "multi_rig",
+  "character": "shared/characters/popo/character-full.json",
+  "background": "motion-sets/transparent.png",
+  "width": 800,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 60,
+  "qaFrames": [
+    1,
+    30,
+    60
+  ],
+  "rendering": {
+    "meshSkinning": true,
+    "supersample": 1,
+    "contrast": 1.0,
+    "saturation": 1.0,
+    "brightness": 1.0,
+    "sepia": 0.0,
+    "edgeSoftnessPx": 0.0
+  },
+  "compositing": {
+    "celMultiplyShadow": false,
+    "bodyShadowAlpha": 0,
+    "footShadowAlpha": 0,
+    "topLightAlpha": 0,
+    "floorBounceAlpha": 0,
+    "midHazeAlpha": 0,
+    "midBlurPx": 0,
+    "sceneGlowAlpha": 0
+  },
+  "cuts": [
+    {
+      "id": "main",
+      "label": "Motion Turnaround di beat tumpuan",
+      "start": 0,
+      "end": 2.0,
+      "background": "motion-sets/transparent.png",
+      "camera": {
+        "keyframes": [
+          {
+            "t": 0,
+            "zoom": 1,
+            "focusX": 400.0,
+            "focusY": 360.0
+          },
+          {
+            "t": 2.0,
+            "zoom": 1,
+            "focusX": 400.0,
+            "focusY": 360.0
+          }
+        ]
+      },
+      "occlusionMasks": []
+    }
+  ],
+  "actors": [
+    {
+      "id": "popo",
+      "label": "Popo",
+      "character": "shared/characters/popo/character-full.json",
+      "depth": "front",
+      "accessory": null,
+      "start": 0,
+      "end": 2.0,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0,
+            "x": 235,
+            "y": 650,
+            "scale": 2.0,
+            "view": "right"
+          },
+          {
+            "t": 0.8,
+            "x": 400,
+            "y": 650,
+            "scale": 2.0,
+            "view": "right"
+          },
+          {
+            "t": 1.0,
+            "x": 412,
+            "y": 650,
+            "scale": 2.0,
+            "view": "front"
+          },
+          {
+            "t": 1.2,
+            "x": 400,
+            "y": 650,
+            "scale": 2.0,
+            "view": "left"
+          },
+          {
+            "t": 2.0,
+            "x": 235,
+            "y": 650,
+            "scale": 2.0,
+            "view": "left"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.82,
+        "runs": [
+          [
+            0,
+            0.12,
+            0.75,
+            0.9
+          ],
+          [
+            1.15,
+            1.3,
+            1.9,
+            2.0
+          ]
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ]
+      ],
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.05,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0,
+            "target": "dir",
+            "dx": 0.5,
+            "dy": -0.05
+          }
+        ],
+        "brows": [
+          {
+            "t": 0,
+            "mood": "neutral"
+          }
+        ],
+        "triggers": [
+          {
+            "t": 0.95,
+            "type": "alert_look",
+            "amp": 0.8
+          }
+        ]
+      }
+    }
+  ],
+  "props": [],
+  "transcript": []
+}

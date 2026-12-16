@@ -1,0 +1,1282 @@
+{
+  "id": "shot06_stairs_to_sofa",
+  "title": "Shot 06 — Turun Tangga & Rebahan di Sofa (Cast: Ireng, Cupi & Ido)",
+  "mode": "multi_rig",
+  "character": "shared/characters/ireng/character-full.json",
+  "background": "src/assets/images/living_stairs_wide_bg.jpg",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frameCount": 450,
+  "qaFrames": [
+    36,
+    165,
+    204,
+    235,
+    272,
+    288,
+    360,
+    432
+  ],
+  "rendering": {
+    "meshSkinning": true,
+    "supersample": 2,
+    "contrast": 0.95,
+    "saturation": 0.96,
+    "brightness": 1.02,
+    "sepia": 0.03,
+    "edgeSoftnessPx": 0.28
+  },
+  "compositing": {
+    "celMultiplyShadow": true,
+    "bodyShadowAlpha": 0.34,
+    "footShadowAlpha": 0.28,
+    "topLightAlpha": 0.11,
+    "floorBounceAlpha": 0.14,
+    "midHazeAlpha": 0.03,
+    "midBlurPx": 0.12,
+    "sceneGlowAlpha": 0.06
+  },
+  "cuts": [
+    {
+      "id": "cut1_stairs_to_sofa",
+      "label": "Cut 1 · Turun Tangga ke Sofa",
+      "start": 0.0,
+      "end": 8.6,
+      "background": "src/assets/images/living_stairs_wide_bg.jpg",
+      "camera": {
+        "startZoom": 1.0,
+        "endZoom": 1.07,
+        "startFocusX": 960,
+        "endFocusX": 995,
+        "startFocusY": 540,
+        "endFocusY": 565
+      },
+      "occlusionMasks": [
+        [
+          [
+            1740,
+            872
+          ],
+          [
+            1740,
+            735
+          ],
+          [
+            1842,
+            605
+          ],
+          [
+            1920,
+            605
+          ],
+          [
+            1920,
+            880
+          ]
+        ],
+        [
+          [
+            625,
+            825
+          ],
+          [
+            785,
+            805
+          ],
+          [
+            818,
+            728
+          ],
+          [
+            1025,
+            727
+          ],
+          [
+            1120,
+            745
+          ],
+          [
+            1198,
+            785
+          ],
+          [
+            1312,
+            785
+          ],
+          [
+            1312,
+            938
+          ],
+          [
+            625,
+            938
+          ]
+        ]
+      ],
+      "compositing": {
+        "celMultiplyShadow": true,
+        "bodyShadowAlpha": 0.34,
+        "footShadowAlpha": 0.28,
+        "topLightAlpha": 0.11,
+        "floorBounceAlpha": 0.14,
+        "midHazeAlpha": 0.03,
+        "midBlurPx": 0.12,
+        "sceneGlowAlpha": 0.06
+      }
+    },
+    {
+      "id": "cut2_sofa_flop",
+      "label": "Cut 2 · Lompat & Rebahan di Sofa",
+      "start": 8.6,
+      "end": 15.0,
+      "background": "src/assets/images/living_sofa_front_bg.jpg",
+      "camera": {
+        "startZoom": 1.0,
+        "endZoom": 1.06,
+        "startFocusX": 960,
+        "endFocusX": 960,
+        "startFocusY": 540,
+        "endFocusY": 562
+      },
+      "occlusionMasks": [
+        [
+          [
+            360,
+            1080
+          ],
+          [
+            360,
+            845
+          ],
+          [
+            462,
+            782
+          ],
+          [
+            672,
+            782
+          ],
+          [
+            672,
+            738
+          ],
+          [
+            866,
+            738
+          ],
+          [
+            866,
+            782
+          ],
+          [
+            1086,
+            782
+          ],
+          [
+            1152,
+            845
+          ],
+          [
+            1152,
+            1080
+          ]
+        ]
+      ],
+      "compositing": {
+        "celMultiplyShadow": true,
+        "bodyShadowAlpha": 0.32,
+        "footShadowAlpha": 0.26,
+        "topLightAlpha": 0.11,
+        "floorBounceAlpha": 0.14,
+        "midHazeAlpha": 0.02,
+        "midBlurPx": 0.08,
+        "sceneGlowAlpha": 0.06
+      }
+    }
+  ],
+  "actors": [
+    {
+      "id": "ido_stairs",
+      "label": "Ido",
+      "character": "shared/characters/ido/character-full.json",
+      "depth": "mid",
+      "start": 0.0,
+      "end": 8.59,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0.0,
+            "x": 1615,
+            "y": 455,
+            "scale": 0.42,
+            "view": "right"
+          },
+          {
+            "t": 0.85,
+            "x": 1672,
+            "y": 575,
+            "scale": 0.45,
+            "view": "right"
+          },
+          {
+            "t": 1.55,
+            "x": 1712,
+            "y": 715,
+            "scale": 0.47,
+            "view": "right"
+          },
+          {
+            "t": 2.2,
+            "x": 1726,
+            "y": 862,
+            "scale": 0.49,
+            "view": "right"
+          },
+          {
+            "t": 2.46,
+            "x": 1726,
+            "y": 866,
+            "scale": 0.49,
+            "view": "left"
+          },
+          {
+            "t": 3.8,
+            "x": 1520,
+            "y": 890,
+            "scale": 0.5,
+            "view": "left"
+          },
+          {
+            "t": 5.55,
+            "x": 1225,
+            "y": 900,
+            "scale": 0.5,
+            "view": "left"
+          },
+          {
+            "t": 8.59,
+            "x": 1225,
+            "y": 900,
+            "scale": 0.5,
+            "view": "left"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.72,
+        "runs": [
+          [
+            0.0,
+            0.15,
+            2.02,
+            2.22
+          ],
+          [
+            2.45,
+            2.66,
+            5.38,
+            5.58
+          ]
+        ],
+        "headPhrases": [
+          {
+            "deg": -3.0,
+            "inStart": 0.4,
+            "inEnd": 0.8,
+            "outStart": 2.3,
+            "outEnd": 2.6
+          },
+          {
+            "deg": -4.0,
+            "inStart": 6.3,
+            "inEnd": 6.7,
+            "outStart": 8.2,
+            "outEnd": 8.55
+          }
+        ]
+      },
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.0,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0.0,
+            "target": "dir",
+            "dx": -0.35,
+            "dy": -0.1
+          },
+          {
+            "t": 0.55,
+            "target": "actor:ireng_stairs",
+            "dur": 0.1
+          },
+          {
+            "t": 2.95,
+            "target": "point",
+            "wx": 1020,
+            "wy": 730,
+            "dur": 0.12
+          },
+          {
+            "t": 5.8,
+            "target": "actor:cupi_stairs",
+            "dur": 0.1
+          },
+          {
+            "t": 7.2,
+            "target": "point",
+            "wx": 960,
+            "wy": 720,
+            "dur": 0.1
+          }
+        ],
+        "brows": [
+          {
+            "t": 0.0,
+            "mood": "relaxed"
+          },
+          {
+            "t": 2.85,
+            "mood": "curious",
+            "dur": 0.16
+          },
+          {
+            "t": 5.75,
+            "mood": "warm",
+            "dur": 0.16
+          },
+          {
+            "t": 7.2,
+            "mood": "excited",
+            "dur": 0.16
+          }
+        ],
+        "triggers": [
+          {
+            "t": 6.28,
+            "type": "weight_shift",
+            "dir": 1,
+            "attack": 0.18,
+            "hold": 0.48,
+            "release": 0.3,
+            "amp": 0.85
+          },
+          {
+            "t": 7.15,
+            "type": "lean_in",
+            "attack": 0.18,
+            "hold": 0.65,
+            "release": 0.32,
+            "amp": 0.9
+          }
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_talk"
+        ],
+        [
+          84,
+          "torso_smile"
+        ],
+        [
+          176,
+          "torso_blink"
+        ],
+        [
+          180,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "ireng_stairs",
+      "label": "Ireng",
+      "character": "shared/characters/ireng/character-full.json",
+      "depth": "mid",
+      "start": 0.0,
+      "end": 8.59,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0.0,
+            "x": 1530,
+            "y": 345,
+            "scale": 0.56,
+            "view": "right"
+          },
+          {
+            "t": 1.15,
+            "x": 1618,
+            "y": 478,
+            "scale": 0.62,
+            "view": "right"
+          },
+          {
+            "t": 2.25,
+            "x": 1696,
+            "y": 645,
+            "scale": 0.68,
+            "view": "right"
+          },
+          {
+            "t": 3.35,
+            "x": 1715,
+            "y": 860,
+            "scale": 0.72,
+            "view": "right"
+          },
+          {
+            "t": 3.62,
+            "x": 1715,
+            "y": 864,
+            "scale": 0.72,
+            "view": "left"
+          },
+          {
+            "t": 5.4,
+            "x": 1440,
+            "y": 878,
+            "scale": 0.74,
+            "view": "left"
+          },
+          {
+            "t": 7.3,
+            "x": 1060,
+            "y": 880,
+            "scale": 0.76,
+            "view": "left"
+          },
+          {
+            "t": 8.59,
+            "x": 1060,
+            "y": 880,
+            "scale": 0.76,
+            "view": "left"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.96,
+        "runs": [
+          [
+            0.0,
+            0.18,
+            3.18,
+            3.38
+          ],
+          [
+            3.6,
+            3.82,
+            7.12,
+            7.34
+          ]
+        ],
+        "headPhrases": [
+          {
+            "deg": 3.0,
+            "inStart": 0.5,
+            "inEnd": 1.0,
+            "outStart": 3.2,
+            "outEnd": 3.5
+          },
+          {
+            "deg": -2.5,
+            "inStart": 7.45,
+            "inEnd": 7.8,
+            "outStart": 8.35,
+            "outEnd": 8.58
+          }
+        ]
+      },
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 0.95,
+        "eyeLeadSec": 0.11,
+        "gaze": [
+          {
+            "t": 0.0,
+            "target": "actor:ido_stairs"
+          },
+          {
+            "t": 3.85,
+            "target": "actor:ido_stairs",
+            "dur": 0.11
+          },
+          {
+            "t": 5.9,
+            "target": "actor:cupi_stairs",
+            "dur": 0.12
+          },
+          {
+            "t": 7.45,
+            "target": "actor:ido_stairs",
+            "dur": 0.11
+          }
+        ],
+        "brows": [
+          {
+            "t": 0.0,
+            "mood": "relaxed"
+          },
+          {
+            "t": 3.1,
+            "mood": "warm",
+            "dur": 0.18
+          },
+          {
+            "t": 6.1,
+            "mood": "relaxed",
+            "dur": 0.18
+          },
+          {
+            "t": 7.6,
+            "mood": "happy",
+            "dur": 0.16
+          }
+        ],
+        "triggers": [
+          {
+            "t": 7.48,
+            "type": "weight_shift",
+            "dir": -1,
+            "attack": 0.2,
+            "hold": 0.42,
+            "release": 0.28,
+            "amp": 0.85
+          },
+          {
+            "t": 7.8,
+            "type": "nod_ack",
+            "count": 1,
+            "amp": 0.85
+          }
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ],
+        [
+          95,
+          "torso_talk"
+        ],
+        [
+          170,
+          "torso_smile"
+        ],
+        [
+          204,
+          "torso_blink"
+        ],
+        [
+          208,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "cupi_stairs",
+      "label": "Cupi",
+      "character": "shared/characters/cupi/character-full.json",
+      "depth": "mid",
+      "start": 0.0,
+      "end": 8.59,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 0.0,
+            "x": 1472,
+            "y": 290,
+            "scale": 0.48,
+            "view": "right"
+          },
+          {
+            "t": 1.55,
+            "x": 1570,
+            "y": 415,
+            "scale": 0.52,
+            "view": "right"
+          },
+          {
+            "t": 3.15,
+            "x": 1682,
+            "y": 595,
+            "scale": 0.58,
+            "view": "right"
+          },
+          {
+            "t": 4.45,
+            "x": 1715,
+            "y": 864,
+            "scale": 0.63,
+            "view": "right"
+          },
+          {
+            "t": 4.72,
+            "x": 1715,
+            "y": 868,
+            "scale": 0.63,
+            "view": "left"
+          },
+          {
+            "t": 6.4,
+            "x": 1505,
+            "y": 886,
+            "scale": 0.65,
+            "view": "left"
+          },
+          {
+            "t": 7.95,
+            "x": 1315,
+            "y": 890,
+            "scale": 0.66,
+            "view": "left"
+          },
+          {
+            "t": 8.59,
+            "x": 1315,
+            "y": 890,
+            "scale": 0.66,
+            "view": "left"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "strideWorld": 0.84,
+        "runs": [
+          [
+            0.0,
+            0.2,
+            4.26,
+            4.48
+          ],
+          [
+            4.7,
+            4.92,
+            7.76,
+            7.98
+          ]
+        ],
+        "headPhrases": [
+          {
+            "deg": 4.0,
+            "inStart": 1.0,
+            "inEnd": 1.6,
+            "outStart": 4.0,
+            "outEnd": 4.3
+          },
+          {
+            "deg": -3.0,
+            "inStart": 7.85,
+            "inEnd": 8.15,
+            "outStart": 8.45,
+            "outEnd": 8.58
+          }
+        ]
+      },
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 0.95,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 0.0,
+            "target": "dir",
+            "dx": 0.22,
+            "dy": -0.35
+          },
+          {
+            "t": 3.4,
+            "target": "actor:ireng_stairs",
+            "dur": 0.12
+          },
+          {
+            "t": 6.0,
+            "target": "actor:ireng_stairs",
+            "dur": 0.11
+          },
+          {
+            "t": 7.85,
+            "target": "point",
+            "wx": 1020,
+            "wy": 720,
+            "dur": 0.1
+          }
+        ],
+        "brows": [
+          {
+            "t": 0.0,
+            "mood": "relaxed"
+          },
+          {
+            "t": 6.0,
+            "mood": "worried",
+            "dur": 0.16
+          },
+          {
+            "t": 7.9,
+            "mood": "curious",
+            "dur": 0.16
+          }
+        ],
+        "triggers": [
+          {
+            "t": 7.88,
+            "type": "weight_shift",
+            "dir": -1,
+            "attack": 0.18,
+            "hold": 0.42,
+            "release": 0.24,
+            "amp": 0.85
+          }
+        ]
+      },
+      "expressions": [
+        [
+          1,
+          "torso_smile"
+        ],
+        [
+          182,
+          "torso_talk"
+        ],
+        [
+          244,
+          "torso_smile"
+        ]
+      ]
+    },
+    {
+      "id": "ireng_sofa",
+      "label": "Ireng (Sofa)",
+      "character": "shared/characters/ireng/character-full.json",
+      "depth": "mid",
+      "start": 8.6,
+      "end": 15.0,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 8.6,
+            "x": 505,
+            "y": 622,
+            "scale": 0.82,
+            "view": "right"
+          },
+          {
+            "t": 8.96,
+            "x": 510,
+            "y": 654,
+            "scale": 0.83,
+            "view": "right"
+          },
+          {
+            "t": 9.44,
+            "x": 516,
+            "y": 702,
+            "scale": 0.84,
+            "view": "right"
+          },
+          {
+            "t": 15.0,
+            "x": 516,
+            "y": 702,
+            "scale": 0.84,
+            "view": "right"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "lounges": [
+          [
+            9.26,
+            9.48,
+            15.0,
+            15.1,
+            -10,
+            -44
+          ]
+        ]
+      },
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.0,
+        "eyeLeadSec": 0.11,
+        "gaze": [
+          {
+            "t": 8.6,
+            "target": "point",
+            "wx": 555,
+            "wy": 685
+          },
+          {
+            "t": 9.45,
+            "target": "actor:cupi_sofa",
+            "dur": 0.12
+          },
+          {
+            "t": 11.4,
+            "target": "actor:ido_sofa",
+            "dur": 0.12
+          },
+          {
+            "t": 13.1,
+            "target": "actor:cupi_sofa",
+            "dur": 0.12
+          }
+        ],
+        "brows": [
+          {
+            "t": 8.6,
+            "mood": "excited"
+          },
+          {
+            "t": 9.45,
+            "mood": "relaxed",
+            "dur": 0.18
+          },
+          {
+            "t": 11.2,
+            "mood": "warm",
+            "dur": 0.18
+          },
+          {
+            "t": 13.2,
+            "mood": "happy",
+            "dur": 0.16
+          },
+          {
+            "t": 14.3,
+            "mood": "laugh",
+            "dur": 0.16
+          }
+        ],
+        "triggers": [
+          {
+            "t": 8.6,
+            "type": "sofa_vault",
+            "dur": 0.84,
+            "peakHeight": 0.78,
+            "vaultDeg": 104,
+            "endDeg": -44,
+            "amp": 1.0
+          },
+          {
+            "t": 13.25,
+            "type": "nod_ack",
+            "count": 1,
+            "amp": 0.85
+          },
+          {
+            "t": 14.2,
+            "type": "warm_laugh",
+            "hold": 0.55,
+            "release": 0.25,
+            "amp": 0.9
+          }
+        ]
+      },
+      "expressions": [
+        [
+          258,
+          "torso_smile"
+        ],
+        [
+          330,
+          "torso_blink"
+        ],
+        [
+          334,
+          "torso_smile"
+        ],
+        [
+          396,
+          "torso_talk"
+        ],
+        [
+          430,
+          "torso_laugh"
+        ]
+      ]
+    },
+    {
+      "id": "ido_sofa",
+      "label": "Ido (Sofa)",
+      "character": "shared/characters/ido/character-full.json",
+      "depth": "mid",
+      "start": 8.6,
+      "end": 15.0,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 8.6,
+            "x": 1470,
+            "y": 635,
+            "scale": 0.53,
+            "view": "left"
+          },
+          {
+            "t": 9.06,
+            "x": 1515,
+            "y": 712,
+            "scale": 0.54,
+            "view": "left"
+          },
+          {
+            "t": 9.48,
+            "x": 1555,
+            "y": 788,
+            "scale": 0.55,
+            "view": "left"
+          },
+          {
+            "t": 15.0,
+            "x": 1555,
+            "y": 788,
+            "scale": 0.55,
+            "view": "left"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "lounges": [
+          [
+            9.44,
+            9.52,
+            15.0,
+            15.1,
+            -4,
+            -84
+          ]
+        ]
+      },
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.0,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 8.6,
+            "target": "point",
+            "wx": 1515,
+            "wy": 720
+          },
+          {
+            "t": 9.55,
+            "target": "actor:cupi_sofa",
+            "dur": 0.11
+          },
+          {
+            "t": 12.6,
+            "target": "actor:ireng_sofa",
+            "dur": 0.11
+          }
+        ],
+        "brows": [
+          {
+            "t": 8.6,
+            "mood": "excited"
+          },
+          {
+            "t": 9.55,
+            "mood": "happy",
+            "dur": 0.16
+          },
+          {
+            "t": 11.2,
+            "mood": "warm",
+            "dur": 0.18
+          },
+          {
+            "t": 13.4,
+            "mood": "laugh",
+            "dur": 0.16
+          }
+        ],
+        "triggers": [
+          {
+            "t": 8.62,
+            "type": "tumble_flop",
+            "dur": 0.86,
+            "peakHeight": 0.72,
+            "endDeg": -84,
+            "amp": 1.0
+          },
+          {
+            "t": 11.3,
+            "type": "nod_ack",
+            "count": 1,
+            "amp": 0.8
+          },
+          {
+            "t": 14.15,
+            "type": "warm_laugh",
+            "hold": 0.55,
+            "release": 0.25,
+            "amp": 0.9
+          }
+        ]
+      },
+      "expressions": [
+        [
+          258,
+          "torso_talk"
+        ],
+        [
+          322,
+          "torso_smile"
+        ],
+        [
+          368,
+          "torso_blink"
+        ],
+        [
+          372,
+          "torso_smile"
+        ],
+        [
+          424,
+          "torso_laugh"
+        ]
+      ]
+    },
+    {
+      "id": "cupi_sofa",
+      "label": "Cupi (Sofa)",
+      "character": "shared/characters/cupi/character-full.json",
+      "depth": "mid",
+      "start": 8.6,
+      "end": 15.0,
+      "path": {
+        "mode": "keyframes",
+        "interpolation": "smooth",
+        "keyframes": [
+          {
+            "t": 8.6,
+            "x": 1255,
+            "y": 545,
+            "scale": 0.68,
+            "view": "left"
+          },
+          {
+            "t": 9.2,
+            "x": 1205,
+            "y": 574,
+            "scale": 0.7,
+            "view": "left"
+          },
+          {
+            "t": 9.88,
+            "x": 1120,
+            "y": 690,
+            "scale": 0.72,
+            "view": "left"
+          },
+          {
+            "t": 15.0,
+            "x": 1120,
+            "y": 690,
+            "scale": 0.72,
+            "view": "left"
+          }
+        ]
+      },
+      "choreography": {
+        "preset": "custom",
+        "lounges": [
+          [
+            9.7,
+            9.9,
+            15.0,
+            15.1,
+            -10,
+            -44
+          ]
+        ]
+      },
+      "acting": {
+        "enabled": true,
+        "bodyEnergy": 1.0,
+        "eyeLeadSec": 0.1,
+        "gaze": [
+          {
+            "t": 8.6,
+            "target": "point",
+            "wx": 1145,
+            "wy": 680
+          },
+          {
+            "t": 9.88,
+            "target": "actor:ireng_sofa",
+            "dur": 0.12
+          },
+          {
+            "t": 12.2,
+            "target": "actor:ido_sofa",
+            "dur": 0.11
+          },
+          {
+            "t": 13.4,
+            "target": "actor:ireng_sofa",
+            "dur": 0.11
+          }
+        ],
+        "brows": [
+          {
+            "t": 8.6,
+            "mood": "curious"
+          },
+          {
+            "t": 9.2,
+            "mood": "surprised",
+            "dur": 0.14
+          },
+          {
+            "t": 9.9,
+            "mood": "relaxed",
+            "dur": 0.18
+          },
+          {
+            "t": 11.4,
+            "mood": "cheeky",
+            "dur": 0.16
+          },
+          {
+            "t": 13.6,
+            "mood": "happy",
+            "dur": 0.16
+          }
+        ],
+        "triggers": [
+          {
+            "t": 8.62,
+            "type": "sofa_climb",
+            "climbDur": 0.58,
+            "flopDur": 0.68,
+            "peakHeight": 0.76,
+            "endDeg": -44,
+            "amp": 1.0
+          },
+          {
+            "t": 11.2,
+            "type": "warm_laugh",
+            "hold": 0.45,
+            "release": 0.25,
+            "amp": 0.85
+          },
+          {
+            "t": 12.3,
+            "type": "nod_ack",
+            "count": 1,
+            "amp": 0.85
+          }
+        ]
+      },
+      "expressions": [
+        [
+          258,
+          "torso_smile"
+        ],
+        [
+          328,
+          "torso_talk"
+        ],
+        [
+          390,
+          "torso_smile"
+        ],
+        [
+          434,
+          "torso_laugh"
+        ]
+      ]
+    }
+  ],
+  "transcript": [
+    {
+      "id": "s6_01",
+      "cutId": "cut1_stairs_to_sofa",
+      "speaker": "Ido",
+      "actorId": "ido_stairs",
+      "voiceName": "Puck",
+      "voiceStyle": "Suara kucing betina kecil yang mengantuk tapi ceria dalam bahasa Indonesia santai",
+      "start": 0.45,
+      "end": 2.75,
+      "text": "Hooaam... ngantuk banget, ayo cepetan turun ke sofa yuk!"
+    },
+    {
+      "id": "s6_02",
+      "cutId": "cut1_stairs_to_sofa",
+      "speaker": "Ireng",
+      "actorId": "ireng_stairs",
+      "voiceName": "Charon",
+      "voiceStyle": "Suara kucing jantan yang hangat, santai, dan menenangkan dalam bahasa Indonesia natural",
+      "start": 3.15,
+      "end": 5.65,
+      "text": "Pelan-pelan di tangga ya, Ido. Habis ini kita langsung rebahan."
+    },
+    {
+      "id": "s6_03",
+      "cutId": "cut1_stairs_to_sofa",
+      "speaker": "Cupi",
+      "actorId": "cupi_stairs",
+      "voiceName": "Kore",
+      "voiceStyle": "Suara kucing betina sedang yang agak kelelahan dalam bahasa Indonesia santai",
+      "start": 6.05,
+      "end": 8.2,
+      "text": "Tungguin aku dong... kakiku rasanya masih lemas banget!"
+    },
+    {
+      "id": "s6_04",
+      "cutId": "cut2_sofa_flop",
+      "speaker": "Ido",
+      "actorId": "ido_sofa",
+      "voiceName": "Puck",
+      "voiceStyle": "Suara kucing betina kecil yang antusias dan gembira dalam bahasa Indonesia",
+      "start": 8.85,
+      "end": 10.65,
+      "text": "Yeay! Satu, dua, tiga... lompat ke bantal empuk!"
+    },
+    {
+      "id": "s6_05",
+      "cutId": "cut2_sofa_flop",
+      "speaker": "Cupi",
+      "actorId": "cupi_sofa",
+      "voiceName": "Kore",
+      "voiceStyle": "Suara kucing betina yang lega dan ceria saat jatuh ke sofa empuk",
+      "start": 10.95,
+      "end": 12.95,
+      "text": "Waduh, empuk banget sofanya! Nggak mau bangun lagi ah!"
+    },
+    {
+      "id": "s6_06",
+      "cutId": "cut2_sofa_flop",
+      "speaker": "Ireng",
+      "actorId": "ireng_sofa",
+      "voiceName": "Charon",
+      "voiceStyle": "Suara kucing jantan yang hangat dan tertawa santai dalam bahasa Indonesia",
+      "start": 13.2,
+      "end": 14.85,
+      "text": "Hehe, akhirnya santai bareng juga. Enak banget kan?"
+    }
+  ]
+}

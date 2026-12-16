@@ -10,7 +10,7 @@ Baca perbedaan di gambar dari kiri ke kanan. Saat diam, periksa sisi telinga, be
 
 Catat ID folder, nama tampilan, gambar acuan, skala, warna dasar dan outline, sisi bercak, kaki, ujung ekor, mata kiri dan kanan, blush, bulu mata, aksesori, serta keluaran yang diminta. Tandai bagian belakang yang tidak terlihat sebagai asumsi. Pilih donor **per ciri**. Contohnya, Belang berbagi bentuk ekor dengan Ireng sambil mempertahankan corak tiga warna. Pisahkan karakter yang hanya berubah tekstur dari karakter yang perlu perubahan siluet.
 
-Contoh Moka memakai bulu cokelat susu, satu telinga kiri gelap, bercak dahi, perut terang, ekor tebal Popo, pipi merah muda dan bulu mata. Skala kecil 0,70. Semua potongan berikut berada di [tools/halo_cats](../../../../tools/halo_cats/). Sisipkan ke dalam fungsi atau tabel terkait. Pertahankan cabang lain.
+Contoh Moka memakai bulu cokelat susu, satu telinga kiri gelap, bercak dahi, perut terang, ekor tebal Popo, pipi merah muda dan bulu mata. Skala kecil 0,70. Semua potongan berikut berada di [tools/halo_cats](../../../../blender/tools/halo_cats/). Sisipkan ke dalam fungsi atau tabel terkait. Pertahankan cabang lain.
 
 ## 2. Daftarkan profil dan palet
 
@@ -36,7 +36,7 @@ Bila karakter sudah punya `character-full.json` dengan profil lengkap, gunakan j
 `palette()` memakai `zip` sehingga kelebihan nilai bisa terabaikan. Pastikan tepat sembilan kode hex. Untuk memeriksa pemetaan, dari root repo jalankan berikut setelah mengganti ID.
 
 ```powershell
-python -c "import sys,re; sys.path.insert(0,'tools/halo_cats'); import profiles as p; k='moka'; c=p.PALETTES[k].split(); assert len(c)==9 and all(re.fullmatch('[0-9A-Fa-f]{6}',h) for h in c); print(p.palette(k),p.profile(k))"
+python -c "import sys,re; sys.path.insert(0,'blender/tools/halo_cats'); import profiles as p; k='moka'; c=p.PALETTES[k].split(); assert len(c)==9 and all(re.fullmatch('[0-9A-Fa-f]{6}',h) for h in c); print(p.palette(k),p.profile(k))"
 ```
 
 ## 3. Gambar corak pada atlas
