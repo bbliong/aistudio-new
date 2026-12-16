@@ -755,7 +755,7 @@
   }, 20000);
 </script>
 <script type="module">
-  import { createThree2DStage } from "./engine/three_2d_stage.js?v=naoki1";
+  import { createThree2DStage } from "./engine/three_2d_stage.js?v=naoki2";
   import { analyzePcmEnvelope, sampleSpeechLevel } from "./engine/lipsync.js";
   import {
     SHOWCASE_CHARACTERS,
@@ -764,7 +764,7 @@
     SCENE_GALLERY,
     sampleIndonesianSpeech,
     evaluateExtremeWebState,
-  } from "./engine/showcase_catalog.js?v=naoki1";
+  } from "./engine/showcase_catalog.js?v=naoki2";
 
   const $ = (id) => document.getElementById(id);
   const canvas = $("stageCanvas");
@@ -813,7 +813,9 @@
     }
   }
 
+  let selectSeq = 0;
   async function selectCharacter(charId, { useDanceGlb = false } = {}) {
+    const seq = ++selectSeq;
     const c = SHOWCASE_CHARACTERS.find((x) => x.id === charId) || SHOWCASE_CHARACTERS[0];
     activeChar = c;
     renderCharStrip();
@@ -826,7 +828,9 @@
       stopExtreme(true);
       const url = useDanceGlb ? c.danceMetaUrl : c.metaUrl;
       await stage.loadCharacter(url);
+      if (seq !== selectSeq) return; // pilihan lebih baru sudah mengambil alih
       await stage.setBackground($("selBg").value);
+      if (seq !== selectSeq) return;
       stage.setOutlineWidth(Number($("rngOutline").value));
       stage.setNprConfig({
         cameraLensMm: 150,
@@ -863,7 +867,7 @@
       renderClipList();
       renderAuditTable();
     } finally {
-      $("loadingMask").classList.remove("show");
+      if (seq === selectSeq) $("loadingMask").classList.remove("show");
     }
   }
 

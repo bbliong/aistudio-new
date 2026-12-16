@@ -990,6 +990,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   const nonMaskObjects = [];
   let meta = null;
   let characterRoot = null;
+  const characterRoots = new Set(); // semua root yang pernah ditambah ke pivot
+  let loadChain = Promise.resolve(); // serialisasi loadCharacter: cegah dua model bertumpuk
   let outlineTexCached = null;
   let mixer = null;
   let actions = [];
@@ -1071,16 +1073,24 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     }
   }
 
-  async function loadCharacter(metaUrl = "/references/characters/bingo/bingo_2d_meta.json") {
+  function loadCharacter(metaUrl = "/references/characters/bingo/bingo_2d_meta.json") {
+    // Klik karakter saat muatan sebelumnya belum selesai tidak boleh
+    // menjalankan dua load bersamaan: pivot akan memuat dua model.
+    const run = () => loadCharacterInner(metaUrl);
+    const pending = loadChain.then(run, run);
+    loadChain = pending.catch(() => {});
+    return pending;
+  }
+
+  async function loadCharacterInner(metaUrl) {
     meta = typeof metaUrl === "string" ? await (await fetch(metaUrl)).json() : metaUrl;
     mouthControl = null;
     popoRig = null;
     duration = meta.duration || (meta.frameCount - 1) / (meta.fps || 24);
 
-    if (characterRoot) {
-      pivot.remove(characterRoot);
-      characterRoot = null;
-    }
+    for (const oldRoot of characterRoots) pivot.remove(oldRoot);
+    characterRoots.clear();
+    characterRoot = null;
     if (mixer) {
       mixer.stopAllAction();
       mixer = null;
@@ -1141,6 +1151,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     dracoLoader.dispose();
     const root = gltf.scene;
     characterRoot = root;
+    characterRoots.add(root);
     pivot.add(root);
 
     compUniforms.uHaloInnerLines.value = human ? 2 : isHaloCat ? 1 : 0;

@@ -355,3 +355,11 @@ test("Naoki r3 hides tear layers during recovery, laughter and the return to Dan
   const viseme = { "Mouth I": .8 };
   assert.equal(flatNaokiExpression({}, viseme).mouth, viseme);
 });
+
+test("stage serializes character loads so two models never stack", () => {
+  const stage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/engine/three_2d_stage.js"), "utf8");
+  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  assert.match(stage, /loadChain\.then\(run, run\)/);
+  assert.match(stage, /for \(const oldRoot of characterRoots\) pivot\.remove\(oldRoot\)/);
+  assert.match(page, /if \(seq !== selectSeq\) return/);
+});
