@@ -1,6 +1,6 @@
 """Ratakan rendering Naoki v2 menjadi 2D flat ala turnaround user — bentuk v2 tetap persis.
 
-Jalankan dari akar repositori (hanya butuh Python + numpy, tanpa Blender):
+Jalankan dari akar repositori (Python + numpy dan Node.js untuk dekode Draco, tanpa Blender):
 
     python3 blender/tools/naoki_showcase/flatten_v2.py
 
@@ -17,8 +17,8 @@ Langkah:
      titik kilau (mekanisme gaze shader tetap jalan).
    - Tekstur Jaket/Kepala/Tangan di-snap per-piksel ke palet user datar
      (gradasi, specular, dan shading lembut Cycles hilang).
-   - Blush pipi #FF8A80 flat dilukis ke tekstur Kepala pada UV pipi hasil
-     dump geometri (BLUSH_UV di bawah).
+   - Detail r3 diproyeksikan ke kulit dan pakaian dari posisi bind Draco.
+     Tudung terikat pada Chest. Studio mengatur kelopak dan air mata saat EX.
    - Material polos (kulit, rambut, alis, popok, perekat) dipindah ke warna
      linear palet user.
 2. 20 morph mulut (10 viseme Indonesia + 2 bukaan rahang + 8 emosi) ditambahkan
@@ -44,6 +44,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from naoki_extras import (  # noqa: E402
+    BLUSH, HOODIE_BLUE, TRIM_YELLOW, build_extras, load_geometry, srgb_to_linear,
+)
 
 SHARED = Path(__file__).resolve().parents[3] / "shared"
 NAOKI = SHARED / "characters/naoki"
@@ -271,26 +274,18 @@ def encode_png_raw(w, h, raw, has_alpha):
 
 # --- palet resmi user 16:10 (references/naoki/naoki-turnaround-user.png) -----
 
-HOODIE_BLUE = (0x64, 0xB5, 0xF6)  # badan hoodie
 HOODIE_PALE = (0xBB, 0xDE, 0xFB)  # bidang perut biru muda pucat
-TRIM_YELLOW = (0xFF, 0xD5, 0x4F)  # tudung + kerah + manset
 SKIN = (0xFC, 0xE4, 0xD6)  # kulit
-BLUSH = (0xFF, 0x8A, 0x80)  # blush pipi flat
 EYE_WHITE = (0xFF, 0xFF, 0xFF)  # sklera
 PUPIL = (0x17, 0x12, 0x10)  # pupil hitam (hangat agar satu keluarga tinta)
 HAIR = (0x2D, 0x23, 0x22)  # rambut cokelat sangat gelap
-
-
-def srgb_to_linear(c):
-    """Konversi kanal sRGB 0..255 ke linear seperti glTF emissiveFactor."""
-    v = c / 255.0
-    return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
 
 
 # material polos yang ikut pindah ke palet user (emissiveFactor linear)
 MATERIAL_EMISSIVE_SRGB = {
     "Kulit • aprikot": SKIN,
     "Rambut • arang": HAIR,
+    "Hidung": SKIN,
     "Alis": HAIR,  # alis tebal pendek, satu keluarga dengan rambut
     "Popok • katun": (0xFF, 0xFF, 0xFF),  # popok putih
     "Popok • pinggang": HOODIE_PALE,
@@ -346,6 +341,9 @@ def remap_texture(raw, palette, keep_background=True):
         # perut pucat, sisanya badan hoodie biru penuh #64B5F6.
         r, g, b = px[:, :, 0], px[:, :, 1], px[:, :, 2]
         yellow = (r - b) > 40
+        # Dua titik kuning dari bake lama ada di panel perut. Kuning hanya
+        # digunakan untuk pulau UV manset dan kerah di bagian bawah atlas.
+        yellow[:h // 2] = False
         pale = (np.minimum(r, g) >= 205) & ~yellow
         idx = np.zeros((h, w), dtype=np.int32)  # biru
         idx[yellow] = palette.index(TRIM_YELLOW)
@@ -466,7 +464,7 @@ def update_solid_materials(doc):
         if name == "Hidung":
             # hidung lengkung kecil: kulit sedikit lebih gelap, proporsional v2
             skin_lin = [round(srgb_to_linear(c), 6) for c in SKIN]
-            lin = [skin_lin[0], round(skin_lin[1] - 0.044, 6), round(skin_lin[2] - 0.046, 6)]
+            lin = [skin_lin[0], round(skin_lin[1] - 0.155, 6), round(skin_lin[2] - 0.145, 6)]
         mat["emissiveFactor"] = lin
         updated.append((name, lin))
     return updated
@@ -475,10 +473,12 @@ def update_solid_materials(doc):
 # --- 2. morph mulut: viseme + emosi dari delta yang sudah ada ----------------
 
 
-def mouth_recipes(d1, d2):
+def mouth_recipes(d1, d2, rest_x):
     """d1 = delta Tertawa, d2 = delta Tatapan tajam (per-vertex [dx, dy, dz])."""
     x, y, z = d1[:, 0], d1[:, 1], d1[:, 2]
-    sx, sy, sz = d2[:, 0], d2[:, 1], d2[:, 2]
+    # Balik lengkung senyum berdasarkan jarak ke tengah bibir, bukan delta
+    # tawa. Lidah, rongga dan bibir harus mengikuti busur yang sama.
+    frown_y = 0.016 - 0.049 * (rest_x / 0.076) ** 2
     up = y > 0
     recipes = [
         ("Jaw Mid", np.stack([0.10 * x, 0.50 * y, 0.22 * z], axis=1)),
@@ -496,7 +496,7 @@ def mouth_recipes(d1, d2):
         ("Smile", np.stack([1.30 * x, x * 0.0, x * 0.0], axis=1)),
         ("Grin", np.stack([1.55 * x, 0.14 * y, 0.05 * z], axis=1)),
         ("Laugh", d1.copy()),
-        ("Frown", np.stack([-0.35 * x, -1.30 * np.abs(x) - 0.10 * y, -0.05 * z], axis=1)),
+        ("Frown", np.stack([-0.35 * x, frown_y, np.full_like(z, 0.005)], axis=1)),
         ("Quiver", 0.22 * d1),
         ("Snarl", 0.55 * d1 + 0.30 * d2),
         ("Smirk.L", 0.85 * d2),
@@ -512,16 +512,17 @@ MOUTH_NAMES = [
 ]
 
 
-def add_mouth_morphs(doc, data):
+def add_mouth_morphs(doc, data, geo):
     app = Appender(doc, data)
     mesh = next(m for m in doc["meshes"] if m["name"].startswith("Mulut"))
     assert mesh["extras"]["targetNames"] == ["Tertawa", "Tatapan tajam"]
     mesh["extras"]["targetNames"] = ["Tertawa", "Tatapan tajam"] + MOUTH_NAMES
     peaks = {}
-    for prim in mesh["primitives"]:
+    for prim, source in zip(mesh["primitives"], geo[mesh["name"]], strict=True):
+        rest_x = np.asarray(source["pos"], dtype=np.float32)[::3]
         d1 = accessor_data(doc, prim["targets"][0]["POSITION"], data)
         d2 = accessor_data(doc, prim["targets"][1]["POSITION"], data)
-        for name, delta in mouth_recipes(d1, d2):
+        for name, delta in mouth_recipes(d1, d2, rest_x):
             idx = app.floats(delta.reshape(-1), "VEC3")
             prim["targets"].append(dict(POSITION=idx))
             peaks[name] = max(peaks.get(name, 0.0), float(np.abs(delta).max()))
@@ -670,7 +671,7 @@ def write_meta():
             "L": [round(c / 255.0, 4) for c in SKIN],
             "R": [round(c / 255.0, 4) for c in SKIN],
         },
-        "outlineColor": [0.39, 0.2, 0.14],
+        "outlineColor": [0.24, 0.11, 0.07],  # cokelat tua tegas (r3)
         "glb": "/shared/characters/naoki/naoki_2d_flat.glb",
         "outlineTexture": None,
         "scale": 0.68,
@@ -684,6 +685,8 @@ def write_meta():
             "steppedFps": 0,
             "eyebrowOutline": False,
             "outlinePx": 1.5,
+            "outlineGain": 1.45,  # ketegasan garis dari material Naoki (slider tetap 1.5)
+            "browSadGain": 2.6,  # alis sedih lebih miring saat menangis
         },
         "eyeLookKeys": base["eyeLookKeys"],
         "smileLidKeys": base["smileLidKeys"],
@@ -709,13 +712,18 @@ def main():
         print(f"   {name}: emissiveFactor linear {lin}")
 
     print("2) Tambah 20 morph mulut ...")
-    peaks = add_mouth_morphs(doc, data)
+    geo = load_geometry(SRC_V2)
+    peaks = add_mouth_morphs(doc, data, geo)
     print(f"   puncak delta: Laugh={peaks['Laugh']:.4f} Mouth A={peaks['Mouth A']:.4f} Frown={peaks['Frown']:.4f}")
 
     print("3) Konversi 76 klip retarget ke bind v2 ...")
     doc_rej, data_rej = read_glb(SRC_SHOWCASE)
     converted = convert_clips(doc, data, doc_rej, data_rej)
     print(f"   {len(converted)} klip, contoh: {converted[:2]}")
+
+    print("3b) Tambah geometri r3: blush, tudung, resleting, perekat, air mata ...")
+    for name, nv, nt in build_extras(doc, Appender(doc, data), geo):
+        print(f"   {name}: {nv} vertex, {nt} segitiga")
 
     print("4) Tulis", OUT_GLB)
     write_glb(OUT_GLB, doc, data)
@@ -737,7 +745,7 @@ def main():
     for i in range(before_views):
         assert check["bufferViews"][i]["byteOffset"] == src["bufferViews"][i]["byteOffset"]
         assert check["bufferViews"][i]["byteLength"] == src["bufferViews"][i]["byteLength"]
-    assert [m["name"] for m in check["meshes"]] == [m["name"] for m in src["meshes"]]
+    assert [m["name"] for m in check["meshes"]][: len(src["meshes"])] == [m["name"] for m in src["meshes"]]
     assert check["skins"][0]["joints"] == src["skins"][0]["joints"]
     assert (
         check["accessors"][src["skins"][0]["inverseBindMatrices"]]["bufferView"]

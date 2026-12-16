@@ -230,7 +230,7 @@ const server = http.createServer((req, res) => {
 });
 
 async function main() {
-  const out = path.resolve(REPO_ROOT, arg("--out", ".agent-handoff/naoki-rombak/contact_sheet_v1.png"));
+  const out = path.resolve(REPO_ROOT, arg("--out", ".agent-handoff/naoki-rombak/contact_sheet_r3.png"));
   const timeoutSec = Number(arg("--timeout", 360));
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await new Promise((resolve, reject) => {
@@ -251,7 +251,8 @@ async function main() {
     "--remote-debugging-port=0",
     "--remote-debugging-address=127.0.0.1",
     `--user-data-dir=${profile}`,
-    "--window-size=1340,1940",
+    "--window-size=640,480",
+    "--force-device-scale-factor=2",
     "about:blank",
   ], { stdio: "ignore" });
 
@@ -311,11 +312,14 @@ async function main() {
   } finally {
     cdp?.close();
     if (chrome.pid && chrome.exitCode === null) {
+      const stopped = new Promise((resolve) => chrome.once("close", resolve));
       chrome.kill("SIGTERM");
-      setTimeout(() => chrome.kill("SIGKILL"), 5000);
+      const timer = setTimeout(() => chrome.kill("SIGKILL"), 5000);
+      await stopped;
+      clearTimeout(timer);
     }
     server.close();
-    try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); } catch { /* biarkan tmp */ }
+    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 }
 

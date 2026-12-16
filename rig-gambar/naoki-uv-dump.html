@@ -25,7 +25,8 @@
       "Mata.L",
       "Mulut • senyum dan tawa",
     ];
-    const MAX_SAMPLES = 5000;
+    const MAX_SAMPLES = 6000;
+    const ALL = new URLSearchParams(location.search).get("all") === "1";
 
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath("/studio/draco/");
@@ -39,7 +40,7 @@
         const norm = (s) => s.replace(/\s+/g, "_").replace(/[.\[\]:\/]/g, "");
         gltf.scene.traverse((obj) => {
           if (!obj.geometry) return;
-          const hit = TARGETS.some((t) => norm(obj.name) === norm(t) || norm(obj.name).startsWith(norm(t)));
+          const hit = ALL || TARGETS.some((t) => norm(obj.name) === norm(t) || norm(obj.name).startsWith(norm(t)));
           if (!hit) return;
           const g = obj.geometry;
           const pos = g.getAttribute("position");
@@ -51,11 +52,21 @@
               Math.round(pos.getX(i) * 1e5) / 1e5,
               Math.round(pos.getY(i) * 1e5) / 1e5,
               Math.round(pos.getZ(i) * 1e5) / 1e5,
-              Math.round(uv.getX(i) * 1e5) / 1e5,
-              Math.round(uv.getY(i) * 1e5) / 1e5,
+              Math.round((uv?.getX(i) ?? 0) * 1e5) / 1e5,
+              Math.round((uv?.getY(i) ?? 0) * 1e5) / 1e5,
             ]);
           }
           dump[obj.name] = { step, count: pos.count, rows };
+        });
+        if (ALL) {
+          dump.__bones = {};
+          gltf.scene.traverse((o) => {
+            if (o.isBone) {
+              const v = new THREE.Vector3(); o.getWorldPosition(v);
+              dump.__bones[o.name] = [v.x, v.y, v.z].map((n) => Math.round(n * 1e5) / 1e5);
+            }
+          });
+          dump.__root = gltf.scene.matrixWorld.elements;
         }
         dracoLoader.dispose();
         if (Object.keys(dump).length === 0) {

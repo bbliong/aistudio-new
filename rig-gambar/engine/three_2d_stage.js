@@ -1,4 +1,4 @@
-import { naokiPerformance } from "./naoki_face.js";
+import { flatNaokiExpression, naokiPerformance } from "./naoki_face.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
@@ -213,6 +213,8 @@ export function resolveHaloMeshRole(name = "", parentName = "") {
     if (/perekat|karet|kelopak|alis|hidung|mulut|senyum|bintik|lash|blush|jari/i.test(n)) {
       return { role: "overlay", outlineId: 0.0 };
     }
+    // Tudung hoodie Naoki: bagian berkontur sendiri agar tepinya bergaris tegas di punggung
+    if (/tudung/i.test(n)) return { role: "part", outlineId: 0.65 };
     if (/^(SM_)?Lengan/i.test(n) || /^Lipatan bahu/i.test(n)) return { role: "part", outlineId: 0.45 };
     if (/tangan/i.test(n)) return { role: "part", outlineId: 0.54 };
     if (/^(SM_)?Kaki/i.test(n) || /kaki/i.test(n)) return { role: "part", outlineId: 0.65 };
@@ -1017,6 +1019,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   let mouthControl = null;
   let popoRig = null;
   let baseOutlinePx = 3.0;
+  let outlineGain = 1; // meta.npr.outlineGain: ketegasan kontur per karakter (slider tetap)
+  const flatFaceLayers = new Map(); // Original material name → conditional facial meshes
   let nprConfig = {
     cameraLensMm: 85,
     steppedFps: 0,
@@ -1089,6 +1093,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     haloLashR = [];
     haloKelopakL = [];
     haloKelopakR = [];
+    flatFaceLayers.clear();
     haloMouthCavity = [];
     haloArmMeshes = [];
     humanShapes.length = 0;
@@ -1115,6 +1120,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     nprConfig.cameraLensMm = meta?.npr?.cameraLensMm ?? 85;
     nprConfig.steppedFps = meta?.npr?.steppedFps ?? 0;
     nprConfig.eyebrowOutline = Boolean(meta?.npr?.eyebrowOutline);
+    outlineGain = Number(meta?.npr?.outlineGain) > 0 ? Number(meta.npr.outlineGain) : 1;
     applyCameraLens(nprConfig.cameraLensMm);
 
     const dracoLoader = new DRACOLoader();
@@ -1160,6 +1166,9 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         if (info.role === "eye") {
           if (isRightSide) haloMataR.push(obj);
           else haloMataL.push(obj);
+        } else if (/^(Air mata|Garis (tawa|tangis))/i.test(matName)) {
+          obj.visible = false;
+          flatFaceLayers.set(obj, matName);
         } else if (/^Lash/i.test(meshName) || /^Lash/i.test(parentName)) {
           obj.userData.restY = obj.position.y;
           if (isRightSide) haloLashR.push(obj);
@@ -1397,7 +1406,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     setMorph(lidsMesh, "SquntR", face.squntR ?? 0);
 
     if (meta?.rigType === "halo_cat") {
-      const smile = face.eyesClosed ? 1.0 : 0.0;
+      const cryAmount = face.cry ?? 0;
+      const smile = face.eyesClosed || face.lid ? 1.0 : 0.0;
       const topL = face.blinkTopL ?? face.blinkTop ?? 1.0;
       const topR = face.blinkTopR ?? face.blinkTop ?? 1.0;
       const botL = face.blinkBotL ?? face.blinkBot ?? 0.9;
@@ -1467,14 +1477,15 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       }
 
       const browHappy = face.browHappy ?? 0;
-      const browSad = face.browSad ?? 0;
-      const browLift = browHappy * 0.07 - browSad * 0.04;
-      const browTilt = browHappy * 0.14 - browSad * 0.22;
+      const browSad = Math.max(face.browSad ?? 0, cryAmount);
+      const browSadGain = Number(meta?.npr?.browSadGain) > 0 ? Number(meta.npr.browSadGain) : 1;
+      const browLift = browHappy * 0.07 - browSad * 0.04 + cryAmount * 0.064;
+      const browTilt = browHappy * 0.14 - browSad * 0.22 * browSadGain;
       for (const [bName, sign] of [
         ["Brow.L", 1],
         ["Brow.R", -1],
       ]) {
-        const bEntry = boneMap.get(bName);
+        const bEntry = boneMap.get(bName) ?? (flatFaceLayers.size ? boneMap.get(bName.replace(".", "")) : null);
         if (!bEntry) continue;
         bEntry.bone.position.set(bEntry.restPos.x, bEntry.restPos.y + browLift, bEntry.restPos.z);
         tmpEuler.set(0, 0, sign * browTilt, "ZYX");
@@ -1530,6 +1541,14 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     const frame = 1 + evalTime * fps;
     const pr = renderer.getPixelRatio();
     const isHaloCat = meta?.rigType === "halo_cat";
+    const flatFace = flatFaceLayers.size ? flatNaokiExpression(manualFace, directMouthOverride) : null;
+    if (flatFace) {
+      // GLTFLoader normalizes node names. Material labels keep spaces intact.
+      for (const [mesh, label] of flatFaceLayers) {
+        mesh.visible = label.startsWith("Air mata") ? flatFace.tears : label === flatFace.lid;
+      }
+      for (const eye of [...haloMataL, ...haloMataR]) eye.visible = !flatFace.lid;
+    }
 
     if (sceneMode === "shot05_doorway") {
       // 100% Procedural JS Storyboard Director on foyer_entryway_bg_1796987106783.jpg!
@@ -1583,7 +1602,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       const vMin = vTop - vSpan;
       compUniforms.uBgCrop.value.set(uMin, vMin, uSpan, vSpan);
       compUniforms.uDoorOcclusion.value = 1;
-      compUniforms.uOutlinePx.value = baseOutlinePx * (0.68 + 0.32 * zoom) * pr;
+      compUniforms.uOutlinePx.value = baseOutlinePx * outlineGain * (0.68 + 0.32 * zoom) * pr;
 
       // Project pixel coordinates (st.x, st.y, st.scale) cleanly into Three.js camera frustum
       const mapped = mapBgPixelToThreeWorld(st.x, st.y, st.scale, st.camera, {
@@ -1598,7 +1617,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
 
       // Apply procedural face & gaze (or manual override)
       if (manualFace) {
-        applyFaceControls(manualFace);
+        applyFaceControls(flatFace ? { ...manualFace, ...flatFace } : manualFace);
       } else {
         applyFaceControls({
           ...st.face,
@@ -1628,7 +1647,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     // --- Default "intro_clip" mode (GLB AN_Bingo_IntroDance) ---
     updateIntroBgCrop();
     compUniforms.uDoorOcclusion.value = 0;
-    compUniforms.uOutlinePx.value = baseOutlinePx * pr;
+    compUniforms.uOutlinePx.value = baseOutlinePx * outlineGain * pr;
     pivot.position.set(userPosX, userPosY, 0);
     pivot.scale.setScalar(userScaleMul);
     pivot.rotation.y = THREE.MathUtils.degToRad(userYawOffsetDeg);
@@ -1641,7 +1660,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     }
 
     if (manualFace) {
-      applyFaceControls(manualFace);
+      applyFaceControls(flatFace ? { ...manualFace, ...flatFace } : manualFace);
     } else {
       if (meta?.eyeLookKeys) {
         const g = sampleEyeLookAtFrame(meta.eyeLookKeys, frame);
@@ -1680,7 +1699,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       for (const mesh of haloMouthCavity) {
         if (!mesh.morphTargetDictionary || !mesh.morphTargetInfluences) continue;
         for (const [k, idx] of Object.entries(mesh.morphTargetDictionary)) {
-          mesh.morphTargetInfluences[idx] = directMouthOverride[k] ?? 0;
+          mesh.morphTargetInfluences[idx] = (flatFace?.mouth ?? directMouthOverride)[k] ?? 0;
         }
       }
     }
@@ -1864,6 +1883,10 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   }
 
   function setManualFace(overrideObj) {
+    if (!overrideObj && manualFace && flatFaceLayers.size) {
+      // Clear the brow offsets before the clip takes control again.
+      applyFaceControls({});
+    }
     manualFace = overrideObj;
     applyStateAtTime(currentTime);
     renderFrame();
@@ -1923,7 +1946,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     beautyTarget.setSize(rtw, rth);
     maskTarget.setSize(rtw, rth);
     compUniforms.uResolution.value.set(rtw, rth);
-    compUniforms.uOutlinePx.value = baseOutlinePx * pr;
+    compUniforms.uOutlinePx.value = baseOutlinePx * outlineGain * pr;
     updateIntroBgCrop();
     if (activeCameraPreset && sceneMode !== "shot05_doorway") {
       setCameraPreset(activeCameraPreset);

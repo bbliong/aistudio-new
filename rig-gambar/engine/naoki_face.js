@@ -41,3 +41,18 @@ export function naokiPerformance(clip, progress, seconds, face, mouth, hand) {
     /present|explain|palms|stretch/.test(clip) ? { Buka: .9 * accent } : {});
   return { eyes, lips, hands };
 }
+
+/** Naoki v2 flat keeps the stock eyes until a closed expression takes over. */
+export function flatNaokiExpression(face, mouth) {
+  const cry = face?.mood === "cry" ? Math.max(0, Math.min(1, face.intensity ?? 0)) : 0;
+  const closed = cry > .72 || Boolean(face?.eyesClosed);
+  const lid = closed ? (cry > 0 ? "Garis tangis" : "Garis tawa") : null;
+  return {
+    cry, lid, tears: cry > .45,
+    mouth: cry && mouth ? {
+      ...mouth,
+      "Jaw Open": .55 * cry,
+      Frown: Math.max(mouth.Frown ?? 0, cry),
+    } : mouth,
+  };
+}

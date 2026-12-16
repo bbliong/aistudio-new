@@ -39,7 +39,7 @@
     body.sheet-mode header, body.sheet-mode .controls { display: none; }
     body.sheet-mode { overflow: hidden; }
     body.sheet-mode main { padding: 0; }
-    body.sheet-mode canvas#stage { width: 640px; height: 360px; }
+    body.sheet-mode canvas#stage { width: 450px; height: 360px; border: none; }
     body.sheet-mode #sheetWrap { display: block; }
     body.sheet-mode #sheetWrap img { max-width: none; width: auto; border: none; display: block; }
     .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -77,7 +77,7 @@
       </select>
       <label>Klip</label>
       <select id="selClip"></select>
-      <button id="btnPlay">⏸ Pause</button>
+      <button id="btnPlay">▶ Play</button>
       <label>Yaw</label>
       <input type="range" id="rngYaw" min="-180" max="180" value="0" step="5" style="width: 140px" />
       <label>Outline</label>
@@ -118,10 +118,12 @@
     const isSheet = params.get("sheet") === "1";
     if (isSheet) {
       document.body.classList.add("sheet-mode");
-      $("stage").width = 640;
+      $("stage").width = 450;
       $("stage").height = 360;
     }
     const stage = createThree2DStage($("stage"), { batchFrames: true });
+    stage.setPlaying(false);
+    stage.start();
     const FLAT = "/shared/characters/naoki/naoki_2d_flat_meta.json";
     const LIVE = "/shared/characters/naoki/naoki_2d_meta.json";
     let meta = null;
@@ -137,11 +139,17 @@
       stage.setCameraPreset("full");
       const ok = stage.playClip(clip);
       stage.setPlaying(false);
+      $("btnPlay").textContent = "▶ Play";
+      document.querySelectorAll(".ex-btn").forEach((b) => { b.disabled = metaUrl === LIVE; });
+      for (const option of $("selClip").options) {
+        option.disabled = metaUrl === LIVE && option.value !== "default";
+      }
       $("status").textContent = `${meta.title} · klip ${ok ? clip : "default"} · ${stage.getCapabilities().mouthMorphs.length} morph mulut`;
       return ok;
     }
 
     function stopExtreme() {
+      clearInterval(visemeTimer);
       exState = null;
       document.querySelectorAll(".ex-btn").forEach((b) => b.classList.remove("active"));
       stage.setManualFace(null);
@@ -151,6 +159,7 @@
 
     function applyExtreme(mood, u01) {
       const st = evaluateExtremeWebState(mood, u01);
+      stage.setTime(Math.min(u01 * (53 / 24), stage.getState().duration - .0001));
       stage.setManualFace({ ...st.face, mood, intensity: st.peak + .4 * st.setup + .22 * st.recover });
       stage.setDirectMouth(st.mouth);
       stage.setHandPose(st.hand);
@@ -161,21 +170,45 @@
       btn.onclick = () => {
         stopExtreme();
         const mood = btn.dataset.ex;
-        stage.playClip(`EX_${mood}`);
+        stage.setPlaying(false);
+        if (!stage.playClip(`EX_${mood}`)) return;
+        $("btnPlay").textContent = "⏸ Pause";
+        $("selClip").value = `EX_${mood}`;
         exState = { mood, u01: 0.48, lastTs: performance.now() };
         btn.classList.add("active");
         applyExtreme(mood, exState.u01);
       };
     });
-    $("btnStopEx").onclick = stopExtreme;
+    $("btnStopEx").onclick = () => {
+      stopExtreme();
+      stage.setPlaying(false);
+      stage.playClip("default");
+      $("selClip").value = "default";
+      $("btnPlay").textContent = "▶ Play";
+      $("status").textContent = meta.title;
+    };
 
-    $("selMeta").onchange = () => load($("selMeta").value, { clip: $("selClip").value || "default" });
-    $("selClip").onchange = () => { stopExtreme(); load($("selMeta").value, { clip: $("selClip").value }); };
+    $("selMeta").onchange = () => {
+      stopExtreme();
+      $("selClip").value = "default";
+      load($("selMeta").value, { yaw: Number($("rngYaw").value), outline: Number($("rngOutline").value) });
+    };
+    $("selClip").onchange = () => {
+      stopExtreme();
+      const clip = $("selClip").value;
+      if (clip.startsWith("EX_")) {
+        document.querySelector(`[data-ex="${clip.slice(3)}"]`).click();
+      } else if (stage.playClip(clip)) {
+        $("btnPlay").textContent = stage.getState().playing ? "⏸ Pause" : "▶ Play";
+        $("status").textContent = `${meta.title} · ${clip}`;
+      }
+    };
     $("rngYaw").oninput = () => stage.setOrbitYaw(Number($("rngYaw").value));
     $("rngOutline").oninput = () => stage.setOutlineWidth(Number($("rngOutline").value));
     $("btnPlay").onclick = () => {
-      const playing = !stage.getState().playing;
-      stage.setPlaying(playing);
+      const playing = exState ? Boolean(exState.paused) : !stage.getState().playing;
+      if (exState) exState.paused = !playing;
+      else stage.setPlaying(playing);
       $("btnPlay").textContent = playing ? "⏸ Pause" : "▶ Play";
     };
 
@@ -191,7 +224,6 @@
       stage.setPlaying(false);
       const text = speechInput.value.trim();
       const t0 = performance.now();
-      clearInterval(visemeTimer);
       visemeTimer = setInterval(() => {
         const sp = sampleIndonesianSpeech(text, (performance.now() - t0) / 1000);
         const openSum = Object.values(sp.weights).reduce((a, b) => a + b, 0);
@@ -207,7 +239,7 @@
 
     (function tick(ts) {
       requestAnimationFrame(tick);
-      if (exState) {
+      if (exState && !exState.paused) {
         const dt = Math.min(0.08, ((ts || performance.now()) - exState.lastTs) / 1000);
         exState.lastTs = ts || performance.now();
         exState.u01 = (exState.u01 + dt / 2.25) % 1.0;
@@ -217,12 +249,12 @@
 
     // ---- Contact sheet ------------------------------------------------------
     const VIEWS = [
-      { label: "Tampak Depan", cam: "full", yaw: 0, time: 0.5 },
-      { label: "Close-up Wajah", cam: "closeup", yaw: 0, time: 0.5 },
-      { label: "Tampak Samping", cam: "full", yaw: -90, time: 0.5 },
-      { label: "Tampak Belakang", cam: "full", yaw: 180, time: 0.5 },
-      { label: "Tertawa (EX)", cam: "medium", yaw: 0, extreme: "laugh" },
-      { label: "Menangis (EX)", cam: "medium", yaw: 0, extreme: "cry" },
+      { label: "Tampak Depan", cam: "full", yaw: 0 },
+      { label: "Tampak Samping", cam: "full", yaw: -90 },
+      { label: "Tampak Belakang", cam: "full", yaw: 180 },
+      { label: "Close-up Wajah", cam: "closeup", yaw: 0 },
+      { label: "Tertawa (EX)", cam: "closeup", yaw: 0, extreme: "laugh" },
+      { label: "Menangis (EX)", cam: "closeup", yaw: 0, extreme: "cry" },
     ];
 
     // Baca 9 piksel sampel dari buffer WebGL — deteksi frame benar-benar
@@ -260,28 +292,24 @@
     async function captureColumn(metaUrl, label) {
       const shots = [];
       reportStatus(`[${label}] memuat karakter ${metaUrl} …`);
-      await load(metaUrl);
+      stage.setTransform({ scale: 1, posY: 0 });
+      await load(metaUrl, { clip: "rest" });
+      // Gunakan tinggi kamera netral yang sama sepanjang turnaround.
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      stage.setCameraPreset("full");
       for (const view of VIEWS) {
+        if (metaUrl === LIVE && view.cam === "closeup") continue;
         reportStatus(`[${label}] render ${view.label} …`);
-        stage.setCameraPreset(view.cam);
-        stage.setOrbitYaw(view.yaw ?? 0);
+        stage.setOrbitYaw(view.yaw);
         stage.setPlaying(false);
-        const hasClip = view.extreme ? stage.playClip(`EX_${view.extreme}`) : false;
-        if (view.extreme && hasClip) {
-          const st = evaluateExtremeWebState(view.extreme, 0.48);
-          stage.setTime(Math.min(0.48 * (53 / 24), stage.getState().duration - 0.0001));
-          // Menangis: mata terpejam kuat + mulut terbuka merengek (v2 tanpa air mata).
-          const cryBoost = view.extreme === "cry";
-          stage.setManualFace({ ...st.face, ...(cryBoost ? { eyesClosed: true } : {}), mood: view.extreme, intensity: st.peak });
-          stage.setDirectMouth(cryBoost ? { ...st.mouth, "Jaw Open": 0.55, Frown: 1.0, Quiver: 0.9 } : st.mouth);
-          stage.setHandPose(st.hand);
-        } else {
-          stage.setManualFace(null);
-          stage.setDirectMouth(null);
-          stage.playClip("default");
-          // Model live hanya punya tawa bake di Dance; menangis belum tersedia.
-          stage.setTime(view.extreme === "cry" ? 0.5 : view.extreme ? 6.95 : view.time);
+        if (view.extreme) {
+          if (!stage.playClip(`EX_${view.extreme}`)) throw new Error(`Klip hilang: ${view.extreme}`);
+          applyExtreme(view.extreme, .48);
         }
+        const portrait = view.cam === "closeup";
+        stage.setTransform(portrait
+          ? { scale: 2.17, posY: view.extreme === "cry" ? -1.94 : -2.03 }
+          : { scale: 1.35, posY: -.34 });
         if (isSheet) {
           // batchFrames=true menggabungkan semua setter ke 1 drawFrame() pada RAF berikutnya.
           await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -310,6 +338,7 @@
     }
 
     async function buildSheet() {
+      stopExtreme();
       reportStatus("memuat patokan user (turnaround) …");
       const refImg = await loadImage("/references/naoki/naoki-turnaround-user.png");
       reportStatus("menangkap kolom SEBELUM …");
@@ -320,7 +349,13 @@
       const url = await composeSheetAsync([before, after], refImg);
       $("sheetImg").src = url;
       $("sheetWrap").style.display = "block";
-      $("stage").style.display = "none";
+      if (isSheet) $("stage").style.display = "none";
+      else {
+        stopExtreme();
+        stage.setTransform({ scale: 1, posY: 0 });
+        await load($("selMeta").value, { yaw: Number($("rngYaw").value), outline: Number($("rngOutline").value) });
+        $("selClip").value = "default";
+      }
       if (postMode) {
         await fetch("/__sheet", { method: "POST", body: url });
       }
@@ -329,49 +364,61 @@
       reportStatus("contact sheet siap — simpan PNG lewat screenshot browser.");
     }
 
-    // versi async composeSheet agar decode gambar sinkron
-    async function composeSheetAsync(columns, refImg) {
-      const CW = 640, CH = 360, LABEL = 34, HEAD = 46;
-      const W = CW * 2 + 60;
-      const refH = Math.round((W - 60) * (refImg.naturalHeight / refImg.naturalWidth));
-      const rows = VIEWS.length;
-      const H = HEAD + LABEL + refH + 24 + rows * (CH + 12) + 30;
+    // Crop the three panels from the original sheet without stretching the artwork.
+    async function composeSheetAsync([before, after], refImg) {
+      const [live, flat] = await Promise.all([before, after].map(
+        (shots) => Promise.all(shots.map(({ data }) => loadImage(data))),
+      ));
+      const size = 460, gap = 14, margin = 44;
       const c = document.createElement("canvas");
-      c.width = W; c.height = H;
+      c.width = margin * 2 + size * 3 + gap * 2;
+      c.height = 2240;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "#0c1018"; ctx.fillRect(0, 0, W, H);
-      ctx.font = "bold 20px system-ui"; ctx.fillStyle = "#e6edf8";
-      ctx.fillText("Naoki v2 — PATOKAN USER 16:10 vs SEBELUM vs SESUDAH (bentuk v2 persis, hanya rendering)", 20, 30);
-      // Banner patokan user (references/naoki/naoki-turnaround-user.png)
-      ctx.font = "bold 15px system-ui"; ctx.fillStyle = "#f59e0b";
-      ctx.fillText("PATOKAN USER — turnaround resmi hoodie biru #64B5F6 / trim kuning #FFD54F / popok putih / rambut #2D2322 / kulit #FCE4D6", 30, HEAD + 16);
-      ctx.drawImage(refImg, 30, HEAD + LABEL, W - 60, refH);
-      ctx.strokeStyle = "#26324a"; ctx.strokeRect(30, HEAD + LABEL, W - 60, refH);
-      const heads = ["SEBELUM · v2 live sekarang", "SESUDAH · v2 flat palet user (unggulan)"];
-      heads.forEach((h, i) => {
-        ctx.font = "bold 15px system-ui";
-        ctx.fillStyle = i === 0 ? "#94a3b8" : "#38bdf8";
-        ctx.fillText(h, 30 + i * (CW + 10), HEAD + LABEL + refH + 24 + 20);
+      ctx.imageSmoothingQuality = "high";
+      ctx.fillStyle = "#faf7ee";
+      ctx.fillRect(0, 0, c.width, c.height);
+      const ink = "#332b2a", blue = "#24597f";
+      function label(text, x, y, px, color = ink, align = "left") {
+        ctx.fillStyle = color;
+        ctx.textAlign = align;
+        ctx.font = `bold ${px}px system-ui`;
+        ctx.fillText(text, x, y);
+      }
+      function panel(img, x, y) {
+        ctx.drawImage(img, (img.width - img.height) / 2, 0, img.height, img.height, x, y, size, size);
+      }
+      const col = (i) => margin + (size + gap) * i;
+      label("Naoki", margin, 74, 54);
+      label("R3   /   TINJAUAN VISUAL", margin + 201, 72, 23, blue);
+      ["#2d2322", "#64b5f6", "#ffd54f", "#fce4d6", "#ff8a80", "#ffffff"].forEach((color, i) => {
+        ctx.beginPath();
+        ctx.arc(c.width - margin - 18 - (5 - i) * 47, 57, 17, 0, 2 * Math.PI);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.strokeStyle = "#39251c26";
+        ctx.stroke();
       });
-      let y = HEAD + LABEL + refH + 24 + LABEL;
-      const imgs = columns.map((col) => col.map((cell) => {
-        const img = new Image();
-        img.src = cell.data;
-        return img;
-      }));
-      for (const col of imgs) for (const img of col) {
-        if (!img.complete) await new Promise((r) => { img.onload = img.onerror = r; });
-      }
-      for (let row = 0; row < rows; row++) {
-        ctx.font = "bold 13px system-ui"; ctx.fillStyle = "#f59e0b";
-        ctx.fillText(VIEWS[row].label, 30, y + 12);
-        columns.forEach((_, i) => {
-          const x = 30 + i * (CW + 10);
-          ctx.drawImage(imgs[i][row], x, y, CW, CH);
-          ctx.strokeStyle = "#26324a"; ctx.strokeRect(x, y, CW, CH);
-        });
-        y += CH + 12;
-      }
+      ["V2  ·  LIVE", "TURNAROUND PENGGUNA", "R3  ·  PRATINJAU"].forEach((s, i) =>
+        label(s, col(i) + size / 2, 139, 21, i === 2 ? blue : ink, "center"));
+      const refScale = refImg.naturalWidth / 2720;
+      const angles = [[0, 580, "Depan"], [1, 1360, "Profil"], [2, 2136, "Belakang"]];
+      angles.forEach(([index, cx, title], row) => {
+        const y = 164 + row * (size + gap);
+        panel(live[index], col(0), y);
+        // Exclude the adjacent figures, palette and printed captions.
+        const refWidth = row === 2 ? 560 : 760;
+        const width = size * refWidth / 1200;
+        ctx.drawImage(refImg, (cx - refWidth / 2) * refScale, 246 * refScale,
+          refWidth * refScale, 1140 * refScale, col(1) + (size - width) / 2,
+          y + 19 * size / 1200, width, 1140 * size / 1200);
+        panel(flat[index], col(2), y);
+        label(title, col(0) + 18, y + 34, 19, "#183f60");
+      });
+      label("Ekspresi R3", margin, 1648, 33);
+      ["Wajah", "Tertawa", "Menangis"].forEach((title, i) => {
+        panel(flat[i + 3], col(i), 1680);
+        label(title, col(i) + size / 2, 2182, 24, ink, "center");
+      });
       return c.toDataURL("image/png");
     }
 
@@ -386,7 +433,11 @@
     if (params.get("sheet") === "1") {
       await buildSheet();
     } else {
-      await load(metaUrl, { clip: params.get("clip") || "default" });
+      await load(metaUrl);
+      if (params.has("clip")) {
+        $("selClip").value = params.get("clip");
+        $("selClip").onchange();
+      }
       document.title = "REVIEW-READY";
       window.__reviewReady = true;
     }

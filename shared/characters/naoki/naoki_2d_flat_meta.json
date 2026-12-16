@@ -19,9 +19,9 @@
     ]
   },
   "outlineColor": [
-    0.39,
-    0.2,
-    0.14
+    0.24,
+    0.11,
+    0.07
   ],
   "glb": "/shared/characters/naoki/naoki_2d_flat.glb",
   "outlineTexture": null,
@@ -56,7 +56,9 @@
     "cameraLensMm": 150,
     "steppedFps": 0,
     "eyebrowOutline": false,
-    "outlinePx": 1.5
+    "outlinePx": 1.5,
+    "outlineGain": 1.45,
+    "browSadGain": 2.6
   },
   "eyeLookKeys": [
     [

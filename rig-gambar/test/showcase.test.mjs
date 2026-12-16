@@ -4,6 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { inflateSync } from "node:zlib";
+import { flatNaokiExpression } from "../engine/naoki_face.js";
 
 import {
   SHOWCASE_CHARACTERS,
@@ -171,14 +172,20 @@ test("Naoki flat keeps the exact v2 shape and adds every catalog action plus Dan
   const live = readGltfRaw(JSON.parse(fs.readFileSync(resolveMount(LIVE_META_URL), "utf8")).glb);
 
   // Bentuk v2 harus tetap persis: nama mesh, sendi, inverse bind, dan byte geometri asli.
-  assert.deepEqual(flat.gltf.meshes.map((m) => m.name), live.gltf.meshes.map((m) => m.name));
+  const liveNames = live.gltf.meshes.map((m) => m.name);
+  assert.deepEqual(flat.gltf.meshes.slice(0, liveNames.length).map((m) => m.name), liveNames);
+  // Revisi r3: hanya mesh tambahan (tudung, blush, air mata, resleting, perekat) di belakang mesh v2.
+  const extraNames = flat.gltf.meshes.slice(liveNames.length).map((m) => m.name);
+  for (const need of ["Naoki • tudung", "Blush.L", "Blush.R", "Air mata.L", "Air mata.R", "Resleting", "Perekat popok biru.L", "Perekat popok biru.R"]) {
+    assert.ok(extraNames.includes(need), `mesh r3 hilang: ${need}`);
+  }
   assert.equal(flat.gltf.skins[0].joints.length, 31);
   assert.deepEqual(flat.gltf.skins[0].joints, live.gltf.skins[0].joints);
   assert.ok(flat.gltf.nodes.some((n) => n.name === "Neck"));
   assert.ok(flat.gltf.skins[0].joints.every((i) => !/Tail|Ear/.test(flat.gltf.nodes[i].name)));
   const liveIbm = live.gltf.skins[0].inverseBindMatrices;
   assert.ok(flat.accessorBytes(liveIbm).equals(live.accessorBytes(liveIbm)), "inverse bind matrices berubah");
-  for (const [fm, lm] of flat.gltf.meshes.map((m, i) => [m, live.gltf.meshes[i]])) {
+  for (const [fm, lm] of live.gltf.meshes.map((m, i) => [flat.gltf.meshes[i], m])) {
     assert.equal(fm.primitives.length, lm.primitives.length, fm.name);
     for (const [fp, lp] of fm.primitives.map((p, i) => [p, lm.primitives[i]])) {
       // Geometri v2 tersimpan dalam blob Draco — harus byte identik.
@@ -236,7 +243,9 @@ test("Naoki flat keeps the exact v2 shape and adds every catalog action plus Dan
 test("Naoki flat renders with quantized pastel textures, dark Halo ink and 20 mouth morphs", () => {
   const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
   const { gltf } = readGltfRaw(meta.glb);
-  assert.deepEqual(meta.outlineColor, [0.39, 0.2, 0.14], "tinta cokelat tua seperti kucing Halo");
+  assert.deepEqual(meta.outlineColor, [0.24, 0.11, 0.07], "tinta cokelat tua r3");
+  assert.equal(meta.npr.outlineGain, 1.45);
+  assert.ok(meta.npr.browSadGain > 1);
   assert.equal(meta.npr.steppedFps, 0, "default 12fps mati");
   assert.equal(meta.npr.outlinePx, 1.5);
   assert.deepEqual(meta.handShapes, [], "v2 tidak punya morph jari — jujur");
@@ -301,4 +310,28 @@ test("Naoki flat drives the 5 extremes and Indonesian visemes through its own mo
   // Klip bicara + presentasi untuk mode Bicara & Rig ada di GLB Naoki sendiri.
   assert.ok(gltf.animations.some((a) => a.name === "AN_Popo_43_explain"));
   assert.ok(gltf.animations.some((a) => a.name === "AN_Popo_49_present"));
+});
+
+test("Naoki r3 hides tear layers during recovery, laughter and the return to Dance", () => {
+  function expression(mood, u) {
+    const st = evaluateExtremeWebState(mood, u);
+    const intensity = st.peak + .4 * st.setup + .22 * st.recover;
+    return flatNaokiExpression({ ...st.face, mood, intensity }, st.mouth);
+  }
+  const peak = expression("cry", .48);
+  assert.equal(peak.lid, "Garis tangis");
+  assert.equal(peak.tears, true);
+  assert.equal(peak.cry, 1);
+  assert.equal(peak.mouth.Frown, 1);
+  assert.ok(peak.mouth["Jaw Open"] > .5);
+  assert.equal(expression("laugh", .48).lid, "Garis tawa");
+  for (const mood of ["laugh", "shy", "angry", "fear"]) {
+    assert.equal(expression(mood, .48).tears, false);
+  }
+  for (const pose of [expression("cry", .15), expression("cry", .87), flatNaokiExpression(null, null)]) {
+    assert.equal(pose.lid, null);
+    assert.equal(pose.tears, false);
+  }
+  const viseme = { "Mouth I": .8 };
+  assert.equal(flatNaokiExpression({}, viseme).mouth, viseme);
 });

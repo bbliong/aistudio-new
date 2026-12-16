@@ -18,6 +18,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.naoki_showcase.flatten_v2 import (  # noqa: E402
     MOUTH_NAMES,
+    accessor_data,
     read_glb,
 )
 
@@ -85,7 +86,9 @@ class NaokiFlat(unittest.TestCase):
         cls.manifest = json.loads((SHARED / "animations/halo_clips_manifest.json").read_text())
 
     def test_meta_flat_2d(self):
-        self.assertEqual(self.meta["outlineColor"], [0.39, 0.2, 0.14])
+        self.assertEqual(self.meta["outlineColor"], [0.24, 0.11, 0.07])
+        self.assertGreater(self.meta["npr"]["outlineGain"], 1.0)
+        self.assertGreater(self.meta["npr"]["browSadGain"], 1.0)
         self.assertEqual(self.meta["npr"]["steppedFps"], 0)
         self.assertEqual(self.meta["npr"]["outlinePx"], 1.5)
         self.assertEqual(self.meta["defaultClip"], "AN_Naoki_Expressive_192f")
@@ -128,6 +131,75 @@ class NaokiFlat(unittest.TestCase):
                 self.src["bufferViews"][sibm]["byteOffset"] + self.src["bufferViews"][sibm]["byteLength"]
             ]),
         )
+
+    def test_mesh_r3_tambahan(self):
+        names = [m["name"] for m in self.doc["meshes"]]
+        v2 = [m["name"] for m in self.src["meshes"]]
+        self.assertEqual(names[: len(v2)], v2)
+        extra = names[len(v2) :]
+        for need in (
+            "Lipatan tudung", "Tepi tudung", "Garis tawa.L", "Garis tawa.R",
+            "Garis tangis.L", "Garis tangis.R", "Air mata kilau.L", "Air mata kilau.R",
+            "Naoki • tudung", "Blush.L", "Blush.R", "Air mata.L", "Air mata.R",
+            "Air mata tepi.L", "Air mata tepi.R", "Resleting", "Resleting tarikan",
+            "Perekat popok biru.L", "Perekat popok biru.R",
+        ):
+            self.assertIn(need, extra)
+        # semua mesh baru terikat ke skin yang sama sehingga ikut 76 klip
+        for node in self.doc["nodes"]:
+            if node.get("name") in extra and "mesh" in node:
+                self.assertEqual(node["skin"], 0, node["name"])
+        hood = next(m for m in self.doc["meshes"] if m["name"] == "Naoki • tudung")
+        mat = self.doc["materials"][hood["primitives"][0]["material"]]
+        self.assertEqual([round(c, 3) for c in mat["emissiveFactor"]], [1.0, 0.665, 0.078])
+
+    def test_r3_skin_and_colors(self):
+        from tools.naoki_showcase.flatten_v2 import srgb_to_linear
+        expected = {
+            "Blush": (255, 138, 128), "Naoki • tudung": (255, 213, 79),
+            "Air mata": (179, 229, 252), "Popok • perekat": (100, 181, 246),
+        }
+        slots = self.doc["skins"][0]["joints"]
+        for mesh in self.doc["meshes"][len(self.src["meshes"]):]:
+            prim = mesh["primitives"][0]
+            mat = self.doc["materials"][prim["material"]]
+            if mat["name"] in expected:
+                np.testing.assert_allclose(mat["emissiveFactor"],
+                    [srgb_to_linear(c) for c in expected[mat["name"]]], atol=1e-6)
+            attrs = prim["attributes"]
+            pos = accessor_data(self.doc, attrs["POSITION"], self.data)
+            weights = accessor_data(self.doc, attrs["WEIGHTS_0"], self.data)
+            acc = self.doc["accessors"][attrs["JOINTS_0"]]
+            view = self.doc["bufferViews"][acc["bufferView"]]
+            joints = np.frombuffer(self.data, np.uint8, len(pos) * 4, view["byteOffset"]).reshape(-1, 4)
+            self.assertTrue(np.isfinite(pos).all(), mesh["name"])
+            self.assertTrue((joints < len(slots)).all())
+            self.assertTrue((weights >= 0).all())
+            np.testing.assert_allclose(weights.sum(axis=1), 1, atol=1e-6)
+            if mesh["name"].startswith(("Air mata", "Blush", "Garis ")):
+                self.assertEqual({self.doc["nodes"][slots[j]]["name"] for j in joints[weights > 0]}, {"Head"})
+            if "tudung" in mesh["name"]:
+                self.assertEqual({self.doc["nodes"][slots[j]]["name"] for j in joints[weights > 0]}, {"Chest"})
+                self.assertLess(pos[:, 2].min(), -.35)
+
+    def test_r3_surface_projection(self):
+        from tools.naoki_showcase.naoki_extras import Surface, disc_xy, ellipse_fn, rounded_rect_fn, tear_xy
+        geo = {"patch": [dict(pos=[0, 0, 1, 1, 0, 1, 0, 1, 1], idx=[0, 1, 2],
+                              j=[1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0], w=[1, 0, 0, 0] * 3)]}
+        points, joints, weights, hit = Surface(geo, ["patch"]).cast([[.2, .3, 2], [2, 2, 2]], [0, 0, -1])
+        np.testing.assert_array_equal(hit, [True, False])
+        np.testing.assert_allclose(points[0], [.2, .3, 1])
+        np.testing.assert_allclose(np.bincount(joints[0], weights[0]), [0, .5, .2, .3])
+        for shape in (ellipse_fn(.06, .04), rounded_rect_fn(.06, .04)):
+            pts, tris = disc_xy(0, 0, shape)
+            np.testing.assert_allclose(pts.max(axis=0), [.06, .04])
+            self.assertLess(tris.max(), len(pts))
+        for side in (-1, 1):
+            outer, tris = tear_xy(side, 0)
+            inner, _ = tear_xy(side, .27)
+            self.assertLess(tris.max(), len(outer))
+            self.assertTrue((side * outer[:, 0] > 0).all())
+            self.assertTrue((np.ptp(outer, axis=0) > np.ptp(inner, axis=0)).all())
 
     def test_tekstur_bake_rata(self):
         flats = [i["name"] for i in self.doc["images"] if i["name"].endswith("_Flat")]

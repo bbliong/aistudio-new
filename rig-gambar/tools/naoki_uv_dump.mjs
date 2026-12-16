@@ -216,7 +216,7 @@ async function main() {
     server.listen(0, "127.0.0.1", resolve);
   });
   const port = server.address().port;
-  const url = `http://127.0.0.1:${port}/naoki-uv-dump.html`;
+  const url = `http://127.0.0.1:${port}/naoki-uv-dump.html${process.env.UVALL ? "?all=1" : ""}`;
   console.log(`[uv-dump] serve ${url}`);
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "naoki-uv-"));
   const chrome = spawn(chromeBinary(), [
@@ -275,7 +275,7 @@ async function main() {
     for (let i = 0; !fs.existsSync(out) && i < 100; i++) await pause(200);
     if (!fs.existsSync(out)) throw new Error("page siap tetapi POST dump tidak diterima");
     const parsed = JSON.parse(fs.readFileSync(out, "utf8"));
-    const names = Object.keys(parsed);
+    const names = Object.keys(parsed).filter((key) => !key.startsWith("__"));
     console.log(`[uv-dump] ${names.length} mesh -> ${out}`);
     for (const n of names) console.log(`   ${n}: ${parsed[n].count} vertex (sampling 1/${parsed[n].step})`);
   } finally {
