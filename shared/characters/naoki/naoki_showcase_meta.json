@@ -1,0 +1,52 @@
+{
+  "id": "naoki_showcase",
+  "characterId": "naoki",
+  "title": "Naoki · 71 Aksi + 5 Ekstrem",
+  "rigType": "naoki_human",
+  "defaultScene": "intro_clip",
+  "scale": 0.68,
+  "glb": "/shared/characters/naoki/naoki_showcase.glb",
+  "outlineColor": [
+    0.39,
+    0.2,
+    0.14
+  ],
+  "fps": 24,
+  "frameCount": 192,
+  "duration": 8,
+  "defaultClip": "AN_Naoki_Expressive_192f",
+  "mouthShapes": [
+    "Jaw Mid",
+    "Jaw Open",
+    "Mouth A",
+    "Mouth I",
+    "Mouth U",
+    "Mouth E",
+    "Mouth O",
+    "Mouth MBP",
+    "Mouth FV",
+    "Mouth SZ",
+    "Mouth L",
+    "Mouth TD",
+    "Smile",
+    "Grin",
+    "Laugh",
+    "Frown",
+    "Quiver",
+    "Snarl",
+    "Smirk.L",
+    "Smirk.R"
+  ],
+  "handShapes": [
+    "Kepal",
+    "Buka",
+    "Tunjuk",
+    "Genggam"
+  ],
+  "npr": {
+    "cameraLensMm": 150,
+    "steppedFps": 0,
+    "outlinePx": 1.5,
+    "eyebrowOutline": false
+  }
+}
