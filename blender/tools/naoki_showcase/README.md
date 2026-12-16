@@ -1,33 +1,78 @@
 # Naoki di showcase
 
-Jalankan dari akar repositori dengan Blender 5.3.
+Dua jalur generator di direktori ini:
+
+1. **`flatten_v2.py` (jalur aktif — koreksi user 14:45)**: pertahankan bentuk
+   Naoki v2 persis, ratakan rendering-nya jadi 2D flat pastel.
+2. `build.py` + `model.py` + `retarget.py` + `asset.py` (arsip): generator model
+   showcase hasil rombak yang ditolak user (wajah kotak, rambut gumpalan).
+   Ditetapkan 16 Des 2026 — jangan dipakai sebagai acuan bentuk baru.
+
+## Jalankan flatten_v2.py
+
+Dari akar repositori, hanya Python 3 + numpy (tanpa Blender):
 
 ```sh
-blender -b --factory-startup --python-exit-code 1 -P blender/tools/naoki_showcase/build.py
-cd rig-gambar
-node --test test/showcase.test.mjs
+python3 blender/tools/naoki_showcase/flatten_v2.py
+cd rig-gambar && node --test test/showcase.test.mjs
+cd blender && python3 -B -m unittest discover -s test -p "test_naoki_flat.py"
 ```
 
-Generator membaca hierarki 31 tulang dan Dance dari `naoki_2d.glb`, serta 76 klip dari `shared/animations/halo_clips_all.glb`. Ia menulis `shared/characters/naoki/naoki_showcase.glb` beserta `naoki_showcase_meta.json`. Master Blender, Dance sumber, dan aset kucing tetap utuh. Skala kanon 0,68 disimpan di metadata. Kamera solo menormalkan framing seperti pada Halo.
+Output:
 
-## Bentuk dan gerak
+- `shared/characters/naoki/naoki_2d_flat.glb` — salinan byte `naoki_2d.glb`
+  dengan 4 tekstur bake kuantisasi flat (Mata/Jaket/Kepala/Tangan → 4-7 warna
+  pastel solid), 20 morph mulut baru, 76 klip retarget terkonversi ke bind v2,
+  dan kanal weights mulut Dance tetap utuh.
+- `shared/characters/naoki/naoki_2d_flat_meta.json` — tinta cokelat tua
+  `[0.39, 0.20, 0.14]` seperti kucing Halo, outline 1.5px, steppedFps 0,
+  `defaultClip` Dance, `mouthShapes` 20, `handShapes` kosong (jujur: v2 tidak
+  punya morph jari).
 
-Acuan ada di `references/naoki/naoki-bluey-sheet.webp`. Model memakai permukaan 3D berkulit dengan material unlit. Potongan poni menyatu dalam satu warna. Hidung kecil, lengkung telinga, blush, mulut dan bidang mata mengikuti kepala. Posisi sendi memakai satuan sheet, Y ke atas dan Z ke kamera, lalu dibagi 400 saat ekspor. Pose bind memakai sumbu lokal sejajar dunia. Posisi global sendi sumber menentukan arah tulang, sedangkan panjang ruas dan posisi bahu berasal dari proporsi anak. Kunci rotasi lokal juga mencakup leher.
+Bentuk v2 dijamin tidak berubah: mesh Draco, sendi, inverse bind, dan dua
+morph mulut asli dibandingkan byte-per-byte dengan `naoki_2d.glb` oleh
+generator maupun `blender/test/test_naoki_flat.py`.
 
-| Nomor katalog | Adaptasi untuk Naoki |
-| --- | --- |
-| 1–8 · Studi | Arah tunjuk, dua telapak yang saling mengusap, ayunan dan gestur presentasi memakai jangkauan lengan pendek. |
-| 9–14 · Fisik | Lutut menekuk saat ambil dan mendarat. Tangan menjaga benda atau pasangan imajiner di bawah dagu. Empat kaki beralih ke merangkak, duduk bertumpu lutut, lalu rebah. |
-| 15–18 · Kucing | Bangun dari tengkurap, menguap sambil meregangkan tangan, mengusap pipi tanpa menjilat, lalu menerjang pendek dari lutut. Perubahan berat badan, kepala dan tangan menggantikan aksen telinga dan ekor. |
-| 19–36 · Lokomosi | Pertahankan tempo dan arah sumber. Ayunan lengan melawan langkah. Beri ruang pada pose bintang dan tangan tinggi. Saat merangkak, lutut tertekuk, punggung kaki mengarah ke belakang dan telapak menghadap lantai. |
-| 37–49 · Benda | Atur ulang pusat lintasan dan ketinggian tumpuan bola. Kurangi tekukan pinggang ketika mengintip atau menyandarkan pipi. Tangan menggenggam saat membawa. |
-| 50–63 · Interaksi | Pertahankan giliran, level pandang dan waktu pelukan. Batasi tinggi tangan saat menggendong. Gerakan mengangkat diterjemahkan menjadi peragaan anak dengan pasangan imajiner. |
-| 64–71 · Akting | Tatapan mengikuti arah, tangan mendekati pipi saat memohon dan bergantian saat mengajak. Panggul tetap rendah saat menjawab sambil duduk. |
+## Cara kerja flattening
 
-Seperti viewer solo Halo, klip bertanda properti dan partner memperagakan kontak secara pantomim. Bola, kursi, tangga dan partner tidak dimuat. Lompatan dan tumpuan tinggi dapat berada di atas bayangan lantai.
+- Tekstur bake Cycles adalah sumber "rasa 3D" pada v2 (gradasi lembut,
+  specular, AO). K-means keras dengan bibit warna dominan memetakan tiap
+  piksel ke salah satu K warna solid — palet v2 (aprikot, biru langit, trim
+  oranye, murid gelap) dipertahankan, hanya gradasinya yang hilang.
+- 20 morph mulut (`Jaw Open`, `Mouth A/I/U/E/O`, `Mouth MBP/FV/SZ/L/TD`,
+  `Smile/Grin/Laugh/Frown/Quiver/Snarl/Smirk.L/Smirk.R`, `Jaw Mid`) disintesis
+  sebagai kombinasi affine per-vertex dari delta `Tertawa` (buka-tawa) dan
+  `Tatapan tajam` (smirk) yang sudah ada di mesh `Mulut • senyum dan tawa`.
+- 76 klip dari `naoki_showcase.glb` (retarget 71 aksi katalog + 5 ekstrem dari
+  `shared/animations/halo_clips_all.glb`) dikonversi: rotasi lokal model lama
+  dirantai ke rotasi dunia (bind model lama identitas), lalu diubah ke lokal
+  v2 dengan `L = parent⁻¹ · W_dunia · bind_v2`. Root/Hips dipetakan afin
+  ke panggung v2 lewat kuadrat terkecil pasangan Dance (skala per-sumbu,
+  offset Y; rms ≤ 0.008).
+- Kanal `weights` aksi `Mulut • senyum dan tawaAction` dilekatkan ke animasi
+  `AN_Naoki_Expressive_192f` sehingga tombol Dance tetap menampilkan tawa bake.
 
-## Wajah dan playback
+## Review visual (gerbang koordinator)
 
-Nama aksi mengikuti manifest untuk menjaga pilihan ketika berganti karakter. Viewer memilih satu klip lokal Naoki. Tombol Dance memutar retarget 192 frame pada model flat. Viewer menggabungkan pose badan dengan `evaluateExtremeWebState` dan `naokiPerformance` saat runtime. Lima ekspresi memakai fase sebelum, puncak dan pulih. Pemutar GLB umum hanya memutar kerangka tanpa kontrol wajah interaktif tersebut.
+```sh
+cd rig-gambar && node tools/naoki_flat_sheet.mjs
+```
 
-Ada **20 morph mulut**, termasuk **10 viseme bahasa Indonesia** yang dipakai pembaca teks, dua bukaan rahang dan delapan bentuk emosi. Kontur, rongga, gigi dan lidah berbagi nama target. Jari memakai empat morph tangan, tanpa tulang jari tambahan. Uji dengan tab Gerakan, Bicara & Rig dan Ekstrem, lalu putar kamera untuk memeriksa profil dan tumpuan.
+Membuka `naoki-flat-review.html?sheet=1` di Chrome headless (CDP WebSocket
+minimal, tanpa dependensi npm), menunggu halaman membangun contact sheet
+`SEBELUM (v2 live) vs SESUDAH (v2 flat)` berdampingan — depan full, close-up
+wajah, profil, tertawa (EX), menangis (EX) — lalu menyimpan
+`.agent-handoff/naoki-rombak/contact_sheet_v1.png`. Review interaktif:
+`/naoki-flat-review.html` (ganti meta, 76 klip, 5 ekstrem, ketik dialog untuk
+uji viseme ID). Katalog live TIDAK berubah sampai koordinator menyetujui;
+aktivasi hanya mengganti `metaUrl`/`danceMetaUrl` entri naoki di
+`rig-gambar/engine/showcase_catalog.js` ke `naoki_2d_flat_meta.json`.
+
+## Catatan arsip jalur lama (ditolak user)
+
+`build.py` membangun model manusia unlit baru (kepala kotak, rambut jambul
+tersapu) dari `references/naoki/naoki-bluey-sheet.webp`, menyalin hierarki 31
+tulang dari `naoki_2d.glb`, dan mem-retarget 76 klip. Model ini ditolak
+14:36 WIB; commit 2b5d7c9 mengembalikan katalog ke Naoki v2. Klipnya tetap
+dipakai sebagai sumber oleh `flatten_v2.py` — hanya sebagai data gerak, bukan
+bentuk.

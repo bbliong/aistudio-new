@@ -1,4 +1,3 @@
-import { naokiPerformance } from "../engine/naoki_face.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -137,12 +136,11 @@ test("Indonesian text-to-viseme and 5 extreme emotions 3-phase evaluators behave
   }
 });
 
-function readNaokiShowcase() {
-  const character = SHOWCASE_CHARACTERS.find(c => c.id === "naoki");
-  const meta = JSON.parse(fs.readFileSync(resolveMount(character.metaUrl)));
-  const file = fs.readFileSync(resolveMount(meta.glb));
+function readGltfRaw(fileRel) {
+  const file = fs.readFileSync(resolveMount(fileRel));
   const end = 20 + file.readUInt32LE(12);
   const gltf = JSON.parse(file.subarray(20, end));
+  const bin = file.subarray(end + 8);
   function floats(index) {
     const accessor = gltf.accessors[index];
     const view = gltf.bufferViews[accessor.bufferView];
@@ -150,86 +148,157 @@ function readNaokiShowcase() {
     return new Float32Array(file.buffer,
       file.byteOffset + end + 8 + (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0), view.byteLength / 4);
   }
-  return { character, meta, gltf, floats };
+  function viewBytes(viewIndex) {
+    const view = gltf.bufferViews[viewIndex];
+    return Buffer.from(file.subarray(end + 8 + (view.byteOffset ?? 0),
+      end + 8 + (view.byteOffset ?? 0) + view.byteLength));
+  }
+  function accessorBytes(index) {
+    const accessor = gltf.accessors[index];
+    return viewBytes(accessor.bufferView);
+  }
+  return { gltf, bin, floats, viewBytes, accessorBytes };
 }
 
-test("Naoki binds every catalog action and Dance to the human hierarchy with independent motion", () => {
-  const { character, meta, gltf, floats } = readNaokiShowcase();
-  assert.equal(meta.rigType, "naoki_human");
-  assert.equal(character.rigType, meta.rigType);
-  assert.equal(meta.scale, character.scale);
-  assert.ok(character.capabilities.actions71 && character.capabilities.extreme5);
-  const joints = gltf.skins[0].joints;
-  assert.equal(joints.length, 31);
-  assert.ok(joints.some(i => gltf.nodes[i].name === "Neck"));
-  assert.ok(joints.every(i => !/Tail|Ear/.test(gltf.nodes[i].name)));
+const FLAT_META_URL = "/shared/characters/naoki/naoki_2d_flat_meta.json";
+const LIVE_META_URL = "/shared/characters/naoki/naoki_2d_meta.json";
+
+test("Naoki flat keeps the exact v2 shape and adds every catalog action plus Dance", () => {
+  const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
+  assert.equal(meta.rigType, "halo_cat");
+  assert.equal(meta.defaultClip, "AN_Naoki_Expressive_192f");
+  const flat = readGltfRaw(meta.glb);
+  const live = readGltfRaw(JSON.parse(fs.readFileSync(resolveMount(LIVE_META_URL), "utf8")).glb);
+
+  // Bentuk v2 harus tetap persis: nama mesh, sendi, inverse bind, dan byte geometri asli.
+  assert.deepEqual(flat.gltf.meshes.map((m) => m.name), live.gltf.meshes.map((m) => m.name));
+  assert.equal(flat.gltf.skins[0].joints.length, 31);
+  assert.deepEqual(flat.gltf.skins[0].joints, live.gltf.skins[0].joints);
+  assert.ok(flat.gltf.nodes.some((n) => n.name === "Neck"));
+  assert.ok(flat.gltf.skins[0].joints.every((i) => !/Tail|Ear/.test(flat.gltf.nodes[i].name)));
+  const liveIbm = live.gltf.skins[0].inverseBindMatrices;
+  assert.ok(flat.accessorBytes(liveIbm).equals(live.accessorBytes(liveIbm)), "inverse bind matrices berubah");
+  for (const [fm, lm] of flat.gltf.meshes.map((m, i) => [m, live.gltf.meshes[i]])) {
+    assert.equal(fm.primitives.length, lm.primitives.length, fm.name);
+    for (const [fp, lp] of fm.primitives.map((p, i) => [p, lm.primitives[i]])) {
+      // Geometri v2 tersimpan dalam blob Draco — harus byte identik.
+      const fdraco = fp.extensions?.KHR_draco_mesh_compression;
+      const ldraco = lp.extensions?.KHR_draco_mesh_compression;
+      assert.ok(fdraco && ldraco, `${fm.name} tanpa draco view`);
+      assert.equal(fdraco.bufferView, ldraco.bufferView, `${fm.name} draco view berubah`);
+      assert.ok(flat.viewBytes(fdraco.bufferView).equals(live.viewBytes(ldraco.bufferView)),
+        `${fm.name} geometri berubah`);
+    }
+    // Morph mulut asli v2 (Tertawa/Tatapan) tetap tidak tersentuh.
+    if (fm.name.startsWith("Mulut")) {
+      for (const [fp, lp] of fm.primitives.map((p, i) => [p, lm.primitives[i]])) {
+        for (const t of [0, 1]) {
+          assert.ok(flat.accessorBytes(fp.targets[t].POSITION).equals(live.accessorBytes(lp.targets[t].POSITION)),
+            `${fm.name} target asli berubah`);
+        }
+      }
+    }
+  }
+
+  // 71 aksi katalog + 5 ekstrem dari manifest, plus Dance v2 asli.
   const manifest = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/halo_clips_manifest.json")));
-  const expected = [...manifest.catalog, ...manifest.extreme, { action: meta.defaultClip, length: 192 }];
+  const expected = [...manifest.catalog, ...manifest.extreme].map((c) => c.action);
+  const animNames = flat.gltf.animations.map((a) => a.name);
+  assert.equal(animNames.length, 78);
+  assert.ok(animNames.includes(meta.defaultClip));
+  const joints = flat.gltf.skins[0].joints;
   const signatures = new Set();
-  assert.equal(gltf.animations.length, 77);
-  for (const { action, length } of expected) {
-    const clip = gltf.animations.find(a => a.name === action);
+  for (const action of expected) {
+    const clip = flat.gltf.animations.find((a) => a.name === action);
     assert.ok(clip, action);
     const animated = new Set();
     const signature = [];
     for (const { target, sampler } of clip.channels) {
-      const bone = gltf.nodes[target.node].name;
-      assert.ok(joints.includes(target.node));
-      assert.ok(target.path === "rotation" || (target.path === "translation" && ["Root","Hips"].includes(bone)));
-      const { input, output } = clip.samplers[sampler];
-      const times = floats(input);
-      assert.ok(Math.abs(times.at(-1) * 24 - length) < 1.01, action);
-      assert.ok(times.every((t, i) => !i || t > times[i-1]));
-      const track = floats(output);
+      const bone = flat.gltf.nodes[target.node].name;
+      assert.ok(joints.includes(target.node), action);
+      assert.ok(target.path === "rotation" || (target.path === "translation" && ["Root", "Hips"].includes(bone)), `${action} ${bone}`);
+      const times = flat.floats(clip.samplers[sampler].input);
+      assert.ok(Math.abs(times.at(-1) * 24 - manifest.catalog.concat(manifest.extreme).find((c) => c.action === action).length) < 1.01, action);
+      assert.ok(times.every((t, i) => !i || t > times[i - 1]), action);
+      const track = flat.floats(clip.samplers[sampler].output);
       const width = target.path === "rotation" ? 4 : 3;
-      assert.equal(track.length, width * times.length);
-      assert.ok(track.every(Number.isFinite));
-      if (track.some((v, i) => Math.abs(v - track[i % width]) > .0001)) animated.add(bone);
+      assert.equal(track.length, width * times.length, action);
+      assert.ok(track.every(Number.isFinite), action);
+      if (track.some((v, i) => Math.abs(v - track[i % width]) > 0.0001)) animated.add(bone);
       if (["Head", "Hips", "Forearm.L", "Shin.R"].includes(bone)) signature.push(track.join(","));
     }
     assert.ok(animated.size > 1, action);
     signatures.add(signature.join("|"));
   }
-  assert.equal(signatures.size, expected.length);
+  assert.equal(signatures.size, expected.length, "klip tidak boleh salinan identik");
 });
 
-test("Naoki has unlit colors, four fingers on each side and 20 distinct deformed lip contours", () => {
-  const { character, meta, gltf, floats } = readNaokiShowcase();
-  assert.ok(character.capabilities.visemes && character.capabilities.fingers && character.capabilities.eyelids);
-  assert.ok(gltf.materials.every(m => m.extensions?.KHR_materials_unlit));
-  for (const side of ["L","R"]) {
-    const fingers = gltf.meshes.filter(m => m.name.startsWith("Tangan jari") && m.name.endsWith(side));
-    assert.equal(fingers.length, 4);
-    for (const m of fingers) assert.deepEqual(m.extras.targetNames, meta.handShapes);
-  }
-  const mouth = gltf.meshes.find(m => m.name === "MulutGaris");
-  assert.deepEqual(mouth.extras.targetNames, meta.mouthShapes);
-  const targets = mouth.primitives[0].targets.map(t => floats(t.POSITION));
-  assert.equal(new Set(targets.map(x => x.join(","))).size, 20);
+test("Naoki flat renders with quantized pastel textures, dark Halo ink and 20 mouth morphs", () => {
+  const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
+  const { gltf } = readGltfRaw(meta.glb);
+  assert.deepEqual(meta.outlineColor, [0.39, 0.2, 0.14], "tinta cokelat tua seperti kucing Halo");
+  assert.equal(meta.npr.steppedFps, 0, "default 12fps mati");
+  assert.equal(meta.npr.outlinePx, 1.5);
+  assert.deepEqual(meta.handShapes, [], "v2 tidak punya morph jari — jujur");
+
+  const mouth = gltf.meshes.find((m) => m.name.startsWith("Mulut"));
+  const names = mouth.extras.targetNames;
   for (const key of textToVisemes("aiueombpfvszltd")) assert.ok(meta.mouthShapes.includes(key), key);
-  for (const values of targets) assert.ok(values.some(x => Math.abs(x) > .001));
-});
-
-test("Naoki expressions drive visible face shapes through all three phases and release on clip change", () => {
-  const { gltf } = readNaokiShowcase();
-  const names = new Set(gltf.meshes.flatMap(m => m.extras?.targetNames ?? []));
-  for (const [mood, key] of Object.entries({ laugh:"SmileLid", cry:"Tears", angry:"Angry", fear:"Worry", shy:"Flush" })) {
-    const poses = [.15, .48, .87].map(u => {
-      const st = evaluateExtremeWebState(mood, u);
-      const pose = naokiPerformance(st.clipName, u, u*2.25,
-        { ...st.face, mood, intensity: st.peak + .4*st.setup + .22*st.recover }, st.mouth, st.hand);
-      assert.ok(Object.keys(pose.lips).every(k => names.has(k)));
-      assert.ok(Object.values(pose.lips).reduce((a,b) => a+b, 0) <= 1.00001);
-      return pose;
+  assert.deepEqual(names.slice(2), meta.mouthShapes);
+  for (const prim of mouth.primitives) {
+    assert.equal(prim.targets.length, names.length, "semua primitif mulut punya morph lengkap");
+  }
+  const flat = readGltfRaw(meta.glb);
+  const deltaMax = new Map();
+  for (const prim of mouth.primitives) {
+    prim.targets.slice(2).forEach((t, k) => {
+      const values = flat.floats(t.POSITION);
+      assert.ok(values.every(Number.isFinite));
+      const peak = Math.max(...values.map((x) => Math.abs(x)));
+      const name = meta.mouthShapes[k];
+      deltaMax.set(name, Math.max(deltaMax.get(name) ?? 0, peak));
     });
-    assert.ok(names.has(key));
-    for (const eye of ["L","R"]) {
-      assert.ok(poses[1].eyes[eye][key] > .9);
-      for (const i of [0,2]) assert.ok(poses[i].eyes[eye][key] < .5);
+  }
+  for (const [name, peak] of deltaMax) {
+    assert.ok(peak > 0.0008, `morph ${name} tidak boleh nol di semua primitif`);
+  }
+  // Smirk.L/Smirk.R berbagi bentuk smirk asimetris; sisanya harus unik per primitif.
+  const deltaSets = new Set();
+  for (const prim of mouth.primitives) {
+    for (const t of prim.targets.slice(2)) {
+      deltaSets.add(Array.from(flat.floats(t.POSITION)).join(","));
     }
   }
-  const idle = naokiPerformance("AN_Popo_49_present", .5, .4);
-  assert.equal(idle.eyes.L.Tears, 0);
-  assert.deepEqual(idle.lips, {});
-  assert.ok(idle.hands.Buka > .5);
+  assert.ok(deltaSets.size >= 19 * 3, `terlalu banyak morph kembar: ${deltaSets.size}`);
+
+  // 4 tekstur bake diganti varian kuantisasi datar.
+  assert.ok(gltf.images.some((i) => i.name === "Naoki_Mata_Baked_Flat"));
+  assert.ok(gltf.images.some((i) => i.name === "Naoki_Jaket_Baked_Flat"));
+  assert.ok(gltf.images.some((i) => i.name === "Naoki_Kepala_Baked_Flat"));
+  assert.ok(gltf.images.some((i) => i.name === "Naoki_Tangan_Baked_Flat"));
+  for (const mat of gltf.materials) {
+    if (mat.emissiveTexture) {
+      const img = gltf.images[gltf.textures[mat.emissiveTexture.index].source];
+      assert.ok(img.name.endsWith("_Flat"), `${mat.name} masih memakai bake bergradasi`);
+    }
+  }
+});
+
+test("Naoki flat drives the 5 extremes and Indonesian visemes through its own mouth rig", () => {
+  const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
+  const { gltf } = readGltfRaw(meta.glb);
+  const names = new Set(gltf.meshes.flatMap((m) => m.extras?.targetNames ?? []));
+
+  for (const mood of ["laugh", "cry", "angry", "fear", "shy"]) {
+    const peak = evaluateExtremeWebState(mood, 0.48);
+    assert.ok(peak.peak > 0.9);
+    for (const key of Object.keys(peak.mouth)) assert.ok(names.has(key), `${mood}: ${key}`);
+    assert.ok(gltf.animations.some((a) => a.name === `EX_${mood}`));
+  }
+  for (const key of Object.keys(sampleIndonesianSpeech("Halo semuanya! Ayo main bola hari ini", 0.4).weights)) {
+    assert.ok(meta.mouthShapes.includes(key) || key === "Smile", key);
+  }
+  // Klip bicara + presentasi untuk mode Bicara & Rig ada di GLB Naoki sendiri.
+  assert.ok(gltf.animations.some((a) => a.name === "AN_Popo_43_explain"));
+  assert.ok(gltf.animations.some((a) => a.name === "AN_Popo_49_present"));
 });

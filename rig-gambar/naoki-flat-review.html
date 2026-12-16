@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naoki v2 Flat — Review Visual</title>
+  <style>
+    :root {
+      --bg: #0c1018;
+      --panel: #131926;
+      --border: #26324a;
+      --text: #e6edf8;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+    header {
+      padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    header b { font-size: 14px; }
+    header .pill {
+      font-size: 11px; font-weight: 600; background: #1e293b; color: #7dd3fc;
+      padding: 3px 8px; border-radius: 999px;
+    }
+    header .note { color: var(--muted); font-size: 11.5px; }
+    main { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    canvas#stage { width: 1280px; height: 720px; background: #000; border: 1px solid var(--border); }
+    #sheetWrap { display: none; }
+    #sheetWrap img { max-width: 100%; border: 1px solid var(--border); }
+    /* Mode screenshot (?sheet=1): grid canvas 1:1 tanpa chrome UI.
+       Stage tetap diposisikan (bukan display:none) agar raster WebGL jalan. */
+    body.sheet-mode header, body.sheet-mode .controls { display: none; }
+    body.sheet-mode { overflow: hidden; }
+    body.sheet-mode main { padding: 0; }
+    body.sheet-mode canvas#stage { width: 640px; height: 360px; }
+    body.sheet-mode #sheetWrap { display: block; }
+    body.sheet-mode #sheetWrap img { max-width: none; width: auto; border: none; display: block; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .controls label { color: var(--muted); font-size: 11.5px; }
+    select, button {
+      background: #1b2436; color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 6px 10px; font-size: 12.5px; cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .ex-btn.active { border-color: var(--accent-2); color: var(--accent-2); }
+    #status { color: var(--muted); font-size: 12px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/three.module.js",
+      "three/examples/jsm/": "/vendor/three/examples/jsm/",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <b>🐾 Naoki v2 Flat 2D — Review Visual (bukan katalog live)</b>
+    <span class="pill">Bentuk v2 persis · palet user 16:10 (hoodie #64B5F6 · kuning #FFD54F · kulit #FCE4D6 · rambut #2D2322)</span>
+    <span class="note">Patokan: references/naoki/naoki-turnaround-user.png. Katalog live tetap Naoki lama sampai disetujui.</span>
+  </header>
+  <main>
+    <div class="controls" id="controls">
+      <label>Meta</label>
+      <select id="selMeta">
+        <option value="/shared/characters/naoki/naoki_2d_flat_meta.json">SESUDAH — v2 Flat 2D</option>
+        <option value="/shared/characters/naoki/naoki_2d_meta.json">SEBELUM — v2 live sekarang</option>
+      </select>
+      <label>Klip</label>
+      <select id="selClip"></select>
+      <button id="btnPlay">⏸ Pause</button>
+      <label>Yaw</label>
+      <input type="range" id="rngYaw" min="-180" max="180" value="0" step="5" style="width: 140px" />
+      <label>Outline</label>
+      <input type="range" id="rngOutline" min="0" max="4" value="1.5" step="0.25" style="width: 100px" />
+      <span id="status">memuat…</span>
+    </div>
+    <canvas id="stage" width="1280" height="720"></canvas>
+    <div class="controls">
+      <label>Ekstrem:</label>
+      <button class="ex-btn" data-ex="laugh">😂 Tertawa</button>
+      <button class="ex-btn" data-ex="cry">😭 Menangis</button>
+      <button class="ex-btn" data-ex="angry">😠 Marah</button>
+      <button class="ex-btn" data-ex="fear">😱 Takut</button>
+      <button class="ex-btn" data-ex="shy">😳 Malu</button>
+      <button id="btnStopEx">✖ Stop Ekstrem</button>
+      <button id="btnSheet">📸 Bangun Contact Sheet</button>
+    </div>
+    <div id="sheetWrap"><img id="sheetImg" alt="contact sheet" /></div>
+  </main>
+
+  <script type="module">
+    import { createThree2DStage } from "./engine/three_2d_stage.js?v=flat1";
+    import { evaluateExtremeWebState, sampleIndonesianSpeech } from "./engine/showcase_catalog.js?v=flat1";
+
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const postMode = params.get("post") === "1";
+    const reportStatus = (msg) => {
+      $("status").textContent = msg;
+      if (postMode) fetch("/__status", { method: "POST", body: msg }).catch(() => {});
+    };
+    window.addEventListener("error", (e) => {
+      if (postMode) fetch("/__error", { method: "POST", body: `${e.message} (${e.filename}:${e.lineno})` }).catch(() => {});
+    });
+    window.addEventListener("unhandledrejection", (e) => {
+      if (postMode) fetch("/__error", { method: "POST", body: String(e.reason) }).catch(() => {});
+    });
+    const isSheet = params.get("sheet") === "1";
+    if (isSheet) {
+      document.body.classList.add("sheet-mode");
+      $("stage").width = 640;
+      $("stage").height = 360;
+    }
+    const stage = createThree2DStage($("stage"), { batchFrames: true });
+    const FLAT = "/shared/characters/naoki/naoki_2d_flat_meta.json";
+    const LIVE = "/shared/characters/naoki/naoki_2d_meta.json";
+    let meta = null;
+    let exState = null;
+    let visemeTimer = null;
+
+    async function load(metaUrl, { clip = "default", yaw = 0, outline = 1.5 } = {}) {
+      meta = await stage.loadCharacter(metaUrl);
+      await stage.setBackground("bluey_sky");
+      stage.setOutlineWidth(outline);
+      stage.setNprConfig({ cameraLensMm: 150, steppedFps: 0 });
+      stage.setOrbitYaw(yaw);
+      stage.setCameraPreset("full");
+      const ok = stage.playClip(clip);
+      stage.setPlaying(false);
+      $("status").textContent = `${meta.title} · klip ${ok ? clip : "default"} · ${stage.getCapabilities().mouthMorphs.length} morph mulut`;
+      return ok;
+    }
+
+    function stopExtreme() {
+      exState = null;
+      document.querySelectorAll(".ex-btn").forEach((b) => b.classList.remove("active"));
+      stage.setManualFace(null);
+      stage.setDirectMouth(null);
+      stage.setHandPose(null);
+    }
+
+    function applyExtreme(mood, u01) {
+      const st = evaluateExtremeWebState(mood, u01);
+      stage.setManualFace({ ...st.face, mood, intensity: st.peak + .4 * st.setup + .22 * st.recover });
+      stage.setDirectMouth(st.mouth);
+      stage.setHandPose(st.hand);
+      $("status").textContent = `🎭 ${mood} · ${st.phaseLabel} (F${st.frame}/54)`;
+    }
+
+    document.querySelectorAll(".ex-btn").forEach((btn) => {
+      btn.onclick = () => {
+        stopExtreme();
+        const mood = btn.dataset.ex;
+        stage.playClip(`EX_${mood}`);
+        exState = { mood, u01: 0.48, lastTs: performance.now() };
+        btn.classList.add("active");
+        applyExtreme(mood, exState.u01);
+      };
+    });
+    $("btnStopEx").onclick = stopExtreme;
+
+    $("selMeta").onchange = () => load($("selMeta").value, { clip: $("selClip").value || "default" });
+    $("selClip").onchange = () => { stopExtreme(); load($("selMeta").value, { clip: $("selClip").value }); };
+    $("rngYaw").oninput = () => stage.setOrbitYaw(Number($("rngYaw").value));
+    $("rngOutline").oninput = () => stage.setOutlineWidth(Number($("rngOutline").value));
+    $("btnPlay").onclick = () => {
+      const playing = !stage.getState().playing;
+      stage.setPlaying(playing);
+      $("btnPlay").textContent = playing ? "⏸ Pause" : "▶ Play";
+    };
+
+    // Speech demo: Indonesian text -> flat mouth visemes (hanya untuk meta flat).
+    const speechInput = document.createElement("input");
+    speechInput.placeholder = "Tulis dialog Naoki lalu Enter (viseme ID)…";
+    speechInput.style.cssText = "flex:1;min-width:260px;background:#1b2436;color:var(--text);border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-size:12.5px";
+    $("controls").appendChild(speechInput);
+    speechInput.onkeydown = async (e) => {
+      if (e.key !== "Enter" || !speechInput.value.trim()) return;
+      stopExtreme();
+      stage.playClip("AN_Popo_43_explain");
+      stage.setPlaying(false);
+      const text = speechInput.value.trim();
+      const t0 = performance.now();
+      clearInterval(visemeTimer);
+      visemeTimer = setInterval(() => {
+        const sp = sampleIndonesianSpeech(text, (performance.now() - t0) / 1000);
+        const openSum = Object.values(sp.weights).reduce((a, b) => a + b, 0);
+        stage.setManualFace({
+          eyeLookX: 0, eyeLookY: 0, eyesClosed: false,
+          blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9,
+          squntL: 0.1, squntR: 0.1, mouthA: Math.min(1, openSum),
+        });
+        stage.setDirectMouth({ ...sp.weights, Smile: Math.max(0, 1 - openSum) * 0.4 });
+        if (!sp.active) clearInterval(visemeTimer);
+      }, 60);
+    };
+
+    (function tick(ts) {
+      requestAnimationFrame(tick);
+      if (exState) {
+        const dt = Math.min(0.08, ((ts || performance.now()) - exState.lastTs) / 1000);
+        exState.lastTs = ts || performance.now();
+        exState.u01 = (exState.u01 + dt / 2.25) % 1.0;
+        applyExtreme(exState.mood, exState.u01);
+      }
+    })(performance.now());
+
+    // ---- Contact sheet ------------------------------------------------------
+    const VIEWS = [
+      { label: "Tampak Depan", cam: "full", yaw: 0, time: 0.5 },
+      { label: "Close-up Wajah", cam: "closeup", yaw: 0, time: 0.5 },
+      { label: "Tampak Samping", cam: "full", yaw: -90, time: 0.5 },
+      { label: "Tampak Belakang", cam: "full", yaw: 180, time: 0.5 },
+      { label: "Tertawa (EX)", cam: "medium", yaw: 0, extreme: "laugh" },
+      { label: "Menangis (EX)", cam: "medium", yaw: 0, extreme: "cry" },
+    ];
+
+    // Baca 9 piksel sampel dari buffer WebGL — deteksi frame benar-benar
+    // ter-render (SwiftShader headless bisa saja belum mempresentasi-kan apa pun
+    // saat toDataURL dipanggil, menghasilkan sel hitam).
+    function stageHasContent() {
+      const gl = $("stage").getContext("webgl2") || $("stage").getContext("webgl");
+      if (!gl) return { ok: false, why: "no-gl" };
+      const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+      if (!w || !h) return { ok: false, why: "zero-size" };
+      const px = new Uint8Array(4);
+      const pts = [
+        [8, 8], [w >> 1, 8], [w - 8, 8],
+        [8, h >> 1], [w >> 1, h >> 1], [w - 8, h >> 1],
+        [8, h - 8], [w >> 1, h - 8], [w - 8, h - 8],
+      ];
+      let sum = 0;
+      for (const [x, y] of pts) {
+        gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        sum += px[0] + px[1] + px[2];
+      }
+      return { ok: sum > 60, why: `sum=${sum} ${w}x${h}` };
+    }
+
+    async function waitForStageFrame(maxFrames = 160) {
+      for (let i = 0; i < maxFrames; i++) {
+        await new Promise((r) => requestAnimationFrame(r));
+        const probe = stageHasContent();
+        if (probe.ok) return probe;
+        if (i % 24 === 23) $("status").textContent = `menunggu frame WebGL ter-render (${probe.why}) …`;
+      }
+      return stageHasContent();
+    }
+
+    async function captureColumn(metaUrl, label) {
+      const shots = [];
+      reportStatus(`[${label}] memuat karakter ${metaUrl} …`);
+      await load(metaUrl);
+      for (const view of VIEWS) {
+        reportStatus(`[${label}] render ${view.label} …`);
+        stage.setCameraPreset(view.cam);
+        stage.setOrbitYaw(view.yaw ?? 0);
+        stage.setPlaying(false);
+        const hasClip = view.extreme ? stage.playClip(`EX_${view.extreme}`) : false;
+        if (view.extreme && hasClip) {
+          const st = evaluateExtremeWebState(view.extreme, 0.48);
+          stage.setTime(Math.min(0.48 * (53 / 24), stage.getState().duration - 0.0001));
+          // Menangis: mata terpejam kuat + mulut terbuka merengek (v2 tanpa air mata).
+          const cryBoost = view.extreme === "cry";
+          stage.setManualFace({ ...st.face, ...(cryBoost ? { eyesClosed: true } : {}), mood: view.extreme, intensity: st.peak });
+          stage.setDirectMouth(cryBoost ? { ...st.mouth, "Jaw Open": 0.55, Frown: 1.0, Quiver: 0.9 } : st.mouth);
+          stage.setHandPose(st.hand);
+        } else {
+          stage.setManualFace(null);
+          stage.setDirectMouth(null);
+          stage.playClip("default");
+          // Model live hanya punya tawa bake di Dance; menangis belum tersedia.
+          stage.setTime(view.extreme === "cry" ? 0.5 : view.extreme ? 6.95 : view.time);
+        }
+        if (isSheet) {
+          // batchFrames=true menggabungkan semua setter ke 1 drawFrame() pada RAF berikutnya.
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const probe = stageHasContent();
+          if (!probe.ok) {
+            const probe2 = await waitForStageFrame(20);
+            if (!probe2.ok) throw new Error(`frame tidak ter-render untuk ${view.label} (${probe2.why})`);
+          }
+          shots.push({ view, data: $("stage").toDataURL("image/png") });
+        } else {
+          const probe = await waitForStageFrame();
+          if (!probe.ok) throw new Error(`frame tidak ter-render untuk ${view.label} (${probe.why})`);
+          shots.push({ view, probe, data: $("stage").toDataURL("image/png") });
+        }
+      }
+      return shots;
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error(`gagal memuat ${src}`));
+        img.src = src;
+      });
+    }
+
+    async function buildSheet() {
+      reportStatus("memuat patokan user (turnaround) …");
+      const refImg = await loadImage("/references/naoki/naoki-turnaround-user.png");
+      reportStatus("menangkap kolom SEBELUM …");
+      const before = await captureColumn(LIVE, "SEBELUM");
+      reportStatus("menangkap kolom SESUDAH …");
+      const after = await captureColumn(FLAT, "SESUDAH");
+      reportStatus("menyusun contact sheet …");
+      const url = await composeSheetAsync([before, after], refImg);
+      $("sheetImg").src = url;
+      $("sheetWrap").style.display = "block";
+      $("stage").style.display = "none";
+      if (postMode) {
+        await fetch("/__sheet", { method: "POST", body: url });
+      }
+      document.title = "SHEET-READY";
+      window.__sheetReady = true;
+      reportStatus("contact sheet siap — simpan PNG lewat screenshot browser.");
+    }
+
+    // versi async composeSheet agar decode gambar sinkron
+    async function composeSheetAsync(columns, refImg) {
+      const CW = 640, CH = 360, LABEL = 34, HEAD = 46;
+      const W = CW * 2 + 60;
+      const refH = Math.round((W - 60) * (refImg.naturalHeight / refImg.naturalWidth));
+      const rows = VIEWS.length;
+      const H = HEAD + LABEL + refH + 24 + rows * (CH + 12) + 30;
+      const c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#0c1018"; ctx.fillRect(0, 0, W, H);
+      ctx.font = "bold 20px system-ui"; ctx.fillStyle = "#e6edf8";
+      ctx.fillText("Naoki v2 — PATOKAN USER 16:10 vs SEBELUM vs SESUDAH (bentuk v2 persis, hanya rendering)", 20, 30);
+      // Banner patokan user (references/naoki/naoki-turnaround-user.png)
+      ctx.font = "bold 15px system-ui"; ctx.fillStyle = "#f59e0b";
+      ctx.fillText("PATOKAN USER — turnaround resmi hoodie biru #64B5F6 / trim kuning #FFD54F / popok putih / rambut #2D2322 / kulit #FCE4D6", 30, HEAD + 16);
+      ctx.drawImage(refImg, 30, HEAD + LABEL, W - 60, refH);
+      ctx.strokeStyle = "#26324a"; ctx.strokeRect(30, HEAD + LABEL, W - 60, refH);
+      const heads = ["SEBELUM · v2 live sekarang", "SESUDAH · v2 flat palet user (unggulan)"];
+      heads.forEach((h, i) => {
+        ctx.font = "bold 15px system-ui";
+        ctx.fillStyle = i === 0 ? "#94a3b8" : "#38bdf8";
+        ctx.fillText(h, 30 + i * (CW + 10), HEAD + LABEL + refH + 24 + 20);
+      });
+      let y = HEAD + LABEL + refH + 24 + LABEL;
+      const imgs = columns.map((col) => col.map((cell) => {
+        const img = new Image();
+        img.src = cell.data;
+        return img;
+      }));
+      for (const col of imgs) for (const img of col) {
+        if (!img.complete) await new Promise((r) => { img.onload = img.onerror = r; });
+      }
+      for (let row = 0; row < rows; row++) {
+        ctx.font = "bold 13px system-ui"; ctx.fillStyle = "#f59e0b";
+        ctx.fillText(VIEWS[row].label, 30, y + 12);
+        columns.forEach((_, i) => {
+          const x = 30 + i * (CW + 10);
+          ctx.drawImage(imgs[i][row], x, y, CW, CH);
+          ctx.strokeStyle = "#26324a"; ctx.strokeRect(x, y, CW, CH);
+        });
+        y += CH + 12;
+      }
+      return c.toDataURL("image/png");
+    }
+
+    $("btnSheet").onclick = buildSheet;
+
+    // ---- Init ---------------------------------------------------------------
+    const manifest = await (await fetch("/shared/animations/halo_clips_manifest.json")).json();
+    const names = ["default", ...manifest.catalog.map((c) => c.action), ...manifest.extreme.map((c) => c.action)];
+    $("selClip").innerHTML = names.map((n) => `<option value="${n}">${n}</option>`).join("");
+    const metaUrl = params.get("meta") || FLAT;
+    if (metaUrl === LIVE) $("selMeta").value = LIVE;
+    if (params.get("sheet") === "1") {
+      await buildSheet();
+    } else {
+      await load(metaUrl, { clip: params.get("clip") || "default" });
+      document.title = "REVIEW-READY";
+      window.__reviewReady = true;
+    }
+  </script>
+</body>
+</html>

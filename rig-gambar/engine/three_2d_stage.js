@@ -1306,10 +1306,15 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     }
     if (defaultClips.length > 0) {
       const isExprClips = meta?.eyeShader === "popo_expressive" || meta?.eyeShader === "halo_expressive";
-      const clips =
-        isHaloCat && !isExprClips
-          ? [defaultClips.find((c) => /BingoDance/i.test(c.name)) || defaultClips[0]]
-          : defaultClips;
+      let clips = isHaloCat && !isExprClips
+        ? [defaultClips.find((c) => /BingoDance/i.test(c.name)) || defaultClips[0]]
+        : defaultClips;
+      // Assets that bundle the catalog library next to their solo dance must
+      // not slam all 78 clips at once — honor the named default performance.
+      if (meta?.defaultClip) {
+        const named = defaultClips.filter((c) => c.name === meta.defaultClip);
+        if (named.length) clips = named;
+      }
       duration = meta?.duration || clips[0].duration || duration;
       actions = clips.map((clip) => {
         const act = mixer.clipAction(clip);
@@ -1979,9 +1984,11 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       return true;
     }
 
+    // Prefer a same-named clip bundled in this character's own GLB over the
+    // shared library (retargeted Naoki clips differ from the Popo originals).
     const clip = meta.rigType === "naoki_human"
       ? defaultClips.find((c) => c.name === clipName)
-      : externalClips.get(clipName) || defaultClips.find((c) => c.name === clipName);
+      : defaultClips.find((c) => c.name === clipName) || externalClips.get(clipName);
     if (!clip) return false;
     const act = mixer.clipAction(clip);
     act.reset().play();
