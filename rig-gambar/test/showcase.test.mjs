@@ -242,10 +242,11 @@ test("Naoki R4 preserves v2 Draco and bind data with every catalog action plus D
   assert.equal(signatures.size, expected.length, "klip tidak boleh salinan identik");
 });
 
-test("Naoki R4 keeps jaw and oval eye corrections active without changing the live catalog", () => {
+test("Naoki R10 pupil keeps jaw and oval eye corrections active and is live in the catalog", () => {
   const naoki = SHOWCASE_CHARACTERS.find((entry) => entry.id === "naoki");
-  assert.equal(naoki.metaUrl, LIVE_META_URL);
-  assert.equal(naoki.danceMetaUrl, LIVE_META_URL);
+  assert.equal(naoki.metaUrl, FLAT_META_URL);
+  assert.equal(naoki.danceMetaUrl, FLAT_META_URL);
+  assert.deepEqual(naoki.capabilities, { rig: true, fingers: false, eyelids: true, visemes: true, actions71: true, extreme5: true });
   const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
   const { gltf } = readGltfRaw(meta.glb);
   for (const name of ["Naoki • kepala dan telinga", "Mata.L", "Mata.R", "Kelopak.L", "Kelopak.R"]) {
