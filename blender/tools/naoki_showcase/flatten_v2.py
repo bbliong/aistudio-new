@@ -379,6 +379,38 @@ MOUTH_NAMES = [
 ]
 
 
+def raise_mouth_bind(doc, data, geo):
+    # r7: mulut naik .028 (maju .014) mendekati hidung ala referensi.
+    # Geometri bind digeser langsung (primitif dilepas dari Draco memakai
+    # hasil dekode geo) agar morph viseme/emosi relatif ikut konsisten.
+    app = Appender(doc, data)
+    mesh = next(m for m in doc["meshes"] if m["name"].startswith("Mulut"))
+    for prim, source in zip(mesh["primitives"], geo[mesh["name"]], strict=True):
+        pos = np.asarray(source["pos"], dtype=np.float64).reshape(-1, 3)
+        pos[:, 1] += .028
+        pos[:, 2] += .014
+        idx = np.asarray(source["idx"], dtype=np.int64).reshape(-1, 3)
+        normals = np.zeros_like(pos)
+        tri_n = np.cross(pos[idx[:, 1]] - pos[idx[:, 0]], pos[idx[:, 2]] - pos[idx[:, 0]])
+        for c in range(3):
+            np.add.at(normals, idx[:, c], tri_n)
+        ln = np.linalg.norm(normals, axis=1, keepdims=True)
+        normals = normals / np.maximum(ln, 1e-9)
+        joints = np.asarray(source["j"], dtype=np.uint8).reshape(-1, 4)
+        weights = np.asarray(source["w"], dtype="<f4").reshape(-1, 4)
+        def acc(payload, kind, comp, count):
+            view = app.bytes_(payload)
+            doc["accessors"].append(dict(bufferView=view, count=int(count), type=kind, componentType=comp))
+            return len(doc["accessors"]) - 1
+        prim["attributes"] = dict(
+            POSITION=app.floats(pos.reshape(-1), "VEC3", 34962),
+            NORMAL=app.floats(normals.reshape(-1), "VEC3", 34962),
+            JOINTS_0=acc(joints.tobytes(), "VEC4", 5121, len(joints)),
+            WEIGHTS_0=app.floats(weights.reshape(-1), "VEC4", 34962),
+        )
+        prim["indices"] = acc(idx.reshape(-1).astype("<u2").tobytes(), "SCALAR", 5123, idx.size)
+        prim.pop("extensions", None)
+
 def add_mouth_morphs(doc, data, geo):
     app = Appender(doc, data)
     mesh = next(m for m in doc["meshes"] if m["name"].startswith("Mulut"))
@@ -528,12 +560,12 @@ def write_meta():
     meta = {
         "id": "naoki_2d_flat",
         "characterId": "naoki",
-        "title": "Naoki · R4 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
+        "title": "Naoki · R7 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
         "rigType": "halo_cat",
         "defaultScene": "intro_clip",
         "defaultClip": DANCE,
         "eyeShader": base["eyeShader"],
-        # kelopak senada kulit user #FCE4D6 (ruang sRGB seperti meta live)
+        # kelopak senada kulit r7 #F9D7B8 (ruang sRGB seperti meta live)
         "eyelidColors": {
             "L": [round(c / 255.0, 4) for c in SKIN],
             "R": [round(c / 255.0, 4) for c in SKIN],
@@ -582,6 +614,8 @@ def main():
 
     shade_lower_body(doc, Appender(doc, data), geo)
 
+    print("1c) Naikkan mulut mendekati hidung (r7) ...")
+    raise_mouth_bind(doc, data, geo)
     print("2) Tambah 20 morph mulut ...")
     peaks = add_mouth_morphs(doc, data, geo)
     print(f"   puncak delta: Laugh={peaks['Laugh']:.4f} Mouth A={peaks['Mouth A']:.4f} Frown={peaks['Frown']:.4f}")
@@ -622,9 +656,11 @@ def main():
         == src["accessors"][src["skins"][0]["inverseBindMatrices"]]["bufferView"]
     )
     for m_check, m_src in zip(check["meshes"], src["meshes"]):
+        if m_src["name"].startswith("Mulut"):
+            continue  # r7: bind mulut digeser, primitif dilepas dari Draco
         for p_check, p_src in zip(m_check["primitives"], m_src["primitives"]):
             assert p_src["attributes"].items() <= p_check["attributes"].items()
-    print("   Draco & bind v2 asli dipertahankan: OK")
+    print("   Draco & bind v2 asli dipertahankan (kecuali bind mulut r7): OK")
 
     print("Selesai. Ukuran:", OUT_GLB.stat().st_size, "byte")
 

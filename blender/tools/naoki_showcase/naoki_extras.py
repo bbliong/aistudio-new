@@ -289,17 +289,17 @@ def build_extras(doc, app, geo):
         xy, tris = disc_xy(sx * 0.231, 1.157, ellipse_fn(0.065, 0.040), rings=4, segs=28)
         b.decal(f"Blush.{side}", "Blush", BLUSH, head, xy, tris, 0.006)
 
-    # Bulu mata ala Cupi: 3 goresan meruncing di sudut luar atas tiap mata.
+    # r7 ala referensi turnaround: TANPA bulu mata menjulur; lingkaran atas
+    # mata dibuat agak tebal (garis kelopak atas tegas mengikuti oval mata).
+    # Pusat mata sesudah morph r6: x=+-.183, y~1.360, setengah lebar ~.091,
+    # puncak oval ~1.483.
     for side, sx in (("L", 1.0), ("R", -1.0)):
-        for i, (ang, ln) in enumerate(((1.0, .095), (.58, .110), (.16, .105))):
-            xy, tris = grid_xy(0, 1, -1, 1, 10, 2)
-            u, v = xy.T
-            base = np.array([sx * .262, 1.438 + .012 * i])
-            direction = np.array([sx * np.cos(ang), np.sin(ang)])
-            normal = np.array([-sx * np.sin(ang), np.cos(ang)])
-            width = .016 * (1 - .80 * u)
-            path = base + np.outer(u * ln, direction) + np.outer(v * width, normal)
-            b.decal(f"Bulu mata {i + 1}.{side}", "Bulu mata", (45, 35, 34), head, path, tris, .034)
+        xy, tris = grid_xy(-1, 1, -1, 1, 36, 2)
+        u, v = xy.T
+        arc = 1.368 + .112 * np.sqrt(np.maximum(0.0, 1 - u**2))
+        stroke = .0155 * np.sqrt(np.maximum(0.0, 1 - .82 * u**2))
+        path = np.column_stack((sx * (.183 + .096 * u), arc + v * stroke))
+        b.decal(f"Garis kelopak atas.{side}", "Garis kelopak atas", (45, 35, 34), head, path, tris, .036)
 
     # Garis terpejam menggantikan mata oval hanya pada puncak emosi.
     for side, sx in (("L", 1.0), ("R", -1.0)):

@@ -7,9 +7,9 @@ if __package__:
 else:
     from naoki_extras import HOODIE_BLUE, TRIM_YELLOW, ZIP_DARK
 
-SKIN = (244, 199, 161)  # #F4C7A1 revisi user 19:10: kulit r4 terlalu putih
-PEACH = (232, 164, 124)  # bayangan kulit lebih hangat
-SKIN_SHADE = (242, 194, 154)  # bayangan dahi lembut r6, anti belang
+SKIN = (249, 215, 184)  # #F9D7B8 r7: tengah antara #FCE4D6 (terlalu putih) dan #F4C7A1 (terlalu coklat)
+PEACH = (240, 190, 152)  # #F0BE98 bayangan kulit proporsional r7
+SKIN_SHADE = (247, 209, 176)  # bayangan dahi lembut r7, anti belang
 HOODIE_PALE = (187, 222, 251)
 BLUE_SHADE = (73, 152, 218)
 GOLD_SHADE = (239, 168, 58)
@@ -44,7 +44,7 @@ def face_delta(name, points):
     else:
         side = 1 if name.endswith(".L") else -1
         dx = x - side * .183
-        delta[:, 0] = -.115 * dx
+        delta[:, 0] = -.045 * dx  # r7: oval lebih lebar ala referensi
         # r6: mata+alis naik .045, jidat mengecil; oval vertikal dipertahankan.
         delta[:, 1] = .067 * (y - 1.311) + .049
         # Kurangi pula kemiringan bidang supaya tepi luar tidak tertelan pipi.

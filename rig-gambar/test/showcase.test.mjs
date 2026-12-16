@@ -189,6 +189,8 @@ test("Naoki R4 preserves v2 Draco and bind data with every catalog action plus D
     assert.equal(fm.primitives.length, lm.primitives.length, fm.name);
     for (const [fp, lp] of fm.primitives.map((p, i) => [p, lm.primitives[i]])) {
       // Geometri v2 tersimpan dalam blob Draco — harus byte identik.
+      // Pengecualian r7: bind mulut digeser naik, primitifnya dilepas dari Draco.
+      if (fm.name.startsWith("Mulut")) continue;
       const fdraco = fp.extensions?.KHR_draco_mesh_compression;
       const ldraco = lp.extensions?.KHR_draco_mesh_compression;
       assert.ok(fdraco && ldraco, `${fm.name} tanpa draco view`);

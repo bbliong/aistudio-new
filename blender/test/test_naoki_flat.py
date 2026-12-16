@@ -100,9 +100,9 @@ class NaokiFlat(unittest.TestCase):
         self.assertEqual(self.meta["handShapes"], [])
         self.assertEqual(self.meta["eyeShader"], self.live_meta["eyeShader"])
         self.assertEqual(self.meta["eyeLookKeys"], self.live_meta["eyeLookKeys"])
-        # kelopak senada kulit user #FCE4D6 (ruang sRGB seperti meta live)
-        self.assertEqual([round(c, 3) for c in self.meta["eyelidColors"]["L"]], [0.957, 0.78, 0.631])
-        self.assertEqual([round(c, 3) for c in self.meta["eyelidColors"]["R"]], [0.957, 0.78, 0.631])
+        # kelopak senada kulit r7 #F9D7B8 (ruang sRGB seperti meta live)
+        self.assertEqual([round(c, 3) for c in self.meta["eyelidColors"]["L"]], [0.977, 0.843, 0.722])
+        self.assertEqual([round(c, 3) for c in self.meta["eyelidColors"]["R"]], [0.977, 0.843, 0.722])
         self.assertIn("Hoodie User", self.meta["title"])
 
     def test_glb_buffer_covers_all_views(self):
@@ -117,6 +117,8 @@ class NaokiFlat(unittest.TestCase):
             self.assertEqual(fm["name"], lm["name"])
             self.assertEqual(len(fm["primitives"]), len(lm["primitives"]))
             for fp, lp in zip(fm["primitives"], lm["primitives"]):
+                if fm["name"].startswith("Mulut"):
+                    continue  # r7 bind mulut digeser, lepas Draco
                 fd = fp["extensions"]["KHR_draco_mesh_compression"]
                 ld = lp["extensions"]["KHR_draco_mesh_compression"]
                 self.assertEqual(fd["bufferView"], ld["bufferView"], fm["name"])
@@ -249,7 +251,7 @@ class NaokiFlat(unittest.TestCase):
         self.assertGreater(mata[PUPIL], 40_000, "pupil hitam besar")
 
         # Blush mengikuti permukaan pipi melalui decal r3.
-        self.assertEqual(set(color_set("Naoki_Kepala_Baked_Flat")), {SKIN, PEACH, (242, 194, 154)})
+        self.assertEqual(set(color_set("Naoki_Kepala_Baked_Flat")), {SKIN, PEACH, (247, 209, 176)})
         for name in ("Naoki_Tangan_Baked_Flat", "Kulit \u2022 aprikot_Flat"):
             self.assertEqual(set(color_set(name)), {SKIN, PEACH})
         self.assertEqual(set(color_set("Popok • katun_Flat")), {(255, 255, 255), (201, 223, 235)})
@@ -285,7 +287,7 @@ class NaokiFlat(unittest.TestCase):
                         self.assertLess(np.ptp(new[jaw, 0]), .92 * np.ptp(pos[jaw, 0]))
                 elif name.startswith("Mata."):
                     width, height, _ = np.ptp(new, axis=0)
-                    self.assertGreater(height / width, 1.28)
+                    self.assertGreater(height / width, 1.20)  # r7 oval lebih lebar ala referensi
                     self.assertLess(height / width, 1.5)
 
     def test_r4_cel_boundaries(self):
@@ -316,7 +318,7 @@ class NaokiFlat(unittest.TestCase):
         from tools.naoki_showcase.flatten_v2 import srgb_to_linear  # noqa: E402
 
         expected = {
-            "Kulit • aprikot": (0xF4, 0xC7, 0xA1),
+            "Kulit • aprikot": (0xF9, 0xD7, 0xB8),
             "Rambut • arang": (0x2D, 0x23, 0x22),
             "Alis": (0x2D, 0x23, 0x22),
             "Popok • katun": (0xFF, 0xFF, 0xFF),
