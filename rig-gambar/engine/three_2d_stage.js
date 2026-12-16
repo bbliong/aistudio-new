@@ -951,6 +951,12 @@ export function createThree2DStage(canvas) {
   let outlineTexCached = null;
   let mixer = null;
   let actions = [];
+  let defaultClips = [];
+  const externalClips = new Map();
+  let activeClipName = null;
+  let handPoseOverride = null;
+  let directMouthOverride = null;
+  let haloArmMeshes = [];
   let rootBone = null;
   let hipsBone = null;
   let hipsRestPos = new THREE.Vector3(0, 0.72, 0);
@@ -1052,6 +1058,9 @@ export function createThree2DStage(canvas) {
     haloKelopakL = [];
     haloKelopakR = [];
     haloMouthCavity = [];
+    haloArmMeshes = [];
+    defaultClips = [];
+    activeClipName = null;
 
     const isHaloCat = meta?.rigType === "halo_cat";
     const [outlineTex, fallbackBodyTex, fallbackEyeTex] = await Promise.all([
@@ -1126,6 +1135,9 @@ export function createThree2DStage(canvas) {
           /^Mulut/i.test(parentName)
         ) {
           haloMouthCavity.push(obj);
+        }
+        if (obj.morphTargetDictionary && "Kepal" in obj.morphTargetDictionary) {
+          haloArmMeshes.push(obj);
         }
 
         const tU = isRightSide ? topCloseRUniform : topCloseLUniform;
@@ -1241,20 +1253,28 @@ export function createThree2DStage(canvas) {
       }
     }
 
-    if (meta.id === "popo_bicara") popoRig = createPopoFaceRig(boneMap);
-    if (gltf.animations && gltf.animations.length > 0) {
-      mixer = new THREE.AnimationMixer(root);
+    if (meta.id === "popo_bicara" || (isHaloCat && boneMap.has("Head") && boneMap.has("Brow.L"))) {
+      popoRig = createPopoFaceRig(boneMap);
+    }
+    mixer = new THREE.AnimationMixer(root);
+    defaultClips = gltf.animations || [];
+    if (defaultClips.length > 0) {
       const isExprClips = meta?.eyeShader === "popo_expressive" || meta?.eyeShader === "halo_expressive";
       const clips =
         isHaloCat && !isExprClips
-          ? [gltf.animations.find((c) => /BingoDance/i.test(c.name)) || gltf.animations[0]]
-          : gltf.animations;
+          ? [defaultClips.find((c) => /BingoDance/i.test(c.name)) || defaultClips[0]]
+          : defaultClips;
       duration = meta?.duration || clips[0].duration || duration;
       actions = clips.map((clip) => {
         const act = mixer.clipAction(clip);
         act.play();
         return act;
       });
+      activeClipName = clips[0]?.name || "default";
+    } else {
+      duration = meta?.duration || 2.25;
+      actions = [];
+      activeClipName = "rest";
     }
 
     setFrame(1);
@@ -1594,6 +1614,21 @@ export function createThree2DStage(canvas) {
       applyPopoEyes(pose);
     }
     applyMouth(frame, manualFace, pose);
+    if (directMouthOverride) {
+      for (const mesh of haloMouthCavity) {
+        if (!mesh.morphTargetDictionary || !mesh.morphTargetInfluences) continue;
+        for (const [k, idx] of Object.entries(mesh.morphTargetDictionary)) {
+          mesh.morphTargetInfluences[idx] = directMouthOverride[k] ?? 0;
+        }
+      }
+    }
+    if (handPoseOverride) {
+      for (const mesh of haloArmMeshes) {
+        for (const k of ["Kepal", "Buka", "Tunjuk", "Genggam"]) {
+          setMorph(mesh, k, handPoseOverride[k] ?? 0);
+        }
+      }
+    }
     const hasBlinkKey = Boolean(lidsMesh?.morphTargetDictionary && "BlinkTopL" in lidsMesh.morphTargetDictionary);
     const topOpen = getMorph(lidsMesh, "BlinkTopL");
     const closedByTimeline = frame >= 56.5 && frame <= 112.5;
@@ -1802,8 +1837,131 @@ export function createThree2DStage(canvas) {
     renderer.dispose();
   }
 
+  async function loadAnimationLibrary(glbUrl = "/shared/animations/halo_clips_all.glb") {
+    const loader = new GLTFLoader();
+    const gltf = await loader.loadAsync(glbUrl);
+    for (const clip of gltf.animations || []) {
+      externalClips.set(clip.name, clip);
+    }
+    return Array.from(externalClips.keys());
+  }
+
+  function playClip(clipName, { resetTime = true } = {}) {
+    if (!mixer || !characterRoot) return false;
+    mixer.stopAllAction();
+    actions = [];
+    resetAllBonesToBindPose();
+
+    if (!clipName || clipName === "rest") {
+      activeClipName = "rest";
+      duration = 2.25;
+      if (resetTime) currentTime = 0;
+      applyStateAtTime(currentTime);
+      renderFrame();
+      return true;
+    }
+
+    if (clipName === "default" && defaultClips.length > 0) {
+      const clips = defaultClips;
+      duration = meta?.duration || clips[0].duration || 8.0;
+      actions = clips.map((c) => {
+        const a = mixer.clipAction(c);
+        a.reset().play();
+        return a;
+      });
+      activeClipName = clips[0]?.name || "default";
+      if (resetTime) currentTime = 0;
+      applyStateAtTime(currentTime);
+      renderFrame();
+      return true;
+    }
+
+    const clip = externalClips.get(clipName) || defaultClips.find((c) => c.name === clipName);
+    if (!clip) return false;
+    const act = mixer.clipAction(clip);
+    act.reset().play();
+    actions = [act];
+    activeClipName = clip.name;
+    duration = Math.max(0.1, clip.duration || 2.0);
+    if (resetTime) currentTime = 0;
+    applyStateAtTime(currentTime);
+    renderFrame();
+    return true;
+  }
+
+  function setHandPose(poseObj) {
+    handPoseOverride = poseObj ? { ...poseObj } : null;
+    applyStateAtTime(currentTime);
+    renderFrame();
+  }
+
+  function setDirectMouth(morphMap) {
+    directMouthOverride = morphMap ? { ...morphMap } : null;
+    applyStateAtTime(currentTime);
+    renderFrame();
+  }
+
+  function setCameraPreset(preset) {
+    const lens = nprConfig.cameraLensMm || 150;
+    const baseDist = 16.66 * (lens / 85);
+    let h = 2.6;
+    if (characterRoot) {
+      const box = new THREE.Box3().setFromObject(characterRoot);
+      const bh = box.max.y - box.min.y;
+      if (Number.isFinite(bh) && bh > 0.5 && bh < 8.0) h = bh;
+    }
+    const s = h / 2.6;
+    const presets = {
+      wide: { distMul: 1.32 * s, y: 0.52 * h, lookY: 0.48 * h },
+      full: { distMul: 1.02 * s, y: 0.56 * h, lookY: 0.52 * h },
+      medium: { distMul: 0.68 * s, y: 0.68 * h, lookY: 0.66 * h },
+      closeup: { distMul: 0.42 * s, y: 0.78 * h, lookY: 0.77 * h },
+    };
+    const p = presets[preset] || presets.full;
+    camera.position.set(0, p.y, baseDist * p.distMul);
+    camera.lookAt(0, p.lookY, 0);
+    camera.updateProjectionMatrix();
+    renderFrame();
+  }
+
+  function getCapabilities() {
+    const mouthMorphs = [];
+    for (const m of haloMouthCavity) {
+      if (m.morphTargetDictionary) {
+        for (const k of Object.keys(m.morphTargetDictionary)) {
+          if (!mouthMorphs.includes(k)) mouthMorphs.push(k);
+        }
+      }
+    }
+    const handMorphs = [];
+    for (const m of haloArmMeshes) {
+      if (m.morphTargetDictionary) {
+        for (const k of Object.keys(m.morphTargetDictionary)) {
+          if (!handMorphs.includes(k)) handMorphs.push(k);
+        }
+      }
+    }
+    const uniqueBones = new Set(Array.from(boneMap.values()).map((e) => e.bone));
+    return {
+      characterId: meta?.characterId || meta?.id || "unknown",
+      rigType: meta?.rigType || "bingo",
+      boneCount: uniqueBones.size,
+      mouthMorphs,
+      handMorphs,
+      activeClipName,
+      externalClipCount: externalClips.size,
+      hasPopoRig: Boolean(popoRig),
+    };
+  }
+
   return {
     loadCharacter,
+    loadAnimationLibrary,
+    playClip,
+    setHandPose,
+    setDirectMouth,
+    setCameraPreset,
+    getCapabilities,
     setSceneMode,
     setFrame,
     setTime,

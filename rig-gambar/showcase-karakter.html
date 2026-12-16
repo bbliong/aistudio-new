@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puppet Studio — Showcase & Evaluasi Lengkap 12 Karakter (3D-to-2D)</title>
+  <style>
+    :root {
+      --bg: #0c1018;
+      --panel: #131926;
+      --panel-2: #192234;
+      --border: #26324a;
+      --text: #e6edf8;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --ok: #22c55e;
+      --warn: #f97316;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; height: 100%; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px; overflow: hidden;
+    }
+    .app {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      height: 100vh;
+    }
+    /* Top Character Bar */
+    .topbar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .topbar-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px;
+    }
+    .brand .pill {
+      font-size: 11px; font-weight: 600; background: #1e293b; color: #7dd3fc;
+      padding: 2px 8px; border-radius: 999px; border: 1px solid #334155;
+    }
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 12px;
+      padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .nav-links a:hover { color: var(--text); border-color: var(--accent); }
+    .char-strip {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+    }
+    .char-chip {
+      flex: 0 0 auto;
+      display: flex; align-items: center; gap: 7px;
+      padding: 5px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--panel-2);
+      color: var(--text); cursor: pointer; transition: all .12s;
+      font-size: 12px; font-weight: 600;
+    }
+    .char-chip:hover { border-color: #64748b; background: #212c42; }
+    .char-chip.active {
+      border-color: var(--accent); background: #0f2942; box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .char-dot {
+      width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
+      flex-shrink: 0;
+    }
+    .char-scale {
+      font-size: 10px; color: var(--muted); font-weight: 500;
+    }
+    .char-check {
+      font-size: 11px; margin-left: 2px;
+    }
+
+    /* Main Split Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(420px, 1.25fr) minmax(390px, 1fr);
+      min-height: 0;
+    }
+    /* Stage Column */
+    .stage-col {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      background: #0a0e16;
+      border-right: 1px solid var(--border);
+      min-height: 0;
+      position: relative;
+    }
+    .canvas-wrap {
+      position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #stageCanvas {
+      width: 100%; height: 100%; display: block;
+    }
+    .stage-hud-top {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; gap: 8px;
+    }
+    .hud-box {
+      background: rgba(12, 16, 24, 0.82); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.14); border-radius: 8px;
+      padding: 6px 10px; pointer-events: auto;
+    }
+    .hud-title { font-weight: 700; font-size: 13px; color: #f8fafc; }
+    .hud-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .hud-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .mini-badge {
+      font-size: 10px; padding: 1px 6px; border-radius: 4px;
+      background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .mini-badge.warn {
+      background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35);
+    }
+    .hud-phase {
+      font-weight: 700; font-size: 12px; color: #fff;
+      padding: 5px 10px; border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,.2);
+    }
+    .hud-phase.sebelum { background: rgba(51, 86, 122, 0.92); }
+    .hud-phase.puncak { background: rgba(190, 56, 48, 0.92); }
+    .hud-phase.pulih { background: rgba(40, 120, 88, 0.92); }
+    .speech-bubble {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      max-width: 86%; padding: 8px 14px; border-radius: 10px;
+      background: rgba(20, 16, 14, 0.88); border: 1px solid rgba(255,240,210,0.28);
+      color: #fff8eb; font-weight: 600; font-size: 13px; text-align: center;
+      display: none; pointer-events: none;
+    }
+    .speech-bubble.show { display: block; }
+    .loading-mask {
+      position: absolute; inset: 0; background: rgba(10,14,22,0.72);
+      display: none; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+      color: #7dd3fc; z-index: 20;
+    }
+    .loading-mask.show { display: flex; }
+
+    /* Stage Bottom Controls */
+    .stage-bar {
+      background: var(--panel); border-top: 1px solid var(--border);
+      padding: 8px 12px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .bar-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    button, select, input[type="text"], textarea {
+      font-family: inherit; font-size: 12px;
+    }
+    .btn {
+      padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); cursor: pointer; font-weight: 600;
+    }
+    .btn:hover { border-color: #64748b; background: #233049; }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn.primary:hover { background: #0369a1; }
+    .btn.active { background: #0f3a5c; border-color: var(--accent); color: #bae6fd; }
+    .btn.sm { padding: 3px 8px; font-size: 11px; }
+    .select {
+      padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text);
+    }
+    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+    .scrubber { flex: 1; min-width: 140px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: var(--muted); }
+
+    /* Right Inspector Panel */
+    .inspector {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background: var(--panel);
+      min-height: 0;
+    }
+    .tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid var(--border); background: #0f1521;
+    }
+    .tab-btn {
+      padding: 9px 4px; border: none; background: transparent; color: var(--muted);
+      cursor: pointer; font-weight: 600; font-size: 11.5px; border-bottom: 2px solid transparent;
+      transition: all .12s;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,.03); }
+    .tab-btn.active { color: #7dd3fc; border-bottom-color: var(--accent); background: var(--panel); }
+    .tab-body {
+      overflow-y: auto; padding: 12px; display: none; flex-direction: column; gap: 10px;
+    }
+    .tab-body.active { display: flex; }
+
+    /* Common Cards & Lists inside Tabs */
+    .card {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .card-title {
+      font-weight: 700; font-size: 12.5px; color: #f1f5f9;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .filter-pill {
+      padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border);
+      background: #111827; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 600;
+    }
+    .filter-pill.active { background: #0f2942; color: #7dd3fc; border-color: var(--accent); }
+    .search-input {
+      width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: #0d131f; color: var(--text);
+    }
+    .clip-list {
+      display: flex; flex-direction: column; gap: 5px; max-height: 460px; overflow-y: auto;
+    }
+    .clip-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; border-radius: 6px; border: 1px solid var(--border);
+      background: #121a2a; cursor: pointer; text-align: left; color: var(--text);
+    }
+    .clip-item:hover { border-color: #64748b; background: #1a253a; }
+    .clip-item.active { border-color: var(--accent); background: #0d2b45; }
+    .clip-meta { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .tag {
+      font-size: 10px; padding: 1px 6px; border-radius: 4px; background: #1e293b; color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .tag.solo { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .tag.prop { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .tag.ex { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    /* Sliders Grid */
+    .slider-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;
+    }
+    .slider-row {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .slider-label {
+      display: flex; justify-content: space-between; font-size: 11px; color: var(--muted);
+    }
+    .slider-label b { color: var(--text); font-weight: 600; }
+
+    /* Extreme Emotion Buttons */
+    .extreme-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+    }
+    .ex-btn {
+      padding: 9px 4px; border-radius: 8px; border: 1px solid var(--border);
+      background: #141d2e; color: var(--text); cursor: pointer; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px;
+    }
+    .ex-btn span.ico { font-size: 18px; }
+    .ex-btn:hover { border-color: #64748b; }
+    .ex-btn.active { border-color: #f97316; background: #3b1d14; color: #fed7aa; }
+
+    /* Scene Gallery */
+    .scene-video {
+      width: 100%; border-radius: 8px; background: #000; max-height: 280px;
+      border: 1px solid var(--border);
+    }
+    .sheet-thumbs {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px;
+    }
+    .sheet-thumb {
+      border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+      background: #0d131f; cursor: pointer;
+    }
+    .sheet-thumb img { width: 100%; height: 76px; object-fit: cover; display: block; }
+    .sheet-thumb div { padding: 4px 6px; font-size: 10.5px; color: var(--muted); text-align: center; }
+
+    /* Evaluation Table */
+    table.eval-tbl {
+      width: 100%; border-collapse: collapse; font-size: 11.5px;
+    }
+    table.eval-tbl th, table.eval-tbl td {
+      border-bottom: 1px solid var(--border); padding: 6px 5px; text-align: left;
+    }
+    table.eval-tbl th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--panel-2); }
+    table.eval-tbl tr:hover { background: rgba(255,255,255,.03); }
+    .ok { color: var(--ok); font-weight: 700; }
+    .no { color: var(--muted); }
+    .note-in {
+      width: 100%; padding: 3px 6px; border-radius: 4px; border: 1px solid var(--border);
+      background: #0d131f; color: var(--text); font-size: 11px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(5, 8, 14, 0.92);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 100; padding: 20px; gap: 10px;
+    }
+    .lightbox.show { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 85vh; border-radius: 8px; border: 1px solid var(--border); }
+
+    @media (max-width: 980px) {
+      html, body { overflow: auto; }
+      .app { height: auto; }
+      .workspace { grid-template-columns: 1fr; }
+      .stage-col { height: 62vh; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP CHARACTER BAR -->
+  <header class="topbar">
+    <div class="topbar-head">
+      <div class="brand">
+        <span>🐾 Puppet Studio — Evaluasi Lengkap 12 Karakter</span>
+        <span class="pill">3D-to-2D NPR · 71 Aksi + 20 Viseme + 5 Ekspresi Ekstrem + Scene</span>
+      </div>
+      <div class="nav-links">
+        <a href="/poc-bingo-3d-2d.html" target="_blank">PoC Bingo</a>
+        <a href="/studio/index.html" target="_blank">Studio 2D</a>
+        <a href="/blender/scenes/dialog/" target="_blank">Studio Dialog</a>
+      </div>
+    </div>
+    <div class="char-strip" id="charStrip"></div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT: REALTIME 3D-TO-2D STAGE -->
+    <section class="stage-col">
+      <div class="canvas-wrap">
+        <canvas id="stageCanvas"></canvas>
+        <div class="loading-mask" id="loadingMask">Memuat rig karakter & pustaka 76 klip animasi…</div>
+
+        <div class="stage-hud-top">
+          <div class="hud-box">
+            <div class="hud-title" id="hudCharName">Popo</div>
+            <div class="hud-sub" id="hudCharSub">Kucing Putih Mungil · Skala 0.70</div>
+            <div class="hud-badges" id="hudBadges"></div>
+          </div>
+          <div class="hud-phase" id="hudPhase">Mode: Gerakan Live</div>
+        </div>
+
+        <div class="speech-bubble" id="speechBubble"></div>
+      </div>
+
+      <!-- STAGE CONTROLS -->
+      <div class="stage-bar">
+        <div class="bar-row">
+          <button class="btn primary" id="btnPlay">⏸ Pause</button>
+          <input type="range" id="scrubber" class="scrubber" min="0" max="100" step="0.1" value="0" />
+          <span class="mono" id="timeLabel">F001 / 048 · 0.00s</span>
+          <select class="select" id="selSpeed" title="Kecepatan putar">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1.0×</option>
+            <option value="1.5">1.5×</option>
+          </select>
+        </div>
+        <div class="bar-row">
+          <span class="mono">Kamera:</span>
+          <button class="btn sm" data-cam="wide">Wide</button>
+          <button class="btn sm active" data-cam="full">Full</button>
+          <button class="btn sm" data-cam="medium">Medium</button>
+          <button class="btn sm" data-cam="closeup">Close-Up Wajah</button>
+
+          <span class="mono" style="margin-left:6px">Putar 360°:</span>
+          <input type="range" id="rngYaw" min="-180" max="180" value="0" style="width:92px" />
+          <button class="btn sm" id="btnSpin">↻ Spin</button>
+
+          <select class="select" id="selBg" title="Latar belakang">
+            <option value="living_room" selected>Latar: Ruang Keluarga</option>
+            <option value="garden">Latar: Taman Picnic</option>
+            <option value="bluey_sky">Latar: Langit Bluey</option>
+          </select>
+
+          <label class="mono" style="display:flex;align-items:center;gap:4px">
+            <input type="checkbox" id="chkOnTwos" checked /> 12fps (On Twos)
+          </label>
+          <label class="mono" style="display:flex;align-items:center;gap:4px">
+            Outline:
+            <input type="range" id="rngOutline" min="0" max="6" step="0.5" value="3" style="width:55px" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: 5 EVALUATION TABS -->
+    <aside class="inspector">
+      <nav class="tabs" id="tabBar">
+        <button class="tab-btn active" data-tab="motions">🏃 Gerakan (76)</button>
+        <button class="tab-btn" data-tab="speech">🗣️ Bicara & Rig</button>
+        <button class="tab-btn" data-tab="extreme">🎭 Ekstrem (5)</button>
+        <button class="tab-btn" data-tab="scenes">🎬 Scene & Video</button>
+        <button class="tab-btn" data-tab="audit">✅ Evaluasi (12)</button>
+      </nav>
+
+      <!-- TAB 1: MOTIONS (71 CATALOG + 5 EXTREME + DANCE 192F) -->
+      <div class="tab-body active" id="tab-motions">
+        <div class="card">
+          <div class="card-title">
+            <span>Pustaka Gerak Live 3D (Berlaku ke Semua 11 Kucing Halo)</span>
+            <button class="btn sm" id="btnDance192">💃 Dance 192f Asli</button>
+          </div>
+          <input type="text" id="motionSearch" class="search-input" placeholder="Cari gerakan (mis. lompat, lari, bola, gendong, merangkak, kucing)..." />
+          <div class="pill-row" id="packFilters"></div>
+          <div class="clip-list" id="clipList"></div>
+        </div>
+        <div class="card" id="naokiMotionNote" style="display:none;border-color:#f59e0b">
+          <div class="card-title" style="color:#fcd34d">Catatan Rig Manusia Naoki v2 (31 Tulang)</div>
+          <div class="mono" style="color:#cbd5e1;line-height:1.45">
+            Naoki memakai rig manusia 31 tulang (tanpa tulang telinga/ekor kucing) sehingga memainkan klip retarget 192f khusus Naoki (`naoki_2d.glb`), bukan 71 Action kucing. Gunakan Tab <b>Bicara & Rig</b> untuk uji `Tertawa`, `Tatapan tajam`, `Kedip`, dan putar 360°.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SPEECH, LIP-SYNC, HANDS & EYELIDS -->
+      <div class="tab-body" id="tab-speech">
+        <div class="card">
+          <div class="card-title">
+            <span>Uji Bicara Live (Indonesia → 10 Viseme Mulut)</span>
+            <button class="btn sm" id="btnPlayWav">🔊 Uji Audio WAV (contoh.wav)</button>
+          </div>
+          <textarea id="speechInput" rows="2" class="search-input">Halo semuanya! Ayo kita main petualangan ruang tamu hari ini!</textarea>
+          <div class="bar-row">
+            <button class="btn primary" id="btnSpeak">▶ Ucapkan (Live Lip-Sync)</button>
+            <button class="btn" id="btnStopSpeak">⏹ Stop</button>
+            <select class="select" id="selSpeakMood">
+              <option value="joy">Mood: Ceria</option>
+              <option value="curious">Mood: Penasaran</option>
+              <option value="laugh">Mood: Tertawa</option>
+              <option value="cry">Mood: Sedih/Menangis</option>
+              <option value="angry">Mood: Marah</option>
+              <option value="shy">Mood: Malu</option>
+            </select>
+          </div>
+          <div class="pill-row" id="speechPresets"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Kontrol Manual: Kelopak Mata, Tatapan, & 4 Jari</span>
+            <button class="btn sm" id="btnResetFace">Reset Netral</button>
+          </div>
+          <div class="bar-row">
+            <label class="mono" style="display:flex;align-items:center;gap:5px;color:#fff">
+              <input type="checkbox" id="chkSmileLid" /> Kelopak Senyum (^ ^)
+            </label>
+            <button class="btn sm" data-hand="Santai">✋ Santai</button>
+            <button class="btn sm" data-hand="Kepal">✊ Kepal</button>
+            <button class="btn sm" data-hand="Buka">🖐️ Buka</button>
+            <button class="btn sm" data-hand="Tunjuk">☝️ Tunjuk</button>
+            <button class="btn sm" data-hand="Genggam">🤏 Genggam</button>
+          </div>
+          <div class="slider-grid" id="eyeSliders"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>20 Shape Key Mulut (SM_Rongga mulut)</span>
+            <button class="btn sm" id="btnClearMouth">Reset Mulut</button>
+          </div>
+          <div class="slider-grid" id="mouthSliders"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 5 EXTREME EMOTIONS (3 PHASES) -->
+      <div class="tab-body" id="tab-extreme">
+        <div class="card">
+          <div class="card-title">
+            <span>5 Ekspresi Ekstrem Live 3D (Sebelum → Puncak → Pulih)</span>
+            <button class="btn sm" id="btnExtremeStop">Reset Netral</button>
+          </div>
+          <div class="extreme-grid" id="extremeGrid">
+            <button class="ex-btn" data-ex="laugh"><span class="ico">😆</span>Tertawa</button>
+            <button class="ex-btn" data-ex="cry"><span class="ico">😭</span>Menangis</button>
+            <button class="ex-btn" data-ex="angry"><span class="ico">😠</span>Marah</button>
+            <button class="ex-btn" data-ex="fear"><span class="ico">😱</span>Takut</button>
+            <button class="ex-btn" data-ex="shy"><span class="ico">😳</span>Malu</button>
+          </div>
+          <div class="bar-row">
+            <button class="btn primary sm" id="btnExAuto">▶ Putar Siklus 3 Fase (2.25s)</button>
+            <button class="btn sm" data-phase="0.15">1 · Sebelum</button>
+            <button class="btn sm" data-phase="0.48">2 · Puncak</button>
+            <button class="btn sm" data-phase="0.87">3 · Pulih</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>Progres 3 Fase (<b id="exPhaseTxt">Puncak</b>)</span>
+              <span class="mono" id="exFrameTxt">F26 / 54</span>
+            </div>
+            <input type="range" id="rngExPhase" min="0" max="1" step="0.01" value="0.48" />
+          </div>
+          <div class="mono" id="exDesc" style="color:#cbd5e1;line-height:1.45">
+            Pilih salah satu emosi ekstrem di atas untuk langsung menggerakkan tubuh, kelopak mata, tatapan, 4 jari, dan mulut karakter aktif.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Perbandingan Render QA Blender (Klik untuk Zoom)</div>
+          <div class="sheet-thumbs">
+            <div class="sheet-thumb" data-zoom="/blender/scenes/ekspresi-ekstrem/Ringkas.png">
+              <img src="/blender/scenes/ekspresi-ekstrem/Ringkas.png" alt="Matriks 4x5" loading="lazy" />
+              <div>Matriks 4×5 Puncak</div>
+            </div>
+            <div class="sheet-thumb" data-zoom="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Popo.png">
+              <img src="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Popo.png" alt="Popo 3 Fase" loading="lazy" />
+              <div>Popo (5×3 Fase)</div>
+            </div>
+            <div class="sheet-thumb" data-zoom="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png">
+              <img src="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png" alt="Cupi Heterokromia" loading="lazy" />
+              <div>Cupi Heterokromia</div>
+            </div>
+          </div>
+          <video class="scene-video" controls preload="metadata" src="/blender/scenes/ekspresi-ekstrem/Ekspresi_Ekstrem.mp4"></video>
+        </div>
+      </div>
+
+      <!-- TAB 4: PRODUCTION SCENES & VIDEO GALLERY -->
+      <div class="tab-body" id="tab-scenes">
+        <div class="card">
+          <div class="card-title">
+            <span id="sceneTitle">Pilih Video Produksi / Paket Gerak</span>
+            <span class="tag" id="sceneDur"></span>
+          </div>
+          <video class="scene-video" id="scenePlayer" controls preload="metadata"></video>
+          <div class="mono" id="sceneDesc" style="color:#cbd5e1;line-height:1.4"></div>
+          <div class="sheet-thumbs" id="sceneSheets"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Daftar Scene, Film Pendek, & Paket Gerak Blender</div>
+          <div class="clip-list" id="sceneList" style="max-height:240px"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Lembar QA Karakter Aktif (<span id="charSheetName">Popo</span>)</div>
+          <div class="sheet-thumbs" id="charSheetBox"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: 12-CHARACTER EVALUATION MATRIX -->
+      <div class="tab-body" id="tab-audit">
+        <div class="card">
+          <div class="card-title">
+            <span>Checklist Evaluasi 12 Karakter (Tersimpan Otomatis)</span>
+            <button class="btn primary sm" id="btnCopyReport">📋 Salin Laporan MD</button>
+          </div>
+          <div class="mono" id="auditSummary" style="color:#7dd3fc"></div>
+          <div style="overflow-x:auto">
+            <table class="eval-tbl">
+              <thead>
+                <tr>
+                  <th>Karakter</th>
+                  <th>Skala</th>
+                  <th>Rig</th>
+                  <th>4 Jari</th>
+                  <th>Viseme</th>
+                  <th>71 Aksi</th>
+                  <th>Status</th>
+                  <th>Catatan Evaluasi</th>
+                </tr>
+              </thead>
+              <tbody id="auditBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- IMAGE LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <img id="lightboxImg" alt="Preview QA" />
+  <button class="btn primary" id="btnCloseLb">Tutup Preview (Esc)</button>
+</div>
+
+<script type="module">
+  import { createThree2DStage } from "./engine/three_2d_stage.js";
+  import { analyzePcmEnvelope, sampleSpeechLevel } from "./engine/lipsync.js";
+  import {
+    SHOWCASE_CHARACTERS,
+    PACK_LABELS,
+    SPEECH_PRESETS,
+    SCENE_GALLERY,
+    sampleIndonesianSpeech,
+    evaluateExtremeWebState,
+  } from "./engine/showcase_catalog.js";
+
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("stageCanvas");
+  const stage = createThree2DStage(canvas);
+
+  let animManifest = null;
+  let allClips = [];
+  let activeChar = SHOWCASE_CHARACTERS[0];
+  let activePackFilter = "all";
+  let activeClipName = "AN_Popo_49_present";
+  let autoSpin = false;
+  let spinDeg = 0;
+
+  // Speech & Extreme playback state
+  let speechState = null; // { text, mood, startTs, duration, audioEl?, envelope? }
+  let extremeState = null; // { mood, u01, autoPlay, lastTs }
+  let manualEyeState = { eyeLookX: 0, eyeLookY: 0, eyesClosed: false, blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9, squntL: 0, squntR: 0 };
+  let manualMouthWeights = {};
+  let useManualRig = false;
+
+  // Saved evaluation state in localStorage
+  const EVAL_KEY = "puppet_studio_char_eval_v1";
+  let evalStore = {};
+  try { evalStore = JSON.parse(localStorage.getItem(EVAL_KEY) || "{}"); } catch {}
+  function saveEval() {
+    try { localStorage.setItem(EVAL_KEY, JSON.stringify(evalStore)); } catch {}
+  }
+
+  // ---- Build Character Strip ----
+  function renderCharStrip() {
+    const strip = $("charStrip");
+    strip.innerHTML = "";
+    for (const c of SHOWCASE_CHARACTERS) {
+      const st = evalStore[c.id]?.status || "pending";
+      const icon = st === "pass" ? "✅" : st === "revise" ? "🛠️" : "";
+      const btn = document.createElement("button");
+      btn.className = "char-chip" + (c.id === activeChar.id ? " active" : "");
+      btn.innerHTML = `
+        <span class="char-dot" style="background:${c.swatch};box-shadow:inset 0 0 0 2px ${c.accent}"></span>
+        <span>${c.name}</span>
+        <span class="char-scale">${c.scale.toFixed(2)}</span>
+        ${icon ? `<span class="char-check">${icon}</span>` : ""}
+      `;
+      btn.onclick = () => selectCharacter(c.id);
+      strip.appendChild(btn);
+    }
+  }
+
+  async function selectCharacter(charId, { useDanceGlb = false } = {}) {
+    const c = SHOWCASE_CHARACTERS.find((x) => x.id === charId) || SHOWCASE_CHARACTERS[0];
+    activeChar = c;
+    renderCharStrip();
+    $("loadingMask").classList.add("show");
+    $("loadingMask").textContent = `Memuat ${c.name}…`;
+
+    try {
+      stopSpeech();
+      stopExtreme(false);
+      const url = useDanceGlb ? c.danceMetaUrl : c.metaUrl;
+      await stage.loadCharacter(url);
+      await stage.setBackground($("selBg").value);
+      stage.setOutlineWidth(Number($("rngOutline").value));
+      stage.setNprConfig({
+        cameraLensMm: 150,
+        steppedFps: $("chkOnTwos").checked ? 12 : 0,
+      });
+      stage.setOrbitYaw(Number($("rngYaw").value));
+
+      const activeCamBtn = document.querySelector("[data-cam].active");
+      stage.setCameraPreset(activeCamBtn ? activeCamBtn.dataset.cam : "full");
+
+      if (c.rigType === "halo_cat" && !useDanceGlb) {
+        if (!stage.playClip(activeClipName)) {
+          stage.playClip("AN_Popo_49_present");
+          activeClipName = "AN_Popo_49_present";
+        }
+      } else {
+        stage.playClip("default");
+      }
+      stage.setPlaying(true);
+      $("btnPlay").textContent = "⏸ Pause";
+
+      const caps = stage.getCapabilities();
+      $("hudCharName").textContent = `${c.name} — ${c.subtitle}`;
+      $("hudCharSub").textContent = `${c.gender} · Skala Kanon ${c.scale.toFixed(2)} · ${caps.boneCount} Tulang · ${caps.mouthMorphs.length} Morph Mulut · ${caps.handMorphs.length} Morph Jari`;
+      $("hudBadges").innerHTML = c.badges
+        .map((b) => `<span class="mini-badge${b.includes("Manusia") ? " warn" : ""}">${b}</span>`)
+        .join("");
+
+      $("naokiMotionNote").style.display = c.rigType === "halo_cat" ? "none" : "flex";
+      $("charSheetName").textContent = c.name;
+      renderCharSheet(c);
+      renderMouthSliders(caps.mouthMorphs);
+      renderClipList();
+      renderAuditTable();
+    } finally {
+      $("loadingMask").classList.remove("show");
+    }
+  }
+
+  function renderCharSheet(c) {
+    const box = $("charSheetBox");
+    box.innerHTML = "";
+    const imgs = [];
+    if (c.ringkasImg) imgs.push({ label: `${c.name} · QA Sheet`, url: c.ringkasImg });
+    if (c.id === "cupi") {
+      imgs.push({ label: "Cupi · 3 Fase Ekstrem (Heterokromia)", url: "/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png" });
+    }
+    if (["popo", "cupi", "bambang", "ido"].includes(c.id)) {
+      imgs.push({ label: "Matriks 4×5 Ekspresi Ekstrem", url: "/blender/scenes/ekspresi-ekstrem/Ringkas.png" });
+    }
+    if (!imgs.length) {
+      box.innerHTML = `<div class="mono">Tidak ada sheet Blender terpisah untuk ${c.name} — evaluasi langsung di stage 3D.</div>`;
+      return;
+    }
+    for (const it of imgs) {
+      const div = document.createElement("div");
+      div.className = "sheet-thumb";
+      div.innerHTML = `<img src="${it.url}" alt="${it.label}" loading="lazy"/><div>${it.label}</div>`;
+      div.onclick = () => openLightbox(it.url);
+      box.appendChild(div);
+    }
+  }
+
+  // ---- Tab 1: 76 Live Motion Clips ----
+  function renderPackFilters() {
+    const box = $("packFilters");
+    box.innerHTML = "";
+    for (const [k, lbl] of Object.entries(PACK_LABELS)) {
+      const btn = document.createElement("button");
+      btn.className = "filter-pill" + (k === activePackFilter ? " active" : "");
+      btn.textContent = lbl;
+      btn.onclick = () => {
+        activePackFilter = k;
+        renderPackFilters();
+        renderClipList();
+      };
+      box.appendChild(btn);
+    }
+  }
+
+  function renderClipList() {
+    const q = $("motionSearch").value.trim().toLowerCase();
+    const list = $("clipList");
+    list.innerHTML = "";
+    const filtered = allClips.filter((c) => {
+      if (activePackFilter !== "all" && c.pack !== activePackFilter) return false;
+      if (q && !`${c.title} ${c.action} ${c.pack}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    for (const item of filtered) {
+      const btn = document.createElement("button");
+      btn.className = "clip-item" + (item.action === activeClipName ? " active" : "");
+      const badge =
+        item.pack === "ekspresi-ekstrem"
+          ? `<span class="tag ex">Ekstrem</span>`
+          : item.soloClean
+            ? `<span class="tag solo">Solo Bersih</span>`
+            : `<span class="tag prop">${item.requiresPartner ? "Partner" : "Properti"}</span>`;
+      btn.innerHTML = `
+        <div>
+          <div style="font-weight:600">${item.index ? `#${item.index} · ` : ""}${item.title}</div>
+          <div class="clip-meta">${item.action} · ${item.length}f (${item.durationSec.toFixed(1)}s) · ${item.pack}</div>
+        </div>
+        ${badge}
+      `;
+      btn.onclick = async () => {
+        if (activeChar.rigType !== "halo_cat") {
+          alert("71 Action kucing berlaku untuk 11 kucing Halo. Pilih Popo/Cupi/Bambang/Ido/dll di bar atas.");
+          return;
+        }
+        stopSpeech();
+        stopExtreme(false);
+        // Ensure showcase GLB is loaded (in case user clicked Dance 192f earlier)
+        if (stage.getCapabilities().characterId !== activeChar.id) {
+          await selectCharacter(activeChar.id);
+        }
+        activeClipName = item.action;
+        stage.playClip(item.action);
+        stage.setPlaying(true);
+        $("btnPlay").textContent = "⏸ Pause";
+        $("hudPhase").className = "hud-phase";
+        $("hudPhase").textContent = `Aksi: ${item.title}`;
+        // If extreme clip selected from motion list, sync face+mouth+hands automatically!
+        if (item.emotion) {
+          startExtreme(item.emotion, true);
+        }
+        renderClipList();
+      };
+      list.appendChild(btn);
+    }
+  }
+
+  $("motionSearch").oninput = renderClipList;
+  $("btnDance192").onclick = () => selectCharacter(activeChar.id, { useDanceGlb: true });
+
+  // ---- Tab 2: Speech, Eye/Hand & 20 Mouth Morphs ----
+  const EYE_CONTROLS = [
+    { key: "eyeLookX", label: "Tatapan X (Kiri↔Kanan)", min: -0.055, max: 0.055, step: 0.002, def: 0 },
+    { key: "eyeLookY", label: "Tatapan Y (Bawah↔Atas)", min: -0.045, max: 0.045, step: 0.002, def: 0 },
+    { key: "blinkTopL", label: "Kelopak Atas Kiri (Buka)", min: 0, max: 1, step: 0.02, def: 1 },
+    { key: "blinkTopR", label: "Kelopak Atas Kanan (Buka)", min: 0, max: 1, step: 0.02, def: 1 },
+    { key: "blinkBotL", label: "Kelopak Bawah Kiri", min: 0, max: 0.9, step: 0.02, def: 0.9 },
+    { key: "blinkBotR", label: "Kelopak Bawah Kanan", min: 0, max: 0.9, step: 0.02, def: 0.9 },
+    { key: "squntL", label: "Squint Pipi Kiri", min: 0, max: 1, step: 0.02, def: 0 },
+    { key: "squntR", label: "Squint Pipi Kanan", min: 0, max: 1, step: 0.02, def: 0 },
+  ];
+
+  function renderEyeSliders() {
+    const box = $("eyeSliders");
+    box.innerHTML = "";
+    for (const c of EYE_CONTROLS) {
+      const row = document.createElement("div");
+      row.className = "slider-row";
+      row.innerHTML = `
+        <div class="slider-label"><span>${c.label}</span><b id="val_${c.key}">${c.def.toFixed(2)}</b></div>
+        <input type="range" id="rng_${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.def}" />
+      `;
+      const inp = row.querySelector("input");
+      inp.oninput = () => {
+        useManualRig = true;
+        stopExtreme(false);
+        manualEyeState[c.key] = Number(inp.value);
+        $(`val_${c.key}`).textContent = Number(inp.value).toFixed(2);
+        stage.setManualFace({ ...manualEyeState });
+      };
+      box.appendChild(row);
+    }
+  }
+
+  $("chkSmileLid").onchange = () => {
+    useManualRig = true;
+    stopExtreme(false);
+    manualEyeState.eyesClosed = $("chkSmileLid").checked;
+    stage.setManualFace({ ...manualEyeState });
+  };
+
+  document.querySelectorAll("[data-hand]").forEach((btn) => {
+    btn.onclick = () => {
+      const mode = btn.dataset.hand;
+      const pose = { Kepal: 0, Buka: 0, Tunjuk: 0, Genggam: 0 };
+      if (mode !== "Santai") pose[mode] = 1.0;
+      stage.setHandPose(pose);
+      document.querySelectorAll("[data-hand]").forEach((b) => b.classList.toggle("active", b === btn));
+    };
+  });
+
+  function renderMouthSliders(morphNames) {
+    const box = $("mouthSliders");
+    box.innerHTML = "";
+    manualMouthWeights = {};
+    if (!morphNames.length) {
+      box.innerHTML = `<div class="mono">Tidak ada morph mulut terdeteksi pada model ini.</div>`;
+      return;
+    }
+    for (const key of morphNames) {
+      manualMouthWeights[key] = 0;
+      const row = document.createElement("div");
+      row.className = "slider-row";
+      const safeId = key.replace(/[^a-zA-Z0-9]/g, "_");
+      row.innerHTML = `
+        <div class="slider-label"><span>${key}</span><b id="mval_${safeId}">0.00</b></div>
+        <input type="range" min="0" max="1" step="0.02" value="0" />
+      `;
+      const inp = row.querySelector("input");
+      inp.oninput = () => {
+        stopSpeech();
+        stopExtreme(false);
+        manualMouthWeights[key] = Number(inp.value);
+        $(`mval_${safeId}`).textContent = Number(inp.value).toFixed(2);
+        stage.setDirectMouth({ ...manualMouthWeights });
+      };
+      box.appendChild(row);
+    }
+  }
+
+  $("btnClearMouth").onclick = () => {
+    stopSpeech();
+    stage.setDirectMouth(null);
+    for (const k of Object.keys(manualMouthWeights)) manualMouthWeights[k] = 0;
+    $("mouthSliders").querySelectorAll("input[type=range]").forEach((i) => (i.value = "0"));
+    $("mouthSliders").querySelectorAll("b").forEach((b) => (b.textContent = "0.00"));
+  };
+
+  $("btnResetFace").onclick = () => {
+    useManualRig = false;
+    stopSpeech();
+    stopExtreme(true);
+    manualEyeState = { eyeLookX: 0, eyeLookY: 0, eyesClosed: false, blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9, squntL: 0, squntR: 0 };
+    $("chkSmileLid").checked = false;
+    renderEyeSliders();
+    stage.setManualFace(null);
+    stage.setHandPose(null);
+    stage.setDirectMouth(null);
+    document.querySelectorAll("[data-hand]").forEach((b) => b.classList.remove("active"));
+  };
+
+  // Speech Presets
+  const spBox = $("speechPresets");
+  for (const pr of SPEECH_PRESETS) {
+    const btn = document.createElement("button");
+    btn.className = "filter-pill";
+    btn.textContent = pr.label;
+    btn.onclick = () => {
+      $("speechInput").value = pr.text;
+      $("selSpeakMood").value = pr.mood;
+      startIndonesianSpeech(pr.text, pr.mood);
+    };
+    spBox.appendChild(btn);
+  }
+
+  function startIndonesianSpeech(text, mood) {
+    stopExtreme(false);
+    stopSpeech();
+    const clean = (text || "").trim();
+    if (!clean) return;
+    // Play a clean talking gesture clip on Halo cats
+    if (activeChar.rigType === "halo_cat") {
+      stage.playClip("AN_Popo_43_explain");
+      activeClipName = "AN_Popo_43_explain";
+      stage.setPlaying(true);
+    }
+    speechState = {
+      text: clean,
+      mood,
+      startTs: performance.now(),
+      audioEl: null,
+      envelope: null,
+    };
+    $("speechBubble").textContent = `${activeChar.name}: "${clean}"`;
+    $("speechBubble").classList.add("show");
+    $("hudPhase").className = "hud-phase puncak";
+    $("hudPhase").textContent = `🗣️ Bicara Live (${mood})`;
+  }
+
+  async function startWavSpeechTest() {
+    stopExtreme(false);
+    stopSpeech();
+    const wavUrl = "/blender/scenes/bicara/contoh.wav";
+    const resp = await fetch(wavUrl);
+    const buf = await resp.arrayBuffer();
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const decoded = await audioCtx.decodeAudioData(buf.slice(0));
+    const pcm = decoded.getChannelData(0);
+    const env = analyzePcmEnvelope(pcm, decoded.sampleRate, 24);
+    const audioEl = new Audio(wavUrl);
+
+    if (activeChar.rigType === "halo_cat") {
+      stage.playClip("AN_Popo_49_present");
+      activeClipName = "AN_Popo_49_present";
+      stage.setPlaying(true);
+    }
+    const sampleText = "Halo semuanya! Ini uji sinkronisasi audio WAV dengan viseme mulut karakter kita.";
+    speechState = {
+      text: sampleText,
+      mood: "joy",
+      startTs: performance.now(),
+      audioEl,
+      envelope: env,
+    };
+    $("speechBubble").textContent = `🔊 ${activeChar.name} — Uji Audio WAV (contoh.wav)`;
+    $("speechBubble").classList.add("show");
+    $("hudPhase").className = "hud-phase puncak";
+    $("hudPhase").textContent = "🔊 Audio PCM Lip-Sync";
+    audioEl.play().catch(() => {});
+  }
+
+  function stopSpeech() {
+    if (speechState?.audioEl) {
+      speechState.audioEl.pause();
+      speechState.audioEl = null;
+    }
+    speechState = null;
+    $("speechBubble").classList.remove("show");
+    if (!extremeState) {
+      stage.setDirectMouth(null);
+      if (!useManualRig) stage.setManualFace(null);
+      $("hudPhase").className = "hud-phase";
+      $("hudPhase").textContent = "Mode: Gerakan Live";
+    }
+  }
+
+  $("btnSpeak").onclick = () => startIndonesianSpeech($("speechInput").value, $("selSpeakMood").value);
+  $("btnStopSpeak").onclick = stopSpeech;
+  $("btnPlayWav").onclick = startWavSpeechTest;
+
+  // ---- Tab 3: 5 Extreme Emotions (Sebelum -> Puncak -> Pulih) ----
+  const EX_DESCS = {
+    laugh: "Tertawa Lepas: kepala mendongak berayun, Kelopak Senyum penuh (^ ^), mulut Laugh lebar, telapak terbuka gembira.",
+    cry: "Menangis: kepala menunduk terisak, kelopak menyipit bergetar, alis dalam naik, mulut Quiver + Frown, tangan ke pipi.",
+    angry: "Marah: dagu maju, alis V tajam, mata menyipit, mulut Snarl, telinga rebah, kepalan tangan kuat (Kepal).",
+    fear: "Takut: badan mundur gemetar, mata terbuka lebar, alis naik panik, mulut Mouth O + Quiver, telapak naik bertahan (Buka).",
+    shy: "Malu: kepala tertunduk miring, tatapan melirik ke samping, squint pipi lembut, Smirk.L + Smile, tangan rapat di dada.",
+  };
+
+  function applyExtremeAt(mood, u01) {
+    const st = evaluateExtremeWebState(mood, u01);
+    if (activeChar.rigType === "halo_cat") {
+      stage.setTime(u01 * (53 / 24));
+    }
+    stage.setManualFace(st.face);
+    stage.setDirectMouth(st.mouth);
+    stage.setHandPose(st.hand);
+
+    $("rngExPhase").value = String(u01);
+    $("exPhaseTxt").textContent = st.phaseLabel;
+    $("exFrameTxt").textContent = `F${String(st.frame).padStart(2, "0")} / 54`;
+    $("hudPhase").className = `hud-phase ${st.phaseKey}`;
+    $("hudPhase").textContent = `🎭 ${mood.toUpperCase()} · ${st.phaseLabel} (F${st.frame})`;
+  }
+
+  function startExtreme(mood, autoPlay = true) {
+    stopSpeech();
+    extremeState = { mood, u01: autoPlay ? 0 : 0.48, autoPlay, lastTs: performance.now() };
+    document.querySelectorAll(".ex-btn").forEach((b) => b.classList.toggle("active", b.dataset.ex === mood));
+    $("exDesc").textContent = EX_DESCS[mood] || "";
+    if (activeChar.rigType === "halo_cat") {
+      stage.playClip(`EX_${mood}`);
+      stage.setPlaying(false); // driven cleanly by extreme loop so skeleton + eyelids + mouth stay 100% locked!
+      activeClipName = `EX_${mood}`;
+    }
+    applyExtremeAt(mood, extremeState.u01);
+  }
+
+  function stopExtreme(resetVisuals = true) {
+    extremeState = null;
+    document.querySelectorAll(".ex-btn").forEach((b) => b.classList.remove("active"));
+    if (resetVisuals) {
+      stage.setManualFace(null);
+      stage.setDirectMouth(null);
+      stage.setHandPose(null);
+      $("hudPhase").className = "hud-phase";
+      $("hudPhase").textContent = "Mode: Gerakan Live";
+    }
+  }
+
+  document.querySelectorAll(".ex-btn").forEach((btn) => {
+    btn.onclick = () => startExtreme(btn.dataset.ex, true);
+  });
+  $("btnExAuto").onclick = () => {
+    const mood = extremeState?.mood || "laugh";
+    startExtreme(mood, true);
+  };
+  document.querySelectorAll("[data-phase]").forEach((btn) => {
+    btn.onclick = () => {
+      const mood = extremeState?.mood || "laugh";
+      const u = Number(btn.dataset.phase);
+      if (!extremeState) startExtreme(mood, false);
+      extremeState.autoPlay = false;
+      extremeState.u01 = u;
+      applyExtremeAt(mood, u);
+    };
+  });
+  $("rngExPhase").oninput = () => {
+    const mood = extremeState?.mood || "laugh";
+    const u = Number($("rngExPhase").value);
+    if (!extremeState) startExtreme(mood, false);
+    extremeState.autoPlay = false;
+    extremeState.u01 = u;
+    applyExtremeAt(mood, u);
+  };
+  $("btnExtremeStop").onclick = () => {
+    stopExtreme(true);
+    if (activeChar.rigType === "halo_cat") {
+      stage.playClip("AN_Popo_49_present");
+      stage.setPlaying(true);
+    }
+  };
+
+  // ---- Tab 4: Scene & Video Gallery ----
+  let activeSceneId = SCENE_GALLERY[0].id;
+  function selectScene(sceneId) {
+    const sc = SCENE_GALLERY.find((s) => s.id === sceneId) || SCENE_GALLERY[0];
+    activeSceneId = sc.id;
+    $("sceneTitle").textContent = sc.title;
+    $("sceneDur").textContent = sc.duration;
+    $("sceneDesc").textContent = sc.description;
+    const vid = $("scenePlayer");
+    if (vid.getAttribute("src") !== sc.videoUrl) {
+      vid.src = sc.videoUrl;
+    }
+    const sh = $("sceneSheets");
+    sh.innerHTML = "";
+    for (const s of sc.sheets) {
+      const div = document.createElement("div");
+      div.className = "sheet-thumb";
+      div.innerHTML = `<img src="${s.url}" alt="${s.label}" loading="lazy"/><div>${s.label}</div>`;
+      div.onclick = () => openLightbox(s.url);
+      sh.appendChild(div);
+    }
+    renderSceneList();
+  }
+
+  function renderSceneList() {
+    const list = $("sceneList");
+    list.innerHTML = "";
+    for (const sc of SCENE_GALLERY) {
+      const btn = document.createElement("button");
+      btn.className = "clip-item" + (sc.id === activeSceneId ? " active" : "");
+      btn.innerHTML = `
+        <div>
+          <div style="font-weight:600">${sc.title}</div>
+          <div class="clip-meta">${sc.duration}</div>
+        </div>
+        <span class="tag">${sc.category}</span>
+      `;
+      btn.onclick = () => selectScene(sc.id);
+      list.appendChild(btn);
+    }
+  }
+
+  // ---- Tab 5: 12-Character Audit Table ----
+  function renderAuditTable() {
+    const body = $("auditBody");
+    body.innerHTML = "";
+    let passed = 0, revise = 0;
+    for (const c of SHOWCASE_CHARACTERS) {
+      const saved = evalStore[c.id] || { status: "pending", note: "" };
+      if (saved.status === "pass") passed++;
+      if (saved.status === "revise") revise++;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><button class="btn sm" data-load="${c.id}">${c.name}</button></td>
+        <td class="mono">${c.scale.toFixed(2)}</td>
+        <td class="${c.capabilities.rig ? "ok" : "no"}">${c.bones}t</td>
+        <td class="${c.capabilities.fingers ? "ok" : "no"}">${c.capabilities.fingers ? "✓" : "—"}</td>
+        <td class="${c.capabilities.visemes ? "ok" : "no"}">${c.capabilities.visemes ? "20" : "2"}</td>
+        <td class="${c.capabilities.actions71 ? "ok" : "no"}">${c.capabilities.actions71 ? "71+5" : "192f"}</td>
+        <td>
+          <select class="select" data-st="${c.id}" style="padding:2px 4px;font-size:11px">
+            <option value="pending" ${saved.status === "pending" ? "selected" : ""}>⏳ Belum</option>
+            <option value="pass" ${saved.status === "pass" ? "selected" : ""}>✅ Pas</option>
+            <option value="revise" ${saved.status === "revise" ? "selected" : ""}>🛠️ Revisi</option>
+          </select>
+        </td>
+        <td><input class="note-in" data-note="${c.id}" value="${(saved.note || "").replace(/"/g, "&quot;")}" placeholder="Catatan..." /></td>
+      `;
+      body.appendChild(tr);
+    }
+    $("auditSummary").textContent = `Progres Evaluasi: ${passed} Pas · ${revise} Perlu Revisi · ${SHOWCASE_CHARACTERS.length - passed - revise} Belum Dicek`;
+
+    body.querySelectorAll("[data-load]").forEach((b) => {
+      b.onclick = () => selectCharacter(b.dataset.load);
+    });
+    body.querySelectorAll("[data-st]").forEach((sel) => {
+      sel.onchange = () => {
+        const id = sel.dataset.st;
+        evalStore[id] = { ...(evalStore[id] || {}), status: sel.value };
+        saveEval();
+        renderCharStrip();
+        renderAuditTable();
+      };
+    });
+    body.querySelectorAll("[data-note]").forEach((inp) => {
+      inp.oninput = () => {
+        const id = inp.dataset.note;
+        evalStore[id] = { ...(evalStore[id] || {}), note: inp.value };
+        saveEval();
+      };
+    });
+  }
+
+  $("btnCopyReport").onclick = async () => {
+    const lines = [
+      "# Laporan Evaluasi 12 Karakter Puppet Studio",
+      "",
+      "| Karakter | Skala | Rig | Status | Catatan |",
+      "| --- | ---: | --- | --- | --- |",
+    ];
+    for (const c of SHOWCASE_CHARACTERS) {
+      const s = evalStore[c.id] || { status: "pending", note: "" };
+      const stLbl = s.status === "pass" ? "✅ Pas" : s.status === "revise" ? "🛠️ Revisi" : "⏳ Belum";
+      lines.push(`| ${c.name} | ${c.scale.toFixed(2)} | ${c.bones} tulang (${c.capabilities.actions71 ? "71+5 aksi, 20 viseme" : "manusia v2"}) | ${stLbl} | ${s.note || "-"} |`);
+    }
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      $("btnCopyReport").textContent = "✅ Tersalin!";
+      setTimeout(() => ($("btnCopyReport").textContent = "📋 Salin Laporan MD"), 1600);
+    } catch {
+      prompt("Salin laporan Markdown:", lines.join("\n"));
+    }
+  };
+
+  // ---- Stage Toolbar & Tabs ----
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.onclick = () => {
+      const tab = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".tab-body").forEach((p) => p.classList.toggle("active", p.id === `tab-${tab}`));
+    };
+  });
+
+  $("btnPlay").onclick = () => {
+    const st = stage.getState();
+    const next = !st.playing;
+    if (extremeState) {
+      extremeState.autoPlay = next;
+    } else {
+      stage.setPlaying(next);
+    }
+    $("btnPlay").textContent = next ? "⏸ Pause" : "▶ Play";
+  };
+
+  $("scrubber").oninput = () => {
+    const st = stage.getState();
+    const t = (Number($("scrubber").value) / 100) * st.duration;
+    if (extremeState) {
+      extremeState.autoPlay = false;
+      extremeState.u01 = Number($("scrubber").value) / 100;
+      applyExtremeAt(extremeState.mood, extremeState.u01);
+    } else {
+      stage.setPlaying(false);
+      $("btnPlay").textContent = "▶ Play";
+      stage.setTime(t);
+    }
+  };
+
+  $("selSpeed").onchange = () => stage.setSpeed(Number($("selSpeed").value));
+  $("rngYaw").oninput = () => {
+    autoSpin = false;
+    $("btnSpin").classList.remove("active");
+    spinDeg = Number($("rngYaw").value);
+    stage.setOrbitYaw(spinDeg);
+  };
+  $("btnSpin").onclick = () => {
+    autoSpin = !autoSpin;
+    $("btnSpin").classList.toggle("active", autoSpin);
+  };
+  $("selBg").onchange = () => stage.setBackground($("selBg").value);
+  $("chkOnTwos").onchange = () => stage.setNprConfig({ steppedFps: $("chkOnTwos").checked ? 12 : 0 });
+  $("rngOutline").oninput = () => stage.setOutlineWidth(Number($("rngOutline").value));
+  document.querySelectorAll("[data-cam]").forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll("[data-cam]").forEach((b) => b.classList.toggle("active", b === btn));
+      stage.setCameraPreset(btn.dataset.cam);
+    };
+  });
+
+  // Lightbox
+  function openLightbox(url) {
+    $("lightboxImg").src = url;
+    $("lightbox").classList.add("show");
+  }
+  $("btnCloseLb").onclick = () => $("lightbox").classList.remove("show");
+  $("lightbox").onclick = (e) => { if (e.target === $("lightbox")) $("lightbox").classList.remove("show"); };
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") $("lightbox").classList.remove("show"); });
+  document.querySelectorAll("[data-zoom]").forEach((el) => {
+    el.onclick = () => openLightbox(el.dataset.zoom);
+  });
+
+  stage.onFrame((frame, timeSec) => {
+    const st = stage.getState();
+    const totalF = Math.max(1, Math.round(st.duration * st.fps));
+    $("timeLabel").textContent = `F${String(Math.round(frame)).padStart(3, "0")} / ${String(totalF).padStart(3, "0")} · ${timeSec.toFixed(2)}s`;
+    if (st.duration > 0 && !extremeState) {
+      $("scrubber").value = String((timeSec / st.duration) * 100);
+    }
+  });
+
+  // Main live loop for turntable, live speech lip-sync, and 3-phase extreme animations
+  function liveLoop(ts) {
+    requestAnimationFrame(liveLoop);
+
+    if (autoSpin) {
+      spinDeg = ((spinDeg + 0.7) + 180) % 360 - 180;
+      $("rngYaw").value = String(Math.round(spinDeg));
+      stage.setOrbitYaw(spinDeg);
+    }
+
+    if (extremeState && extremeState.autoPlay) {
+      const dt = Math.min(0.08, (ts - extremeState.lastTs) / 1000) * Number($("selSpeed").value);
+      extremeState.lastTs = ts;
+      extremeState.u01 = (extremeState.u01 + dt / 2.25) % 1.0;
+      applyExtremeAt(extremeState.mood, extremeState.u01);
+      $("scrubber").value = String(extremeState.u01 * 100);
+    }
+
+    if (speechState) {
+      const elapsed = speechState.audioEl
+        ? speechState.audioEl.currentTime
+        : (ts - speechState.startTs) / 1000;
+      const sp = sampleIndonesianSpeech(speechState.text, elapsed);
+      let weights = { ...sp.weights };
+      if (speechState.envelope) {
+        const amp = sampleSpeechLevel(speechState.envelope, elapsed);
+        for (const k of Object.keys(weights)) weights[k] *= amp;
+        if (amp < 0.08) weights = { Smile: 0.14 };
+      }
+      // Layer subtle mood eyelids while speaking
+      const moodFace = { eyeLookX: 0, eyeLookY: 0, eyesClosed: false, blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9, squntL: 0, squntR: 0 };
+      if (speechState.mood === "laugh") { moodFace.squntL = moodFace.squntR = 0.65; }
+      if (speechState.mood === "angry") { moodFace.blinkTopL = moodFace.blinkTopR = 0.58; moodFace.squntL = moodFace.squntR = 0.35; }
+      if (speechState.mood === "cry") { moodFace.blinkTopL = moodFace.blinkTopR = 0.45; moodFace.squntL = moodFace.squntR = 0.50; moodFace.eyeLookY = -0.03; }
+      if (speechState.mood === "shy") { moodFace.eyeLookX = -0.04; moodFace.squntL = moodFace.squntR = 0.45; }
+      // Drive Naoki's Tertawa morph proportionally too
+      const openSum = Object.values(weights).reduce((a, b) => a + b, 0);
+      moodFace.mouthA = Math.min(1, openSum);
+      stage.setManualFace(moodFace);
+      stage.setDirectMouth(weights);
+
+      const done = speechState.audioEl
+        ? speechState.audioEl.ended
+        : !sp.active;
+      if (done) stopSpeech();
+    }
+  }
+
+  // ---- Init ----
+  async function init() {
+    renderEyeSliders();
+    renderCharStrip();
+    selectScene(SCENE_GALLERY[0].id);
+    renderAuditTable();
+
+    $("loadingMask").classList.add("show");
+    $("loadingMask").textContent = "Memuat pustaka 76 klip animasi (71 Aksi + 5 Ekspresi Ekstrem)…";
+    const [manifest] = await Promise.all([
+      fetch("/shared/animations/halo_clips_manifest.json").then((r) => r.json()),
+      stage.loadAnimationLibrary("/shared/animations/halo_clips_all.glb"),
+    ]);
+    animManifest = manifest;
+    allClips = [...manifest.catalog, ...manifest.extreme];
+    renderPackFilters();
+    renderClipList();
+
+    await selectCharacter("popo");
+    stage.resize();
+    stage.start();
+    window.addEventListener("resize", () => stage.resize());
+    requestAnimationFrame(liveLoop);
+  }
+
+  init().catch((err) => {
+    console.error(err);
+    $("loadingMask").classList.add("show");
+    $("loadingMask").textContent = `Gagal memuat showcase: ${err.message}`;
+  });
+</script>
+</body>
+</html>

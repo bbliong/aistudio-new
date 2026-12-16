@@ -1,0 +1,61 @@
+{
+  "id": "bobol_showcase",
+  "characterId": "bobol",
+  "title": "Bobol · Full Showcase (71 Aksi + 21 Viseme + Ekspresi Ekstrem)",
+  "rigType": "halo_cat",
+  "defaultScene": "intro_clip",
+  "eyeShader": "halo_expressive",
+  "glb": "/shared/characters/bobol/bobol_showcase.glb",
+  "outlineTexture": "/blender/characters/bobol/Body_Outline.png",
+  "scale": 0.72,
+  "fps": 24,
+  "frameCount": 192,
+  "duration": 8.0,
+  "mouthShapes": [
+    "Jaw Mid",
+    "Jaw Open",
+    "Mouth A",
+    "Mouth I",
+    "Mouth U",
+    "Mouth E",
+    "Mouth O",
+    "Mouth MBP",
+    "Mouth FV",
+    "Mouth SZ",
+    "Mouth L",
+    "Mouth TD",
+    "Smile",
+    "Grin",
+    "Laugh",
+    "Frown",
+    "Quiver",
+    "Snarl",
+    "Smirk.L",
+    "Smirk.R"
+  ],
+  "handShapes": [
+    "Kepal",
+    "Buka",
+    "Tunjuk",
+    "Genggam"
+  ],
+  "npr": {
+    "cameraLensMm": 150,
+    "steppedFps": 12,
+    "eyebrowOutline": false,
+    "outlinePx": 3.0
+  },
+  "eyeLookKeys": [],
+  "eyelidColors": {
+    "L": [
+      0.9294,
+      0.6235,
+      0.3137
+    ],
+    "R": [
+      0.9294,
+      0.6235,
+      0.3137
+    ]
+  }
+}
