@@ -241,20 +241,13 @@ def synthesize_flat_eye_png(size=1024):
     uu, vv = np.meshgrid(lin, lin)
     px, py = uu - 0.5, vv - 0.5
     # r8: pupil ikut bakpao - lebih lebar daripada tinggi di UV.
-    r = np.sqrt((px * 2.60) ** 2 + (py * 2.92) ** 2)
+    r = np.sqrt((px * 2.95) ** 2 + (py * 2.60) ** 2)  # pupil agak lonjong vertikal (user 22:26)
     # pupil hitam besar r<0.62, tepi cel keras (tanpa gradasi)
     pupil = (r < 0.62).astype(np.float32)
     rgb = np.zeros((size, size, 3), dtype=np.float32)
     for c in range(3):
         rgb[..., c] = EYE_WHITE[c] * (1.0 - pupil) + PUPIL[c] * pupil
-    # dua titik kilau putih, posisi sama dengan bake v2 (tepi keras)
-    d_big = np.sqrt((px - (-0.095)) ** 2 + (py - 0.135) ** 2)
-    d_sml = np.sqrt((px - 0.105) ** 2 + (py - (-0.105)) ** 2)
-    hi = np.maximum(
-        (d_big < 0.050).astype(np.float32),
-        (d_sml < 0.022).astype(np.float32),
-    )[..., None]
-    rgb = rgb * (1.0 - hi) + np.float32(255.0) * hi
+    # tanpa kilau putih di dalam pupil (user 22:26): pupil hitam pekat
     raw = rgb.round().clip(0, 255).astype(np.uint8).reshape(-1)
     png = encode_png_raw(size, size, bytes(raw), has_alpha=False)
     return png
@@ -272,7 +265,7 @@ def flatten_baked_textures(doc, data, geo):
         name = img["name"]
         if name == "Naoki_Mata_Baked":
             png = synthesize_flat_eye_png()
-            details = "putih + pupil hitam + kilau"
+            details = "putih + pupil hitam pekat tanpa kilau"
         elif name in atlases:
             part, size = atlases[name]
             atlas = paint_atlas(part, geo[part], size)
@@ -361,12 +354,12 @@ def center_pupils(doc, app, geo):
     ke dalam (menuju hidung) dan sedikit ke atas seperti referensi. Kilau
     ikut karena satu tekstur. Gaze shader tetap bekerja di atasnya.
     """
-    for name, du in (("Mata.L", .034), ("Mata.R", -.034)):
+    for name, du in (("Mata.L", .020), ("Mata.R", -.020)):  # geser sedikit ke dalam, tidak pas tengah
         mesh = next(m for m in doc["meshes"] if m["name"] == name)
         prim, src = mesh["primitives"][0], geo[name][0]
         uv = np.asarray(src["uv"], dtype=np.float64).reshape(-1, 2).copy()
         uv[:, 0] = np.clip(uv[:, 0] + du, .001, .999)
-        uv[:, 1] = np.clip(uv[:, 1] - .022, .001, .999)
+        uv[:, 1] = np.clip(uv[:, 1] - .010, .001, .999)  # sedikit ke atas ala referensi
         prim["attributes"]["TEXCOORD_0"] = app.floats(uv, "VEC2", 34962)
 
 
