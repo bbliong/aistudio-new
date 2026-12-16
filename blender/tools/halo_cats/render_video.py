@@ -60,8 +60,12 @@ def overlay(meta, img_path, frame):
     ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(ov)
     if shot.get("cardText"):
-        font = load_font(int(h * 0.105))
         lines = shot["cardText"].split("\n")
+        size = int(h * 0.105)
+        font = load_font(size)
+        while size > 10 and max(draw.textlength(l, font=font) for l in lines) > w * 0.86:
+            size -= 2
+            font = load_font(size)
         total_h = len(lines) * int(h * 0.13)
         y = (h - total_h) // 2
         for line in lines:
