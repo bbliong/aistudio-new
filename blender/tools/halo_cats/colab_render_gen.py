@@ -34,7 +34,8 @@ if not os.path.exists("blender/blender"):
     subprocess.run(["mkdir", "-p", "blender"], check=True)
     subprocess.run(["tar", "-xf", "blender.tar.xz", "-C", "blender", "--strip-components=1"], check=True)
 print(subprocess.run(["blender/blender", "--version"], capture_output=True, text=True).stdout[:80], flush=True)
-print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout, flush=True)
+import shutil
+print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout if shutil.which("nvidia-smi") else "CPU session", flush=True)
 cmd = ["blender/blender", "-b", {blend!r}, "--factory-startup", "--disable-autoexec",
        "--python-exit-code", "1", "-P", "render_video.py", "--",
        "--meta", "shot.json", "--out", "out.mp4", "--audio", "musik.mp3", "--gpu"]
