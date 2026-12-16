@@ -1166,7 +1166,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         if (info.role === "eye") {
           if (isRightSide) haloMataR.push(obj);
           else haloMataL.push(obj);
-        } else if (/^(Air mata|Garis (tawa|tangis))/i.test(matName)) {
+        } else if (/^(Air mata|Garis (tawa|tangis|kelopak atas))/i.test(matName)) {
           obj.visible = false;
           flatFaceLayers.set(obj, matName);
         } else if (/^Lash/i.test(meshName) || /^Lash/i.test(parentName)) {
@@ -1545,7 +1545,11 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     if (flatFace) {
       // GLTFLoader normalizes node names. Material labels keep spaces intact.
       for (const [mesh, label] of flatFaceLayers) {
-        mesh.visible = label.startsWith("Air mata") ? flatFace.tears : label === flatFace.lid;
+        // r9: garis kelopak atas hanya saat mata terbuka; saat terpejam
+        // garis tawa/tangis tunggal yang tampil (bukan alis ganda).
+        mesh.visible = label.startsWith("Air mata") ? flatFace.tears
+          : label.startsWith("Garis kelopak") ? !flatFace.lid
+          : label === flatFace.lid;
       }
       for (const eye of [...haloMataL, ...haloMataR]) eye.visible = !flatFace.lid;
     }

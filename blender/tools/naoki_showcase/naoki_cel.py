@@ -1,4 +1,4 @@
-"""Naoki r8. Morph koreksi di atas Draco v2, lalu lukis warna cel dalam pose bind."""
+"""Naoki r9. Morph koreksi di atas Draco v2, lalu lukis warna cel dalam pose bind."""
 
 import numpy as np
 
@@ -35,6 +35,13 @@ def face_delta(name, points):
         delta[:, 1] = .026 * jaw
         # Ratakan ujung di tengah bawah dagu pada sambungan leher.
         delta[:, 1] += np.maximum(1.052 - y, 0) * np.clip((z - .02) / .09, 0, 1)
+        # r9: kuping kurang naik -> angkat tonjolan telinga (|x| besar, pita
+        # y pipi-mata) sejajar mata ala referensi; kepala/pipi tidak ikut.
+        ear_side = np.clip((np.abs(x) - .355) / .07, 0, 1)
+        ear_band = np.clip((y - 1.06) / .10, 0, 1) * np.clip((1.50 - y) / .12, 0, 1)
+        ear = ear_side**2 * (3 - 2 * ear_side) * ear_band
+        delta[:, 1] += .058 * ear
+        delta[:, 0] += .008 * np.sign(x) * ear
     elif name == "Naoki \u2022 rambut":
         # r6: angkat rambut sisi (sideburn) agar batas pipi chubby terbaca.
         side = np.clip((np.abs(x) - .27) / .16, 0, 1)

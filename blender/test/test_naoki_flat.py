@@ -168,7 +168,8 @@ class NaokiFlat(unittest.TestCase):
     def test_r3_skin_and_colors(self):
         from tools.naoki_showcase.flatten_v2 import srgb_to_linear
         expected = {
-            "Blush": (255, 138, 128), "Naoki • tudung": (255, 213, 79),
+            "Blush": (255, 168, 158),  # r9 lebih tipis
+            "Naoki • tudung": (255, 213, 79),
             "Air mata": (179, 229, 252), "Popok • perekat": (100, 181, 246),
         }
         slots = self.doc["skins"][0]["joints"]
@@ -282,7 +283,12 @@ class NaokiFlat(unittest.TestCase):
                 np.testing.assert_allclose(delta, face_delta(name, pos), atol=1e-6)
                 new = pos + delta
                 if name == HEAD:
-                    np.testing.assert_array_equal(new[pos[:, 1] >= 1.21], pos[pos[:, 1] >= 1.21])
+                    # wajah tengah atas tidak berubah; kuping r9 naik di sisi
+                    mid = (pos[:, 1] >= 1.21) & (np.abs(pos[:, 0]) < .30)
+                    np.testing.assert_array_equal(new[mid], pos[mid])
+                    ear = (np.abs(pos[:, 0]) > .42) & (pos[:, 1] > 1.15) & (pos[:, 1] < 1.42)
+                    if ear.any():
+                        self.assertGreater(float(delta[ear, 1].max()), .04)
                     jaw = (pos[:, 1] < 1.09) & (pos[:, 2] > 0)
                     if jaw.any():
                         # r8: dagu dikecilkan lagi, lebar rahang bawah <80% asal

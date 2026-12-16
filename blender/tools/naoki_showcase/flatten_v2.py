@@ -595,7 +595,7 @@ def write_meta():
     meta = {
         "id": "naoki_2d_flat",
         "characterId": "naoki",
-        "title": "Naoki · R8 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
+        "title": "Naoki · R9 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
         "rigType": "halo_cat",
         "defaultScene": "intro_clip",
         "defaultClip": DANCE,

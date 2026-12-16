@@ -20,7 +20,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 
 # palet (turnaround user 16:10) ------------------------------------------------
-BLUSH = (0xFF, 0x8A, 0x80)
+BLUSH = (0xFF, 0xA8, 0x9E)  # r9: blush lebih tipis/lembut dari #FF8A80
 TRIM_YELLOW = (0xFF, 0xD5, 0x4F)
 HOODIE_BLUE = (0x64, 0xB5, 0xF6)
 TAB_EDGE = (0x2F, 0x6F, 0xB3)  # tepi perekat biru lebih tua
@@ -284,9 +284,10 @@ def build_extras(doc, app, geo):
     # tudung di punggung
     b.hood()
 
-    # blush dua sisi di pipi (di bawah mata, di luar sudut mulut)
+    # blush dua sisi di pipi; r9: lebih kecil/tipis dan naik mendekati
+    # bawah mata ala referensi (pusat 1.157 -> 1.198)
     for side, sx in (("L", 1.0), ("R", -1.0)):
-        xy, tris = disc_xy(sx * 0.231, 1.157, ellipse_fn(0.065, 0.040), rings=4, segs=28)
+        xy, tris = disc_xy(sx * 0.231, 1.198, ellipse_fn(0.050, 0.029), rings=4, segs=28)
         b.decal(f"Blush.{side}", "Blush", BLUSH, head, xy, tris, 0.006)
 
     # r8 ala referensi turnaround: TANPA bulu mata menjulur; lingkaran atas
