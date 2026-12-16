@@ -1,0 +1,781 @@
+{
+ "id": "dance",
+ "title": "Pesta Menari Keluarga Halo",
+ "kind": "dance",
+ "blendName": "Dance_Keluarga",
+ "cast": [
+  "popo",
+  "cupi",
+  "bambang",
+  "belang",
+  "bobol",
+  "ido",
+  "naoki"
+ ],
+ "shots": [
+  {
+   "title": "Panggung Menyala",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "stage",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -3.3,
+      0.5
+     ],
+     "actions": [
+      "AN_Popo_spin_star",
+      "AN_Popo_12_kicks"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "cupi": {
+     "pos": [
+      -2.2,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_high_arm_sway"
+     ],
+     "mood": "laugh",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "bambang": {
+     "pos": [
+      -1.1,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_06_sway",
+      "AN_Popo_spin_brake"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "belang": {
+     "pos": [
+      0.0,
+      -0.1
+     ],
+     "actions": [
+      "AN_Popo_12_kicks",
+      "AN_Popo_ball_bounce_duo"
+     ],
+     "mood": "laugh",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "bobol": {
+     "pos": [
+      1.1,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_high_arm_sway",
+      "AN_Popo_spin_star"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "ido": {
+     "pos": [
+      2.2,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_spin_brake",
+      "AN_Popo_leap"
+     ],
+     "mood": "laugh",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "naoki": {
+     "pos": [
+      3.3,
+      0.5
+     ],
+     "actions": [
+      "AN_Popo_ball_bounce_duo",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "bambang",
+     "text": "Satu, dua, tiga, mulai!"
+    },
+    {
+     "speaker": "popo",
+     "text": "Semua siap menari?"
+    }
+   ],
+   "badge": "♪ Gerakan 1",
+   "cardText": "PESTA MENARI KELUARGA HALO"
+  },
+  {
+   "title": "Goyang Ekor",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "stage",
+   "camera": {
+    "target": [
+     0.0,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -1.5,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_high_arm_sway"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "cupi": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_06_sway",
+      "AN_Popo_spin_brake"
+     ],
+     "mood": "laugh",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "bobol": {
+     "pos": [
+      1.5,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_12_kicks",
+      "AN_Popo_ball_bounce_duo"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Goyang ekor ke kiri!"
+    },
+    {
+     "speaker": "bobol",
+     "text": "Lalu ke kanan!"
+    }
+   ],
+   "badge": "♪ Gerakan 2"
+  },
+  {
+   "title": "Putar Cepat",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "stage",
+   "camera": {
+    "target": [
+     0.0,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      0.0,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_06_sway",
+      "AN_Popo_spin_brake"
+     ],
+     "mood": "excited",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Putar! Putar!"
+    }
+   ],
+   "badge": "♪ Gerakan 3"
+  },
+  {
+   "title": "Lompat Kecil",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "stage",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "bambang": {
+     "pos": [
+      -2.1,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_12_kicks",
+      "AN_Popo_ball_bounce_duo"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "belang": {
+     "pos": [
+      -0.7,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_high_arm_sway",
+      "AN_Popo_spin_star"
+     ],
+     "mood": "laugh",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "ido": {
+     "pos": [
+      0.7,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_spin_brake",
+      "AN_Popo_leap"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "popo": {
+     "pos": [
+      2.1,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_ball_bounce_duo",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "laugh",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Lompat kecil saja, ya."
+    },
+    {
+     "speaker": "ido",
+     "text": "Aku bisa tinggi!"
+    }
+   ],
+   "badge": "♪ Gerakan 4"
+  },
+  {
+   "title": "Tepuk Tangan",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "stage",
+   "camera": {
+    "target": [
+     0.0,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "cupi": {
+     "pos": [
+      -1.5,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_high_arm_sway",
+      "AN_Popo_spin_star"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "bobol": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_spin_brake",
+      "AN_Popo_leap"
+     ],
+     "mood": "laugh",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "ido": {
+     "pos": [
+      1.5,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_ball_bounce_duo",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Tepuk tangan dua kali!"
+    },
+    {
+     "speaker": "bobol",
+     "text": "Prak! Prak!"
+    }
+   ],
+   "badge": "♪ Gerakan 5"
+  },
+  {
+   "title": "Naoki Ikut",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "stage",
+   "camera": {
+    "target": [
+     0.85,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "naoki": {
+     "pos": [
+      -0.85,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_spin_brake",
+      "AN_Popo_leap"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "popo": {
+     "pos": [
+      0.85,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_ball_bounce_duo",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "laugh",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "naoki",
+     "text": "Awa!"
+    },
+    {
+     "speaker": "popo",
+     "text": "Naoki ikut menari!"
+    }
+   ],
+   "badge": "♪ Gerakan 6"
+  },
+  {
+   "title": "Lingkaran Keluarga",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "stage",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -3.3,
+      0.5
+     ],
+     "actions": [
+      "AN_Popo_ball_bounce_duo",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "cupi": {
+     "pos": [
+      -2.2,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_spin_star",
+      "AN_Popo_12_kicks"
+     ],
+     "mood": "laugh",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "bambang": {
+     "pos": [
+      -1.1,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_high_arm_sway"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "belang": {
+     "pos": [
+      0.0,
+      -0.1
+     ],
+     "actions": [
+      "AN_Popo_06_sway",
+      "AN_Popo_spin_brake"
+     ],
+     "mood": "laugh",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "bobol": {
+     "pos": [
+      1.1,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_12_kicks",
+      "AN_Popo_ball_bounce_duo"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "ido": {
+     "pos": [
+      2.2,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_high_arm_sway",
+      "AN_Popo_spin_star"
+     ],
+     "mood": "laugh",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "naoki": {
+     "pos": [
+      3.3,
+      0.5
+     ],
+     "actions": [
+      "AN_Popo_spin_brake",
+      "AN_Popo_leap"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "bambang",
+     "text": "Putar bersama, satu lingkaran!"
+    },
+    {
+     "speaker": "belang",
+     "text": "Pegang tangan Naoki."
+    }
+   ],
+   "badge": "♪ Gerakan 7"
+  },
+  {
+   "title": "Pose Terakhir",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "stage",
+   "camera": {
+    "target": [
+     0.7,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -2.1,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_spin_star",
+      "AN_Popo_12_kicks"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "cupi": {
+     "pos": [
+      -0.7,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_high_arm_sway"
+     ],
+     "mood": "laugh",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "belang": {
+     "pos": [
+      0.7,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_06_sway",
+      "AN_Popo_spin_brake"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    },
+    "naoki": {
+     "pos": [
+      2.1,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_12_kicks",
+      "AN_Popo_ball_bounce_duo"
+     ],
+     "mood": "laugh",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.07
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Pose hebat, semuanya!"
+    },
+    {
+     "speaker": "naoki",
+     "text": "Awa!"
+    }
+   ],
+   "badge": "♪ Gerakan 8"
+  }
+ ]
+}

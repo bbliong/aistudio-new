@@ -1,0 +1,381 @@
+{
+  "id": "dance",
+  "title": "Pesta Menari Keluarga Halo",
+  "kind": "dance",
+  "fps": 24,
+  "totalFrames": 1152,
+  "durationSec": 48.0,
+  "resolution": {
+    "width": 404,
+    "height": 302
+  },
+  "cast": {
+    "popo": "Popo",
+    "cupi": "Cupi",
+    "bambang": "Bambang",
+    "belang": "Belang",
+    "bobol": "Bobol",
+    "ido": "Ido",
+    "naoki": "Naoki"
+  },
+  "usedCatalogActions": [
+    "AN_Popo_06_sway",
+    "AN_Popo_12_kicks",
+    "AN_Popo_ball_bounce_duo",
+    "AN_Popo_high_arm_sway",
+    "AN_Popo_leap",
+    "AN_Popo_spin_brake",
+    "AN_Popo_spin_star"
+  ],
+  "shotCount": 8,
+  "shots": [
+    {
+      "id": "S01",
+      "title": "Panggung Menyala",
+      "start": 1,
+      "end": 144,
+      "framing": "Wide",
+      "env": "stage",
+      "qaFrame": 73,
+      "badge": "♪ Gerakan 1",
+      "cardText": "PESTA MENARI KELUARGA HALO",
+      "characters": [
+        "popo",
+        "cupi",
+        "bambang",
+        "belang",
+        "bobol",
+        "ido",
+        "naoki"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Goyang Ekor",
+      "start": 145,
+      "end": 288,
+      "framing": "Medium",
+      "env": "stage",
+      "qaFrame": 217,
+      "badge": "♪ Gerakan 2",
+      "cardText": null,
+      "characters": [
+        "popo",
+        "cupi",
+        "bobol"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Putar Cepat",
+      "start": 289,
+      "end": 432,
+      "framing": "Close-up",
+      "env": "stage",
+      "qaFrame": 361,
+      "badge": "♪ Gerakan 3",
+      "cardText": null,
+      "characters": [
+        "popo"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Lompat Kecil",
+      "start": 433,
+      "end": 576,
+      "framing": "Wide",
+      "env": "stage",
+      "qaFrame": 505,
+      "badge": "♪ Gerakan 4",
+      "cardText": null,
+      "characters": [
+        "bambang",
+        "belang",
+        "ido",
+        "popo"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Tepuk Tangan",
+      "start": 577,
+      "end": 720,
+      "framing": "Medium",
+      "env": "stage",
+      "qaFrame": 649,
+      "badge": "♪ Gerakan 5",
+      "cardText": null,
+      "characters": [
+        "cupi",
+        "bobol",
+        "ido"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Naoki Ikut",
+      "start": 721,
+      "end": 864,
+      "framing": "Close-up",
+      "env": "stage",
+      "qaFrame": 793,
+      "badge": "♪ Gerakan 6",
+      "cardText": null,
+      "characters": [
+        "naoki",
+        "popo"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Lingkaran Keluarga",
+      "start": 865,
+      "end": 1008,
+      "framing": "Wide",
+      "env": "stage",
+      "qaFrame": 937,
+      "badge": "♪ Gerakan 7",
+      "cardText": null,
+      "characters": [
+        "popo",
+        "cupi",
+        "bambang",
+        "belang",
+        "bobol",
+        "ido",
+        "naoki"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Pose Terakhir",
+      "start": 1009,
+      "end": 1152,
+      "framing": "Medium",
+      "env": "stage",
+      "qaFrame": 1081,
+      "badge": "♪ Gerakan 8",
+      "cardText": null,
+      "characters": [
+        "popo",
+        "cupi",
+        "belang",
+        "naoki"
+      ]
+    }
+  ],
+  "subtitles": [
+    {
+      "index": 1,
+      "shotId": "S01",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 7,
+      "endFrame": 65,
+      "text": "Satu, dua, tiga, mulai!",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 2,
+      "shotId": "S01",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 79,
+      "endFrame": 137,
+      "text": "Semua siap menari?",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 3,
+      "shotId": "S02",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 151,
+      "endFrame": 209,
+      "text": "Goyang ekor ke kiri!",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 4,
+      "shotId": "S02",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 223,
+      "endFrame": 281,
+      "text": "Lalu ke kanan!",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 5,
+      "shotId": "S03",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 295,
+      "endFrame": 425,
+      "text": "Putar! Putar!",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 6,
+      "shotId": "S04",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 439,
+      "endFrame": 497,
+      "text": "Lompat kecil saja, ya.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 7,
+      "shotId": "S04",
+      "speaker": "ido",
+      "speakerLabel": "Ido",
+      "startFrame": 511,
+      "endFrame": 569,
+      "text": "Aku bisa tinggi!",
+      "color": [
+        182,
+        224,
+        245
+      ]
+    },
+    {
+      "index": 8,
+      "shotId": "S05",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 583,
+      "endFrame": 641,
+      "text": "Tepuk tangan dua kali!",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 9,
+      "shotId": "S05",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 655,
+      "endFrame": 713,
+      "text": "Prak! Prak!",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 10,
+      "shotId": "S06",
+      "speaker": "naoki",
+      "speakerLabel": "Naoki",
+      "startFrame": 727,
+      "endFrame": 785,
+      "text": "Awa!",
+      "color": [
+        170,
+        210,
+        255
+      ]
+    },
+    {
+      "index": 11,
+      "shotId": "S06",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 799,
+      "endFrame": 857,
+      "text": "Naoki ikut menari!",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 12,
+      "shotId": "S07",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 871,
+      "endFrame": 929,
+      "text": "Putar bersama, satu lingkaran!",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 13,
+      "shotId": "S07",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 943,
+      "endFrame": 1001,
+      "text": "Pegang tangan Naoki.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 14,
+      "shotId": "S08",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 1015,
+      "endFrame": 1073,
+      "text": "Pose hebat, semuanya!",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 15,
+      "shotId": "S08",
+      "speaker": "naoki",
+      "speakerLabel": "Naoki",
+      "startFrame": 1087,
+      "endFrame": 1145,
+      "text": "Awa!",
+      "color": [
+        170,
+        210,
+        255
+      ]
+    }
+  ],
+  "sfx": []
+}

@@ -1,0 +1,779 @@
+{
+ "id": "latihan",
+ "title": "Kelas Gerak Bu Belang",
+ "kind": "latihan",
+ "blendName": "Latihan_Gerak",
+ "cast": [
+  "popo",
+  "cupi",
+  "belang",
+  "bobol",
+  "ido",
+  "naoki"
+ ],
+ "shots": [
+  {
+   "title": "Lompat Dulu",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.4,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.3,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_43_explain",
+      "AN_Popo_47_point"
+     ],
+     "mood": "warm",
+     "rotZ": 16,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "popo": {
+     "pos": [
+      1.5499999999999998,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_leap"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.05
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Lompat pelan, mendarat lembut."
+    },
+    {
+     "speaker": "popo",
+     "text": "Aku coba, Bu!"
+    }
+   ],
+   "badge": "Gerakan: Lompat"
+  },
+  {
+   "title": "Putar Badan",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.3,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_43_explain",
+      "AN_Popo_47_point"
+     ],
+     "mood": "warm",
+     "rotZ": 16,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      0.7,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_spin_star"
+     ],
+     "mood": "excited",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    },
+    "bobol": {
+     "pos": [
+      2.2,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_spin_star"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Putar badan, tangan di pinggang."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Sudah, Bu!"
+    }
+   ],
+   "badge": "Gerakan: Putar"
+  },
+  {
+   "title": "Jongkok Rapi",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.4,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.3,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_43_explain",
+      "AN_Popo_47_point"
+     ],
+     "mood": "warm",
+     "rotZ": 16,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "ido": {
+     "pos": [
+      1.5499999999999998,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_feline",
+      "AN_Popo_crawl_to_stand"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Jongkok, lutut jangan keluar."
+    },
+    {
+     "speaker": "ido",
+     "text": "Aku bisa, Bu!"
+    }
+   ],
+   "badge": "Gerakan: Jongkok"
+  },
+  {
+   "title": "Tepuk Tiga Kali",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.4,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.3,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_43_explain",
+      "AN_Popo_47_point"
+     ],
+     "mood": "warm",
+     "rotZ": 16,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "popo": {
+     "pos": [
+      0.7,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_palms_respond",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "excited",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    },
+    "bobol": {
+     "pos": [
+      2.2,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_palms_respond",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Tepuk tiga kali, keras!"
+    },
+    {
+     "speaker": "bobol",
+     "text": "Satu, dua, tiga!"
+    }
+   ],
+   "badge": "Gerakan: Tepuk tangan"
+  },
+  {
+   "title": "Lari di Tempat",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.3,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_43_explain",
+      "AN_Popo_47_point"
+     ],
+     "mood": "warm",
+     "rotZ": 16,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      0.7,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_start_sprint",
+      "AN_Popo_run_chase"
+     ],
+     "mood": "excited",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.05
+    },
+    "ido": {
+     "pos": [
+      2.2,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_start_sprint",
+      "AN_Popo_run_chase"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.05
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Lari di tempat, angkat lutut."
+    },
+    {
+     "speaker": "ido",
+     "text": "Cepat sekali, Bu!"
+    }
+   ],
+   "badge": "Gerakan: Lari di tempat"
+  },
+  {
+   "title": "Regangkan Badan",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.4,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.3,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_43_explain",
+      "AN_Popo_47_point"
+     ],
+     "mood": "warm",
+     "rotZ": 16,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "popo": {
+     "pos": [
+      1.5499999999999998,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_stretch"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Angkat tangan, regangkan badan."
+    },
+    {
+     "speaker": "popo",
+     "text": "Tarik napas panjang."
+    }
+   ],
+   "badge": "Gerakan: Regangkan badan"
+  },
+  {
+   "title": "Satu Kaki",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.4,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.3,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_43_explain",
+      "AN_Popo_47_point"
+     ],
+     "mood": "warm",
+     "rotZ": 16,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "bobol": {
+     "pos": [
+      1.5499999999999998,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_ball_stand",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Berdiri satu kaki, sepuluh hitungan."
+    },
+    {
+     "speaker": "bobol",
+     "text": "Jangan goyang, ya!"
+    }
+   ],
+   "badge": "Gerakan: Keseimbangan satu kaki"
+  },
+  {
+   "title": "Merangkak Pelan",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.3,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_43_explain",
+      "AN_Popo_47_point"
+     ],
+     "mood": "warm",
+     "rotZ": 16,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "ido": {
+     "pos": [
+      0.7,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_crawl_to_stand"
+     ],
+     "mood": "excited",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    },
+    "naoki": {
+     "pos": [
+      2.2,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_crawl_to_stand"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Merangkak pelan, punggung lurus."
+    },
+    {
+     "speaker": "naoki",
+     "text": "Awa!"
+    }
+   ],
+   "badge": "Gerakan: Merangkak"
+  },
+  {
+   "title": "Melambai Tangan",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.4,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.3,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_43_explain",
+      "AN_Popo_47_point"
+     ],
+     "mood": "warm",
+     "rotZ": 16,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "popo": {
+     "pos": [
+      0.7,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_49_present",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "excited",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    },
+    "cupi": {
+     "pos": [
+      2.2,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_49_present",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Melambai ke kanan dan kiri."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Halo, halo!"
+    }
+   ],
+   "badge": "Gerakan: Melambai"
+  },
+  {
+   "title": "Membungkuk Sopan",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.3,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_43_explain",
+      "AN_Popo_47_point"
+     ],
+     "mood": "warm",
+     "rotZ": 16,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "popo": {
+     "pos": [
+      -0.6000000000000001,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_pickup",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    },
+    "cupi": {
+     "pos": [
+      0.7,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_pickup",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "excited",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    },
+    "bobol": {
+     "pos": [
+      2.0,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_pickup",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    },
+    "ido": {
+     "pos": [
+      3.3,
+      0.4
+     ],
+     "actions": [
+      "AN_Popo_pickup",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.0
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Membungkuk sopan, lalu berdiri."
+    },
+    {
+     "speaker": "popo",
+     "text": "Terima kasih, Bu Belang!"
+    }
+   ],
+   "badge": "Gerakan: Membungkuk"
+  }
+ ]
+}

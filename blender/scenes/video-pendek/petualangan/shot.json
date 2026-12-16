@@ -1,0 +1,471 @@
+{
+  "id": "petualangan",
+  "title": "Harta Karun Kotak Bekal",
+  "kind": "petualangan",
+  "fps": 24,
+  "totalFrames": 1440,
+  "durationSec": 60.0,
+  "resolution": {
+    "width": 404,
+    "height": 302
+  },
+  "cast": {
+    "popo": "Popo",
+    "cupi": "Cupi",
+    "bambang": "Bambang",
+    "belang": "Belang",
+    "bobol": "Bobol",
+    "ido": "Ido",
+    "naoki": "Naoki"
+  },
+  "usedCatalogActions": [
+    "AN_Popo_25_glance",
+    "AN_Popo_47_point",
+    "AN_Popo_leap",
+    "AN_Popo_walk_to_crawl"
+  ],
+  "shotCount": 10,
+  "shots": [
+    {
+      "id": "S01",
+      "title": "Mulai dari Kiri",
+      "start": 1,
+      "end": 144,
+      "framing": "Wide",
+      "env": "outdoor",
+      "qaFrame": 73,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "bambang",
+        "popo"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Peta Kecil",
+      "start": 145,
+      "end": 288,
+      "framing": "Medium",
+      "env": "outdoor",
+      "qaFrame": 217,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "cupi",
+        "bobol"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Rumput Tinggi",
+      "start": 289,
+      "end": 432,
+      "framing": "Wide",
+      "env": "outdoor",
+      "qaFrame": 361,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "ido",
+        "popo"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Bunga Merah",
+      "start": 433,
+      "end": 576,
+      "framing": "Close-up",
+      "env": "outdoor",
+      "qaFrame": 505,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "bobol",
+        "cupi"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Jembatan Kayu",
+      "start": 577,
+      "end": 720,
+      "framing": "Medium",
+      "env": "outdoor",
+      "qaFrame": 649,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "bambang",
+        "ido"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Pohon Besar",
+      "start": 721,
+      "end": 864,
+      "framing": "Wide",
+      "env": "outdoor",
+      "qaFrame": 793,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "cupi",
+        "popo",
+        "naoki"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Kotak Bekal",
+      "start": 865,
+      "end": 1008,
+      "framing": "Close-up",
+      "env": "outdoor",
+      "qaFrame": 937,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "popo",
+        "cupi"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Buka Tutup",
+      "start": 1009,
+      "end": 1152,
+      "framing": "Medium",
+      "env": "outdoor",
+      "qaFrame": 1081,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "bambang",
+        "belang"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Makan Bersama",
+      "start": 1153,
+      "end": 1296,
+      "framing": "Wide",
+      "env": "outdoor",
+      "qaFrame": 1225,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "popo",
+        "cupi",
+        "bambang",
+        "belang",
+        "bobol",
+        "ido",
+        "naoki"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Pulang ke Kanan",
+      "start": 1297,
+      "end": 1440,
+      "framing": "Wide",
+      "env": "outdoor",
+      "qaFrame": 1369,
+      "badge": null,
+      "cardText": "HARTA KARUN\nDITEMUKAN!",
+      "characters": [
+        "popo",
+        "cupi",
+        "belang",
+        "naoki"
+      ]
+    }
+  ],
+  "subtitles": [
+    {
+      "index": 1,
+      "shotId": "S01",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 7,
+      "endFrame": 65,
+      "text": "Kita mulai dari sini.",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 2,
+      "shotId": "S01",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 79,
+      "endFrame": 137,
+      "text": "Cari harta karun!",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 3,
+      "shotId": "S02",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 151,
+      "endFrame": 209,
+      "text": "Peta bilang ke kanan.",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 4,
+      "shotId": "S02",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 223,
+      "endFrame": 281,
+      "text": "Ayo jalan pelan.",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 5,
+      "shotId": "S03",
+      "speaker": "ido",
+      "speakerLabel": "Ido",
+      "startFrame": 295,
+      "endFrame": 353,
+      "text": "Rumputnya tinggi sekali!",
+      "color": [
+        182,
+        224,
+        245
+      ]
+    },
+    {
+      "index": 6,
+      "shotId": "S03",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 367,
+      "endFrame": 425,
+      "text": "Lewat sini, hati-hati.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 7,
+      "shotId": "S04",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 439,
+      "endFrame": 497,
+      "text": "Bunga merah, bukan harta.",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 8,
+      "shotId": "S04",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 511,
+      "endFrame": 569,
+      "text": "Lanjut ke kanan!",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 9,
+      "shotId": "S05",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 583,
+      "endFrame": 641,
+      "text": "Seberangi jembatan satu-satu.",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 10,
+      "shotId": "S05",
+      "speaker": "ido",
+      "speakerLabel": "Ido",
+      "startFrame": 655,
+      "endFrame": 713,
+      "text": "Aku duluan, Ayah!",
+      "color": [
+        182,
+        224,
+        245
+      ]
+    },
+    {
+      "index": 11,
+      "shotId": "S06",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 727,
+      "endFrame": 785,
+      "text": "Ada kotak di balik pohon?",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 12,
+      "shotId": "S06",
+      "speaker": "naoki",
+      "speakerLabel": "Naoki",
+      "startFrame": 799,
+      "endFrame": 857,
+      "text": "Awa!",
+      "color": [
+        170,
+        210,
+        255
+      ]
+    },
+    {
+      "index": 13,
+      "shotId": "S07",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 871,
+      "endFrame": 929,
+      "text": "Ketemu! Kotak bekal kita.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 14,
+      "shotId": "S07",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 943,
+      "endFrame": 1001,
+      "text": "Harta karunnya ternyata makanan!",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 15,
+      "shotId": "S08",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 1015,
+      "endFrame": 1073,
+      "text": "Buka pelan-pelan, ya.",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 16,
+      "shotId": "S08",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 1087,
+      "endFrame": 1145,
+      "text": "Isinya roti dan buah.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 17,
+      "shotId": "S09",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1159,
+      "endFrame": 1217,
+      "text": "Harta terbaik itu kebersamaan.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 18,
+      "shotId": "S09",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 1231,
+      "endFrame": 1289,
+      "text": "Setuju, anak hebat.",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 19,
+      "shotId": "S10",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 1303,
+      "endFrame": 1361,
+      "text": "Pulang ke kanan, bawa harta.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 20,
+      "shotId": "S10",
+      "speaker": "naoki",
+      "speakerLabel": "Naoki",
+      "startFrame": 1375,
+      "endFrame": 1433,
+      "text": "Awa!",
+      "color": [
+        170,
+        210,
+        255
+      ]
+    }
+  ],
+  "sfx": []
+}

@@ -1,0 +1,482 @@
+{
+  "id": "latihan",
+  "title": "Kelas Gerak Bu Belang",
+  "kind": "latihan",
+  "fps": 24,
+  "totalFrames": 1440,
+  "durationSec": 60.0,
+  "resolution": {
+    "width": 404,
+    "height": 302
+  },
+  "cast": {
+    "popo": "Popo",
+    "cupi": "Cupi",
+    "belang": "Belang",
+    "bobol": "Bobol",
+    "ido": "Ido",
+    "naoki": "Naoki"
+  },
+  "usedCatalogActions": [
+    "AN_Popo_06_sway",
+    "AN_Popo_43_explain",
+    "AN_Popo_46_soften",
+    "AN_Popo_47_point",
+    "AN_Popo_49_present",
+    "AN_Popo_ball_stand",
+    "AN_Popo_crawl_to_stand",
+    "AN_Popo_feline",
+    "AN_Popo_leap",
+    "AN_Popo_palms_respond",
+    "AN_Popo_pickup",
+    "AN_Popo_run_chase",
+    "AN_Popo_spin_star",
+    "AN_Popo_start_sprint",
+    "AN_Popo_stretch",
+    "AN_Popo_walk_to_crawl"
+  ],
+  "shotCount": 10,
+  "shots": [
+    {
+      "id": "S01",
+      "title": "Lompat Dulu",
+      "start": 1,
+      "end": 144,
+      "framing": "Medium",
+      "env": "room",
+      "qaFrame": 73,
+      "badge": "Gerakan: Lompat",
+      "cardText": null,
+      "characters": [
+        "belang",
+        "popo"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Putar Badan",
+      "start": 145,
+      "end": 288,
+      "framing": "Wide",
+      "env": "room",
+      "qaFrame": 217,
+      "badge": "Gerakan: Putar",
+      "cardText": null,
+      "characters": [
+        "belang",
+        "cupi",
+        "bobol"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Jongkok Rapi",
+      "start": 289,
+      "end": 432,
+      "framing": "Medium",
+      "env": "room",
+      "qaFrame": 361,
+      "badge": "Gerakan: Jongkok",
+      "cardText": null,
+      "characters": [
+        "belang",
+        "ido"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Tepuk Tiga Kali",
+      "start": 433,
+      "end": 576,
+      "framing": "Close-up",
+      "env": "room",
+      "qaFrame": 505,
+      "badge": "Gerakan: Tepuk tangan",
+      "cardText": null,
+      "characters": [
+        "belang",
+        "popo",
+        "bobol"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Lari di Tempat",
+      "start": 577,
+      "end": 720,
+      "framing": "Wide",
+      "env": "room",
+      "qaFrame": 649,
+      "badge": "Gerakan: Lari di tempat",
+      "cardText": null,
+      "characters": [
+        "belang",
+        "cupi",
+        "ido"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Regangkan Badan",
+      "start": 721,
+      "end": 864,
+      "framing": "Medium",
+      "env": "room",
+      "qaFrame": 793,
+      "badge": "Gerakan: Regangkan badan",
+      "cardText": null,
+      "characters": [
+        "belang",
+        "popo"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Satu Kaki",
+      "start": 865,
+      "end": 1008,
+      "framing": "Close-up",
+      "env": "room",
+      "qaFrame": 937,
+      "badge": "Gerakan: Keseimbangan satu kaki",
+      "cardText": null,
+      "characters": [
+        "belang",
+        "bobol"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Merangkak Pelan",
+      "start": 1009,
+      "end": 1152,
+      "framing": "Wide",
+      "env": "room",
+      "qaFrame": 1081,
+      "badge": "Gerakan: Merangkak",
+      "cardText": null,
+      "characters": [
+        "belang",
+        "ido",
+        "naoki"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Melambai Tangan",
+      "start": 1153,
+      "end": 1296,
+      "framing": "Medium",
+      "env": "room",
+      "qaFrame": 1225,
+      "badge": "Gerakan: Melambai",
+      "cardText": null,
+      "characters": [
+        "belang",
+        "popo",
+        "cupi"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Membungkuk Sopan",
+      "start": 1297,
+      "end": 1440,
+      "framing": "Wide",
+      "env": "room",
+      "qaFrame": 1369,
+      "badge": "Gerakan: Membungkuk",
+      "cardText": null,
+      "characters": [
+        "belang",
+        "popo",
+        "cupi",
+        "bobol",
+        "ido"
+      ]
+    }
+  ],
+  "subtitles": [
+    {
+      "index": 1,
+      "shotId": "S01",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 7,
+      "endFrame": 65,
+      "text": "Lompat pelan, mendarat lembut.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 2,
+      "shotId": "S01",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 79,
+      "endFrame": 137,
+      "text": "Aku coba, Bu!",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 3,
+      "shotId": "S02",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 151,
+      "endFrame": 209,
+      "text": "Putar badan, tangan di pinggang.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 4,
+      "shotId": "S02",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 223,
+      "endFrame": 281,
+      "text": "Sudah, Bu!",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 5,
+      "shotId": "S03",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 295,
+      "endFrame": 353,
+      "text": "Jongkok, lutut jangan keluar.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 6,
+      "shotId": "S03",
+      "speaker": "ido",
+      "speakerLabel": "Ido",
+      "startFrame": 367,
+      "endFrame": 425,
+      "text": "Aku bisa, Bu!",
+      "color": [
+        182,
+        224,
+        245
+      ]
+    },
+    {
+      "index": 7,
+      "shotId": "S04",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 439,
+      "endFrame": 497,
+      "text": "Tepuk tiga kali, keras!",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 8,
+      "shotId": "S04",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 511,
+      "endFrame": 569,
+      "text": "Satu, dua, tiga!",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 9,
+      "shotId": "S05",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 583,
+      "endFrame": 641,
+      "text": "Lari di tempat, angkat lutut.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 10,
+      "shotId": "S05",
+      "speaker": "ido",
+      "speakerLabel": "Ido",
+      "startFrame": 655,
+      "endFrame": 713,
+      "text": "Cepat sekali, Bu!",
+      "color": [
+        182,
+        224,
+        245
+      ]
+    },
+    {
+      "index": 11,
+      "shotId": "S06",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 727,
+      "endFrame": 785,
+      "text": "Angkat tangan, regangkan badan.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 12,
+      "shotId": "S06",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 799,
+      "endFrame": 857,
+      "text": "Tarik napas panjang.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 13,
+      "shotId": "S07",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 871,
+      "endFrame": 929,
+      "text": "Berdiri satu kaki, sepuluh hitungan.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 14,
+      "shotId": "S07",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 943,
+      "endFrame": 1001,
+      "text": "Jangan goyang, ya!",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 15,
+      "shotId": "S08",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 1015,
+      "endFrame": 1073,
+      "text": "Merangkak pelan, punggung lurus.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 16,
+      "shotId": "S08",
+      "speaker": "naoki",
+      "speakerLabel": "Naoki",
+      "startFrame": 1087,
+      "endFrame": 1145,
+      "text": "Awa!",
+      "color": [
+        170,
+        210,
+        255
+      ]
+    },
+    {
+      "index": 17,
+      "shotId": "S09",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 1159,
+      "endFrame": 1217,
+      "text": "Melambai ke kanan dan kiri.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 18,
+      "shotId": "S09",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 1231,
+      "endFrame": 1289,
+      "text": "Halo, halo!",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 19,
+      "shotId": "S10",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 1303,
+      "endFrame": 1361,
+      "text": "Membungkuk sopan, lalu berdiri.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 20,
+      "shotId": "S10",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1375,
+      "endFrame": 1433,
+      "text": "Terima kasih, Bu Belang!",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    }
+  ],
+  "sfx": []
+}

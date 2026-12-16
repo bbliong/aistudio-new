@@ -1,0 +1,464 @@
+{
+  "id": "tidur",
+  "title": "Bintang Kecil Belajar Tidur",
+  "kind": "tidur",
+  "fps": 24,
+  "totalFrames": 1440,
+  "durationSec": 60.0,
+  "resolution": {
+    "width": 404,
+    "height": 302
+  },
+  "cast": {
+    "popo": "Popo",
+    "cupi": "Cupi",
+    "bambang": "Bambang",
+    "belang": "Belang",
+    "bobol": "Bobol",
+    "ido": "Ido",
+    "naoki": "Naoki"
+  },
+  "usedCatalogActions": [
+    "AN_Popo_06_sway",
+    "AN_Popo_46_soften",
+    "AN_Popo_seated_answer",
+    "AN_Popo_stretch"
+  ],
+  "shotCount": 10,
+  "shots": [
+    {
+      "id": "S01",
+      "title": "Lampu Hangat",
+      "start": 1,
+      "end": 144,
+      "framing": "Wide",
+      "env": "night",
+      "qaFrame": 73,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "belang",
+        "popo"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Selimut Sampai Dagu",
+      "start": 145,
+      "end": 288,
+      "framing": "Medium",
+      "env": "night",
+      "qaFrame": 217,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "belang",
+        "cupi"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Bantal Empuk",
+      "start": 289,
+      "end": 432,
+      "framing": "Close-up",
+      "env": "night",
+      "qaFrame": 361,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "bobol",
+        "belang"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Cerita Bintang",
+      "start": 433,
+      "end": 576,
+      "framing": "Wide",
+      "env": "night",
+      "qaFrame": 505,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "belang",
+        "ido",
+        "naoki"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Bulan Tersenyum",
+      "start": 577,
+      "end": 720,
+      "framing": "Medium",
+      "env": "night",
+      "qaFrame": 649,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "belang",
+        "popo"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Angin Malam",
+      "start": 721,
+      "end": 864,
+      "framing": "Close-up",
+      "env": "night",
+      "qaFrame": 793,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "belang",
+        "cupi"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Selamat Malam Naoki",
+      "start": 865,
+      "end": 1008,
+      "framing": "Medium",
+      "env": "night",
+      "qaFrame": 937,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "naoki",
+        "belang"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Mata Berat",
+      "start": 1009,
+      "end": 1152,
+      "framing": "Close-up",
+      "env": "night",
+      "qaFrame": 1081,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "popo",
+        "belang"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Rumah Tenang",
+      "start": 1153,
+      "end": 1296,
+      "framing": "Wide",
+      "env": "night",
+      "qaFrame": 1225,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "bambang",
+        "belang"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Lampu Dimatikan",
+      "start": 1297,
+      "end": 1440,
+      "framing": "Wide",
+      "env": "night",
+      "qaFrame": 1369,
+      "badge": null,
+      "cardText": "SELAMAT TIDUR",
+      "characters": [
+        "belang",
+        "popo"
+      ]
+    }
+  ],
+  "subtitles": [
+    {
+      "index": 1,
+      "shotId": "S01",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 7,
+      "endFrame": 65,
+      "text": "Lampu hangat, waktunya tidur.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 2,
+      "shotId": "S01",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 79,
+      "endFrame": 137,
+      "text": "Aku belum mengantuk.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 3,
+      "shotId": "S02",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 151,
+      "endFrame": 209,
+      "text": "Selimut ditarik sampai dagu.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 4,
+      "shotId": "S02",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 223,
+      "endFrame": 281,
+      "text": "Nyaman sekali, Bu.",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 5,
+      "shotId": "S03",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 295,
+      "endFrame": 353,
+      "text": "Bantalku empuk sekali.",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 6,
+      "shotId": "S03",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 367,
+      "endFrame": 425,
+      "text": "Kepala di bantal, ya.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 7,
+      "shotId": "S04",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 439,
+      "endFrame": 497,
+      "text": "Bintang kecil belajar tidur.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 8,
+      "shotId": "S04",
+      "speaker": "ido",
+      "speakerLabel": "Ido",
+      "startFrame": 511,
+      "endFrame": 569,
+      "text": "Bintang juga mengantuk?",
+      "color": [
+        182,
+        224,
+        245
+      ]
+    },
+    {
+      "index": 9,
+      "shotId": "S05",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 583,
+      "endFrame": 641,
+      "text": "Bulan tersenyum dari jendela.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 10,
+      "shotId": "S05",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 655,
+      "endFrame": 713,
+      "text": "Bulan juga mau tidur?",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 11,
+      "shotId": "S06",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 727,
+      "endFrame": 785,
+      "text": "Angin bernyanyi pelan di luar.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 12,
+      "shotId": "S06",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 799,
+      "endFrame": 857,
+      "text": "Aku mulai mengantuk.",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 13,
+      "shotId": "S07",
+      "speaker": "naoki",
+      "speakerLabel": "Naoki",
+      "startFrame": 871,
+      "endFrame": 929,
+      "text": "Awa!",
+      "color": [
+        170,
+        210,
+        255
+      ]
+    },
+    {
+      "index": 14,
+      "shotId": "S07",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 943,
+      "endFrame": 1001,
+      "text": "Selamat malam, bayi kecil.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 15,
+      "shotId": "S08",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1015,
+      "endFrame": 1073,
+      "text": "Mataku berat sekali.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 16,
+      "shotId": "S08",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 1087,
+      "endFrame": 1145,
+      "text": "Pejamkan, sayang.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 17,
+      "shotId": "S09",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 1159,
+      "endFrame": 1217,
+      "text": "Semua sudah tidur?",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 18,
+      "shotId": "S09",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 1231,
+      "endFrame": 1289,
+      "text": "Sudah, semua tenang.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 19,
+      "shotId": "S10",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 1303,
+      "endFrame": 1361,
+      "text": "Lampu dimatikan, mimpi indah.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 20,
+      "shotId": "S10",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1375,
+      "endFrame": 1433,
+      "text": "Mimpi indah, Bu.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    }
+  ],
+  "sfx": []
+}

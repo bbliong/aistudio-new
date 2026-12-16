@@ -1,0 +1,655 @@
+{
+ "id": "tidur",
+ "title": "Bintang Kecil Belajar Tidur",
+ "kind": "tidur",
+ "blendName": "Cerita_Malam",
+ "cast": [
+  "popo",
+  "cupi",
+  "bambang",
+  "belang",
+  "bobol",
+  "ido",
+  "naoki"
+ ],
+ "shots": [
+  {
+   "title": "Lampu Hangat",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "night",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -1.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "warm",
+     "rotZ": 14,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "popo": {
+     "pos": [
+      1.75,
+      0.75,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_stretch"
+     ],
+     "mood": "sleepy",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Lampu hangat, waktunya tidur."
+    },
+    {
+     "speaker": "popo",
+     "text": "Aku belum mengantuk."
+    }
+   ]
+  },
+  {
+   "title": "Selimut Sampai Dagu",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "night",
+   "camera": {
+    "target": [
+     0.85,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -1.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "warm",
+     "rotZ": 14,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      1.75,
+      0.75,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_stretch"
+     ],
+     "mood": "sleepy",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Selimut ditarik sampai dagu."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Nyaman sekali, Bu."
+    }
+   ]
+  },
+  {
+   "title": "Bantal Empuk",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "night",
+   "camera": {
+    "target": [
+     0.85,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "bobol": {
+     "pos": [
+      0.050000000000000044,
+      0.75,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_stretch"
+     ],
+     "mood": "sleepy",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "belang": {
+     "pos": [
+      -1.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "warm",
+     "rotZ": 14,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "bobol",
+     "text": "Bantalku empuk sekali."
+    },
+    {
+     "speaker": "belang",
+     "text": "Kepala di bantal, ya."
+    }
+   ]
+  },
+  {
+   "title": "Cerita Bintang",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "night",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -1.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "warm",
+     "rotZ": 14,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "ido": {
+     "pos": [
+      0.9,
+      0.75,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_stretch"
+     ],
+     "mood": "sleepy",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "naoki": {
+     "pos": [
+      0.6,
+      0.9,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_06_sway"
+     ],
+     "mood": "sleepy",
+     "rotZ": -8,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.02
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Bintang kecil belajar tidur."
+    },
+    {
+     "speaker": "ido",
+     "text": "Bintang juga mengantuk?"
+    }
+   ]
+  },
+  {
+   "title": "Bulan Tersenyum",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "night",
+   "camera": {
+    "target": [
+     0.85,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -1.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "warm",
+     "rotZ": 14,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "popo": {
+     "pos": [
+      1.75,
+      0.75,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_stretch"
+     ],
+     "mood": "sleepy",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Bulan tersenyum dari jendela."
+    },
+    {
+     "speaker": "popo",
+     "text": "Bulan juga mau tidur?"
+    }
+   ]
+  },
+  {
+   "title": "Angin Malam",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "night",
+   "camera": {
+    "target": [
+     0.85,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -1.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "warm",
+     "rotZ": 14,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      1.75,
+      0.75,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_stretch"
+     ],
+     "mood": "sleepy",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Angin bernyanyi pelan di luar."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Aku mulai mengantuk."
+    }
+   ]
+  },
+  {
+   "title": "Selamat Malam Naoki",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "night",
+   "camera": {
+    "target": [
+     0.85,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "naoki": {
+     "pos": [
+      0.6,
+      0.9,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_06_sway"
+     ],
+     "mood": "sleepy",
+     "rotZ": -8,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "bob": 0.02
+    },
+    "belang": {
+     "pos": [
+      -1.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "warm",
+     "rotZ": 14,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "naoki",
+     "text": "Awa!"
+    },
+    {
+     "speaker": "belang",
+     "text": "Selamat malam, bayi kecil."
+    }
+   ]
+  },
+  {
+   "title": "Mata Berat",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "night",
+   "camera": {
+    "target": [
+     0.85,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      0.050000000000000044,
+      0.75,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_stretch"
+     ],
+     "mood": "sleepy",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "belang": {
+     "pos": [
+      -1.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "warm",
+     "rotZ": 14,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Mataku berat sekali."
+    },
+    {
+     "speaker": "belang",
+     "text": "Pejamkan, sayang."
+    }
+   ]
+  },
+  {
+   "title": "Rumah Tenang",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "night",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "bambang": {
+     "pos": [
+      0.050000000000000044,
+      0.75,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_stretch"
+     ],
+     "mood": "sleepy",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "belang": {
+     "pos": [
+      -1.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "warm",
+     "rotZ": 14,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "bambang",
+     "text": "Semua sudah tidur?"
+    },
+    {
+     "speaker": "belang",
+     "text": "Sudah, semua tenang."
+    }
+   ]
+  },
+  {
+   "title": "Lampu Dimatikan",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "night",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -1.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "warm",
+     "rotZ": 14,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "popo": {
+     "pos": [
+      1.75,
+      0.75,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_stretch"
+     ],
+     "mood": "sleepy",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Lampu dimatikan, mimpi indah."
+    },
+    {
+     "speaker": "popo",
+     "text": "Mimpi indah, Bu."
+    }
+   ],
+   "cardText": "SELAMAT TIDUR"
+  }
+ ]
+}

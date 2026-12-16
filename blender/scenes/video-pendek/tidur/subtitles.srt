@@ -1,0 +1,79 @@
+1
+00:00:00,250 --> 00:00:02,667
+Belang: Lampu hangat, waktunya tidur.
+
+2
+00:00:03,250 --> 00:00:05,667
+Popo: Aku belum mengantuk.
+
+3
+00:00:06,250 --> 00:00:08,667
+Belang: Selimut ditarik sampai dagu.
+
+4
+00:00:09,250 --> 00:00:11,667
+Cupi: Nyaman sekali, Bu.
+
+5
+00:00:12,250 --> 00:00:14,667
+Bobol: Bantalku empuk sekali.
+
+6
+00:00:15,250 --> 00:00:17,667
+Belang: Kepala di bantal, ya.
+
+7
+00:00:18,250 --> 00:00:20,667
+Belang: Bintang kecil belajar tidur.
+
+8
+00:00:21,250 --> 00:00:23,667
+Ido: Bintang juga mengantuk?
+
+9
+00:00:24,250 --> 00:00:26,667
+Belang: Bulan tersenyum dari jendela.
+
+10
+00:00:27,250 --> 00:00:29,667
+Popo: Bulan juga mau tidur?
+
+11
+00:00:30,250 --> 00:00:32,667
+Belang: Angin bernyanyi pelan di luar.
+
+12
+00:00:33,250 --> 00:00:35,667
+Cupi: Aku mulai mengantuk.
+
+13
+00:00:36,250 --> 00:00:38,667
+Naoki: Awa!
+
+14
+00:00:39,250 --> 00:00:41,667
+Belang: Selamat malam, bayi kecil.
+
+15
+00:00:42,250 --> 00:00:44,667
+Popo: Mataku berat sekali.
+
+16
+00:00:45,250 --> 00:00:47,667
+Belang: Pejamkan, sayang.
+
+17
+00:00:48,250 --> 00:00:50,667
+Bambang: Semua sudah tidur?
+
+18
+00:00:51,250 --> 00:00:53,667
+Belang: Sudah, semua tenang.
+
+19
+00:00:54,250 --> 00:00:56,667
+Belang: Lampu dimatikan, mimpi indah.
+
+20
+00:00:57,250 --> 00:00:59,667
+Popo: Mimpi indah, Bu.

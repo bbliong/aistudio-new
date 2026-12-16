@@ -1,0 +1,854 @@
+{
+ "id": "petualangan",
+ "title": "Harta Karun Kotak Bekal",
+ "kind": "petualangan",
+ "blendName": "Harta_Karun_Taman",
+ "cast": [
+  "popo",
+  "cupi",
+  "bambang",
+  "belang",
+  "bobol",
+  "ido",
+  "naoki"
+ ],
+ "shots": [
+  {
+   "title": "Mulai dari Kiri",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "outdoor",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "bambang": {
+     "pos": [
+      -0.85,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_leap"
+     ],
+     "mood": "curious",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "popo": {
+     "pos": [
+      0.85,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_leap"
+     ],
+     "mood": "curious",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "bambang",
+     "text": "Kita mulai dari sini."
+    },
+    {
+     "speaker": "popo",
+     "text": "Cari harta karun!"
+    }
+   ]
+  },
+  {
+   "title": "Peta Kecil",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "outdoor",
+   "camera": {
+    "target": [
+     0.85,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "cupi": {
+     "pos": [
+      -1.9500000000000002,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      0.2500000000000001,
+      0.2
+     ]
+    },
+    "bobol": {
+     "pos": [
+      -0.2500000000000001,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      1.9500000000000002,
+      0.05
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Peta bilang ke kanan."
+    },
+    {
+     "speaker": "bobol",
+     "text": "Ayo jalan pelan."
+    }
+   ]
+  },
+  {
+   "title": "Rumput Tinggi",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "outdoor",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "ido": {
+     "pos": [
+      -1.9500000000000002,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      0.2500000000000001,
+      0.2
+     ]
+    },
+    "popo": {
+     "pos": [
+      -0.2500000000000001,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      1.9500000000000002,
+      0.05
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "ido",
+     "text": "Rumputnya tinggi sekali!"
+    },
+    {
+     "speaker": "popo",
+     "text": "Lewat sini, hati-hati."
+    }
+   ]
+  },
+  {
+   "title": "Bunga Merah",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "outdoor",
+   "camera": {
+    "target": [
+     0.85,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "bobol": {
+     "pos": [
+      -1.9500000000000002,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      0.2500000000000001,
+      0.2
+     ]
+    },
+    "cupi": {
+     "pos": [
+      -0.2500000000000001,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      1.9500000000000002,
+      0.05
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "bobol",
+     "text": "Bunga merah, bukan harta."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Lanjut ke kanan!"
+    }
+   ]
+  },
+  {
+   "title": "Jembatan Kayu",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "outdoor",
+   "camera": {
+    "target": [
+     0.85,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "bambang": {
+     "pos": [
+      -1.9500000000000002,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      0.2500000000000001,
+      0.2
+     ]
+    },
+    "ido": {
+     "pos": [
+      -0.2500000000000001,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      1.9500000000000002,
+      0.05
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "bambang",
+     "text": "Seberangi jembatan satu-satu."
+    },
+    {
+     "speaker": "ido",
+     "text": "Aku duluan, Ayah!"
+    }
+   ]
+  },
+  {
+   "title": "Pohon Besar",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "outdoor",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "cupi": {
+     "pos": [
+      -2.6,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      -0.3999999999999999,
+      0.3
+     ]
+    },
+    "popo": {
+     "pos": [
+      -1.1,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      1.1,
+      0.0
+     ]
+    },
+    "naoki": {
+     "pos": [
+      0.3999999999999999,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      2.6,
+      0.3
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Ada kotak di balik pohon?"
+    },
+    {
+     "speaker": "naoki",
+     "text": "Awa!"
+    }
+   ]
+  },
+  {
+   "title": "Kotak Bekal",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "outdoor",
+   "camera": {
+    "target": [
+     0.85,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -1.9500000000000002,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      0.2500000000000001,
+      0.2
+     ]
+    },
+    "cupi": {
+     "pos": [
+      -0.2500000000000001,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      1.9500000000000002,
+      0.05
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Ketemu! Kotak bekal kita."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Harta karunnya ternyata makanan!"
+    }
+   ]
+  },
+  {
+   "title": "Buka Tutup",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "outdoor",
+   "camera": {
+    "target": [
+     0.85,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "bambang": {
+     "pos": [
+      -1.9500000000000002,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      0.2500000000000001,
+      0.2
+     ]
+    },
+    "belang": {
+     "pos": [
+      -0.2500000000000001,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      1.9500000000000002,
+      0.05
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "bambang",
+     "text": "Buka pelan-pelan, ya."
+    },
+    {
+     "speaker": "belang",
+     "text": "Isinya roti dan buah."
+    }
+   ]
+  },
+  {
+   "title": "Makan Bersama",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "outdoor",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -4.4,
+      0.5
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      -2.1999999999999997,
+      0.5
+     ]
+    },
+    "cupi": {
+     "pos": [
+      -3.3000000000000003,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      -1.1,
+      0.2
+     ]
+    },
+    "bambang": {
+     "pos": [
+      -2.2,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      0.0,
+      0.0
+     ]
+    },
+    "belang": {
+     "pos": [
+      -1.1,
+      -0.1
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      1.1,
+      -0.1
+     ]
+    },
+    "bobol": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      2.2,
+      0.0
+     ]
+    },
+    "ido": {
+     "pos": [
+      1.1,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      3.3000000000000003,
+      0.2
+     ]
+    },
+    "naoki": {
+     "pos": [
+      2.1999999999999997,
+      0.5
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 20,
+     "gaze": [
+      0.0,
+      0.0
+     ],
+     "pos2": [
+      4.4,
+      0.5
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Harta terbaik itu kebersamaan."
+    },
+    {
+     "speaker": "bambang",
+     "text": "Setuju, anak hebat."
+    }
+   ]
+  },
+  {
+   "title": "Pulang ke Kanan",
+   "dur": 6,
+   "framing": "Wide",
+   "env": "outdoor",
+   "camera": {
+    "target": [
+     0.0,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -2.1,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_leap"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      -0.7,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_leap"
+     ],
+     "mood": "excited",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "belang": {
+     "pos": [
+      0.7,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_leap"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "naoki": {
+     "pos": [
+      2.1,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_leap"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Pulang ke kanan, bawa harta."
+    },
+    {
+     "speaker": "naoki",
+     "text": "Awa!"
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "pos": [
+      0.0,
+      -0.7,
+      0
+     ]
+    }
+   ],
+   "cardText": "HARTA KARUN\nDITEMUKAN!"
+  }
+ ]
+}

@@ -1,0 +1,1535 @@
+{
+ "id": "benteng_awan",
+ "title": "Benteng Awan — Kurir Kecil, Bantal Besar",
+ "kind": "episode",
+ "blendName": "Benteng_Awan",
+ "cast": [
+  "popo",
+  "cupi",
+  "bambang",
+  "belang",
+  "bobol",
+  "ido",
+  "naoki"
+ ],
+ "shots": [
+  {
+   "title": "Hujan dan Benteng Awan",
+   "dur": 8,
+   "framing": "Wide",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.2,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_49_present",
+      "AN_Popo_43_explain"
+     ],
+     "mood": "happy",
+     "rotZ": 18,
+     "gaze": [
+      0.05,
+      0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      -1.1,
+      0.15
+     ],
+     "actions": [
+      "AN_Popo_06_sway"
+     ],
+     "mood": "cheeky",
+     "rotZ": -8,
+     "gaze": [
+      -0.04,
+      0
+     ]
+    },
+    "popo": {
+     "pos": [
+      -0.15,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "excited",
+     "rotZ": -6,
+     "gaze": [
+      -0.05,
+      0.01
+     ],
+     "bob": 0.06
+    },
+    "bobol": {
+     "pos": [
+      0.85,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_25_glance"
+     ],
+     "mood": "happy",
+     "rotZ": -12,
+     "gaze": [
+      -0.04,
+      0
+     ]
+    },
+    "ido": {
+     "pos": [
+      1.7,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_06_sway"
+     ],
+     "mood": "curious",
+     "rotZ": -14,
+     "gaze": [
+      -0.045,
+      0
+     ]
+    },
+    "bambang": {
+     "pos": [
+      -0.4,
+      2.5,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_chair"
+     ],
+     "mood": "sleepy",
+     "rotZ": 6,
+     "gaze": [
+      0.02,
+      -0.02
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Hujan belum berhenti. Berarti..."
+    },
+    {
+     "speaker": "popo",
+     "text": "Benteng Awan!"
+    },
+    {
+     "speaker": "belang",
+     "text": "Benteng Awan! Ayo, semua kurir siap."
+    }
+   ]
+  },
+  {
+   "title": "Aturan Benteng",
+   "dur": 9,
+   "framing": "Medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     -2.2,
+     0.2,
+     1.25
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -2.9,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_43_explain",
+      "AN_Popo_47_point",
+      "AN_Popo_49_present"
+     ],
+     "mood": "warm",
+     "rotZ": 20,
+     "gaze": [
+      0.055,
+      0
+     ]
+    },
+    "bobol": {
+     "pos": [
+      -1.35,
+      0.25
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": -16,
+     "gaze": [
+      -0.05,
+      0.01
+     ]
+    },
+    "popo": {
+     "pos": [
+      -0.45,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_06_sway"
+     ],
+     "mood": "excited",
+     "rotZ": -10,
+     "gaze": [
+      -0.05,
+      0.01
+     ],
+     "bob": 0.05
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Dengarkan. Benteng cuma terbuka kalau semua kurir sampai."
+    },
+    {
+     "speaker": "belang",
+     "text": "Satu kurang, gerbangnya tidur."
+    },
+    {
+     "speaker": "bobol",
+     "text": "Kalau aku paling akhir?"
+    },
+    {
+     "speaker": "belang",
+     "text": "Ya kita tungguin."
+    }
+   ]
+  },
+  {
+   "title": "Kurir Kecil Bantal Besar",
+   "dur": 7,
+   "framing": "Close-up",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.55,
+     0.1,
+     0.92
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.0
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      0.1,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_47_point",
+      "AN_Popo_49_present"
+     ],
+     "mood": "proud",
+     "rotZ": 10,
+     "gaze": [
+      0.05,
+      0.01
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "pillow_big",
+     "pos": [
+      1.35,
+      0.55,
+      0
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Aku bawa Bantal Raja. Yang paling besar."
+    },
+    {
+     "speaker": "popo",
+     "text": "Kurir kecil, bantal besar."
+    }
+   ]
+  },
+  {
+   "title": "Cupi Menggoda",
+   "dur": 8,
+   "framing": "Medium two-shot",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.35,
+     0.2,
+     1.1
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "cupi": {
+     "pos": [
+      -0.75,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_explain_to_hip",
+      "AN_Popo_47_point",
+      "AN_Popo_laugh_together"
+     ],
+     "mood": "cheeky",
+     "rotZ": 16,
+     "gaze": [
+      0.05,
+      -0.01
+     ]
+    },
+    "popo": {
+     "pos": [
+      0.75,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "proud",
+     "rotZ": -16,
+     "gaze": [
+      -0.05,
+      0.01
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "pillow_big",
+     "pos": [
+      1.75,
+      0.6,
+      0
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Bantal Raja itu lebih besar dari badan kamu, Popo."
+    },
+    {
+     "speaker": "popo",
+     "text": "Justru itu. Kurir kecil, bantal besar."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Nanti yang jadi bantal kamu."
+    }
+   ]
+  },
+  {
+   "title": "Raksasa Ngantuk Siap",
+   "dur": 9,
+   "framing": "Wide",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.2,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "belang": {
+     "pos": [
+      -3.1,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_49_present"
+     ],
+     "mood": "cheeky",
+     "rotZ": 18,
+     "gaze": [
+      0.05,
+      0
+     ]
+    },
+    "popo": {
+     "pos": [
+      -2.0,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_06_sway",
+      "AN_Popo_feline"
+     ],
+     "mood": "excited",
+     "rotZ": 14,
+     "gaze": [
+      0.05,
+      0
+     ]
+    },
+    "bobol": {
+     "pos": [
+      -1.15,
+      0.25
+     ],
+     "actions": [
+      "AN_Popo_feline"
+     ],
+     "mood": "excited",
+     "rotZ": 14,
+     "gaze": [
+      0.05,
+      0
+     ]
+    },
+    "ido": {
+     "pos": [
+      -0.35,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_cradle"
+     ],
+     "mood": "curious",
+     "rotZ": 14,
+     "gaze": [
+      0.05,
+      0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      0.6,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_06_sway"
+     ],
+     "mood": "curious",
+     "rotZ": 10,
+     "gaze": [
+      0.04,
+      0
+     ]
+    },
+    "bambang": {
+     "pos": [
+      -0.4,
+      2.5,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_chair"
+     ],
+     "mood": "sleepy",
+     "rotZ": 4,
+     "gaze": [
+      -0.03,
+      -0.02
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "bowl",
+     "follow": "ido",
+     "offset": [
+      0.15,
+      -0.5,
+      0.15
+     ]
+    },
+    {
+     "type": "pillow_big",
+     "pos": [
+      -2.75,
+      0.75,
+      0
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "bambang",
+     "text": "Raksasa Ngantuk siap. Tapi aku tidurnya setengah, ya."
+    },
+    {
+     "speaker": "belang",
+     "text": "Mulai!"
+    },
+    {
+     "speaker": "popo",
+     "text": "Ssst."
+    }
+   ]
+  },
+  {
+   "title": "Jinjit Membawa Mangga",
+   "dur": 9,
+   "framing": "Medium tracking",
+   "env": "room",
+   "camera": {
+    "target": [
+     -0.6,
+     0.2,
+     1.0
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "bobol": {
+     "pos": [
+      -1.9,
+      0.25
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "curious",
+     "rotZ": 22,
+     "gaze": [
+      0.05,
+      0
+     ],
+     "pos2": [
+      -0.7,
+      0.25
+     ]
+    },
+    "ido": {
+     "pos": [
+      -1.0,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_cradle",
+      "AN_Popo_walk_to_crawl"
+     ],
+     "mood": "worried",
+     "rotZ": 22,
+     "gaze": [
+      0.04,
+      -0.01
+     ],
+     "pos2": [
+      0.2,
+      0.1
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "bowl",
+     "follow": "ido",
+     "offset": [
+      0.2,
+      -0.5,
+      0.15
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "ido",
+     "text": "Pelan-pelan. Mangga ini bukan maracas."
+    },
+    {
+     "speaker": "bobol",
+     "text": "Kamu yang ekornya jangan goyang."
+    },
+    {
+     "speaker": "ido",
+     "text": "Ekorku kalau jalan memang goyang."
+    }
+   ]
+  },
+  {
+   "title": "Bau Mangga",
+   "dur": 7,
+   "framing": "Close-up",
+   "env": "room",
+   "camera": {
+    "target": [
+     -0.4,
+     0.6,
+     1.95
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.3,
+    "ortho": 4.4
+   },
+   "actors": {
+    "bambang": {
+     "pos": [
+      -0.4,
+      2.5,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_wake",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "sleepy",
+     "rotZ": -10,
+     "gaze": [
+      -0.05,
+      0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "bambang",
+     "text": "Mmm... bau mangga."
+    }
+   ]
+  },
+  {
+   "title": "Membeku",
+   "dur": 7,
+   "framing": "Medium two-shot",
+   "env": "room",
+   "camera": {
+    "target": [
+     -0.25,
+     0.2,
+     1.0
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "bobol": {
+     "pos": [
+      -0.95,
+      0.25
+     ],
+     "actions": [
+      "AN_Popo_hold_doubt_gaze",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "surprised",
+     "rotZ": 18,
+     "gaze": [
+      0.055,
+      0.01
+     ]
+    },
+    "ido": {
+     "pos": [
+      0.15,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_cradle",
+      "AN_Popo_hold_doubt_gaze"
+     ],
+     "mood": "worried",
+     "rotZ": 18,
+     "gaze": [
+      0.05,
+      0.01
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "bowl",
+     "follow": "ido",
+     "offset": [
+      0.15,
+      -0.5,
+      0.15
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "bobol",
+     "text": "Dia mimpi mangga."
+    },
+    {
+     "speaker": "ido",
+     "text": "Bagus. Mimpiin terus."
+    },
+    {
+     "speaker": "bobol",
+     "text": "Jalan."
+    }
+   ]
+  },
+  {
+   "title": "Popo dan Bantal Raja",
+   "dur": 9,
+   "framing": "Medium tracking",
+   "env": "room",
+   "camera": {
+    "target": [
+     -0.7,
+     0.2,
+     1.0
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -1.9,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_ball_push",
+      "AN_Popo_walk_to_crawl"
+     ],
+     "mood": "proud",
+     "rotZ": 20,
+     "gaze": [
+      0.05,
+      0
+     ],
+     "pos2": [
+      -0.5,
+      0.1
+     ],
+     "bob": 0.03
+    }
+   },
+   "props": [
+    {
+     "type": "pillow_big",
+     "follow": "popo",
+     "offset": [
+      0.55,
+      -0.35,
+      0
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Awas, kurir kecil lewat."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Popo, Bantal Raja itu bukan pintu."
+    },
+    {
+     "speaker": "popo",
+     "text": "Aku bisa lihat kok. Sedikit."
+    }
+   ]
+  },
+  {
+   "title": "Kiiik Bebek",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "room",
+   "camera": {
+    "target": [
+     -0.35,
+     0.1,
+     0.85
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.0
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -0.85,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_ball_push",
+      "AN_Popo_hold_doubt_gaze"
+     ],
+     "mood": "surprised",
+     "rotZ": 16,
+     "gaze": [
+      0.04,
+      -0.03
+     ],
+     "pos2": [
+      -0.55,
+      0.1
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "pillow_big",
+     "follow": "popo",
+     "offset": [
+      0.55,
+      -0.35,
+      0
+     ]
+    },
+    {
+     "type": "duck",
+     "pos": [
+      0.05,
+      -0.55,
+      0
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Ups."
+    },
+    {
+     "speaker": "popo",
+     "text": "Bukan Popo. Itu bebek."
+    }
+   ]
+  },
+  {
+   "title": "Raksasa Bangun",
+   "dur": 4,
+   "framing": "Close-up",
+   "env": "room",
+   "camera": {
+    "target": [
+     -0.4,
+     0.6,
+     1.95
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.3,
+    "ortho": 4.4
+   },
+   "actors": {
+    "bambang": {
+     "pos": [
+      -0.4,
+      2.5,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_wake",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "surprised",
+     "rotZ": -14,
+     "gaze": [
+      -0.055,
+      0.01
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "bambang",
+     "text": "Hah? Bebek?"
+    }
+   ]
+  },
+  {
+   "title": "Bantal yang Jalan",
+   "dur": 8,
+   "framing": "SRS medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.1,
+     0.2,
+     1.15
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -1.25,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_hold_doubt_gaze",
+      "AN_Popo_cheek_talk"
+     ],
+     "mood": "worried",
+     "rotZ": 20,
+     "gaze": [
+      0.055,
+      0.01
+     ]
+    },
+    "bambang": {
+     "pos": [
+      1.15,
+      0.75
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_explain_to_hip"
+     ],
+     "mood": "cheeky",
+     "rotZ": -20,
+     "gaze": [
+      -0.055,
+      -0.01
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "pillow_big",
+     "follow": "popo",
+     "offset": [
+      0.5,
+      -0.3,
+      0
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "bambang",
+     "text": "Kurir! Berhenti di situ!"
+    },
+    {
+     "speaker": "popo",
+     "text": "Bukan Popo. Ini bantal yang jalan."
+    },
+    {
+     "speaker": "bambang",
+     "text": "Bantal nggak punya kaki."
+    },
+    {
+     "speaker": "popo",
+     "text": "Yang ini punya."
+    }
+   ]
+  },
+  {
+   "title": "Boleh Kakak Pegang Ujungnya",
+   "dur": 9,
+   "framing": "SRS medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     -0.15,
+     0.2,
+     1.1
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "cupi": {
+     "pos": [
+      -1.35,
+      0.25
+     ],
+     "actions": [
+      "AN_Popo_49_present",
+      "AN_Popo_kneel_touch_shoulder",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "warm",
+     "rotZ": 18,
+     "gaze": [
+      0.05,
+      -0.01
+     ]
+    },
+    "popo": {
+     "pos": [
+      0.35,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_hold_doubt_gaze",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "shy",
+     "rotZ": -8,
+     "gaze": [
+      -0.045,
+      0
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "pillow_big",
+     "follow": "popo",
+     "offset": [
+      0.55,
+      -0.3,
+      0
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Raksasa, dia belum curang. Bantalnya aja yang kegedean."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Boleh kakak pegang ujungnya?"
+    },
+    {
+     "speaker": "popo",
+     "text": "Boleh. Tapi aku bawa depan."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Deal."
+    }
+   ]
+  },
+  {
+   "title": "Semua Kurir Sampai",
+   "dur": 10,
+   "framing": "Wide",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.2,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      0.35,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_ball_push",
+      "AN_Popo_leap"
+     ],
+     "mood": "excited",
+     "rotZ": 16,
+     "gaze": [
+      0.05,
+      0
+     ],
+     "pos2": [
+      1.15,
+      0.0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      -0.55,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_walk_to_crawl",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "happy",
+     "rotZ": 16,
+     "gaze": [
+      0.05,
+      0
+     ],
+     "pos2": [
+      0.25,
+      0.3
+     ]
+    },
+    "bobol": {
+     "pos": [
+      2.15,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "happy",
+     "rotZ": -14,
+     "gaze": [
+      -0.05,
+      0
+     ]
+    },
+    "ido": {
+     "pos": [
+      2.95,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_cradle",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "excited",
+     "rotZ": -14,
+     "gaze": [
+      -0.05,
+      0
+     ]
+    },
+    "belang": {
+     "pos": [
+      3.85,
+      0.75
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_49_present"
+     ],
+     "mood": "warm",
+     "rotZ": -18,
+     "gaze": [
+      -0.05,
+      0
+     ]
+    },
+    "bambang": {
+     "pos": [
+      -1.7,
+      1.15
+     ],
+     "actions": [
+      "AN_Popo_49_present",
+      "AN_Popo_leap"
+     ],
+     "mood": "cheeky",
+     "rotZ": 12,
+     "gaze": [
+      0.05,
+      0
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "pillow_big",
+     "follow": "popo",
+     "offset": [
+      0.55,
+      -0.3,
+      0
+     ]
+    },
+    {
+     "type": "bowl",
+     "follow": "ido",
+     "offset": [
+      0.1,
+      -0.5,
+      0.15
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Semua kurir sudah sampai?"
+    },
+    {
+     "speaker": "bobol",
+     "text": "Tinggal satu."
+    },
+    {
+     "speaker": "ido",
+     "text": "Dua. Mereka berdua."
+    },
+    {
+     "speaker": "belang",
+     "text": "Berdua tetap dihitung."
+    },
+    {
+     "speaker": "bambang",
+     "text": "Raksasa boleh ikut?"
+    },
+    {
+     "speaker": "belang",
+     "text": "Boleh. Jangan ngorok."
+    }
+   ]
+  },
+  {
+   "title": "Penjaga Gerbang Naoki",
+   "dur": 7,
+   "framing": "Close-up",
+   "env": "fort",
+   "camera": {
+    "target": [
+     0.5,
+     0.1,
+     0.95
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.0
+   },
+   "actors": {
+    "naoki": {
+     "pos": [
+      0.5,
+      0.15
+     ],
+     "actions": [
+      "AN_Popo_06_sway",
+      "AN_Popo_leap",
+      "AN_Popo_49_present"
+     ],
+     "mood": "laugh",
+     "rotZ": -12,
+     "gaze": [
+      -0.05,
+      0.01
+     ],
+     "bob": 0.05
+    }
+   },
+   "props": [
+    {
+     "type": "flag",
+     "pos": [
+      1.25,
+      -0.2,
+      0.35
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "belang",
+     "text": "Gerbang Benteng Awan... dibuka!"
+    },
+    {
+     "speaker": "naoki",
+     "text": "Awa!"
+    }
+   ]
+  },
+  {
+   "title": "Di Dalam Benteng",
+   "dur": 13,
+   "framing": "Medium",
+   "env": "fort",
+   "camera": {
+    "target": [
+     0.0,
+     0.3,
+     1.15
+    ],
+    "az": -6,
+    "dist": 13,
+    "elev": 0.55,
+    "ortho": 7.6
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -1.85,
+      0.15
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_laugh_together"
+     ],
+     "mood": "happy",
+     "rotZ": 14,
+     "gaze": [
+      0.05,
+      0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      -0.95,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_49_present",
+      "AN_Popo_laugh_together"
+     ],
+     "mood": "warm",
+     "rotZ": 8,
+     "gaze": [
+      0.04,
+      -0.01
+     ]
+    },
+    "ido": {
+     "pos": [
+      0.15,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_cradle",
+      "AN_Popo_laugh_together"
+     ],
+     "mood": "happy",
+     "rotZ": -6,
+     "gaze": [
+      -0.04,
+      0
+     ]
+    },
+    "bobol": {
+     "pos": [
+      1.05,
+      0.35
+     ],
+     "actions": [
+      "AN_Popo_47_point",
+      "AN_Popo_laugh_together"
+     ],
+     "mood": "laugh",
+     "rotZ": -12,
+     "gaze": [
+      -0.05,
+      0
+     ]
+    },
+    "naoki": {
+     "pos": [
+      1.95,
+      0.15
+     ],
+     "actions": [
+      "AN_Popo_06_sway",
+      "AN_Popo_leap"
+     ],
+     "mood": "laugh",
+     "rotZ": -14,
+     "gaze": [
+      -0.05,
+      0.01
+     ],
+     "bob": 0.05
+    },
+    "bambang": {
+     "pos": [
+      2.85,
+      0.85
+     ],
+     "actions": [
+      "AN_Popo_seated_answer",
+      "AN_Popo_laugh_together"
+     ],
+     "mood": "shy",
+     "rotZ": -16,
+     "gaze": [
+      -0.05,
+      -0.01
+     ]
+    },
+    "belang": {
+     "pos": [
+      -2.8,
+      0.8
+     ],
+     "actions": [
+      "AN_Popo_46_soften",
+      "AN_Popo_laugh_together"
+     ],
+     "mood": "warm",
+     "rotZ": 16,
+     "gaze": [
+      0.05,
+      0
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "pillow_big",
+     "pos": [
+      -1.95,
+      0.85,
+      0
+     ],
+     "scale": 0.85
+    },
+    {
+     "type": "bowl",
+     "pos": [
+      0.15,
+      -0.45,
+      0
+     ]
+    }
+   ],
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Ternyata berat juga, ya."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Makanya kita bawa berdua."
+    },
+    {
+     "speaker": "popo",
+     "text": "Tapi aku yang bawa depan."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Iya. Kurir kecil paling kuat."
+    },
+    {
+     "speaker": "bambang",
+     "text": "Besok aku jadi kurir. Kalian jadi raksasa."
+    },
+    {
+     "speaker": "bobol",
+     "text": "Aku mau jadi raksasa yang baik."
+    }
+   ]
+  },
+  {
+   "title": "Main Lagi",
+   "dur": 8,
+   "framing": "Wide",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.2,
+     0.35,
+     1.45
+    ],
+    "az": -8,
+    "dist": 14,
+    "elev": 0.45,
+    "ortho": 9.6
+   },
+   "cardText": "BENTENG AWAN",
+   "actors": {
+    "naoki": {
+     "pos": [
+      3.6,
+      1.35,
+      0.25
+     ],
+     "actions": [
+      "AN_Popo_06_sway",
+      "AN_Popo_leap"
+     ],
+     "mood": "laugh",
+     "rotZ": -10,
+     "gaze": [
+      -0.04,
+      0
+     ],
+     "bob": 0.04
+    },
+    "popo": {
+     "pos": [
+      2.75,
+      0.9
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_06_sway"
+     ],
+     "mood": "laugh",
+     "rotZ": -8,
+     "gaze": [
+      0.03,
+      0
+     ],
+     "bob": 0.04
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Besok Bantal Raja lagi, ya?"
+    },
+    {
+     "speaker": "cupi",
+     "text": "Besok kamu jadi raksasa."
+    },
+    {
+     "speaker": "popo",
+     "text": "...Aku mau jadi bantal."
+    },
+    {
+     "speaker": "belang",
+     "text": "Main lagi?"
+    },
+    {
+     "speaker": "popo",
+     "text": "Lagi!"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "sec": 74.5,
+   "kind": "duck"
+  },
+  {
+   "sec": 114.5,
+   "kind": "clap"
+  }
+ ]
+}

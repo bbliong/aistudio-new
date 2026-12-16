@@ -1,0 +1,1094 @@
+{
+  "id": "benteng_awan",
+  "title": "Benteng Awan — Kurir Kecil, Bantal Besar",
+  "kind": "episode",
+  "fps": 24,
+  "totalFrames": 3312,
+  "durationSec": 138.0,
+  "resolution": {
+    "width": 404,
+    "height": 302
+  },
+  "cast": {
+    "popo": "Popo",
+    "cupi": "Cupi",
+    "bambang": "Bambang",
+    "belang": "Belang",
+    "bobol": "Bobol",
+    "ido": "Ido",
+    "naoki": "Naoki"
+  },
+  "usedCatalogActions": [
+    "AN_Popo_06_sway",
+    "AN_Popo_25_glance",
+    "AN_Popo_43_explain",
+    "AN_Popo_46_soften",
+    "AN_Popo_47_point",
+    "AN_Popo_49_present",
+    "AN_Popo_ball_push",
+    "AN_Popo_chair",
+    "AN_Popo_cheek_talk",
+    "AN_Popo_cradle",
+    "AN_Popo_explain_to_hip",
+    "AN_Popo_feline",
+    "AN_Popo_hold_doubt_gaze",
+    "AN_Popo_kneel_touch_shoulder",
+    "AN_Popo_laugh_together",
+    "AN_Popo_leap",
+    "AN_Popo_seated_answer",
+    "AN_Popo_wake",
+    "AN_Popo_walk_to_crawl"
+  ],
+  "shotCount": 17,
+  "shots": [
+    {
+      "id": "S01",
+      "title": "Hujan dan Benteng Awan",
+      "start": 1,
+      "end": 192,
+      "framing": "Wide",
+      "env": "room",
+      "qaFrame": 97,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "belang",
+        "cupi",
+        "popo",
+        "bobol",
+        "ido",
+        "bambang"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Aturan Benteng",
+      "start": 193,
+      "end": 408,
+      "framing": "Medium",
+      "env": "room",
+      "qaFrame": 301,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "belang",
+        "bobol",
+        "popo"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Kurir Kecil Bantal Besar",
+      "start": 409,
+      "end": 576,
+      "framing": "Close-up",
+      "env": "room",
+      "qaFrame": 493,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "popo"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Cupi Menggoda",
+      "start": 577,
+      "end": 768,
+      "framing": "Medium two-shot",
+      "env": "room",
+      "qaFrame": 673,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "cupi",
+        "popo"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Raksasa Ngantuk Siap",
+      "start": 769,
+      "end": 984,
+      "framing": "Wide",
+      "env": "room",
+      "qaFrame": 877,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "belang",
+        "popo",
+        "bobol",
+        "ido",
+        "cupi",
+        "bambang"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Jinjit Membawa Mangga",
+      "start": 985,
+      "end": 1200,
+      "framing": "Medium tracking",
+      "env": "room",
+      "qaFrame": 1093,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "bobol",
+        "ido"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Bau Mangga",
+      "start": 1201,
+      "end": 1368,
+      "framing": "Close-up",
+      "env": "room",
+      "qaFrame": 1285,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "bambang"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Membeku",
+      "start": 1369,
+      "end": 1536,
+      "framing": "Medium two-shot",
+      "env": "room",
+      "qaFrame": 1453,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "bobol",
+        "ido"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Popo dan Bantal Raja",
+      "start": 1537,
+      "end": 1752,
+      "framing": "Medium tracking",
+      "env": "room",
+      "qaFrame": 1645,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "popo"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Kiiik Bebek",
+      "start": 1753,
+      "end": 1896,
+      "framing": "Close-up",
+      "env": "room",
+      "qaFrame": 1825,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "popo"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Raksasa Bangun",
+      "start": 1897,
+      "end": 1992,
+      "framing": "Close-up",
+      "env": "room",
+      "qaFrame": 1945,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "bambang"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Bantal yang Jalan",
+      "start": 1993,
+      "end": 2184,
+      "framing": "SRS medium",
+      "env": "room",
+      "qaFrame": 2089,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "popo",
+        "bambang"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Boleh Kakak Pegang Ujungnya",
+      "start": 2185,
+      "end": 2400,
+      "framing": "SRS medium",
+      "env": "room",
+      "qaFrame": 2293,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "cupi",
+        "popo"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Semua Kurir Sampai",
+      "start": 2401,
+      "end": 2640,
+      "framing": "Wide",
+      "env": "room",
+      "qaFrame": 2521,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "popo",
+        "cupi",
+        "bobol",
+        "ido",
+        "belang",
+        "bambang"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Penjaga Gerbang Naoki",
+      "start": 2641,
+      "end": 2808,
+      "framing": "Close-up",
+      "env": "fort",
+      "qaFrame": 2725,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "naoki"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Di Dalam Benteng",
+      "start": 2809,
+      "end": 3120,
+      "framing": "Medium",
+      "env": "fort",
+      "qaFrame": 2965,
+      "badge": null,
+      "cardText": null,
+      "characters": [
+        "popo",
+        "cupi",
+        "ido",
+        "bobol",
+        "naoki",
+        "bambang",
+        "belang"
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "Main Lagi",
+      "start": 3121,
+      "end": 3312,
+      "framing": "Wide",
+      "env": "room",
+      "qaFrame": 3217,
+      "badge": null,
+      "cardText": "BENTENG AWAN",
+      "characters": [
+        "naoki",
+        "popo"
+      ]
+    }
+  ],
+  "subtitles": [
+    {
+      "index": 1,
+      "shotId": "S01",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 7,
+      "endFrame": 57,
+      "text": "Hujan belum berhenti. Berarti...",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 2,
+      "shotId": "S01",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 71,
+      "endFrame": 121,
+      "text": "Benteng Awan!",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 3,
+      "shotId": "S01",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 135,
+      "endFrame": 185,
+      "text": "Benteng Awan! Ayo, semua kurir siap.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 4,
+      "shotId": "S02",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 199,
+      "endFrame": 239,
+      "text": "Dengarkan. Benteng cuma terbuka kalau semua kurir sampai.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 5,
+      "shotId": "S02",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 253,
+      "endFrame": 293,
+      "text": "Satu kurang, gerbangnya tidur.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 6,
+      "shotId": "S02",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 307,
+      "endFrame": 347,
+      "text": "Kalau aku paling akhir?",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 7,
+      "shotId": "S02",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 361,
+      "endFrame": 401,
+      "text": "Ya kita tungguin.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 8,
+      "shotId": "S03",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 415,
+      "endFrame": 485,
+      "text": "Aku bawa Bantal Raja. Yang paling besar.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 9,
+      "shotId": "S03",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 499,
+      "endFrame": 569,
+      "text": "Kurir kecil, bantal besar.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 10,
+      "shotId": "S04",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 583,
+      "endFrame": 633,
+      "text": "Bantal Raja itu lebih besar dari badan kamu, Popo.",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 11,
+      "shotId": "S04",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 647,
+      "endFrame": 697,
+      "text": "Justru itu. Kurir kecil, bantal besar.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 12,
+      "shotId": "S04",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 711,
+      "endFrame": 761,
+      "text": "Nanti yang jadi bantal kamu.",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 13,
+      "shotId": "S05",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 775,
+      "endFrame": 833,
+      "text": "Raksasa Ngantuk siap. Tapi aku tidurnya setengah, ya.",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 14,
+      "shotId": "S05",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 847,
+      "endFrame": 905,
+      "text": "Mulai!",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 15,
+      "shotId": "S05",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 919,
+      "endFrame": 977,
+      "text": "Ssst.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 16,
+      "shotId": "S06",
+      "speaker": "ido",
+      "speakerLabel": "Ido",
+      "startFrame": 991,
+      "endFrame": 1049,
+      "text": "Pelan-pelan. Mangga ini bukan maracas.",
+      "color": [
+        182,
+        224,
+        245
+      ]
+    },
+    {
+      "index": 17,
+      "shotId": "S06",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 1063,
+      "endFrame": 1121,
+      "text": "Kamu yang ekornya jangan goyang.",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 18,
+      "shotId": "S06",
+      "speaker": "ido",
+      "speakerLabel": "Ido",
+      "startFrame": 1135,
+      "endFrame": 1193,
+      "text": "Ekorku kalau jalan memang goyang.",
+      "color": [
+        182,
+        224,
+        245
+      ]
+    },
+    {
+      "index": 19,
+      "shotId": "S07",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 1207,
+      "endFrame": 1361,
+      "text": "Mmm... bau mangga.",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 20,
+      "shotId": "S08",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 1375,
+      "endFrame": 1417,
+      "text": "Dia mimpi mangga.",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 21,
+      "shotId": "S08",
+      "speaker": "ido",
+      "speakerLabel": "Ido",
+      "startFrame": 1431,
+      "endFrame": 1473,
+      "text": "Bagus. Mimpiin terus.",
+      "color": [
+        182,
+        224,
+        245
+      ]
+    },
+    {
+      "index": 22,
+      "shotId": "S08",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 1487,
+      "endFrame": 1529,
+      "text": "Jalan.",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 23,
+      "shotId": "S09",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1543,
+      "endFrame": 1601,
+      "text": "Awas, kurir kecil lewat.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 24,
+      "shotId": "S09",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 1615,
+      "endFrame": 1673,
+      "text": "Popo, Bantal Raja itu bukan pintu.",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 25,
+      "shotId": "S09",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1687,
+      "endFrame": 1745,
+      "text": "Aku bisa lihat kok. Sedikit.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 26,
+      "shotId": "S10",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1759,
+      "endFrame": 1817,
+      "text": "Ups.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 27,
+      "shotId": "S10",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 1831,
+      "endFrame": 1889,
+      "text": "Bukan Popo. Itu bebek.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 28,
+      "shotId": "S11",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 1903,
+      "endFrame": 1985,
+      "text": "Hah? Bebek?",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 29,
+      "shotId": "S12",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 1999,
+      "endFrame": 2033,
+      "text": "Kurir! Berhenti di situ!",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 30,
+      "shotId": "S12",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 2047,
+      "endFrame": 2081,
+      "text": "Bukan Popo. Ini bantal yang jalan.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 31,
+      "shotId": "S12",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 2095,
+      "endFrame": 2129,
+      "text": "Bantal nggak punya kaki.",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 32,
+      "shotId": "S12",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 2143,
+      "endFrame": 2177,
+      "text": "Yang ini punya.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 33,
+      "shotId": "S13",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 2191,
+      "endFrame": 2231,
+      "text": "Raksasa, dia belum curang. Bantalnya aja yang kegedean.",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 34,
+      "shotId": "S13",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 2245,
+      "endFrame": 2285,
+      "text": "Boleh kakak pegang ujungnya?",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 35,
+      "shotId": "S13",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 2299,
+      "endFrame": 2339,
+      "text": "Boleh. Tapi aku bawa depan.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 36,
+      "shotId": "S13",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 2353,
+      "endFrame": 2393,
+      "text": "Deal.",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 37,
+      "shotId": "S14",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 2407,
+      "endFrame": 2433,
+      "text": "Semua kurir sudah sampai?",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 38,
+      "shotId": "S14",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 2447,
+      "endFrame": 2473,
+      "text": "Tinggal satu.",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 39,
+      "shotId": "S14",
+      "speaker": "ido",
+      "speakerLabel": "Ido",
+      "startFrame": 2487,
+      "endFrame": 2513,
+      "text": "Dua. Mereka berdua.",
+      "color": [
+        182,
+        224,
+        245
+      ]
+    },
+    {
+      "index": 40,
+      "shotId": "S14",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 2527,
+      "endFrame": 2553,
+      "text": "Berdua tetap dihitung.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 41,
+      "shotId": "S14",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 2567,
+      "endFrame": 2593,
+      "text": "Raksasa boleh ikut?",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 42,
+      "shotId": "S14",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 2607,
+      "endFrame": 2633,
+      "text": "Boleh. Jangan ngorok.",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 43,
+      "shotId": "S15",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 2647,
+      "endFrame": 2717,
+      "text": "Gerbang Benteng Awan... dibuka!",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 44,
+      "shotId": "S15",
+      "speaker": "naoki",
+      "speakerLabel": "Naoki",
+      "startFrame": 2731,
+      "endFrame": 2801,
+      "text": "Awa!",
+      "color": [
+        170,
+        210,
+        255
+      ]
+    },
+    {
+      "index": 45,
+      "shotId": "S16",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 2815,
+      "endFrame": 2853,
+      "text": "Ternyata berat juga, ya.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 46,
+      "shotId": "S16",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 2867,
+      "endFrame": 2905,
+      "text": "Makanya kita bawa berdua.",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 47,
+      "shotId": "S16",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 2919,
+      "endFrame": 2957,
+      "text": "Tapi aku yang bawa depan.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 48,
+      "shotId": "S16",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 2971,
+      "endFrame": 3009,
+      "text": "Iya. Kurir kecil paling kuat.",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 49,
+      "shotId": "S16",
+      "speaker": "bambang",
+      "speakerLabel": "Bambang",
+      "startFrame": 3023,
+      "endFrame": 3061,
+      "text": "Besok aku jadi kurir. Kalian jadi raksasa.",
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "index": 50,
+      "shotId": "S16",
+      "speaker": "bobol",
+      "speakerLabel": "Bobol",
+      "startFrame": 3075,
+      "endFrame": 3113,
+      "text": "Aku mau jadi raksasa yang baik.",
+      "color": [
+        255,
+        186,
+        114
+      ]
+    },
+    {
+      "index": 51,
+      "shotId": "S17",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 3127,
+      "endFrame": 3151,
+      "text": "Besok Bantal Raja lagi, ya?",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 52,
+      "shotId": "S17",
+      "speaker": "cupi",
+      "speakerLabel": "Cupi",
+      "startFrame": 3165,
+      "endFrame": 3189,
+      "text": "Besok kamu jadi raksasa.",
+      "color": [
+        255,
+        220,
+        240
+      ]
+    },
+    {
+      "index": 53,
+      "shotId": "S17",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 3203,
+      "endFrame": 3228,
+      "text": "...Aku mau jadi bantal.",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "index": 54,
+      "shotId": "S17",
+      "speaker": "belang",
+      "speakerLabel": "Belang",
+      "startFrame": 3242,
+      "endFrame": 3266,
+      "text": "Main lagi?",
+      "color": [
+        255,
+        198,
+        178
+      ]
+    },
+    {
+      "index": 55,
+      "shotId": "S17",
+      "speaker": "popo",
+      "speakerLabel": "Popo",
+      "startFrame": 3280,
+      "endFrame": 3305,
+      "text": "Lagi!",
+      "color": [
+        255,
+        248,
+        232
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "sec": 74.5,
+      "kind": "duck"
+    },
+    {
+      "sec": 114.5,
+      "kind": "clap"
+    }
+  ]
+}

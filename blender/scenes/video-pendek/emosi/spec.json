@@ -1,0 +1,553 @@
+{
+ "id": "emosi",
+ "title": "Wajah-Wajah Keluarga Halo",
+ "kind": "emosi",
+ "blendName": "Belajar_Emosi",
+ "cast": [
+  "popo",
+  "cupi",
+  "naoki"
+ ],
+ "shots": [
+  {
+   "title": "Senyum Pagi",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.0,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      0.0,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_laugh_together"
+     ],
+     "mood": "laugh",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Aku senang hari ini!"
+    }
+   ],
+   "badge": "Emosi: Senang"
+  },
+  {
+   "title": "Tertawa Bersama",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.85,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "cupi": {
+     "pos": [
+      -0.85,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_laugh_together"
+     ],
+     "mood": "laugh",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "popo": {
+     "pos": [
+      0.85,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_laugh_together"
+     ],
+     "mood": "laugh",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Senang itu rasanya ringan."
+    },
+    {
+     "speaker": "popo",
+     "text": "Ketawa sampai perut sakit."
+    }
+   ],
+   "badge": "Emosi: Senang"
+  },
+  {
+   "title": "Air Mata Pertama",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.0,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      0.0,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_hold_doubt_gaze",
+      "AN_Popo_44_rub"
+     ],
+     "mood": "sad",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Aku sedih, mainanku hilang."
+    }
+   ],
+   "badge": "Emosi: Sedih"
+  },
+  {
+   "title": "Pelukan Hangat",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.0,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "cupi": {
+     "pos": [
+      -1.5,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_hold_doubt_gaze",
+      "AN_Popo_44_rub"
+     ],
+     "mood": "sad",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "popo": {
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "actions": [
+      "AN_Popo_hold_doubt_gaze",
+      "AN_Popo_44_rub"
+     ],
+     "mood": "sad",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "naoki": {
+     "pos": [
+      1.5,
+      0.3
+     ],
+     "actions": [
+      "AN_Popo_hold_doubt_gaze",
+      "AN_Popo_44_rub"
+     ],
+     "mood": "sad",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Sedih boleh, aku temani."
+    },
+    {
+     "speaker": "naoki",
+     "text": "Awa!"
+    },
+    {
+     "speaker": "popo",
+     "text": "Terima kasih, kakak."
+    }
+   ],
+   "badge": "Emosi: Sedih"
+  },
+  {
+   "title": "Suara Keras",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.0,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "cupi": {
+     "pos": [
+      0.0,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "surprised",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Kaget! Pintu berbunyi keras."
+    }
+   ],
+   "badge": "Emosi: Kaget"
+  },
+  {
+   "title": "Mata Membelalak",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.85,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -0.85,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "surprised",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      0.85,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_leap",
+      "AN_Popo_25_glance"
+     ],
+     "mood": "surprised",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "popo",
+     "text": "Kaget bikin jantung cepat."
+    },
+    {
+     "speaker": "cupi",
+     "text": "Tarik napas pelan."
+    }
+   ],
+   "badge": "Emosi: Kaget"
+  },
+  {
+   "title": "Wajah Panas",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.0,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "cupi": {
+     "pos": [
+      0.0,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_explain_to_hip",
+      "AN_Popo_47_point"
+     ],
+     "mood": "angry",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Aku marah, mainanku dipakai."
+    }
+   ],
+   "badge": "Emosi: Marah"
+  },
+  {
+   "title": "Napas Tenang",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.85,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "popo": {
+     "pos": [
+      -0.85,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_explain_to_hip",
+      "AN_Popo_47_point"
+     ],
+     "mood": "angry",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      0.85,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_explain_to_hip",
+      "AN_Popo_47_point"
+     ],
+     "mood": "angry",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Marah boleh, tapi jangan memukul."
+    },
+    {
+     "speaker": "popo",
+     "text": "Aku hitung sampai lima."
+    }
+   ],
+   "badge": "Emosi: Marah"
+  },
+  {
+   "title": "Pipi Merah",
+   "dur": 6,
+   "framing": "Close-up",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.0,
+     0.1,
+     1.1
+    ],
+    "az": -8,
+    "dist": 11,
+    "elev": 0.25,
+    "ortho": 3.7
+   },
+   "actors": {
+    "cupi": {
+     "pos": [
+      0.0,
+      0.1
+     ],
+     "actions": [
+      "AN_Popo_cheek_talk",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "shy",
+     "rotZ": 0,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "cupi",
+     "text": "Malu, semua melihatku."
+    }
+   ],
+   "badge": "Emosi: Malu"
+  },
+  {
+   "title": "Tersipu Senyum",
+   "dur": 6,
+   "framing": "Medium",
+   "env": "room",
+   "camera": {
+    "target": [
+     0.85,
+     0.2,
+     1.05
+    ],
+    "az": -10,
+    "dist": 12,
+    "elev": 0.35,
+    "ortho": 5.9
+   },
+   "actors": {
+    "naoki": {
+     "pos": [
+      -0.85,
+      0.2
+     ],
+     "actions": [
+      "AN_Popo_cheek_talk",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "shy",
+     "rotZ": 10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    },
+    "cupi": {
+     "pos": [
+      0.85,
+      0.05
+     ],
+     "actions": [
+      "AN_Popo_cheek_talk",
+      "AN_Popo_46_soften"
+     ],
+     "mood": "shy",
+     "rotZ": -10,
+     "gaze": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dialog": [
+    {
+     "speaker": "naoki",
+     "text": "Awa!"
+    },
+    {
+     "speaker": "cupi",
+     "text": "Malu tapi senang, ya."
+    }
+   ],
+   "badge": "Emosi: Malu"
+  }
+ ]
+}
