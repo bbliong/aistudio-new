@@ -1,0 +1,61 @@
+{
+  "id": "popo_tangan_trial_v2",
+  "characterId": "popo",
+  "title": "Popo \u00b7 Trial Tangan 4 Jari V2 (belum live)",
+  "rigType": "halo_cat",
+  "defaultScene": "intro_clip",
+  "eyeShader": "popo_expressive",
+  "eyelidColors": {
+    "L": [
+      0.9961,
+      0.9529,
+      0.8941
+    ],
+    "R": [
+      0.9961,
+      0.9529,
+      0.8941
+    ]
+  },
+  "glb": "/shared/characters/popo/trial/popo_tangan_trial_v2.glb",
+  "outlineTexture": "/blender/characters/popo/Body_Outline.png",
+  "scale": 0.7,
+  "fps": 24,
+  "frameCount": 192,
+  "duration": 8.0,
+  "mouthShapes": [
+    "Jaw Mid",
+    "Jaw Open",
+    "Mouth A",
+    "Mouth I",
+    "Mouth U",
+    "Mouth E",
+    "Mouth O",
+    "Mouth MBP",
+    "Mouth FV",
+    "Mouth SZ",
+    "Mouth L",
+    "Mouth TD",
+    "Smile",
+    "Grin",
+    "Laugh",
+    "Frown",
+    "Quiver",
+    "Snarl",
+    "Smirk.L",
+    "Smirk.R"
+  ],
+  "handShapes": [
+    "Kepal",
+    "Buka",
+    "Tunjuk",
+    "Genggam"
+  ],
+  "npr": {
+    "cameraLensMm": 150,
+    "steppedFps": 12,
+    "eyebrowOutline": false,
+    "outlinePx": 3.0
+  },
+  "eyeLookKeys": []
+}
