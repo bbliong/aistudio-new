@@ -1,7 +1,7 @@
 """Run from blender/ with python3 -B -m unittest discover -s test -p test_naoki_flat.py.
 
-Verifikasi aset Naoki v2 Flat (naoki_2d_flat.glb + meta): bentuk v2 tetap
-byte-identik, 4 tekstur bake di-snap ke palet user 16:10 (hoodie biru #64B5F6
+Verifikasi aset Naoki v2 Flat (naoki_2d_flat.glb + meta): buffer Draco v2 tetap
+byte-identik, morph r4 dan tekstur cel mengikuti palet pengguna (hoodie biru #64B5F6
 trim kuning #FFD54F, kulit #FCE4D6, blush #FF8A80, mata putih pupil hitam),
 material polos pindah ke palet user, 20 morph mulut baru, dan 76 klip
 retarget terkonversi ke bind v2.
@@ -46,6 +46,10 @@ def png_pixels(doc, data, image_index):
     bpp = 4 if color == 6 else 3
     stride = w * bpp
     flat = zlib.decompress(idat)
+    # Atlas R4 memakai filter Up di setiap baris.
+    raw = np.frombuffer(flat, np.uint8).reshape(-1, stride + 1)
+    if np.all(raw[:, 0] == 2):
+        return np.cumsum(raw[:, 1:], axis=0, dtype=np.uint8), bpp
     rows = []
     prev = bytes(stride)
     p = 0
@@ -73,7 +77,7 @@ def png_pixels(doc, data, image_index):
                 line[i] = (line[i] + pr) & 255
         rows.append(bytes(line))
         prev = bytes(line)
-    return rows, bpp
+    return np.frombuffer(b"".join(rows), np.uint8).reshape(-1, stride), bpp
 
 
 class NaokiFlat(unittest.TestCase):
@@ -97,11 +101,17 @@ class NaokiFlat(unittest.TestCase):
         self.assertEqual(self.meta["eyeShader"], self.live_meta["eyeShader"])
         self.assertEqual(self.meta["eyeLookKeys"], self.live_meta["eyeLookKeys"])
         # kelopak senada kulit user #FCE4D6 (ruang sRGB seperti meta live)
-        self.assertEqual([round(c, 3) for c in self.meta["eyelidColors"]["L"]], [0.988, 0.894, 0.839])
-        self.assertEqual([round(c, 3) for c in self.meta["eyelidColors"]["R"]], [0.988, 0.894, 0.839])
+        self.assertEqual([round(c, 3) for c in self.meta["eyelidColors"]["L"]], [0.957, 0.78, 0.631])
+        self.assertEqual([round(c, 3) for c in self.meta["eyelidColors"]["R"]], [0.957, 0.78, 0.631])
         self.assertIn("Hoodie User", self.meta["title"])
 
-    def test_bentuk_v2_tidak_berubah(self):
+    def test_glb_buffer_covers_all_views(self):
+        length = self.doc["buffers"][0]["byteLength"]
+        self.assertIn(len(self.data) - length, range(4))
+        for view in self.doc["bufferViews"]:
+            self.assertLessEqual(view.get("byteOffset", 0) + view["byteLength"], length)
+
+    def test_draco_dan_bind_v2_tidak_berubah(self):
         self.assertEqual(self.doc["meshes"][0], self.src["meshes"][0])
         for fm, lm in zip(self.doc["meshes"], self.src["meshes"]):
             self.assertEqual(fm["name"], lm["name"])
@@ -180,7 +190,7 @@ class NaokiFlat(unittest.TestCase):
                 self.assertEqual({self.doc["nodes"][slots[j]]["name"] for j in joints[weights > 0]}, {"Head"})
             if "tudung" in mesh["name"]:
                 self.assertEqual({self.doc["nodes"][slots[j]]["name"] for j in joints[weights > 0]}, {"Chest"})
-                self.assertLess(pos[:, 2].min(), -.35)
+                self.assertLess(pos[:, 2].min(), -.28 if mesh["name"] == "Jahitan tudung" else -.35)
 
     def test_r3_surface_projection(self):
         from tools.naoki_showcase.naoki_extras import Surface, disc_xy, ellipse_fn, rounded_rect_fn, tear_xy
@@ -205,7 +215,8 @@ class NaokiFlat(unittest.TestCase):
         flats = [i["name"] for i in self.doc["images"] if i["name"].endswith("_Flat")]
         self.assertEqual(
             set(flats),
-            {"Naoki_Mata_Baked_Flat", "Naoki_Jaket_Baked_Flat", "Naoki_Kepala_Baked_Flat", "Naoki_Tangan_Baked_Flat"},
+            {"Naoki_Mata_Baked_Flat", "Naoki_Jaket_Baked_Flat", "Naoki_Kepala_Baked_Flat",
+             "Naoki_Tangan_Baked_Flat", "Kulit • aprikot_Flat", "Popok • katun_Flat"},
         )
         for mat in self.doc["materials"]:
             tex = mat.get("emissiveTexture")
@@ -215,7 +226,7 @@ class NaokiFlat(unittest.TestCase):
             self.assertTrue(img["name"].endswith("_Flat"), mat["name"])
 
         from tools.naoki_showcase.flatten_v2 import (  # noqa: E402
-            BLUSH,
+            PEACH,
             EYE_WHITE,
             HOODIE_BLUE,
             HOODIE_PALE,
@@ -227,43 +238,85 @@ class NaokiFlat(unittest.TestCase):
         def color_set(image_name):
             idx = next(i for i, im in enumerate(self.doc["images"]) if im["name"] == image_name)
             rows, bpp = png_pixels(self.doc, self.data, idx)
-            colors = {}
-            for r in rows:
-                for x in range(0, len(r), bpp):
-                    c = tuple(r[x : x + 3])
-                    colors[c] = colors.get(c, 0) + 1
-            return colors
+            pixels = np.asarray(rows, dtype=np.uint8).reshape(-1, bpp)[:, :3]
+            keys = pixels.astype(np.uint32) @ np.array([65536, 256, 1], dtype=np.uint32)
+            colors, counts = np.unique(keys, return_counts=True)
+            return {(c >> 16, c >> 8 & 255, c & 255): count for c, count in zip(colors, counts)}
 
         # Mata flat: sklera putih + pupil hitam + kilau putih — tepat 2 warna.
         mata = color_set("Naoki_Mata_Baked_Flat")
         self.assertEqual(set(mata), {EYE_WHITE, PUPIL})
         self.assertGreater(mata[PUPIL], 40_000, "pupil hitam besar")
 
-        # Kepala flat: kulit user + blush + latar bake (tak tersampel UV).
-        kepala = color_set("Naoki_Kepala_Baked_Flat")
-        latar_kepala = set(kepala) - {SKIN, BLUSH}
-        self.assertLessEqual(len(latar_kepala), 2, f"warna tak diharapkan: {latar_kepala}")
-        self.assertGreater(kepala.get(BLUSH, 0), 2_000, "blush pipi flat harus terlukis")
-        self.assertGreater(kepala.get(SKIN, 0), 50_000)
-
-        # Jaket flat: hoodie biru + trim kuning + perut biru muda + latar bake.
+        # Blush mengikuti permukaan pipi melalui decal r3.
+        self.assertEqual(set(color_set("Naoki_Kepala_Baked_Flat")), {SKIN, PEACH, (242, 194, 154)})
+        for name in ("Naoki_Tangan_Baked_Flat", "Kulit \u2022 aprikot_Flat"):
+            self.assertEqual(set(color_set(name)), {SKIN, PEACH})
+        self.assertEqual(set(color_set("Popok • katun_Flat")), {(255, 255, 255), (201, 223, 235)})
+        from tools.naoki_showcase.naoki_cel import BLUE_SHADE, SEAM, GOLD_INK, GOLD_SHADE, ZIP_DARK
         jaket = color_set("Naoki_Jaket_Baked_Flat")
-        latar_jaket = set(jaket) - {HOODIE_BLUE, TRIM_YELLOW, HOODIE_PALE}
-        self.assertEqual(len(latar_jaket), 1, f"warna tak diharapkan: {latar_jaket}")
-        self.assertGreater(jaket.get(TRIM_YELLOW, 0), 10_000, "trim kuning tudung/kerah/manset")
-        self.assertGreater(jaket.get(HOODIE_BLUE, 0), 100_000, "badan hoodie biru")
-        self.assertGreater(jaket.get(HOODIE_PALE, 0), 2_000, "bidang perut biru muda pucat")
+        self.assertEqual(set(jaket), {HOODIE_BLUE, TRIM_YELLOW, HOODIE_PALE, BLUE_SHADE,
+                                      SEAM, GOLD_INK, GOLD_SHADE, ZIP_DARK})
+        for color in jaket:
+            self.assertGreater(jaket[color], 1000)
+        self.assertGreater(jaket[TRIM_YELLOW], 10_000)
+        self.assertGreater(jaket[HOODIE_BLUE], 100_000)
+        self.assertGreater(jaket[HOODIE_PALE], 2_000)
 
-        # Tangan flat: kulit user + latar bake.
-        tangan = color_set("Naoki_Tangan_Baked_Flat")
-        latar_tangan = set(tangan) - {SKIN}
-        self.assertEqual(len(latar_tangan), 1, f"warna tak diharapkan: {latar_tangan}")
+    def test_r4_face_shape(self):
+        from tools.naoki_showcase.naoki_cel import HEAD, face_delta
+        from tools.naoki_showcase.naoki_extras import load_geometry
+        geo = load_geometry(NAOKI / "naoki_2d.glb")
+        for mesh in self.doc["meshes"]:
+            name = mesh["name"]
+            if name != HEAD and not name.startswith(("Mata.", "Kelopak.")):
+                continue
+            self.assertEqual(mesh["weights"][-1], 1)
+            self.assertEqual(mesh["extras"]["targetNames"][-1], "Dagu bulat" if name == HEAD else "Mata oval naik")
+            for src, prim in zip(geo[name], mesh["primitives"]):
+                pos = np.array(src["pos"]).reshape(-1, 3)
+                delta = accessor_data(self.doc, prim["targets"][-1]["POSITION"], self.data)
+                np.testing.assert_allclose(delta, face_delta(name, pos), atol=1e-6)
+                new = pos + delta
+                if name == HEAD:
+                    np.testing.assert_array_equal(new[pos[:, 1] >= 1.18], pos[pos[:, 1] >= 1.18])
+                    jaw = (pos[:, 1] < 1.09) & (pos[:, 2] > 0)
+                    if jaw.any():
+                        self.assertLess(np.ptp(new[jaw, 0]), .92 * np.ptp(pos[jaw, 0]))
+                elif name.startswith("Mata."):
+                    width, height, _ = np.ptp(new, axis=0)
+                    self.assertGreater(height / width, 1.28)
+                    self.assertLess(height / width, 1.5)
+
+    def test_r4_cel_boundaries(self):
+        from tools.naoki_showcase.naoki_cel import (
+            BLUE_SHADE, HEAD, JACKET, PEACH, SKIN, HOODIE_BLUE, SEAM,
+            cel_colors, paint_atlas, shadow_distance,
+        )
+        # Dagu, sisi badan, bawah tudung, kelim, bawah lengan.
+        points = np.array([[0, 1.14, .31], [0, 1.035, .23]])
+        np.testing.assert_array_equal(cel_colors(HEAD, 0, points), [SKIN, PEACH])
+        coat = np.array([[.2, .8, .22], [.36, .65, .01], [0, .72, -.3], [0, .58, -.29]])
+        np.testing.assert_array_equal(cel_colors(JACKET, 0, coat), [HOODIE_BLUE, BLUE_SHADE, BLUE_SHADE, SEAM])
+        np.testing.assert_array_equal(cel_colors(JACKET, 2, np.array([[.39, .68, 0]])), [BLUE_SHADE])
+        triangle = dict(pos=[0, 1.035, .23, .02, 1.035, .23, 0, 1.14, .31],
+                        uv=[0, 0, 1, 0, 0, 1], idx=[0, 1, 2])
+        atlas = paint_atlas(HEAD, [triangle], 32)
+        np.testing.assert_array_equal(atlas[[1, 22], 1], [PEACH, SKIN])
+        for name in ("Naoki • popok", "Naoki • kaki.L", "Naoki • kaki.R"):
+            prim = next(m for m in self.doc["meshes"] if m["name"] == name)["primitives"][0]
+            uv = accessor_data(self.doc, prim["attributes"]["TEXCOORD_0"], self.data)
+            self.assertLess(uv[:, 0].min(), .5)
+            self.assertGreater(uv[:, 0].max(), .5)
+            self.assertIn("emissiveTexture", self.doc["materials"][prim["material"]])
+        self.assertGreater(shadow_distance("Naoki • popok", np.array([[0, .26, 0]]))[0], 0)
+        self.assertLess(shadow_distance("Naoki • kaki.L", np.array([[.2, .2, 0]]))[0], 0)
 
     def test_material_polos_palet_user(self):
         from tools.naoki_showcase.flatten_v2 import srgb_to_linear  # noqa: E402
 
         expected = {
-            "Kulit • aprikot": (0xFC, 0xE4, 0xD6),
+            "Kulit • aprikot": (0xF4, 0xC7, 0xA1),
             "Rambut • arang": (0x2D, 0x23, 0x22),
             "Alis": (0x2D, 0x23, 0x22),
             "Popok • katun": (0xFF, 0xFF, 0xFF),

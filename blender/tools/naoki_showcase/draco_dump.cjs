@@ -38,6 +38,7 @@ mod.exports({ locateFile: (f) => path.join(dir, f) }).then((dr) => {
         return o;
       };
       const res = { mat: p.material, pos: get(e.attributes.POSITION) };
+      if (e.attributes.TEXCOORD_0 !== undefined) res.uv = get(e.attributes.TEXCOORD_0);
       if (e.attributes.JOINTS_0 !== undefined) res.j = get(e.attributes.JOINTS_0);
       if (e.attributes.WEIGHTS_0 !== undefined) res.w = get(e.attributes.WEIGHTS_0);
       const ia = new dr.DracoInt32Array();

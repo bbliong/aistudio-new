@@ -1,4 +1,4 @@
-"""Ratakan rendering Naoki v2 menjadi 2D flat ala turnaround user — bentuk v2 tetap persis.
+"""Ratakan rendering Naoki v2 menjadi 2D flat ala turnaround user — revisi r4.
 
 Jalankan dari akar repositori (Python + numpy dan Node.js untuk dekode Draco, tanpa Blender):
 
@@ -15,8 +15,8 @@ Langkah:
    tulang, Dance 192f tidak disentuh) dengan perubahan rendering:
    - Tekstur mata digenerate ulang: putih bersih + pupil hitam besar + dua
      titik kilau (mekanisme gaze shader tetap jalan).
-   - Tekstur Jaket/Kepala/Tangan di-snap per-piksel ke palet user datar
-     (gradasi, specular, dan shading lembut Cycles hilang).
+   - Morph dagu dan mata aktif di atas mesh v2. Warna, garis dan bayangan
+     satu langkah mengikuti permukaan dalam atlas UV.
    - Detail r3 diproyeksikan ke kulit dan pakaian dari posisi bind Draco.
      Tudung terikat pada Chest. Studio mengatur kelopak dan air mata saat EX.
    - Material polos (kulit, rambut, alis, popok, perekat) dipindah ke warna
@@ -45,7 +45,11 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from naoki_extras import (  # noqa: E402
-    BLUSH, HOODIE_BLUE, TRIM_YELLOW, build_extras, load_geometry, srgb_to_linear,
+    HOODIE_BLUE, TRIM_YELLOW, build_extras, load_geometry, srgb_to_linear,
+)
+
+from naoki_cel import (  # noqa: E402
+    HEAD, JACKET, HANDS, HOODIE_PALE, SKIN, PEACH, paint_atlas, shape_face, shadow_distance,
 )
 
 SHARED = Path(__file__).resolve().parents[3] / "shared"
@@ -71,6 +75,8 @@ def read_glb(path):
 
 
 def write_glb(path, doc, data):
+    # Semua accessor tambahan harus berada di dalam panjang buffer yang diumumkan.
+    doc["buffers"][0]["byteLength"] = len(data)
     raw = json.dumps(doc, separators=(",", ":"), allow_nan=False).encode()
     raw += b" " * (-len(raw) % 4)
     data = bytes(data) + b"\0" * (-len(data) % 4)
@@ -179,69 +185,7 @@ def bind_world_rotations(doc, order, parent):
 # --- 1. tekstur bake diratakan -----------------------------------------------
 
 
-def png_bytes_of(doc, data, image_index):
-    v = doc["bufferViews"][doc["images"][image_index]["bufferView"]]
-    off = v.get("byteOffset", 0)
-    return bytes(data[off : off + v["byteLength"]])
-
-
-def decode_png_raw(raw):
-    import struct
-    import zlib
-
-    assert raw[:8] == b"\x89PNG\r\n\x1a\n"
-    pos, meta, idat = 8, {}, b""
-    while pos < len(raw):
-        ln = int.from_bytes(raw[pos : pos + 4], "big")
-        kind = raw[pos + 4 : pos + 8]
-        body = raw[pos + 8 : pos + 8 + ln]
-        pos += ln + 12
-        if kind == b"IHDR":
-            w, h = int.from_bytes(body[0:4], "big"), int.from_bytes(body[4:8], "big")
-            depth, color = body[8], body[9]
-            meta = dict(w=w, h=h, depth=depth, color=color)
-        elif kind == b"IDAT":
-            idat += body
-        elif kind == b"IEND":
-            break
-    assert meta["depth"] == 8 and meta["color"] in (2, 6), meta
-    has_alpha = meta["color"] == 6
-    stride = meta["w"] * (4 if has_alpha else 3)
-    flat = zlib.decompress(idat)
-    out = bytearray(meta["h"] * stride)
-    prev = bytearray(stride)
-    p = 0
-    bpp = 4 if has_alpha else 3
-    for y in range(meta["h"]):
-        f = flat[p]
-        p += 1
-        line = bytearray(flat[p : p + stride])
-        p += stride
-        if f == 1:
-            for i in range(bpp, stride):
-                line[i] = (line[i] + line[i - bpp]) & 255
-        elif f == 2:
-            for i in range(stride):
-                line[i] = (line[i] + prev[i]) & 255
-        elif f == 3:
-            for i in range(stride):
-                left = line[i - bpp] if i >= bpp else 0
-                line[i] = (line[i] + ((left + prev[i]) >> 1)) & 255
-        elif f == 4:
-            for i in range(stride):
-                a = line[i - bpp] if i >= bpp else 0
-                b = prev[i]
-                c = prev[i - bpp] if i >= bpp else 0
-                pa, pb, pc = abs(b - c), abs(a - c), abs(a + b - 2 * c)
-                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
-                line[i] = (line[i] + pr) & 255
-        out[y * stride : (y + 1) * stride] = line
-        prev = line
-    return meta["w"], meta["h"], bytes(out), has_alpha
-
-
 def encode_png_raw(w, h, raw, has_alpha):
-    import struct
     import zlib
 
     def chunk(kind, body):
@@ -253,15 +197,12 @@ def encode_png_raw(w, h, raw, has_alpha):
         )
 
     bpp = 4 if has_alpha else 3
-    stride = w * bpp
-    payload = bytearray()
-    prev = bytearray(stride)
-    for y in range(h):
-        line = raw[y * stride : (y + 1) * stride]
-        payload.append(2)  # filter "up"
-        for i in range(stride):
-            payload.append((line[i] - prev[i]) & 255)
-        prev = line
+    pixels = np.frombuffer(raw, np.uint8).reshape(h, w * bpp)
+    rows = np.empty((h, w * bpp + 1), np.uint8)
+    rows[:, 0] = 2  # filter "up"
+    rows[0, 1:] = pixels[0]
+    rows[1:, 1:] = pixels[1:] - pixels[:-1]
+    payload = rows.tobytes()
     ihdr = bytes([w >> 24 & 255, w >> 16 & 255, w >> 8 & 255, w & 255,
                   h >> 24 & 255, h >> 16 & 255, h >> 8 & 255, h & 255, 8, 6 if has_alpha else 2, 0, 0, 0])
     return (
@@ -274,8 +215,6 @@ def encode_png_raw(w, h, raw, has_alpha):
 
 # --- palet resmi user 16:10 (references/naoki/naoki-turnaround-user.png) -----
 
-HOODIE_PALE = (0xBB, 0xDE, 0xFB)  # bidang perut biru muda pucat
-SKIN = (0xFC, 0xE4, 0xD6)  # kulit
 EYE_WHITE = (0xFF, 0xFF, 0xFF)  # sklera
 PUPIL = (0x17, 0x12, 0x10)  # pupil hitam (hangat agar satu keluarga tinta)
 HAIR = (0x2D, 0x23, 0x22)  # rambut cokelat sangat gelap
@@ -292,104 +231,16 @@ MATERIAL_EMISSIVE_SRGB = {
     "Popok • perekat": HOODIE_BLUE,  # perekat biru
 }
 
-# tekstur bake -> palet tujuan (piksel di-snap ke warna terdekat).
-# Latar tekstur (warna pojok, tak tersampel UV) dibiarkan agar kompresi ramping.
-TEXTURE_PALETTES = {
-    "Naoki_Jaket_Baked": [HOODIE_BLUE, TRIM_YELLOW, HOODIE_PALE],
-    "Naoki_Kepala_Baked": [SKIN],
-    "Naoki_Tangan_Baked": [SKIN],
-}
-
-# Pusat ellipse blush di ruang UV tekstur Kepala (hasil dump geometri Draco
-# via rig-gambar/tools/naoki_uv_dump.mjs; lihat README referensi naoki).
-BLUSH_UV = [
-    {"u": 0.418, "v": 0.315, "ru": 0.042, "rv": 0.030},
-    {"u": 0.585, "v": 0.315, "ru": 0.042, "rv": 0.030},
-]
-
-BAKED_IMAGES = {
-    "Naoki_Mata_Baked": "eye",
-    "Naoki_Jaket_Baked": "palette",
-    "Naoki_Kepala_Baked": "palette+blush",
-    "Naoki_Tangan_Baked": "palette",
-}
-
-
-def remap_texture(raw, palette, keep_background=True):
-    """Snap tiap piksel ke warna terdekat palet; latar (warna pojok) dibiarkan."""
-    w, h, rgb, has_alpha = decode_png_raw(raw)
-    bpp = 4 if has_alpha else 3
-    arr = np.frombuffer(rgb, dtype=np.uint8).reshape(h, w, bpp)
-    out = arr.copy()
-    px = arr[:, :, :3].astype(np.int32)
-    if has_alpha:
-        visible = arr[:, :, 3] > 8
-    else:
-        visible = np.ones((h, w), dtype=bool)
-    if keep_background:
-        corner = px[0, 0].astype(np.int32)
-        # latar = piksel yang menyerupai warna pojok; hanya berlaku bila
-        # mayoritas tepi tekstur memang berwarna latar (island UV tak sampai situ)
-        edge = np.concatenate([px[0], px[-1], px[:, 0], px[:, -1]])
-        if float(np.abs(edge - corner).max(axis=1).mean()) <= 24:
-            bg_mask = np.abs(px - corner).max(axis=2) <= 10
-            visible = visible & ~bg_mask
-    pal = np.array(palette, dtype=np.int32)
-    if HOODIE_BLUE in palette:
-        # Bake jaket v2 berwarna biru-abu pucat; nearest-colour jatuh ke warna
-        # pucat. Klasifikasi per-hue: kuning -> trim, sangat terang -> bidang
-        # perut pucat, sisanya badan hoodie biru penuh #64B5F6.
-        r, g, b = px[:, :, 0], px[:, :, 1], px[:, :, 2]
-        yellow = (r - b) > 40
-        # Dua titik kuning dari bake lama ada di panel perut. Kuning hanya
-        # digunakan untuk pulau UV manset dan kerah di bagian bawah atlas.
-        yellow[:h // 2] = False
-        pale = (np.minimum(r, g) >= 205) & ~yellow
-        idx = np.zeros((h, w), dtype=np.int32)  # biru
-        idx[yellow] = palette.index(TRIM_YELLOW)
-        idx[pale] = palette.index(HOODIE_PALE)
-        idx[~(yellow | pale)] = palette.index(HOODIE_BLUE)
-        flat = pal[idx].astype(np.uint8)
-    else:
-        d = ((px[:, :, None, :] - pal[None, None, :, :]) ** 2).sum(axis=3)
-        flat = pal[d.argmin(axis=2)].astype(np.uint8)
-    out[visible, :3] = flat[visible]
-    raw_out = bytes(out.reshape(-1))
-    png = encode_png_raw(w, h, raw_out, has_alpha)
-    uniq_after = len(np.unique(flat[visible], axis=0)) if visible.any() else 0
-    return png, uniq_after
-
-
-def paint_blush(arr, bpp):
-    """Lukis ellipse blush #FF8A80 flat di BLUSH_UV (tepi cel keras ala 2D flat)."""
-    h, w = arr.shape[:2]
-    u_axis = np.linspace(0.0, 1.0, w)
-    v_axis = np.linspace(0.0, 1.0, h)
-    uu, vv = np.meshgrid(u_axis, v_axis)
-    for spec in BLUSH_UV:
-        # koordinat tekstur Blender: baris gambar = 1 - v glTF
-        cy = (1.0 - spec["v"]) * (h - 1)
-        cx = spec["u"] * (w - 1)
-        rx = max(2.0, spec["ru"] * w)
-        ry = max(2.0, spec["rv"] * h)
-        dist = np.sqrt(((uu * (w - 1) - cx) / rx) ** 2 + ((vv * (h - 1) - cy) / ry) ** 2)
-        mask = dist <= 1.0
-        if not mask.any():
-            continue
-        arr[mask, :3] = np.array(BLUSH, dtype=np.uint8)
-    return arr
-
 
 def synthesize_flat_eye_png(size=1024):
     """Mata flat user: sklera putih + pupil hitam besar + dua titik kilau.
 
-    Rumus radial sama dengan bake v2 (synthesize_naoki_eye_image) agar UV,
-    gaze, dan kilau tetap pada tempatnya — hanya stop warna yang diratakan.
+    Pupil mengikuti mata oval. Pusat UV, gaze dan kilau tetap pada tempatnya.
     """
     lin = np.linspace(0.0, 1.0, size, dtype=np.float32)
     uu, vv = np.meshgrid(lin, lin)
     px, py = uu - 0.5, vv - 0.5
-    r = np.sqrt((px * 3.15) ** 2 + (py * 2.90) ** 2)
+    r = np.sqrt((px * 2.92) ** 2 + (py * 2.64) ** 2)
     # pupil hitam besar r<0.62, tepi cel keras (tanpa gradasi)
     pupil = (r < 0.62).astype(np.float32)
     rgb = np.zeros((size, size, 3), dtype=np.float32)
@@ -408,36 +259,26 @@ def synthesize_flat_eye_png(size=1024):
     return png
 
 
-def remap_with_blush(raw, palette):
-    """Remap palet + lukis blush (untuk tekstur Kepala)."""
-    w, h, rgb, has_alpha = decode_png_raw(raw)
-    png_base, _ = remap_texture(raw, palette, keep_background=True)
-    w2, h2, rgb2, has_alpha2 = decode_png_raw(png_base)
-    bpp = 4 if has_alpha2 else 3
-    arr = np.frombuffer(rgb2, dtype=np.uint8).reshape(h2, w2, bpp).copy()
-    arr = paint_blush(arr, bpp)
-    png = encode_png_raw(w2, h2, bytes(arr.reshape(-1)), has_alpha2)
-    uniq = len(np.unique(arr[:, :, :3].reshape(-1, bpp)[:, :3], axis=0))
-    return png, uniq
-
-
-def flatten_baked_textures(doc, data):
+def flatten_baked_textures(doc, data, geo):
     app = Appender(doc, data)
     report = []
+    atlases = {
+        "Naoki_Jaket_Baked": (JACKET, 2048),
+        "Naoki_Kepala_Baked": (HEAD, 2048),
+        "Naoki_Tangan_Baked": (HANDS, 1024),
+    }
     for i, img in enumerate(list(doc["images"])):
         name = img["name"]
-        if name not in BAKED_IMAGES:
-            continue
-        mode = BAKED_IMAGES[name]
-        if mode == "eye":
-            png, uniq = synthesize_flat_eye_png(), 3
+        if name == "Naoki_Mata_Baked":
+            png = synthesize_flat_eye_png()
             details = "putih + pupil hitam + kilau"
-        elif mode == "palette+blush":
-            png, uniq = remap_with_blush(png_bytes_of(doc, data, i), TEXTURE_PALETTES[name])
-            details = f"{uniq} warna datar + blush pipi"
+        elif name in atlases:
+            part, size = atlases[name]
+            atlas = paint_atlas(part, geo[part], size)
+            png = encode_png_raw(size, size, atlas.tobytes(), False)
+            details = f"cel {size} px"
         else:
-            png, uniq = remap_texture(png_bytes_of(doc, data, i), TEXTURE_PALETTES[name])
-            details = f"{uniq} warna datar"
+            continue
         view = app.bytes_(png)
         doc["images"].append(dict(name=name + "_Flat", mimeType="image/png", bufferView=view))
         image_idx = len(doc["images"]) - 1
@@ -450,6 +291,32 @@ def flatten_baked_textures(doc, data):
                     mat["emissiveTexture"]["index"] = tex_idx
         report.append((name, details))
     return report
+
+
+def shade_lower_body(doc, app, geo):
+    """Tambahkan koordinat palet dua warna pada kaki dan popok di luar Draco."""
+    materials = {}
+    for mesh in doc["meshes"]:
+        name = mesh["name"]
+        if name not in ("Naoki • kaki.L", "Naoki • kaki.R", "Naoki • popok"):
+            continue
+        for prim, src in zip(mesh["primitives"], geo[name]):
+            points = np.asarray(src["pos"]).reshape(-1, 3)
+            u = np.clip(.5 + shadow_distance(name, points), .01, .99)
+            uv = np.column_stack((u, np.full(len(u), .5)))
+            prim["attributes"]["TEXCOORD_0"] = app.floats(uv, "VEC2", 34962)
+            base = prim["material"]
+            if base not in materials:
+                light, dark = ((255, 255, 255), (201, 223, 235)) if "popok" in name else (SKIN, PEACH)
+                png = encode_png_raw(256, 1, bytes(light) * 128 + bytes(dark) * 128, False)
+                label = doc["materials"][base]["name"] + "_Flat"
+                image = dict(name=label, mimeType="image/png", bufferView=app.bytes_(png))
+                doc["images"].append(image)
+                doc["textures"].append(dict(source=len(doc["images"]) - 1))
+                materials[base] = len(doc["materials"])
+                doc["materials"].append(dict(doc["materials"][base], name=label,
+                    emissiveFactor=[1, 1, 1], emissiveTexture=dict(index=len(doc["textures"]) - 1)))
+            prim["material"] = materials[base]
 
 
 def update_solid_materials(doc):
@@ -661,7 +528,7 @@ def write_meta():
     meta = {
         "id": "naoki_2d_flat",
         "characterId": "naoki",
-        "title": "Naoki · v2 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
+        "title": "Naoki · R4 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
         "rigType": "halo_cat",
         "defaultScene": "intro_clip",
         "defaultClip": DANCE,
@@ -703,7 +570,9 @@ def main():
     before_views = len(doc["bufferViews"])
 
     print("1) Ratakan 4 tekstur bake ke palet user 16:10 ...")
-    report = flatten_baked_textures(doc, data)
+    geo = load_geometry(SRC_V2)
+    shape_face(doc, Appender(doc, data), geo)
+    report = flatten_baked_textures(doc, data, geo)
     for name, details in report:
         print(f"   {name}: {details}")
 
@@ -711,8 +580,9 @@ def main():
     for name, lin in update_solid_materials(doc):
         print(f"   {name}: emissiveFactor linear {lin}")
 
+    shade_lower_body(doc, Appender(doc, data), geo)
+
     print("2) Tambah 20 morph mulut ...")
-    geo = load_geometry(SRC_V2)
     peaks = add_mouth_morphs(doc, data, geo)
     print(f"   puncak delta: Laugh={peaks['Laugh']:.4f} Mouth A={peaks['Mouth A']:.4f} Frown={peaks['Frown']:.4f}")
 
@@ -739,7 +609,7 @@ def main():
     assert len(doc["animations"]) == 78, len(doc["animations"])
     print(f"   animasi total: {len(doc['animations'])} (Dance + aksi mulut + 76 klip)")
 
-    # verifikasi bentuk v2 tidak berubah: bufferView geometri asli tidak tersentuh
+    # Verifikasi bufferView geometri dasar v2 sesudah menambahkan morph dan UV.
     check, _ = read_glb(OUT_GLB)
     src, _ = read_glb(SRC_V2)
     for i in range(before_views):
@@ -753,8 +623,8 @@ def main():
     )
     for m_check, m_src in zip(check["meshes"], src["meshes"]):
         for p_check, p_src in zip(m_check["primitives"], m_src["primitives"]):
-            assert p_check["attributes"] == p_src["attributes"]
-    print("   geometri & bind v2 identik byte-per-byte: OK")
+            assert p_src["attributes"].items() <= p_check["attributes"].items()
+    print("   Draco & bind v2 asli dipertahankan: OK")
 
     print("Selesai. Ukuran:", OUT_GLB.stat().st_size, "byte")
 

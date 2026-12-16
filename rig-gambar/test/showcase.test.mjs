@@ -164,14 +164,14 @@ function readGltfRaw(fileRel) {
 const FLAT_META_URL = "/shared/characters/naoki/naoki_2d_flat_meta.json";
 const LIVE_META_URL = "/shared/characters/naoki/naoki_2d_meta.json";
 
-test("Naoki flat keeps the exact v2 shape and adds every catalog action plus Dance", () => {
+test("Naoki R4 preserves v2 Draco and bind data with every catalog action plus Dance", () => {
   const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
   assert.equal(meta.rigType, "halo_cat");
   assert.equal(meta.defaultClip, "AN_Naoki_Expressive_192f");
   const flat = readGltfRaw(meta.glb);
   const live = readGltfRaw(JSON.parse(fs.readFileSync(resolveMount(LIVE_META_URL), "utf8")).glb);
 
-  // Bentuk v2 harus tetap persis: nama mesh, sendi, inverse bind, dan byte geometri asli.
+  // Data dasar v2 harus tetap persis: nama mesh, sendi, inverse bind, dan byte geometri asli.
   const liveNames = live.gltf.meshes.map((m) => m.name);
   assert.deepEqual(flat.gltf.meshes.slice(0, liveNames.length).map((m) => m.name), liveNames);
   // Revisi r3: hanya mesh tambahan (tudung, blush, air mata, resleting, perekat) di belakang mesh v2.
@@ -238,6 +238,23 @@ test("Naoki flat keeps the exact v2 shape and adds every catalog action plus Dan
     signatures.add(signature.join("|"));
   }
   assert.equal(signatures.size, expected.length, "klip tidak boleh salinan identik");
+});
+
+test("Naoki R4 keeps jaw and oval eye corrections active without changing the live catalog", () => {
+  const naoki = SHOWCASE_CHARACTERS.find((entry) => entry.id === "naoki");
+  assert.equal(naoki.metaUrl, LIVE_META_URL);
+  assert.equal(naoki.danceMetaUrl, LIVE_META_URL);
+  const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
+  const { gltf } = readGltfRaw(meta.glb);
+  for (const name of ["Naoki • kepala dan telinga", "Mata.L", "Mata.R", "Kelopak.L", "Kelopak.R"]) {
+    const mesh = gltf.meshes.find((m) => m.name === name);
+    assert.equal(mesh.extras.targetNames.at(-1), name.startsWith("Naoki") ? "Dagu bulat" : "Mata oval naik");
+    assert.equal(mesh.weights.at(-1), 1);
+    for (const prim of mesh.primitives) {
+      assert.equal(prim.targets.length, mesh.weights.length);
+      assert.equal(gltf.accessors[prim.targets.at(-1).POSITION].count, gltf.accessors[prim.attributes.POSITION].count);
+    }
+  }
 });
 
 test("Naoki flat renders with quantized pastel textures, dark Halo ink and 20 mouth morphs", () => {

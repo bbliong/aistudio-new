@@ -2,43 +2,36 @@
 
 Dua jalur generator di direktori ini:
 
-1. **`flatten_v2.py` (jalur aktif — koreksi user 14:45)**: pertahankan bentuk
-   Naoki v2 persis, ratakan rendering-nya jadi 2D flat pastel.
+1. **`flatten_v2.py` (pratinjau R4)** mempertahankan rig Naoki v2, menambahkan
+   morph dagu dan mata, lalu membuat tekstur cel sesuai turnaround pengguna.
 2. `build.py` + `model.py` + `retarget.py` + `asset.py` (arsip): generator model
    showcase hasil rombak yang ditolak user (wajah kotak, rambut gumpalan).
    Ditetapkan 16 Des 2026 — jangan dipakai sebagai acuan bentuk baru.
 
 ## Jalankan flatten_v2.py
 
-Dari akar repositori, hanya Python 3 + numpy (tanpa Blender):
+Dari akar repositori, gunakan Python 3 dengan NumPy dan Node.js untuk dekode Draco.
 
 ```sh
 python3 blender/tools/naoki_showcase/flatten_v2.py
-cd rig-gambar && node --test test/showcase.test.mjs
+node --test rig-gambar/test/showcase.test.mjs
 cd blender && python3 -B -m unittest discover -s test -p "test_naoki_flat.py"
 ```
 
-Output:
+Generator menulis `naoki_2d_flat.glb` dan `naoki_2d_flat_meta.json` di
+`shared/characters/naoki/`. Tinta cokelat tua memakai slider 1.5 px, mode
+12 fps mati dan klip awal Dance. V2 tidak mempunyai morph jari.
 
-- `shared/characters/naoki/naoki_2d_flat.glb` — salinan byte `naoki_2d.glb`
-  dengan 4 tekstur bake kuantisasi flat (Mata/Jaket/Kepala/Tangan → 4-7 warna
-  pastel solid), 20 morph mulut baru, 76 klip retarget terkonversi ke bind v2,
-  dan kanal weights mulut Dance tetap utuh.
-- `shared/characters/naoki/naoki_2d_flat_meta.json` — tinta cokelat tua
-  `[0.39, 0.20, 0.14]` seperti kucing Halo, outline 1.5px, steppedFps 0,
-  `defaultClip` Dance, `mouthShapes` 20, `handShapes` kosong (jujur: v2 tidak
-  punya morph jari).
+## Bentuk dan warna R4
 
-Bentuk v2 dijamin tidak berubah: mesh Draco, sendi, inverse bind, dan dua
-morph mulut asli dibandingkan byte-per-byte dengan `naoki_2d.glb` oleh
-generator maupun `blender/test/test_naoki_flat.py`.
-
-## Cara kerja flattening
-
-- Tekstur bake Cycles adalah sumber "rasa 3D" pada v2 (gradasi lembut,
-  specular, AO). K-means keras dengan bibit warna dominan memetakan tiap
-  piksel ke salah satu K warna solid — palet v2 (aprikot, biru langit, trim
-  oranye, murid gelap) dipertahankan, hanya gradasinya yang hilang.
+- Buffer Draco, sendi dan inverse bind v2 dipertahankan. Morph bawaan
+  `Dagu bulat` dan `Mata oval` berbobot 1. Proyeksi blush dan air mata
+  menggunakan permukaan hasil morph. Tepi mata dan kelopak mengikuti oval.
+- `naoki_cel.py` memetakan posisi permukaan pose bind ke atlas UV kepala,
+  tangan dan tiga bagian jaket. Batas bayangan tunggal serta jahitan ikut
+  bergerak bersama rig. Kaki dan popok memakai koordinat tambahan untuk
+  memilih satu dari dua warna. Bagian terang kulit memakai `#FCE4D6`,
+  bayangannya `#F4BCA2`.
 - 20 morph mulut (`Jaw Open`, `Mouth A/I/U/E/O`, `Mouth MBP/FV/SZ/L/TD`,
   `Smile/Grin/Laugh/Frown/Quiver/Snarl/Smirk.L/Smirk.R`, `Jaw Mid`) disintesis
   sebagai kombinasi affine per-vertex dari delta `Tertawa` (buka-tawa) dan
@@ -58,15 +51,16 @@ generator maupun `blender/test/test_naoki_flat.py`.
 cd rig-gambar && node tools/naoki_flat_sheet.mjs
 ```
 
-Membuka `naoki-flat-review.html?sheet=1` di Chrome headless (CDP WebSocket
-minimal, tanpa dependensi npm), menunggu halaman membangun contact sheet
-`SEBELUM (v2 live) vs SESUDAH (v2 flat)` berdampingan — depan full, close-up
-wajah, profil, tertawa (EX), menangis (EX) — lalu menyimpan
-`.agent-handoff/naoki-rombak/contact_sheet_v1.png`. Review interaktif:
-`/naoki-flat-review.html` (ganti meta, 76 klip, 5 ekstrem, ketik dialog untuk
-uji viseme ID). Katalog live TIDAK berubah sampai koordinator menyetujui;
-aktivasi hanya mengganti `metaUrl`/`danceMetaUrl` entri naoki di
-`rig-gambar/engine/showcase_catalog.js` ke `naoki_2d_flat_meta.json`.
+Alat lokal memuat GLB dan metadata R3 dari commit `8227906` lewat Git.
+Chrome merender R3 dan R4 dengan kamera dan fase ekspresi yang sama.
+Hasilnya ada di `.agent-handoff/naoki-rombak/contact_sheet_r4.png`.
+Turnaround pengguna menjadi acuan untuk depan, profil, belakang dan wajah
+netral. Baris tawa dan tangis membandingkan kedua render.
+
+Untuk mencoba gerakan dan viseme, buka `/naoki-flat-review.html` di Studio.
+Di luar alat lokal, halaman membandingkan V2 live dan R4. Lapisan mata dan
+air mata saat ekspresi ekstrem memerlukan penampil Studio. Katalog live
+tetap memakai V2 sampai koordinator dan pengguna menyetujui R4.
 
 ## Catatan arsip jalur lama (ditolak user)
 

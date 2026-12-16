@@ -1,21 +1,21 @@
 {
   "id": "naoki_2d_flat",
   "characterId": "naoki",
-  "title": "Naoki · v2 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
+  "title": "Naoki · R4 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "defaultClip": "AN_Naoki_Expressive_192f",
   "eyeShader": "halo_expressive",
   "eyelidColors": {
     "L": [
-      0.9882,
-      0.8941,
-      0.8392
+      0.9569,
+      0.7804,
+      0.6314
     ],
     "R": [
-      0.9882,
-      0.8941,
-      0.8392
+      0.9569,
+      0.7804,
+      0.6314
     ]
   },
   "outlineColor": [

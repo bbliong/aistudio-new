@@ -65,14 +65,14 @@
 <body>
   <header>
     <b>🐾 Naoki v2 Flat 2D — Review Visual (bukan katalog live)</b>
-    <span class="pill">Bentuk v2 persis · palet user 16:10 (hoodie #64B5F6 · kuning #FFD54F · kulit #FCE4D6 · rambut #2D2322)</span>
+    <span class="pill">R6 · eyelash Cupi · mata/alis naik · pipi terbuka · kulit #F4C7A1</span>
     <span class="note">Patokan: references/naoki/naoki-turnaround-user.png. Katalog live tetap Naoki lama sampai disetujui.</span>
   </header>
   <main>
     <div class="controls" id="controls">
       <label>Meta</label>
       <select id="selMeta">
-        <option value="/shared/characters/naoki/naoki_2d_flat_meta.json">SESUDAH — v2 Flat 2D</option>
+        <option value="/shared/characters/naoki/naoki_2d_flat_meta.json">R6 — v2 Flat 2D</option>
         <option value="/shared/characters/naoki/naoki_2d_meta.json">SEBELUM — v2 live sekarang</option>
       </select>
       <label>Klip</label>
@@ -126,6 +126,7 @@
     stage.start();
     const FLAT = "/shared/characters/naoki/naoki_2d_flat_meta.json";
     const LIVE = "/shared/characters/naoki/naoki_2d_meta.json";
+    const baseline = postMode ? "/__r3.json" : LIVE;
     let meta = null;
     let exState = null;
     let visemeTimer = null;
@@ -298,7 +299,7 @@
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       stage.setCameraPreset("full");
       for (const view of VIEWS) {
-        if (metaUrl === LIVE && view.cam === "closeup") continue;
+        if (metaUrl === LIVE && view.extreme) continue;
         reportStatus(`[${label}] render ${view.label} …`);
         stage.setOrbitYaw(view.yaw);
         stage.setPlaying(false);
@@ -342,9 +343,10 @@
       reportStatus("memuat patokan user (turnaround) …");
       const refImg = await loadImage("/references/naoki/naoki-turnaround-user.png");
       reportStatus("menangkap kolom SEBELUM …");
-      const before = await captureColumn(LIVE, "SEBELUM");
+      const before = await captureColumn(baseline, postMode ? "R3" : "V2");
       reportStatus("menangkap kolom SESUDAH …");
-      const after = await captureColumn(FLAT, "SESUDAH");
+      stopExtreme();
+      const after = await captureColumn(FLAT, "R6");
       reportStatus("menyusun contact sheet …");
       const url = await composeSheetAsync([before, after], refImg);
       $("sheetImg").src = url;
@@ -366,13 +368,13 @@
 
     // Crop the three panels from the original sheet without stretching the artwork.
     async function composeSheetAsync([before, after], refImg) {
-      const [live, flat] = await Promise.all([before, after].map(
+      const [previous, flat] = await Promise.all([before, after].map(
         (shots) => Promise.all(shots.map(({ data }) => loadImage(data))),
       ));
       const size = 460, gap = 14, margin = 44;
       const c = document.createElement("canvas");
       c.width = margin * 2 + size * 3 + gap * 2;
-      c.height = 2240;
+      c.height = 164 + 6 * (size + gap) + 30;
       const ctx = c.getContext("2d");
       ctx.imageSmoothingQuality = "high";
       ctx.fillStyle = "#faf7ee";
@@ -389,7 +391,7 @@
       }
       const col = (i) => margin + (size + gap) * i;
       label("Naoki", margin, 74, 54);
-      label("R3   /   TINJAUAN VISUAL", margin + 201, 72, 23, blue);
+      label("R6   /   TINJAUAN VISUAL", margin + 201, 72, 23, blue);
       ["#2d2322", "#64b5f6", "#ffd54f", "#fce4d6", "#ff8a80", "#ffffff"].forEach((color, i) => {
         ctx.beginPath();
         ctx.arc(c.width - margin - 18 - (5 - i) * 47, 57, 17, 0, 2 * Math.PI);
@@ -398,27 +400,39 @@
         ctx.strokeStyle = "#39251c26";
         ctx.stroke();
       });
-      ["V2  ·  LIVE", "TURNAROUND PENGGUNA", "R3  ·  PRATINJAU"].forEach((s, i) =>
+      ["TURNAROUND PENGGUNA", postMode ? "R3  ·  PILIHAN AWAL" : "V2  ·  LIVE", "R6  ·  PRATINJAU"].forEach((s, i) =>
         label(s, col(i) + size / 2, 139, 21, i === 2 ? blue : ink, "center"));
       const refScale = refImg.naturalWidth / 2720;
       const angles = [[0, 580, "Depan"], [1, 1360, "Profil"], [2, 2136, "Belakang"]];
       angles.forEach(([index, cx, title], row) => {
         const y = 164 + row * (size + gap);
-        panel(live[index], col(0), y);
+        panel(previous[index], col(1), y);
         // Exclude the adjacent figures, palette and printed captions.
         const refWidth = row === 2 ? 560 : 760;
         const width = size * refWidth / 1200;
         ctx.drawImage(refImg, (cx - refWidth / 2) * refScale, 246 * refScale,
-          refWidth * refScale, 1140 * refScale, col(1) + (size - width) / 2,
+          refWidth * refScale, 1140 * refScale, col(0) + (size - width) / 2,
           y + 19 * size / 1200, width, 1140 * size / 1200);
         panel(flat[index], col(2), y);
-        label(title, col(0) + 18, y + 34, 19, "#183f60");
+        label(title, col(1) + 18, y + 34, 19, "#183f60");
       });
-      label("Ekspresi R3", margin, 1648, 33);
+      const yFace = 164 + 3 * (size + gap);
+      ctx.drawImage(refImg, 198 * refScale, 226 * refScale, 764 * refScale, 764 * refScale,
+        col(0), yFace, size, size);
       ["Wajah", "Tertawa", "Menangis"].forEach((title, i) => {
-        panel(flat[i + 3], col(i), 1680);
-        label(title, col(i) + size / 2, 2182, 24, ink, "center");
+        const y = yFace + i * (size + gap);
+        if (previous[i + 3]) panel(previous[i + 3], col(1), y);
+        else label("Klip EX tidak tersedia di V2", col(1) + 18, y + 80, 18);
+        panel(flat[i + 3], col(2), y);
+        label(title, col(1) + 18, y + 34, 19, "#183f60");
       });
+      const notesY = yFace + size + gap;
+      label("Revisi R6", margin + 24, notesY + 76, 33, blue);
+      ["Dagu lebih sempit dan bulat", "Mata lebih oval vertikal", "Satu tingkat bayangan", "Garis hoodie dan popok", "Kulit #FCE4D6 dengan", "bayangan persik"].forEach((s, i) =>
+        label(s, margin + 24, notesY + 139 + 43 * i, 22, ink));
+      label("Ekspresi", margin + 24, notesY + 550, 33, blue);
+      ["Turnaround hanya memuat", "wajah netral. Tawa dan tangis", "diambil pada puncak klip EX."].forEach((s, i) =>
+        label(s, margin + 24, notesY + 612 + 38 * i, 22, ink));
       return c.toDataURL("image/png");
     }
 

@@ -173,8 +173,8 @@ def tear_xy(side, inset):
     x, t = xy.T
     radius = np.interp(t, [0, .10, .52, .73, .84, .92, .98, 1],
                        [.024, .023, .017, .028, .032, .028, .016, .004])
-    return np.column_stack((side * (.206 + .012 * t) + x * radius * (1 - inset),
-                            1.293 - .191 * t - inset * .027 * (1 - 2 * t))), tris
+    return np.column_stack((side * (.206 + .004 * t) + x * radius * (1 - inset),
+                            1.338 - .172 * t - inset * .027 * (1 - 2 * t))), tris
 
 
 # --- penyusun mesh ---------------------------------------------------------------
@@ -271,6 +271,7 @@ class ExtraBuilder:
         panel("Naoki • tudung", TRIM_YELLOW, 1.53, 0, 1, 0)
         panel("Lipatan tudung", (213, 141, 48), .82, .388, .437, .006)
         panel("Tepi tudung", (246, 178, 55), 1.49, .845, 1, .004)
+        panel("Jahitan tudung", ZIP_DARK, 1.51, .957, 1, .008)
 
 
 def build_extras(doc, app, geo):
@@ -285,15 +286,27 @@ def build_extras(doc, app, geo):
 
     # blush dua sisi di pipi (di bawah mata, di luar sudut mulut)
     for side, sx in (("L", 1.0), ("R", -1.0)):
-        xy, tris = disc_xy(sx * 0.243, 1.151, ellipse_fn(0.068, 0.041), rings=4, segs=28)
+        xy, tris = disc_xy(sx * 0.231, 1.157, ellipse_fn(0.065, 0.040), rings=4, segs=28)
         b.decal(f"Blush.{side}", "Blush", BLUSH, head, xy, tris, 0.006)
+
+    # Bulu mata ala Cupi: 3 goresan meruncing di sudut luar atas tiap mata.
+    for side, sx in (("L", 1.0), ("R", -1.0)):
+        for i, (ang, ln) in enumerate(((1.0, .095), (.58, .110), (.16, .105))):
+            xy, tris = grid_xy(0, 1, -1, 1, 10, 2)
+            u, v = xy.T
+            base = np.array([sx * .262, 1.438 + .012 * i])
+            direction = np.array([sx * np.cos(ang), np.sin(ang)])
+            normal = np.array([-sx * np.sin(ang), np.cos(ang)])
+            width = .016 * (1 - .80 * u)
+            path = base + np.outer(u * ln, direction) + np.outer(v * width, normal)
+            b.decal(f"Bulu mata {i + 1}.{side}", "Bulu mata", (45, 35, 34), head, path, tris, .034)
 
     # Garis terpejam menggantikan mata oval hanya pada puncak emosi.
     for side, sx in (("L", 1.0), ("R", -1.0)):
         for label, bend in (("tawa", .037), ("tangis", -.027)):
             xy, tris = grid_xy(-1, 1, -1, 1, 24, 2)
             u, v = xy.T
-            arc = 1.315 + bend * (1 - u**2)
+            arc = 1.360 + bend * (1 - u**2)
             stroke = .010 * np.sqrt(1 - .96 * u**2)
             path = np.column_stack((sx * (.182 + .084 * u), arc + v * stroke))
             name = f"Garis {label}"
@@ -305,16 +318,19 @@ def build_extras(doc, app, geo):
         b.decal(f"Air mata tepi.{side}", "Air mata tepi", TEAR_EDGE, head, xy, tris, 0.013)
         xy, tris = tear_xy(sx, .27)
         b.decal(f"Air mata.{side}", "Air mata", TEAR_FILL, head, xy, tris, 0.018)
-        xy, tris = disc_xy(sx * .211, 1.135, ellipse_fn(.008, .012), rings=2, segs=16)
+        xy, tris = disc_xy(sx * .206, 1.149, ellipse_fn(.008, .012), rings=2, segs=16)
         b.decal(f"Air mata kilau.{side}", "Air mata kilau", (255, 255, 255), head, xy, tris, .022)
 
     # resleting depan tegas + tarikan
-    xy, tris = grid_xy(-0.011, 0.011, 0.515, 0.975, 2, 48)
-    b.decal("Resleting", "Resleting", ZIP_DARK, jacket, xy, tris, 0.012)
-    xy, tris = disc_xy(0.0, 0.910, rounded_rect_fn(0.030, 0.045), rings=3, segs=24)
+    xy, tris = grid_xy(-0.008, 0.008, 0.529, 0.975, 2, 48)
+    b.decal("Resleting", "Jalur resleting", (90, 143, 187), jacket, xy, tris, 0.012)
+    xy, tris = disc_xy(0.0, 0.913, rounded_rect_fn(0.032, 0.049), rings=3, segs=24)
     b.decal("Resleting tarikan tepi", "Resleting", ZIP_DARK, jacket, xy, tris, 0.016)
-    xy, tris = disc_xy(0.0, 0.910, rounded_rect_fn(0.019, 0.033), rings=3, segs=24)
+    xy, tris = disc_xy(0.0, 0.913, rounded_rect_fn(0.021, 0.036), rings=3, segs=24)
     b.decal("Resleting tarikan", "Naoki • tudung", TRIM_YELLOW, jacket, xy, tris, 0.021)
+
+    xy, tris = disc_xy(0.0, 0.897, ellipse_fn(.010, .008), rings=2, segs=16)
+    b.decal("Lubang tarikan", "Resleting", ZIP_DARK, jacket, xy, tris, .031)
 
     # Perekat v2 menjadi alas putih agar tidak muncul dua pasang tab bertumpuk.
     cotton = next(i for i, m in enumerate(doc["materials"]) if m["name"] == "Popok • katun")

@@ -4,7 +4,7 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 // Contact sheet Naoki v2 Flat via Chrome headless (CDP WebSocket minimal, tanpa dependensi).
@@ -170,11 +170,24 @@ function connectWebSocket(url) {
   };
 }
 
+// Serve the selected R3 from Git in memory, without a second GLB in the catalog.
+const r3File = (file) => execFileSync("git", [
+  "show", `8227906af32b0bc6e2120fe27e081ac00a296b06:shared/characters/naoki/${file}`,
+], { cwd: REPO_ROOT, maxBuffer: 8 * 1024 * 1024 });
+const r3Meta = JSON.parse(r3File("naoki_2d_flat_meta.json"));
+const r3Model = r3File("naoki_2d_flat.glb");
+r3Meta.glb = "/__r3.glb";
+
 let postedSheetBuf = null;
 let postedStatus = "memulai…";
 let postedError = null;
 const server = http.createServer((req, res) => {
   const cleanUrl = (req.url || "").split("?")[0];
+  if (cleanUrl === "/__r3.json" || cleanUrl === r3Meta.glb) {
+    res.writeHead(200, { "Content-Type": MIME[path.extname(cleanUrl)] });
+    res.end(cleanUrl === r3Meta.glb ? r3Model : JSON.stringify(r3Meta));
+    return;
+  }
   if (req.method === "POST" && cleanUrl === "/__sheet") {
     const chunks = [];
     req.on("data", (c) => chunks.push(c));
@@ -230,7 +243,7 @@ const server = http.createServer((req, res) => {
 });
 
 async function main() {
-  const out = path.resolve(REPO_ROOT, arg("--out", ".agent-handoff/naoki-rombak/contact_sheet_r3.png"));
+  const out = path.resolve(REPO_ROOT, arg("--out", ".agent-handoff/naoki-rombak/contact_sheet_r4.png"));
   const timeoutSec = Number(arg("--timeout", 360));
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await new Promise((resolve, reject) => {
@@ -319,7 +332,8 @@ async function main() {
       clearTimeout(timer);
     }
     server.close();
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    // Chrome helpers can flush TransportSecurity just after the parent exits.
+    await fs.promises.rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 150 });
   }
 }
 
