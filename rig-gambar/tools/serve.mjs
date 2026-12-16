@@ -37,7 +37,7 @@ const port = parsePort();
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   const isStudioEntry = urlPath === "/" || urlPath === "/demo-popo" || urlPath === "/demo-popo/";
-  const rel = isStudioEntry ? "studio/index.html" : urlPath.replace(/^\/+/, "");
+  const rel = isStudioEntry ? "showcase-karakter.html" : urlPath.replace(/^\/+/, "");
   const mount = SIBLING_MOUNTS.find((m) => rel === m || rel.startsWith(`${m}/`));
   const baseRoot = mount ? REPO_ROOT : STUDIO_ROOT;
   let filePath = path.resolve(baseRoot, rel);
@@ -91,6 +91,6 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, "127.0.0.1", () => {
-  console.log(`Puppet Studio 2D aktif di: http://127.0.0.1:${port}/studio/index.html`);
+  console.log(`Puppet Studio 2D aktif di: http://127.0.0.1:${port}/ (showcase karakter)`);
   console.log("Tekan Ctrl+C untuk berhenti.");
 });
