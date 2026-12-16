@@ -105,6 +105,8 @@ def stage(video):
         focus_x = slots[len(slots) // 2][0]
         if kind == "latihan":
             focus_x = 0.4
+        if kind == "tidur":
+            focus_x = -0.4
         camera = WIDE if framing == "Wide" else (CU(focus_x) if "Close" in framing else MED(focus_x))
         shot = {"title": s["title"], "dur": s["dur"], "framing": framing,
                 "env": s["env"], "camera": camera, "actors": actors,

@@ -174,8 +174,6 @@ def setup_cast(cast_ids):
     cast = {}
     if "popo" in cast_ids:
         cast["popo"] = register_cat("popo", list(bpy.data.objects))
-    else:  # popo master tetap basis file; parkir jauh bila tak dipakai
-        cast["popo"] = register_cat("popo", list(bpy.data.objects))
     for cid in cast_ids:
         if cid == "popo":
             continue
@@ -196,7 +194,7 @@ def setup_cast(cast_ids):
             root = next(o for o in new_objs if o.name.startswith("Naoki • Skala"))
             arm.name = "ARM_Naoki"; root.name = "Naoki • Skala"
             root.scale = (spec["scale"],) * 3
-            cast[cid] = {"root": root, "arm": arm, "mouth": None, "scale": spec["scale"]}
+            cast[cid] = {"root": root, "arm": arm, "mouth": None, "scale": spec["scale"], "objs": new_objs}
         else:
             cast[cid] = register_cat(cid, new_objs)
     for act in list(bpy.data.actions):
@@ -234,7 +232,7 @@ def register_cat(cid, objs):
                         if tgt.id_type == "OBJECT":
                             tgt.id = arm
     root.scale = (spec["scale"],) * 3
-    return {"root": root, "arm": arm, "mouth": mouth, "scale": spec["scale"]}
+    return {"root": root, "arm": arm, "mouth": mouth, "scale": spec["scale"], "objs": objs}
 
 
 def load_catalog_actions():
@@ -480,7 +478,7 @@ MOODS = {
 }
 
 
-def animate(cast, catalog):
+def animate(cast, catalog, env_roots=None):
     park = {cid: (i * 4.0, 420.0, 0.0) for i, cid in enumerate(cast)}
     tracks, face_tracks = {}, {}
     for cid, info in cast.items():
@@ -503,7 +501,18 @@ def animate(cast, catalog):
         f0, f1 = shot["start"], shot["end"]
         dur = f1 - f0 + 1
         cx = ZONE_X[shot["env"]]
+        if env_roots:
+            for env_id, eroot in env_roots.items():
+                hidden = env_id != shot["env"]
+                for o in [eroot] + list(eroot.children_recursive):
+                    o.hide_render = hidden
+                    o.keyframe_insert("hide_render", frame=f0)
         for cid, info in cast.items():
+            hidden = cid not in shot["actors"]
+            for o in info.get("objs", []):
+                if o.type != "CAMERA":
+                    o.hide_render = hidden
+                    o.keyframe_insert("hide_render", frame=f0)
             root = info["root"]
             if cid not in shot["actors"]:
                 root.location = park[cid]; root.rotation_euler = (0, 0, 0)
@@ -818,9 +827,8 @@ def main():
         ZONE_X[env] = i * 18.0
     cast = setup_cast(SPEC["cast"])
     catalog = load_catalog_actions()
-    for env in envs:
-        build_env(env, ZONE_X[env])
-    animate(cast, catalog)
+    env_roots = {env: build_env(env, ZONE_X[env]) for env in envs}
+    animate(cast, catalog, env_roots)
     build_cameras()
     bpy.ops.file.pack_all()
     bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)

@@ -97,15 +97,15 @@ def overlay(meta, img_path, frame):
 def configure(use_gpu):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
-    sc.cycles.samples = 16
-    sc.cycles.use_denoising = True
+    sc.cycles.samples = 8
+    sc.cycles.use_denoising = False
     sc.cycles.max_bounces = 0; sc.cycles.diffuse_bounces = 0
     sc.cycles.glossy_bounces = 0; sc.cycles.transmission_bounces = 0
     sc.cycles.volume_bounces = 0; sc.cycles.transparent_max_bounces = 4
     sc.render.resolution_x = 962; sc.render.resolution_y = 720
     sc.render.resolution_percentage = 42
     sc.render.use_persistent_data = True
-    sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 1
+    sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 0
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.compression = 15
     if use_gpu:
@@ -182,15 +182,22 @@ def main():
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL)
     from PIL import Image
+    sc = bpy.context.scene
+    seq_dir = tmpdir / "seq"; seq_dir.mkdir(exist_ok=True)
+    sc.render.filepath = str(seq_dir / "f_")
+    sc.frame_start = 1; sc.frame_end = total; sc.frame_step = 2
+    bpy.ops.render.render(animation=True)
+    print(f"[render] sequence selesai {total} frame", flush=True)
     last_bytes = None
     for frame in range(1, total + 1):
         if frame % 2 == 1 or last_bytes is None:
-            render_frame(frame, tmp_png)
-            overlay(meta, tmp_png, frame)
-            last_bytes = Image.open(tmp_png).convert("RGB").tobytes()
+            png = seq_dir / f"f_{frame:04d}.png"
+            overlay(meta, png, frame)
+            last_bytes = Image.open(png).convert("RGB").tobytes()
+            png.unlink(missing_ok=True)
         proc.stdin.write(last_bytes)
-        if frame % 240 == 0:
-            print(f"[render] {frame}/{total}", flush=True)
+        if frame % 480 == 0:
+            print(f"[render] mux {frame}/{total}", flush=True)
     proc.stdin.close()
     proc.wait()
     assert proc.returncode == 0, f"ffmpeg exit {proc.returncode}"
