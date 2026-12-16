@@ -55,6 +55,7 @@
       background: var(--panel-2);
     }
     .nav-links a:hover { color: var(--text); border-color: var(--accent); }
+    .char-strip-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
     .char-strip {
       display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
     }
@@ -300,12 +301,39 @@
     .lightbox img { max-width: 95vw; max-height: 85vh; border-radius: 8px; border: 1px solid var(--border); }
 
     @media (max-width: 980px) {
-      html, body { overflow: auto; }
+      html, body { overflow: auto; font-size: 14px; }
       .app { height: auto; }
       .workspace { grid-template-columns: 1fr; }
-      .stage-col { height: 62vh; border-right: none; border-bottom: 1px solid var(--border); }
+      .stage-col { height: 54vh; min-height: 380px; border-right: none; border-bottom: 1px solid var(--border); }
+      .topbar { position: sticky; top: 0; z-index: 50; padding: 8px 10px; }
+      .brand { font-size: 14px; }
+      .brand .pill { display: none; }
+      .nav-links { display: none; }
+      .char-chip { padding: 10px 14px; font-size: 13px; border-radius: 999px; min-height: 42px; }
+      .char-strip { padding-bottom: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .char-strip::-webkit-scrollbar { display: none; }
+      .tabs { display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .tab-btn { flex: 1 0 auto; padding: 12px 10px; font-size: 12.5px; min-height: 44px; }
+      .btn, .select, .filter-pill { min-height: 40px; padding: 8px 12px; }
+      .clip-item { padding: 11px 10px; }
+      .ex-btn { padding: 12px 2px; }
+      .slider-grid { grid-template-columns: 1fr; }
+      .stage-hud-top { top: 6px; left: 6px; right: 6px; }
+      .hud-box { padding: 5px 8px; }
+      .inspector { min-height: 60vh; }
+      .tab-body { overflow-y: visible; }
+      .clip-list { max-height: none; overflow-y: visible; }
     }
   </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/three.module.js",
+      "three/examples/jsm/": "/vendor/three/examples/jsm/",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
 <div class="app">
@@ -322,6 +350,7 @@
         <a href="/blender/scenes/dialog/" target="_blank">Studio Dialog</a>
       </div>
     </div>
+    <div class="char-strip-label">Pilih karakter (geser untuk lihat semua 12)</div>
     <div class="char-strip" id="charStrip"></div>
   </header>
 
@@ -576,6 +605,26 @@
   <button class="btn primary" id="btnCloseLb">Tutup Preview (Esc)</button>
 </div>
 
+<script>
+  // Penangkap error: kalau modul gagal dimuat, tampilkan sebabnya, jangan blank diam.
+  window.__showcaseBootError = function (msg) {
+    var strip = document.getElementById("charStrip");
+    var mask = document.getElementById("loadingMask");
+    if (strip && !strip.children.length) {
+      strip.innerHTML = "<span style=\"color:#fca5a5;font-weight:600\">Gagal memuat daftar karakter: " + msg + " — coba refresh (tarik ke bawah).</span>";
+    }
+    if (mask) { mask.classList.add("show"); mask.textContent = "Gagal memuat: " + msg; }
+  };
+  window.addEventListener("error", function (e) {
+    if (e && e.message) window.__showcaseBootError(e.message);
+  }, true);
+  setTimeout(function () {
+    var strip = document.getElementById("charStrip");
+    if (strip && !strip.children.length) {
+      window.__showcaseBootError("modul showcase tidak kunjung jalan (jaringan/cache).");
+    }
+  }, 20000);
+</script>
 <script type="module">
   import { createThree2DStage } from "./engine/three_2d_stage.js";
   import { analyzePcmEnvelope, sampleSpeechLevel } from "./engine/lipsync.js";

@@ -230,3 +230,26 @@ export function sampleMouthEnvelopeAt(localT, lineDuration, openTrack, wideTrack
     round,
   };
 }
+
+/**
+ * Envelope amplitudo bicara per frame untuk showcase karakter.
+ * Mengembalikan { fps, levels: number[] } dengan level 0..1 per frame.
+ */
+export function analyzePcmEnvelope(samples, sampleRate = 16000, fps = 24) {
+  const result = analyzePcmLipSync(samples, { sampleRate, fps });
+  return {
+    fps: result.fps,
+    levels: result.frames.map((f) => Math.max(0, Math.min(1, f[0] || 0))),
+  };
+}
+
+/** Level amplitudo envelope pada waktu t detik (interpolasi linear). */
+export function sampleSpeechLevel(envelope, tSec) {
+  if (!envelope || !Array.isArray(envelope.levels) || envelope.levels.length === 0) return 0;
+  const fps = Math.max(1, Number(envelope.fps) || 24);
+  const pos = Math.max(0, Number(tSec) || 0) * fps;
+  const i = Math.floor(pos);
+  if (i >= envelope.levels.length - 1) return envelope.levels[envelope.levels.length - 1] || 0;
+  const frac = pos - i;
+  return envelope.levels[i] * (1 - frac) + envelope.levels[i + 1] * frac;
+}
