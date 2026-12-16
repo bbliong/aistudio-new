@@ -27,8 +27,6 @@ TAB_EDGE = (0x2F, 0x6F, 0xB3)  # tepi perekat biru lebih tua
 ZIP_DARK = (0x2E, 0x5C, 0x8E)  # resleting biru tua
 TEAR_FILL = (0xB3, 0xE5, 0xFC)  # air mata biru muda flat
 TEAR_EDGE = (0x4F, 0xA8, 0xE8)
-BOLT = (0x8A, 0x6A, 0x54)  # r12 petir cokelat rambut lebih cerah #8A6A54
-BOLT_EDGE = (0x2D, 0x23, 0x22)  # tepi petir cokelat tua tegas ala 2D
 
 
 def srgb_to_linear(c):
@@ -179,31 +177,6 @@ def tear_xy(side, inset):
                             1.338 - .172 * t - inset * .027 * (1 - 2 * t))), tris
 
 
-def bolt_zy(side, scale=1.0):
-    """Petir di bidang (z, y) sisi rambut; dicerminkan agar simetris.
-
-    Grid halus di kotak petir, segitiga yang pusatnya di dalam poligon
-    petir dipertahankan sehingga decal mengikuti lengkung rambut.
-    """
-    poly = np.array([(0.075, 0.175), (-0.065, -0.005), (-0.005, -0.005),
-                     (-0.055, -0.175), (0.085, 0.015), (0.015, 0.015)])
-    poly = poly * scale * 1.12  # r11 iterasi: petir lebih besar terbaca dari depan
-    poly[:, 0] *= side  # cermin depan-belakang per sisi
-    center = np.array([0.09, 1.68])  # agak ke depan agar terbaca dari depan+profil
-    zy, tris = grid_xy(-0.105, 0.105, -0.205, 0.205, 30, 44)
-    # titik-di-poligon (ray casting) untuk pusat tiap segitiga
-    cents = zy[tris].mean(axis=1)
-    inside = np.zeros(len(cents), dtype=bool)
-    px, py = poly[:, 0], poly[:, 1]
-    for i in range(len(poly)):
-        x1, y1 = px[i], py[i]
-        x2, y2 = px[(i + 1) % len(poly)], py[(i + 1) % len(poly)]
-        crosses = ((y1 > cents[:, 1]) != (y2 > cents[:, 1])) & \
-            (cents[:, 0] < (x2 - x1) * (cents[:, 1] - y1) / (y2 - y1) + x1)
-        inside ^= crosses
-    return zy + center, tris[inside]
-
-
 # --- penyusun mesh ---------------------------------------------------------------
 
 
@@ -274,20 +247,6 @@ class ExtraBuilder:
         pts[:, 2] += lift
         self.add_mesh(name, self.material(mat_name, srgb), pts, tris[keep], joints, weights)
 
-    def decal_side(self, name, mat_name, srgb, surf, zy, tris, side, lift):
-        """Proyeksikan menyamping (sumbu x) ke permukaan sisi rambut.
-
-        zy = titik (z, y); sinar datang dari luar sisi `side` (+1/-1).
-        """
-        origins = np.column_stack((np.full(len(zy), side * 3.0), zy[:, 1], zy[:, 0]))
-        pts, joints, weights, ok = surf.cast(origins, (-side, 0, 0))
-        ok &= pts[:, 0] * side > 0.28  # hanya permukaan sisi luar rambut
-        keep = ok[tris].all(axis=1)
-        if not keep.any():
-            raise RuntimeError(f"decal {name}: tidak ada vertex yang kena permukaan")
-        pts[:, 0] += side * lift
-        self.add_mesh(name, self.material(mat_name, srgb), pts, tris[keep], joints, weights)
-
     def hood(self):
         """Cangkang melengkung di punggung, lipatan dan tepian ikut tulang dada."""
         chest = next(i for i, node in enumerate(self.doc["skins"][0]["joints"])
@@ -319,7 +278,6 @@ def build_extras(doc, app, geo):
     b = ExtraBuilder(doc, app)
 
     head = Surface(geo, ["Naoki • kepala dan telinga"])
-    hair = Surface(geo, ["Naoki • rambut"])  # posisi hasil morph mullet r11
     jacket = Surface(geo, ["Naoki • jaket"])
     diaper = Surface(geo, ["Naoki • popok"])
 
@@ -362,17 +320,6 @@ def build_extras(doc, app, geo):
         b.decal(f"Air mata.{side}", "Air mata", TEAR_FILL, head, xy, tris, 0.018)
         xy, tris = disc_xy(sx * .206, 1.149, ellipse_fn(.008, .012), rings=2, segs=16)
         b.decal(f"Air mata kilau.{side}", "Air mata kilau", (255, 255, 255), head, xy, tris, .022)
-
-    # r12: tanda petir cokelat cerah bertepi gelap di rambut sisi kanan dan kiri,
-    # di atas kuping yang sudah naik; terbaca dari depan dan profil.
-    for side, sx in (("L", 1.0), ("R", -1.0)):
-        zy, tris = bolt_zy(sx, scale=1.22)
-        b.decal_side(f"Petir rambut tepi.{side}", "Petir rambut tepi", BOLT_EDGE,
-                     hair, zy, tris, sx, 0.004)
-        zy, tris = bolt_zy(sx, scale=1.0)
-        b.decal_side(f"Petir rambut.{side}", "Petir rambut", BOLT,
-                     hair, zy, tris, sx, 0.009)
-
 
     # resleting depan tegas + tarikan
     xy, tris = grid_xy(-0.008, 0.008, 0.529, 0.975, 2, 48)

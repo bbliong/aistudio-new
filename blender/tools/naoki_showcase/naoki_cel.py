@@ -1,4 +1,4 @@
-"""Naoki r11. Morph koreksi di atas Draco v2, lalu lukis warna cel dalam pose bind."""
+"""Naoki r10. Morph koreksi di atas Draco v2, lalu lukis warna cel dalam pose bind."""
 
 import numpy as np
 
@@ -41,15 +41,7 @@ def face_delta(name, points):
         ear_band = np.clip((y - 1.06) / .10, 0, 1) * np.clip((1.50 - y) / .12, 0, 1)
         ear = ear_side**2 * (3 - 2 * ear_side) * ear_band
         delta[:, 1] += .058 * ear
-        # r12 referensi crop user: muka bulat lebar pipi chubby penuh,
-        # kuping bulat menonjol keluar sejajar mata-hidung.
-        cheek = (np.clip((np.abs(x) - .16) / .20, 0, 1)
-                 * np.clip((y - 1.02) / .12, 0, 1) * np.clip((1.42 - y) / .14, 0, 1)
-                 * np.clip((z + .22) / .24, 0, 1))
-        delta[:, 0] += .045 * x * cheek
-        delta[:, 0] += .065 * np.sign(x) * ear
-        delta[:, 1] += .28 * (y - 1.30) * ear
-        delta[:, 2] += .16 * (z + .03) * ear
+        delta[:, 0] += .008 * np.sign(x) * ear
     elif name == "Naoki \u2022 rambut":
         # r6: angkat rambut sisi (sideburn) agar batas pipi chubby terbaca.
         side = np.clip((np.abs(x) - .27) / .16, 0, 1)
@@ -58,19 +50,6 @@ def face_delta(name, points):
         lift = side**2 * (3 - 2 * side) * low * front
         delta[:, 1] = .23 * lift
         delta[:, 0] = .07 * np.sign(x) * lift
-        # r11 mullet: sisi kanan-kiri lebih tipis/pendek rapi (ditarik masuk
-        # ke kepala + tepi bawah sisi diangkat di atas kuping), belakang
-        # lebih panjang menjuntai. Poni/atas dan wajah tidak diubah.
-        thin = np.clip((np.abs(x) - .30) / .14, 0, 1)
-        thin = thin**2 * (3 - 2 * thin)
-        thin *= np.clip((1.80 - y) / .45, 0, 1) * np.clip((z + .32) / .30, 0, 1)
-        delta[:, 0] -= .060 * np.sign(x) * thin
-        delta[:, 1] += .11 * thin * np.clip((1.58 - y) / .38, 0, 1)
-        back = np.clip((-.16 - z) / .22, 0, 1) * np.clip((1.52 - y) / .42, 0, 1)
-        # Tengah belakang paling panjang, ujung bergelombang khas mullet.
-        taper = (1 - .38 * np.clip(np.abs(x) / .42, 0, 1)) * (.88 + .12 * np.cos(x * 34))
-        delta[:, 1] -= .22 * back * taper
-        delta[:, 2] -= .035 * back
     else:
         side = 1 if name.endswith(".L") else -1
         dx = x - side * .183
@@ -91,7 +70,7 @@ def shape_face(doc, app, geo):
             continue
         mesh.setdefault("extras", {}).setdefault("targetNames", []).append(
             "Dagu bulat" if name == HEAD else
-            "Rambut mullet" if name == "Naoki \u2022 rambut" else "Mata oval naik")
+            "Rambut sisi terbuka" if name == "Naoki \u2022 rambut" else "Mata oval naik")
         mesh.setdefault("weights", []).append(1)
         for prim, src in zip(mesh["primitives"], geo[name]):
             pos = np.array(src["pos"]).reshape(-1, 3)
@@ -122,7 +101,7 @@ def cel_colors(part, group, points):
         # Elips di bidang (y,z) pada permukaan samping kuping; isi dalamnya
         # peach lebih dalam agar kuping terbaca berlapis, bukan bidang polos.
         ear_r = np.sqrt(((y - 1.335) / .082) ** 2 + ((z + .052) / .072) ** 2)
-        ear_zone = (u > .388) & (z < .05) & (y > 1.18) & (y < 1.50)
+        ear_zone = (u > .402) & (z < .03) & (y > 1.20) & (y < 1.48)
         rgb[ear_zone & (ear_r < .78)] = (238, 183, 143)
         rgb[ear_zone & (np.abs(ear_r - .88) < .17)] = (74, 47, 36)
     elif part == HANDS:
