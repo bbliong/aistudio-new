@@ -240,8 +240,8 @@ def synthesize_flat_eye_png(size=1024):
     lin = np.linspace(0.0, 1.0, size, dtype=np.float32)
     uu, vv = np.meshgrid(lin, lin)
     px, py = uu - 0.5, vv - 0.5
-    # r8: pupil ikut bakpao - lebih lebar daripada tinggi di UV.
-    r = np.sqrt((px * 2.60) ** 2 + (py * 2.92) ** 2)
+    # r12: pupil bulat (faktor sama), tidak lonjong.
+    r = np.sqrt((px * 2.78) ** 2 + (py * 2.78) ** 2)
     # pupil hitam besar r<0.62, tepi cel keras (tanpa gradasi)
     pupil = (r < 0.62).astype(np.float32)
     rgb = np.zeros((size, size, 3), dtype=np.float32)
@@ -361,12 +361,12 @@ def center_pupils(doc, app, geo):
     ke dalam (menuju hidung) dan sedikit ke atas seperti referensi. Kilau
     ikut karena satu tekstur. Gaze shader tetap bekerja di atasnya.
     """
-    for name, du in (("Mata.L", .034), ("Mata.R", -.034)):
+    for name, du in (("Mata.L", .010), ("Mata.R", -.010)):  # r12: r10 terlalu ke dalam (juling)
         mesh = next(m for m in doc["meshes"] if m["name"] == name)
         prim, src = mesh["primitives"][0], geo[name][0]
         uv = np.asarray(src["uv"], dtype=np.float64).reshape(-1, 2).copy()
         uv[:, 0] = np.clip(uv[:, 0] + du, .001, .999)
-        uv[:, 1] = np.clip(uv[:, 1] - .022, .001, .999)
+        uv[:, 1] = np.clip(uv[:, 1] - .012, .001, .999)
         prim["attributes"]["TEXCOORD_0"] = app.floats(uv, "VEC2", 34962)
 
 

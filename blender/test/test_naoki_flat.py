@@ -156,7 +156,6 @@ class NaokiFlat(unittest.TestCase):
             "Air mata tepi.L", "Air mata tepi.R", "Resleting", "Resleting tarikan",
             "Perekat popok biru.L", "Perekat popok biru.R",
             "Petir rambut.L", "Petir rambut.R", "Petir rambut tepi.L", "Petir rambut tepi.R",
-            "Lesung pipit.L", "Lesung pipit.R",
         ):
             self.assertIn(need, extra)
         # semua mesh baru terikat ke skin yang sama sehingga ikut 76 klip
@@ -171,8 +170,7 @@ class NaokiFlat(unittest.TestCase):
         from tools.naoki_showcase.flatten_v2 import srgb_to_linear
         expected = {
             "Blush": (255, 168, 158),  # r9 lebih tipis
-            "Petir rambut": (255, 213, 79),  # r11 petir kuning
-            "Lesung pipit": (165, 102, 63),  # r11 cokelat lembut
+            "Petir rambut": (138, 106, 84),  # r12 cokelat rambut lebih cerah
             "Naoki • tudung": (255, 213, 79),
             "Air mata": (179, 229, 252), "Popok • perekat": (100, 181, 246),
         }
@@ -193,7 +191,7 @@ class NaokiFlat(unittest.TestCase):
             self.assertTrue((joints < len(slots)).all())
             self.assertTrue((weights >= 0).all())
             np.testing.assert_allclose(weights.sum(axis=1), 1, atol=1e-6)
-            if mesh["name"].startswith(("Air mata", "Blush", "Garis ", "Petir rambut", "Lesung pipit")):
+            if mesh["name"].startswith(("Air mata", "Blush", "Garis ", "Petir rambut")):
                 self.assertEqual({self.doc["nodes"][slots[j]]["name"] for j in joints[weights > 0]}, {"Head"})
             if "tudung" in mesh["name"]:
                 self.assertEqual({self.doc["nodes"][slots[j]]["name"] for j in joints[weights > 0]}, {"Chest"})
@@ -289,9 +287,10 @@ class NaokiFlat(unittest.TestCase):
                 np.testing.assert_allclose(delta, face_delta(name, pos), atol=1e-6)
                 new = pos + delta
                 if name == HEAD:
-                    # wajah tengah atas tidak berubah; kuping r9 naik di sisi
+                    # r12: pipi dilebarkan keluar saja; y/z wajah tengah tetap
                     mid = (pos[:, 1] >= 1.21) & (np.abs(pos[:, 0]) < .30)
-                    np.testing.assert_array_equal(new[mid], pos[mid])
+                    np.testing.assert_array_equal(new[mid, 1:], pos[mid, 1:])
+                    self.assertTrue((np.abs(new[mid, 0]) >= np.abs(pos[mid, 0]) - 1e-9).all())
                     ear = (np.abs(pos[:, 0]) > .42) & (pos[:, 1] > 1.15) & (pos[:, 1] < 1.42)
                     if ear.any():
                         self.assertGreater(float(delta[ear, 1].max()), .04)
@@ -365,7 +364,7 @@ class NaokiFlat(unittest.TestCase):
             uv = accessor_data(self.doc, prim["attributes"]["TEXCOORD_1"], self.data)
             self.assertEqual({round(float(v), 2) for v in uv[:, 0]}, {.17, .5, .83})
 
-    def test_r11_mullet_petir_lesung(self):
+    def test_r12_mullet_petir_tanpa_lesung(self):
         from tools.naoki_showcase.naoki_cel import face_delta
         from tools.naoki_showcase.naoki_extras import bolt_zy, load_geometry
         geo = load_geometry(NAOKI / "naoki_2d.glb")
@@ -382,20 +381,14 @@ class NaokiFlat(unittest.TestCase):
         np.testing.assert_allclose(new[fringe], pos[fringe], atol=1e-9)
         mesh = next(m for m in self.doc["meshes"] if m["name"] == "Naoki \u2022 rambut")
         self.assertEqual(mesh["extras"]["targetNames"][-1], "Rambut mullet")
-        # petir dua sisi di atas kuping, lesung pipit di sudut mulut
+        # petir dua sisi di atas kuping; lesung pipit dihapus r12
         for name, sx in (("Petir rambut.L", 1), ("Petir rambut.R", -1)):
             m = next(m for m in self.doc["meshes"] if m["name"] == name)
             p = accessor_data(self.doc, m["primitives"][0]["attributes"]["POSITION"], self.data)
             self.assertTrue((p[:, 0] * sx > 0.3).all(), name)
             self.assertGreater(float(p[:, 1].min()), 1.42, name)  # di atas kuping
             self.assertGreater(float(np.ptp(p[:, 1])), 0.25, name)  # petir memanjang
-        for name, sx in (("Lesung pipit.L", 1), ("Lesung pipit.R", -1)):
-            m = next(m for m in self.doc["meshes"] if m["name"] == name)
-            p = accessor_data(self.doc, m["primitives"][0]["attributes"]["POSITION"], self.data)
-            self.assertTrue((p[:, 0] * sx > 0.09).all(), name)
-            self.assertLess(float(np.abs(p[:, 0]).max()), 0.17, name)  # dalam blush
-            self.assertGreater(float(p[:, 1].min()), 1.12, name)
-            self.assertLess(float(p[:, 1].max()), 1.23, name)
+        self.assertFalse(any(m["name"].startswith("Lesung pipit") for m in self.doc["meshes"]))
         for sx in (1, -1):
             zy, tris = bolt_zy(sx)
             self.assertGreater(len(tris), 100)

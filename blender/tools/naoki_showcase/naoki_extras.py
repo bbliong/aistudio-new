@@ -27,9 +27,8 @@ TAB_EDGE = (0x2F, 0x6F, 0xB3)  # tepi perekat biru lebih tua
 ZIP_DARK = (0x2E, 0x5C, 0x8E)  # resleting biru tua
 TEAR_FILL = (0xB3, 0xE5, 0xFC)  # air mata biru muda flat
 TEAR_EDGE = (0x4F, 0xA8, 0xE8)
-BOLT = (0xFF, 0xD5, 0x4F)  # r11 petir kuning terang kontras di rambut gelap
+BOLT = (0x8A, 0x6A, 0x54)  # r12 petir cokelat rambut lebih cerah #8A6A54
 BOLT_EDGE = (0x2D, 0x23, 0x22)  # tepi petir cokelat tua tegas ala 2D
-DIMPLE = (0xA5, 0x66, 0x3F)  # r11 lesung pipit cokelat lembut
 
 
 def srgb_to_linear(c):
@@ -364,7 +363,7 @@ def build_extras(doc, app, geo):
         xy, tris = disc_xy(sx * .206, 1.149, ellipse_fn(.008, .012), rings=2, segs=16)
         b.decal(f"Air mata kilau.{side}", "Air mata kilau", (255, 255, 255), head, xy, tris, .022)
 
-    # r11: tanda petir kuning bertepi gelap di rambut sisi kanan dan kiri,
+    # r12: tanda petir cokelat cerah bertepi gelap di rambut sisi kanan dan kiri,
     # di atas kuping yang sudah naik; terbaca dari depan dan profil.
     for side, sx in (("L", 1.0), ("R", -1.0)):
         zy, tris = bolt_zy(sx, scale=1.22)
@@ -374,17 +373,6 @@ def build_extras(doc, app, geo):
         b.decal_side(f"Petir rambut.{side}", "Petir rambut", BOLT,
                      hair, zy, tris, sx, 0.009)
 
-    # r11: lesung pipit dua sisi - garis pendek melengkung cokelat lembut
-    # di sudut mulut, di bawah-dalam blush yang sudah naik. Statis mengikuti
-    # pipi; saat tertawa sudut mulut melebar mendekatinya jadi makin terbaca.
-    for side, sx in (("L", 1.0), ("R", -1.0)):
-        xy, tris = grid_xy(-1, 1, -1, 1, 2, 20)
-        u, t = xy.T
-        path = np.column_stack((
-            sx * (0.120 + 0.015 * (1 - t**2)) + u * 0.007,
-            1.174 + 0.031 * t,
-        ))
-        b.decal(f"Lesung pipit.{side}", "Lesung pipit", DIMPLE, head, path, tris, 0.007)
 
     # resleting depan tegas + tarikan
     xy, tris = grid_xy(-0.008, 0.008, 0.529, 0.975, 2, 48)

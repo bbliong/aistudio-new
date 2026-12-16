@@ -41,7 +41,15 @@ def face_delta(name, points):
         ear_band = np.clip((y - 1.06) / .10, 0, 1) * np.clip((1.50 - y) / .12, 0, 1)
         ear = ear_side**2 * (3 - 2 * ear_side) * ear_band
         delta[:, 1] += .058 * ear
-        delta[:, 0] += .008 * np.sign(x) * ear
+        # r12 referensi crop user: muka bulat lebar pipi chubby penuh,
+        # kuping bulat menonjol keluar sejajar mata-hidung.
+        cheek = (np.clip((np.abs(x) - .16) / .20, 0, 1)
+                 * np.clip((y - 1.02) / .12, 0, 1) * np.clip((1.42 - y) / .14, 0, 1)
+                 * np.clip((z + .22) / .24, 0, 1))
+        delta[:, 0] += .045 * x * cheek
+        delta[:, 0] += .065 * np.sign(x) * ear
+        delta[:, 1] += .28 * (y - 1.30) * ear
+        delta[:, 2] += .16 * (z + .03) * ear
     elif name == "Naoki \u2022 rambut":
         # r6: angkat rambut sisi (sideburn) agar batas pipi chubby terbaca.
         side = np.clip((np.abs(x) - .27) / .16, 0, 1)
@@ -114,7 +122,7 @@ def cel_colors(part, group, points):
         # Elips di bidang (y,z) pada permukaan samping kuping; isi dalamnya
         # peach lebih dalam agar kuping terbaca berlapis, bukan bidang polos.
         ear_r = np.sqrt(((y - 1.335) / .082) ** 2 + ((z + .052) / .072) ** 2)
-        ear_zone = (u > .402) & (z < .03) & (y > 1.20) & (y < 1.48)
+        ear_zone = (u > .388) & (z < .05) & (y > 1.18) & (y < 1.50)
         rgb[ear_zone & (ear_r < .78)] = (238, 183, 143)
         rgb[ear_zone & (np.abs(ear_r - .88) < .17)] = (74, 47, 36)
     elif part == HANDS:
