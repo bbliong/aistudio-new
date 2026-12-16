@@ -5,6 +5,18 @@
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "halo_expressive",
+  "eyelidColors": {
+    "L": [
+      1.0,
+      0.9137,
+      0.7765
+    ],
+    "R": [
+      0.2549,
+      0.2196,
+      0.2078
+    ]
+  },
   "glb": "/shared/characters/belang/belang_showcase.glb",
   "outlineTexture": "/blender/characters/belang/Body_Outline.png",
   "scale": 0.98,
@@ -45,17 +57,5 @@
     "eyebrowOutline": false,
     "outlinePx": 3.0
   },
-  "eyeLookKeys": [],
-  "eyelidColors": {
-    "L": [
-      1.0,
-      0.9137,
-      0.7765
-    ],
-    "R": [
-      0.2549,
-      0.2196,
-      0.2078
-    ]
-  }
+  "eyeLookKeys": []
 }

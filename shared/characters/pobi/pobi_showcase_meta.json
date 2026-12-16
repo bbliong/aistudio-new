@@ -5,6 +5,18 @@
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "halo_expressive",
+  "eyelidColors": {
+    "L": [
+      0.7059,
+      0.6196,
+      0.5725
+    ],
+    "R": [
+      0.7059,
+      0.6196,
+      0.5725
+    ]
+  },
   "glb": "/shared/characters/pobi/pobi_showcase.glb",
   "outlineTexture": "/blender/characters/pobi/Body_Outline.png",
   "scale": 0.7,
@@ -45,17 +57,5 @@
     "eyebrowOutline": false,
     "outlinePx": 3.0
   },
-  "eyeLookKeys": [],
-  "eyelidColors": {
-    "L": [
-      0.7059,
-      0.6196,
-      0.5725
-    ],
-    "R": [
-      0.7059,
-      0.6196,
-      0.5725
-    ]
-  }
+  "eyeLookKeys": []
 }

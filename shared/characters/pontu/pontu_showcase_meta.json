@@ -5,6 +5,18 @@
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "halo_expressive",
+  "eyelidColors": {
+    "L": [
+      1.0,
+      0.9647,
+      0.9373
+    ],
+    "R": [
+      1.0,
+      0.9647,
+      0.9373
+    ]
+  },
   "glb": "/shared/characters/pontu/pontu_showcase.glb",
   "outlineTexture": "/blender/characters/pontu/Body_Outline.png",
   "scale": 0.7,
@@ -45,17 +57,5 @@
     "eyebrowOutline": false,
     "outlinePx": 3.0
   },
-  "eyeLookKeys": [],
-  "eyelidColors": {
-    "L": [
-      1.0,
-      0.9647,
-      0.9373
-    ],
-    "R": [
-      1.0,
-      0.9647,
-      0.9373
-    ]
-  }
+  "eyeLookKeys": []
 }

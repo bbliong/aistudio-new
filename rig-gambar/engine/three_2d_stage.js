@@ -88,6 +88,24 @@ export function quantizeSteppedTime(seconds, steppedFps = 0) {
   return Math.floor(t * fps + 1e-6) / fps;
 }
 
+/**
+ * Pure math helper: compute cover-fit UV crop (uMin, vMin, uSpan, vSpan) so an illustrated
+ * background fills any canvas aspect ratio cleanly without stretching.
+ */
+export function computeCoverBgCrop(canvasAspect, texAspect) {
+  const ca = Number(canvasAspect);
+  const ta = Number(texAspect);
+  if (!Number.isFinite(ca) || !Number.isFinite(ta) || ca <= 0 || ta <= 0) {
+    return { uMin: 0, vMin: 0, uSpan: 1, vSpan: 1 };
+  }
+  if (ta > ca) {
+    const uSpan = Math.max(0.05, Math.min(1, ca / ta));
+    return { uMin: (1 - uSpan) * 0.5, vMin: 0, uSpan, vSpan: 1 };
+  }
+  const vSpan = Math.max(0.05, Math.min(1, ta / ca));
+  return { uMin: 0, vMin: (1 - vSpan) * 0.5, uSpan: 1, vSpan };
+}
+
 // Per-mesh Object IDs for Screen-Space 2D Outline Pass (0.0 = background/lineless)
 const MESH_OUTLINE_IDS = {
   Eye: 0.1,
@@ -954,6 +972,7 @@ export function createThree2DStage(canvas) {
   let defaultClips = [];
   const externalClips = new Map();
   let activeClipName = null;
+  let activeCameraPreset = null;
   let handPoseOverride = null;
   let directMouthOverride = null;
   let haloArmMeshes = [];
@@ -1459,6 +1478,17 @@ export function createThree2DStage(canvas) {
     for (const lash of haloLashR) lash.position.y -= topCloseRUniform.value*.23;
   }
 
+  function updateIntroBgCrop() {
+    if (sceneMode === "shot05_doorway") return;
+    const img = compUniforms.tBgTex.value?.image;
+    if (compUniforms.uBgMode.value === 1 && img && img.width > 0 && img.height > 0) {
+      const c = computeCoverBgCrop(camera.aspect, img.width / img.height);
+      compUniforms.uBgCrop.value.set(c.uMin, c.vMin, c.uSpan, c.vSpan);
+    } else {
+      compUniforms.uBgCrop.value.set(0, 0, 1, 1);
+    }
+  }
+
   function applyStateAtTime(t) {
     popoRig?.restore();
     const activeDur = sceneMode === "shot05_doorway" ? SHOT05_BINGO_SCENE.duration : duration;
@@ -1564,7 +1594,7 @@ export function createThree2DStage(canvas) {
     }
 
     // --- Default "intro_clip" mode (GLB AN_Bingo_IntroDance) ---
-    compUniforms.uBgCrop.value.set(0, 0, 1, 1);
+    updateIntroBgCrop();
     compUniforms.uDoorOcclusion.value = 0;
     compUniforms.uOutlinePx.value = baseOutlinePx * pr;
     pivot.position.set(userPosX, userPosY, 0);
@@ -1802,6 +1832,7 @@ export function createThree2DStage(canvas) {
     }
     compUniforms.tBgTex.value = tex;
     compUniforms.uBgMode.value = 1;
+    updateIntroBgCrop();
     // Warm mahogany floor contact shadow on illustrated room/garden sets
     shadowMat.color.setRGB(0.36, 0.21, 0.16);
     shadowMat.opacity = 0.36;
@@ -1822,6 +1853,11 @@ export function createThree2DStage(canvas) {
     maskTarget.setSize(rtw, rth);
     compUniforms.uResolution.value.set(rtw, rth);
     compUniforms.uOutlinePx.value = baseOutlinePx * pr;
+    updateIntroBgCrop();
+    if (activeCameraPreset && sceneMode !== "shot05_doorway") {
+      setCameraPreset(activeCameraPreset);
+      return;
+    }
     renderFrame();
   }
 
@@ -1902,22 +1938,29 @@ export function createThree2DStage(canvas) {
   }
 
   function setCameraPreset(preset) {
+    activeCameraPreset = preset || "full";
     const lens = nprConfig.cameraLensMm || 150;
     const baseDist = 16.66 * (lens / 85);
     let h = 2.6;
+    let minY = 0;
     if (characterRoot) {
+      characterRoot.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(characterRoot);
       const bh = box.max.y - box.min.y;
-      if (Number.isFinite(bh) && bh > 0.5 && bh < 8.0) h = bh;
+      if (Number.isFinite(bh) && bh > 0.5 && bh < 8.0) {
+        h = bh;
+        minY = Number.isFinite(box.min.y) ? box.min.y : 0;
+      }
     }
     const s = h / 2.6;
+    const aspectComp = camera.aspect < 1.15 ? 1.15 / Math.max(0.55, camera.aspect) : 1.0;
     const presets = {
-      wide: { distMul: 1.32 * s, y: 0.52 * h, lookY: 0.48 * h },
-      full: { distMul: 1.02 * s, y: 0.56 * h, lookY: 0.52 * h },
-      medium: { distMul: 0.68 * s, y: 0.68 * h, lookY: 0.66 * h },
-      closeup: { distMul: 0.42 * s, y: 0.78 * h, lookY: 0.77 * h },
+      wide: { distMul: 1.32 * s * aspectComp, y: minY + 0.52 * h, lookY: minY + 0.48 * h },
+      full: { distMul: 1.04 * s * aspectComp, y: minY + 0.55 * h, lookY: minY + 0.51 * h },
+      medium: { distMul: 0.68 * s * aspectComp, y: minY + 0.68 * h, lookY: minY + 0.66 * h },
+      closeup: { distMul: 0.42 * s * aspectComp, y: minY + 0.78 * h, lookY: minY + 0.77 * h },
     };
-    const p = presets[preset] || presets.full;
+    const p = presets[activeCameraPreset] || presets.full;
     camera.position.set(0, p.y, baseDist * p.distMul);
     camera.lookAt(0, p.lookY, 0);
     camera.updateProjectionMatrix();

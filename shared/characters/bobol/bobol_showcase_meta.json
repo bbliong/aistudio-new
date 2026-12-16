@@ -5,6 +5,18 @@
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "halo_expressive",
+  "eyelidColors": {
+    "L": [
+      0.9294,
+      0.6235,
+      0.3137
+    ],
+    "R": [
+      0.9294,
+      0.6235,
+      0.3137
+    ]
+  },
   "glb": "/shared/characters/bobol/bobol_showcase.glb",
   "outlineTexture": "/blender/characters/bobol/Body_Outline.png",
   "scale": 0.72,
@@ -45,17 +57,5 @@
     "eyebrowOutline": false,
     "outlinePx": 3.0
   },
-  "eyeLookKeys": [],
-  "eyelidColors": {
-    "L": [
-      0.9294,
-      0.6235,
-      0.3137
-    ],
-    "R": [
-      0.9294,
-      0.6235,
-      0.3137
-    ]
-  }
+  "eyeLookKeys": []
 }

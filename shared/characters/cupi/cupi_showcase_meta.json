@@ -5,6 +5,18 @@
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "halo_expressive",
+  "eyelidColors": {
+    "L": [
+      1.0,
+      0.9647,
+      0.9137
+    ],
+    "R": [
+      1.0,
+      0.9647,
+      0.9137
+    ]
+  },
   "glb": "/shared/characters/cupi/cupi_showcase.glb",
   "outlineTexture": "/blender/characters/cupi/Body_Outline.png",
   "scale": 0.96,
@@ -45,17 +57,5 @@
     "eyebrowOutline": false,
     "outlinePx": 3.0
   },
-  "eyeLookKeys": [],
-  "eyelidColors": {
-    "L": [
-      1.0,
-      0.9647,
-      0.9137
-    ],
-    "R": [
-      1.0,
-      0.9647,
-      0.9137
-    ]
-  }
+  "eyeLookKeys": []
 }

@@ -5,6 +5,18 @@
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "halo_expressive",
+  "eyelidColors": {
+    "L": [
+      0.2235,
+      0.2039,
+      0.1961
+    ],
+    "R": [
+      0.2235,
+      0.2039,
+      0.1961
+    ]
+  },
   "glb": "/shared/characters/ireng/ireng_showcase.glb",
   "outlineTexture": "/blender/characters/ireng/Body_Outline.png",
   "scale": 1.0,
@@ -45,17 +57,5 @@
     "eyebrowOutline": false,
     "outlinePx": 3.0
   },
-  "eyeLookKeys": [],
-  "eyelidColors": {
-    "L": [
-      0.2235,
-      0.2039,
-      0.1961
-    ],
-    "R": [
-      0.2235,
-      0.2039,
-      0.1961
-    ]
-  }
+  "eyeLookKeys": []
 }

@@ -135,8 +135,19 @@ def export_one_cat_showcase(cat_id: str):
     arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     root_empty = arm.parent
 
-    # Preserve canonical scale metadata, export normalized armature cleanly
+    # Preserve canonical scale metadata, then normalize armature root scale to (1,1,1)
+    # to match halo_clips_all.glb and build_all_expressive.py
     scale = round(float(root_empty.scale.z), 4) if root_empty else 1.0
+
+    # Sample exact per-side head fur sRGB color BEFORE modifying materials (for sliding eyelids)
+    eyelid_colors = {
+        "L": expr_mod.sample_head_fur_srgb("L"),
+        "R": expr_mod.sample_head_fur_srgb("R"),
+    }
+
+    if root_empty is not None:
+        root_empty.scale = (1.0, 1.0, 1.0)
+        bpy.context.view_layer.update()
 
     # Clear all animations/NLA so character GLB is pure rest-pose rig + morph targets (lightweight!)
     for obj in bpy.data.objects:
@@ -173,38 +184,54 @@ def export_one_cat_showcase(cat_id: str):
     if bpy.context.mode != "OBJECT":
         bpy.ops.object.mode_set(mode="OBJECT")
 
-    # Apply SUBSURF only on static non-shape-key meshes for smooth silhouettes
-    for o in bpy.data.objects:
-        o.select_set(False)
+    # Collect clean exportable character hierarchy (including Kepala/Badan/Ekor EMPTYs & facial CURVEs!)
+    curve_objs = []
+    export_objs = []
     for obj in list(bpy.data.objects):
-        if obj.type != "MESH":
-            continue
-        if any(obj.name.startswith(p) for p in EXCLUDE_EXPORT_PREFIXES):
-            continue
-        if obj.data.shape_keys is not None:
-            continue
-        subs = [m for m in obj.modifiers if m.type == "SUBSURF"]
-        if subs:
-            bpy.context.view_layer.objects.active = obj
-            obj.select_set(True)
-            for m in subs:
-                try:
-                    bpy.ops.object.modifier_apply(modifier=m.name)
-                except Exception:
-                    pass
-            obj.select_set(False)
-
-    # Select clean exportable character hierarchy
-    for o in bpy.data.objects:
-        o.select_set(False)
-    for obj in bpy.data.objects:
         if any(obj.name.startswith(p) for p in EXCLUDE_EXPORT_PREFIXES):
             continue
         if obj.type in ("CAMERA", "LIGHT"):
             continue
-        if obj.type == "MESH" or obj.type == "ARMATURE" or obj is root_empty:
-            obj.hide_viewport = False
-            obj.hide_render = False
+        if obj.hide_render:
+            continue
+        if obj.type == "CURVE":
+            curve_objs.append(obj)
+        if obj.type in ("MESH", "CURVE", "ARMATURE", "EMPTY"):
+            export_objs.append(obj)
+
+    for obj in export_objs:
+        obj.hide_viewport = False
+        obj.hide_set(False)
+        for mod in list(obj.modifiers):
+            if mod.type == "SOLIDIFY":
+                obj.modifiers.remove(mod)
+
+    # Apply SUBSURF only on static non-shape-key facial meshes for smooth silhouettes (matching build_all_expressive.py)
+    for obj in list(export_objs):
+        if obj.type != "MESH" or obj.data.shape_keys is not None:
+            continue
+        if not obj.name.startswith(("SM_Kepala", "SM_Pipi", "SM_Hidung")):
+            continue
+        for mod in list(obj.modifiers):
+            if mod.type == "SUBSURF":
+                bpy.ops.object.select_all(action="DESELECT")
+                obj.select_set(True)
+                bpy.context.view_layer.objects.active = obj
+                try:
+                    bpy.ops.object.modifier_apply(modifier=mod.name)
+                except Exception:
+                    pass
+
+    # Convert facial/detail CURVE objects (Alis, Mulut, Bintik, Jari kaki, Kilau hidung) to MESH
+    for cobj in curve_objs:
+        bpy.ops.object.select_all(action="DESELECT")
+        cobj.select_set(True)
+        bpy.context.view_layer.objects.active = cobj
+        bpy.ops.object.convert(target="MESH")
+
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in export_objs:
+        if obj.name in bpy.data.objects:
             obj.select_set(True)
 
     # Remove all actions so glTF doesn't waste space exporting unused actions inside each character GLB
@@ -225,23 +252,12 @@ def export_one_cat_showcase(cat_id: str):
         export_morph=True,
         export_morph_normal=False,
         export_animations=False,
+        export_draco_mesh_compression_enable=True,
         export_yup=True,
     )
 
-    # Build showcase metadata preserving existing calibrated eyelidPalette & outlineTexture
-    base_meta = {}
-    if existing_meta_path.is_file():
-        base_meta = json.loads(existing_meta_path.read_text(encoding="utf-8"))
-
-    # Compute reliable eyelidPalette (keep calibrated palette from existing 2d_meta if available)
-    eyelid_palette = base_meta.get("eyelidPalette")
-    if not eyelid_palette and cat_id == "popo":
-        eyelid_palette = {
-            "fill": [0.996, 0.961, 0.910],
-            "fillR": [0.996, 0.961, 0.910],
-            "stroke": [0.22, 0.16, 0.14],
-            "outline": [0.58, 0.44, 0.36],
-        }
+    # Build showcase metadata preserving calibrated eyelidColors & outlineTexture
+    outline_file = "Body_Outline.png" if (BLENDER_ROOT / "characters" / cat_id / "Body_Outline.png").exists() else "Body.png"
 
     meta = {
         "id": f"{cat_id}_showcase",
@@ -250,9 +266,9 @@ def export_one_cat_showcase(cat_id: str):
         "rigType": "halo_cat",
         "defaultScene": "intro_clip",
         "eyeShader": "popo_expressive" if cat_id == "popo" else "halo_expressive",
+        "eyelidColors": eyelid_colors,
         "glb": f"/shared/characters/{cat_id}/{cat_id}_showcase.glb",
-        "outlineTexture": f"/blender/characters/{cat_id}/Body_Outline.png",
-        "eyelidPalette": eyelid_palette,
+        "outlineTexture": f"/blender/characters/{cat_id}/{outline_file}",
         "scale": scale,
         "fps": 24,
         "frameCount": 192,

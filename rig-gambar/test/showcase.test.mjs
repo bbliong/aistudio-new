@@ -36,6 +36,24 @@ test("all 12 showcase characters reference existing meta JSON, GLB, outline text
     if (c.ringkasImg) {
       assert.ok(fs.existsSync(resolveMount(c.ringkasImg)), `Missing ringkasImg for ${c.id}`);
     }
+    if (c.rigType === "halo_cat") {
+      assert.equal(meta.eyelidColors?.L?.length, 3, `Missing eyelidColors.L for ${c.id}`);
+      assert.equal(meta.eyelidColors?.R?.length, 3, `Missing eyelidColors.R for ${c.id}`);
+      const buf = fs.readFileSync(glbPath);
+      const jsonLen = buf.readUInt32LE(12);
+      const gltf = JSON.parse(buf.slice(20, 20 + jsonLen).toString("utf8"));
+      const names = (gltf.meshes || []).map((m) => m.name);
+      assert.ok(names.some((n) => /kepala/i.test(n)), `${c.id}_showcase.glb missing Kepala mesh`);
+      assert.ok(names.some((n) => /mata/i.test(n)), `${c.id}_showcase.glb missing Mata mesh`);
+    }
+  }
+});
+
+test("showcase-karakter.html and poc-bingo-3d-2d.html both declare self-hosted Three.js import maps", () => {
+  for (const rel of ["rig-gambar/showcase-karakter.html", "rig-gambar/poc-bingo-3d-2d.html"]) {
+    const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    assert.ok(html.includes('type="importmap"'), `${rel} missing importmap`);
+    assert.ok(html.includes('"/vendor/three/three.module.js"'), `${rel} missing vendor three mapping`);
   }
 });
 

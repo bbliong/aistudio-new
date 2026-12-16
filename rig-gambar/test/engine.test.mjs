@@ -2424,6 +2424,7 @@ test("three_2d_stage.js pure helpers and Bingo 3D-to-2D PoC assets validate clea
   const {
     computeTelephotoCamera,
     quantizeSteppedTime,
+    computeCoverBgCrop,
     mapBingoBoneToHalo,
     resolveHaloMeshRole,
     sampleScalarAtFrame,
@@ -2436,6 +2437,11 @@ test("three_2d_stage.js pure helpers and Bingo 3D-to-2D PoC assets validate clea
   assert.ok(cam150.fovDeg < 8.0 && cam150.dist > 29.0);
   assert.equal(quantizeSteppedTime(0.11, 12), 1 / 12);
   assert.equal(quantizeSteppedTime(0.11, 0), 0.11);
+  const cropMob = computeCoverBgCrop(4 / 3, 16 / 9);
+  assert.ok(Math.abs(cropMob.uSpan - 0.75) < 1e-5 && Math.abs(cropMob.uMin - 0.125) < 1e-5 && cropMob.vSpan === 1);
+  const cropWide = computeCoverBgCrop(2, 1);
+  assert.ok(Math.abs(cropWide.vSpan - 0.5) < 1e-5 && Math.abs(cropWide.vMin - 0.25) < 1e-5 && cropWide.uSpan === 1);
+  assert.deepEqual(computeCoverBgCrop(0, 16 / 9), { uMin: 0, vMin: 0, uSpan: 1, vSpan: 1 });
   assert.equal(sampleScalarAtFrame([[1, 0], [3, 1]], 2), 0.5);
   assert.ok(computeHaloEyelidWeights(0.4, 0).squint > 0.7);
   assert.ok(computeHaloEyelidWeights(0.7, 0).lid > 0.5);

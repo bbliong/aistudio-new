@@ -5,6 +5,18 @@
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "halo_expressive",
+  "eyelidColors": {
+    "L": [
+      0.2039,
+      0.1804,
+      0.1882
+    ],
+    "R": [
+      0.2039,
+      0.1804,
+      0.1882
+    ]
+  },
   "glb": "/shared/characters/ido/ido_showcase.glb",
   "outlineTexture": "/blender/characters/ido/Body_Outline.png",
   "scale": 0.7,
@@ -45,17 +57,5 @@
     "eyebrowOutline": false,
     "outlinePx": 3.0
   },
-  "eyeLookKeys": [],
-  "eyelidColors": {
-    "L": [
-      0.2039,
-      0.1804,
-      0.1882
-    ],
-    "R": [
-      0.2039,
-      0.1804,
-      0.1882
-    ]
-  }
+  "eyeLookKeys": []
 }

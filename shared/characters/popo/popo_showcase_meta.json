@@ -5,6 +5,18 @@
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "popo_expressive",
+  "eyelidColors": {
+    "L": [
+      0.9961,
+      0.9529,
+      0.8941
+    ],
+    "R": [
+      0.9961,
+      0.9529,
+      0.8941
+    ]
+  },
   "glb": "/shared/characters/popo/popo_showcase.glb",
   "outlineTexture": "/blender/characters/popo/Body_Outline.png",
   "scale": 0.7,

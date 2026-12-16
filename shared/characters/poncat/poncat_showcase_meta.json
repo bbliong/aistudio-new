@@ -5,6 +5,18 @@
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "halo_expressive",
+  "eyelidColors": {
+    "L": [
+      1.0,
+      0.9608,
+      0.9294
+    ],
+    "R": [
+      1.0,
+      0.9608,
+      0.9294
+    ]
+  },
   "glb": "/shared/characters/poncat/poncat_showcase.glb",
   "outlineTexture": "/blender/characters/poncat/Body_Outline.png",
   "scale": 0.7,
@@ -45,17 +57,5 @@
     "eyebrowOutline": false,
     "outlinePx": 3.0
   },
-  "eyeLookKeys": [],
-  "eyelidColors": {
-    "L": [
-      1.0,
-      0.9608,
-      0.9294
-    ],
-    "R": [
-      1.0,
-      0.9608,
-      0.9294
-    ]
-  }
+  "eyeLookKeys": []
 }
