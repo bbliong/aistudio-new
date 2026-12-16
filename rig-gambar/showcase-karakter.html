@@ -468,7 +468,7 @@
     <div class="topbar-head">
       <div class="brand">
         <span>🐾 Puppet Studio — Evaluasi Lengkap 12 Karakter</span>
-        <span class="pill">3D-to-2D NPR · 71 Aksi + 20 Viseme + 5 Ekspresi Ekstrem + Scene</span>
+        <span class="pill">3D-to-2D NPR · 71 Aksi + 20 Morph Mulut + 5 Ekspresi Ekstrem + Scene</span>
       </div>
       <div class="nav-links">
         <a href="/poc-bingo-3d-2d.html" target="_blank">PoC Bingo</a>
@@ -557,17 +557,17 @@
       <div class="tab-body active" id="tab-motions">
         <div class="card">
           <div class="card-title">
-            <span>Pustaka Gerak Live 3D (Berlaku ke Semua 11 Kucing Halo)</span>
-            <button class="btn sm" id="btnDance192">💃 Dance 192f Asli</button>
+            <span>Pustaka Gerak Live 3D · 12 Karakter</span>
+            <button class="btn sm" id="btnDance192">💃 Dance 192f</button>
           </div>
           <input type="text" id="motionSearch" class="search-input" placeholder="Cari gerakan (mis. lompat, lari, bola, gendong, merangkak, kucing)..." />
           <div class="pill-row" id="packFilters"></div>
           <div class="clip-list" id="clipList"></div>
         </div>
         <div class="card" id="naokiMotionNote" style="display:none;border-color:#f59e0b">
-          <div class="card-title" style="color:#fcd34d">Catatan Rig Manusia Naoki v2 (31 Tulang)</div>
+          <div class="card-title" style="color:#fcd34d">Catatan Rig Manusia Naoki (31 Tulang)</div>
           <div class="mono" style="color:#cbd5e1;line-height:1.45">
-            Naoki memakai rig manusia 31 tulang (tanpa tulang telinga/ekor kucing) sehingga memainkan klip retarget 192f khusus Naoki (`naoki_2d.glb`), bukan 71 Action kucing. Gunakan Tab <b>Bicara & Rig</b> untuk uji `Tertawa`, `Tatapan tajam`, `Kedip`, dan putar 360°.
+            Naoki memainkan 71 gerakan dengan proporsi anak. Gerak empat kaki memakai tumpuan tangan dan lutut. Aksi dengan benda atau partner ditampilkan sebagai pantomim solo.
           </div>
         </div>
       </div>
@@ -713,7 +713,7 @@
                   <th>Skala</th>
                   <th>Rig</th>
                   <th>4 Jari</th>
-                  <th>Viseme</th>
+                  <th>Morph Mulut</th>
                   <th>71 Aksi</th>
                   <th>Status</th>
                   <th>Catatan Evaluasi</th>
@@ -755,7 +755,7 @@
   }, 20000);
 </script>
 <script type="module">
-  import { createThree2DStage } from "./engine/three_2d_stage.js";
+  import { createThree2DStage } from "./engine/three_2d_stage.js?v=naoki1";
   import { analyzePcmEnvelope, sampleSpeechLevel } from "./engine/lipsync.js";
   import {
     SHOWCASE_CHARACTERS,
@@ -764,11 +764,11 @@
     SCENE_GALLERY,
     sampleIndonesianSpeech,
     evaluateExtremeWebState,
-  } from "./engine/showcase_catalog.js";
+  } from "./engine/showcase_catalog.js?v=naoki1";
 
   const $ = (id) => document.getElementById(id);
   const canvas = $("stageCanvas");
-  const stage = createThree2DStage(canvas);
+  const stage = createThree2DStage(canvas, { batchFrames: true });
 
   let animManifest = null;
   let allClips = [];
@@ -817,12 +817,13 @@
     const c = SHOWCASE_CHARACTERS.find((x) => x.id === charId) || SHOWCASE_CHARACTERS[0];
     activeChar = c;
     renderCharStrip();
+    document.querySelector(".char-chip.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
     $("loadingMask").classList.add("show");
     $("loadingMask").textContent = `Memuat ${c.name}…`;
 
     try {
       stopSpeech();
-      stopExtreme(false);
+      stopExtreme(true);
       const url = useDanceGlb ? c.danceMetaUrl : c.metaUrl;
       await stage.loadCharacter(url);
       await stage.setBackground($("selBg").value);
@@ -836,7 +837,8 @@
       const activeCamBtn = document.querySelector("[data-cam].active");
       stage.setCameraPreset(activeCamBtn ? activeCamBtn.dataset.cam : "full");
 
-      if (c.rigType === "halo_cat" && !useDanceGlb) {
+      if (c.capabilities.actions71 && !useDanceGlb) {
+        if (activeClipName.startsWith("EX_")) activeClipName = "AN_Popo_49_present";
         if (!stage.playClip(activeClipName)) {
           stage.playClip("AN_Popo_49_present");
           activeClipName = "AN_Popo_49_present";
@@ -869,7 +871,7 @@
     const box = $("charSheetBox");
     box.innerHTML = "";
     const imgs = [];
-    if (c.ringkasImg) imgs.push({ label: `${c.name} · QA Sheet`, url: c.ringkasImg });
+    if (c.ringkasImg) imgs.push({ label: c.id === "naoki" ? "Naoki · Acuan desain" : `${c.name} · QA Sheet`, url: c.ringkasImg });
     if (c.id === "cupi") {
       imgs.push({ label: "Cupi · 3 Fase Ekstrem (Heterokromia)", url: "/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png" });
     }
@@ -932,12 +934,8 @@
         ${badge}
       `;
       btn.onclick = async () => {
-        if (activeChar.rigType !== "halo_cat") {
-          alert("71 Action kucing berlaku untuk 11 kucing Halo. Pilih Popo/Cupi/Bambang/Ido/dll di bar atas.");
-          return;
-        }
         stopSpeech();
-        stopExtreme(false);
+        stopExtreme(true);
         // Ensure showcase GLB is loaded (in case user clicked Dance 192f earlier)
         if (stage.getCapabilities().characterId !== activeChar.id) {
           await selectCharacter(activeChar.id);
@@ -986,7 +984,7 @@
       const inp = row.querySelector("input");
       inp.oninput = () => {
         useManualRig = true;
-        stopExtreme(false);
+        if (extremeState) stopExtreme();
         manualEyeState[c.key] = Number(inp.value);
         $(`val_${c.key}`).textContent = Number(inp.value).toFixed(2);
         stage.setManualFace({ ...manualEyeState });
@@ -997,7 +995,7 @@
 
   $("chkSmileLid").onchange = () => {
     useManualRig = true;
-    stopExtreme(false);
+    if (extremeState) stopExtreme();
     manualEyeState.eyesClosed = $("chkSmileLid").checked;
     stage.setManualFace({ ...manualEyeState });
   };
@@ -1032,7 +1030,7 @@
       const inp = row.querySelector("input");
       inp.oninput = () => {
         stopSpeech();
-        stopExtreme(false);
+        if (extremeState) stopExtreme();
         manualMouthWeights[key] = Number(inp.value);
         $(`mval_${safeId}`).textContent = Number(inp.value).toFixed(2);
         stage.setDirectMouth({ ...manualMouthWeights });
@@ -1077,15 +1075,16 @@
   }
 
   function startIndonesianSpeech(text, mood) {
-    stopExtreme(false);
+    stopExtreme(true);
     stopSpeech();
     const clean = (text || "").trim();
     if (!clean) return;
-    // Play a clean talking gesture clip on Halo cats
-    if (activeChar.rigType === "halo_cat") {
+    // Use a talking gesture from the active rig
+    if (activeChar.capabilities.visemes) {
       stage.playClip("AN_Popo_43_explain");
       activeClipName = "AN_Popo_43_explain";
       stage.setPlaying(true);
+      $("btnPlay").textContent = "⏸ Pause";
     }
     speechState = {
       text: clean,
@@ -1101,7 +1100,7 @@
   }
 
   async function startWavSpeechTest() {
-    stopExtreme(false);
+    stopExtreme(true);
     stopSpeech();
     const wavUrl = "/blender/scenes/bicara/contoh.wav";
     const resp = await fetch(wavUrl);
@@ -1112,7 +1111,7 @@
     const env = analyzePcmEnvelope(pcm, decoded.sampleRate, 24);
     const audioEl = new Audio(wavUrl);
 
-    if (activeChar.rigType === "halo_cat") {
+    if (activeChar.capabilities.actions71) {
       stage.playClip("AN_Popo_49_present");
       activeClipName = "AN_Popo_49_present";
       stage.setPlaying(true);
@@ -1162,13 +1161,14 @@
 
   function applyExtremeAt(mood, u01) {
     const st = evaluateExtremeWebState(mood, u01);
-    if (activeChar.rigType === "halo_cat") {
-      stage.setTime(u01 * (53 / 24));
+    if (activeChar.capabilities.extreme5) {
+      stage.setTime(Math.min(u01 * (53 / 24), stage.getState().duration - .0001));
     }
-    stage.setManualFace(st.face);
+    stage.setManualFace({ ...st.face, mood, intensity: st.peak + .4 * st.setup + .22 * st.recover });
     stage.setDirectMouth(st.mouth);
     stage.setHandPose(st.hand);
 
+    $("btnPlay").textContent = extremeState?.autoPlay ? "⏸ Pause" : "▶ Play";
     $("rngExPhase").value = String(u01);
     $("exPhaseTxt").textContent = st.phaseLabel;
     $("exFrameTxt").textContent = `F${String(st.frame).padStart(2, "0")} / 54`;
@@ -1180,8 +1180,10 @@
     stopSpeech();
     extremeState = { mood, u01: autoPlay ? 0 : 0.48, autoPlay, lastTs: performance.now() };
     document.querySelectorAll(".ex-btn").forEach((b) => b.classList.toggle("active", b.dataset.ex === mood));
-    $("exDesc").textContent = EX_DESCS[mood] || "";
-    if (activeChar.rigType === "halo_cat") {
+    $("exDesc").textContent = activeChar.rigType === "naoki_human" && mood === "angry"
+      ? "Marah. Dagu maju, alis menukik, mata menyipit, gigi terkatup dan tangan mengepal."
+      : EX_DESCS[mood] || "";
+    if (activeChar.capabilities.extreme5) {
       stage.playClip(`EX_${mood}`);
       stage.setPlaying(false); // driven cleanly by extreme loop so skeleton + eyelids + mouth stay 100% locked!
       activeClipName = `EX_${mood}`;
@@ -1228,9 +1230,12 @@
   };
   $("btnExtremeStop").onclick = () => {
     stopExtreme(true);
-    if (activeChar.rigType === "halo_cat") {
-      stage.playClip("AN_Popo_49_present");
+    if (activeChar.capabilities.actions71) {
+      activeClipName = "AN_Popo_49_present";
+      stage.playClip(activeClipName);
       stage.setPlaying(true);
+      $("btnPlay").textContent = "⏸ Pause";
+      renderClipList();
     }
   };
 
@@ -1337,7 +1342,7 @@
     for (const c of SHOWCASE_CHARACTERS) {
       const s = evalStore[c.id] || { status: "pending", note: "" };
       const stLbl = s.status === "pass" ? "✅ Pas" : s.status === "revise" ? "🛠️ Revisi" : "⏳ Belum";
-      lines.push(`| ${c.name} | ${c.scale.toFixed(2)} | ${c.bones} tulang (${c.capabilities.actions71 ? "71+5 aksi, 20 viseme" : "manusia v2"}) | ${stLbl} | ${s.note || "-"} |`);
+      lines.push(`| ${c.name} | ${c.scale.toFixed(2)} | ${c.bones} tulang (${c.capabilities.actions71 ? "71+5 aksi, 20 morph mulut" : "manusia v2"}) | ${stLbl} | ${s.note || "-"} |`);
     }
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
@@ -1359,7 +1364,7 @@
 
   $("btnPlay").onclick = () => {
     const st = stage.getState();
-    const next = !st.playing;
+    const next = extremeState ? !extremeState.autoPlay : !st.playing;
     if (extremeState) {
       extremeState.autoPlay = next;
     } else {
@@ -1417,7 +1422,7 @@
 
   stage.onFrame((frame, timeSec) => {
     const st = stage.getState();
-    const totalF = Math.max(1, Math.round(st.duration * st.fps));
+    const totalF = extremeState ? 54 : Math.max(1, Math.round(st.duration * st.fps));
     $("timeLabel").textContent = `F${String(Math.round(frame)).padStart(3, "0")} / ${String(totalF).padStart(3, "0")} · ${timeSec.toFixed(2)}s`;
     if (st.duration > 0 && !extremeState) {
       $("scrubber").value = String((timeSec / st.duration) * 100);
@@ -1459,9 +1464,14 @@
       if (speechState.mood === "angry") { moodFace.blinkTopL = moodFace.blinkTopR = 0.58; moodFace.squntL = moodFace.squntR = 0.35; }
       if (speechState.mood === "cry") { moodFace.blinkTopL = moodFace.blinkTopR = 0.45; moodFace.squntL = moodFace.squntR = 0.50; moodFace.eyeLookY = -0.03; }
       if (speechState.mood === "shy") { moodFace.eyeLookX = -0.04; moodFace.squntL = moodFace.squntR = 0.45; }
-      // Drive Naoki's Tertawa morph proportionally too
+      // Keep closed consonants and pauses distinct from the open neutral smile.
       const openSum = Object.values(weights).reduce((a, b) => a + b, 0);
       moodFace.mouthA = Math.min(1, openSum);
+      if (activeChar.rigType === "naoki_human") {
+        weights.Smile = Math.max(0, 1 - openSum);
+        moodFace.mood = speechState.mood;
+        moodFace.intensity = .55;
+      }
       stage.setManualFace(moodFace);
       stage.setDirectMouth(weights);
 

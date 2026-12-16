@@ -1,3 +1,4 @@
+import { naokiPerformance } from "./naoki_face.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
@@ -244,13 +245,15 @@ const COMPOSITE_FRAG = /* glsl */ `
   uniform int uBgMode;          // 0 = Bluey Sky Gradient, 1 = Image Texture
   uniform vec4 uBgCrop;         // (uMin, vMin, uSpan, vSpan) for multi-cut camera zoom/pan
   uniform int uDoorOcclusion;   // 1 = replay foreground door-leaf pixels over character (Shot 05)
-  uniform int uHaloInnerLines;  // 1 = crisp inner part separation + subtle chin cel shadow for Halo cats
+  uniform int uHaloInnerLines;  // 1 = Halo seams + chin shadow, 2 = flat human ink
   uniform vec2 uResolution;
   uniform float uOutlinePx;
   uniform float uNear;
   uniform float uFar;
 
   varying vec2 vUv;
+
+  bool isCenterHand(float id) { return id >= 0.40 && id <= 0.56; }
 
   float linearizeDepth(float d) {
     float z = d * 2.0 - 1.0;
@@ -286,7 +289,7 @@ const COMPOSITE_FRAG = /* glsl */ `
     vec3 col = bgCol * (1.0 - beauty.a) + beauty.rgb;
 
     // Subtle warm environmental bounce on illustrated room/garden sets (bottom-up harmony)
-    if (uBgMode == 1 && centerMask.a > 0.05) {
+    if (uBgMode == 1 && centerMask.a > 0.05 && uHaloInnerLines != 2) {
       float floorBounce = smoothstep(0.55, 0.12, vUv.y) * 0.045;
       col = mix(col, col * vec3(1.04, 1.01, 0.94) + vec3(0.03, 0.02, 0.005), floorBounce);
     }
@@ -338,6 +341,15 @@ const COMPOSITE_FRAG = /* glsl */ `
               float depthGap = cDepth - nDepth;
               bool isSelfJacketEdge = (uHaloInnerLines == 1 && idDiff <= 0.08 && abs(centerMask.a - 0.20) < 0.04 && abs(nMask.a - 0.20) < 0.04 && depthGap > 0.13);
               if (idDiff > 0.08 || isSelfJacketEdge) {
+                if (uHaloInnerLines == 2) {
+                  // Naoki uses one solid ink at garment boundaries, no tint or cel shadow.
+                  if (depthGap >= 0.0 && rad < uOutlinePx + 0.01 && !(isCenterHand(centerMask.a) && isCenterHand(nMask.a))) {
+                    innerHits++;
+                    bestInnerEdge = max(bestInnerEdge, smoothstep(0.0, 0.65, uOutlinePx + 0.3 - rad));
+                    innerCol = nMask.rgb;
+                  }
+                  continue;
+                }
                 bool isEyeLidEdge = (centerMask.a < 0.14 && abs(nMask.a - 0.2) < 0.04);
                 bool isHaloPartSeam = (uHaloInnerLines == 1 && centerMask.a > 0.15 && nMask.a > 0.15);
                 bool isCenterArm = (centerMask.a >= 0.40 && centerMask.a <= 0.56);
@@ -864,7 +876,7 @@ function createOutlineMaskMaterial(outlineMap, meshId, overrideColor = null, opt
   return mat;
 }
 
-export function createThree2DStage(canvas) {
+export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   const width = canvas.clientWidth || 1280;
   const height = canvas.clientHeight || 720;
 
@@ -976,6 +988,7 @@ export function createThree2DStage(canvas) {
   let handPoseOverride = null;
   let directMouthOverride = null;
   let haloArmMeshes = [];
+  const humanShapes = [];
   let rootBone = null;
   let hipsBone = null;
   let hipsRestPos = new THREE.Vector3(0, 0.72, 0);
@@ -1078,13 +1091,16 @@ export function createThree2DStage(canvas) {
     haloKelopakR = [];
     haloMouthCavity = [];
     haloArmMeshes = [];
+    humanShapes.length = 0;
+    directMouthOverride = handPoseOverride = manualFace = null;
     defaultClips = [];
     activeClipName = null;
 
+    const human = meta?.rigType === "naoki_human";
     const isHaloCat = meta?.rigType === "halo_cat";
     const [outlineTex, fallbackBodyTex, fallbackEyeTex] = await Promise.all([
       meta.outlineTexture ? texLoader.loadAsync(meta.outlineTexture) : Promise.resolve(null),
-      ...(isHaloCat ? [] : [
+      ...(isHaloCat || human ? [] : [
         texLoader.loadAsync("/references/characters/bingo/Body.png"),
         texLoader.loadAsync("/references/characters/bingo/Bingo_Eye.png"),
       ]),
@@ -1111,7 +1127,7 @@ export function createThree2DStage(canvas) {
     characterRoot = root;
     pivot.add(root);
 
-    compUniforms.uHaloInnerLines.value = isHaloCat ? 1 : 0;
+    compUniforms.uHaloInnerLines.value = human ? 2 : isHaloCat ? 1 : 0;
     let capturedSkeleton = null;
     root.traverse((obj) => {
       if (obj.isBone && obj.name === "Root") {
@@ -1128,13 +1144,17 @@ export function createThree2DStage(canvas) {
       const name = resolveBaseMeshName(obj);
       obj.frustumCulled = false;
 
-      if (isHaloCat) {
+      if (isHaloCat || human) {
         const meshName = obj.name || name;
         const parentName = obj.parent?.name || "";
         const origMat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
         const matName = origMat?.name || "";
         const origMap = origMat?.map || origMat?.emissiveMap || null;
-        const info = resolveHaloMeshRole(meshName, parentName);
+        const info = human && meshName === "Hidung" ? { role: "part", outlineId: .30 }
+          : human && meshName.startsWith("Tangan")
+          ? { role: "part", outlineId: .54 }
+          : resolveHaloMeshRole(meshName, parentName);
+        if (human && obj.morphTargetDictionary) humanShapes.push(obj);
 
         const isRightSide = /\.R$/i.test(matName) || /R(?:_\d+)?$/i.test(meshName) || /R$/i.test(parentName);
         if (info.role === "eye") {
@@ -1179,7 +1199,7 @@ export function createThree2DStage(canvas) {
                 ? createEyeMaterial(origMap, eyeLookUniform, false)
                 : createHaloUnlitMaterial(origMat, {
                     doubleSide: isFacialOverlay,
-                    polygonOffset: isFacialOverlay,
+                    polygonOffset: isFacialOverlay && !human,
                     shadeTint,
                   });
         if (info.role === "overlay") {
@@ -1187,7 +1207,7 @@ export function createThree2DStage(canvas) {
         } else {
           let maskOpts = null;
           const isCatArm = /^(SM_)?Lengan/i.test(meshName) || /^(SM_)?Lengan/i.test(parentName);
-          if (isCatArm && Math.abs(info.outlineId - 0.45) < 0.02 && obj.geometry) {
+          if (!human && isCatArm && Math.abs(info.outlineId - 0.45) < 0.02 && obj.geometry) {
             obj.geometry.computeBoundingBox();
             const bb = obj.geometry.boundingBox;
             if (bb && bb.max.y > bb.min.y) {
@@ -1195,7 +1215,9 @@ export function createThree2DStage(canvas) {
             }
           }
           const overrideInk = Array.isArray(meta?.outlineColor) ? meta.outlineColor : null;
-          maskMats.set(obj, createOutlineMaskMaterial(outlineTex, info.outlineId, overrideInk, maskOpts));
+          const mask = createOutlineMaskMaterial(outlineTex, info.outlineId, overrideInk, maskOpts);
+          if (human) mask.side = THREE.DoubleSide;
+          maskMats.set(obj, mask);
         }
         beautyMats.set(obj, bMat);
         obj.material = bMat;
@@ -1277,6 +1299,11 @@ export function createThree2DStage(canvas) {
     }
     mixer = new THREE.AnimationMixer(root);
     defaultClips = gltf.animations || [];
+    // Human tracks have the catalog names but a different bind pose and neck.
+    if (human) {
+      if (!playClip(meta.defaultClip)) throw new Error("Missing human default clip");
+      return meta;
+    }
     if (defaultClips.length > 0) {
       const isExprClips = meta?.eyeShader === "popo_expressive" || meta?.eyeShader === "halo_expressive";
       const clips =
@@ -1629,7 +1656,7 @@ export function createThree2DStage(canvas) {
       for (const m of [...haloKelopakL, ...haloKelopakR]) {
         m.visible = smileLidUniform.value < 0.25;
       }
-      if (!isHaloCat && frame >= 80 && frame <= 105) {
+      if (!humanShapes.length && !isHaloCat && frame >= 80 && frame <= 105) {
         setMorph(bodyMesh, "Mouth A", 0.72);
         setMorph(bodyMesh, "Mouth A2", 0.58);
         setMorph(bodyMesh, "MouthWide", 0.45);
@@ -1643,8 +1670,8 @@ export function createThree2DStage(canvas) {
       popoRig.apply(pose);
       applyPopoEyes(pose);
     }
-    applyMouth(frame, manualFace, pose);
-    if (directMouthOverride) {
+    if (!humanShapes.length) applyMouth(frame, manualFace, pose);
+    if (!humanShapes.length && directMouthOverride) {
       for (const mesh of haloMouthCavity) {
         if (!mesh.morphTargetDictionary || !mesh.morphTargetInfluences) continue;
         for (const [k, idx] of Object.entries(mesh.morphTargetDictionary)) {
@@ -1652,7 +1679,7 @@ export function createThree2DStage(canvas) {
         }
       }
     }
-    if (handPoseOverride) {
+    if (!humanShapes.length && handPoseOverride) {
       for (const mesh of haloArmMeshes) {
         for (const k of ["Kepal", "Buka", "Tunjuk", "Genggam"]) {
           setMorph(mesh, k, handPoseOverride[k] ?? 0);
@@ -1670,6 +1697,24 @@ export function createThree2DStage(canvas) {
     if (eyeRingsMesh) eyeRingsMesh.visible = isClosed;
     if (closedSmileMesh) closedSmileMesh.visible = isClosed;
 
+    if (humanShapes.length) {
+      const pose = naokiPerformance(activeClipName, evalTime / duration, evalTime,
+        manualFace, directMouthOverride, handPoseOverride);
+      const head = boneMap.get("Head").bone;
+      const view = head.worldToLocal(camera.position.clone()).normalize();
+      for (const mesh of humanShapes) {
+        const dict = mesh.morphTargetDictionary;
+        const values = "Laugh" in dict ? pose.lips : "Kepal" in dict ? pose.hands :
+          pose.eyes[mesh.name.endsWith("R") ? "R" : "L"];
+        for (const [key, index] of Object.entries(dict)) mesh.morphTargetInfluences[index] = values[key] ?? 0;
+        if ("Profile" in dict) {
+          const near = view.x * (mesh.name.endsWith("R") ? -1 : 1);
+          mesh.visible = near > -.86 || view.z > .5;
+          mesh.morphTargetInfluences[dict.Profile] = THREE.MathUtils.smoothstep(near, .45, 1)
+            * (1 - values.Blink - values.SmileLid - values.Squint);
+        }
+      }
+    }
     if (hipsBone || rootBone) {
       const rx = rootBone ? rootBone.position.x : 0;
       const ry = rootBone ? rootBone.position.y : 0;
@@ -1677,14 +1722,34 @@ export function createThree2DStage(canvas) {
       const hy = hipsBone ? hipsBone.position.y - hipsRestPos.y : 0;
       const sh = computeCelShadowTransform(rx + hx, Math.max(0, ry + hy));
       const shadowScaleMul = isHaloCat ? 1.35 : 1.0;
-      shadowMesh.position.set(sh.x, -0.024, 0.05);
+      if (humanShapes.length) {
+        const hip = hipsBone.position.clone().applyQuaternion(rootBone.quaternion).add(rootBone.position);
+        shadowMesh.position.set(hip.x, -.008, hip.z);
+      } else shadowMesh.position.set(sh.x, -0.024, 0.05);
       shadowMesh.scale.set(sh.scaleX * shadowScaleMul, 1.0, sh.scaleZ * shadowScaleMul);
     }
 
     if (onFrameCallback) onFrameCallback(frame, currentTime, "Intro Dance (GLB)");
   }
 
+  // Showcase controls may update clip, eyes, mouth and hands together. Composite
+  // only the final pose each RAF, keeping synchronous rendering for exporters.
+  let dirty = false;
   function renderFrame() {
+    if (batchFrames && rafId) {
+      dirty = true;
+      return;
+    }
+    drawFrame();
+  }
+
+  function drawFrame() {
+    if (humanShapes.length && activeCameraPreset === "closeup") {
+      const focus = boneMap.get("Head").bone.localToWorld(new THREE.Vector3(0, .535, .09));
+      camera.position.x = focus.x;
+      camera.position.y = focus.y + .03;
+      camera.lookAt(focus);
+    }
     // 1. Render Mask + Depth target (ONLY outlined body/limb meshes, zero eyebrows/eyes/shadow!)
     const savedVis = nonMaskObjects.map((o) => o.visible);
     shadowMesh.visible = false;
@@ -1725,7 +1790,8 @@ export function createThree2DStage(canvas) {
     if (playing && mixer) {
       applyStateAtTime(currentTime + dt * speed);
     }
-    renderFrame();
+    if (!batchFrames || playing || dirty) drawFrame();
+    dirty = false;
   }
 
   function setFrame(frameNum) {
@@ -1897,6 +1963,7 @@ export function createThree2DStage(canvas) {
       return true;
     }
 
+    if (clipName === "default" && meta.defaultClip) clipName = meta.defaultClip;
     if (clipName === "default" && defaultClips.length > 0) {
       const clips = defaultClips;
       duration = meta?.duration || clips[0].duration || 8.0;
@@ -1912,7 +1979,9 @@ export function createThree2DStage(canvas) {
       return true;
     }
 
-    const clip = externalClips.get(clipName) || defaultClips.find((c) => c.name === clipName);
+    const clip = meta.rigType === "naoki_human"
+      ? defaultClips.find((c) => c.name === clipName)
+      : externalClips.get(clipName) || defaultClips.find((c) => c.name === clipName);
     if (!clip) return false;
     const act = mixer.clipAction(clip);
     act.reset().play();
@@ -1943,7 +2012,9 @@ export function createThree2DStage(canvas) {
     const baseDist = 16.66 * (lens / 85);
     let h = 2.6;
     let minY = 0;
-    if (characterRoot) {
+    if (meta?.rigType === "naoki_human") {
+      h = 2.64;
+    } else if (characterRoot) {
       characterRoot.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(characterRoot);
       const bh = box.max.y - box.min.y;
@@ -1958,7 +2029,7 @@ export function createThree2DStage(canvas) {
       wide: { distMul: 1.32 * s * aspectComp, y: minY + 0.52 * h, lookY: minY + 0.48 * h },
       full: { distMul: 1.04 * s * aspectComp, y: minY + 0.55 * h, lookY: minY + 0.51 * h },
       medium: { distMul: 0.68 * s * aspectComp, y: minY + 0.68 * h, lookY: minY + 0.66 * h },
-      closeup: { distMul: 0.42 * s * aspectComp, y: minY + 0.78 * h, lookY: minY + 0.77 * h },
+      closeup: { distMul: (humanShapes.length ? .465 : .42) * s * aspectComp, y: minY + 0.78 * h, lookY: minY + 0.77 * h },
     };
     const p = presets[activeCameraPreset] || presets.full;
     camera.position.set(0, p.y, baseDist * p.distMul);

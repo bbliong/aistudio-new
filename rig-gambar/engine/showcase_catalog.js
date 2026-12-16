@@ -2,7 +2,7 @@
  * Pure DOM-free catalog & evaluators for the Unified Character Evaluation Studio
  * (`rig-gambar/showcase-karakter.html`).
  *
- * Covers all 12 production characters (11 Halo cats + Naoki v2), 71 catalog motions + 5 extreme
+ * Covers all 12 production characters (11 Halo cats + Naoki), 71 catalog motions + 5 extreme
  * expressions, Indonesian text-to-viseme lip-sync, and all Blender production scene videos/QA sheets.
  */
 
@@ -196,20 +196,20 @@ export const SHOWCASE_CHARACTERS = [
   },
   {
     id: "naoki",
-    name: "Naoki v2",
-    subtitle: "Rig Manusia Pastel · 31 Tulang",
+    name: "Naoki",
+    subtitle: "Anak · 31 Tulang",
     gender: "Anak",
     scale: 0.68,
     rigType: "naoki_human",
     bones: 31,
-    metaUrl: "/shared/characters/naoki/naoki_2d_meta.json",
-    danceMetaUrl: "/shared/characters/naoki/naoki_2d_meta.json",
+    metaUrl: "/shared/characters/naoki/naoki_showcase_meta.json",
+    danceMetaUrl: "/shared/characters/naoki/naoki_showcase_meta.json",
     blendPath: "blender/characters/naoki/Naoki.blend",
-    ringkasImg: null,
-    swatch: "#F4D6C1",
+    ringkasImg: "/references/naoki/naoki-bluey-sheet.webp",
+    swatch: "#F7C182",
     accent: "#70B5D8",
-    badges: ["Rig Manusia 31", "Pastel v2", "192f Dance", "Tertawa/Kedip"],
-    capabilities: { rig: true, fingers: false, eyelids: true, visemes: false, actions71: false, extreme5: false },
+    badges: ["Rig Manusia 31", "4 Jari", "20 Morph Mulut", "71 Aksi", "5 Ekstrem"],
+    capabilities: { rig: true, fingers: true, eyelids: true, visemes: true, actions71: true, extreme5: true },
   },
 ];
 
@@ -448,7 +448,7 @@ export function evaluateExtremeWebState(mood, u01) {
     face.eyesClosed = peak > 0.45;
     face.blinkTopL = face.blinkTopR = 1.0 - recBlink * 0.75;
     face.squntL = face.squntR = Math.min(1, 0.35 * setup + 0.75 * peak + 0.35 * rec);
-    face.mouthA = 0.95 * peak; // also drives Naoki's Tertawa!
+    face.mouthA = 0.95 * peak;
     mouth = {
       Laugh: 0.96 * peak,
       Grin: 0.25 * setup + 0.14 * peak,
