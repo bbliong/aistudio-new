@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Popo &amp; Ido · Studio dialog</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ec;color:#183c39;font:16px system-ui}main{max-width:1140px;margin:auto;padding:4vw 3vw}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin:4px 0 24px}small{font-weight:700;letter-spacing:.12em;color:#407e78}
+section{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}video,canvas{width:100%;display:block;border-radius:18px;background:#daebe4;aspect-ratio:4/3}
+aside{display:flex;flex-direction:column;gap:12px}canvas{flex:1;min-height:200px;height:0}label{display:flex;align-items:center;gap:12px;font-size:14px}
+input{flex:1;accent-color:#20766e}nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}button{border:1px solid #b6cebf;border-radius:12px;padding:12px;color:inherit;background:#fffdf8;text-align:left;cursor:pointer}
+button[aria-current=true]{color:white;background:#1a6c64}p{margin:0;font-size:14px;line-height:1.5}
+@media(max-width:680px){section{grid-template-columns:1fr}canvas{height:265px}}
+</style>
+<main>
+<small>STUDIO DIALOG · 24 FPS</small>
+<h1>Popo &amp; Ido bermain bola</h1>
+<section>
+<video src="Popo_Ido.mp4" preload="auto" controls playsinline aria-label="Film Blender"></video>
+<aside>
+<b>Ekspresi Popo · Three.js</b>
+<canvas aria-label="Rig Popo interaktif"></canvas>
+<label>Intensitas <input id="gain" type="range" min="0" max="100" value="100"><output>100%</output></label>
+<label>Sudut wajah <input id="yaw" type="range" min="-45" max="45" value="0"></label>
+<p id="note">Memuat rig…</p>
+</aside>
+</section>
+<nav aria-label="Pilih bagian"></nav>
+<p>Video menampilkan kedua karakter. Panel Three.js memakai rig bicara Popo untuk menguji ekspresi pada waktu yang sama. Penggeser hanya mengubah panel tersebut.</p>
+</main>
+<script type="module" src="./dialog.js"></script>
+</html>

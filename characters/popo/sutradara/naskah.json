@@ -1,0 +1,11 @@
+{
+  "star": {"x": -0.70, "y": -0.56, "size": 0.90},
+  "lines": [
+    {"pause": 2.8},
+    {"text": "Eh, apa itu?"},
+    {"text": "Boleh aku ambil bintang ini?"},
+    {"text": "Wah, cantiknya!"},
+    {"text": "Aku taruh lagi di sini."},
+    {"text": "Hore!"}
+  ]
+}

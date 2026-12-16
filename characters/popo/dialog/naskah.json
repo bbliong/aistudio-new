@@ -1,0 +1,10 @@
+{
+ "lines": [
+   {"speaker":"popo","action":8,"text":"Ido, lihat itu!"},
+   {"speaker":"ido","text":"Eh, bola kita?"},
+   {"speaker":"popo","action":7,"text":"Iya. Mau lihat caranya?"},
+   {"cue":"dorong bola"},
+   {"speaker":"ido","text":"Aku mau coba juga!"},
+   {"speaker":"popo","text":"Ayo, kita main bersama!"}
+ ]
+}

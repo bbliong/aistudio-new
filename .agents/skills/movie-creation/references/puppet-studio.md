@@ -1,6 +1,7 @@
 # Puppet Studio 2D
 
 Gunakan panduan ini ketika sedang mengerjakan repo Puppet Studio. Baca `AGENTS.md`, `README.md`, dan skema yang dipakai scene versi workspace. Sesuaikan dengan rute, aset, dan jalur render yang tersedia di versi itu.
+Untuk produksi dialog Blender dengan Popo dan satu kucing Halo, gunakan [alur penyutradaraan dan uji dialog](../../character-creation/references/dialog-halo.md). Periksa [handoff Popo](../../../../docs/HANDOFF_POPO_DIALOG.md) sebelum meneruskan adegan.
 
 ## Peta keputusan ke file proyek
 

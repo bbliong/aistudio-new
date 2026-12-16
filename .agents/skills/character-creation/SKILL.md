@@ -6,6 +6,7 @@ description: Buat atau revisi karakter kucing Blender untuk Puppet Studio dari i
 # Membuat karakter kucing di Puppet Studio
 
 Baca `AGENTS.md` di root proyek. Gunakan [katalog Halo](../../../HALO_KUCING.md) untuk membandingkan hasil, [ilustrasi Popo](../../../characters/popo/popo-reference.png) untuk melihat sudut pandang, dan [generator](../../../tools/halo_cats/) untuk membuat varian. Semua perintah dijalankan dari root repo.
+Untuk Popo Master, dialog dua kucing, kontak bola, ekspresi pendengar dan WAV, ikuti [panduan rig dan dialog](references/dialog-halo.md).
 
 ## Pilih jalur kerja
 

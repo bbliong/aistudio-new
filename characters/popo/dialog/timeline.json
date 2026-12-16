@@ -1,0 +1,182 @@
+[
+  {
+    "emotion": "alert",
+    "shot": "wide",
+    "audio": null,
+    "levels": [],
+    "focus": "ball",
+    "start": 1,
+    "end": 38,
+    "text": "Ido, lihat itu!",
+    "speaker": "popo",
+    "motion": {
+      "index": 8,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_49_present",
+      "title": "Menawarkan atau mempersembahkan",
+      "clips": [
+        49
+      ],
+      "length": 108,
+      "start": 299,
+      "end": 406,
+      "qaLocalFrame": 54,
+      "qaFrame": 352,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true,
+      "sourceStart": 299
+    }
+  },
+  {
+    "emotion": "surprise",
+    "shot": "medium",
+    "audio": null,
+    "levels": [],
+    "focus": "ball",
+    "start": 39,
+    "end": 75,
+    "text": "Eh, bola kita?",
+    "speaker": "ido",
+    "motion": {
+      "index": 4,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_25_glance",
+      "title": "Melirik cepat ke samping",
+      "clips": [
+        25
+      ],
+      "length": 21,
+      "start": 83,
+      "end": 103,
+      "qaLocalFrame": 10,
+      "qaFrame": 92,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true,
+      "sourceStart": 83
+    }
+  },
+  {
+    "emotion": "curious",
+    "shot": "medium",
+    "audio": null,
+    "levels": [],
+    "focus": "ball",
+    "start": 76,
+    "end": 128,
+    "text": "Iya. Mau lihat caranya?",
+    "speaker": "popo",
+    "motion": {
+      "index": 7,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_43_explain",
+      "title": "Menjelaskan dengan kedua tangan",
+      "clips": [
+        43
+      ],
+      "length": 115,
+      "start": 184,
+      "end": 298,
+      "qaLocalFrame": 57,
+      "qaFrame": 240,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true,
+      "sourceStart": 184
+    }
+  },
+  {
+    "emotion": "warm",
+    "shot": "wide",
+    "audio": null,
+    "levels": [],
+    "focus": "ball",
+    "start": 129,
+    "end": 168,
+    "text": "",
+    "speaker": null,
+    "motion": {
+      "index": 44,
+      "pack": "gerak-benda",
+      "sourceBlend": "characters/popo/gerak-benda/Popo_Benda.blend",
+      "action": "AN_Popo_ball_push",
+      "title": "Mendorong dan melepas bola",
+      "clips": [
+        27
+      ],
+      "length": 40,
+      "start": 2573,
+      "end": 2612,
+      "qaLocalFrame": 18,
+      "qaFrame": 2590,
+      "requiresProp": "Bola yoga",
+      "requiresPartner": null,
+      "soloClean": false,
+      "sourceStart": 413
+    }
+  },
+  {
+    "emotion": "joy",
+    "shot": "medium",
+    "audio": null,
+    "levels": [],
+    "focus": "ball",
+    "start": 169,
+    "end": 212,
+    "text": "Aku mau coba juga!",
+    "speaker": "ido",
+    "motion": {
+      "index": 8,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_49_present",
+      "title": "Menawarkan atau mempersembahkan",
+      "clips": [
+        49
+      ],
+      "length": 108,
+      "start": 299,
+      "end": 406,
+      "qaLocalFrame": 54,
+      "qaFrame": 352,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true,
+      "sourceStart": 299
+    }
+  },
+  {
+    "emotion": "joy",
+    "shot": "wide",
+    "audio": null,
+    "levels": [],
+    "focus": "partner",
+    "start": 213,
+    "end": 265,
+    "text": "Ayo, kita main bersama!",
+    "speaker": "popo",
+    "motion": {
+      "index": 8,
+      "pack": "studi-gerak",
+      "sourceBlend": "characters/popo/studi-gerak/Popo_Studi.blend",
+      "action": "AN_Popo_49_present",
+      "title": "Menawarkan atau mempersembahkan",
+      "clips": [
+        49
+      ],
+      "length": 108,
+      "start": 299,
+      "end": 406,
+      "qaLocalFrame": 54,
+      "qaFrame": 352,
+      "requiresProp": null,
+      "requiresPartner": null,
+      "soloClean": true,
+      "sourceStart": 299
+    }
+  }
+]

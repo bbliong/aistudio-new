@@ -1,0 +1,56 @@
+[
+  {
+    "text": "",
+    "mood": "tenang",
+    "action": "garuk",
+    "held": false,
+    "duration": 67,
+    "start": 1,
+    "end": 67
+  },
+  {
+    "text": "Eh, apa itu?",
+    "mood": "penasaran",
+    "action": "bicara",
+    "held": false,
+    "duration": 32,
+    "start": 77,
+    "end": 108
+  },
+  {
+    "text": "Boleh aku ambil bintang ini?",
+    "mood": "penasaran",
+    "action": "ambil",
+    "held": false,
+    "duration": 66,
+    "start": 118,
+    "end": 183
+  },
+  {
+    "text": "Wah, cantiknya!",
+    "mood": "senang",
+    "action": "bicara",
+    "held": true,
+    "duration": 38,
+    "start": 193,
+    "end": 230
+  },
+  {
+    "text": "Aku taruh lagi di sini.",
+    "mood": "tenang",
+    "action": "taruh",
+    "held": true,
+    "duration": 66,
+    "start": 240,
+    "end": 305
+  },
+  {
+    "text": "Hore!",
+    "mood": "senang",
+    "action": "lompat",
+    "held": false,
+    "duration": 48,
+    "start": 318,
+    "end": 365
+  }
+]
