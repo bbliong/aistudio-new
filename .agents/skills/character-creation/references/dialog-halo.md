@@ -15,14 +15,15 @@ $bl = 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe'
 $flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1')
 & $bl @flags -P tools/halo_cats/build_popo_master.py -- --check
 & $bl @flags -P tools/halo_cats/direct_popo.py -- --script characters/popo/sutradara/naskah.json --out out/solo-qa --qa
-& $bl @flags -P tools/halo_cats/direct_dialog.py -- --script characters/popo/dialog/naskah.json --out out/dialog-qa --qa
+& $bl @flags -P tools/halo_cats/direct_dialog.py -- --script characters/popo/dialog/naskah.json --out out/dialog-qa --qa --gpu
+& $bl @flags -P tools/halo_cats/build_extreme_expressions.py -- --build --check --render-qa --mp4 --gpu
 ```
 
 ## Arahkan akting
 
 1. Susun per bagian siapa bicara, apa yang dipandang, kapan reaksi muncul, tumpuan tubuh, benda, dan kamera. Tetapkan partner di tingkat atas. Popo di kiri dan satu partner di kanan. Periksa skala dari gerak.json milik partner. Untuk mengganti partner sesuaikan juga speaker, panggilan nama dan subtitle.
 2. Gunakan dialog_plan.schedule untuk menjadwalkan bagian. Pilih action soloClean untuk dialog. Baris aksi saja dapat memakai nomor 1–71 atau nama AN_Popo_*. Selain dorongan pertama, potongan aksi memakai adegan sumber dengan pemain dan kamera aslinya. Aksi yang berpindah jauh berisiko keluar dari bingkai saat dipakai sebagai gestur.
-3. Periksa dialog_acting.acting sebelum mengubah pose rig. Tatapan harus bergerak dulu, lalu kepala. Respons pendengar tertunda lima frame. Arahkan alis asimetris, gerak telinga dan kelopak sesuai maksud. Periksa peralihan masuk dan keluar gestur pada delapan frame di tiap sisi. Gunakan emotion untuk menimpa tebakan aturan kata. Gunakan shot wide untuk posisi dan kontak, medium untuk ekspresi.
+3. Periksa `dialog_acting.acting` dan `dialog_acting.extreme_acting` sebelum mengubah pose rig. Tatapan harus bergerak dulu, lalu kepala. Respons pendengar tertunda lima frame. Arahkan alis asimetris, gerak telinga dan kelopak sesuai maksud. Periksa peralihan masuk dan keluar gestur pada delapan frame di tiap sisi. Gunakan `emotion` (`warm`, `alert`, `worried`, `surprise`, `curious`, `joy`, serta 5 emosi ekstrem `laugh`, `cry`, `angry`, `fear`, `shy`) untuk menimpa tebakan aturan kata. Untuk emosi ekstrem, uji 3 fase (*Sebelum → Puncak → Pulih*) lewat `build_extreme_expressions.py` sambil menjaga heterokromia mata Cupi (`03 • Cupi .L/R`). Gunakan shot `wide` untuk posisi dan kontak, `medium` untuk ekspresi (framing medium otomatis menjaga lawan bicara di luar tepi frame).
 4. Untuk cue dorong bola pertama, atur radius 0.22–0.30 dan reach 0.46–0.54 pada naskah. Periksa kedua Hand terhadap IK_Hand pada frame lokal 9–16, posisi bola relatif ke pergelangan, lalu pelepasan di 17. Pastikan bola tidak berpindah tiba-tiba setelah cut.
 5. Opsional, tambahkan audio berupa WAV PCM 16-bit mono atau stereo relatif terhadap naskah untuk setiap kalimat. Gunakan teks yang sama dengan suara. Amplitudo mengatur bukaan, ejaan mengatur viseme. Uji jeda, awal bunyi, akhir kalimat dan mulut pendengar. Jangan menyertakan rekaman pribadi dalam commit tanpa persetujuan.
 

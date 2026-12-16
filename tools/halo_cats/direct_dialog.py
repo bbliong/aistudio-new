@@ -20,6 +20,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--script", type=Path, default=POPO_DIR/"dialog/naskah.json")
 parser.add_argument("--out", type=Path, default=POPO_DIR/"dialog")
 parser.add_argument("--qa", action="store_true")
+parser.add_argument("--gpu", action="store_true")
+parser.add_argument("--mp4", action="store_true")
 args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
 script = json.loads(args.script.read_text(encoding="utf-8-sig"))
 beats = schedule(script,args.script.parent)
@@ -106,22 +108,40 @@ def perform(cid, objects, side):
             def rot(bone,axis,v,keep=0):
                 path = f'pose.bones["{bone}"].rotation_euler'
                 pose[path,axis] = v+keep*pose.get((path,axis),0)
-            rot("Head",1,side*(.13+.02*math.sin(phase)),.18)
+            ex = face.get("extreme")
+            rot("Head",1,side*(.13+.02*math.sin(phase))+(ex["headYaw"] if ex else 0),.18)
             rot("Head",0,face["pitch"]+.018*math.sin(phase),.32)
             rot("Head",2,face["tilt"],.28)
             control("Gaze",".location",0,face["gazeX"]*.78)
             control("Gaze",".location",1,face["gazeY"]+side*(size-.7)*.13)
-            rot("Tail.01",2,.18*math.sin(phase*.65))
-            rot("Chest",0,.021*math.sin(phase),1)
-            control("Head",'["Kelopak Senyum"]',0,face["smile"] if beat["emotion"]=="joy" and not talk else 0)
+            rot("Tail.01",2,(ex["tailWag"] if ex else .18*math.sin(phase*.65)))
+            rot("Chest",0,.021*math.sin(phase)+(ex["chestPitch"] if ex else 0),1)
+            smile_lid = ex["smileLid"] if ex else (face["smile"] if beat["emotion"]=="joy" and not talk else 0)
+            control("Head",'["Kelopak Senyum"]',0,smile_lid)
             for suf,sign in ((".L",-1),(".R",1)):
                 rot("UpperArm"+suf,2,sign*.25*(1-weight),1)
-                rot("Ear"+suf,2,sign*(face["ear"]-.12*face["worried"]*math.sin(math.pi*u)),.2)
-                rot("EarTip"+suf,2,sign*.06*math.sin(phase-.45))
-                rot("Brow"+suf,2,sign*face["brow"]*(9 if face["worried"] else -4))
-                control("Brow"+suf,".location",1,face["brow"]*(1+sign*.36))
-                for name,v in (("Kelopak Atas",face["blink"]),("Kelopak Bawah",face["squint"]),("Squint Bawah",face["smile"]*.6)):
-                    control("Head",'["'+name+suf+'"]',0,v)
+                if ex:
+                    ear_v = ex["ear_L"] if suf==".L" else ex["ear_R"]
+                    brow_y = ex["browY_L"] if suf==".L" else ex["browY_R"]
+                    brow_r = ex["browRot_L"] if suf==".L" else ex["browRot_R"]
+                    lid_t = ex["lidTop_L"] if suf==".L" else ex["lidTop_R"]
+                    lid_b = ex["lidBot_L"] if suf==".L" else ex["lidBot_R"]
+                    sq_b = ex["squint_L"] if suf==".L" else ex["squint_R"]
+                    rot("Ear"+suf,2,sign*ear_v,.2)
+                    rot("EarTip"+suf,2,sign*(.06*math.sin(phase-.45)+ex["earTip"]))
+                    rot("Brow"+suf,2,brow_r)
+                    control("Brow"+suf,".location",1,brow_y)
+                    for name,v in (("Kelopak Atas",lid_t),("Kelopak Bawah",lid_b),("Squint Bawah",sq_b)):
+                        control("Head",'["'+name+suf+'"]',0,v)
+                    if ex["handProp"] in ("Kepal","Buka","Tunjuk","Genggam"):
+                        control("Hand"+suf,'["'+ex["handProp"]+'"]',0,ex["handAmount"])
+                else:
+                    rot("Ear"+suf,2,sign*(face["ear"]-.12*face["worried"]*math.sin(math.pi*u)),.2)
+                    rot("EarTip"+suf,2,sign*.06*math.sin(phase-.45))
+                    rot("Brow"+suf,2,sign*face["brow"]*(9 if face["worried"] else -4))
+                    control("Brow"+suf,".location",1,face["brow"]*(1+sign*.36))
+                    for name,v in (("Kelopak Atas",face["blink"]),("Kelopak Bawah",face["squint"]),("Squint Bawah",face["smile"]*.6)):
+                        control("Head",'["'+name+suf+'"]',0,v)
             # Crossfade adjacent syllables, with a quiet listener mouth.
             levels = beat["levels"]
             j = f-start-3
@@ -131,12 +151,16 @@ def perform(cid, objects, side):
             pos = max(0,min(len(sounds)-1,j*len(sounds)/max(1,length)))
             k = int(pos)
             mix = ease(pos-k)
+            ex_mouth = ex["mouth"] if ex else {}
             for name in VISEME_NAMES+EXPR_MOUTH_NAMES:
                 v = amount*((1-mix)*(sounds[k]==name)+mix*(sounds[min(k+1,len(sounds)-1)]==name))
-                if name == "Smile" and not face["worried"]:
-                    v = (.09+.54*face["smile"])*(1-amount)
-                if name == "Frown" and face["worried"]:
-                    v = .46*math.sin(math.pi*u)*(1-amount)
+                if ex_mouth:
+                    v = max(v, ex_mouth.get(name, 0.0) * (1.0 - 0.65 * amount))
+                else:
+                    if name == "Smile" and not face["worried"]:
+                        v = (.09+.54*face["smile"])*(1-amount)
+                    if name == "Frown" and face["worried"]:
+                        v = .46*math.sin(math.pi*u)*(1-amount)
                 key = sk.key_blocks[name]
                 key.value = v
                 key.keyframe_insert("value",frame=f)
@@ -200,10 +224,16 @@ for i,b in enumerate(beats):
     if b["speaker"] or b is push:
         sc,local = stage,start
         close = b["shot"]=="medium"
-        scale = .7 if b["speaker"]=="popo" else size
-        x = (-1 if b["speaker"]=="popo" else 1)*spacing*.76 if close else 0
-        z = 2.05*scale if close else 1.38*max(size,.7)
-        width = (3.86*scale if close else 2*spacing+3.76*max(size,.7))
+        is_popo = b["speaker"]=="popo"
+        scale = .7 if is_popo else size
+        other_scale = size if is_popo else .7
+        x = (-1 if is_popo else 1)*spacing*1.08 if close else 0
+        z = 2.02*scale if close else 1.38*max(size,.7)
+        if close:
+            max_clear_w = max(2.2*scale, 2.0*(abs(x)+spacing-0.84*other_scale))
+            width = min(3.25*scale, max_clear_w)
+        else:
+            width = 2*spacing+3.76*max(size,.7)
         for f,zoom in ((start,1),(end,.965)):
             aim_camera(stage.camera,Vector((x,0,z)),(-5 if x<0 else 5) if close else 0,11,.30,width*zoom)
             stage.camera.keyframe_insert("location",frame=f)
@@ -269,9 +299,28 @@ assert len(shots)==len(beats)
 for s,b in zip(shots,beats):
     assert (s.frame_final_start,s.frame_final_end)==(b["start"],b["end"]+1)
 (out/"timeline.json").write_text(json.dumps(beats,ensure_ascii=False,indent=2),encoding="utf8")
+if args.qa or args.mp4:
+    setup_render(args.gpu)
+    for sc in bpy.data.scenes:
+        if args.gpu:
+            sc.cycles.device = "GPU"
+        sc.cycles.samples = 4
+        sc.render.use_persistent_data = True
 if args.qa:
-    setup_render(False)
     for i,b in enumerate(beats):
         edit.frame_set(b["start"]+12 if b is push else (b["start"]+b["end"])//2)
         edit.render.filepath = str(out/f"pose{i}.png")
         bpy.ops.render.render(write_still=True)
+if args.mp4:
+    for sc in bpy.data.scenes:
+        sc.render.resolution_x, sc.render.resolution_y = 672, 504
+        sc.render.resolution_percentage = 100
+    edit.render.image_settings.media_type = "VIDEO"
+    edit.render.image_settings.file_format = "FFMPEG"
+    edit.render.ffmpeg.format = "MPEG4"
+    edit.render.ffmpeg.codec = "H264"
+    edit.render.ffmpeg.constant_rate_factor = "HIGH"
+    edit.render.ffmpeg.ffmpeg_preset = "GOOD"
+    edit.render.ffmpeg.audio_codec = "NONE"
+    edit.render.filepath = str(out/f"Popo_{partner.title()}.mp4")
+    bpy.ops.render.render(animation=True, scene=edit.name)

@@ -1,0 +1,210 @@
+{
+  "id": "halo_extreme_expressions",
+  "title": "Uji Ekspresi Ekstrem 5 Emosi (Sebelum → Puncak → Pulih) — Popo, Cupi, Bambang, Ido",
+  "fps": 24,
+  "framesPerEmotion": 54,
+  "totalFrames": 270,
+  "durationSec": 11.25,
+  "generator": "tools/halo_cats/build_extreme_expressions.py",
+  "compatibleCats": [
+    "bambang",
+    "belang",
+    "bobol",
+    "cupi",
+    "ido",
+    "ireng",
+    "pobi",
+    "pobo",
+    "poncat",
+    "pontu",
+    "popo"
+  ],
+  "cast": [
+    {
+      "id": "popo",
+      "name": "Popo",
+      "note": "Kucing putih mungil (pemeran utama)",
+      "blend": "characters/popo/Popo_Master.blend",
+      "scale": 0.7,
+      "bayX": 0.0,
+      "color": [
+        255,
+        248,
+        232
+      ]
+    },
+    {
+      "id": "cupi",
+      "name": "Cupi",
+      "note": "Kucing putih medium (mata heterokromia biru/putih-krem terjaga)",
+      "blend": "characters/cupi/gerak-popo/Cupi_Gerak_Popo.blend",
+      "scale": 0.96,
+      "bayX": 8.0,
+      "color": [
+        190,
+        232,
+        255
+      ]
+    },
+    {
+      "id": "bambang",
+      "name": "Bambang",
+      "note": "Kucing besar oranye-krem (proporsi dewasa besar)",
+      "blend": "characters/bambang/gerak-popo/Bambang_Gerak_Popo.blend",
+      "scale": 1.18,
+      "bayX": 16.0,
+      "color": [
+        255,
+        214,
+        138
+      ]
+    },
+    {
+      "id": "ido",
+      "name": "Ido",
+      "note": "Kucing hitam-belang mungil (uji kontras kelopak & alis bulu gelap)",
+      "blend": "characters/ido/gerak-popo/Ido_Gerak_Popo.blend",
+      "scale": 0.7,
+      "bayX": 24.0,
+      "color": [
+        182,
+        224,
+        245
+      ]
+    }
+  ],
+  "emotions": [
+    {
+      "id": "laugh",
+      "label": "Tertawa Lepas",
+      "description": "Kepala mendongak berayun, kelopak senyum penuh, mulut Laugh lebar, tangan terangkat gembira.",
+      "start": 1,
+      "end": 54,
+      "length": 54,
+      "phases": {
+        "sebelum": {
+          "start": 1,
+          "end": 14,
+          "qaFrame": 9
+        },
+        "puncak": {
+          "start": 15,
+          "end": 38,
+          "qaFrame": 26
+        },
+        "pulih": {
+          "start": 39,
+          "end": 54,
+          "qaFrame": 47
+        }
+      }
+    },
+    {
+      "id": "cry",
+      "label": "Menangis",
+      "description": "Kepala menunduk terisak, kelopak terpejam bergetar, alis dalam naik, mulut Quiver+Frown, air mata turun.",
+      "start": 55,
+      "end": 108,
+      "length": 54,
+      "phases": {
+        "sebelum": {
+          "start": 55,
+          "end": 68,
+          "qaFrame": 63
+        },
+        "puncak": {
+          "start": 69,
+          "end": 92,
+          "qaFrame": 80
+        },
+        "pulih": {
+          "start": 93,
+          "end": 108,
+          "qaFrame": 101
+        }
+      }
+    },
+    {
+      "id": "angry",
+      "label": "Marah",
+      "description": "Dagu maju, alis V tajam menukik, mata menyipit, mulut Snarl, telinga rebah, kepalan tangan kuat.",
+      "start": 109,
+      "end": 162,
+      "length": 54,
+      "phases": {
+        "sebelum": {
+          "start": 109,
+          "end": 122,
+          "qaFrame": 117
+        },
+        "puncak": {
+          "start": 123,
+          "end": 146,
+          "qaFrame": 134
+        },
+        "pulih": {
+          "start": 147,
+          "end": 162,
+          "qaFrame": 155
+        }
+      }
+    },
+    {
+      "id": "fear",
+      "label": "Takut",
+      "description": "Badan mundur gemetar, mata terbuka lebar, alis terangkat panik, mulut O+Quiver, telapak naik bertahan.",
+      "start": 163,
+      "end": 216,
+      "length": 54,
+      "phases": {
+        "sebelum": {
+          "start": 163,
+          "end": 176,
+          "qaFrame": 171
+        },
+        "puncak": {
+          "start": 177,
+          "end": 200,
+          "qaFrame": 188
+        },
+        "pulih": {
+          "start": 201,
+          "end": 216,
+          "qaFrame": 209
+        }
+      }
+    },
+    {
+      "id": "shy",
+      "label": "Malu",
+      "description": "Dagu tertunduk miring, tatapan melirik malu, alis asimetris, squint pipi lembut, Smirk+Smile, tangan rapat di dada.",
+      "start": 217,
+      "end": 270,
+      "length": 54,
+      "phases": {
+        "sebelum": {
+          "start": 217,
+          "end": 230,
+          "qaFrame": 225
+        },
+        "puncak": {
+          "start": 231,
+          "end": 254,
+          "qaFrame": 242
+        },
+        "pulih": {
+          "start": 255,
+          "end": 270,
+          "qaFrame": 263
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "blend": "Ekspresi_Ekstrem.blend",
+    "mp4": "Ekspresi_Ekstrem.mp4",
+    "matrixSheet": "Ringkas.png",
+    "popoPhases": "Sebelum_Puncak_Pulih_Popo.png",
+    "cupiPhases": "Sebelum_Puncak_Pulih_Cupi.png"
+  }
+}
