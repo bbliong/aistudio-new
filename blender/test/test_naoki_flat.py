@@ -218,7 +218,8 @@ class NaokiFlat(unittest.TestCase):
         self.assertEqual(
             set(flats),
             {"Naoki_Mata_Baked_Flat", "Naoki_Jaket_Baked_Flat", "Naoki_Kepala_Baked_Flat",
-             "Naoki_Tangan_Baked_Flat", "Kulit • aprikot_Flat", "Popok • katun_Flat"},
+             "Naoki_Tangan_Baked_Flat", "Kulit • aprikot_Flat", "Popok • katun_Flat",
+             "Rambut • arang_Flat"},
         )
         for mat in self.doc["materials"]:
             tex = mat.get("emissiveTexture")
@@ -281,14 +282,16 @@ class NaokiFlat(unittest.TestCase):
                 np.testing.assert_allclose(delta, face_delta(name, pos), atol=1e-6)
                 new = pos + delta
                 if name == HEAD:
-                    np.testing.assert_array_equal(new[pos[:, 1] >= 1.18], pos[pos[:, 1] >= 1.18])
+                    np.testing.assert_array_equal(new[pos[:, 1] >= 1.21], pos[pos[:, 1] >= 1.21])
                     jaw = (pos[:, 1] < 1.09) & (pos[:, 2] > 0)
                     if jaw.any():
-                        self.assertLess(np.ptp(new[jaw, 0]), .92 * np.ptp(pos[jaw, 0]))
+                        # r8: dagu dikecilkan lagi, lebar rahang bawah <80% asal
+                        self.assertLess(np.ptp(new[jaw, 0]), .80 * np.ptp(pos[jaw, 0]))
                 elif name.startswith("Mata."):
                     width, height, _ = np.ptp(new, axis=0)
-                    self.assertGreater(height / width, 1.20)  # r7 oval lebih lebar ala referensi
-                    self.assertLess(height / width, 1.5)
+                    # r8: mata bakpao ala referensi, rasio tinggi:lebar ~1,01
+                    self.assertGreater(height / width, .92)
+                    self.assertLess(height / width, 1.12)
 
     def test_r4_cel_boundaries(self):
         from tools.naoki_showcase.naoki_cel import (
@@ -339,6 +342,16 @@ class NaokiFlat(unittest.TestCase):
         self.assertLessEqual(hidung[0], kulit[0])
         self.assertLess(hidung[1], kulit[1])
         self.assertLess(hidung[2], kulit[2])
+
+    def test_r8_shading_rambut(self):
+        # Rambut cel 3 tingkat: highlight mahkota, base, shadow bawah/sisi.
+        mesh = next(m for m in self.doc["meshes"] if m["name"] == "Naoki \u2022 rambut")
+        for prim in mesh["primitives"]:
+            mat = self.doc["materials"][prim["material"]]
+            self.assertEqual(mat["name"], "Rambut \u2022 arang_Flat")
+            self.assertEqual(mat["emissiveTexture"]["texCoord"], 1)
+            uv = accessor_data(self.doc, prim["attributes"]["TEXCOORD_1"], self.data)
+            self.assertEqual({round(float(v), 2) for v in uv[:, 0]}, {.17, .5, .83})
 
     def test_morph_mulut(self):
         mouth = next(m for m in self.doc["meshes"] if m["name"].startswith("Mulut"))

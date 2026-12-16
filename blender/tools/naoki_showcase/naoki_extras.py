@@ -289,16 +289,15 @@ def build_extras(doc, app, geo):
         xy, tris = disc_xy(sx * 0.231, 1.157, ellipse_fn(0.065, 0.040), rings=4, segs=28)
         b.decal(f"Blush.{side}", "Blush", BLUSH, head, xy, tris, 0.006)
 
-    # r7 ala referensi turnaround: TANPA bulu mata menjulur; lingkaran atas
-    # mata dibuat agak tebal (garis kelopak atas tegas mengikuti oval mata).
-    # Pusat mata sesudah morph r6: x=+-.183, y~1.360, setengah lebar ~.091,
-    # puncak oval ~1.483.
+    # r8 ala referensi turnaround: TANPA bulu mata menjulur; lingkaran atas
+    # mata bakpao dibuat agak tebal (garis kelopak atas tegas mengikuti oval).
+    # Pusat mata: x=+-.183, y~1.360, setengah lebar ~.108, puncak oval ~1.463.
     for side, sx in (("L", 1.0), ("R", -1.0)):
         xy, tris = grid_xy(-1, 1, -1, 1, 36, 2)
         u, v = xy.T
-        arc = 1.368 + .112 * np.sqrt(np.maximum(0.0, 1 - u**2))
+        arc = 1.362 + .101 * np.sqrt(np.maximum(0.0, 1 - u**2))
         stroke = .0155 * np.sqrt(np.maximum(0.0, 1 - .82 * u**2))
-        path = np.column_stack((sx * (.183 + .096 * u), arc + v * stroke))
+        path = np.column_stack((sx * (.183 + .112 * u), arc + v * stroke))
         b.decal(f"Garis kelopak atas.{side}", "Garis kelopak atas", (45, 35, 34), head, path, tris, .036)
 
     # Garis terpejam menggantikan mata oval hanya pada puncak emosi.
@@ -308,7 +307,7 @@ def build_extras(doc, app, geo):
             u, v = xy.T
             arc = 1.360 + bend * (1 - u**2)
             stroke = .010 * np.sqrt(1 - .96 * u**2)
-            path = np.column_stack((sx * (.182 + .084 * u), arc + v * stroke))
+            path = np.column_stack((sx * (.182 + .098 * u), arc + v * stroke))
             name = f"Garis {label}"
             b.decal(f"{name}.{side}", name, (56, 32, 28), head, path, tris, .009)
 

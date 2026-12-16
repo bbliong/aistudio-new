@@ -240,7 +240,8 @@ def synthesize_flat_eye_png(size=1024):
     lin = np.linspace(0.0, 1.0, size, dtype=np.float32)
     uu, vv = np.meshgrid(lin, lin)
     px, py = uu - 0.5, vv - 0.5
-    r = np.sqrt((px * 2.92) ** 2 + (py * 2.64) ** 2)
+    # r8: pupil ikut bakpao - lebih lebar daripada tinggi di UV.
+    r = np.sqrt((px * 2.60) ** 2 + (py * 2.92) ** 2)
     # pupil hitam besar r<0.62, tepi cel keras (tanpa gradasi)
     pupil = (r < 0.62).astype(np.float32)
     rgb = np.zeros((size, size, 3), dtype=np.float32)
@@ -319,6 +320,39 @@ def shade_lower_body(doc, app, geo):
             prim["material"] = materials[base]
 
 
+
+HAIR_HIGHLIGHT = (0x4E, 0x3A, 0x32)  # cokelat hangat di mahkota, ala referensi
+HAIR_SHADOW = (0x1C, 0x15, 0x14)  # bayangan rambut bawah/sisi
+
+
+def shade_hair(doc, app, geo):
+    """r8: permainan warna rambut cel 3 tingkat (highlight/base/shadow).
+
+    Koordinat palet dari posisi bind hasil morph rambut sisi; batas dibuat
+    bergelombang mengikuti x/z agar terbaca gumpalan rambut, bukan gradasi.
+    """
+    mesh = next(m for m in doc["meshes"] if m["name"] == "Naoki \u2022 rambut")
+    png = encode_png_raw(256, 1, bytes(HAIR_HIGHLIGHT) * 85 + bytes(HAIR) * 86
+                         + bytes(HAIR_SHADOW) * 85, False)
+    label = "Rambut \u2022 arang_Flat"
+    doc["images"].append(dict(name=label, mimeType="image/png",
+                              bufferView=app.bytes_(png)))
+    doc["textures"].append(dict(source=len(doc["images"]) - 1))
+    base = next(i for i, m in enumerate(doc["materials"])
+                if m["name"] == "Rambut \u2022 arang")
+    doc["materials"].append(dict(doc["materials"][base], name=label,
+        emissiveFactor=[1, 1, 1],
+        emissiveTexture=dict(index=len(doc["textures"]) - 1, texCoord=1)))
+    mat = len(doc["materials"]) - 1
+    for prim, src in zip(mesh["primitives"], geo[mesh["name"]]):
+        pos = np.asarray(src["pos"], dtype=np.float64).reshape(-1, 3)
+        x, y, z = pos.T
+        score = y + .045 * np.sin(6.0 * x) + .05 * z - .10 * np.abs(x)
+        u = np.where(score > 1.90, .17, np.where(score < 1.42, .83, .5))
+        uv = np.column_stack((u, np.full(len(u), .5)))
+        prim["attributes"]["TEXCOORD_1"] = app.floats(uv, "VEC2", 34962)
+        prim["material"] = mat
+
 def update_solid_materials(doc):
     """Pindahkan material polos ke palet user (emissiveFactor linear)."""
     updated = []
@@ -380,15 +414,16 @@ MOUTH_NAMES = [
 
 
 def raise_mouth_bind(doc, data, geo):
-    # r7: mulut naik .028 (maju .014) mendekati hidung ala referensi.
+    # r8: mulut naik .052 (maju .018) mendekati hidung ala referensi;
+    # r7 .028 masih kurang ke atas menurut user.
     # Geometri bind digeser langsung (primitif dilepas dari Draco memakai
     # hasil dekode geo) agar morph viseme/emosi relatif ikut konsisten.
     app = Appender(doc, data)
     mesh = next(m for m in doc["meshes"] if m["name"].startswith("Mulut"))
     for prim, source in zip(mesh["primitives"], geo[mesh["name"]], strict=True):
         pos = np.asarray(source["pos"], dtype=np.float64).reshape(-1, 3)
-        pos[:, 1] += .028
-        pos[:, 2] += .014
+        pos[:, 1] += .052
+        pos[:, 2] += .018
         idx = np.asarray(source["idx"], dtype=np.int64).reshape(-1, 3)
         normals = np.zeros_like(pos)
         tri_n = np.cross(pos[idx[:, 1]] - pos[idx[:, 0]], pos[idx[:, 2]] - pos[idx[:, 0]])
@@ -560,7 +595,7 @@ def write_meta():
     meta = {
         "id": "naoki_2d_flat",
         "characterId": "naoki",
-        "title": "Naoki · R7 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
+        "title": "Naoki · R8 Flat 2D Hoodie User (71 Aksi + 5 Ekstrem)",
         "rigType": "halo_cat",
         "defaultScene": "intro_clip",
         "defaultClip": DANCE,
@@ -613,8 +648,9 @@ def main():
         print(f"   {name}: emissiveFactor linear {lin}")
 
     shade_lower_body(doc, Appender(doc, data), geo)
+    shade_hair(doc, Appender(doc, data), geo)
 
-    print("1c) Naikkan mulut mendekati hidung (r7) ...")
+    print("1c) Naikkan mulut mendekati hidung (r8) ...")
     raise_mouth_bind(doc, data, geo)
     print("2) Tambah 20 morph mulut ...")
     peaks = add_mouth_morphs(doc, data, geo)
@@ -657,10 +693,10 @@ def main():
     )
     for m_check, m_src in zip(check["meshes"], src["meshes"]):
         if m_src["name"].startswith("Mulut"):
-            continue  # r7: bind mulut digeser, primitif dilepas dari Draco
+            continue  # r7/r8: bind mulut digeser, primitif dilepas dari Draco
         for p_check, p_src in zip(m_check["primitives"], m_src["primitives"]):
             assert p_src["attributes"].items() <= p_check["attributes"].items()
-    print("   Draco & bind v2 asli dipertahankan (kecuali bind mulut r7): OK")
+    print("   Draco & bind v2 asli dipertahankan (kecuali bind mulut r7/r8): OK")
 
     print("Selesai. Ukuran:", OUT_GLB.stat().st_size, "byte")
 

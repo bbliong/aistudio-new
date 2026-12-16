@@ -1,4 +1,4 @@
-"""Naoki r4. Morph koreksi di atas Draco v2, lalu lukis warna cel dalam pose bind."""
+"""Naoki r8. Morph koreksi di atas Draco v2, lalu lukis warna cel dalam pose bind."""
 
 import numpy as np
 
@@ -25,14 +25,16 @@ def face_delta(name, points):
     x, y, z = points.T
     delta = np.zeros_like(points)
     if name == HEAD:
-        lower = np.clip((1.176 - y) / .176, 0, 1)
+        lower = np.clip((1.205 - y) / .205, 0, 1)
         lower = lower**2 * (3 - 2 * lower)
         # Sisakan bibir dan bagian belakang leher pada sambungan aslinya.
-        jaw = lower * np.clip((z + .25) / .21, 0, 1) * np.clip((abs(x) - .06) / .20, 0, 1)
-        delta[:, 0] = -.193 * x * jaw
-        delta[:, 1] = .009 * jaw
+        jaw = lower * np.clip((z + .25) / .21, 0, 1) * np.clip((abs(x) - .04) / .22, 0, 1)
+        # r8: dagu masih terlalu besar -> rahang bawah dipersempit lagi dan
+        # diangkat, pipi chubby di atasnya tetap.
+        delta[:, 0] = -.42 * x * jaw
+        delta[:, 1] = .026 * jaw
         # Ratakan ujung di tengah bawah dagu pada sambungan leher.
-        delta[:, 1] += np.maximum(1.029 - y, 0) * np.clip((z - .02) / .09, 0, 1)
+        delta[:, 1] += np.maximum(1.052 - y, 0) * np.clip((z - .02) / .09, 0, 1)
     elif name == "Naoki \u2022 rambut":
         # r6: angkat rambut sisi (sideburn) agar batas pipi chubby terbaca.
         side = np.clip((np.abs(x) - .27) / .16, 0, 1)
@@ -44,9 +46,11 @@ def face_delta(name, points):
     else:
         side = 1 if name.endswith(".L") else -1
         dx = x - side * .183
-        delta[:, 0] = -.045 * dx  # r7: oval lebih lebar ala referensi
-        # r6: mata+alis naik .045, jidat mengecil; oval vertikal dipertahankan.
-        delta[:, 1] = .067 * (y - 1.311) + .049
+        # r8: mata bakpao ala referensi - lebih bulat lebar, tidak lonjong
+        # vertikal (rasio tinggi:lebar r7 1,25 -> ~1,01). Pusat dan posisi
+        # naik r6 dipertahankan.
+        delta[:, 0] = .05 * dx
+        delta[:, 1] = -.05 * (y - 1.311) + .049
         # Kurangi pula kemiringan bidang supaya tepi luar tidak tertelan pipi.
         delta[:, 2] = .065 * side * dx + .002
     return delta
