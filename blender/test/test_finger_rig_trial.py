@@ -1,0 +1,65 @@
+"""Uji matematika bobot rig jari trial (tanpa Blender).
+
+Jalankan: python3 -m unittest blender.test.test_finger_rig_trial
+atau:     python3 blender/test/test_finger_rig_trial.py
+"""
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "halo_cats"))
+from finger_rig_trial import (  # noqa: E402
+    FINGERS,
+    armature_to_paw,
+    finger_weights,
+    paw_to_armature,
+)
+
+
+def total(fracs):
+    return sum(w1 + w2 for w1, w2 in fracs.values())
+
+
+class FingerWeights(unittest.TestCase):
+    def test_total_tidak_pernah_lebih_dari_satu(self):
+        for xi in range(-22, 21):
+            for di in range(-2, 30):
+                fracs = finger_weights(xi / 100.0, di / 100.0)
+                self.assertLessEqual(total(fracs), 1.0 + 1e-9, (xi, di, fracs))
+                for w1, w2 in fracs.values():
+                    self.assertGreaterEqual(w1, 0.0)
+                    self.assertGreaterEqual(w2, 0.0)
+
+    def test_telapak_dan_pergelangan_tetap_hand(self):
+        # Dekat pergelangan / tengah telapak: bobot jari ~0, Hand utuh.
+        self.assertLess(total(finger_weights(0.0, 0.02)), 0.01)
+        self.assertLess(total(finger_weights(-0.04, 0.05)), 0.05)
+
+    def test_ujung_jari_didominasi_ruas_ujung_jari_yang_benar(self):
+        cases = {"Thumb": (-0.15, 0.185), "Index": (-0.04, 0.24),
+                 "Middle": (0.035, 0.245), "Pinky": (0.13, 0.21)}
+        for finger, (x, d) in cases.items():
+            fracs = finger_weights(x, d)
+            self.assertGreater(fracs[finger][1], 0.6, (finger, fracs))
+            for other, (w1, w2) in fracs.items():
+                if other != finger:
+                    self.assertLess(w1 + w2, 0.25, (finger, other, fracs))
+
+    def test_pangkal_jari_didominasi_ruas_pangkal(self):
+        fracs = finger_weights(-0.04, 0.135)
+        self.assertGreater(fracs["Index"][0], fracs["Index"][1])
+
+    def test_pemetaan_paw_armature_bolak_balik(self):
+        for side in (1.0, -1.0):
+            for finger, pts in FINGERS.items():
+                for x, d, z in pts:
+                    xb, yb, zb = paw_to_armature(side, x, d, z)
+                    x2, d2, z2 = armature_to_paw(side, xb, yb, zb)
+                    self.assertAlmostEqual(x, x2, places=6, msg=finger)
+                    self.assertAlmostEqual(d, d2, places=6, msg=finger)
+                    self.assertAlmostEqual(z, z2, places=6, msg=finger)
+
+
+if __name__ == "__main__":
+    unittest.main()
