@@ -1,4 +1,4 @@
-# Pobi — Paket Adaptasi Pustaka Gerak Popo (71 Action + Rig Bicara)
+# Taytay (id/path lama: pobi) — Paket Adaptasi Pustaka Gerak Popo (71 Action + Rig Bicara)
 
 - **Karakter:** `pobi` (male, ukuran `small`, skala `0.70`)
 - **Sumber rig (tidak diubah):** `characters/pobi/halo-mata-hitam/Pobi_Halo.blend` (`ARM_Pobi`, 38/38 tulang identik `ARM_Popo`)

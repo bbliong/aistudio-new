@@ -1,6 +1,6 @@
 # Puppet Studio — Dua Workflow Produksi Animasi (Blender & Rig Manual Gambar)
 
-Repositori ini berisi **dua workflow produksi animasi 2D bergaya *Bluey*** untuk pemeran kucing **Halo** (Popo, Bambang, Belang, Bobol, Cupi, Ido, Ireng, Pobi, Pobo, Poncat, Pontu) dan **Naoki**, dipisahkan rapi menjadi **4 folder utama** agar langsung terbaca dalam 1 menit:
+Repositori ini berisi **dua workflow produksi animasi 2D bergaya *Bluey*** untuk pemeran kucing **Halo** (Popo, Bambang, Belang, Bobol, Cupi, Ido, Ireng, Taytay, Pobo, Poncat, Pontu) dan **Naoki**, dipisahkan rapi menjadi **4 folder utama** agar langsung terbaca dalam 1 menit:
 
 ```text
 .
