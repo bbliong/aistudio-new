@@ -1,3 +1,4 @@
+import { attachNaokiActing, poseMeshyArms, attachMeshyHands, alignNaokiFeet } from "./naoki_meshy.js?v=11";
 import { flatNaokiExpression, naokiPerformance } from "./naoki_face.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -998,6 +999,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   let defaultClips = [];
   const externalClips = new Map();
   let activeClipName = null;
+  let meshyBody = null;
   let activeCameraPreset = null;
   let handPoseOverride = null;
   let directMouthOverride = null;
@@ -1120,6 +1122,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     directMouthOverride = handPoseOverride = manualFace = null;
     defaultClips = [];
     activeClipName = null;
+    meshyBody = null;
 
     const human = meta?.rigType === "naoki_human";
     const isHaloCat = meta?.rigType === "halo_cat";
@@ -1147,7 +1150,10 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     dracoLoader.setDecoderPath("/studio/draco/");
     const loader = new GLTFLoader();
     loader.setDRACOLoader(dracoLoader);
-    const gltf = await loader.loadAsync(meta.glb);
+    const [gltf, meshyAsset] = await Promise.all([
+      loader.loadAsync(meta.glb),
+      meta.id === "naoki_2d_flat" ? loader.loadAsync("/shared/characters/naoki/naoki_meshy.glb?v=feet1") : null,
+    ]);
     dracoLoader.dispose();
     const root = gltf.scene;
     characterRoot = root;
@@ -1291,6 +1297,47 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       obj.material = bMat;
     });
     syncEyebrowOutlineMode();
+
+    meshyBody = null;
+    if (meshyAsset) {
+      // Reuse the animated bones in Meshy's joint order, keeping the original bind space.
+      const body = meshyAsset.scene.getObjectByProperty("isSkinnedMesh", true);
+      const indices = body.skeleton.bones.map(b => capturedSkeleton.bones.findIndex(j => j.name === b.name));
+      if (indices.includes(-1)) throw new Error("Rig Meshy Naoki tidak cocok");
+      body.bind(new THREE.Skeleton(indices.map(i => capturedSkeleton.bones[i]),
+        indices.map(i => capturedSkeleton.boneInverses[i])), new THREE.Matrix4());
+      // Meshy islands have very narrow gutters. Coarser mip levels bleed
+      // unrelated fabric and hair colours into the cheek and forehead.
+      const atlas = body.material.map;
+      atlas.generateMipmaps = false;
+      atlas.minFilter = THREE.LinearFilter;
+      atlas.magFilter = THREE.LinearFilter;
+      body.material = createHaloUnlitMaterial(body.material);
+      alignNaokiFeet(body.geometry);
+      attachMeshyHands(body);
+      haloArmMeshes.push(body);
+      body.updateExpression = attachNaokiActing(body.material);
+      body.frustumCulled = false;
+      // The former meshes are animation sources only, including during speech.
+      root.traverse(part => { if (part.isMesh) part.layers.disableAll(); });
+      body.visible = true;
+      meshyBody = body;
+      root.add(body);
+      const mask = createOutlineMaskMaterial(outlineTex, .30, meta.outlineColor);
+      const compileMask = mask.onBeforeCompile;
+      mask.customProgramCacheKey = () => "naoki-leg-depth-v1";
+      mask.onBeforeCompile = (shader, renderer) => {
+        compileMask.call(mask, shader, renderer);
+        // Separate left and right at depth crossings. Fade into one pelvis ID.
+        shader.vertexShader = shader.vertexShader.replace("#include <project_vertex>", `
+          float legWeight = 1.0 - smoothstep(.235,.37,position.y);
+          vMaskId += .072 * legWeight * sign(position.x);
+          #include <project_vertex>
+        `);
+      };
+      maskMats.set(body, mask);
+      beautyMats.set(body, body.material);
+    }
 
     // Reconstruct exact Blender bind-pose rest transforms (restPos, restQuat) from skeleton.boneInverses!
     if (capturedSkeleton) {
@@ -1728,10 +1775,10 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         }
       }
     }
-    if (!humanShapes.length && handPoseOverride) {
+    if (!humanShapes.length && (handPoseOverride || meshyBody)) {
       for (const mesh of haloArmMeshes) {
         for (const k of ["Kepal", "Buka", "Tunjuk", "Genggam"]) {
-          setMorph(mesh, k, handPoseOverride[k] ?? 0);
+          setMorph(mesh, k, handPoseOverride?.[k] ?? 0);
         }
       }
     }
@@ -1746,6 +1793,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     if (eyeRingsMesh) eyeRingsMesh.visible = isClosed;
     if (closedSmileMesh) closedSmileMesh.visible = isClosed;
 
+    meshyBody?.updateExpression(activeClipName, evalTime / duration, evalTime, manualFace, directMouthOverride);
     if (humanShapes.length) {
       const pose = naokiPerformance(activeClipName, evalTime / duration, evalTime,
         manualFace, directMouthOverride, handPoseOverride);
@@ -1800,6 +1848,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       camera.lookAt(focus);
     }
     // 1. Render Mask + Depth target (ONLY outlined body/limb meshes, zero eyebrows/eyes/shadow!)
+    const restoreArms = meshyBody && poseMeshyArms(
+      boneMap, activeClipName ?? "", currentTime / duration, manualFace?.intensity);
     const savedVis = nonMaskObjects.map((o) => o.visible);
     shadowMesh.visible = false;
     for (const o of nonMaskObjects) o.visible = false;
@@ -1813,6 +1863,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     renderer.render(scene, camera);
 
     // 2. Render Beauty target (all visible Bingo meshes + flat cel oval shadow, transparent bg)
+    const baseShadow = shadowMat.opacity;
+    if (meshyBody?.visible) shadowMat.opacity *= .52;
     shadowMesh.visible = true;
     for (let i = 0; i < nonMaskObjects.length; i++) {
       nonMaskObjects[i].visible = savedVis[i];
@@ -1826,6 +1878,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     renderer.clear(true, true, false);
     renderer.render(scene, camera);
 
+    shadowMat.opacity = baseShadow;
+    restoreArms?.();
     // 3. Final Screen-Space 2D Composite + Uniform Outline Pass
     renderer.setRenderTarget(null);
     renderer.render(compScene, compCam);

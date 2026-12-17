@@ -567,7 +567,7 @@
         <div class="card" id="naokiMotionNote" style="display:none;border-color:#f59e0b">
           <div class="card-title" style="color:#fcd34d">Catatan Rig Manusia Naoki (31 Tulang)</div>
           <div class="mono" style="color:#cbd5e1;line-height:1.45">
-            Naoki memainkan 71 gerakan dengan proporsi anak. Gerak empat kaki memakai tumpuan tangan dan lutut. Aksi dengan benda atau partner ditampilkan sebagai pantomim solo.
+            Model Meshy dipakai untuk 71 gerakan, 5 ekspresi ekstrem dan Dance. Bicara &amp; Rig menggerakkan wajah pada model Meshy yang sama. Gerak empat kaki memakai tumpuan tangan dan lutut. Aksi dengan benda atau partner ditampilkan sebagai pantomim solo.
           </div>
         </div>
       </div>
@@ -755,7 +755,7 @@
   }, 20000);
 </script>
 <script type="module">
-  import { createThree2DStage } from "./engine/three_2d_stage.js?v=naoki2";
+  import { createThree2DStage } from "./engine/three_2d_stage.js?v=naokiMeshy12";
   import { analyzePcmEnvelope, sampleSpeechLevel } from "./engine/lipsync.js";
   import {
     SHOWCASE_CHARACTERS,
@@ -1504,7 +1504,13 @@
     renderPackFilters();
     renderClipList();
 
-    await selectCharacter("popo");
+    const runPreview = new URLSearchParams(location.search).get("preview") === "naoki-run";
+    if (runPreview) activeClipName = "AN_Popo_run_front_read";
+    await selectCharacter(runPreview ? "naoki" : "popo");
+    if (runPreview) {
+      $("hudPhase").textContent = "Naoki - Lari tampak depan";
+      renderClipList();
+    }
     stage.resize();
     stage.start();
     window.addEventListener("resize", () => stage.resize());

@@ -363,3 +363,119 @@ test("stage serializes character loads so two models never stack", () => {
   assert.match(stage, /for \(const oldRoot of characterRoots\) pivot\.remove\(oldRoot\)/);
   assert.match(page, /if \(seq !== selectSeq\) return/);
 });
+
+test("Naoki Meshy shares bind space and animated bones across the complete catalog", () => {
+  const mesh = readGltfRaw("/shared/characters/naoki/naoki_meshy.glb");
+  const source = readGltfRaw(JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL))).glb);
+  const manifest = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/halo_clips_manifest.json")));
+  const names = asset => asset.gltf.skins[0].joints.map(i=>asset.gltf.nodes[i].name);
+  const target = names(mesh), original = names(source);
+  assert.deepEqual([...target].sort(), [...original].sort());
+  const bind = asset => asset.floats(asset.gltf.skins[0].inverseBindMatrices);
+  const a = bind(mesh), b = bind(source);
+  target.forEach((name,i) => {
+    const j = original.indexOf(name);
+    for (let k=0; k<16; k++) assert.ok(Math.abs(a[16*i+k]-b[16*j+k]) < .0001, name);
+  });
+  const attr = mesh.gltf.meshes[0].primitives[0].attributes;
+  assert.ok(attr.WEIGHTS_0 != null && attr.JOINTS_0 != null && attr.TEXCOORD_0 != null);
+  for (const {action} of [...manifest.catalog,...manifest.extreme,{action:"AN_Naoki_Expressive_192f"}]) {
+    const clip = source.gltf.animations.find(x => x.name === action);
+    assert.ok(clip?.channels.some(c => source.gltf.skins[0].joints.includes(c.target.node)), action);
+  }
+});
+
+test("Meshy expression uniforms change at the five emotion peaks and reset", async () => {
+  const { attachNaokiActing } = await import("../engine/naoki_meshy.js");
+  const mat = { onBeforeCompile() {} };
+  const update = attachNaokiActing(mat);
+  const shader = { vertexShader:"", fragmentShader:"", uniforms:{} };
+  mat.onBeforeCompile(shader);
+  const values = () => Object.values(shader.uniforms).flatMap(u=>[...u.value]);
+  for (const mood of ["laugh","cry","angry","fear","shy"]) {
+    const st = evaluateExtremeWebState(mood,.5);
+    update("EX_"+mood,.5,1,{...st.face,mood,intensity:1},st.mouth);
+    assert.ok(values().every(Number.isFinite) && values().some(v => v>0),mood);
+  }
+  update("rest",0,0,null,null);
+  assert.ok(values().every(v=>v===0));
+});
+
+test("Naoki arm corrections restore the original pose after drawing", async () => {
+  const { poseMeshyArms } = await import("../engine/naoki_meshy.js");
+  const { Bone } = await import("../vendor/three/three.module.js");
+  const root = new Bone();
+  const bones = new Map([["Root",{bone:root}]]);
+  for (const side of ["L","R"]) {
+    let parent = root;
+    for (const part of ["UpperArm","Forearm","Hand"]) {
+      const bone = new Bone();
+      if (part === "UpperArm") bone.position.set(side === "L" ? .3 : -.3,.34,0);
+      parent.add(bone);
+      bones.set(part+side,{bone});
+      parent = bone;
+    }
+  }
+  for (const clip of ["AN_Popo_high_arm_sway","AN_Popo_walk_to_crawl","EX_laugh"]) {
+    const restore = poseMeshyArms(bones,clip,.4,.8);
+    assert.notEqual(bones.get("UpperArmL").bone.quaternion.w,1);
+    restore();
+    for (const {bone} of bones.values()) assert.equal(bone.quaternion.w,1);
+  }
+  assert.equal(poseMeshyArms(bones,"AN_Popo_run_chase",.5),undefined);
+});
+
+test("Naoki Meshy speech distinguishes ten Indonesian visemes and tracks gaze", async () => {
+  const { attachNaokiActing } = await import("../engine/naoki_meshy.js");
+  const mat = { onBeforeCompile() {} };
+  const update = attachNaokiActing(mat);
+  const shader = { vertexShader:"", fragmentShader:"", uniforms:{} };
+  mat.onBeforeCompile(shader);
+  const poses = new Set();
+  for (const key of ["A","I","U","E","O","FV","SZ","MBP","L","TD"]) {
+    update("rest",0,0,{eyeLookX:.055},{["Mouth "+key]:1});
+    const { expression, speech, mood, gaze } = shader.uniforms;
+    assert.equal(gaze.value[0],1);
+    assert.equal(expression.value[2]===0,key==="MBP");
+    poses.add([...expression.value,...speech.value,...mood.value].join(","));
+  }
+  assert.equal(poses.size,10);
+});
+
+test("Naoki Meshy hand morphs leave legs and cuffs untouched", async () => {
+  const { attachMeshyHands } = await import("../engine/naoki_meshy.js");
+  const { Mesh, BufferGeometry, Float32BufferAttribute } = await import("../vendor/three/three.module.js");
+  const geo = new BufferGeometry();
+  geo.setAttribute("position",new Float32BufferAttribute([.2,.03,.1,.42,.59,0,.44,.46,.05],3));
+  const body = new Mesh(geo);
+  attachMeshyHands(body);
+  assert.equal(body.morphTargetInfluences.length,4);
+  for (const attr of geo.morphAttributes.position) {
+    assert.ok(attr.array.slice(0,6).every(x=>x===0));
+    assert.notEqual(attr.getY(2),0);
+  }
+});
+
+test("Meshy feet face forward without changing calf height or crossing the midline", async () => {
+  const { alignNaokiFeet } = await import("../engine/naoki_meshy.js");
+  const { BufferGeometry, Float32BufferAttribute } = await import("../vendor/three/three.module.js");
+  const asset = readGltfRaw("/shared/characters/naoki/naoki_meshy.glb");
+  const pos = asset.floats(asset.gltf.meshes[0].primitives[0].attributes.POSITION);
+  const geo = new BufferGeometry();
+  const p = new Float32BufferAttribute(pos,3);
+  geo.setAttribute("position",p);
+  alignNaokiFeet(geo);
+  let oldWidth=0, newWidth=0;
+  for (let i=0;i<p.count;i++) {
+    assert.equal(p.getY(i),pos[i*3+1]);
+    if (p.getY(i)>=.146) {
+      assert.equal(p.getX(i),pos[i*3]);
+      assert.equal(p.getZ(i),pos[i*3+2]);
+    } else {
+      assert.equal(Math.sign(p.getX(i)),Math.sign(pos[i*3]));
+      oldWidth=Math.max(oldWidth,Math.abs(pos[i*3]));
+      newWidth=Math.max(newWidth,Math.abs(p.getX(i)));
+    }
+  }
+  assert.ok(newWidth < oldWidth);
+});
