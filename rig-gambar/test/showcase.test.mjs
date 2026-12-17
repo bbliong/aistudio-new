@@ -998,6 +998,14 @@ test("motion slider: one horizontal card slider, SVG scene per clip, detail only
   assert.match(page, /id="motionDetail"/);
   assert.match(page, /id="motionPrev"/);
   assert.match(page, /motionSceneSvg\(item\)/);
+  // Struktur mockup: header ringkas, preview, Pilih Gerakan, detail terpilih, tema terang.
+  assert.match(page, /brand-title">Showcase Karakter</);
+  assert.match(page, /class="motion-h">Pilih Gerakan</);
+  assert.match(page, /Geser untuk melihat gerakan lain/);
+  assert.match(page, /--bg:#fdf6ec/);
+  assert.match(page, /class="stage-tools"/);
+  assert.ok(page.indexOf('id="stageCanvas"') < page.indexOf('class="motion-h">Pilih Gerakan'));
+  assert.ok(page.indexOf('class="motion-slider" id="clipList"') < page.indexOf('id="motionDetail"'));
   const { motionSceneSvg, motionSceneParams, motionDescription } = await import("../engine/motion_svg.js");
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "shared/animations/halo_clips_manifest.json"), "utf8"));
   const items = [...manifest.catalog, ...manifest.extreme, { action: "DANCE_192", title: "Dance 192f" }];
