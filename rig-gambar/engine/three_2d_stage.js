@@ -1026,6 +1026,19 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   let duration = 6.5;
   let sceneMode = "intro_clip"; // "intro_clip" | "shot05_doorway"
   let userYawOffsetDeg = 0;
+  // Spin/zoom preview (drag mouse/sentuh): pitch kamera terbatas + zoom jarak.
+  let viewPitchDeg = 0;
+  let viewZoom = 1.0;
+  let camBase = { y: 1.56, dist: 16.66, lookY: 1.44 };
+  const clampView = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function applyViewCamera() {
+    const dy = camBase.y - camBase.lookY;
+    const r = Math.hypot(dy, camBase.dist) / viewZoom;
+    const theta = Math.atan2(dy, camBase.dist) + THREE.MathUtils.degToRad(viewPitchDeg);
+    camera.position.set(0, camBase.lookY + r * Math.sin(theta), r * Math.cos(theta));
+    camera.lookAt(0, camBase.lookY, 0);
+    camera.updateProjectionMatrix();
+  }
   let userScaleMul = 1.0;
   let userPosX = 0;
   let userPosY = 0;
@@ -1054,9 +1067,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     nprConfig.cameraLensMm = camCfg.lensMm;
     camera.fov = camCfg.fovDeg;
     camera.far = camCfg.far;
-    camera.position.set(0, camCfg.camY, camCfg.dist);
-    camera.lookAt(0, 1.44, 0);
-    camera.updateProjectionMatrix();
+    camBase = { y: camCfg.camY, dist: camCfg.dist, lookY: 1.44 };
+    applyViewCamera();
     compUniforms.uFar.value = camera.far;
   }
 
@@ -1844,7 +1856,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     if (humanShapes.length && activeCameraPreset === "closeup") {
       const focus = boneMap.get("Head").bone.localToWorld(new THREE.Vector3(0, .535, .09));
       camera.position.x = focus.x;
-      camera.position.y = focus.y + .03;
+      camera.position.y = focus.y + .03
+        + Math.tan(THREE.MathUtils.degToRad(viewPitchDeg)) * Math.abs(camera.position.z);
       camera.lookAt(focus);
     }
     // 1. Render Mask + Depth target (ONLY outlined body/limb meshes, zero eyebrows/eyes/shadow!)
@@ -1939,6 +1952,31 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     userYawOffsetDeg = Number(deg) || 0;
     applyStateAtTime(currentTime);
     renderFrame();
+  }
+
+  function setOrbitPitch(deg) {
+    viewPitchDeg = clampView(Number(deg) || 0, -25, 35);
+    applyViewCamera();
+    renderFrame();
+  }
+
+  function setViewZoom(z) {
+    viewZoom = clampView(Number(z) || 1.0, 0.55, 3.0);
+    applyViewCamera();
+    renderFrame();
+  }
+
+  function resetView() {
+    userYawOffsetDeg = 0;
+    viewPitchDeg = 0;
+    viewZoom = 1.0;
+    applyViewCamera();
+    applyStateAtTime(currentTime);
+    renderFrame();
+  }
+
+  function getViewState() {
+    return { yawDeg: userYawOffsetDeg, pitchDeg: viewPitchDeg, zoom: viewZoom };
   }
 
   function setTransform({ scale, posX, posY } = {}) {
@@ -2141,9 +2179,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       closeup: { distMul: (humanShapes.length ? .465 : .42) * s * aspectComp, y: minY + 0.78 * h, lookY: minY + 0.77 * h },
     };
     const p = presets[activeCameraPreset] || presets.full;
-    camera.position.set(0, p.y, baseDist * p.distMul);
-    camera.lookAt(0, p.lookY, 0);
-    camera.updateProjectionMatrix();
+    camBase = { y: p.y, dist: baseDist * p.distMul, lookY: p.lookY };
+    applyViewCamera();
     renderFrame();
   }
 
@@ -2191,6 +2228,10 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     setPlaying,
     setSpeed,
     setOrbitYaw,
+    setOrbitPitch,
+    setViewZoom,
+    resetView,
+    getViewState,
     setTransform,
     setOutlineWidth,
     setManualFace,

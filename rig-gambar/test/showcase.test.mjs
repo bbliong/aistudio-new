@@ -479,3 +479,24 @@ test("Meshy feet face forward without changing calf height or crossing the midli
   }
   assert.ok(newWidth < oldWidth);
 });
+
+test("showcase stage supports mouse/touch spin, wheel/pinch zoom and reset view", () => {
+  const html = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  const stage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/engine/three_2d_stage.js"), "utf8");
+  // Stage API: pitch terbatas, zoom terbatas, reset.
+  assert.match(stage, /function setOrbitPitch/);
+  assert.match(stage, /clampView\(Number\(deg\) \|\| 0, -25, 35\)/);
+  assert.match(stage, /function setViewZoom/);
+  assert.match(stage, /clampView\(Number\(z\) \|\| 1\.0, 0\.55, 3\.0\)/);
+  assert.match(stage, /function resetView/);
+  // UI: drag pointer, pinch dua jari, roda mouse, tombol zoom/reset, petunjuk.
+  assert.match(html, /canvas\.addEventListener\("pointerdown"/);
+  assert.match(html, /canvas\.addEventListener\("pointermove"/);
+  assert.match(html, /activePointers\.size === 2/);
+  assert.match(html, /canvas\.addEventListener\("wheel"/);
+  assert.match(html, /id="btnZoomIn"/);
+  assert.match(html, /id="btnZoomOut"/);
+  assert.match(html, /id="btnResetView"/);
+  assert.match(html, /Seret untuk memutar/);
+  assert.match(html, /touch-action: none/);
+});
