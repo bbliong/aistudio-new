@@ -423,6 +423,12 @@ def apply_pose(arm, pose, char):
         rot(f"Tail.0{i}", (0,0,v))
     # wajah
     head = arm.pose.bones.get("Head")
+    if head and "Mulut Manual" in head.keys():
+        head["Mulut Manual"] = 1.0
+        for k in ("Smile","Grin","Laugh","Frown","Quiver","Snarl","Smirk.L","Smirk.R",
+                  "Mouth A","Mouth I","Mouth U","Mouth E","Mouth O","Mouth MBP",
+                  "Mouth FV","Mouth SZ","Mouth L","Mouth TD"):
+            if k in head.keys(): head[k] = pose["face"].get(k, 0.0)
     if head:
         for k, v in pose["eyes"].items():
             if k in head.keys(): head[k] = v
@@ -546,6 +552,34 @@ def build_action(arm, char, cat, item, prop_idx):
     bpy.context.scene.frame_set(1)
     return name
 
+def ensure_face_drivers(arm):
+    """Properti wajah di Head -> driver morph mulut, agar Action ekspresi
+    cukup dipasang di armature. Default 0, Action lama tidak terpengaruh."""
+    head = arm.pose.bones.get("Head")
+    mouth = bpy.data.objects.get("SM_Rongga mulut")
+    if not head or not mouth or not mouth.data.shape_keys: return
+    names = ("Smile","Grin","Laugh","Frown","Quiver","Snarl","Smirk.L","Smirk.R",
+             "Mouth A","Mouth I","Mouth U","Mouth E","Mouth O","Mouth MBP",
+             "Mouth FV","Mouth SZ","Mouth L","Mouth TD")
+    for n in names:
+        if n not in head.keys():
+            head[n] = 0.0
+            head.id_properties_ui(n).update(min=0.0, max=1.0, description=f"Katalog200 morph {n}")
+    sk = mouth.data.shape_keys
+    if not sk.animation_data: sk.animation_data_create()
+    for n in names:
+        kb = sk.key_blocks.get(n)
+        if not kb: continue
+        for fc in list(sk.animation_data.drivers):
+            if fc.data_path == f'key_blocks["{n}"].value':
+                sk.animation_data.drivers.remove(fc)
+        fc = sk.animation_data.drivers.new(f'key_blocks["{n}"].value')
+        fc.driver.type = 'SCRIPTED'; fc.driver.expression = "v*m"
+        for var_name, prop in (("v", n), ("m", "Mulut Manual")):
+            var = fc.driver.variables.new(); var.name = var_name; var.type = 'SINGLE_PROP'
+            var.targets[0].id = arm
+            var.targets[0].data_path = f'pose.bones["Head"]["{prop}"]'
+
 def run_stage(stage):
     cats = parse_catalog()
     jobs = []
@@ -556,6 +590,7 @@ def run_stage(stage):
     for char, path, armname, catlist in jobs:
         bpy.ops.wm.open_mainfile(filepath=str(path))
         arm = bpy.data.objects[armname]
+        if char == "popo": ensure_face_drivers(arm)
         before = sorted(a.name for a in bpy.data.actions if not a.name.startswith("K200_"))
         made = []
         for cat in catlist:
