@@ -1,16 +1,36 @@
-"""Proof rig jari per-jari untuk telapak Halo (TRIAL saja, tidak menyentuh master/live).
+"""Proof tangan chubby megar + rig jari per-jari Popo (TRIAL saja).
 
-Menambah 4 jari x 2 ruas tulang per tangan (ibu jari + telunjuk + tengah +
-kelingking) sebagai child `Hand.L/R`, lalu skinning ulang vertex telapak:
-bobot jari diambil proporsional dari bobot `Hand.L/R` saja (Forearm/Tinta
-utuh, total bobot deformasi per vertex tidak berubah). Shape key lama
-(Santai/Kepal/Buka/Tunjuk/Genggam) dan driver-nya dipertahankan apa adanya.
+Bentuk ulang telapak+jari mengikuti gambar ekspektasi user
+(`.agent-handoff/target-tangan-kucing.webp`): tangan chubby 4 jari total
+termasuk ibu jari, jari pendek gemuk membulat seperti lobus paw, pose
+terbuka megar menghadap kamera dengan 4 lobus terpisah jelas, outline
+cokelat lembut tingkat sedang, garis lekukan telapak kecil melengkung.
 
-Wilayah jari memakai mask yang sama dengan morph pose lama di
-`upgrade_halo_paw.py` / `rig-gambar/engine/halo_paw.js`, dalam koordinat
-paw lokal `shared/characters/halo-paw.json`: x lateral (negatif = sisi ibu
-jari), d jarak dari pergelangan (0..0.25), z kedalaman (positif = depan
-telapak). Pemetaan paw -> ruang armature sama persis dengan upgrade paw:
+Kenapa mesh baru, bukan deformasi blob lama: telapak master adalah blob
+profil menyamping satu lobus (ibu jari di belakang bidang telapak, takik
+antar-jari hanya ~0,02) — deformasi siluet di koordinat paw terbukti
+tertutup subsurf+outline dan lipatan permukaan. Jadi di file trial ini:
+
+- Vertex telapak lama di `SM_Lengan.L/R` dikempiskan ke pergelangan di
+  SEMUA shape key (Santai/Kepal/Buka/Tunjuk/Genggam + 4 driver tetap ada
+  dan utuh, tapi morph lama tidak lagi membentuk tangan).
+- Tangan baru `SM_TanganTrial.L/R`: kapsul telapak bulat + 3 lobus jari +
+  lobus ibu jari diagonal + pergelangan, material bulu/kontur yang sama,
+  outline inverted-hull `SM_TanganTrialKontur.L/R`, garis lekukan telapak
+  `SM_GarisTelapakTrial.L/R`.
+- Rig tulang per jari 4 jari x 2 ruas x 2 tangan (child `Hand.L/R`),
+  skinning analitik di koordinat paw: bobot jari mengambil dari bobot
+  Hand, pergelangan berbagi dengan Forearm.
+
+Master/live/showcase/karakter lain tidak disentuh; script menolak menulis
+ke file master / path tanpa kata "trial". Klip lama tidak menganimasikan
+tulang Finger*, jadi tanpa pose jari tangan trial tampil terbuka megar —
+itu pose netral barunya; pose Kepal/Tunjuk/Genggam kini lewat tulang jari,
+bukan morph lama (kekurangan yang disadari untuk proof ini).
+
+Koordinat paw lokal: x lateral (negatif = sisi ibu jari), d jarak dari
+pergelangan (0..0,275), z kedalaman (positif = depan telapak). Pemetaan
+paw -> ruang armature sama dengan `upgrade_halo_paw.py`:
     x_b = side * (0.433 + x - 0.016*t),  t = clamp(d/0.105)
     y_b = -(0.188 + 0.014*t + z)
     z_b = 0.875 - 0.94*d
@@ -26,10 +46,10 @@ Usage (Blender 5.3), dari root repo:
       --disable-autoexec --python-exit-code 1 \
       -P blender/tools/halo_cats/finger_rig_trial.py -- \
       --cat popo --check \
-      --render-sheet /tmp/rig-jari-proof.png
+      --render-sheet /tmp/rig-jari-target-proof.png \
+      --target-image .agent-handoff/target-tangan-kucing.webp
 
 Output default: blender/characters/<cat>/trial/<Cat>_finger_rig_trial.blend
-Script menolak menulis ke file master / path tanpa kata "trial".
 """
 
 from __future__ import annotations
@@ -48,34 +68,51 @@ sys.dont_write_bytecode = True
 # Bagian murni (tanpa bpy) — diuji di blender/test/test_finger_rig_trial.py
 # ---------------------------------------------------------------------------
 
-# Nama jari -> (base, mid, tip) dalam koordinat paw (x, d, z).
-# Pusat lobus dari halo-paw.json: ibu jari x~-0.145, telunjuk -0.04,
-# tengah +0.035, kelingking +0.125 (lobus pendek gemuk, patokan referensi
-# tangan user: ibu jari di sisi dalam/atas saat lengan terentang).
+# Nama jari -> (base, mid, tip) dalam koordinat paw (x, d, z), mengikuti
+# lobus tangan baru: telunjuk/tengah/kelingking di x -0,085/0/+0,085,
+# ibu jari diagonal ke x -0,168. Ujung jari d 0,24..0,275 (pendek gemuk:
+# lebar lobus ~0,068, panjang tampak di atas telapak ~0,07).
 FINGERS = {
-    "Thumb": ((-0.095, 0.085, -0.020), (-0.135, 0.140, -0.025), (-0.165, 0.190, -0.020)),
-    "Index": ((-0.040, 0.120, 0.000), (-0.040, 0.185, 0.000), (-0.040, 0.250, 0.000)),
-    "Middle": ((0.035, 0.120, 0.000), (0.035, 0.190, 0.000), (0.035, 0.255, 0.000)),
-    "Pinky": ((0.125, 0.110, 0.010), (0.130, 0.165, 0.010), (0.135, 0.215, 0.010)),
+    "Thumb": ((-0.095, 0.085, 0.010), (-0.135, 0.135, 0.014), (-0.168, 0.178, 0.014)),
+    "Index": ((-0.085, 0.150, 0.004), (-0.085, 0.210, 0.004), (-0.085, 0.262, 0.004)),
+    "Middle": ((0.000, 0.155, 0.004), (0.000, 0.218, 0.004), (0.000, 0.275, 0.004)),
+    "Pinky": ((0.085, 0.145, 0.004), (0.085, 0.200, 0.004), (0.085, 0.250, 0.004)),
 }
 
 # Rentang falloff per jari: (along_start, along_full, distal_start, distal_full)
 # along = seberapa jauh dari pergelangan bobot jari mengambil alih dari Hand;
 # distal = transisi ruas pangkal (1) -> ruas ujung (2).
 FALLOFF = {
-    "Thumb": (0.040, 0.105, 0.105, 0.165),
-    "Index": (0.070, 0.135, 0.150, 0.210),
-    "Middle": (0.070, 0.135, 0.155, 0.215),
-    "Pinky": (0.065, 0.125, 0.130, 0.190),
+    "Thumb": (0.050, 0.110, 0.110, 0.155),
+    "Index": (0.100, 0.165, 0.185, 0.235),
+    "Middle": (0.100, 0.165, 0.190, 0.245),
+    "Pinky": (0.095, 0.155, 0.175, 0.225),
 }
 
-# Garis tengah lobus jari di koordinat paw x (ibu jari bergeser keluar
-# mengikuti diagonalnya). Mask skinning berbasis jarak ke garis tengah ini:
-# mask morph lama meninggalkan vertex tepi siluet dengan bobot jari rendah
-# (tepi tertinggal saat jari menekuk), softmax jarak membuat tepi mengikuti
-# jari terdekat secara penuh dan alur antar-jari terbagi lembut.
-FINGER_CENTER_X = {"Thumb": -0.145, "Index": -0.040, "Middle": 0.035, "Pinky": 0.130}
-MASK_SIGMA = 0.040
+# Garis tengah lobus jari di koordinat paw x. Mask skinning berbasis jarak
+# ke garis tengah ini (softmax): tepi siluet mengikuti jari terdekat secara
+# penuh, alur antar-jari terbagi lembut.
+FINGER_CENTER_X = {"Thumb": -0.140, "Index": -0.085, "Middle": 0.000, "Pinky": 0.085}
+MASK_SIGMA = 0.038
+
+# Bagian kapsul tangan baru: (pusat paw (x,d,z), jari-jari (rx,rd,rz),
+# rotasi derajat di bidang x-d; positif memiringkan ujung ke -x/ibu jari).
+HAND_PARTS = [
+    ((0.000, 0.100, 0.000), (0.118, 0.108, 0.045), 0),    # telapak bulat
+    ((0.000, 0.000, 0.000), (0.072, 0.090, 0.054), 0),    # pergelangan
+    ((-0.085, 0.205, 0.004), (0.034, 0.058, 0.030), 0),   # telunjuk
+    ((0.000, 0.215, 0.004), (0.035, 0.060, 0.031), 0),    # tengah
+    ((0.085, 0.198, 0.004), (0.033, 0.053, 0.029), 0),    # kelingking
+    ((-0.122, 0.125, 0.014), (0.037, 0.060, 0.032), 38),  # ibu jari
+]
+
+# Garis lekukan telapak (busur kecil di depan telapak, koordinat paw).
+CREASE_POINTS = [
+    (-0.036, 0.098, 0.045),
+    (-0.014, 0.084, 0.048),
+    (0.014, 0.083, 0.048),
+    (0.036, 0.094, 0.044),
+]
 
 
 def clamp01(v: float) -> float:
@@ -88,16 +125,10 @@ def smoothstep(edge0: float, edge1: float, val: float) -> float:
 
 
 def finger_masks(x: float, d: float) -> dict:
-    """Mask wilayah jari: softmax jarak ke garis tengah lobus (jumlah = 1).
-
-    Pusat lobus sama dengan wilayah morph lama (upgrade_halo_paw.py:
-    ibu jari x<-0.065, telunjuk ~-0.04, tengah ~+0.035, kelingking >0.105),
-    tetapi bentuk softmax memastikan vertex tepi siluet tetap mengikuti
-    jarinya saat menekuk, bukan tertinggal di telapak.
-    """
+    """Mask wilayah jari: softmax jarak ke garis tengah lobus (jumlah = 1)."""
     centers = dict(FINGER_CENTER_X)
-    # Ibu jari diagonal: pangkal x~-0.10, ujung x~-0.16.
-    centers["Thumb"] = max(-0.16, -0.10 - 0.35 * max(0.0, d - 0.085))
+    # Ibu jari diagonal: pangkal x~-0,10, ujung x~-0,165.
+    centers["Thumb"] = max(-0.165, -0.10 - 0.45 * max(0.0, d - 0.08))
     raw = {}
     for name, cx in centers.items():
         w = math.exp(-(((x - cx) / MASK_SIGMA) ** 2))
@@ -205,58 +236,219 @@ def add_finger_bones(arm, side_str: str) -> list:
     return created
 
 
-def skin_fingers(arm, obj, side_str: str) -> dict:
-    """Alihkan sebagian bobot Hand ke tulang jari pada mesh lengan satu sisi."""
+def collapse_old_hand(arm, obj, side_str: str) -> int:
+    """Kempiskan vertex telapak lama ke pergelangan di semua shape key.
+
+    Shape key + driver dipertahankan (nama & jalur sama), tetapi blob lama
+    tidak lagi membentuk tangan; Tinta di wilayah itu dinolkan supaya shell
+    outline lama tidak menggores tangan baru.
+    """
+    from mathutils import Vector
+
     side = 1.0 if side_str == ".L" else -1.0
-    hand_vg_name = f"Hand{side_str}"
-    # Vertex group jari (buat baru / pakai yang ada, lalu kosongkan isinya).
-    groups = {}
-    for finger in FINGERS:
-        for seg in (1, 2):
-            name = bone_name(finger, seg, side_str)
-            vg = obj.vertex_groups.get(name) or obj.vertex_groups.new(name=name)
-            groups[name] = vg
-    hand_vg = obj.vertex_groups[hand_vg_name]
-    vg_index = {g.name: g.index for g in obj.vertex_groups}
-    finger_idx = {vg_index[n] for n in groups}
-
-    me = obj.data
-    basis = me.shape_keys.key_blocks[0] if me.shape_keys else None
     m = arm.matrix_world.inverted() @ obj.matrix_world
+    minv = m.inverted()
+    basis = obj.data.shape_keys.key_blocks[0]
+    paw = [armature_to_paw(side, *(m @ basis.data[i].co))
+           for i in range(len(obj.data.vertices))]
+    collapsed = []
+    for i, (x, d, z) in enumerate(paw):
+        if d > 0.01:
+            f = 0.10
+            collapsed.append((i, Vector(paw_to_armature(
+                side, x * f, 0.005 + (d - 0.01) * f, z * f))))
+    for key in obj.data.shape_keys.key_blocks:
+        for i, co_arm in collapsed:
+            key.data[i].co = minv @ co_arm
+    tinta = obj.vertex_groups.get("Tinta")
+    if tinta:
+        for i, _ in collapsed:
+            tinta.add([i], 0.0, "REPLACE")
+    return len(collapsed)
 
-    stats = {"verts_touched": 0, "max_total_before": 0.0, "max_delta_total": 0.0,
-             "tip_distal_min": 1.0}
-    for v in me.vertices:
-        weights = {obj.vertex_groups[g.group].name: g.weight for g in v.groups}
-        hand_w = weights.get(hand_vg_name, 0.0)
-        # Total bobot deformasi lama, tanpa bobot jari lama (rerun) & Tinta.
-        deform_before = sum(
-            w for n, w in weights.items()
-            if n != "Tinta" and vg_index[n] not in finger_idx
-        )
-        co = basis.data[v.index].co if basis else v.co
-        aco = m @ co
-        x, d, _z = armature_to_paw(side, aco.x, aco.y, aco.z)
-        fracs = finger_weights(x, d) if (-0.02 < d < 0.30 and -0.24 < x < 0.22) else {}
+
+def _skin_hand_object(arm, hand, side_str: str) -> dict:
+    """Bobot analitik tangan kapsul: Forearm di pergelangan, Hand di telapak,
+    ruas jari di lobus (finger_weights). Total bobot deformasi = 1."""
+    side = 1.0 if side_str == ".L" else -1.0
+    groups = {}
+    for name in [f"Hand{side_str}", f"Forearm{side_str}", "Tinta"] + [
+            bone_name(f, s, side_str) for f in FINGERS for s in (1, 2)]:
+        groups[name] = hand.vertex_groups.get(name) or hand.vertex_groups.new(name=name)
+    stats = {"verts": len(hand.data.vertices), "tip_distal_min": 1.0}
+    for v in hand.data.vertices:
+        x, d, _z = armature_to_paw(side, v.co.x, v.co.y, v.co.z)
+        fore_w = 0.85 * (1.0 - smoothstep(-0.06, 0.04, d))
+        rest = 1.0 - fore_w
+        fracs = finger_weights(x, d)
         total_frac = sum(w1 + w2 for w1, w2 in fracs.values())
-        if hand_w <= 0.001 or total_frac <= 0.0005:
-            # Bersihkan sisa bobot jari lama di vertex ini (rerun), Hand utuh.
-            for vg in groups.values():
-                vg.remove([v.index])
-            continue
-        stats["verts_touched"] += 1
-        hand_vg.add([v.index], hand_w * (1.0 - total_frac), "REPLACE")
+        groups[f"Forearm{side_str}"].add([v.index], fore_w, "REPLACE")
+        groups[f"Hand{side_str}"].add([v.index], rest * (1.0 - total_frac), "REPLACE")
         for finger, (w1, w2) in fracs.items():
-            groups[bone_name(finger, 1, side_str)].add([v.index], hand_w * w1, "REPLACE")
-            groups[bone_name(finger, 2, side_str)].add([v.index], hand_w * w2, "REPLACE")
-        deform_after = deform_before - hand_w + hand_w  # fraksi hanya berpindah
-        stats["max_delta_total"] = max(stats["max_delta_total"],
-                                       abs(deform_after - deform_before))
-        stats["max_total_before"] = max(stats["max_total_before"], deform_before)
-        if d > 0.21 and hand_w > 0.9:  # ujung jari: ruas ujung harus dominan
+            groups[bone_name(finger, 1, side_str)].add([v.index], rest * w1, "REPLACE")
+            groups[bone_name(finger, 2, side_str)].add([v.index], rest * w2, "REPLACE")
+        groups["Tinta"].add([v.index], 0.9, "REPLACE")
+        if d > 0.23:  # ujung jari: ruas ujung harus dominan
             distal = sum(w2 for _w1, w2 in fracs.values())
             stats["tip_distal_min"] = min(stats["tip_distal_min"], distal)
     return stats
+
+
+def _crease_material(bpy):
+    mat = bpy.data.materials.get("Garis telapak • trial")
+    if mat is None:
+        mat = bpy.data.materials.new("Garis telapak • trial")
+        mat.use_nodes = True
+        nodes = mat.node_tree.nodes
+        nodes.clear()
+        out = nodes.new("ShaderNodeOutputMaterial")
+        emit = nodes.new("ShaderNodeEmission")
+        emit.inputs["Color"].default_value = (0.42, 0.27, 0.17, 1.0)
+        emit.inputs["Strength"].default_value = 1.0
+        mat.node_tree.links.new(emit.outputs["Emission"], out.inputs["Surface"])
+    return mat
+
+
+def build_hand(arm, side_str: str) -> dict:
+    """Bangun tangan kapsul chubby + outline inverted-hull + garis telapak."""
+    bpy = _bpy()
+    import bmesh
+    from mathutils import Vector
+
+    side = 1.0 if side_str == ".L" else -1.0
+    # Idempoten: buang objek trial lama sisi ini.
+    for name in (f"SM_TanganTrial{side_str}", f"SM_TanganTrialKontur{side_str}",
+                 f"SM_GarisTelapakTrial{side_str}"):
+        old = bpy.data.objects.get(name)
+        if old:
+            bpy.data.objects.remove(old, do_unlink=True)
+
+    parts = []
+    for (cx, cd, cz), (rx, rd, rz), rot in HAND_PARTS:
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, location=(0, 0, 0))
+        ob = bpy.context.active_object
+        a = math.radians(rot)
+        for v in ob.data.vertices:
+            px, py, pz = v.co.x * rx, v.co.y * rd, v.co.z * rz
+            qx = px * math.cos(a) - py * math.sin(a)
+            qd = px * math.sin(a) + py * math.cos(a)
+            v.co = Vector(paw_to_armature(side, cx + qx, cd + qd, cz + pz))
+        ob.matrix_world = arm.matrix_world.copy()
+        parts.append(ob)
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in parts:
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = parts[0]
+    bpy.ops.object.join()
+    hand = bpy.context.active_object
+    hand.name = f"SM_TanganTrial{side_str}"
+    hand.data.name = hand.name
+    # Tekstur bulu/kontur datar (krem/cokelat), UV konstan di wilayah krem.
+    uv = hand.data.uv_layers.active or hand.data.uv_layers.new(name="UVMap")
+    for loop in uv.data:
+        loop.uv = (0.585, 0.85)
+    hand.data.materials.append(bpy.data.materials["01 • Bulu | UV"])
+    for poly in hand.data.polygons:
+        poly.use_smooth = True
+    stats = _skin_hand_object(arm, hand, side_str)
+    mod = hand.modifiers.new("Popo • deformasi", "ARMATURE")
+    mod.object = arm
+    sub = hand.modifiers.new("Permukaan • quad", "SUBSURF")
+    sub.levels = 1
+    sub.render_levels = 1
+
+    # Outline cokelat lembut sedang: inverted hull (normals dibalik,
+    # displace keluar 0,0085) dengan material kontur yang sama.
+    outline = hand.copy()
+    outline.data = hand.data.copy()
+    outline.name = f"SM_TanganTrialKontur{side_str}"
+    outline.data.name = outline.name
+    bpy.context.scene.collection.objects.link(outline)
+    bm = bmesh.new()
+    bm.from_mesh(outline.data)
+    bmesh.ops.reverse_faces(bm, faces=list(bm.faces))
+    bm.to_mesh(outline.data)
+    bm.free()
+    outline.data.materials.clear()
+    outline.data.materials.append(bpy.data.materials["02 • Kontur | UV"])
+    dsp = outline.modifiers.new("Kontur • ketebalan", "DISPLACE")
+    dsp.strength = -0.0085  # normal terbalik: negatif = mengembang keluar
+    dsp.mid_level = 0.0
+
+    # Garis lekukan telapak: tabung kecil mengikuti busur di depan telapak,
+    # bobot Hand penuh (tidak ikut menekuk bersama jari).
+    crease = _build_crease(arm, side_str)
+    return {"hand": hand.name, "outline": outline.name, "crease": crease.name, **stats}
+
+
+def _build_crease(arm, side_str: str):
+    bpy = _bpy()
+    from mathutils import Vector
+
+    side = 1.0 if side_str == ".L" else -1.0
+    pts = [Vector(p) for p in CREASE_POINTS]
+    # Catmull-Rom sampling busur.
+    samples = []
+    ext = [pts[0] * 2 - pts[1]] + pts + [pts[-1] * 2 - pts[-2]]
+    for i in range(len(ext) - 3):
+        p0, p1, p2, p3 = ext[i:i + 4]
+        for j in range(8):
+            t = j / 8.0
+            samples.append(0.5 * ((2 * p1) + (-p0 + p2) * t
+                                  + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+                                  + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t))
+    samples.append(pts[-1])
+    radius, sides = 0.0032, 8
+    verts, faces = [], []
+    for i, p in enumerate(samples):
+        tangent = (samples[min(i + 1, len(samples) - 1)]
+                   - samples[max(i - 1, 0)]).normalized()
+        normal = Vector((0, 0, 1))  # keluar telapak (paw z)
+        binormal = tangent.cross(normal).normalized()
+        normal = binormal.cross(tangent).normalized()
+        for s in range(sides):
+            a = 2 * math.pi * s / sides
+            off = normal * (math.cos(a) * radius) + binormal * (math.sin(a) * radius)
+            q = p + off
+            verts.append(paw_to_armature(side, q.x, q.y, q.z))
+        if i:
+            base = (i - 1) * sides
+            for s in range(sides):
+                faces.append((base + s, base + (s + 1) % sides,
+                              base + sides + (s + 1) % sides, base + sides + s))
+    me = bpy.data.meshes.new(f"SM_GarisTelapakTrial{side_str}")
+    me.from_pydata(verts, [], faces)
+    me.update()
+    crease = bpy.data.objects.new(me.name, me)
+    bpy.context.scene.collection.objects.link(crease)
+    crease.matrix_world = arm.matrix_world.copy()
+    me.materials.append(_crease_material(bpy))
+    for poly in me.polygons:
+        poly.use_smooth = True
+    vg = crease.vertex_groups.new(name=f"Hand{side_str}")
+    vg.add(list(range(len(me.vertices))), 1.0, "REPLACE")
+    mod = crease.modifiers.new("Popo • deformasi", "ARMATURE")
+    mod.object = arm
+    return crease
+
+
+def _action_finger_paths(bpy) -> list:
+    """Path fcurve yang menyentuh tulang Finger* di semua Action (harus kosong:
+    klip lama tidak boleh menganimasikan tulang jari baru)."""
+    hits = []
+    for act in bpy.data.actions:
+        fcurves = []
+        if hasattr(act, "fcurves"):
+            fcurves = list(act.fcurves)
+        else:
+            for layer in act.layers:
+                for strip in layer.strips:
+                    for bag in getattr(strip, "channelbags", []):
+                        fcurves.extend(bag.fcurves)
+        for fc in fcurves:
+            if "Finger" in fc.data_path:
+                hits.append(f"{act.name}:{fc.data_path}")
+    return hits
 
 
 def build_trial(cat: str, out_path: Path) -> dict:
@@ -265,6 +457,7 @@ def build_trial(cat: str, out_path: Path) -> dict:
     if arm is None:  # fallback: armature pertama yang punya Hand.L
         arm = next(o for o in bpy.data.objects
                    if o.type == "ARMATURE" and "Hand.L" in o.data.bones)
+    actions_before = sorted(a.name for a in bpy.data.actions)
     report = {"cat": cat, "armature": arm.name, "sides": {}}
     for side_str in (".L", ".R"):
         obj = bpy.data.objects[f"SM_Lengan{side_str}"]
@@ -274,7 +467,8 @@ def build_trial(cat: str, out_path: Path) -> dict:
             drivers_before = [fc.data_path for fc in
                               obj.data.shape_keys.animation_data.drivers]
         bones = add_finger_bones(arm, side_str)
-        stats = skin_fingers(arm, obj, side_str)
+        collapsed = collapse_old_hand(arm, obj, side_str)
+        hand_stats = build_hand(arm, side_str)
         sk_after = [k.name for k in obj.data.shape_keys.key_blocks]
         drivers_after = []
         if obj.data.shape_keys.animation_data:
@@ -284,8 +478,24 @@ def build_trial(cat: str, out_path: Path) -> dict:
         assert drivers_before == drivers_after, f"{obj.name}: driver berubah"
         report["sides"][side_str] = {
             "bones": bones, "shape_keys": sk_after, "drivers": drivers_after,
-            **stats,
+            "collapsed_old_hand_verts": collapsed, **hand_stats,
         }
+    # Verifikasi struktur: 16 tulang jari, parent ruas1=Hand, ruas2=ruas1,
+    # Action lama utuh dan tidak ada yang menganimasikan tulang jari.
+    finger_bones = [b for b in arm.data.bones if b.name.startswith("Finger")]
+    assert len(finger_bones) == 16, [b.name for b in finger_bones]
+    for b in finger_bones:
+        side_str = ".L" if b.name.endswith(".L") else ".R"
+        expected_parent = (f"Hand{side_str}" if b.name[-3] == "1"
+                           else b.name[:-3] + "1" + side_str)
+        assert b.parent and b.parent.name == expected_parent, (b.name, expected_parent)
+        assert b.use_deform, b.name
+    actions_after = sorted(a.name for a in bpy.data.actions)
+    assert actions_before == actions_after, "daftar Action berubah"
+    finger_paths = _action_finger_paths(bpy)
+    assert not finger_paths, f"klip lama menyentuh tulang jari: {finger_paths}"
+    report["actions"] = len(actions_after)
+    report["finger_bones"] = sorted(b.name for b in finger_bones)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out_path), compress=True)
     report["out"] = str(out_path)
@@ -293,7 +503,7 @@ def build_trial(cat: str, out_path: Path) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Render contact sheet proof
+# Pose proof 6 panel target + render contact sheet target vs Blender
 # ---------------------------------------------------------------------------
 
 def _reset_pose(arm):
@@ -309,162 +519,232 @@ def _reset_pose(arm):
                 pb[k] = 0.0
 
 
-def _curl(arm, finger, side_str, deg1=60.0, deg2=52.0):
+def _curl(arm, finger, side_str, deg1=62.0, deg2=54.0):
     arm.pose.bones[bone_name(finger, 1, side_str)].rotation_euler.x = -math.radians(deg1)
     arm.pose.bones[bone_name(finger, 2, side_str)].rotation_euler.x = -math.radians(deg2)
 
 
-def _raise_arm(arm, side_str):
-    """Rentangkan lengan ke samping seperti referensi: telapak ke kamera,
-    jari ke luar, ibu jari di atas."""
+def _spread(arm, side_str, amounts):
+    """Sebar jari (abduksi). amounts dalam konvensi tangan kiri (ibu jari/
+    telunjuk positif = menjauhi tengah, kelingking negatif = menjauhi
+    tengah, ibu jari negatif = melipat melintasi telapak); tanda dibalik
+    otomatis untuk tangan kanan."""
     side = 1.0 if side_str == ".L" else -1.0
-    arm.pose.bones[f"UpperArm{side_str}"].rotation_euler.z = -side * math.radians(78)
-    # Supinasi 180°: tanpa ini telapak menghadap belakang dan ibu jari di
-    # bawah; dengan supinasi telapak ke kamera, ibu jari di atas (referensi).
-    arm.pose.bones[f"Forearm{side_str}"].rotation_euler = (
-        math.radians(10), math.radians(180), 0.0)
-    arm.pose.bones[f"Hand{side_str}"].rotation_euler.z = side * math.radians(6)
+    for finger, deg in amounts.items():
+        arm.pose.bones[bone_name(finger, 1, side_str)].rotation_euler.z = \
+            side * math.radians(deg)
 
 
-def render_sheet(arm, out_png: Path, tile=512):
+# Rotasi lengan hasil sweep numerik (tulang Y Hand -> atas dunia, tulang Z
+# Hand -> belakang dunia = telapak menghadap kamera depan). Diisi dari
+# sweep; format (UpperArm xyz, Forearm xyz, Hand xyz) derajat tangan kanan,
+# tangan kiri dicerminkan (x,z dibalik tandanya).
+ARM_UP_R = ((-2, 0, 59), (118, -136, -34), (25, 28, 12))
+ARM_HIP_R = ((2, 0, 8), (9, 113, 13), (-8, 74, 3))
+
+
+def _apply_arm(arm, side_str, pose_r):
+    mirror = 1.0 if side_str == ".R" else -1.0
+    for bone, eul in zip(("UpperArm", "Forearm", "Hand"), pose_r):
+        x, y, z = eul
+        arm.pose.bones[f"{bone}{side_str}"].rotation_euler = (
+            math.radians(mirror * x), math.radians(y), math.radians(mirror * z))
+
+
+def pose_terbuka(arm, side=".R"):
+    _apply_arm(arm, side, ARM_UP_R)
+    _spread(arm, side, {"Thumb": 14, "Index": 9, "Middle": 0, "Pinky": -11})
+
+
+def pose_melambai(arm, side=".R"):
+    _apply_arm(arm, side, ARM_UP_R)
+    # Tangan miring + jari rapat sedikit menekuk seperti melambai.
+    arm.pose.bones[f"Hand{side}"].rotation_euler.z += math.radians(18)
+    _spread(arm, side, {"Thumb": 8, "Index": 4, "Middle": 0, "Pinky": -5})
+    for finger in ("Index", "Middle", "Pinky"):
+        pb = arm.pose.bones[bone_name(finger, 1, side)]
+        pb.rotation_euler.z += math.radians(10)
+        _curl(arm, finger, side, 8, 10)
+
+
+def pose_menunjuk(arm, side=".R"):
+    _apply_arm(arm, side, ARM_UP_R)
+    for finger in ("Middle", "Pinky"):
+        _curl(arm, finger, side, 70, 60)
+    _curl(arm, "Thumb", side, 40, 34)
+    _spread(arm, side, {"Thumb": -30, "Index": 6})
+    arm.pose.bones[bone_name("Index", 1, side)].rotation_euler.x = math.radians(6)
+
+
+def pose_mengepal(arm, side=".R"):
+    _apply_arm(arm, side, ARM_UP_R)
+    for finger in ("Index", "Middle", "Pinky"):
+        _curl(arm, finger, side, 72, 62)
+    _curl(arm, "Thumb", side, 34, 28)
+    _spread(arm, side, {"Thumb": -38})
+
+
+def pose_pinggul(arm, side=".R"):
+    _apply_arm(arm, side, ARM_HIP_R)
+    _spread(arm, side, {"Thumb": 6, "Index": 3, "Pinky": -4})
+
+
+def pose_menggenggam(arm, side=".R"):
+    _apply_arm(arm, side, ARM_UP_R)
+    for finger in ("Index", "Middle", "Pinky"):
+        _curl(arm, finger, side, 52, 48)
+    _curl(arm, "Thumb", side, 30, 26)
+    _spread(arm, side, {"Thumb": -22, "Index": 5, "Pinky": -6})
+
+
+POSES = [
+    ("1 Terbuka Megar", pose_terbuka),
+    ("2 Melambai", pose_melambai),
+    ("3 Menunjuk Satu Jari", pose_menunjuk),
+    ("4 Mengepal", pose_mengepal),
+    ("5 Di Pinggul", pose_pinggul),
+    ("6 Menggenggam", pose_menggenggam),
+]
+
+# Kotak panel target (fraksi lebar/tinggi gambar ekspektasi 3x2 panel).
+TARGET_BOXES = [
+    (0.028, 0.165, 0.325, 0.495),
+    (0.352, 0.165, 0.648, 0.495),
+    (0.675, 0.165, 0.972, 0.495),
+    (0.028, 0.565, 0.325, 0.890),
+    (0.352, 0.565, 0.648, 0.890),
+    (0.675, 0.565, 0.972, 0.890),
+]
+
+
+def render_sheet(arm, out_png: Path, target_image=None, tile=520):
     bpy = _bpy()
     from mathutils import Vector
 
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
-    sc.cycles.samples = 8
+    sc.cycles.samples = 4
     sc.cycles.use_denoising = False
     sc.cycles.max_bounces = 0
     sc.render.resolution_x = tile
     sc.render.resolution_y = tile
     sc.render.resolution_percentage = 100
+    sc.render.film_transparent = False
     if sc.world and sc.world.use_nodes:
         bg = sc.world.node_tree.nodes.get("Background")
         if bg:
-            bg.inputs["Color"].default_value = (0.85, 0.91, 0.88, 1.0)
+            bg.inputs["Color"].default_value = (0.88, 0.92, 0.90, 1.0)
+            bg.inputs["Strength"].default_value = 1.0
     cam_data = bpy.data.cameras.new("FingerProofCam")
     cam_data.type = "ORTHO"
-    cam_data.ortho_scale = 0.38
     cam = bpy.data.objects.new("FingerProofCam", cam_data)
     sc.collection.objects.link(cam)
     sc.camera = cam
 
-    def pose_neutral(side=".L"):
-        _raise_arm(arm, side)
+    # Bola kecil untuk pose menggenggam (render saja, tidak disimpan).
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=0.062)
+    ball = bpy.context.active_object
+    ball.name = "BolaGenggamProof"
+    ball_mat = bpy.data.materials.new("Bola • proof")
+    ball_mat.use_nodes = True
+    nodes = ball_mat.node_tree.nodes
+    nodes.clear()
+    out_node = nodes.new("ShaderNodeOutputMaterial")
+    emit = nodes.new("ShaderNodeEmission")
+    emit.inputs["Color"].default_value = (0.85, 0.35, 0.25, 1.0)
+    ball_mat.node_tree.links.new(emit.outputs["Emission"], out_node.inputs["Surface"])
+    ball.data.materials.append(ball_mat)
+    ball.hide_render = True
 
-    def pose_one(finger):
-        def f(side=".L"):
-            _raise_arm(arm, side)
-            if finger == "Thumb":
-                _curl(arm, finger, side, 52, 44)
-                arm.pose.bones[bone_name(finger, 1, side)].rotation_euler.z = \
-                    math.radians(-38)  # ibu jari melipat melintasi telapak
-            else:
-                _curl(arm, finger, side)
-        return f
-
-    def pose_fist(side=".L"):
-        _raise_arm(arm, side)
-        for finger in ("Index", "Middle", "Pinky"):
-            _curl(arm, finger, side, 68, 58)
-        _curl(arm, "Thumb", side, 46, 40)
-        arm.pose.bones[bone_name("Thumb", 1, side)].rotation_euler.z = math.radians(-34)
-
-    def pose_point(side=".L"):
-        _raise_arm(arm, side)
-        for finger in ("Middle", "Pinky"):
-            _curl(arm, finger, side, 68, 58)
-        _curl(arm, "Thumb", side, 46, 40)
-        arm.pose.bones[bone_name("Thumb", 1, side)].rotation_euler.z = math.radians(-34)
-        # Telunjuk diekstensikan + disebar sedikit agar lobus pendeknya
-        # terpisah jelas dari jari yang terlipat.
-        idx = arm.pose.bones[bone_name("Index", 1, side)]
-        idx.rotation_euler.x = math.radians(14)
-        idx.rotation_euler.z = math.radians(10)
-
-    def pose_open(side=".L"):
-        _raise_arm(arm, side)
-        spread = {"Thumb": 26, "Index": 17, "Middle": 2, "Pinky": -20}
-        for finger, deg in spread.items():
-            pb = arm.pose.bones[bone_name(finger, 1, side)]
-            pb.rotation_euler.z = math.radians(deg)
-            pb.rotation_euler.x = math.radians(8)  # sedikit ekstensi
-
-    def pose_shapekey(key):
-        def f(side=".L"):
-            _raise_arm(arm, side)
-            arm.pose.bones[f"Hand{side}"][key] = 1.0
-        return f
-
-    def pose_fist_right(side=".R"):
-        _raise_arm(arm, side)
-        for finger in ("Index", "Middle", "Pinky"):
-            _curl(arm, finger, side, 68, 58)
-        _curl(arm, "Thumb", side, 46, 40)
-        arm.pose.bones[bone_name("Thumb", 1, side)].rotation_euler.z = math.radians(34)
-
-    tiles_spec = [
-        ("1 Netral (Santai)", pose_neutral, ".L", 0),
-        ("2 Ibu jari menekuk", pose_one("Thumb"), ".L", 0),
-        ("3 Telunjuk menekuk", pose_one("Index"), ".L", 0),
-        ("4 Tengah menekuk", pose_one("Middle"), ".L", 0),
-        ("5 Kelingking menekuk", pose_one("Pinky"), ".L", 0),
-        ("6 Kepal (tulang jari)", pose_fist, ".L", 0),
-        ("7 Tunjuk (tulang jari)", pose_point, ".L", 0),
-        ("8 Buka lebar (tulang)", pose_open, ".L", 0),
-        ("9 Kepal 3/4", pose_fist, ".L", -38),
-        ("10 Shape key Kepal lama", pose_shapekey("Kepal"), ".L", 0),
-        ("11 Shape key Tunjuk lama", pose_shapekey("Tunjuk"), ".L", 0),
-        ("12 Tangan kanan kepal", pose_fist_right, ".R", 0),
-    ]
+    # Tampilkan hanya lengan kanan + tangan trial (+ torso untuk pinggul);
+    # objek lain disembunyikan selama render proof.
+    keep = {"SM_TanganTrial.R", "SM_TanganTrialKontur.R",
+            "SM_GarisTelapakTrial.R", "SM_Torso", "BolaGenggamProof"}
+    hidden = {}
+    for ob in bpy.data.objects:
+        hidden[ob.name] = ob.hide_render
+        if ob.name not in keep:
+            ob.hide_render = True
 
     work = Path(tempfile.mkdtemp(prefix="finger_proof_"))
     tiles = []
-    for i, (label, pose_fn, side_str, yaw_deg) in enumerate(tiles_spec):
-        _reset_pose(arm)
-        pose_fn(side_str)
-        bpy.context.view_layer.update()
-        hand = arm.pose.bones[f"Hand{side_str}"]
-        head = arm.matrix_world @ hand.head
-        tail = arm.matrix_world @ hand.tail
-        side = 1.0 if side_str == ".L" else -1.0
-        target = head.lerp(tail, 1.0)
-        target.x -= side * 0.02
-        target.z += 0.03
-        yaw = math.radians(yaw_deg) * side
-        dist = 4.0
-        cam.location = target + Vector((dist * math.sin(yaw), -dist * math.cos(yaw), 0.02))
-        cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
-        png = work / f"tile_{i:02d}.png"
-        sc.render.filepath = str(png)
-        bpy.ops.render.render(write_still=True)
-        tiles.append({"src": str(png), "label": label})
-        print(f"[proof] tile {label}", flush=True)
+    try:
+        for i, (label, pose_fn) in enumerate(POSES):
+            _reset_pose(arm)
+            pose_fn(arm, ".R")
+            bpy.context.view_layer.update()
+            hand_pb = arm.pose.bones["Hand.R"]
+            head = arm.matrix_world @ hand_pb.head
+            tail = arm.matrix_world @ hand_pb.tail
+            finger_dir = (tail - head).normalized()
+            target = head + finger_dir * 0.13 + Vector((-0.055, 0, 0))
+            torso = bpy.data.objects.get("SM_Torso")
+            if label.startswith("5"):
+                if torso:
+                    torso.hide_render = False
+                cam_data.ortho_scale = 0.62
+                target = head + finger_dir * 0.05 + Vector((0.10, 0, 0.10))
+            else:
+                if torso:
+                    torso.hide_render = True
+                cam_data.ortho_scale = 0.40
+            if label.startswith("6"):
+                # Bola sedikit di belakang bidang jari agar lobus jari
+                # yang menekuk tetap terbaca membungkus bola.
+                palm = head + finger_dir * 0.085
+                ball.location = palm + Vector((0, 0.012, 0))
+                ball.hide_render = False
+            else:
+                ball.hide_render = True
+            cam.location = target + Vector((0, -4, 0))
+            cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
+            png = work / f"tile_{i:02d}.png"
+            sc.render.filepath = str(png)
+            bpy.ops.render.render(write_still=True)
+            tiles.append({"src": str(png), "label": label})
+            print(f"[proof] tile {label}", flush=True)
+    finally:
+        for ob in bpy.data.objects:
+            if ob.name in hidden:
+                ob.hide_render = hidden[ob.name]
+        bpy.data.objects.remove(ball, do_unlink=True)
 
     manifest = work / "sheet.json"
     manifest.write_text(json.dumps(
         {"out": str(out_png), "tiles": tiles, "tile": tile,
-         "title": "Proof rig jari Popo (trial) — 4 jari x 2 ruas, tulang vs shape key lama"},
+         "target": str(target_image) if target_image else None,
+         "boxes": TARGET_BOXES,
+         "title": "Proof tangan Popo megar — target (kiri) vs Blender trial (kanan)"},
         ensure_ascii=False), encoding="utf-8")
     compose = r"""
 import json, sys
 from PIL import Image, ImageDraw, ImageFont
 d = json.load(open(sys.argv[1]))
-cols, tw, pad, hdr, cap = 4, d["tile"], 8, 44, 30
-rows = (len(d["tiles"]) + cols - 1) // cols
-W = cols * tw + (cols + 1) * pad
-H = hdr + rows * (tw + cap + pad) + pad
+tile, pad, hdr, cap = d["tile"], 10, 52, 36
+cols = 2 if d["target"] else 1
+rows = len(d["tiles"])
+W = cols * tile + (cols + 1) * pad
+H = hdr + rows * (tile + cap + pad) + pad
 sheet = Image.new("RGB", (W, H), (32, 28, 26))
 dr = ImageDraw.Draw(sheet)
-def font(size, bold=True):
-    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
-    return ImageFont.truetype(f"/usr/share/fonts/truetype/dejavu/{name}", size)
-dr.text((pad + 2, 10), d["title"], font=font(24), fill=(255, 255, 255))
+def font(size):
+    return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
+dr.text((pad + 2, 12), d["title"], font=font(26), fill=(255, 255, 255))
+target = Image.open(d["target"]).convert("RGB") if d["target"] else None
 for i, t in enumerate(d["tiles"]):
-    r, c = divmod(i, cols)
-    x, y = pad + c * (tw + pad), hdr + r * (tw + cap + pad)
-    sheet.paste(Image.open(t["src"]).convert("RGB"), (x, y))
-    dr.text((x + 4, y + tw + 5), t["label"], font=font(19), fill=(255, 255, 255))
+    y = hdr + i * (tile + cap + pad)
+    if target:
+        tw, th = target.size
+        x0, y0, x1, y1 = d["boxes"][i]
+        crop = target.crop((int(x0 * tw), int(y0 * th), int(x1 * tw), int(y1 * th)))
+        crop.thumbnail((tile, tile))
+        bg = Image.new("RGB", (tile, tile), (245, 245, 240))
+        bg.paste(crop, ((tile - crop.width) // 2, (tile - crop.height) // 2))
+        sheet.paste(bg, (pad, y))
+        dr.text((pad + 4, y + tile + 6), t["label"] + " — target", font=font(20), fill=(255, 255, 255))
+    x = pad + (tile + pad if target else 0)
+    sheet.paste(Image.open(t["src"]).convert("RGB").resize((tile, tile)), (x, y))
+    dr.text((x + 4, y + tile + 6), t["label"] + " — Blender", font=font(20), fill=(255, 255, 255))
 sheet.save(d["out"])
 print("[proof] sheet", d["out"], sheet.size)
 """
@@ -478,6 +758,8 @@ def main(argv=None):
     parser.add_argument("--out", default=None, help="path .blend trial keluaran")
     parser.add_argument("--check", action="store_true", help="assert verifikasi")
     parser.add_argument("--render-sheet", default=None, help="path PNG contact sheet")
+    parser.add_argument("--target-image", default=None,
+                        help="gambar ekspektasi target untuk kolom pembanding sheet")
     args = parser.parse_args(argv)
 
     bpy = _bpy()
@@ -498,14 +780,17 @@ def main(argv=None):
     if args.check:
         for side_str, info in report["sides"].items():
             assert len(info["bones"]) == 8, info
-            assert info["verts_touched"] > 150, info
+            assert info["verts"] > 1000, info
             assert info["tip_distal_min"] > 0.55, info
             assert set(info["shape_keys"]) == {"Santai", "Kepal", "Buka", "Tunjuk", "Genggam"}
             assert len(info["drivers"]) == 4, info
         print("[proof] check OK")
     if args.render_sheet:
         arm = bpy.data.objects[report["armature"]]
-        render_sheet(arm, Path(args.render_sheet))
+        target = Path(args.target_image) if args.target_image else None
+        if target and not target.is_absolute():
+            target = repo / target
+        render_sheet(arm, Path(args.render_sheet), target_image=target)
     return report
 
 

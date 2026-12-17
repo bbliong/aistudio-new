@@ -10,7 +10,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "halo_cats"))
 from finger_rig_trial import (  # noqa: E402
+    CREASE_POINTS,
     FINGERS,
+    HAND_PARTS,
     armature_to_paw,
     finger_weights,
     paw_to_armature,
@@ -34,11 +36,11 @@ class FingerWeights(unittest.TestCase):
     def test_telapak_dan_pergelangan_tetap_hand(self):
         # Dekat pergelangan / tengah telapak: bobot jari ~0, Hand utuh.
         self.assertLess(total(finger_weights(0.0, 0.02)), 0.01)
-        self.assertLess(total(finger_weights(-0.04, 0.05)), 0.05)
+        self.assertLess(total(finger_weights(-0.085, 0.05)), 0.05)
 
     def test_ujung_jari_didominasi_ruas_ujung_jari_yang_benar(self):
-        cases = {"Thumb": (-0.15, 0.185), "Index": (-0.04, 0.24),
-                 "Middle": (0.035, 0.245), "Pinky": (0.13, 0.21)}
+        cases = {"Thumb": (-0.16, 0.17), "Index": (-0.085, 0.255),
+                 "Middle": (0.0, 0.265), "Pinky": (0.085, 0.24)}
         for finger, (x, d) in cases.items():
             fracs = finger_weights(x, d)
             self.assertGreater(fracs[finger][1], 0.6, (finger, fracs))
@@ -47,7 +49,7 @@ class FingerWeights(unittest.TestCase):
                     self.assertLess(w1 + w2, 0.25, (finger, other, fracs))
 
     def test_pangkal_jari_didominasi_ruas_pangkal(self):
-        fracs = finger_weights(-0.04, 0.135)
+        fracs = finger_weights(-0.085, 0.17)
         self.assertGreater(fracs["Index"][0], fracs["Index"][1])
 
     def test_pemetaan_paw_armature_bolak_balik(self):
@@ -59,6 +61,24 @@ class FingerWeights(unittest.TestCase):
                     self.assertAlmostEqual(x, x2, places=6, msg=finger)
                     self.assertAlmostEqual(d, d2, places=6, msg=finger)
                     self.assertAlmostEqual(z, z2, places=6, msg=finger)
+
+
+class HandGeometry(unittest.TestCase):
+    def test_lobus_megar_terpisah(self):
+        # Pusat lobus telunjuk/tengah/kelingking berjarak >= 0,08 dengan
+        # lebar lobus <= 0,07: ada celah antar-lobus (megar, bukan blob).
+        centers = [HAND_PARTS[i][0][0] for i in (2, 3, 4)]
+        widths = [2 * HAND_PARTS[i][1][0] for i in (2, 3, 4)]
+        for a, b in zip(centers, centers[1:]):
+            self.assertGreaterEqual(b - a, 0.08)
+        for w in widths:
+            self.assertLessEqual(w, 0.07)
+        # Ibu jari diagonal di sisi negatif, ujungnya di luar telapak.
+        thumb = HAND_PARTS[5][0]
+        self.assertLess(thumb[0], -0.10)
+        # Garis lekukan telapak di depan permukaan telapak (z > 0,04).
+        for _x, _d, z in CREASE_POINTS:
+            self.assertGreater(z, 0.04)
 
 
 if __name__ == "__main__":
