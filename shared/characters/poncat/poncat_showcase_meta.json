@@ -1,7 +1,7 @@
 {
   "id": "poncat_showcase",
   "characterId": "poncat",
-  "title": "Poncat · Full Showcase (71 Aksi + Rig Jari + 21 Viseme + Ekspresi Ekstrem)",
+  "title": "Poncat · Full Showcase (71 Aksi + 21 Viseme + Ekspresi Ekstrem)",
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "halo_expressive",

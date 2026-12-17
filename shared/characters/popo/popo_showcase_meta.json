@@ -1,7 +1,7 @@
 {
   "id": "popo_showcase",
   "characterId": "popo",
-  "title": "Popo · Full Showcase (71 Aksi + Rig Jari + 21 Viseme + Ekspresi Ekstrem)",
+  "title": "Popo · Full Showcase (71 Aksi + 21 Viseme + Ekspresi Ekstrem)",
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "popo_expressive",

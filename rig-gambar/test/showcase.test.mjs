@@ -252,7 +252,7 @@ test("Naoki R10 pupil keeps jaw and oval eye corrections active and is live in t
   const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
   const { gltf } = readGltfRaw(meta.glb);
   for (const name of ["Naoki • kepala dan telinga", "Mata.L", "Mata.R", "Kelopak.L", "Kelopak.R"]) {
-    const mesh = gltf.meshes.find((m) => m.name === name);
+    const mesh = gltf.meshes.find((m) => m.name === name || m.name.startsWith(name + "_"));
     assert.equal(mesh.extras.targetNames.at(-1), name.startsWith("Naoki") ? "Dagu bulat" : "Mata oval naik");
     assert.equal(mesh.weights.at(-1), 1);
     for (const prim of mesh.primitives) {
@@ -918,4 +918,33 @@ test("rig jari v2: preset megar, menunjuk, mengepal, dan morph lama terpetakan",
   assert.deepEqual(fingerCurlDegrees("Index", 1), [72, 62]);
   assert.deepEqual(fingerCurlDegrees("Thumb", 1), [62, 54]);
   assert.equal(resolveFingerState(null), null);
+});
+
+test("tangan rig jari menempel pergelangan: bbox GLB tumpang tindih lengan (regresi tangan copot)", () => {
+  // Akar bug 17 Des: objek SM_Tangan tanpa parent mempertahankan skala root
+  // 0,7 saat ekspor menormalkan root ke 1, jadi posisi tangan di GLB
+  // terkalikan 0,7 dan tangan melayang copot dari pergelangan. Di ruang
+  // armature yang benar tangan membentang y 0,578..0,96 dan titik
+  // pergelangan (kepala tulang Hand, y 0,885) berada di dalam bbox-nya,
+  // tumpang tindih dengan ujung bawah mesh lengan (y min 0,848).
+  for (const c of SHOWCASE_CHARACTERS) {
+    if (c.id === "naoki") continue; // donor morph, bukan SM_Tangan
+    const meta = JSON.parse(fs.readFileSync(resolveMount(c.metaUrl), "utf8"));
+    const buf = fs.readFileSync(resolveMount(meta.glb));
+    const jsonLen = buf.readUInt32LE(12);
+    const gltf = JSON.parse(buf.subarray(20, 20 + jsonLen).toString("utf8"));
+    const bboxY = (name) => {
+      const mesh = gltf.meshes.find((m) => m.name === name || m.name.startsWith(name + "_"));
+      assert.ok(mesh, `${c.id} mesh ${name} hilang`);
+      const acc = gltf.accessors[mesh.primitives[0].attributes.POSITION];
+      return [acc.min[1], acc.max[1]];
+    };
+    for (const side of [".L", ".R"]) {
+      const [handMin, handMax] = bboxY(`SM_Tangan${side}`);
+      const [armMin] = bboxY(`Lengan${side}`);
+      assert.ok(handMax > 0.9, `${c.id} SM_Tangan${side} maxY ${handMax} — skala root terbake?`);
+      assert.ok(handMin < 0.65, `${c.id} SM_Tangan${side} minY ${handMin} — ujung jari tidak di tempatnya`);
+      assert.ok(handMax > armMin, `${c.id} SM_Tangan${side} tidak tumpang tindih lengan (${handMax} <= ${armMin})`);
+    }
+  }
 });

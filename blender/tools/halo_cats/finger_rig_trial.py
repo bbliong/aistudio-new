@@ -313,6 +313,25 @@ def _crease_material(bpy, rollout=False):
     return mat
 
 
+
+def parent_keep_world(obj, parent) -> None:
+    """Parent-kan objek tangan ke hierarki lengan, transform dunia tetap.
+
+    WAJIB: ekspor showcase menormalkan skala root (0,7 -> 1). Objek tangan
+    tanpa parent mempertahankan skala 0,7-nya sendiri, sehingga posisi mesh
+    di GLB terkalikan 0,7 sedangkan tulang/mesh lengan di ruang armature
+    penuh -> tangan tampil kecil, melayang, dan copot dari pergelangan.
+    """
+    bpy = _bpy()
+    if parent is None or obj.parent is parent:
+        return
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    parent.select_set(True)
+    bpy.context.view_layer.objects.active = parent
+    bpy.ops.object.parent_set(type="OBJECT", keep_transform=True)
+
+
 def build_hand(arm, side_str: str, rollout: bool = False) -> dict:
     """Bangun tangan kapsul chubby + outline inverted-hull + garis telapak."""
     bpy = _bpy()
@@ -384,6 +403,9 @@ def build_hand(arm, side_str: str, rollout: bool = False) -> dict:
     # Garis lekukan telapak: tabung kecil mengikuti busur di depan telapak,
     # bobot Hand penuh (tidak ikut menekuk bersama jari).
     crease = _build_crease(arm, side_str, rollout)
+    arm_parent = bpy.data.objects[f"SM_Lengan{side_str}"].parent
+    for ob in (hand, outline, crease):
+        parent_keep_world(ob, arm_parent)
     return {"hand": hand.name, "outline": outline.name, "crease": crease.name, **stats}
 
 

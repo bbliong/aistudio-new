@@ -27,7 +27,7 @@ HALO_DIR = THIS_DIR.parent / "halo_cats"
 if str(HALO_DIR) not in sys.path:
     sys.path.insert(0, str(HALO_DIR))
 
-from finger_rig_trial import FINGERS, HAND_PARTS, bone_name, finger_weights, smoothstep
+from finger_rig_trial import FINGERS, HAND_PARTS, bone_name, finger_weights, parent_keep_world, smoothstep
 
 SCALE = 0.55
 
@@ -170,6 +170,10 @@ def main(argv=None):
         dsp = outline.modifiers.new("Kontur • ketebalan", "DISPLACE")
         dsp.strength = -0.0085
         dsp.mid_level = 0.0
+        # Parent ke armature seperti mesh Naoki lain: tanpa ini skala root
+        # 0,68 terbake ke posisi GLB dan tangan copot dari pergelangan.
+        parent_keep_world(hand, arm)
+        parent_keep_world(outline, arm)
 
     old_hand = bpy.data.objects.get("Naoki • tangan")
     if old_hand:
