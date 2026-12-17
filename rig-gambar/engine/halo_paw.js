@@ -1,3 +1,4 @@
+import { FINGER_INK } from "./finger_ink.js";
 // Join the shared scan to the last unposed wrist ring in both Halo exports.
 // Each cat keeps its own UV atlas, skin joint indices and animation tracks.
 export function fitHaloPaw(T, mesh, paw) {
@@ -196,7 +197,7 @@ export function markPawCreases(T, geometry, { yMax = 0.78 } = {}) {
 //    and the line wraps front and back so it reads at 3/4 too.
 export function pawCreases(material) {
   const compile=material.onBeforeCompile;
-  material.customProgramCacheKey=()=>"halo-paw-4";
+  material.customProgramCacheKey=()=>"halo-paw-5";
   material.onBeforeCompile=(shader,renderer)=>{
     compile.call(material,shader,renderer);
     shader.vertexShader="attribute float pawCrease;\nvarying float vPawCrease;\nvarying vec2 vPawLocal;\n"+shader.vertexShader.replace(
@@ -210,14 +211,14 @@ export function pawCreases(material) {
       float pawD = vPawLocal.y;
       float pawFade = smoothstep(0.115, 0.150, pawD);
       float pawLine = 0.0;
-      pawLine = max(pawLine, exp(-pow((pawLat + 0.098) / 0.0055, 2.0))
+      pawLine = max(pawLine, exp(-pow((pawLat + 0.098) / ${FINGER_INK.pawSigma.toFixed(4)}, 2.0))
         * (1.0 - smoothstep(0.185, 0.215, pawD)));
-      pawLine = max(pawLine, exp(-pow((pawLat + 0.008) / 0.0055, 2.0))
+      pawLine = max(pawLine, exp(-pow((pawLat + 0.008) / ${FINGER_INK.pawSigma.toFixed(4)}, 2.0))
         * (1.0 - smoothstep(0.225, 0.252, pawD)));
-      pawLine = max(pawLine, exp(-pow((pawLat - 0.088) / 0.0055, 2.0))
+      pawLine = max(pawLine, exp(-pow((pawLat - 0.088) / ${FINGER_INK.pawSigma.toFixed(4)}, 2.0))
         * (1.0 - smoothstep(0.215, 0.242, pawD)));
       pawLine *= pawFade;
-      float pawShade = max(pawLine, smoothstep(0.30, 0.85, vPawCrease) * 0.55);
-      diffuseColor.rgb *= mix(vec3(1.0), vec3(0.55, 0.40, 0.30), pawShade);`);
+      float pawShade = max(pawLine * ${FINGER_INK.pawLine.toFixed(4)}, smoothstep(0.30, 0.85, vPawCrease) * ${FINGER_INK.pawCrease.toFixed(4)});
+      diffuseColor.rgb *= mix(vec3(1.0), vec3(${FINGER_INK.pawTint.map(v=>v.toFixed(3)).join(', ')}), pawShade);`);
   };
 }

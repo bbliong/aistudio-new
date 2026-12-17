@@ -1,6 +1,7 @@
 import { attachNaokiActing, poseMeshyArms, softenRaisedWrists, alignNaokiFeet, fitSleeveCaps } from "./naoki_meshy.js?v=14";
-import { installNaokiHands, contactPose } from "./naoki_hands.js?v=4";
-import { fitHaloPaw, markPawCreases, pawCreases } from "./halo_paw.js?v=4";
+import { installNaokiHands, contactPose } from "./naoki_hands.js?v=5";
+import { FINGER_INK } from "./finger_ink.js";
+import { fitHaloPaw, markPawCreases, pawCreases } from "./halo_paw.js?v=5";
 import { flatNaokiExpression, naokiPerformance } from "./naoki_face.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -356,22 +357,22 @@ const COMPOSITE_FRAG = /* glsl */ `
               // Halo paw self-overlap (curled fingers / thumb over knuckles): ink only on real depth steps
               if (haloSeams && idDiff <= 0.08 && centerMask.a > 0.52 && centerMask.a < 0.57
                   && nMask.a > 0.52 && nMask.a < 0.57 && depthGap > 0.012) {
-                float limP = uOutlinePx * 0.8;
+                float limP = uOutlinePx * ${FINGER_INK.haloLim.toFixed(4)};
                 if (rad <= limP + 0.35) {
                   innerHits++;
-                  float wP = smoothstep(0.012, 0.04, depthGap) * smoothstep(limP + 0.45, limP * 0.18, rad);
-                  if (wP > bestInnerEdge) { bestInnerEdge = wP; innerCol = nMask.rgb; }
+                  float wP = smoothstep(0.012, 0.04, depthGap) * smoothstep(limP + 0.45, limP * 0.18, rad) * ${FINGER_INK.haloStrength.toFixed(4)};
+                  if (wP > bestInnerEdge) { bestInnerEdge = wP; innerCol = mix(col, nMask.rgb, ${FINGER_INK.inkMix.toFixed(4)}); }
                 }
                 continue;
               }
               // Naoki: thin ink between separate finger meshes (distinct hand sub-ids)
               if ((uHaloInnerLines == 2 || uHaloInnerLines == 3) && centerMask.a > 0.49 && centerMask.a < 0.57
                   && nMask.a > 0.49 && nMask.a < 0.57 && idDiff > 0.006 && depthGap >= 0.0) {
-                float limF = uOutlinePx * 0.95;
+                float limF = uOutlinePx * ${FINGER_INK.naokiLim.toFixed(4)};
                 if (rad < limF + 0.01) {
                   innerHits++;
-                  bestInnerEdge = max(bestInnerEdge, smoothstep(0.0, 0.65, limF + 0.3 - rad));
-                  innerCol = nMask.rgb;
+                  bestInnerEdge = max(bestInnerEdge, smoothstep(0.0, 0.65, limF + 0.3 - rad) * ${FINGER_INK.naokiStrength.toFixed(4)});
+                  innerCol = mix(col, nMask.rgb, ${FINGER_INK.inkMix.toFixed(4)});
                 }
                 continue;
               }

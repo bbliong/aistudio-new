@@ -672,6 +672,19 @@ test("Naoki targets track the character, use the correct props and leave ordinar
   assert.notDeepEqual(after.arms.L,solve("catch",.5,{...target,radius:.24}).arms.L);
 });
 
+test("finger ink levels: sedang default, softer than tegas, lembut softest", async () => {
+  const {FINGER_INK_LEVELS, FINGER_INK, fingerInkLevel} = await import("../engine/finger_ink.js");
+  assert.equal(fingerInkLevel(), "sedang");
+  assert.equal(FINGER_INK, FINGER_INK_LEVELS.sedang);
+  const {tegas, sedang, lembut} = FINGER_INK_LEVELS;
+  for (const k of ["pawSigma","pawLine","pawCrease","haloLim","haloStrength","naokiLim","naokiStrength","inkMix"]) {
+    assert.ok(tegas[k] > sedang[k] && sedang[k] > lembut[k], k);
+    assert.ok(lembut[k] > 0, k + " must stay visible, fingers must not merge back");
+  }
+  // Sedang tint is lighter (closer to body ink) than tegas.
+  assert.ok(sedang.pawTint[0] > tegas.pawTint[0] && sedang.naokiSide[0] > tegas.naokiSide[0]);
+});
+
 test("Halo scan joins both wrist rings and preserves the four animated paw shapes", async () => {
   const T=await import("../vendor/three/three.module.js");
   const {fitHaloPaw,pawCreases}=await import("../engine/halo_paw.js");

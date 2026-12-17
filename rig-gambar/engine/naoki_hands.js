@@ -1,3 +1,4 @@
+import { FINGER_INK } from "./finger_ink.js";
 import { naokiPerformance } from "./naoki_face.js";
 
 const smooth = (a,b,t) => {
@@ -87,7 +88,7 @@ export function installNaokiHands(T,body,donor,bones,register) {
     shader.vertexShader="varying float facing;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nfacing=abs(normalize(normalMatrix*normal).z);");
     shader.fragmentShader="varying float facing;\n"+shader.fragmentShader.replace("#include <color_fragment>",
-      "#include <color_fragment>\ndiffuseColor.rgb=mix(vec3(.70,.36,.28),diffuseColor.rgb,smoothstep(.04,.26,facing));");
+      `#include <color_fragment>\ndiffuseColor.rgb=mix(vec3(${FINGER_INK.naokiSide.map(v=>v.toFixed(3)).join(',')}),diffuseColor.rgb,smoothstep(.04,.26,facing));`);
   };
   const down = new T.Vector3(0,-1,0);
   const pos = new T.Vector3();

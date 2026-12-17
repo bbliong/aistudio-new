@@ -46,7 +46,7 @@ Isi tiap GLB kucing (contoh Popo, 749K, Draco-compressed `KHR_draco_mesh_compres
 - Morph mulut 20 shape (viseme + ekspresi, lihat bagian Ekspresi)
 - Morph jari 4 shape per lengan: `Kepal`, `Buka`, `Tunjuk`, `Genggam`
 - Morph mata per sisi: `Squint.L/R`, `Lid.L/R`, `Blink.L/R`
-- Telapak tangan baru sudah dibake ke mesh (`"pawBaked": true` di meta), garis lekukan jari digambar shader engine kami
+- Telapak tangan baru sudah dibake ke mesh (`"pawBaked": true` di meta), garis lekukan jari digambar shader engine kami dengan tingkat tinta `sedang` (lebih tipis/muda dari perbaikan awal yang dinilai terlalu tegas; level di `rig-gambar/engine/finger_ink.js`, QA bisa membandingkan via `?jari=tegas|sedang|lembut`)
 - Meta JSON per karakter memuat: skala, fps 24, `mouthShapes`, `handShapes`, warna kelopak, parameter NPR
   (lensa kamera, stepped fps, ketebalan outline), dan `outlineTexture`
 
