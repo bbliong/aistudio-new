@@ -1,7 +1,7 @@
 {
   "id": "bobol_showcase",
   "characterId": "bobol",
-  "title": "Bobol · Full Showcase (71 Aksi + 21 Viseme + Ekspresi Ekstrem)",
+  "title": "Bobol · Full Showcase (71 Aksi + Rig Jari + 21 Viseme + Ekspresi Ekstrem)",
   "rigType": "halo_cat",
   "defaultScene": "intro_clip",
   "eyeShader": "halo_expressive",
@@ -51,6 +51,33 @@
     "Buka",
     "Tunjuk",
     "Genggam"
+  ],
+  "fingerRig": "v2-megar",
+  "fingerBones": [
+    "FingerThumb1.L",
+    "FingerThumb2.L",
+    "FingerIndex1.L",
+    "FingerIndex2.L",
+    "FingerMiddle1.L",
+    "FingerMiddle2.L",
+    "FingerPinky1.L",
+    "FingerPinky2.L",
+    "FingerThumb1.R",
+    "FingerThumb2.R",
+    "FingerIndex1.R",
+    "FingerIndex2.R",
+    "FingerMiddle1.R",
+    "FingerMiddle2.R",
+    "FingerPinky1.R",
+    "FingerPinky2.R"
+  ],
+  "fingerPresets": [
+    "Santai",
+    "Terbuka",
+    "Melambai",
+    "Menunjuk",
+    "Mengepal",
+    "Menggenggam"
   ],
   "npr": {
     "cameraLensMm": 150,

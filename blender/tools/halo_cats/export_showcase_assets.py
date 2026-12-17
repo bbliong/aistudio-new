@@ -66,6 +66,7 @@ EXCLUDE_EXPORT_PREFIXES = (
     "QA_",
     "Prop_",
     "Studio_",
+    "SM_TanganKontur",
 )
 
 MOUTH_SHAPES = [k for k in speech_mod.POSES.keys() if k != "Basis"]
@@ -288,6 +289,10 @@ def export_one_cat_showcase(cat_id: str):
         "duration": 8.0,
         "mouthShapes": MOUTH_SHAPES,
         "handShapes": ["Kepal", "Buka", "Tunjuk", "Genggam"],
+        "fingerRig": "v2-megar",
+        "fingerBones": [f"Finger{f}{seg}{side}" for side in (".L", ".R")
+                        for f in ("Thumb", "Index", "Middle", "Pinky") for seg in (1, 2)],
+        "fingerPresets": ["Santai", "Terbuka", "Melambai", "Menunjuk", "Mengepal", "Menggenggam"],
         "npr": {
             "cameraLensMm": 150,
             "steppedFps": 12,

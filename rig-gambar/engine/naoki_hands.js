@@ -1,4 +1,5 @@
 import { FINGER_INK } from "./finger_ink.js";
+import { resolveFingerState } from "./finger_rig.js";
 import { naokiPerformance } from "./naoki_face.js";
 
 const smooth = (a,b,t) => {
@@ -142,9 +143,22 @@ export function installNaokiHands(T,body,donor,bones,register) {
       }
       group.position.divideScalar(rims[side].size);
       group.quaternion.copy(inverse).multiply(joint.getWorldQuaternion(new T.Quaternion())).multiply(offset);
-      for (const mesh of group.children)
-        for (const [key,index] of Object.entries(mesh.morphTargetDictionary || {}))
-          mesh.morphTargetInfluences[index]=poses[side][key] ?? 0;
+      const fingerState = resolveFingerState(override);
+      for (const mesh of group.children) {
+        const dict = mesh.morphTargetDictionary || {};
+        if (fingerState && /jari[0-3]/.test(mesh.name)) {
+          // Kontrol per jari: morph tiap mesh jari digerakkan sendiri.
+          // jari0=ibu jari, jari1=telunjuk, jari2=tengah, jari3=kelingking.
+          const name = ["Thumb","Index","Middle","Pinky"][+mesh.name.match(/jari([0-3])/)[1]];
+          const { curl, spread } = fingerState[name];
+          for (const [key,index] of Object.entries(dict)) mesh.morphTargetInfluences[index]=0;
+          if (dict.Kepal !== undefined) mesh.morphTargetInfluences[dict.Kepal]=Math.max(0,Math.min(1,curl));
+          if (dict.Buka !== undefined) mesh.morphTargetInfluences[dict.Buka]=Math.max(0,Math.min(1,Math.abs(spread)/14))*(curl<.3?1:0);
+        } else {
+          for (const [key,index] of Object.entries(dict))
+            mesh.morphTargetInfluences[index]=poses[side][key] ?? 0;
+        }
+      }
     }
     // Follow the actual cuff after the grip closes, including wrist rotation.
     const star = body.props.star;

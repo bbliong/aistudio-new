@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { inflateSync } from "node:zlib";
 import { flatNaokiExpression } from "../engine/naoki_face.js";
+import { FINGER_PRESETS, fingerCurlDegrees, resolveFingerState } from "../engine/finger_rig.js";
 
 import {
   SHOWCASE_CHARACTERS,
@@ -745,7 +746,7 @@ test("Halo scan joins both wrist rings and preserves the four animated paw shape
   }
 });
 
-test("all 11 Halo cats pass paw splice/baked geometry, UV, skin weight, and 5-pose morph audit", async () => {
+test("all 11 Halo cats pass paw splice/baked geometry, UV, skin weight, and finger-rig audit", async () => {
   const T = await import("../vendor/three/three.module.js");
   const { fitHaloPaw, markPawCreases } = await import("../engine/halo_paw.js");
   const paw = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "shared/characters/halo-paw.json"), "utf8"));
@@ -868,12 +869,16 @@ test("all 11 Halo cats pass paw splice/baked geometry, UV, skin weight, and 5-po
       for (let i = 0; i < uv.count; i++) {
         assert.ok(Number.isFinite(uv.getX(i)) && Number.isFinite(uv.getY(i)), `${c.id} ${m.name} non-finite UV`);
       }
+      // Rollout rig jari v2: morph pose lama dipertahankan namanya (driver
+      // utuh) tetapi tidak lagi membentuk tangan; pose tangan kini lewat
+      // 16 tulang Finger* + mesh SM_Tangan chubby megar.
       for (const poseKey of ["Kepal", "Buka", "Tunjuk", "Genggam"]) {
-        const idx = dict[poseKey];
-        assert.notEqual(idx, undefined, `${c.id} ${m.name} missing morph ${poseKey}`);
-        const arr = out.morphAttributes.position[idx].array;
-        assert.ok(arr.some((v) => Math.abs(v) > 0.01), `${c.id} ${m.name} morph ${poseKey} is empty`);
+        assert.notEqual(dict[poseKey], undefined, `${c.id} ${m.name} missing morph ${poseKey}`);
       }
+      assert.equal(meta.fingerRig, "v2-megar", `${c.id} meta fingerRig`);
+      const nodeNames = gltf.nodes.map((n) => n.name || "");
+      assert.equal(nodeNames.filter((n) => n.startsWith("Finger")).length, 16, `${c.id} finger bones`);
+      assert.ok(nodeNames.includes("SM_Tangan.L") && nodeNames.includes("SM_Tangan.R"), `${c.id} hand meshes`);
       if (c.id === "popo_showcase" && /Lengan\.L/i.test(m.name)) {
         assert.equal(markPawCreases(T, out), true, "markPawCreases failed on Popo Lengan.L");
         const cr = out.attributes.pawCrease;
@@ -896,4 +901,21 @@ test("all 11 Halo cats pass paw splice/baked geometry, UV, skin weight, and 5-po
       }
     }
   }
+});
+
+test("rig jari v2: preset megar, menunjuk, mengepal, dan morph lama terpetakan", () => {
+  assert.deepEqual(Object.keys(FINGER_PRESETS), ["Santai", "Terbuka", "Melambai", "Menunjuk", "Mengepal", "Menggenggam"]);
+  const terbuka = resolveFingerState({ preset: "Terbuka" });
+  assert.ok(terbuka.Thumb.spread > 0 && terbuka.Pinky.spread < 0, "terbuka megar menyebar");
+  assert.equal(terbuka.Index.curl, 0);
+  const tunjuk = resolveFingerState({ Tunjuk: 1 });
+  assert.ok(tunjuk.Index.curl < 0.1 && tunjuk.Middle.curl > 0.9, "menunjuk: telunjuk lurus, lain menekuk");
+  const kepal = resolveFingerState({ Kepal: 1 });
+  assert.equal(kepal.Index.curl, 1);
+  const slider = resolveFingerState({ fingers: { Index: { curl: 0.5 } } });
+  assert.equal(slider.Index.curl, 0.5);
+  assert.equal(slider.Middle.curl, 0, "slider satu jari tidak mengubah jari lain");
+  assert.deepEqual(fingerCurlDegrees("Index", 1), [72, 62]);
+  assert.deepEqual(fingerCurlDegrees("Thumb", 1), [62, 54]);
+  assert.equal(resolveFingerState(null), null);
 });

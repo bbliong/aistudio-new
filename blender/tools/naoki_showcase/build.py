@@ -33,6 +33,8 @@ meta = dict(
     defaultClip="AN_Naoki_Expressive_192f",
     mouthShapes=list(model.MOUTH),
     handShapes=["Kepal", "Buka", "Tunjuk", "Genggam"],
+    fingerRig="v2-megar",
+    fingerPresets=["Santai", "Terbuka", "Melambai", "Menunjuk", "Mengepal", "Menggenggam"],
     npr=dict(cameraLensMm=150, steppedFps=0, outlinePx=1.5, eyebrowOutline=False),
 )
 (NAOKI / "naoki_showcase_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n")

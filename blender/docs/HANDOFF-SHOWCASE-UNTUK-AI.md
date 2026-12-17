@@ -42,9 +42,9 @@ Di Blender: append Action dari file klip; di Three.js: `AnimationMixer` di root 
 
 Isi tiap GLB kucing (contoh Popo, 749K, Draco-compressed `KHR_draco_mesh_compression` — loader wajib mendukung Draco):
 - 52 mesh, 17 material, 3 tekstur gambar tertanam
-- Rig 38 tulang (lihat bagian Rig)
+- Rig 54 tulang: 38 tulang badan + 16 tulang jari `FingerThumb/Index/Middle/Pinky1/2.L/R` (rollout rig jari v2 tangan chubby megar, lihat bagian 7–8)
 - Morph mulut 20 shape (viseme + ekspresi, lihat bagian Ekspresi)
-- Morph jari 4 shape per lengan: `Kepal`, `Buka`, `Tunjuk`, `Genggam`
+- Morph jari lama 4 shape per lengan (`Kepal`, `Buka`, `Tunjuk`, `Genggam`) dipertahankan namanya tetapi tidak lagi membentuk tangan; pose tangan kini lewat tulang jari + mesh `SM_Tangan.L/R` chubby megar + `SM_GarisTelapak.L/R`
 - Morph mata per sisi: `Squint.L/R`, `Lid.L/R`, `Blink.L/R`
 - Telapak tangan baru sudah dibake ke mesh (`"pawBaked": true` di meta), garis lekukan jari digambar shader engine kami dengan tingkat tinta `sedang` (lebih tipis/muda dari perbaikan awal yang dinilai terlalu tegas; level di `rig-gambar/engine/finger_ink.js`, QA bisa membandingkan via `?jari=tegas|sedang|lembut`)
 - Meta JSON per karakter memuat: skala, fps 24, `mouthShapes`, `handShapes`, warna kelopak, parameter NPR
@@ -163,21 +163,28 @@ Urutan persis di GLB: `Jaw Mid`, `Jaw Open`, `Mouth A`, `Mouth I`, `Mouth U`, `M
   (`Angry`/`Worry`/`Happy`), kelopak (`SmileLid`/`Blink`/`Squint`/`Profile`), pupil
   (`LookLeft/Right/Up/Down`), `Flush` (blush), `Tears` (air mata).
 
-## 7. Morph jari (4 per tangan)
+## 7. Rig jari (rollout v2, tangan chubby megar)
 
-`Kepal` (mengepal), `Buka` (terbuka lebar), `Tunjuk` (menunjuk), `Genggam` (menggenggam benda).
-Di kucing menempel di mesh `Lengan.L/R`; di Naoki showcase per ruas jari `Tangan jari0..3.L/R` —
-set semua ruas dengan nilai sama. Ini morph, bukan tulang jari; tidak ada tulang jari di rig.
+Kucing Halo + master Naoki.blend: tulang per jari `FingerThumb/Index/Middle/Pinky1/2.L/R`
+(4 jari x 2 ruas x 2 tangan, child `Hand.L/R`), mesh tangan kapsul chubby `SM_Tangan.L/R`
+terbuka megar di pose netral. Konvensi Blender: `rotation_euler.x` negatif = menekuk
+(kucing; Naoki.blend positif), `rotation_euler.z` = menyebar (tanda mengikuti sisi).
+Preset siap pakai di `rig-gambar/engine/finger_rig.js`: Santai, Terbuka, Melambai,
+Menunjuk, Mengepal, Menggenggam + slider tekuk per jari di showcase. Klip 71 aksi lama
+tidak menganimasikan tulang jari, jadi tanpa pose jari tangan tampil terbuka megar.
+Morph lama `Kepal/Buka/Tunjuk/Genggam` di `Lengan.L/R` tinggal nama/driver.
+Naoki showcase (donor tangan live): morph per mesh jari `Tangan jari0..3.L/R`
+(jari0=ibu jari) digerakkan sendiri-sendiri oleh engine yang sama.
 
 ## 8. Rig
 
-### Kucing Halo — 38 tulang
+### Kucing Halo — 54 tulang (38 badan + 16 jari)
 `Root, Hips, Spine, Chest, Head, Brow.L, Brow.R, Ear.L, EarTip.L, Ear.R, EarTip.R, Gaze,
 Shoulder.L, UpperArm.L, Forearm.L, Hand.L, Shoulder.R, UpperArm.R, Forearm.R, Hand.R,
 Tail.01, Tail.02, Tail.03, Tail.04, Thigh.L, Shin.L, Foot.L, Thigh.R, Shin.R, Foot.R,
 IK_Foot.L, IK_Foot.R, IK_Hand.L, IK_Hand.R, Pole_Elbow.L, Pole_Elbow.R, Pole_Knee.L, Pole_Knee.R`
 
-### Naoki — 31 tulang
+### Naoki — 31 tulang showcase / 47 tulang master Naoki.blend (31 + 16 jari)
 `Root, Hips, Spine, Chest, Neck, Head, Brow.L, Brow.R, Gaze,
 Shoulder.L, UpperArm.L, Forearm.L, Hand.L, Shoulder.R, UpperArm.R, Forearm.R, Hand.R,
 Thigh.L, Shin.L, Foot.L, Thigh.R, Shin.R, Foot.R,

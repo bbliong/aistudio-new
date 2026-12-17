@@ -297,10 +297,11 @@ def _skin_hand_object(arm, hand, side_str: str) -> dict:
     return stats
 
 
-def _crease_material(bpy):
-    mat = bpy.data.materials.get("Garis telapak • trial")
+def _crease_material(bpy, rollout=False):
+    name = "Garis telapak" if rollout else "Garis telapak • trial"
+    mat = bpy.data.materials.get(name)
     if mat is None:
-        mat = bpy.data.materials.new("Garis telapak • trial")
+        mat = bpy.data.materials.new(name)
         mat.use_nodes = True
         nodes = mat.node_tree.nodes
         nodes.clear()
@@ -312,7 +313,7 @@ def _crease_material(bpy):
     return mat
 
 
-def build_hand(arm, side_str: str) -> dict:
+def build_hand(arm, side_str: str, rollout: bool = False) -> dict:
     """Bangun tangan kapsul chubby + outline inverted-hull + garis telapak."""
     bpy = _bpy()
     import bmesh
@@ -320,8 +321,10 @@ def build_hand(arm, side_str: str) -> dict:
 
     side = 1.0 if side_str == ".L" else -1.0
     # Idempoten: buang objek trial lama sisi ini.
+    tag = "" if rollout else "Trial"
     for name in (f"SM_TanganTrial{side_str}", f"SM_TanganTrialKontur{side_str}",
-                 f"SM_GarisTelapakTrial{side_str}"):
+                 f"SM_GarisTelapakTrial{side_str}", f"SM_Tangan{side_str}",
+                 f"SM_TanganKontur{side_str}", f"SM_GarisTelapak{side_str}"):
         old = bpy.data.objects.get(name)
         if old:
             bpy.data.objects.remove(old, do_unlink=True)
@@ -344,7 +347,7 @@ def build_hand(arm, side_str: str) -> dict:
     bpy.context.view_layer.objects.active = parts[0]
     bpy.ops.object.join()
     hand = bpy.context.active_object
-    hand.name = f"SM_TanganTrial{side_str}"
+    hand.name = f"SM_Tangan{tag}{side_str}"
     hand.data.name = hand.name
     # Tekstur bulu/kontur datar (krem/cokelat), UV konstan di wilayah krem.
     uv = hand.data.uv_layers.active or hand.data.uv_layers.new(name="UVMap")
@@ -364,7 +367,7 @@ def build_hand(arm, side_str: str) -> dict:
     # displace keluar 0,0085) dengan material kontur yang sama.
     outline = hand.copy()
     outline.data = hand.data.copy()
-    outline.name = f"SM_TanganTrialKontur{side_str}"
+    outline.name = f"SM_Tangan{tag}Kontur{side_str}"
     outline.data.name = outline.name
     bpy.context.scene.collection.objects.link(outline)
     bm = bmesh.new()
@@ -380,11 +383,11 @@ def build_hand(arm, side_str: str) -> dict:
 
     # Garis lekukan telapak: tabung kecil mengikuti busur di depan telapak,
     # bobot Hand penuh (tidak ikut menekuk bersama jari).
-    crease = _build_crease(arm, side_str)
+    crease = _build_crease(arm, side_str, rollout)
     return {"hand": hand.name, "outline": outline.name, "crease": crease.name, **stats}
 
 
-def _build_crease(arm, side_str: str):
+def _build_crease(arm, side_str: str, rollout: bool = False):
     bpy = _bpy()
     from mathutils import Vector
 
@@ -419,13 +422,13 @@ def _build_crease(arm, side_str: str):
             for s in range(sides):
                 faces.append((base + s, base + (s + 1) % sides,
                               base + sides + (s + 1) % sides, base + sides + s))
-    me = bpy.data.meshes.new(f"SM_GarisTelapakTrial{side_str}")
+    me = bpy.data.meshes.new(f"SM_GarisTelapak{"" if rollout else "Trial"}{side_str}")
     me.from_pydata(verts, [], faces)
     me.update()
     crease = bpy.data.objects.new(me.name, me)
     bpy.context.scene.collection.objects.link(crease)
     crease.matrix_world = arm.matrix_world.copy()
-    me.materials.append(_crease_material(bpy))
+    me.materials.append(_crease_material(bpy, rollout))
     for poly in me.polygons:
         poly.use_smooth = True
     vg = crease.vertex_groups.new(name=f"Hand{side_str}")
@@ -454,7 +457,7 @@ def _action_finger_paths(bpy) -> list:
     return hits
 
 
-def build_trial(cat: str, out_path: Path) -> dict:
+def build_trial(cat: str, out_path: Path, rollout: bool = False) -> dict:
     bpy = _bpy()
     arm = bpy.data.objects.get(f"ARM_{cat.capitalize()}")
     if arm is None:  # fallback: armature pertama yang punya Hand.L
@@ -471,7 +474,7 @@ def build_trial(cat: str, out_path: Path) -> dict:
                               obj.data.shape_keys.animation_data.drivers]
         bones = add_finger_bones(arm, side_str)
         collapsed = collapse_old_hand(arm, obj, side_str)
-        hand_stats = build_hand(arm, side_str)
+        hand_stats = build_hand(arm, side_str, rollout)
         sk_after = [k.name for k in obj.data.shape_keys.key_blocks]
         drivers_after = []
         if obj.data.shape_keys.animation_data:
@@ -497,6 +500,10 @@ def build_trial(cat: str, out_path: Path) -> dict:
     assert actions_before == actions_after, "daftar Action berubah"
     finger_paths = _action_finger_paths(bpy)
     assert not finger_paths, f"klip lama menyentuh tulang jari: {finger_paths}"
+    if rollout:
+        arm["finger_rig"] = "v2-megar"
+        for side_str in (".L", ".R"):
+            bpy.data.objects[f"SM_Tangan{side_str}"]["finger_rig"] = "v2-megar"
     report["actions"] = len(actions_after)
     report["finger_bones"] = sorted(b.name for b in finger_bones)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -675,7 +682,8 @@ def render_sheet(arm, out_png: Path, target_image=None, tile=520):
     # Tampilkan hanya lengan kanan + tangan trial (+ torso untuk pinggul);
     # objek lain disembunyikan selama render proof.
     keep = {"SM_TanganTrial.R", "SM_TanganTrialKontur.R",
-            "SM_GarisTelapakTrial.R", "SM_Torso", "SM_Lengan.R",
+            "SM_GarisTelapakTrial.R", "SM_Tangan.R", "SM_TanganKontur.R",
+            "SM_GarisTelapak.R", "SM_Torso", "SM_Lengan.R",
             "BolaGenggamProof"}
     hidden = {}
     for ob in bpy.data.objects:
@@ -788,12 +796,33 @@ def main(argv=None):
     parser.add_argument("--out", default=None, help="path .blend trial keluaran")
     parser.add_argument("--check", action="store_true", help="assert verifikasi")
     parser.add_argument("--render-sheet", default=None, help="path PNG contact sheet")
+    parser.add_argument("--rollout", action="store_true",
+                        help="tulis langsung ke master (proof v2 disetujui user)")
+    parser.add_argument("--cats", default=None,
+                        help="daftar kucing koma untuk --rollout, mis. popo,cupi")
     parser.add_argument("--target-image", default=None,
                         help="gambar ekspektasi target untuk kolom pembanding sheet")
     args = parser.parse_args(argv)
 
     bpy = _bpy()
     repo = Path(__file__).resolve().parents[3]
+    if args.rollout:
+        cats = [c.strip().lower() for c in (args.cats or args.cat).split(",") if c.strip()]
+        reports = []
+        for cat in cats:
+            master = repo / "blender" / "characters" / cat / f"{cat.capitalize()}.blend"
+            bpy.ops.wm.open_mainfile(filepath=str(master))
+            rep = build_trial(cat, master, rollout=True)
+            print(f"[rollout] {cat}: 16 tulang jari + tangan megar -> {master.name}", flush=True)
+            reports.append(rep)
+        print(json.dumps(reports, indent=2, ensure_ascii=False))
+        if args.check:
+            for rep in reports:
+                assert len(rep["finger_bones"]) == 16, rep["cat"]
+                for info in rep["sides"].values():
+                    assert info["tip_distal_min"] > 0.55, rep["cat"]
+            print("[rollout] check OK", len(reports), "kucing")
+        return reports
     cat = args.cat.lower()
     master = repo / "blender" / "characters" / cat / f"{cat.capitalize()}.blend"
     out = Path(args.out) if args.out else (

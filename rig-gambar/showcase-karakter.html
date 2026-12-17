@@ -611,7 +611,7 @@
 
         <div class="card">
           <div class="card-title">
-            <span>Kontrol Manual: Kelopak Mata, Tatapan, & 4 Jari</span>
+            <span>Kontrol Manual: Kelopak Mata, Tatapan, & Rig Jari</span>
             <button class="btn sm" id="btnResetFace">Reset Netral</button>
           </div>
           <div class="bar-row">
@@ -624,7 +624,13 @@
             <button class="btn sm" data-hand="Buka">🖐️ Buka</button>
             <button class="btn sm" data-hand="Tunjuk">☝️ Tunjuk</button>
             <button class="btn sm" data-hand="Genggam">🤏 Genggam</button>
+            <button class="btn sm" data-finger-preset="Terbuka">🖐️ Terbuka Megar</button>
+            <button class="btn sm" data-finger-preset="Melambai">👋 Melambai</button>
+            <button class="btn sm" data-finger-preset="Menunjuk">☝️ Menunjuk</button>
+            <button class="btn sm" data-finger-preset="Mengepal">✊ Mengepal</button>
+            <button class="btn sm" data-finger-preset="Menggenggam">🤏 Menggenggam</button>
           </div>
+          <div class="slider-grid" id="fingerSliders"></div>
           <div class="slider-grid" id="eyeSliders"></div>
         </div>
 
@@ -770,7 +776,7 @@
   }, 20000);
 </script>
 <script type="module">
-  import { createThree2DStage } from "./engine/three_2d_stage.js?v=haloPaw5";
+  import { createThree2DStage } from "./engine/three_2d_stage.js?v=fingerRig3";
   import { analyzePcmEnvelope, sampleSpeechLevel } from "./engine/lipsync.js";
   import {
     SHOWCASE_CHARACTERS,
@@ -779,8 +785,9 @@
     SCENE_GALLERY,
     sampleIndonesianSpeech,
     evaluateExtremeWebState,
-  } from "./engine/showcase_catalog.js?v=naoki3";
+  } from "./engine/showcase_catalog.js?v=fingerRig1";
 
+  import { FINGER_LABELS, FINGER_NAMES, fingerPreset } from "./engine/finger_rig.js";
   const $ = (id) => document.getElementById(id);
   const canvas = $("stageCanvas");
   const stage = createThree2DStage(canvas, { batchFrames: true });
@@ -1020,6 +1027,37 @@
     stage.setManualFace({ ...manualEyeState });
   };
 
+  // Rig jari per-jari: preset + slider tekuk tiap jari (kedua tangan).
+  let fingerState = fingerPreset("Terbuka");
+  function renderFingerSliders() {
+    const box = $("fingerSliders");
+    box.innerHTML = "";
+    for (const name of FINGER_NAMES) {
+      const row = document.createElement("div");
+      row.className = "slider-row";
+      row.innerHTML = `
+        <div class="slider-label"><span>Tekuk ${FINGER_LABELS[name]}</span><b id="fval_${name}">${fingerState[name].curl.toFixed(2)}</b></div>
+        <input type="range" min="0" max="1" step="0.02" value="${fingerState[name].curl}" />`;
+      const inp = row.querySelector("input");
+      inp.oninput = () => {
+        fingerState[name].curl = Number(inp.value);
+        $(`fval_${name}`).textContent = fingerState[name].curl.toFixed(2);
+        document.querySelectorAll("[data-finger-preset]").forEach((b) => b.classList.remove("active"));
+        stage.setHandPose({ fingers: fingerState });
+      };
+      box.appendChild(row);
+    }
+  }
+  renderFingerSliders();
+  document.querySelectorAll("[data-finger-preset]").forEach((btn) => {
+    btn.onclick = () => {
+      fingerState = fingerPreset(btn.dataset.fingerPreset);
+      renderFingerSliders();
+      stage.setHandPose({ preset: btn.dataset.fingerPreset });
+      document.querySelectorAll("[data-finger-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll("[data-hand]").forEach((b) => b.classList.remove("active"));
+    };
+  });
   document.querySelectorAll("[data-hand]").forEach((btn) => {
     btn.onclick = () => {
       const mode = btn.dataset.hand;
@@ -1027,6 +1065,7 @@
       if (mode !== "Santai" && mode !== "Auto") pose[mode] = 1.0;
       stage.setHandPose(mode==="Auto" ? null : pose);
       document.querySelectorAll("[data-hand]").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll("[data-finger-preset]").forEach((b) => b.classList.remove("active"));
     };
   });
 

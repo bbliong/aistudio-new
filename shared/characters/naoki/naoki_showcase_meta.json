@@ -43,6 +43,15 @@
     "Tunjuk",
     "Genggam"
   ],
+  "fingerRig": "v2-megar",
+  "fingerPresets": [
+    "Santai",
+    "Terbuka",
+    "Melambai",
+    "Menunjuk",
+    "Mengepal",
+    "Menggenggam"
+  ],
   "npr": {
     "cameraLensMm": 150,
     "steppedFps": 0,

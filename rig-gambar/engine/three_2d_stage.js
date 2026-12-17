@@ -1,5 +1,6 @@
 import { attachNaokiActing, poseMeshyArms, softenRaisedWrists, alignNaokiFeet, fitSleeveCaps } from "./naoki_meshy.js?v=14";
-import { installNaokiHands, contactPose } from "./naoki_hands.js?v=5";
+import { installNaokiHands, contactPose } from "./naoki_hands.js?v=6";
+import { FINGER_NAMES, fingerCurlDegrees, fingerPreset, resolveFingerState } from "./finger_rig.js";
 import { FINGER_INK } from "./finger_ink.js";
 import { fitHaloPaw, markPawCreases, pawCreases } from "./halo_paw.js?v=5";
 import { flatNaokiExpression, naokiPerformance } from "./naoki_face.js";
@@ -1225,6 +1226,9 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
 
       const name = resolveBaseMeshName(obj);
       obj.frustumCulled = false;
+      // Shell kontur inverted-hull tangan (untuk render Blender) opaque di
+      // Three dan menutupi tangan; outline showcase dari mask shader.
+      if (/TanganKontur/i.test(obj.name)) { obj.visible = false; return; }
 
       if (isHaloCat || human) {
         const meshName = obj.name || name;
@@ -1697,6 +1701,36 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     }
   }
 
+  // Rig jari per-jari (rollout v2): klip lama tidak menganimasikan tulang
+  // Finger*, jadi pose jari diterapkan sesudah mixer. Tanpa override,
+  // tangan tampil terbuka megar (pose netral baru hasil proof).
+  const fingerEuler = new THREE.Euler();
+  const fingerQuat = new THREE.Quaternion();
+  function applyFingerRig() {
+    if (!boneMap.has("FingerThumb1L")) return;
+    const state = resolveFingerState(handPoseOverride) || fingerPreset("Terbuka");
+    for (const side of ["L", "R"]) {
+      const sign = side === "L" ? 1 : -1;
+      for (const name of FINGER_NAMES) {
+        const { curl, spread } = state[name];
+        const degs = fingerCurlDegrees(name, curl);
+        for (const seg of [1, 2]) {
+          const entry = boneMap.get(`Finger${name}${seg}${side}`);
+          if (!entry) continue;
+          fingerEuler.set(
+            // Sumbu lokal glTF tangan kanan tercermin: tanda curl dibalik per sisi.
+            sign * THREE.MathUtils.degToRad(degs[seg - 1]),
+            0,
+            seg === 1 ? sign * THREE.MathUtils.degToRad(spread) : 0,
+            "XYZ",
+          );
+          fingerQuat.setFromEuler(fingerEuler);
+          entry.bone.quaternion.copy(entry.restQuat).multiply(fingerQuat);
+        }
+      }
+    }
+  }
+
   function applyStateAtTime(t) {
     popoRig?.restore();
     const activeDur = sceneMode === "shot05_doorway" ? SHOT05_BINGO_SCENE.duration : duration;
@@ -1827,6 +1861,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       }
       mixer.update(0);
     }
+    applyFingerRig();
 
     if (manualFace) {
       applyFaceControls(flatFace ? { ...manualFace, ...flatFace } : manualFace);
@@ -2313,6 +2348,9 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       boneCount: uniqueBones.size,
       mouthMorphs,
       handMorphs,
+      fingerBones: FINGER_NAMES.flatMap((n) => [1, 2].flatMap((seg) =>
+        ["L", "R"].map((side) => `Finger${n}${seg}.${side}`)))
+        .filter((n) => boneMap.has(n.replace(".", ""))),
       activeClipName,
       externalClipCount: externalClips.size,
       hasPopoRig: Boolean(popoRig),

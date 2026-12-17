@@ -245,9 +245,12 @@ def arm(asset, s, side):
         upper,
         [(y, w, w, x, 0) for y, w in [(365, 0), (367, 55), (372, 57), (389, 57), (391, 55), (392, 0)]],
     )
-    oval(asset, "Tangan" + side, SKIN, skin(hand, lower, 244, 42), (x, 221, 0), (51, 48, 37))
+    # Rollout rig jari v2: telapak lebih lebar + jari chubby terbuka megar
+    # di pose netral (mengikuti target ekspektasi user), morph per mesh jari
+    # tetap jadi kontrol tekuk tiap jari di showcase.
+    oval(asset, "Tangan" + side, SKIN, skin(hand, lower, 244, 42), (x, 221, 0), (57, 50, 38))
     for i, (dx, dz, length, radius) in enumerate(
-        [(-42, 14, 50, 18), (-28, 0, 75, 18), (4, 0, 83, 19), (33, 0, 73, 17)]
+        [(-46, 14, 54, 19), (-30, 0, 78, 19), (3, 0, 86, 20), (36, 0, 76, 18)]
     ):
 
         def finger(spread, curl):
@@ -272,7 +275,7 @@ def arm(asset, s, side):
             f"Tangan jari{i}{side}",
             SKIN,
             hand,
-            finger(0, 0),
+            finger(0.28, 0),
             n=16,
             morphs={
                 "Kepal": finger(-0.23, 1),
