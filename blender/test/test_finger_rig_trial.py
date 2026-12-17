@@ -64,6 +64,13 @@ class FingerWeights(unittest.TestCase):
 
 
 class HandGeometry(unittest.TestCase):
+    def test_thumb_is_outside_and_fingertips_are_independent(self):
+        for side in (-1, 1):
+            tips = [side * paw_to_armature(side, *pts[-1])[0] for pts in FINGERS.values()]
+            self.assertEqual(tips, sorted(tips, reverse=True))
+        for name, (_, _, (x, d, _)) in FINGERS.items():
+            self.assertGreater(finger_weights(x, d)[name][1], 0.98)
+
     def test_lobus_megar_terpisah(self):
         # Pusat lobus telunjuk/tengah/kelingking berjarak >= 0,08 dengan
         # lebar lobus <= 0,07: ada celah antar-lobus (megar, bukan blob).

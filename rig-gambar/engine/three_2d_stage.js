@@ -1,6 +1,6 @@
 import { attachNaokiActing, poseMeshyArms, softenRaisedWrists, alignNaokiFeet, fitSleeveCaps } from "./naoki_meshy.js?v=14";
 import { installNaokiHands, contactPose } from "./naoki_hands.js?v=6";
-import { FINGER_NAMES, fingerCurlDegrees, fingerPreset, resolveFingerState } from "./finger_rig.js";
+import { FINGER_NAMES, fingerCurlDegrees, fingerPreset, pawPointAmount, resolveFingerState, samplePawTrack } from "./finger_rig.js?v=3";
 import { FINGER_INK } from "./finger_ink.js";
 import { fitHaloPaw, markPawCreases, pawCreases } from "./halo_paw.js?v=5";
 import { flatNaokiExpression, naokiPerformance } from "./naoki_face.js";
@@ -1025,6 +1025,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   let actions = [];
   let defaultClips = [];
   const externalClips = new Map();
+  let pawTracks = null;
   let activeClipName = null;
   let meshyBody = null;
   let haloPaw = null;
@@ -1701,15 +1702,18 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     }
   }
 
-  // Rig jari per-jari (rollout v2): klip lama tidak menganimasikan tulang
-  // Finger*, jadi pose jari diterapkan sesudah mixer. Tanpa override,
-  // tangan tampil terbuka megar (pose netral baru hasil proof).
+  // Apply the original Hand.L/R channels after the GLB mixer unless a
+  // manual pose or the extreme-expression player has taken control.
   const fingerEuler = new THREE.Euler();
   const fingerQuat = new THREE.Quaternion();
-  function applyFingerRig() {
+  function applyFingerRig(seconds) {
     if (!boneMap.has("FingerThumb1L")) return;
-    const state = resolveFingerState(handPoseOverride) || fingerPreset("Terbuka");
+    const rig = meta?.fingerRig;
+    const paw = rig === "v3-paw";
     for (const side of ["L", "R"]) {
+      const pose = handPoseOverride ?? (paw ? samplePawTrack(pawTracks, activeClipName, side, seconds) : null);
+      const state = resolveFingerState(pose, rig) || fingerPreset("Terbuka", rig);
+      const point = paw ? pawPointAmount(state) : 0;
       const sign = side === "L" ? 1 : -1;
       for (const name of FINGER_NAMES) {
         const { curl, spread } = state[name];
@@ -1717,12 +1721,19 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         for (const seg of [1, 2]) {
           const entry = boneMap.get(`Finger${name}${seg}${side}`);
           if (!entry) continue;
+          // The shared clips bake constant translations from the old rig.
+          // Keep each knuckle anchored to the character's own bind pose.
+          if (paw) {
+            entry.bone.position.copy(entry.restPos);
+            if (name === "Index" && seg === 1) entry.bone.scale.y = 1 + 0.30 * point;
+          }
           fingerEuler.set(
-            // Sumbu lokal glTF tangan kanan tercermin: tanda curl dibalik per sisi.
-            sign * THREE.MathUtils.degToRad(degs[seg - 1]),
+            // Blender XYZ = Three ZYX. Both paw rolls share local X,
+            // only the lateral (Z) rotation is mirrored across hands.
+            (paw ? -1 : sign) * THREE.MathUtils.degToRad(degs[seg - 1]),
             0,
-            seg === 1 ? sign * THREE.MathUtils.degToRad(spread) : 0,
-            "XYZ",
+            seg === 1 ? (paw ? -sign : sign) * THREE.MathUtils.degToRad(spread) : 0,
+            paw ? "ZYX" : "XYZ",
           );
           fingerQuat.setFromEuler(fingerEuler);
           entry.bone.quaternion.copy(entry.restQuat).multiply(fingerQuat);
@@ -1861,7 +1872,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       }
       mixer.update(0);
     }
-    applyFingerRig();
+    applyFingerRig(evalTime);
 
     if (manualFace) {
       applyFaceControls(flatFace ? { ...manualFace, ...flatFace } : manualFace);
@@ -2226,7 +2237,13 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
 
   async function loadAnimationLibrary(glbUrl = "/shared/animations/halo_clips_all.glb") {
     const loader = new GLTFLoader();
-    const gltf = await loader.loadAsync(glbUrl);
+    const [gltf, hands] = await Promise.all([
+      loader.loadAsync(glbUrl),
+      glbUrl === "/shared/animations/halo_clips_all.glb"
+        ? fetch("/shared/animations/halo_hands.json").then(r => r.ok ? r.json() : null)
+        : null,
+    ]);
+    pawTracks = hands;
     for (const clip of gltf.animations || []) {
       externalClips.set(clip.name, clip);
     }
@@ -2348,6 +2365,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       boneCount: uniqueBones.size,
       mouthMorphs,
       handMorphs,
+      fingerRig: meta?.fingerRig,
       fingerBones: FINGER_NAMES.flatMap((n) => [1, 2].flatMap((seg) =>
         ["L", "R"].map((side) => `Finger${n}${seg}.${side}`)))
         .filter((n) => boneMap.has(n.replace(".", ""))),

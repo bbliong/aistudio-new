@@ -289,7 +289,7 @@ def export_one_cat_showcase(cat_id: str):
         "duration": 8.0,
         "mouthShapes": MOUTH_SHAPES,
         "handShapes": ["Kepal", "Buka", "Tunjuk", "Genggam"],
-        "fingerRig": "v2-megar",
+        "fingerRig": arm.get("finger_rig"),
         "fingerBones": [f"Finger{f}{seg}{side}" for side in (".L", ".R")
                         for f in ("Thumb", "Index", "Middle", "Pinky") for seg in (1, 2)],
         "fingerPresets": ["Santai", "Terbuka", "Melambai", "Menunjuk", "Mengepal", "Menggenggam"],
@@ -305,7 +305,33 @@ def export_one_cat_showcase(cat_id: str):
     print(f"[showcase-cat] {cat_id:8s} -> {out_glb.name} ({out_glb.stat().st_size / 1024:.0f} KB) scale={scale}", flush=True)
 
 
-def export_shared_animation_library():
+def export_hand_tracks(actions, out_path):
+    """Save the per-hand custom properties that the GLB exporter drops.
+
+    Sample in sync with the 12 fps body bake. Each channel starts at frame
+    one. Omit unused channels and compact constant poses to one value.
+    """
+    tracks = {}
+    for name, (act, length) in actions.items():
+        curves = {fc.data_path: fc for layer in act.layers for strip in layer.strips
+                  for bag in strip.channelbags for fc in bag.fcurves}
+        tracks[name] = {}
+        for side in ("L", "R"):
+            channels = {}
+            for key in ("Buka", "Kepal", "Tunjuk", "Genggam"):
+                fc = curves.get(f'pose.bones["Hand.{side}"]["{key}"]')
+                if fc is None:
+                    continue
+                values = [round(min(1.0, max(0.0, fc.evaluate(i))), 3)
+                          for i in range(1, length + 1, 2)]
+                if any(values):
+                    channels[key] = values[:1] if min(values) == max(values) else values
+            tracks[name][side] = channels
+    out_path.write_text(json.dumps({"fps": 12, "clips": tracks}, separators=(",", ":")) + "\n",
+                        encoding="utf-8")
+
+
+def export_shared_animation_library(hands_only=False):
     """Export ALL 71 Popo catalog actions + 5 Extreme Expression clips into one shared animation-only GLB."""
     anim_dir = REPO_ROOT / "shared" / "animations"
     anim_dir.mkdir(parents=True, exist_ok=True)
@@ -327,6 +353,10 @@ def export_shared_animation_library():
         act = bpy.data.actions.get(ent["action"])
         assert act is not None, f"Missing action {ent['action']} in Popo.blend"
         keep_actions[ent["action"]] = (act, int(ent["length"]))
+
+    export_hand_tracks(keep_actions, anim_dir / "halo_hands.json")
+    if hands_only:
+        return
 
     # Also append Ekspresi_Ekstrem_popo from Ekspresi_Ekstrem.blend and split into 5 standalone 54f actions!
     ex_blend = BLENDER_ROOT / "scenes" / "ekspresi-ekstrem" / "Ekspresi_Ekstrem.blend"
@@ -461,6 +491,9 @@ def export_shared_animation_library():
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    if "--hands-only" in argv:
+        export_shared_animation_library(hands_only=True)
+        return
     cats = list(ALL_HALO_CATS)
     if "--cats" in argv:
         idx = argv.index("--cats")

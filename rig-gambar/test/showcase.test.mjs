@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { inflateSync } from "node:zlib";
 import { flatNaokiExpression } from "../engine/naoki_face.js";
-import { FINGER_PRESETS, fingerCurlDegrees, resolveFingerState } from "../engine/finger_rig.js";
+import { FINGER_PRESETS, fingerCurlDegrees, fingerPreset, pawPointAmount, resolveFingerState, samplePawTrack } from "../engine/finger_rig.js";
 
 import {
   SHOWCASE_CHARACTERS,
@@ -869,13 +869,18 @@ test("all 11 Halo cats pass paw splice/baked geometry, UV, skin weight, and fing
       for (let i = 0; i < uv.count; i++) {
         assert.ok(Number.isFinite(uv.getX(i)) && Number.isFinite(uv.getY(i)), `${c.id} ${m.name} non-finite UV`);
       }
-      // Rollout rig jari v2: morph pose lama dipertahankan namanya (driver
+      // Morph pose lama dipertahankan namanya (driver
       // utuh) tetapi tidak lagi membentuk tangan; pose tangan kini lewat
       // 16 tulang Finger* + mesh SM_Tangan chubby megar.
       for (const poseKey of ["Kepal", "Buka", "Tunjuk", "Genggam"]) {
         assert.notEqual(dict[poseKey], undefined, `${c.id} ${m.name} missing morph ${poseKey}`);
       }
-      assert.equal(meta.fingerRig, "v2-megar", `${c.id} meta fingerRig`);
+      assert.equal(meta.fingerRig, "v3-paw", `${c.id} meta fingerRig`);
+      const side = m.name.endsWith(".L") ? "L" : "R";
+      const knuckle = name => gltf.nodes.find(n => n.name === `Finger${name}1.${side}`).translation[0];
+      const sign = side === "L" ? 1 : -1;
+      assert.ok(sign * knuckle("Thumb") > 0.08);
+      assert.ok(sign * (knuckle("Index") - knuckle("Pinky")) > 0.15);
       const nodeNames = gltf.nodes.map((n) => n.name || "");
       assert.equal(nodeNames.filter((n) => n.startsWith("Finger")).length, 16, `${c.id} finger bones`);
       assert.ok(nodeNames.includes("SM_Tangan.L") && nodeNames.includes("SM_Tangan.R"), `${c.id} hand meshes`);
@@ -901,6 +906,44 @@ test("all 11 Halo cats pass paw splice/baked geometry, UV, skin weight, and fing
       }
     }
   }
+});
+
+test("v3 cat paws separate, blend symmetrically and extend only for pointing", () => {
+  const rig = "v3-paw";
+  const open = fingerPreset("Terbuka", rig);
+  assert.ok(open.Thumb.spread > open.Index.spread && open.Index.spread >= 15);
+  assert.ok(open.Pinky.spread < -15);
+  assert.equal(fingerPreset("Terbuka", "v2-megar").Thumb.spread, 14);
+  assert.deepEqual(resolveFingerState({Buka:0, Kepal:0, Tunjuk:0, Genggam:0}, rig), fingerPreset("Santai", rig));
+  const mix = resolveFingerState({Kepal:1, Tunjuk:1}, rig);
+  assert.equal(mix.Index.curl, 0.5);
+  for (const name of Object.keys(FINGER_PRESETS)) {
+    const expected = name === "Menunjuk" ? 1 : 0;
+    assert.ok(Math.abs(pawPointAmount(fingerPreset(name, rig)) - expected) < 1e-9);
+  }
+  const slider = resolveFingerState({ fingers: { Pinky: { spread: -22 } } }, rig);
+  assert.equal(slider.Pinky.spread, -22);
+  assert.deepEqual(slider.Thumb, open.Thumb);
+});
+
+test("Blender hand tracks cover the catalog and preserve one-handed pointing", () => {
+  const read = name => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "shared/animations", name), "utf8"));
+  const hands = read("halo_hands.json");
+  const manifest = read("halo_clips_manifest.json");
+  assert.equal(hands.fps, manifest.fps / manifest.bakedStep);
+  for (const {action, length} of manifest.catalog) {
+    for (const side of ["L","R"]) {
+      for (const samples of Object.values(hands.clips[action][side])) {
+        assert.ok(samples.length === 1 || samples.length === Math.ceil(length / 2));
+        assert.ok(samples.every(v => v >= 0 && v <= 1));
+      }
+    }
+  }
+  const clip = "AN_Popo_47_point";
+  assert.equal(samplePawTrack(hands, clip, "R", 0.5).Tunjuk, 1);
+  assert.equal(samplePawTrack(hands, clip, "R", 3.5/12).Tunjuk, 0.75);
+  assert.deepEqual(samplePawTrack(hands, clip, "L", 0.5), {});
+  assert.equal(samplePawTrack(hands, "rest", "R", 0), null);
 });
 
 test("rig jari v2: preset megar, menunjuk, mengepal, dan morph lama terpetakan", () => {

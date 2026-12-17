@@ -776,7 +776,7 @@
   }, 20000);
 </script>
 <script type="module">
-  import { createThree2DStage } from "./engine/three_2d_stage.js?v=fingerRig3";
+  import { createThree2DStage } from "./engine/three_2d_stage.js?v=fingerRig4";
   import { analyzePcmEnvelope, sampleSpeechLevel } from "./engine/lipsync.js";
   import {
     SHOWCASE_CHARACTERS,
@@ -787,7 +787,7 @@
     evaluateExtremeWebState,
   } from "./engine/showcase_catalog.js?v=fingerRig1";
 
-  import { FINGER_LABELS, FINGER_NAMES, fingerPreset } from "./engine/finger_rig.js";
+  import { FINGER_LABELS, FINGER_NAMES, fingerPreset, resolveFingerState } from "./engine/finger_rig.js?v=3";
   const $ = (id) => document.getElementById(id);
   const canvas = $("stageCanvas");
   const stage = createThree2DStage(canvas, { batchFrames: true });
@@ -876,6 +876,8 @@
       $("btnPlay").textContent = "⏸ Pause";
 
       const caps = stage.getCapabilities();
+      currentFingerRig = caps.fingerRig;
+      resetFingerControls();
       $("hudCharName").textContent = `${c.name} — ${c.subtitle}`;
       $("hudCharSub").textContent = `${c.gender} · Skala Kanon ${c.scale.toFixed(2)} · ${caps.boneCount} Tulang · ${caps.mouthMorphs.length} Morph Mulut · ${caps.handMorphs.length} Morph Jari`;
       $("hudBadges").innerHTML = c.badges
@@ -883,7 +885,9 @@
         .join("");
 
       $("naokiMotionNote").style.display = c.rigType === "halo_cat" ? "none" : "flex";
-      document.querySelector('[data-hand="Auto"]').hidden = c.id !== "naoki";
+      const autoHand = document.querySelector('[data-hand="Auto"]');
+      autoHand.hidden = c.id !== "naoki" && currentFingerRig !== "v3-paw";
+      autoHand.classList.toggle("active", !autoHand.hidden);
       $("charSheetName").textContent = c.name;
       renderCharSheet(c);
       renderMouthSliders(caps.mouthMorphs);
@@ -1027,31 +1031,40 @@
     stage.setManualFace({ ...manualEyeState });
   };
 
-  // Rig jari per-jari: preset + slider tekuk tiap jari (kedua tangan).
-  let fingerState = fingerPreset("Terbuka");
+  // Kontrol manual kedua tangan. Mode otomatis mengikuti masing-masing klip.
+  let currentFingerRig, fingerState;
+  function resetFingerControls() {
+    fingerState = fingerPreset("Terbuka", currentFingerRig);
+    document.querySelectorAll("[data-hand],[data-finger-preset]").forEach(b =>
+      b.classList.toggle("active", b.dataset.hand === "Auto" && !b.hidden));
+    renderFingerSliders();
+  }
   function renderFingerSliders() {
     const box = $("fingerSliders");
     box.innerHTML = "";
-    for (const name of FINGER_NAMES) {
+    const fields = [["curl", "Tekuk", 0, 1, 0.02]];
+    if (currentFingerRig === "v3-paw") fields.push(["spread", "Renggang", -50, 30, 1]);
+    for (const [key, label, min, max, step] of fields) for (const name of FINGER_NAMES) {
       const row = document.createElement("div");
       row.className = "slider-row";
+      const value = () => key === "curl" ? fingerState[name].curl.toFixed(2) : Math.round(fingerState[name].spread) + "°";
       row.innerHTML = `
-        <div class="slider-label"><span>Tekuk ${FINGER_LABELS[name]}</span><b id="fval_${name}">${fingerState[name].curl.toFixed(2)}</b></div>
-        <input type="range" min="0" max="1" step="0.02" value="${fingerState[name].curl}" />`;
+        <div class="slider-label"><span>${label} ${FINGER_LABELS[name]}</span><b>${value()}</b></div>
+        <input aria-label="${label} ${FINGER_LABELS[name]}" type="range" min="${min}" max="${max}" step="${step}" value="${fingerState[name][key]}" />`;
       const inp = row.querySelector("input");
       inp.oninput = () => {
-        fingerState[name].curl = Number(inp.value);
-        $(`fval_${name}`).textContent = fingerState[name].curl.toFixed(2);
-        document.querySelectorAll("[data-finger-preset]").forEach((b) => b.classList.remove("active"));
+        fingerState[name][key] = Number(inp.value);
+        row.querySelector("b").textContent = value();
+        document.querySelectorAll("[data-finger-preset],[data-hand]").forEach((b) => b.classList.remove("active"));
         stage.setHandPose({ fingers: fingerState });
       };
       box.appendChild(row);
     }
   }
-  renderFingerSliders();
+  resetFingerControls();
   document.querySelectorAll("[data-finger-preset]").forEach((btn) => {
     btn.onclick = () => {
-      fingerState = fingerPreset(btn.dataset.fingerPreset);
+      fingerState = fingerPreset(btn.dataset.fingerPreset, currentFingerRig);
       renderFingerSliders();
       stage.setHandPose({ preset: btn.dataset.fingerPreset });
       document.querySelectorAll("[data-finger-preset]").forEach((b) => b.classList.toggle("active", b === btn));
@@ -1063,6 +1076,10 @@
       const mode = btn.dataset.hand;
       const pose = { Kepal: 0, Buka: 0, Tunjuk: 0, Genggam: 0 };
       if (mode !== "Santai" && mode !== "Auto") pose[mode] = 1.0;
+      if (currentFingerRig === "v3-paw") {
+        fingerState = mode === "Auto" ? fingerPreset("Terbuka", currentFingerRig) : resolveFingerState(pose, currentFingerRig);
+        renderFingerSliders();
+      }
       stage.setHandPose(mode==="Auto" ? null : pose);
       document.querySelectorAll("[data-hand]").forEach((b) => b.classList.toggle("active", b === btn));
       document.querySelectorAll("[data-finger-preset]").forEach((b) => b.classList.remove("active"));
@@ -1116,7 +1133,6 @@
     stage.setManualFace(null);
     stage.setHandPose(null);
     stage.setDirectMouth(null);
-    document.querySelectorAll("[data-hand]").forEach((b) => b.classList.remove("active"));
   };
 
   // Speech Presets
@@ -1257,8 +1273,7 @@
       stage.setManualFace(null);
       stage.setDirectMouth(null);
       stage.setHandPose(null);
-      document.querySelectorAll("[data-hand]").forEach(b =>
-        b.classList.toggle("active", b.dataset.hand === "Auto" && activeChar?.id === "naoki"));
+      resetFingerControls();
       $("hudPhase").className = "hud-phase";
       $("hudPhase").textContent = "Mode: Gerakan Live";
     }

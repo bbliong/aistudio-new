@@ -1,13 +1,12 @@
 /**
- * Rig jari per-jari (rollout proof v2 tangan chubby megar).
+ * Rig jari per-jari. Nilai spread dalam derajat sebelum pencerminan.
  *
  * State jari: { Thumb|Index|Middle|Pinky: { curl: 0..1, spread: derajat } }
- * Konvensi spread mengikuti Blender `finger_rig_trial.py` tangan kiri:
+ * Konvensi spread untuk kedua tangan:
  * ibu jari/telunjuk positif = menjauhi tengah, kelingking negatif =
  * menjauhi tengah, ibu jari negatif besar = melipat melintasi telapak.
- * Tanda dibalik otomatis untuk tangan kanan saat diterapkan ke tulang.
  * Curl 1 = tekukan penuh ruas pangkal 72° + ruas ujung 62°
- * (ibu jari 62° + 54°), persis pose proof yang disetujui user.
+ * (ibu jari 62° + 54°).
  */
 
 export const FINGER_NAMES = ["Thumb", "Index", "Middle", "Pinky"];
@@ -29,6 +28,17 @@ export const FINGER_PRESETS = {
   Menggenggam: { Thumb: f(0.42, -22), Index: f(0.72, 5), Middle: f(0.72, 0), Pinky: f(0.72, -6) },
 };
 
+// Siluet telapak Meshy dengan jarak ekstra agar kontur tidak menutup
+// celah. Pakai hanya untuk kucing v3, rig Naoki tetap memakai preset v2.
+const PAW_PRESETS = {
+  Santai: { Thumb: f(0.12, 15), Index: f(0.08, 7), Middle: f(0.12, 0), Pinky: f(0.18, -10) },
+  Terbuka: { Thumb: f(0, 28), Index: f(0, 16), Middle: f(0, 0), Pinky: f(0, -19) },
+  Melambai: { Thumb: f(0.07, 21), Index: f(0.08, 12), Middle: f(0.14, 2), Pinky: f(0.21, -12) },
+  Menunjuk: { Thumb: f(0.85, -48), Index: f(0, 5), Middle: f(1, 0), Pinky: f(0.94, 0) },
+  Mengepal: { Thumb: f(0.49, -46), Index: f(1, 0), Middle: f(1, 0), Pinky: f(0.96, 0) },
+  Menggenggam: { Thumb: f(0.29, 6), Index: f(0.44, 6), Middle: f(0.56, 0), Pinky: f(0.69, -9) },
+};
+
 // Nama morph lama -> preset tulang jari (tombol lama tetap berfungsi).
 const LEGACY_PRESET = {
   Kepal: "Mengepal",
@@ -38,8 +48,8 @@ const LEGACY_PRESET = {
   Santai: "Santai",
 };
 
-export function fingerPreset(name) {
-  const preset = FINGER_PRESETS[name];
+export function fingerPreset(name, rig) {
+  const preset = (rig === "v3-paw" ? PAW_PRESETS : FINGER_PRESETS)[name];
   if (!preset) return null;
   return Object.fromEntries(FINGER_NAMES.map((n) => [n, { ...preset[n] }]));
 }
@@ -51,10 +61,11 @@ export function fingerPreset(name) {
  * - morph lama { Kepal: 1 } / { Buka: .8 } (diblend dari Santai),
  * - null -> null (otomatis / pose netral megar).
  */
-export function resolveFingerState(override) {
+export function resolveFingerState(override, rig) {
   if (!override) return null;
   if (override.fingers) {
-    const base = fingerPreset(override.preset || "Terbuka");
+    const base = fingerPreset(override.preset || "Terbuka", rig);
+    if (!base) return null;
     for (const name of FINGER_NAMES) {
       const v = override.fingers[name];
       if (!v) continue;
@@ -63,22 +74,49 @@ export function resolveFingerState(override) {
     }
     return base;
   }
-  if (override.preset) return fingerPreset(override.preset);
+  if (override.preset) return fingerPreset(override.preset, rig);
   const legacy = Object.entries(LEGACY_PRESET).filter(([k]) => Number(override[k]) > 0);
   if (!legacy.length) {
     // Override kosong {} = pose manual netral (Santai), bukan otomatis.
-    return Object.keys(override).length === 0 ? fingerPreset("Santai") : null;
+    const keys = Object.keys(override);
+    const idle = !keys.length || (rig === "v3-paw" && keys.every(k => Object.hasOwn(LEGACY_PRESET, k)));
+    return idle ? fingerPreset("Santai", rig) : null;
   }
-  const state = fingerPreset("Santai");
+  const state = fingerPreset("Santai", rig);
+  // Cross-fades in the original two-hand tracks overlap. Normalize them
+  // against a fixed neutral pose, keeping sequential blending for v2.
+  const total = rig === "v3-paw" ? Math.max(1, legacy.reduce(
+    (sum, [k]) => sum + Math.min(1, Number(override[k])), 0)) : 1;
+  const neutral = rig === "v3-paw" ? fingerPreset("Santai", rig) : state;
   for (const [morph, presetName] of legacy) {
-    const w = Math.max(0, Math.min(1, Number(override[morph])));
-    const target = FINGER_PRESETS[presetName];
+    const w = Math.max(0, Math.min(1, Number(override[morph]))) / total;
+    const target = fingerPreset(presetName, rig);
     for (const name of FINGER_NAMES) {
-      state[name].curl += (target[name].curl - state[name].curl) * w;
-      state[name].spread += (target[name].spread - state[name].spread) * w;
+      state[name].curl += (target[name].curl - neutral[name].curl) * w;
+      state[name].spread += (target[name].spread - neutral[name].spread) * w;
     }
   }
   return state;
+}
+
+/** Sample Blender Hand.L/R properties on the same clock as the body. */
+export function samplePawTrack(library, clip, side, seconds) {
+  const channels = library?.clips[clip]?.[side];
+  if (!channels) return null;
+  const frame = Math.max(0, seconds * library.fps);
+  const pose = {};
+  for (const [name, values] of Object.entries(channels)) {
+    const i = Math.min(Math.floor(frame), values.length - 1);
+    pose[name] = values[i] + ((values[i + 1] ?? values[i]) - values[i]) * (frame - i);
+  }
+  return pose;
+}
+
+// Aksen siluet kartun saat telunjuk lurus dan dua jari lain terlipat.
+// Nol saat tangan terbuka, mengepal, atau beralih ke pose santai.
+export function pawPointAmount(state) {
+  const folded = Math.min(state.Middle.curl, state.Pinky.curl);
+  return Math.max(0, Math.min(1, (folded - state.Index.curl - 0.45) / 0.49));
 }
 
 /** Sudut tekuk (derajat, positif = menekuk) ruas 1 & 2 untuk satu jari. */

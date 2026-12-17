@@ -1,4 +1,4 @@
-"""Proof tangan chubby megar + rig jari per-jari Popo (TRIAL saja).
+"""Rig telapak kucing Halo. Default trial, --rollout memperbarui master.
 
 Bentuk ulang telapak+jari mengikuti gambar ekspektasi user
 (`.agent-handoff/target-tangan-kucing.webp`): tangan chubby 4 jari total
@@ -22,23 +22,22 @@ tertutup subsurf+outline dan lipatan permukaan. Jadi di file trial ini:
   skinning analitik di koordinat paw: bobot jari mengambil dari bobot
   Hand, pergelangan berbagi dengan Forearm.
 
-Master/live/showcase/karakter lain tidak disentuh; script menolak menulis
-ke file master / path tanpa kata "trial". Klip lama tidak menganimasikan
+Tanpa --rollout, path keluaran wajib memuat "trial". Klip lama tidak menganimasikan
 tulang Finger*, jadi tanpa pose jari tangan trial tampil terbuka megar —
 itu pose netral barunya; pose Kepal/Tunjuk/Genggam kini lewat tulang jari,
 bukan morph lama (kekurangan yang disadari untuk proof ini).
 
 Koordinat paw lokal: x lateral (negatif = sisi ibu jari), d jarak dari
-pergelangan (0..0,275), z kedalaman (positif = depan telapak). Pemetaan
-paw -> ruang armature sama dengan `upgrade_halo_paw.py`:
-    x_b = side * (0.433 + x - 0.016*t),  t = clamp(d/0.105)
+pergelangan, z kedalaman (positif = depan telapak). Balik lateral supaya
+ibu jari ada di atas ketika lengan dijulurkan seperti Meshy a5fe6ce7.
+    x_b = side * (0.433 - x - 0.016*t),  t = clamp(d/0.105)
     y_b = -(0.188 + 0.014*t + z)
     z_b = 0.875 - 0.94*d
 
 Konvensi pose tulang jari (kedua tangan sama):
     rotation_euler.x negatif = menekuk ke depan telapak (curl)
     rotation_euler.z         = menyebar (abduksi); tanda mengikuti sisi:
-                               telunjuk/ibu jari L positif, R negatif;
+                               telunjuk/ibu jari L negatif, R positif;
                                kelingking kebalikannya.
 
 Usage (Blender 5.3), dari root repo:
@@ -84,37 +83,37 @@ FINGERS = {
 # along = seberapa jauh dari pergelangan bobot jari mengambil alih dari Hand;
 # distal = transisi ruas pangkal (1) -> ruas ujung (2).
 FALLOFF = {
-    "Thumb": (0.050, 0.115, 0.120, 0.168),
-    "Index": (0.100, 0.170, 0.205, 0.262),
-    "Middle": (0.100, 0.170, 0.212, 0.275),
-    "Pinky": (0.095, 0.160, 0.192, 0.250),
+    "Thumb": (0.065, 0.130, 0.120, 0.168),
+    "Index": (0.130, 0.190, 0.200, 0.260),
+    "Middle": (0.135, 0.195, 0.210, 0.270),
+    "Pinky": (0.125, 0.185, 0.187, 0.245),
 }
 
 # Garis tengah lobus jari di koordinat paw x. Mask skinning berbasis jarak
 # ke garis tengah ini (softmax): tepi siluet mengikuti jari terdekat secara
 # penuh, alur antar-jari terbagi lembut.
 FINGER_CENTER_X = {"Thumb": -0.140, "Index": -0.085, "Middle": 0.000, "Pinky": 0.085}
-MASK_SIGMA = 0.038
+MASK_SIGMA = 0.028
 
 # Bagian kapsul tangan baru: (pusat paw (x,d,z), jari-jari (rx,rd,rz),
 # rotasi derajat di bidang x-d; positif memiringkan ujung ke -x/ibu jari).
 HAND_PARTS = [
-    ((0.000, 0.100, 0.000), (0.118, 0.108, 0.045), 0),    # telapak bulat
-    ((0.000, 0.000, 0.000), (0.072, 0.090, 0.054), 0),    # pergelangan
-    ((-0.085, 0.225, 0.004), (0.034, 0.075, 0.030), 0),   # telunjuk
-    ((0.000, 0.238, 0.004), (0.035, 0.078, 0.031), 0),    # tengah
-    ((0.085, 0.215, 0.004), (0.033, 0.068, 0.029), 0),    # kelingking
-    ((-0.132, 0.135, 0.014), (0.037, 0.070, 0.032), 38),  # ibu jari
+    ((0.000, 0.096, 0.000), (0.120, 0.109, 0.061), 0),
+    ((0.000, 0.012, 0.000), (0.091, 0.101, 0.077), 0),
+    ((-0.085, 0.214, 0.004), (0.035, 0.086, 0.035), 0),
+    ((0.000, 0.223, 0.004), (0.035, 0.093, 0.036), 0),
+    ((0.085, 0.205, 0.004), (0.034, 0.078, 0.034), 0),
+    ((-0.132, 0.135, 0.014), (0.042, 0.075, 0.038), 38),
 ]
 
 # Garis lekukan telapak: lekukan kecil MIRING asimetris di sisi ibu jari
 # seperti target (bukan busur simetris yang terbaca seperti senyum):
 # mulai tinggi di sisi ibu jari, turun melengkung ke tengah telapak.
 CREASE_POINTS = [
-    (-0.058, 0.122, 0.042),
-    (-0.040, 0.106, 0.047),
-    (-0.018, 0.094, 0.048),
-    (0.008, 0.087, 0.046),
+    (-0.058, 0.122, 0.054),
+    (-0.040, 0.106, 0.059),
+    (-0.018, 0.094, 0.062),
+    (0.008, 0.087, 0.062),
 ]
 
 
@@ -160,10 +159,10 @@ def finger_weights(x: float, d: float) -> dict:
 
 
 def paw_to_armature(side: float, x: float, d: float, z: float = 0.0):
-    """Koordinat paw -> ruang armature (sama dengan upgrade_halo_paw.py)."""
+    """Koordinat paw -> ruang armature, ibu jari ke sisi luar."""
     t = clamp01(d / 0.105)
     return (
-        side * (0.433 + x - 0.016 * t),
+        side * (0.433 - x - 0.016 * t),
         -(0.188 + 0.014 * t + z),
         0.875 - 0.94 * d,
     )
@@ -173,7 +172,7 @@ def armature_to_paw(side: float, xb: float, yb: float, zb: float):
     """Kebalikan paw_to_armature (untuk membaca vertex mesh yang ada)."""
     d = (0.875 - zb) / 0.94
     t = clamp01(d / 0.105)
-    x = side * xb - 0.433 + 0.016 * t
+    x = 0.433 - 0.016 * t - side * xb
     z = -yb - 0.188 - 0.014 * t
     return x, d, z
 
@@ -346,15 +345,23 @@ def build_hand(arm, side_str: str, rollout: bool = False) -> dict:
                  f"SM_TanganKontur{side_str}", f"SM_GarisTelapak{side_str}"):
         old = bpy.data.objects.get(name)
         if old:
+            mesh = old.data
             bpy.data.objects.remove(old, do_unlink=True)
+            if mesh.users == 0:
+                bpy.data.meshes.remove(mesh)
 
     parts = []
-    for (cx, cd, cz), (rx, rd, rz), rot in HAND_PARTS:
+    for i, ((cx, cd, cz), (rx, rd, rz), rot) in enumerate(HAND_PARTS):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, location=(0, 0, 0))
         ob = bpy.context.active_object
         a = math.radians(rot)
         for v in ob.data.vertices:
-            px, py, pz = v.co.x * rx, v.co.y * rd, v.co.z * rz
+            # Bulatkan ujung seperti lobus Meshy. Pangkal masuk cukup jauh
+            # ke telapak sehingga sambungannya tetap utuh saat ditekuk.
+            t = v.co.y
+            if i >= 2:
+                t = math.copysign(1 - (1 - abs(t)) ** 1.6, t)
+            px, py, pz = v.co.x * rx, t * rd, v.co.z * rz
             qx = px * math.cos(a) - py * math.sin(a)
             qd = px * math.sin(a) + py * math.cos(a)
             v.co = Vector(paw_to_armature(side, cx + qx, cd + qd, cz + pz))
@@ -366,12 +373,27 @@ def build_hand(arm, side_str: str, rollout: bool = False) -> dict:
     bpy.context.view_layer.objects.active = parts[0]
     bpy.ops.object.join()
     hand = bpy.context.active_object
+    # Satukan enam volume sebelum skinning. Permukaan yang saling tembus
+    # menghasilkan garis palsu di pangkal jari dan pergelangan.
+    hand.data.remesh_voxel_size = 0.007
+    hand.data.use_remesh_preserve_volume = True
+    bpy.ops.object.voxel_remesh()
+    bm = bmesh.new()
+    bm.from_mesh(hand.data)
+    for _ in range(5):
+        bmesh.ops.smooth_vert(bm, verts=list(bm.verts), factor=0.65,
+                              use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    assert all(e.is_manifold for e in bm.edges), "Telapak terbuka"
+    bm.to_mesh(hand.data)
+    bm.free()
     hand.name = f"SM_Tangan{tag}{side_str}"
     hand.data.name = hand.name
-    # Tekstur bulu/kontur datar (krem/cokelat), UV konstan di wilayah krem.
+    # Center of the original paw on each side of the Halo frontal atlas.
+    # V=0.85 samples the sleeve instead, leaving a stripe at the wrist.
     uv = hand.data.uv_layers.active or hand.data.uv_layers.new(name="UVMap")
     for loop in uv.data:
-        loop.uv = (0.585, 0.85)
+        loop.uv = (0.585 if side_str == ".L" else 0.460, 0.770)
     hand.data.materials.append(bpy.data.materials["01 • Bulu | UV"])
     for poly in hand.data.polygons:
         poly.use_smooth = True
@@ -397,7 +419,7 @@ def build_hand(arm, side_str: str, rollout: bool = False) -> dict:
     outline.data.materials.clear()
     outline.data.materials.append(bpy.data.materials["02 • Kontur | UV"])
     dsp = outline.modifiers.new("Kontur • ketebalan", "DISPLACE")
-    dsp.strength = -0.0085  # normal terbalik: negatif = mengembang keluar
+    dsp.strength = -0.0055  # normal terbalik: negatif = mengembang keluar
     dsp.mid_level = 0.0
 
     # Garis lekukan telapak: tabung kecil mengikuti busur di depan telapak,
@@ -444,7 +466,7 @@ def _build_crease(arm, side_str: str, rollout: bool = False):
             for s in range(sides):
                 faces.append((base + s, base + (s + 1) % sides,
                               base + sides + (s + 1) % sides, base + sides + s))
-    me = bpy.data.meshes.new(f"SM_GarisTelapak{"" if rollout else "Trial"}{side_str}")
+    me = bpy.data.meshes.new(f"SM_GarisTelapak{'' if rollout else 'Trial'}{side_str}")
     me.from_pydata(verts, [], faces)
     me.update()
     crease = bpy.data.objects.new(me.name, me)
@@ -495,7 +517,7 @@ def build_trial(cat: str, out_path: Path, rollout: bool = False) -> dict:
             drivers_before = [fc.data_path for fc in
                               obj.data.shape_keys.animation_data.drivers]
         bones = add_finger_bones(arm, side_str)
-        collapsed = collapse_old_hand(arm, obj, side_str)
+        collapsed = 0 if arm.get("finger_rig") else collapse_old_hand(arm, obj, side_str)
         hand_stats = build_hand(arm, side_str, rollout)
         sk_after = [k.name for k in obj.data.shape_keys.key_blocks]
         drivers_after = []
@@ -523,9 +545,9 @@ def build_trial(cat: str, out_path: Path, rollout: bool = False) -> dict:
     finger_paths = _action_finger_paths(bpy)
     assert not finger_paths, f"klip lama menyentuh tulang jari: {finger_paths}"
     if rollout:
-        arm["finger_rig"] = "v2-megar"
+        arm["finger_rig"] = "v3-paw"
         for side_str in (".L", ".R"):
-            bpy.data.objects[f"SM_Tangan{side_str}"]["finger_rig"] = "v2-megar"
+            bpy.data.objects[f"SM_Tangan{side_str}"]["finger_rig"] = arm["finger_rig"]
     report["actions"] = len(actions_after)
     report["finger_bones"] = sorted(b.name for b in finger_bones)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -564,7 +586,7 @@ def _spread(arm, side_str, amounts):
     side = 1.0 if side_str == ".L" else -1.0
     for finger, deg in amounts.items():
         arm.pose.bones[bone_name(finger, 1, side_str)].rotation_euler.z = \
-            side * math.radians(deg)
+            -side * math.radians(deg)
 
 
 # Rotasi lengan hasil sweep numerik (tulang Y Hand -> atas dunia, tulang Z
