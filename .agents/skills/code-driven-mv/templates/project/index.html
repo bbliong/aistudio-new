@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MV preview</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0c0b0f; overflow: hidden; display: flex; align-items: center; justify-content: center; font-family: system-ui, "Microsoft YaHei", sans-serif; }
+  #stage { width: 100vw; height: 100vh; object-fit: contain; display: block; }
+  #bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; background: rgba(20,18,24,.86); color: #eee; padding: 8px 16px; border-radius: 999px; font-size: 13px; }
+  #bar button { background: #e0a050; border: 0; border-radius: 999px; padding: 5px 14px; font-weight: 700; cursor: pointer; }
+  #scrub { width: 46vw; }
+  body.export #bar { display: none; }
+  body.export #stage { width: auto; height: auto; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="bar"><button id="play">▶</button><input id="scrub" type="range" min="0" max="1" step="0.001" value="0"><span id="lbl">0.00</span><label><input id="hud" type="checkbox"> HUD</label></div>
+<audio id="song" preload="auto"></audio>
+<script src="build/data.js"></script>
+<script src="engine/mvkit.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const exportMode = q.has('export');
+  if (exportMode) document.body.classList.add('export');
+  MV.hud = q.has('hud');
+  await MV.init(document.getElementById('stage'));
+  if (exportMode) return;                                   // render.py drives MV.renderFrame(t)
+  const audio = document.getElementById('song'), scrub = document.getElementById('scrub'), lbl = document.getElementById('lbl'), btn = document.getElementById('play'), hud = document.getElementById('hud');
+  audio.src = (MV_DATA.meta && MV_DATA.meta.audio) || 'song.mp3';
+  scrub.max = MV.duration; hud.checked = MV.hud; hud.onchange = () => { MV.hud = hud.checked; draw(); };
+  let playing = false, t = +(q.get('t') || 0);
+  const draw = () => { MV.renderFrame(t); scrub.value = t; const sh = MV_DATA.shots[MV.shotIndexAt(t)]; lbl.textContent = `${t.toFixed(2)}s  ${sh ? sh.id : ''}`; };
+  const loop = () => { if (!playing) return; t = audio.currentTime; draw(); requestAnimationFrame(loop); };
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? '❚❚' : '▶'; if (playing) { audio.currentTime = t; audio.play(); loop(); } else audio.pause(); };
+  scrub.oninput = () => { t = +scrub.value; if (playing) audio.currentTime = t; else draw(); };
+  addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); btn.onclick(); } if (e.code === 'ArrowRight') { t += e.shiftKey ? 1 : 1 / MV.fps; draw(); } if (e.code === 'ArrowLeft') { t = Math.max(0, t - (e.shiftKey ? 1 : 1 / MV.fps)); draw(); } });
+  draw();
+})();
+</script>
+</body>
+</html>
