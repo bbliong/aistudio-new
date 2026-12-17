@@ -70,23 +70,24 @@ sys.dont_write_bytecode = True
 
 # Nama jari -> (base, mid, tip) dalam koordinat paw (x, d, z), mengikuti
 # lobus tangan baru: telunjuk/tengah/kelingking di x -0,085/0/+0,085,
-# ibu jari diagonal ke x -0,168. Ujung jari d 0,24..0,275 (pendek gemuk:
-# lebar lobus ~0,068, panjang tampak di atas telapak ~0,07).
+# ibu jari diagonal ke x -0,180. Revisi v2: ujung jari d 0,283..0,316
+# (lebih panjang mendekati target, tetap gemuk: lebar lobus ~0,068,
+# panjang tampak di atas telapak ~0,10).
 FINGERS = {
-    "Thumb": ((-0.095, 0.085, 0.010), (-0.135, 0.135, 0.014), (-0.168, 0.178, 0.014)),
-    "Index": ((-0.085, 0.150, 0.004), (-0.085, 0.210, 0.004), (-0.085, 0.262, 0.004)),
-    "Middle": ((0.000, 0.155, 0.004), (0.000, 0.218, 0.004), (0.000, 0.275, 0.004)),
-    "Pinky": ((0.085, 0.145, 0.004), (0.085, 0.200, 0.004), (0.085, 0.250, 0.004)),
+    "Thumb": ((-0.095, 0.085, 0.010), (-0.142, 0.142, 0.014), (-0.180, 0.190, 0.014)),
+    "Index": ((-0.085, 0.150, 0.004), (-0.085, 0.228, 0.004), (-0.085, 0.300, 0.004)),
+    "Middle": ((0.000, 0.155, 0.004), (0.000, 0.238, 0.004), (0.000, 0.316, 0.004)),
+    "Pinky": ((0.085, 0.145, 0.004), (0.085, 0.216, 0.004), (0.085, 0.283, 0.004)),
 }
 
 # Rentang falloff per jari: (along_start, along_full, distal_start, distal_full)
 # along = seberapa jauh dari pergelangan bobot jari mengambil alih dari Hand;
 # distal = transisi ruas pangkal (1) -> ruas ujung (2).
 FALLOFF = {
-    "Thumb": (0.050, 0.110, 0.110, 0.155),
-    "Index": (0.100, 0.165, 0.185, 0.235),
-    "Middle": (0.100, 0.165, 0.190, 0.245),
-    "Pinky": (0.095, 0.155, 0.175, 0.225),
+    "Thumb": (0.050, 0.115, 0.120, 0.168),
+    "Index": (0.100, 0.170, 0.205, 0.262),
+    "Middle": (0.100, 0.170, 0.212, 0.275),
+    "Pinky": (0.095, 0.160, 0.192, 0.250),
 }
 
 # Garis tengah lobus jari di koordinat paw x. Mask skinning berbasis jarak
@@ -100,18 +101,20 @@ MASK_SIGMA = 0.038
 HAND_PARTS = [
     ((0.000, 0.100, 0.000), (0.118, 0.108, 0.045), 0),    # telapak bulat
     ((0.000, 0.000, 0.000), (0.072, 0.090, 0.054), 0),    # pergelangan
-    ((-0.085, 0.205, 0.004), (0.034, 0.058, 0.030), 0),   # telunjuk
-    ((0.000, 0.215, 0.004), (0.035, 0.060, 0.031), 0),    # tengah
-    ((0.085, 0.198, 0.004), (0.033, 0.053, 0.029), 0),    # kelingking
-    ((-0.122, 0.125, 0.014), (0.037, 0.060, 0.032), 38),  # ibu jari
+    ((-0.085, 0.225, 0.004), (0.034, 0.075, 0.030), 0),   # telunjuk
+    ((0.000, 0.238, 0.004), (0.035, 0.078, 0.031), 0),    # tengah
+    ((0.085, 0.215, 0.004), (0.033, 0.068, 0.029), 0),    # kelingking
+    ((-0.132, 0.135, 0.014), (0.037, 0.070, 0.032), 38),  # ibu jari
 ]
 
-# Garis lekukan telapak (busur kecil di depan telapak, koordinat paw).
+# Garis lekukan telapak: lekukan kecil MIRING asimetris di sisi ibu jari
+# seperti target (bukan busur simetris yang terbaca seperti senyum):
+# mulai tinggi di sisi ibu jari, turun melengkung ke tengah telapak.
 CREASE_POINTS = [
-    (-0.036, 0.098, 0.045),
-    (-0.014, 0.084, 0.048),
-    (0.014, 0.083, 0.048),
-    (0.036, 0.094, 0.044),
+    (-0.058, 0.122, 0.042),
+    (-0.040, 0.106, 0.047),
+    (-0.018, 0.094, 0.048),
+    (0.008, 0.087, 0.046),
 ]
 
 
@@ -128,12 +131,12 @@ def finger_masks(x: float, d: float) -> dict:
     """Mask wilayah jari: softmax jarak ke garis tengah lobus (jumlah = 1)."""
     centers = dict(FINGER_CENTER_X)
     # Ibu jari diagonal: pangkal x~-0,10, ujung x~-0,165.
-    centers["Thumb"] = max(-0.165, -0.10 - 0.45 * max(0.0, d - 0.08))
+    centers["Thumb"] = max(-0.178, -0.10 - 0.48 * max(0.0, d - 0.08))
     raw = {}
     for name, cx in centers.items():
         w = math.exp(-(((x - cx) / MASK_SIGMA) ** 2))
         if name == "Thumb":
-            w *= 1.0 - smoothstep(0.17, 0.23, d)  # di atas ujung ibu jari bukan ibu jari
+            w *= 1.0 - smoothstep(0.185, 0.25, d)  # di atas ujung ibu jari bukan ibu jari
         raw[name] = w
     total = sum(raw.values())
     return {k: v / total for k, v in raw.items()}
@@ -288,7 +291,7 @@ def _skin_hand_object(arm, hand, side_str: str) -> dict:
             groups[bone_name(finger, 1, side_str)].add([v.index], rest * w1, "REPLACE")
             groups[bone_name(finger, 2, side_str)].add([v.index], rest * w2, "REPLACE")
         groups["Tinta"].add([v.index], 0.9, "REPLACE")
-        if d > 0.23:  # ujung jari: ruas ujung harus dominan
+        if d > 0.26:  # ujung jari: ruas ujung harus dominan
             distal = sum(w2 for _w1, w2 in fracs.values())
             stats["tip_distal_min"] = min(stats["tip_distal_min"], distal)
     return stats
@@ -398,7 +401,7 @@ def _build_crease(arm, side_str: str):
                                   + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
                                   + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t))
     samples.append(pts[-1])
-    radius, sides = 0.0032, 8
+    radius, sides = 0.0028, 8
     verts, faces = [], []
     for i, p in enumerate(samples):
         tangent = (samples[min(i + 1, len(samples) - 1)]
@@ -569,10 +572,16 @@ def pose_melambai(arm, side=".R"):
 
 def pose_menunjuk(arm, side=".R"):
     _apply_arm(arm, side, ARM_UP_R)
+    # Revisi v2: tekuk forearm menyamping supaya telunjuk lurus horizontal
+    # ke samping seperti target (bukan mengarah ke atas). Sweep numerik:
+    # Forearm.R rotation_euler.z +85 -> arah telunjuk dunia (+0,99, 0,16, 0);
+    # +82 memberi sedikit angkat seperti panel target.
+    mirror = 1.0 if side == ".R" else -1.0
+    arm.pose.bones[f"Forearm{side}"].rotation_euler.z += mirror * math.radians(82)
     for finger in ("Middle", "Pinky"):
         _curl(arm, finger, side, 70, 60)
-    _curl(arm, "Thumb", side, 40, 34)
-    _spread(arm, side, {"Thumb": -30, "Index": 6})
+    _curl(arm, "Thumb", side, 62, 54)
+    _spread(arm, side, {"Thumb": -42, "Index": 6})
     arm.pose.bones[bone_name("Index", 1, side)].rotation_euler.x = math.radians(6)
 
 
@@ -586,6 +595,13 @@ def pose_mengepal(arm, side=".R"):
 
 def pose_pinggul(arm, side=".R"):
     _apply_arm(arm, side, ARM_HIP_R)
+    # Revisi v2: forearm ditekuk supaya tangan menempel pinggul DI DEPAN
+    # torso dan siku terbaca keluar (sweep 2 sumbu: Forearm.R x +30, z +10
+    # -> tangan (-0,45, -0,24, 0,92), siku tetap (-0,48, -0,09, 1,15)).
+    mirror = 1.0 if side == ".R" else -1.0
+    fore = arm.pose.bones[f"Forearm{side}"]
+    fore.rotation_euler.x += mirror * math.radians(30)
+    fore.rotation_euler.z += mirror * math.radians(10)
     _spread(arm, side, {"Thumb": 6, "Index": 3, "Pinky": -4})
 
 
@@ -659,7 +675,8 @@ def render_sheet(arm, out_png: Path, target_image=None, tile=520):
     # Tampilkan hanya lengan kanan + tangan trial (+ torso untuk pinggul);
     # objek lain disembunyikan selama render proof.
     keep = {"SM_TanganTrial.R", "SM_TanganTrialKontur.R",
-            "SM_GarisTelapakTrial.R", "SM_Torso", "BolaGenggamProof"}
+            "SM_GarisTelapakTrial.R", "SM_Torso", "SM_Lengan.R",
+            "BolaGenggamProof"}
     hidden = {}
     for ob in bpy.data.objects:
         hidden[ob.name] = ob.hide_render
@@ -677,17 +694,26 @@ def render_sheet(arm, out_png: Path, target_image=None, tile=520):
             head = arm.matrix_world @ hand_pb.head
             tail = arm.matrix_world @ hand_pb.tail
             finger_dir = (tail - head).normalized()
-            target = head + finger_dir * 0.13 + Vector((-0.055, 0, 0))
+            target = head + finger_dir * 0.155 + Vector((-0.055, 0, 0))
             torso = bpy.data.objects.get("SM_Torso")
+            arm_mesh = bpy.data.objects.get("SM_Lengan.R")
             if label.startswith("5"):
+                # Panel pinggul: LENGAN kanan + tangan tampil penuh. Torso
+                # disembunyikan di panel ini: materialnya sama dengan lengan
+                # sehingga dari sudut mana pun lengan menyatu siluet torso
+                # dan tidak terbaca (terbukti 3 iterasi render).
                 if torso:
-                    torso.hide_render = False
-                cam_data.ortho_scale = 0.62
-                target = head + finger_dir * 0.05 + Vector((0.10, 0, 0.10))
+                    torso.hide_render = True
+                if arm_mesh:
+                    arm_mesh.hide_render = False
+                cam_data.ortho_scale = 0.78
+                target = head + finger_dir * 0.05 + Vector((-0.10, 0, 0.18))
             else:
                 if torso:
                     torso.hide_render = True
-                cam_data.ortho_scale = 0.40
+                if arm_mesh:
+                    arm_mesh.hide_render = True
+                cam_data.ortho_scale = 0.45
             if label.startswith("6"):
                 # Bola sedikit di belakang bidang jari agar lobus jari
                 # yang menekuk tetap terbaca membungkus bola.
@@ -696,7 +722,11 @@ def render_sheet(arm, out_png: Path, target_image=None, tile=520):
                 ball.hide_render = False
             else:
                 ball.hide_render = True
-            cam.location = target + Vector((0, -4, 0))
+            # Panel pinggul dari tiga perempat depan-samping: dari depan
+            # persis lengan menyatu siluet torso (material sama), sudut ini
+            # memisahkan lengan dari torso seperti panel target.
+            cam_offset = Vector((0, -4, 0))
+            cam.location = target + cam_offset
             cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
             png = work / f"tile_{i:02d}.png"
             sc.render.filepath = str(png)

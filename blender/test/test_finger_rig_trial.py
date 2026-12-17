@@ -39,8 +39,8 @@ class FingerWeights(unittest.TestCase):
         self.assertLess(total(finger_weights(-0.085, 0.05)), 0.05)
 
     def test_ujung_jari_didominasi_ruas_ujung_jari_yang_benar(self):
-        cases = {"Thumb": (-0.16, 0.17), "Index": (-0.085, 0.255),
-                 "Middle": (0.0, 0.265), "Pinky": (0.085, 0.24)}
+        cases = {"Thumb": (-0.172, 0.182), "Index": (-0.085, 0.292),
+                 "Middle": (0.0, 0.306), "Pinky": (0.085, 0.274)}
         for finger, (x, d) in cases.items():
             fracs = finger_weights(x, d)
             self.assertGreater(fracs[finger][1], 0.6, (finger, fracs))
@@ -49,7 +49,7 @@ class FingerWeights(unittest.TestCase):
                     self.assertLess(w1 + w2, 0.25, (finger, other, fracs))
 
     def test_pangkal_jari_didominasi_ruas_pangkal(self):
-        fracs = finger_weights(-0.085, 0.17)
+        fracs = finger_weights(-0.085, 0.19)
         self.assertGreater(fracs["Index"][0], fracs["Index"][1])
 
     def test_pemetaan_paw_armature_bolak_balik(self):
@@ -73,12 +73,20 @@ class HandGeometry(unittest.TestCase):
             self.assertGreaterEqual(b - a, 0.08)
         for w in widths:
             self.assertLessEqual(w, 0.07)
+        # Revisi v2: lobus jari lebih panjang mendekati target (rd >= 0,068).
+        for i in (2, 3, 4):
+            self.assertGreaterEqual(HAND_PARTS[i][1][1], 0.068)
         # Ibu jari diagonal di sisi negatif, ujungnya di luar telapak.
         thumb = HAND_PARTS[5][0]
         self.assertLess(thumb[0], -0.10)
-        # Garis lekukan telapak di depan permukaan telapak (z > 0,04).
+        # Garis lekukan telapak di depan permukaan telapak (z > 0,04) dan
+        # miring asimetris (turun monoton dari sisi ibu jari), bukan busur
+        # simetris yang terbaca seperti senyum.
         for _x, _d, z in CREASE_POINTS:
             self.assertGreater(z, 0.04)
+        ds = [d for _x, d, _z in CREASE_POINTS]
+        self.assertEqual(ds, sorted(ds, reverse=True))
+        self.assertGreater(ds[0] - ds[-1], 0.025)
 
 
 if __name__ == "__main__":
