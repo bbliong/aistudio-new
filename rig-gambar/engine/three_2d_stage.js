@@ -1,6 +1,6 @@
 import { attachNaokiActing, poseMeshyArms, softenRaisedWrists, alignNaokiFeet, fitSleeveCaps } from "./naoki_meshy.js?v=14";
-import { installNaokiHands, contactPose } from "./naoki_hands.js?v=3";
-import { fitHaloPaw, markPawCreases, pawCreases } from "./halo_paw.js?v=3";
+import { installNaokiHands, contactPose } from "./naoki_hands.js?v=4";
+import { fitHaloPaw, markPawCreases, pawCreases } from "./halo_paw.js?v=4";
 import { flatNaokiExpression, naokiPerformance } from "./naoki_face.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -250,7 +250,7 @@ const COMPOSITE_FRAG = /* glsl */ `
   uniform int uBgMode;          // 0 = Bluey Sky Gradient, 1 = Image Texture
   uniform vec4 uBgCrop;         // (uMin, vMin, uSpan, vSpan) for multi-cut camera zoom/pan
   uniform int uDoorOcclusion;   // 1 = replay foreground door-leaf pixels over character (Shot 05)
-  uniform int uHaloInnerLines;  // 1 = Halo seams + chin shadow, 2 = flat human ink
+  uniform int uHaloInnerLines;  // 1 = Halo seams + chin shadow, 2 = flat human ink, 3 = Halo seams + Naoki finger ink
   uniform vec2 uResolution;
   uniform float uOutlinePx;
   uniform float uNear;
@@ -300,7 +300,8 @@ const COMPOSITE_FRAG = /* glsl */ `
     }
 
     // Subtle 2D flat chin cel-shadow cast by Head (0.30) onto upper Torso (0.20) for Halo white-fur readability
-    if (uHaloInnerLines == 1 && abs(centerMask.a - 0.20) < 0.04) {
+    bool haloSeams = (uHaloInnerLines == 1 || uHaloInnerLines == 3);
+    if (haloSeams && abs(centerMask.a - 0.20) < 0.04) {
       vec2 texel = 1.0 / uResolution;
       vec4 above1 = texture2D(tMask, vUv + vec2(0.0, 7.0 * texel.y));
       vec4 above2 = texture2D(tMask, vUv + vec2(0.0, 13.0 * texel.y));
@@ -353,20 +354,20 @@ const COMPOSITE_FRAG = /* glsl */ `
               float nDepth = linearizeDepth(texture2D(tDepth, suv).r);
               float depthGap = cDepth - nDepth;
               // Halo paw self-overlap (curled fingers / thumb over knuckles): ink only on real depth steps
-              if (uHaloInnerLines == 1 && idDiff <= 0.08 && centerMask.a > 0.52 && centerMask.a < 0.57
-                  && nMask.a > 0.52 && nMask.a < 0.57 && depthGap > 0.018) {
-                float limP = uOutlinePx * 0.6;
+              if (haloSeams && idDiff <= 0.08 && centerMask.a > 0.52 && centerMask.a < 0.57
+                  && nMask.a > 0.52 && nMask.a < 0.57 && depthGap > 0.012) {
+                float limP = uOutlinePx * 0.8;
                 if (rad <= limP + 0.35) {
                   innerHits++;
-                  float wP = smoothstep(0.018, 0.05, depthGap) * smoothstep(limP + 0.45, limP * 0.18, rad);
+                  float wP = smoothstep(0.012, 0.04, depthGap) * smoothstep(limP + 0.45, limP * 0.18, rad);
                   if (wP > bestInnerEdge) { bestInnerEdge = wP; innerCol = nMask.rgb; }
                 }
                 continue;
               }
               // Naoki: thin ink between separate finger meshes (distinct hand sub-ids)
-              if (uHaloInnerLines == 2 && centerMask.a > 0.49 && centerMask.a < 0.57
+              if ((uHaloInnerLines == 2 || uHaloInnerLines == 3) && centerMask.a > 0.49 && centerMask.a < 0.57
                   && nMask.a > 0.49 && nMask.a < 0.57 && idDiff > 0.006 && depthGap >= 0.0) {
-                float limF = uOutlinePx * 0.75;
+                float limF = uOutlinePx * 0.95;
                 if (rad < limF + 0.01) {
                   innerHits++;
                   bestInnerEdge = max(bestInnerEdge, smoothstep(0.0, 0.65, limF + 0.3 - rad));
@@ -374,7 +375,7 @@ const COMPOSITE_FRAG = /* glsl */ `
                 }
                 continue;
               }
-              bool isSelfJacketEdge = (uHaloInnerLines == 1 && idDiff <= 0.08 && abs(centerMask.a - 0.20) < 0.04 && abs(nMask.a - 0.20) < 0.04 && depthGap > 0.13);
+              bool isSelfJacketEdge = (haloSeams && idDiff <= 0.08 && abs(centerMask.a - 0.20) < 0.04 && abs(nMask.a - 0.20) < 0.04 && depthGap > 0.13);
               if (idDiff > 0.08 || isSelfJacketEdge) {
                 if (uHaloInnerLines == 2) {
                   // Naoki uses one solid ink at garment boundaries, no tint or cel shadow.
@@ -388,7 +389,7 @@ const COMPOSITE_FRAG = /* glsl */ `
                   continue;
                 }
                 bool isEyeLidEdge = (centerMask.a < 0.14 && abs(nMask.a - 0.2) < 0.04);
-                bool isHaloPartSeam = (uHaloInnerLines == 1 && centerMask.a > 0.15 && nMask.a > 0.15);
+                bool isHaloPartSeam = (haloSeams && centerMask.a > 0.15 && nMask.a > 0.15);
                 bool isCenterArm = (centerMask.a >= 0.40 && centerMask.a <= 0.56);
                 bool isNeighborArm = (nMask.a >= 0.40 && nMask.a <= 0.56);
                 if (!isSelfJacketEdge && isHaloPartSeam && isCenterArm && isNeighborArm) {
@@ -1204,7 +1205,10 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     characterRoots.add(root);
     pivot.add(root);
 
-    compUniforms.uHaloInnerLines.value = human ? 2 : isHaloCat ? 1 : 0;
+    // Naoki flat (meshyAsset) keeps Halo seam behaviour but also needs the
+    // finger sub-id ink (mode 3); with plain mode 1 that branch never fired
+    // and her fingers merged into one lobe.
+    compUniforms.uHaloInnerLines.value = human ? 2 : meshyAsset ? 3 : isHaloCat ? 1 : 0;
     let capturedSkeleton = null;
     root.traverse((obj) => {
       if (obj.isBone && obj.name === "Root") {

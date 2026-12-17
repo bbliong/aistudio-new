@@ -11,6 +11,49 @@ from collections import Counter
 from pathlib import Path
 
 
+def separate_fingers(points):
+    """Deepen the webbing notches so fingers read as separate lobes at
+    normal showcase size (the raw scan merges into one mitten lobe).
+
+    Local paw space: x = lateral (thumb at -x, pinky at +x),
+    d = wrist->fingertip, z = thickness. Separator lines sit between
+    thumb/index, index/middle and middle/pinky. Finger lobes drift a
+    little away from the separators, notch valleys pull back along d,
+    and the surface pinches in z along each separator so the crease
+    shading (markPawCreases) and the 3/4 silhouette both show a groove.
+    Topology is unchanged; overall hand shape/size is preserved.
+    """
+    def smooth(a, b, v):
+        u = max(0.0, min(1.0, (v - a) / (b - a)))
+        return u * u * (3 - 2 * u)
+
+    separators = [(-0.098, 0.018), (-0.008, 0.024), (0.088, 0.022)]
+    # Lateral drift knots: (x, dx); zero at each separator, outward at lobes.
+    knots = [(-0.20, -0.012), (-0.15, -0.010), (-0.098, 0.0), (-0.04, -0.009),
+             (-0.008, 0.0), (0.04, 0.004), (0.088, 0.0), (0.12, 0.011),
+             (0.16, 0.013)]
+
+    def drift(x):
+        if x <= knots[0][0]:
+            return knots[0][1]
+        for (x0, y0), (x1, y1) in zip(knots, knots[1:]):
+            if x <= x1:
+                t = (x - x0) / (x1 - x0)
+                return y0 + t * t * (3 - 2 * t) * (y1 - y0)
+        return knots[-1][1]
+
+    out = []
+    for x, d, z in points:
+        nx = x + drift(x) * smooth(0.10, 0.18, d)
+        nd, nz = d, z
+        for sep, depth in separators:
+            g = math.exp(-((x - sep) / 0.014) ** 2)
+            nd -= depth * g * smooth(0.14, 0.205, d)
+            nz *= 1 - 0.38 * g * smooth(0.12, 0.18, d)
+        out.append([round(nx, 6), round(nd, 6), round(nz, 6)])
+    return out
+
+
 def extract(path):
     data = Path(path).read_bytes()
     end = 20 + struct.unpack_from("<I", data, 12)[0]
@@ -118,12 +161,24 @@ def extract(path):
             j += 1
     assert boundary() == {tuple(sorted((k, (k + 1) % 32))) for k in range(32)}
     return dict(
-        points=[[round(v, 6) for v in p] for p in local],
+        points=separate_fingers(local),
         indices=[i for face in faces for i in face],
+        fingerSeparation=1,
     )
 
 
 if __name__ == "__main__":
-    result = extract(sys.argv[1])
     out = Path(__file__).resolve().parents[2]/"shared/characters/halo-paw.json"
+    if sys.argv[1] == "--separate-existing":
+        # Apply separate_fingers() to the committed halo-paw.json in place
+        # (the original Meshy GLB is not in the repo). Idempotent.
+        result = json.loads(out.read_text(encoding="utf-8"))
+        if result.get("fingerSeparation"):
+            print("halo-paw.json already finger-separated, nothing to do")
+            sys.exit(0)
+        result["points"] = separate_fingers(result["points"])
+        result["fingerSeparation"] = 1
+    else:
+        result = extract(sys.argv[1])
     out.write_text(json.dumps(result,separators=(",",":"))+"\n",encoding="utf-8")
+    print(f"wrote {out} ({len(result['points'])} points)")

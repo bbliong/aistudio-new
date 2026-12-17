@@ -1,6 +1,19 @@
 # Handoff Puppet Studio untuk AI berikutnya
 
-## Status terbaru (Selesai)
+## Status terbaru — jari terpisah terbaca di ukuran normal (17 Des 2026)
+
+User menilai jari tangan "menempel semua" di showcase. Akar masalahnya keterbacaan, bukan model rusak: takik antar-jari telapak Halo dangkal, garis lekukan concavity hanya jadi bintik sub-piksel, dan tinta pemisah jari Naoki tidak pernah menyala (meta flat `rigType: halo_cat` membuat `uHaloInnerLines == 1`, sedangkan cabang tinta jari mensyaratkan `== 2`).
+
+Perbaikan yang sudah diterapkan ke 11 kucing Halo + Naoki:
+
+1. **Geometri telapak** (`rig-gambar/tools/extract_halo_paw.py::separate_fingers`, diterapkan ke `shared/characters/halo-paw.json`, penanda `"fingerSeparation": 1`): lobus jari bergeser sedikit menjauhi garis pemisah, lembah takik ditarik mundur, permukaan terjepit di garis pemisah. Topologi dan bentuk tangan keseluruhan tidak berubah. Mode `--separate-existing` menerapkan transformasi yang sama ke JSON yang sudah ada (GLB Meshy sumber tidak ada di repo), idempoten.
+2. **Re-bake** (`blender/tools/halo_cats/upgrade_halo_paw.py --cats all --force --check`): flag `--force` baru untuk bake ulang kucing yang sudah `halo_paw_baked` (aman: semua di atas ring pergelangan dipertahankan). Spread pose `Buka` diperlebar (fan dari buku jari), dicerminkan di `rig-gambar/engine/halo_paw.js::fitHaloPaw`. Seluruh 11 `<cat>_showcase.glb` diekspor ulang (`export_showcase_assets.py --cats all --cats-only`).
+3. **Garis pemisah per-fragment** (`rig-gambar/engine/halo_paw.js::pawCreases`, cache key `halo-paw-4`): garis kontinu di tiga garis pemisah jari dalam koordinat lokal telapak, membungkus depan-belakang sehingga terbaca dari depan dan 3/4; crease concavity jadi shading pendukung. Versi modul dinaikkan (`halo_paw.js?v=4`, `naoki_hands.js?v=4`, `three_2d_stage.js?v=haloPaw4`).
+4. **Naoki** (`rig-gambar/engine/three_2d_stage.js` mode `uHaloInnerLines == 3` untuk Naoki flat: seam Halo + tinta sub-ID jari; `rig-gambar/engine/naoki_hands.js`): mesh jari donor yang saling tumpang tindih digeser menyebar sedikit di pose istirahat, shading sisi jari dipertegas.
+
+Catatan: pose istirahat tangan kucing memang profil menyamping (jari bertumpuk di kedalaman) — pemisahan terbaca penuh saat telapak menghadap kamera (klip present/explain/wave) dan sebagai garis+takik di profil.
+
+## Status sebelumnya (Selesai)
 
 Upgrade telapak tangan kucing Halo dari mesh referensi Meshy (`meshy_a5fe6ce7-1263-42c9-aa1e-5811cd52cdf3.glb`) sudah dibake permanen ke seluruh **11 master `.blend`** dan diekspor ulang ke **`<cat>_showcase.glb`** + **`<cat>_showcase_meta.json`** (`"pawBaked": true`). Jalur tangan Naoki tidak disentuh sama sekali.
 

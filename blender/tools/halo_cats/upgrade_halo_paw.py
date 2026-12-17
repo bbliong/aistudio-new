@@ -210,6 +210,7 @@ def upgrade_arm_object(arm, obj, paw: dict, side_str: str) -> dict:
         w_fingers = smoothstep(-0.095, -0.055, x)
         w_index = smoothstep(-0.095, -0.055, x) * (1.0 - smoothstep(-0.015, 0.015, x))
         w_mid_pinky = smoothstep(-0.025, 0.015, x)
+        w_middle = w_mid_pinky * (1.0 - smoothstep(0.055, 0.105, x))
         w_pinky = smoothstep(0.055, 0.105, x)
 
         # Volume-preserving rigid X-axis hinge rotation around knuckle (d_k = 0.125, z_k = 0)
@@ -226,8 +227,12 @@ def upgrade_arm_object(arm, obj, paw: dict, side_str: str) -> dict:
             dz = v_d * s + v_z * (c - 1.0)
             return dx, dy, dz
 
-        # Buka: gentle finger spread + extension, thumb fanned inward
-        buka_dx = (-0.032 * w_thumb - 0.014 * w_index + 0.028 * w_pinky + 0.008 * x * t)
+        # Buka: clear finger spread + extension, thumb fanned inward.
+        # Spread is wide enough that gaps between lobes survive at normal
+        # showcase size (mirrored in rig-gambar/engine/halo_paw.js).
+        fan = smoothstep(0.07, 0.17, d)
+        buka_dx = ((-0.046 * w_thumb - 0.030 * w_index + 0.010 * w_middle
+                    + 0.044 * w_pinky) * fan + 0.010 * x * t)
         buka_dy = -0.015 * tip_t * (w_fingers + 0.4 * w_thumb)
         buka_dz = -0.006 * curl_t * w_fingers
         paw_sk_deltas["Buka"].append(to_bl(buka_dx, buka_dy, buka_dz))
@@ -407,7 +412,7 @@ def upgrade_arm_object(arm, obj, paw: dict, side_str: str) -> dict:
     return {"verts": total_verts, "faces": len(me.polygons), "pawVerts": n_paw, "drivers": len(saved_drivers)}
 
 
-def upgrade_cat(cat_id: str, paw: dict) -> dict:
+def upgrade_cat(cat_id: str, paw: dict, force: bool = False) -> dict:
     cap = cat_id.capitalize()
     blend_path = BLENDER_ROOT / "characters" / cat_id / f"{cap}.blend"
     assert blend_path.is_file(), f"Missing {blend_path}"
@@ -426,10 +431,12 @@ def upgrade_cat(cat_id: str, paw: dict) -> dict:
                 pb[k] = 0.0
     bpy.context.view_layer.update()
 
-    # If already upgraded earlier, restore from backup first before upgrading so script is 100% idempotent
+    # Already-baked cats are skipped unless --force re-bakes them from the
+    # current halo-paw.json. Re-baking is safe: upgrade_arm_object keeps
+    # everything above the wrist ring and splices the paw in again.
     l_obj = bpy.data.objects["SM_Lengan.L"]
-    if l_obj.get("halo_paw_baked"):
-        print(f"[skip] {cat_id}: SM_Lengan already has halo_paw_baked=True", flush=True)
+    if l_obj.get("halo_paw_baked") and not force:
+        print(f"[skip] {cat_id}: SM_Lengan already has halo_paw_baked=True (use --force to re-bake)", flush=True)
         return check_cat(cat_id, already_open=True)
 
     stats = {}
@@ -730,6 +737,8 @@ def main():
     parser.add_argument("--render-qa", action="store_true")
     parser.add_argument("--render-all-qa", action="store_true")
     parser.add_argument("--gpu", action="store_true")
+    parser.add_argument("--force", action="store_true",
+                        help="Re-bake cats that already have halo_paw_baked=True")
     args = parser.parse_args(argv)
 
     cats = ALL_HALO_CATS if args.cats.strip().lower() == "all" else [c.strip().lower() for c in args.cats.split(",") if c.strip()]
@@ -741,7 +750,7 @@ def main():
         if args.check_only:
             check_cat(cid)
         else:
-            upgrade_cat(cid, paw)
+            upgrade_cat(cid, paw, force=args.force)
 
     qa_dir = BLENDER_ROOT / "out" / "paw_qa"
     if args.render_qa:

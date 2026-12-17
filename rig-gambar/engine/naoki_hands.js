@@ -87,7 +87,7 @@ export function installNaokiHands(T,body,donor,bones,register) {
     shader.vertexShader="varying float facing;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nfacing=abs(normalize(normalMatrix*normal).z);");
     shader.fragmentShader="varying float facing;\n"+shader.fragmentShader.replace("#include <color_fragment>",
-      "#include <color_fragment>\ndiffuseColor.rgb=mix(vec3(.79,.44,.35),diffuseColor.rgb,smoothstep(.05,.30,facing));");
+      "#include <color_fragment>\ndiffuseColor.rgb=mix(vec3(.70,.36,.28),diffuseColor.rgb,smoothstep(.04,.26,facing));");
   };
   const down = new T.Vector3(0,-1,0);
   const pos = new T.Vector3();
@@ -112,10 +112,14 @@ export function installNaokiHands(T,body,donor,bones,register) {
           tip.setY(i,tip.getY(i)-.092*smooth(.575,.40,p.getY(i)));
       }
       part.name = "Naoki_"+source.name;
-      part.position.set(-sign*.3275,-.626,0);
+      const fm = source.name.match(/jari([0-3])/);
+      // Fan the finger meshes a little apart in rest pose: donor fingers
+      // overlap laterally and merge into one lobe at normal showcase size.
+      // Bases stay inside the palm volume, so no joint gap opens up.
+      const spread = fm ? [-0.020, -0.010, 0.002, 0.016][+fm[1]] : 0;
+      part.position.set(-sign*.3275 + sign*spread,-.626,0);
       if (source.morphTargetDictionary) part.morphTargetDictionary = {...source.morphTargetDictionary};
       group.add(part);
-      const fm = source.name.match(/jari([0-3])/);
       const fid = fm ? [0.502, 0.514, 0.526, 0.553][+fm[1]] : 0.540;
       register(part, fid);
     });

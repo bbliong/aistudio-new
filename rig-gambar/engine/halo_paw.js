@@ -70,6 +70,7 @@ export function fitHaloPaw(T, mesh, paw) {
     const wFing=smooth(-.095,-.055,x);
     const wIdx=wFing*(1-smooth(-.015,.015,x));
     const wMidPinky=smooth(-.025,.015,x);
+    const wMid=wMidPinky*(1-smooth(.055,.105,x));
     const wPinky=smooth(.055,.105,x);
     const armD=Math.max(0,d-.125), curlT=smooth(.08,.155,d), tipT=smooth(.11,.24,d);
     const curl=(thMax,m)=>{
@@ -77,7 +78,10 @@ export function fitHaloPaw(T, mesh, paw) {
       return [-.10*x*curlT*m, armD*(1-c)+z*s, armD*s+z*(c-1)];
     };
     const pose=(key,dx,dy,dz)=>result.morphAttributes.position[morphs[key]].setXYZ(i,side*dx,dy,dz);
-    pose("Buka",-.032*wThumb-.014*wIdx+.028*wPinky+.008*x*t,-.015*tipT*(wFing+.4*wThumb),-.006*curlT*wFing);
+    // Wide fan from the knuckles so gaps survive at normal showcase size
+    // (mirrors blender/tools/halo_cats/upgrade_halo_paw.py).
+    const fan=smooth(.07,.17,d);
+    pose("Buka",(-.046*wThumb-.030*wIdx+.010*wMid+.044*wPinky)*fan+.010*x*t,-.015*tipT*(wFing+.4*wThumb),-.006*curlT*wFing);
     const [kdx,kdy,kdz]=curl(1.25,wFing);
     pose("Kepal",kdx+.072*wThumb,kdy+.012*wThumb,kdz+.052*wThumb);
     const [gdx,gdy,gdz]=curl(0.90,wFing);
@@ -171,7 +175,7 @@ export function markPawCreases(T, geometry, { yMax = 0.78 } = {}) {
     if (eMean < 1e-6) continue;
     const lx = mx * inv - p[0], ly = my * inv - p[1], lz = mz * inv - p[2];
     const c = (lx * nx + ly * ny + lz * nz) / eMean;
-    wCrease[wi] = smoothstep(0.06, 0.22, c);
+    wCrease[wi] = smoothstep(0.05, 0.18, c);
   }
 
   const out = new Float32Array(vCount);
@@ -180,16 +184,40 @@ export function markPawCreases(T, geometry, { yMax = 0.78 } = {}) {
   return true;
 }
 
-// Shade concave finger creases marked by markPawCreases() in rest space.
+// Shade finger separation on the paw. Two layers:
+// 1. Concavity creases from markPawCreases() (soft groove shading).
+// 2. Continuous separator lines drawn per-fragment in paw-local
+//    coordinates (lateral x: thumb -x .. pinky +x; d: wrist->fingertip,
+//    recovered from the baked placement x = side*(0.433+lateral),
+//    y = 0.875-0.94*d). Per-fragment interpolation keeps the line thin
+//    and unbroken at normal showcase size, where the sparse vertex
+//    attribute alone speckled into dots and the fingers merged into
+//    one lobe. Bind-pose coordinates ride along with morphs/skinning,
+//    and the line wraps front and back so it reads at 3/4 too.
 export function pawCreases(material) {
   const compile=material.onBeforeCompile;
-  material.customProgramCacheKey=()=>"halo-paw-3";
+  material.customProgramCacheKey=()=>"halo-paw-4";
   material.onBeforeCompile=(shader,renderer)=>{
     compile.call(material,shader,renderer);
-    shader.vertexShader="attribute float pawCrease;\nvarying float vPawCrease;\n"+shader.vertexShader.replace(
-      "#include <begin_vertex>","#include <begin_vertex>\nvPawCrease = pawCrease;");
-    shader.fragmentShader="varying float vPawCrease;\n"+shader.fragmentShader.replace(
+    shader.vertexShader="attribute float pawCrease;\nvarying float vPawCrease;\nvarying vec2 vPawLocal;\n"+shader.vertexShader.replace(
+      "#include <begin_vertex>",`#include <begin_vertex>
+      vPawCrease = pawCrease;
+      float pawD = (0.875 - position.y) / 0.94;
+      vPawLocal = vec2(abs(position.x) - 0.433 + 0.016 * clamp(pawD / 0.105, 0.0, 1.0), pawD);`);
+    shader.fragmentShader="varying float vPawCrease;\nvarying vec2 vPawLocal;\n"+shader.fragmentShader.replace(
       "#include <color_fragment>",`#include <color_fragment>
-      diffuseColor.rgb *= mix(vec3(1.0), vec3(0.62, 0.47, 0.38), smoothstep(0.25, 0.70, vPawCrease));`);
+      float pawLat = vPawLocal.x;
+      float pawD = vPawLocal.y;
+      float pawFade = smoothstep(0.115, 0.150, pawD);
+      float pawLine = 0.0;
+      pawLine = max(pawLine, exp(-pow((pawLat + 0.098) / 0.0055, 2.0))
+        * (1.0 - smoothstep(0.185, 0.215, pawD)));
+      pawLine = max(pawLine, exp(-pow((pawLat + 0.008) / 0.0055, 2.0))
+        * (1.0 - smoothstep(0.225, 0.252, pawD)));
+      pawLine = max(pawLine, exp(-pow((pawLat - 0.088) / 0.0055, 2.0))
+        * (1.0 - smoothstep(0.215, 0.242, pawD)));
+      pawLine *= pawFade;
+      float pawShade = max(pawLine, smoothstep(0.30, 0.85, vPawCrease) * 0.55);
+      diffuseColor.rgb *= mix(vec3(1.0), vec3(0.55, 0.40, 0.30), pawShade);`);
   };
 }

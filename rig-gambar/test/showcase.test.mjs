@@ -682,6 +682,14 @@ test("Halo scan joins both wrist rings and preserves the four animated paw shape
   material.onBeforeCompile(shader);
   assert.match(shader.vertexShader,/vPawCrease\s*=\s*pawCrease/);
   assert.match(shader.fragmentShader,/vPawCrease/);
+  // Finger separation: deepened notches in the paw scan plus continuous
+  // per-fragment separator lines, so fingers do not merge at normal size.
+  assert.equal(paw.fingerSeparation,1);
+  assert.match(shader.vertexShader,/vPawLocal/);
+  assert.match(shader.fragmentShader,/pawLat \+ 0\.098/);
+  assert.match(shader.fragmentShader,/pawLat - 0\.088/);
+  const stage=fs.readFileSync(path.join(REPO_ROOT,"rig-gambar/engine/three_2d_stage.js"),"utf8");
+  assert.match(stage,/meshyAsset \? 3/);
   for (const sign of [1,-1]) {
     const g=new T.BufferGeometry();
     const points=Array.from({length:32},(_,i)=>[
