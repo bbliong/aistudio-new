@@ -16,7 +16,9 @@ before_objects = {o.name for o in bpy.data.objects}
 # Append semua objek Naoki (karakter + properti katalognya)
 with bpy.data.libraries.load(str(NAOKI), link=False) as (src, dst):
     dst.objects = list(src.objects)
-    dst.actions = [a for a in src.actions if a.name.startswith("K200_")]
+    dst.actions = [a for a in src.actions if a.startswith("K200_")]
+for a in bpy.data.actions:
+    if a.name.startswith("K200_"): a.use_fake_user = True
 new_objects = [o for o in bpy.data.objects if o.name not in before_objects]
 for o in new_objects:
     if o.parent is None and not o.name.startswith("WGT_"):
