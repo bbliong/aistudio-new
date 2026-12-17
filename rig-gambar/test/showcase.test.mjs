@@ -991,3 +991,20 @@ test("tangan rig jari menempel pergelangan: bbox GLB tumpang tindih lengan (regr
     }
   }
 });
+
+test("motion slider: one horizontal card slider, SVG scene per clip, detail only for selected", async () => {
+  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  assert.match(page, /class="motion-slider" id="clipList"/);
+  assert.match(page, /id="motionDetail"/);
+  assert.match(page, /id="motionPrev"/);
+  assert.match(page, /motionSceneSvg\(item\)/);
+  const { motionSceneSvg, motionSceneParams, motionDescription } = await import("../engine/motion_svg.js");
+  const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "shared/animations/halo_clips_manifest.json"), "utf8"));
+  const items = [...manifest.catalog, ...manifest.extreme, { action: "DANCE_192", title: "Dance 192f" }];
+  assert.equal(items.length, 77);
+  const svgs = items.map((i) => motionSceneSvg(i));
+  assert.equal(new Set(svgs).size, 77);
+  const params = new Set(items.map((i) => JSON.stringify(motionSceneParams(i))));
+  assert.ok(params.size >= 60, "SVG scenes too generic");
+  for (const i of items) assert.ok(motionDescription(i).length > 10);
+});

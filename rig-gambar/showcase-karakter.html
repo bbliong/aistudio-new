@@ -283,6 +283,45 @@
     .tag.prop { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
     .tag.ex { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 
+
+    /* Slider gerakan: satu deretan kotak kartu + detail terpilih */
+    .motion-slider-wrap { display:flex; align-items:stretch; gap:6px; min-width:0; max-width:100%; }
+    .motion-slider {
+      display:flex; gap:8px; overflow-x:auto; overflow-y:hidden; flex:1; min-width:0;
+      scroll-snap-type:x mandatory; overscroll-behavior-x:contain; padding:4px 2px 8px;
+      scrollbar-width:thin; -webkit-overflow-scrolling:touch;
+    }
+    .motion-card {
+      flex:0 0 104px; scroll-snap-align:center; display:flex; flex-direction:column; gap:3px;
+      padding:6px; border-radius:12px; border:2px solid var(--border); background:#fff7ea;
+      color:#3b2a1c; cursor:pointer; text-align:left; font:inherit;
+    }
+    .motion-card:hover { border-color:#f59e0b; }
+    .motion-card.active { border-color:#f97316; box-shadow:0 0 0 2px rgba(249,115,22,.45); background:#fff1dc; }
+    .motion-card svg { width:100%; height:auto; display:block; border-radius:8px; }
+    .motion-card .mc-num { font-size:10px; font-weight:800; color:#b45309; }
+    .motion-card .mc-name { font-size:11px; font-weight:700; line-height:1.25; min-height:28px; overflow-wrap:anywhere; }
+    .motion-card .mc-frames { font-size:10.5px; color:#8a6a4a; }
+    .motion-arrow {
+      flex:0 0 30px; border-radius:10px; border:1px solid var(--border); background:var(--panel);
+      color:var(--text); font-size:18px; cursor:pointer; align-self:center; height:64px;
+    }
+    .motion-arrow:hover { border-color:var(--accent); }
+    .motion-detail {
+      border:1px solid rgba(249,115,22,.5); background:rgba(249,115,22,.08);
+      border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; min-width:0;
+    }
+    .motion-detail .md-tag { font-size:10.5px; font-weight:800; color:#fdba74; text-transform:uppercase; letter-spacing:.05em; }
+    .motion-detail .md-title { font-size:19px; font-weight:800; line-height:1.2; overflow-wrap:anywhere; }
+    .motion-detail .md-title .md-num { color:#f59e0b; font-size:14px; }
+    .motion-detail .md-desc { color:#e2e8f0; line-height:1.5; overflow-wrap:anywhere; }
+    .motion-detail .md-meta { display:flex; flex-wrap:wrap; gap:6px 14px; color:var(--muted); font-size:11.5px; }
+    .motion-detail .md-meta b { color:var(--text); }
+    .motion-detail .md-play {
+      align-self:stretch; padding:10px; border:0; border-radius:10px; cursor:pointer;
+      background:#f97316; color:#fff; font-size:14px; font-weight:800;
+    }
+    .motion-detail .md-play:hover { background:#ea580c; }
     /* Sliders Grid */
     .slider-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;
@@ -576,7 +615,12 @@
           </div>
           <input type="text" id="motionSearch" class="search-input" placeholder="Cari gerakan (mis. lompat, lari, bola, gendong, merangkak, kucing)..." />
           <div class="pill-row" id="packFilters"></div>
-          <div class="clip-list" id="clipList"></div>
+          <div class="motion-slider-wrap">
+            <button class="motion-arrow" id="motionPrev" aria-label="Geser gerakan sebelumnya">‹</button>
+            <div class="motion-slider" id="clipList" aria-label="Slider pilihan gerakan"></div>
+            <button class="motion-arrow" id="motionNext" aria-label="Geser gerakan berikutnya">›</button>
+          </div>
+          <div class="motion-detail" id="motionDetail"></div>
         </div>
         <div class="card" id="naokiMotionNote" style="display:none;border-color:#f59e0b">
           <div class="card-title" style="color:#fcd34d">Catatan Rig Manusia Naoki (31 Tulang)</div>
@@ -788,6 +832,7 @@
   } from "./engine/showcase_catalog.js?v=fingerRig1";
 
   import { FINGER_LABELS, FINGER_NAMES, fingerPreset, resolveFingerState } from "./engine/finger_rig.js?v=3";
+  import { motionSceneSvg, motionDescription } from "./engine/motion_svg.js?v=1";
   const $ = (id) => document.getElementById(id);
   const canvas = $("stageCanvas");
   const stage = createThree2DStage(canvas, { batchFrames: true });
@@ -939,53 +984,90 @@
     }
   }
 
+  const DANCE_ITEM = { action: "DANCE_192", title: "Dance 192f", pack: "dance", length: 192, durationSec: 8, index: 77, soloClean: true };
+  function clipDisplayIndex(item) {
+    if (item.index) return item.index;
+    const ex = allClips.filter((c) => c.emotion).findIndex((c) => c.action === item.action);
+    return ex >= 0 ? 72 + ex : "";
+  }
+  async function playMotionItem(item) {
+    stopSpeech();
+    stopExtreme(true);
+    if (item.action === "DANCE_192") {
+      activeClipName = item.action;
+      await selectCharacter(activeChar.id, { useDanceGlb: true });
+      $("hudPhase").className = "hud-phase";
+      $("hudPhase").textContent = `Aksi: ${item.title}`;
+      renderClipList();
+      return;
+    }
+    if (stage.getCapabilities().characterId !== activeChar.id) {
+      await selectCharacter(activeChar.id);
+    }
+    activeClipName = item.action;
+    stage.playClip(item.action);
+    stage.setPlaying(true);
+    $("btnPlay").textContent = "⏸ Pause";
+    $("hudPhase").className = "hud-phase";
+    $("hudPhase").textContent = `Aksi: ${item.title}`;
+    if (item.emotion) startExtreme(item.emotion, true);
+    renderClipList();
+  }
+  function renderMotionDetail(item) {
+    const box = $("motionDetail");
+    if (!item) { box.innerHTML = `<div class="md-desc">Tidak ada gerakan yang cocok dengan pencarian/filter.</div>`; return; }
+    const num = clipDisplayIndex(item);
+    const mode = item.emotion ? "3 fase" : "Loop";
+    box.innerHTML = `
+      <div class="md-tag">✦ Gerakan Terpilih</div>
+      <div class="md-title">${item.title} <span class="md-num">${num ? String(num).padStart(2, "0") : ""}</span></div>
+      <div class="md-desc">${motionDescription(item)}</div>
+      <div class="md-meta">
+        <span>Durasi <b>${item.durationSec.toFixed(1)} detik</b></span>
+        <span>Frame <b>${item.length} frame</b></span>
+        <span>Mode <b>${mode}</b></span>
+        <span>Paket <b>${PACK_LABELS[item.pack] || item.pack}</b></span>
+        <span class="mono">${item.action}</span>
+      </div>
+      <button class="md-play" id="btnPlayMotion">▶ Putar</button>`;
+    $("btnPlayMotion").onclick = () => playMotionItem(item);
+  }
   function renderClipList() {
     const q = $("motionSearch").value.trim().toLowerCase();
     const list = $("clipList");
     list.innerHTML = "";
-    const filtered = allClips.filter((c) => {
+    const items = [...allClips, DANCE_ITEM];
+    const filtered = items.filter((c) => {
       if (activePackFilter !== "all" && c.pack !== activePackFilter) return false;
       if (q && !`${c.title} ${c.action} ${c.pack}`.toLowerCase().includes(q)) return false;
       return true;
     });
+    let selected = filtered.find((c) => c.action === activeClipName) || filtered[0] || null;
     for (const item of filtered) {
       const btn = document.createElement("button");
-      btn.className = "clip-item" + (item.action === activeClipName ? " active" : "");
-      const badge =
-        item.pack === "ekspresi-ekstrem"
-          ? `<span class="tag ex">Ekstrem</span>`
-          : item.soloClean
-            ? `<span class="tag solo">Solo Bersih</span>`
-            : `<span class="tag prop">${item.requiresPartner ? "Partner" : "Properti"}</span>`;
+      btn.className = "motion-card" + (selected && item.action === selected.action ? " active" : "");
+      btn.dataset.action = item.action;
+      const num = clipDisplayIndex(item);
       btn.innerHTML = `
-        <div>
-          <div style="font-weight:600">${item.index ? `#${item.index} · ` : ""}${item.title}</div>
-          <div class="clip-meta">${item.action} · ${item.length}f (${item.durationSec.toFixed(1)}s) · ${item.pack}</div>
-        </div>
-        ${badge}
-      `;
-      btn.onclick = async () => {
-        stopSpeech();
-        stopExtreme(true);
-        // Ensure showcase GLB is loaded (in case user clicked Dance 192f earlier)
-        if (stage.getCapabilities().characterId !== activeChar.id) {
-          await selectCharacter(activeChar.id);
-        }
-        activeClipName = item.action;
-        stage.playClip(item.action);
-        stage.setPlaying(true);
-        $("btnPlay").textContent = "⏸ Pause";
-        $("hudPhase").className = "hud-phase";
-        $("hudPhase").textContent = `Aksi: ${item.title}`;
-        // If extreme clip selected from motion list, sync face+mouth+hands automatically!
-        if (item.emotion) {
-          startExtreme(item.emotion, true);
-        }
-        renderClipList();
-      };
+        <span class="mc-num">${num || ""}</span>
+        ${motionSceneSvg(item)}
+        <span class="mc-name">${item.title}</span>
+        <span class="mc-frames">${item.length} frame</span>`;
+      btn.onclick = () => playMotionItem(item);
       list.appendChild(btn);
     }
+    renderMotionDetail(selected);
+    const activeCard = list.querySelector(".motion-card.active");
+    if (activeCard) activeCard.scrollIntoView({ block: "nearest", inline: "center" });
   }
+  $("motionPrev").onclick = () => $("clipList").scrollBy({ left: -340, behavior: "smooth" });
+  $("motionNext").onclick = () => $("clipList").scrollBy({ left: 340, behavior: "smooth" });
+  $("clipList").addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      $("clipList").scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
 
   $("motionSearch").oninput = renderClipList;
   $("btnDance192").onclick = () => selectCharacter(activeChar.id, { useDanceGlb: true });
