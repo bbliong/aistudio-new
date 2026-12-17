@@ -17,6 +17,7 @@
       0.5098
     ]
   },
+  "pawBaked": true,
   "glb": "/shared/characters/bambang/bambang_showcase.glb",
   "outlineTexture": "/blender/characters/bambang/Body_Outline.png",
   "scale": 1.18,

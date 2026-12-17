@@ -7,16 +7,21 @@ export function attachNaokiActing(material) {
   const speech = { value: new Float32Array(4) };
   const gaze = { value: new Float32Array(4) };
   const mood = { value: new Float32Array(4) };
+  const browLift = { value: 0 };
   const base = material.onBeforeCompile;
-  material.customProgramCacheKey = () => "naoki-meshy-face-v1";
+  material.customProgramCacheKey = () => "naoki-meshy-face-v2";
   material.onBeforeCompile = (shader, renderer) => {
     base.call(material, shader, renderer);
     shader.uniforms.expression = expression;
     shader.uniforms.mood = mood;
     shader.uniforms.speech = speech;
     shader.uniforms.gaze = gaze;
-    shader.vertexShader = "varying vec3 restPoint;\n" + shader.vertexShader.replace(
-      "#include <begin_vertex>", "#include <begin_vertex>\nrestPoint = position;");
+    shader.uniforms.browLift = browLift;
+    shader.vertexShader = "varying vec3 restPoint; uniform float browLift;\n" + shader.vertexShader.replace(
+      "#include <begin_vertex>", `#include <begin_vertex>
+      restPoint = position;
+      float brow = length((vec2(abs(position.x),position.y)-vec2(.177,1.487))/vec2(.133,.069));
+      transformed.y += browLift*(1.-smoothstep(.45,1.,brow))*smoothstep(.18,.29,position.z);`);
     shader.fragmentShader = "varying vec3 restPoint; uniform vec4 expression, mood, speech, gaze;\n" +
       shader.fragmentShader.replace("#include <color_fragment>", /* glsl */ `
       #include <color_fragment>
@@ -49,6 +54,8 @@ export function attachNaokiActing(material) {
         float toe = smoothstep(.055,.095,restPoint.z)*(1.-smoothstep(.047,.084,restPoint.y));
         paint = mix(vec3(.98,.763,.66),paint,toe);
       }
+      if (abs(restPoint.x)>.35 && restPoint.y < .568+.36*(abs(restPoint.x)-.44))
+        paint = vec3(.95,.745,.35);
       diffuseColor.rgb = paint;
       if (restPoint.z > .19 && restPoint.y > 1.025) {
         vec2 p = vec2(abs(restPoint.x),restPoint.y);
@@ -100,7 +107,16 @@ export function attachNaokiActing(material) {
       }`);
   };
   return (clip, progress, time, face, mouth) => {
-    const { eyes, lips } = naokiPerformance(clip, progress, time, face, mouth);
+    const beat = (at,width) => Math.max(0,1-Math.abs(progress-at)/width);
+    const pickup = clip.endsWith("_pickup");
+    const catching = clip.endsWith("_catch");
+    const surprise = catching ? beat(.13,.13) : pickup ? beat(.23,.18) : 0;
+    const delight = pickup ? beat(.83,.16) : catching ? beat(.92,.08) :
+      /cradle|high_arm_sway/.test(clip) ? beat(.54,.31) : 0;
+    const reaction = !face && (surprise || delight)
+      ? {"Mouth O":.57*surprise, Laugh:.42*delight, Smile:.52*delight} : null;
+    const { eyes, lips } = naokiPerformance(clip, progress, time, face, mouth ?? reaction);
+    browLift.value = face ? 0 : .019*surprise+.009*delight;
     const close = e => Math.max(e.Blink, e.SmileLid, e.Squint*.72, e.Angry*.78);
     const { Angry, Tears, Flush } = eyes.L;
     const fear = face?.mood === "fear" ? face.intensity : 0;
@@ -119,17 +135,28 @@ export function attachNaokiActing(material) {
     mood.value.set([Math.max(Angry,sharp),Tears,Math.max(fear,round),Flush]);
     speech.value.set([Math.max(grin,consonant,wide,round),wide,Math.max(consonant,round),
       amount("Smirk.L")-amount("Smirk.R")]);
-    gaze.value.set([eyes.L.LookRight-eyes.L.LookLeft,eyes.L.LookUp-eyes.L.LookDown,
+    const focus = Math.min(1,progress*6,(1-progress)*6);
+    const down = /pickup|cradle|carry|lift_from_ball|book/.test(clip);
+    const lookX = /_47_point$/.test(clip) ? -.85 : /_49_present$/.test(clip) ? .64 :
+      pickup ? -.46 : catching ? .72*beat(.08,.14) : 0;
+    const lookY = pickup ? -.83+.68*delight : down ? -.8 : catching ? Math.max(-.42,1-progress*6) : 0;
+    const follow = face ? 0 : focus*(1-eyes.L.Blink);
+    gaze.value.set([eyes.L.LookRight-eyes.L.LookLeft+follow*lookX,eyes.L.LookUp-eyes.L.LookDown+follow*lookY,
       1-(face?.blinkBotL ?? .9)/.9,1-(face?.blinkBotR ?? .9)/.9]);
   };
 }
 
 
 // Temporary world-space corrections keep the source animations reusable.
-export function poseMeshyArms(bones, clip, phase, intensity = 0) {
+export function poseMeshyArms(bones, clip, phase, intensity = 0, isCat = false, contact = null) {
   const crawl = /_(walk_to_crawl|crawl_to_stand|feline)$/.test(clip);
   const raised = clip.endsWith("_high_arm_sway");
-  if (!crawl && !raised && !clip.startsWith("EX_")) return;
+  const present = clip.endsWith("_49_present");
+  if (isCat && !raised && !present) return;
+  const pointing = clip.endsWith("_47_point");
+  if (!contact && !pointing && !crawl && !raised && !present && !clip.startsWith("EX_")) return;
+  if (!bones.has("Root") || ["L","R"].some(side =>
+    ["UpperArm","Forearm","Hand"].some(part => !bones.has(part+side)))) return;
   const bone = name => bones.get(name).bone;
   const left = bone("UpperArmL");
   const point = b => b.getWorldPosition(b.position.clone());
@@ -139,55 +166,111 @@ export function poseMeshyArms(bones, clip, phase, intensity = 0) {
   const up = lateral.clone().set(0,1,0);
   const forward = lateral.clone().cross(up);
   const height = point(left).y - point(bone("Root")).y;
-  const mix = crawl ? Math.min(1,Math.max(0,(.68-height)/.28)) : raised ? 1 : intensity;
+  const mix = contact ? contact.mix : pointing ? Math.min(1,phase*4,(1-phase)*4) :
+    crawl ? Math.min(1,Math.max(0,(.68-height)/.28)) : raised || present ? 1 : intensity;
   if (!mix) return;
   const saved = [];
-  function aim(part, target) {
+  function aim(name, target) {
+    const {bone:part,restQuat} = bones.get(name);
     saved.push([part,part.quaternion.clone()]);
     const parent = part.parent.getWorldQuaternion(part.quaternion.clone()).invert();
     target = target.clone().normalize().applyQuaternion(parent);
-    const current = up.clone().applyQuaternion(part.quaternion);
+    // Start free gestures from bind roll so the sleeve doesn't twist shut.
+    const base = ((raised || present || pointing || contact) && restQuat) || part.quaternion;
+    const current = up.clone().applyQuaternion(base);
     const delta = part.quaternion.clone().setFromUnitVectors(current,target);
-    part.quaternion.slerp(delta.multiply(part.quaternion),mix);
+    part.quaternion.slerp(delta.multiply(base),mix);
   }
   for (const sign of [1,-1]) {
     const side = sign > 0 ? "L" : "R";
     const step = sign*Math.sin(phase*Math.PI*6);
     const direction = (x,y,z) => lateral.clone().multiplyScalar(sign*x).addScaledVector(up,y).addScaledVector(forward,z);
+    if (contact) {
+      if (!contact.arms[side]) continue;
+      const [upper,lower,palm] = contact.arms[side];
+      aim("UpperArm"+side,upper);
+      aim("Forearm"+side,lower);
+      aim("Hand"+side,palm);
+      continue;
+    }
+    if (pointing) {
+      if (side==="L") continue;
+      const reach=direction(1,.24+.05*step,.33);
+      for (const part of ["UpperArm","Forearm","Hand"]) aim(part+side,reach);
+      continue;
+    }
+    if (present) {
+      if (isCat && side === "R") continue; // Preserve the authored paw on hip.
+      // Keep the original lift timing, with one continuous arc through the
+      // elbow and palm. Let the opposite arm settle beside the waist.
+      const shoulder = point(bone("UpperArm"+side));
+      const elbow = point(bone("Forearm"+side));
+      const wrist = point(bone("Hand"+side));
+      const length = shoulder.distanceTo(elbow) + elbow.distanceTo(wrist);
+      const lift = Math.max(-.5,Math.min(.8,(wrist.y-shoulder.y)/Math.max(.001,length)));
+      if (side === "L") {
+        // One reach axis prevents the elbow from folding against the lift.
+        const reach = direction(.94,lift,.28);
+        for (const part of ["UpperArm","Forearm","Hand"]) aim(part+side,reach);
+      } else {
+        aim("UpperArm"+side,direction(.72,-1,.18));
+        aim("Forearm"+side,direction(-.38,-.86,.59));
+        aim("Hand"+side,direction(-.28,-1,.25));
+      }
+      continue;
+    }
     const upper = crawl ? direction(.15,-1,.14+step*.28) :
-      raised ? direction(.88,.54+step*.13,.2) : direction(.62,-.72,.35);
+      raised ? direction(isCat ? 1.04 : .84,.78+step*.13,.2) : direction(.62,-.72,.35);
     const lower = crawl ? direction(.04,-1,.44+step*.3) :
-      raised ? direction(.46,1,.23) : direction(-.56,.6,1);
-    aim(bone("UpperArm"+side),upper);
-    aim(bone("Forearm"+side),lower);
-    aim(bone("Hand"+side),crawl ? direction(0,-.32,1) : lower);
+      raised ? upper : direction(-.56,.6,1);
+    aim("UpperArm"+side,upper);
+    aim("Forearm"+side,lower);
+    const wave = raised && !isCat ? direction(.65+.4*step,1,.19) : lower;
+    aim("Hand"+side,crawl ? direction(0,-.32,1) : wave);
   }
   return () => { for (const [part,q] of saved) part.quaternion.copy(q); };
 }
 
-// The scan has no finger joints. Use paired silhouette morphs below each cuff.
-export function attachMeshyHands(body) {
-  const geometry = body.geometry;
-  const position = geometry.attributes.position;
-  geometry.morphTargetsRelative = true;
-  geometry.morphAttributes.position = ["Kepal","Buka","Tunjuk","Genggam"].map(name => {
-    const delta = position.clone();
-    delta.name = name;
-    delta.array.fill(0);
-    for (let i=0; i<position.count; i++) {
-      const x=position.getX(i), y=position.getY(i), z=position.getZ(i);
-      if (Math.abs(x)<.35 || y>.554) continue;
-      const t=Math.min(1,(.554-y)/.104);
-      const f=t*t*(3-2*t);
-      const spread=name==="Buka";
-      const index=name==="Tunjuk" ? Math.exp(-(((z-.055)/.034)**2)) : 0;
-      const curl=spread ? -.23 : (name==="Genggam" ? .55 : 1)-1.42*index;
-      delta.setXYZ(i,Math.sign(x)*f*(spread ? .009:-.023)*Math.abs(curl),
-        f*.043*curl, f*(z-.016)*(spread ? .32:-.23));
-    }
-    return delta;
-  });
-  body.updateMorphTargets();
+// Halo bones point along local +Y. Limit swing in forearm space, leaving
+// palm roll intact. Fade in with elevation so hanging hands stay relaxed.
+export function softenRaisedWrists(bones) {
+  const saved = [];
+  for (const side of ["L","R"]) {
+    const upper = bones.get("UpperArm"+side)?.bone;
+    const lower = bones.get("Forearm"+side)?.bone;
+    const hand = bones.get("Hand"+side)?.bone;
+    if (!upper || !lower || hand?.parent !== lower) continue;
+    const shoulder = upper.getWorldPosition(upper.position.clone());
+    const elbow = lower.getWorldPosition(lower.position.clone());
+    const wrist = hand.getWorldPosition(hand.position.clone());
+    const length = shoulder.distanceTo(elbow) + elbow.distanceTo(wrist);
+    if (length < 1e-6) continue;
+    const t = Math.min(1,Math.max(0,((wrist.y-shoulder.y)/length+.55)/.48));
+    if (!t) continue;
+    const axis = hand.position.clone().set(0,1,0);
+    const palm = axis.clone().applyQuaternion(hand.quaternion);
+    const angle = palm.angleTo(axis);
+    const limit = Math.PI/7;
+    if (angle <= limit) continue;
+    const q = hand.quaternion;
+    saved.push([q,q.clone()]);
+    const aligned = q.clone().setFromUnitVectors(palm,axis).multiply(q);
+    q.slerp(aligned,t*t*(3-2*t)*(1-limit/angle));
+  }
+  return () => { for (const [q,original] of saved) q.copy(original); };
+}
+
+// Match only the two sleeve caps from naoki_v2/hoodie.py. The seam triangles
+// use the same atlas swatch, so also check the ellipsoid in bind space.
+export function fitSleeveCaps({attributes: {position:p, uv}}) {
+  for (let i=0; i<p.count; i++) {
+    if (uv.getX(i)!==800/2048 || uv.getY(i)!==416/2048) continue;
+    const x=p.getX(i), y=p.getY(i), z=p.getZ(i);
+    const radius = Math.hypot((Math.abs(x)-.268)/.129,(y-.866)/.119,(z+.032)/.122);
+    if (Math.abs(radius-1) > .0001) continue;
+    p.setXYZ(i,x,y+.056*Math.max(0,(y-.747)/.238),z);
+  }
+  p.needsUpdate=true;
 }
 
 // Correct the outward toe angle in the bind mesh, before any clip rotates the ankle.

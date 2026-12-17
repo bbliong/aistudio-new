@@ -17,6 +17,7 @@
       0.9373
     ]
   },
+  "pawBaked": true,
   "glb": "/shared/characters/pontu/pontu_showcase.glb",
   "outlineTexture": "/blender/characters/pontu/Body_Outline.png",
   "scale": 0.7,

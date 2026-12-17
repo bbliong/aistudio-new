@@ -17,6 +17,7 @@
       0.1961
     ]
   },
+  "pawBaked": true,
   "glb": "/shared/characters/ireng/ireng_showcase.glb",
   "outlineTexture": "/blender/characters/ireng/Body_Outline.png",
   "scale": 1.0,

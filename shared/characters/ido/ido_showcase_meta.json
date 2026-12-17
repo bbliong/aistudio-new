@@ -17,6 +17,7 @@
       0.1882
     ]
   },
+  "pawBaked": true,
   "glb": "/shared/characters/ido/ido_showcase.glb",
   "outlineTexture": "/blender/characters/ido/Body_Outline.png",
   "scale": 0.7,

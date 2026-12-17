@@ -17,6 +17,7 @@
       0.8941
     ]
   },
+  "pawBaked": true,
   "glb": "/shared/characters/popo/popo_showcase.glb",
   "outlineTexture": "/blender/characters/popo/Body_Outline.png",
   "scale": 0.7,

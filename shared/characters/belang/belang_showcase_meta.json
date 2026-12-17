@@ -17,6 +17,7 @@
       0.2078
     ]
   },
+  "pawBaked": true,
   "glb": "/shared/characters/belang/belang_showcase.glb",
   "outlineTexture": "/blender/characters/belang/Body_Outline.png",
   "scale": 0.98,

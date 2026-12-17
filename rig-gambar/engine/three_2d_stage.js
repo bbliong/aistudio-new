@@ -1,4 +1,6 @@
-import { attachNaokiActing, poseMeshyArms, attachMeshyHands, alignNaokiFeet } from "./naoki_meshy.js?v=11";
+import { attachNaokiActing, poseMeshyArms, softenRaisedWrists, alignNaokiFeet, fitSleeveCaps } from "./naoki_meshy.js?v=14";
+import { installNaokiHands, contactPose } from "./naoki_hands.js?v=3";
+import { fitHaloPaw, markPawCreases, pawCreases } from "./halo_paw.js?v=3";
 import { flatNaokiExpression, naokiPerformance } from "./naoki_face.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -350,6 +352,28 @@ const COMPOSITE_FRAG = /* glsl */ `
               float idDiff = abs(nMask.a - centerMask.a);
               float nDepth = linearizeDepth(texture2D(tDepth, suv).r);
               float depthGap = cDepth - nDepth;
+              // Halo paw self-overlap (curled fingers / thumb over knuckles): ink only on real depth steps
+              if (uHaloInnerLines == 1 && idDiff <= 0.08 && centerMask.a > 0.52 && centerMask.a < 0.57
+                  && nMask.a > 0.52 && nMask.a < 0.57 && depthGap > 0.018) {
+                float limP = uOutlinePx * 0.6;
+                if (rad <= limP + 0.35) {
+                  innerHits++;
+                  float wP = smoothstep(0.018, 0.05, depthGap) * smoothstep(limP + 0.45, limP * 0.18, rad);
+                  if (wP > bestInnerEdge) { bestInnerEdge = wP; innerCol = nMask.rgb; }
+                }
+                continue;
+              }
+              // Naoki: thin ink between separate finger meshes (distinct hand sub-ids)
+              if (uHaloInnerLines == 2 && centerMask.a > 0.49 && centerMask.a < 0.57
+                  && nMask.a > 0.49 && nMask.a < 0.57 && idDiff > 0.006 && depthGap >= 0.0) {
+                float limF = uOutlinePx * 0.75;
+                if (rad < limF + 0.01) {
+                  innerHits++;
+                  bestInnerEdge = max(bestInnerEdge, smoothstep(0.0, 0.65, limF + 0.3 - rad));
+                  innerCol = nMask.rgb;
+                }
+                continue;
+              }
               bool isSelfJacketEdge = (uHaloInnerLines == 1 && idDiff <= 0.08 && abs(centerMask.a - 0.20) < 0.04 && abs(nMask.a - 0.20) < 0.04 && depthGap > 0.13);
               if (idDiff > 0.08 || isSelfJacketEdge) {
                 if (uHaloInnerLines == 2) {
@@ -1000,6 +1024,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   const externalClips = new Map();
   let activeClipName = null;
   let meshyBody = null;
+  let haloPaw = null;
+  let reachTarget = null;
   let activeCameraPreset = null;
   let handPoseOverride = null;
   let directMouthOverride = null;
@@ -1113,6 +1139,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     beautyMats.clear();
     maskMats.clear();
     boneMap.clear();
+    reachTarget = null;
     nonMaskObjects.length = 0;
     rootBone = null;
     hipsBone = null;
@@ -1138,6 +1165,9 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
 
     const human = meta?.rigType === "naoki_human";
     const isHaloCat = meta?.rigType === "halo_cat";
+    if (isHaloCat && !meta?.pawBaked && !meta.id?.startsWith("naoki") && !haloPaw) {
+      haloPaw = await (await fetch("/shared/characters/halo-paw.json")).json();
+    }
     const [outlineTex, fallbackBodyTex, fallbackEyeTex] = await Promise.all([
       meta.outlineTexture ? texLoader.loadAsync(meta.outlineTexture) : Promise.resolve(null),
       ...(isHaloCat || human ? [] : [
@@ -1162,9 +1192,11 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     dracoLoader.setDecoderPath("/studio/draco/");
     const loader = new GLTFLoader();
     loader.setDRACOLoader(dracoLoader);
-    const [gltf, meshyAsset] = await Promise.all([
+    const [gltf, meshyAsset, handAsset, partnerAsset] = await Promise.all([
       loader.loadAsync(meta.glb),
       meta.id === "naoki_2d_flat" ? loader.loadAsync("/shared/characters/naoki/naoki_meshy.glb?v=feet1") : null,
+      meta.id === "naoki_2d_flat" ? loader.loadAsync("/shared/characters/naoki/naoki_showcase.glb") : null,
+      meta.id === "naoki_2d_flat" ? loader.loadAsync("/shared/characters/ido/ido_showcase.glb") : null,
     ]);
     dracoLoader.dispose();
     const root = gltf.scene;
@@ -1255,6 +1287,10 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         } else {
           let maskOpts = null;
           const isCatArm = /^(SM_)?Lengan/i.test(meshName) || /^(SM_)?Lengan/i.test(parentName);
+          if (isCatArm && isHaloCat && !meta.id?.startsWith("naoki")) {
+            if (meta?.pawBaked && markPawCreases(THREE, obj.geometry)) pawCreases(bMat);
+            else if (haloPaw && fitHaloPaw(THREE, obj, haloPaw) && markPawCreases(THREE, obj.geometry)) pawCreases(bMat);
+          }
           if (!human && isCatArm && Math.abs(info.outlineId - 0.45) < 0.02 && obj.geometry) {
             obj.geometry.computeBoundingBox();
             const bb = obj.geometry.boundingBox;
@@ -1325,9 +1361,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       atlas.minFilter = THREE.LinearFilter;
       atlas.magFilter = THREE.LinearFilter;
       body.material = createHaloUnlitMaterial(body.material);
+      fitSleeveCaps(body.geometry);
       alignNaokiFeet(body.geometry);
-      attachMeshyHands(body);
-      haloArmMeshes.push(body);
       body.updateExpression = attachNaokiActing(body.material);
       body.frustumCulled = false;
       // The former meshes are animation sources only, including during speech.
@@ -1383,6 +1418,51 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       }
     }
 
+    if (meshyBody) {
+      const register = (mesh,id) => {
+        if (mesh.morphTargetDictionary) haloArmMeshes.push(mesh);
+        maskMats.set(mesh,createOutlineMaskMaterial(outlineTex,id,meta.outlineColor));
+        beautyMats.set(mesh,mesh.material);
+      };
+      meshyBody.updateHands = installNaokiHands(THREE,meshyBody,handAsset.scene,boneMap,register);
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(1,48,32),
+        new THREE.MeshBasicMaterial({vertexColors:true}));
+      const vertices=ball.geometry.attributes.position;
+      const colors=[];
+      for (let i=0;i<vertices.count;i++) {
+        const y=vertices.getY(i);
+        const stripe=Math.abs(y)<.16;
+        const shade=y<-.45 ? .88 : 1;
+        colors.push(...(stripe ? [.99,.91,.65] : [.36,.79,.74]).map(x=>x*shade));
+      }
+      ball.geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+      register(ball,.67);
+      const shape = new THREE.Shape();
+      for (let i=0;i<10;i++) {
+        const angle=i*Math.PI/5, r=i%2 ? .53 : .96;
+        shape[i ? "lineTo" : "moveTo"](Math.sin(angle)*r,Math.cos(angle)*r);
+      }
+      shape.closePath();
+      const star=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.13,bevelSize:.058,bevelThickness:.055}),
+        new THREE.MeshBasicMaterial({color:new THREE.Color(1,.77,.25)}));
+      register(star,.67);
+      const partner=partnerAsset.scene;
+      partner.traverse(part=>{
+        if (!part.isMesh) return;
+        const orig=part.material;
+        const role=resolveHaloMeshRole(part.name,part.parent.name).role;
+        const overlay=role==="overlay";
+        part.material=role==="eye" && orig.map && !/Tepi mata/.test(orig.name)
+          ? createEyeMaterial(orig.map,{value:new THREE.Vector2()},false)
+          : createHaloUnlitMaterial(orig,{doubleSide:overlay,polygonOffset:overlay});
+        if (overlay) nonMaskObjects.push(part);
+        else {
+          maskMats.set(part,createOutlineMaskMaterial(outlineTex,.68,meta.outlineColor));
+          beautyMats.set(part,part.material);
+        }
+      });
+      meshyBody.props={ball,star,partner};
+    }
     if (meta.id === "popo_bicara" || (isHaloCat && boneMap.has("Head") && boneMap.has("Brow.L"))) {
       popoRig = createPopoFaceRig(boneMap);
     }
@@ -1787,7 +1867,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         }
       }
     }
-    if (!humanShapes.length && (handPoseOverride || meshyBody)) {
+    if (!humanShapes.length && !meshyBody && handPoseOverride) {
       for (const mesh of haloArmMeshes) {
         for (const k of ["Kepal", "Buka", "Tunjuk", "Genggam"]) {
           setMorph(mesh, k, handPoseOverride?.[k] ?? 0);
@@ -1861,8 +1941,26 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       camera.lookAt(focus);
     }
     // 1. Render Mask + Depth target (ONLY outlined body/limb meshes, zero eyebrows/eyes/shadow!)
-    const restoreArms = meshyBody && poseMeshyArms(
-      boneMap, activeClipName ?? "", currentTime / duration, manualFace?.intensity);
+    const halo = meta?.rigType === "halo_cat";
+    const time = playing ? quantizeSteppedTime(currentTime,nprConfig.steppedFps) : currentTime;
+    const contact = meshyBody && contactPose(boneMap,characterRoot,activeClipName ?? "",time/duration,reachTarget);
+    // Keep demonstration objects outside the animation mixer and camera bounds.
+    const prop=contact?.kind && meshyBody.props[contact.kind];
+    if (prop) {
+      prop.position.copy(contact.prop);
+      prop.scale.setScalar(contact.radius);
+      if (contact.kind==="partner") {
+        prop.scale.setScalar(.206);
+        prop.position.y-=.24;
+        prop.rotation.z=.12*Math.sin(2*Math.PI*time/duration);
+      }
+      characterRoot.add(prop);
+    }
+    const restoreArms = halo ? poseMeshyArms(
+      boneMap, activeClipName ?? "", time / duration, manualFace?.intensity, !meshyBody,contact) : null;
+    const restoreWrists = halo ? softenRaisedWrists(boneMap) : null;
+    meshyBody?.updateHands(activeClipName ?? "",time/duration,time,
+      handPoseOverride ?? (reachTarget ? {Genggam:.78} : null));
     const savedVis = nonMaskObjects.map((o) => o.visible);
     shadowMesh.visible = false;
     for (const o of nonMaskObjects) o.visible = false;
@@ -1892,6 +1990,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     renderer.render(scene, camera);
 
     shadowMat.opacity = baseShadow;
+    if (prop) characterRoot.remove(prop);
+    restoreWrists?.();
     restoreArms?.();
     // 3. Final Screen-Space 2D Composite + Uniform Outline Pass
     renderer.setRenderTarget(null);
@@ -2218,6 +2318,13 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     loadCharacter,
     loadAnimationLibrary,
     playClip,
+    setNaokiTarget(target) {
+      if (target && (!Array.isArray(target.center) || target.center.length!==3 ||
+          !target.center.every(Number.isFinite) || !Number.isFinite(target.radius) || target.radius<=0))
+        throw new TypeError("Target Naoki memerlukan center [x,y,z] dan radius positif");
+      reachTarget = target ? {...target,center:[...target.center]} : null;
+      renderFrame();
+    },
     setHandPose,
     setDirectMouth,
     setCameraPreset,

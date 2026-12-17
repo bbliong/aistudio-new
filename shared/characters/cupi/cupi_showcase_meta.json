@@ -17,6 +17,7 @@
       0.9137
     ]
   },
+  "pawBaked": true,
   "glb": "/shared/characters/cupi/cupi_showcase.glb",
   "outlineTexture": "/blender/characters/cupi/Body_Outline.png",
   "scale": 0.96,

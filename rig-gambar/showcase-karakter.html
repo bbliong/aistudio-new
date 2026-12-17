@@ -581,7 +581,7 @@
         <div class="card" id="naokiMotionNote" style="display:none;border-color:#f59e0b">
           <div class="card-title" style="color:#fcd34d">Catatan Rig Manusia Naoki (31 Tulang)</div>
           <div class="mono" style="color:#cbd5e1;line-height:1.45">
-            Model Meshy dipakai untuk 71 gerakan, 5 ekspresi ekstrem dan Dance. Bicara &amp; Rig menggerakkan wajah pada model Meshy yang sama. Gerak empat kaki memakai tumpuan tangan dan lutut. Aksi dengan benda atau partner ditampilkan sebagai pantomim solo.
+            Coba #10 untuk mengambil bintang, #11 untuk menangkap bola, dan #13 untuk menggendong Ido. Pilih Otomatis di Bicara &amp; Rig agar jari mengikuti gerakan. Sebagian klip lainnya masih berupa pantomim solo.
           </div>
         </div>
       </div>
@@ -618,6 +618,7 @@
             <label class="mono" style="display:flex;align-items:center;gap:5px;color:#fff">
               <input type="checkbox" id="chkSmileLid" /> Kelopak Senyum (^ ^)
             </label>
+            <button class="btn sm" data-hand="Auto">Otomatis</button>
             <button class="btn sm" data-hand="Santai">✋ Santai</button>
             <button class="btn sm" data-hand="Kepal">✊ Kepal</button>
             <button class="btn sm" data-hand="Buka">🖐️ Buka</button>
@@ -769,7 +770,7 @@
   }, 20000);
 </script>
 <script type="module">
-  import { createThree2DStage } from "./engine/three_2d_stage.js?v=spinZoom1";
+  import { createThree2DStage } from "./engine/three_2d_stage.js?v=haloPaw3";
   import { analyzePcmEnvelope, sampleSpeechLevel } from "./engine/lipsync.js";
   import {
     SHOWCASE_CHARACTERS,
@@ -778,7 +779,7 @@
     SCENE_GALLERY,
     sampleIndonesianSpeech,
     evaluateExtremeWebState,
-  } from "./engine/showcase_catalog.js?v=naoki2";
+  } from "./engine/showcase_catalog.js?v=naoki3";
 
   const $ = (id) => document.getElementById(id);
   const canvas = $("stageCanvas");
@@ -875,6 +876,7 @@
         .join("");
 
       $("naokiMotionNote").style.display = c.rigType === "halo_cat" ? "none" : "flex";
+      document.querySelector('[data-hand="Auto"]').hidden = c.id !== "naoki";
       $("charSheetName").textContent = c.name;
       renderCharSheet(c);
       renderMouthSliders(caps.mouthMorphs);
@@ -1022,8 +1024,8 @@
     btn.onclick = () => {
       const mode = btn.dataset.hand;
       const pose = { Kepal: 0, Buka: 0, Tunjuk: 0, Genggam: 0 };
-      if (mode !== "Santai") pose[mode] = 1.0;
-      stage.setHandPose(pose);
+      if (mode !== "Santai" && mode !== "Auto") pose[mode] = 1.0;
+      stage.setHandPose(mode==="Auto" ? null : pose);
       document.querySelectorAll("[data-hand]").forEach((b) => b.classList.toggle("active", b === btn));
     };
   });
@@ -1216,6 +1218,8 @@
       stage.setManualFace(null);
       stage.setDirectMouth(null);
       stage.setHandPose(null);
+      document.querySelectorAll("[data-hand]").forEach(b =>
+        b.classList.toggle("active", b.dataset.hand === "Auto" && activeChar?.id === "naoki"));
       $("hudPhase").className = "hud-phase";
       $("hudPhase").textContent = "Mode: Gerakan Live";
     }

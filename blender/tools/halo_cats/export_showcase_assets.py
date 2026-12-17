@@ -138,6 +138,8 @@ def export_one_cat_showcase(cat_id: str):
     # Preserve canonical scale metadata, then normalize armature root scale to (1,1,1)
     # to match halo_clips_all.glb and build_all_expressive.py
     scale = round(float(root_empty.scale.z), 4) if root_empty else 1.0
+    l_arm = bpy.data.objects.get("SM_Lengan.L")
+    paw_baked = bool(l_arm and l_arm.get("halo_paw_baked"))
 
     # Sample exact per-side head fur sRGB color BEFORE modifying materials (for sliding eyelids)
     eyelid_colors = {
@@ -277,6 +279,7 @@ def export_one_cat_showcase(cat_id: str):
         "defaultScene": "intro_clip",
         "eyeShader": "popo_expressive" if cat_id == "popo" else "halo_expressive",
         "eyelidColors": eyelid_colors,
+        "pawBaked": paw_baked,
         "glb": f"/shared/characters/{cat_id}/{cat_id}_showcase.glb",
         "outlineTexture": f"/blender/characters/{cat_id}/{outline_file}",
         "scale": scale,
@@ -453,9 +456,15 @@ def export_shared_animation_library():
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    cats = list(ALL_HALO_CATS)
+    if "--cats" in argv:
+        idx = argv.index("--cats")
+        if idx + 1 < len(argv):
+            raw = argv[idx + 1]
+            cats = list(ALL_HALO_CATS) if raw == "all" else [c.strip().lower() for c in raw.split(",") if c.strip()]
     t0 = time.time()
     if "--anim-only" not in argv:
-        for cid in ALL_HALO_CATS:
+        for cid in cats:
             export_one_cat_showcase(cid)
     if "--cats-only" not in argv:
         export_shared_animation_library()

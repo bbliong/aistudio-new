@@ -17,6 +17,7 @@
       0.9294
     ]
   },
+  "pawBaked": true,
   "glb": "/shared/characters/poncat/poncat_showcase.glb",
   "outlineTexture": "/blender/characters/poncat/Body_Outline.png",
   "scale": 0.7,

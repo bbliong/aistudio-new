@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import { inflateSync } from "node:zlib";
 import { flatNaokiExpression } from "../engine/naoki_face.js";
 
@@ -246,7 +247,7 @@ test("Naoki R10 pupil keeps jaw and oval eye corrections active and is live in t
   const naoki = SHOWCASE_CHARACTERS.find((entry) => entry.id === "naoki");
   assert.equal(naoki.metaUrl, FLAT_META_URL);
   assert.equal(naoki.danceMetaUrl, FLAT_META_URL);
-  assert.deepEqual(naoki.capabilities, { rig: true, fingers: false, eyelids: true, visemes: true, actions71: true, extreme5: true });
+  assert.deepEqual(naoki.capabilities, { rig: true, fingers: true, eyelids: true, visemes: true, actions71: true, extreme5: true });
   const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
   const { gltf } = readGltfRaw(meta.glb);
   for (const name of ["Naoki • kepala dan telinga", "Mata.L", "Mata.R", "Kelopak.L", "Kelopak.R"]) {
@@ -391,7 +392,12 @@ test("Meshy expression uniforms change at the five emotion peaks and reset", asy
   const update = attachNaokiActing(mat);
   const shader = { vertexShader:"", fragmentShader:"", uniforms:{} };
   mat.onBeforeCompile(shader);
-  const values = () => Object.values(shader.uniforms).flatMap(u=>[...u.value]);
+  const values = () => Object.values(shader.uniforms).flatMap(u=>typeof u.value==="number" ? [u.value] : [...u.value]);
+  update("AN_Popo_catch",.13,.2,null,null);
+  assert.ok(shader.uniforms.browLift.value>0);
+  assert.ok(shader.uniforms.gaze.value[0]>0);
+  update("AN_Popo_pickup",.32,.6,null,null);
+  assert.ok(shader.uniforms.gaze.value[1]<0);
   for (const mood of ["laugh","cry","angry","fear","shy"]) {
     const st = evaluateExtremeWebState(mood,.5);
     update("EX_"+mood,.5,1,{...st.face,mood,intensity:1},st.mouth);
@@ -425,6 +431,67 @@ test("Naoki arm corrections restore the original pose after drawing", async () =
   assert.equal(poseMeshyArms(bones,"AN_Popo_run_chase",.5),undefined);
 });
 
+test("Halo lifted wrists follow either forearm and restore without drift", async () => {
+  const { softenRaisedWrists, poseMeshyArms } = await import("../engine/naoki_meshy.js");
+  const { Bone, Vector3 } = await import("../vendor/three/three.module.js");
+  const root = new Bone();
+  const bones = new Map([["Root",{bone:root}]]);
+  const axis = new Vector3(0,1,0);
+  for (const side of ["L","R"]) {
+    const sign = side === "L" ? 1 : -1;
+    let parent = root;
+    for (const name of ["UpperArm","Forearm","Hand"]) {
+      const bone = new Bone();
+      parent.add(bone);
+      bone.position.set(name === "UpperArm" ? sign : 0,1,0);
+      bones.set(name+side,{bone,restQuat:bone.quaternion.clone()});
+      parent = bone;
+    }
+    parent.rotation.z = sign*Math.PI/2;
+  }
+  const original = [...bones.values()].map(({bone}) => bone.quaternion.clone());
+  for (let i=0; i<3; i++) {
+    const restore = softenRaisedWrists(bones);
+    for (const side of ["L","R"]) {
+      const hand = bones.get("Hand"+side).bone;
+      assert.ok(axis.angleTo(axis.clone().applyQuaternion(hand.quaternion)) < .46);
+    }
+    restore();
+    assert.deepEqual([...bones.values()].map(({bone}) => bone.quaternion.clone()),original);
+  }
+  for (const cat of [true,false]) {
+    for (const clip of ["AN_Popo_49_present","AN_Popo_high_arm_sway"]) {
+      const restore = poseMeshyArms(bones,clip,.3,0,cat);
+      const wrist = bones.get("HandL").bone.getWorldPosition(new Vector3());
+      assert.ok(wrist.x > 2 && wrist.y > 1);
+      const shoulder = bones.get("UpperArmL").bone.getWorldPosition(new Vector3());
+      const elbow = bones.get("ForearmL").bone.getWorldPosition(new Vector3());
+      assert.ok(elbow.clone().sub(shoulder).angleTo(wrist.sub(elbow)) < 1e-6);
+      restore();
+      assert.deepEqual([...bones.values()].map(({bone}) => bone.quaternion.clone()),original);
+    }
+  }
+  root.rotation.z = Math.PI;
+  softenRaisedWrists(bones);
+  assert.ok(bones.get("HandL").bone.quaternion.equals(original[3]));
+});
+
+test("Naoki sleeve adjustment stays on the upper caps, away from the seam", async () => {
+  const { fitSleeveCaps } = await import("../engine/naoki_meshy.js");
+  const { Float32BufferAttribute } = await import("../vendor/three/three.module.js");
+  const position = new Float32BufferAttribute([
+    .268,.985,-.032, -.268,.985,-.032, .268,.747,-.032,
+    .268,.866,-.032, .268,.985,-.032
+  ],3);
+  const uv = new Float32BufferAttribute([.390625,.203125,.390625,.203125,
+    .390625,.203125,.390625,.203125,0,0],2);
+  const before = position.array.slice();
+  fitSleeveCaps({attributes:{position,uv}});
+  assert.ok(position.getY(0) > 1);
+  assert.equal(position.getY(0),position.getY(1));
+  assert.deepEqual(position.array.slice(6),before.slice(6));
+});
+
 test("Naoki Meshy speech distinguishes ten Indonesian visemes and tracks gaze", async () => {
   const { attachNaokiActing } = await import("../engine/naoki_meshy.js");
   const mat = { onBeforeCompile() {} };
@@ -442,20 +509,60 @@ test("Naoki Meshy speech distinguishes ten Indonesian visemes and tracks gaze", 
   assert.equal(poses.size,10);
 });
 
-test("Naoki Meshy hand morphs leave legs and cuffs untouched", async () => {
-  const { attachMeshyHands } = await import("../engine/naoki_meshy.js");
-  const { Mesh, BufferGeometry, Float32BufferAttribute } = await import("../vendor/three/three.module.js");
-  const geo = new BufferGeometry();
-  geo.setAttribute("position",new Float32BufferAttribute([.2,.03,.1,.42,.59,0,.44,.46,.05],3));
-  const body = new Mesh(geo);
-  attachMeshyHands(body);
-  assert.equal(body.morphTargetInfluences.length,4);
-  for (const attr of geo.morphAttributes.position) {
-    assert.ok(attr.array.slice(0,6).every(x=>x===0));
-    assert.notEqual(attr.getY(2),0);
+test("Naoki fits eight real finger meshes to both cuffs without trimming the legs", async () => {
+  const {installNaokiHands}=await import("../engine/naoki_hands.js");
+  const T=await import("../vendor/three/three.module.js");
+  const donor=new T.Group(), bones=new Map(), root=new T.Group();
+  const original=readGltfRaw("/shared/characters/naoki/naoki_showcase.glb");
+  for (const m of original.gltf.meshes.filter(m=>m.name.startsWith("Tangan"))) {
+    const geom=new T.BufferGeometry();
+    const prim=m.primitives[0];
+    const attribute=i=>new T.Float32BufferAttribute(original.floats(i),3);
+    geom.setAttribute("position",attribute(prim.attributes.POSITION));
+    if (prim.targets) {
+      geom.morphTargetsRelative=true;
+      geom.morphAttributes.position=prim.targets.map((t,i)=>{
+        const attr=attribute(t.POSITION);
+        attr.name=m.extras.targetNames[i];
+        return attr;
+      });
+    }
+    const part=new T.Mesh(geom);
+    part.name=T.PropertyBinding.sanitizeNodeName(m.name);
+    donor.add(part);
+  }
+  const scan=readGltfRaw("/shared/characters/naoki/naoki_meshy.glb");
+  const prim=scan.gltf.meshes[0].primitives[0];
+  const geom=new T.BufferGeometry();
+  geom.setAttribute("position",new T.Float32BufferAttribute(scan.floats(prim.attributes.POSITION),3));
+  const bytes=scan.accessorBytes(prim.indices);
+  const indices=new Uint32Array(bytes.buffer,bytes.byteOffset,bytes.byteLength/4);
+  geom.setIndex(new T.Uint32BufferAttribute(indices,1));
+  const body=new T.Mesh(geom);
+  body.skeleton=new T.Skeleton(["L","R"].map(side=>{
+    const bone=new T.Bone();
+    bones.set("Hand"+side,{bone});
+    root.add(bone);
+    return bone;
+  }));
+  body.applyBoneTransform=(i,v)=>v;
+  body.props={star:new T.Group()};
+  root.add(body);
+  const update=installNaokiHands(T,body,donor,bones,()=>{});
+  const p=geom.attributes.position;
+  const legs=arr=>arr.filter(i=>p.getY(i)<.38);
+  assert.deepEqual(legs(geom.index.array),legs(indices));
+  assert.ok(geom.index.count<indices.length);
+  update("AN_Popo_47_point",.5,1,null);
+  for (const [index,group] of body.children.entries()) {
+    assert.equal(group.children.length,5);
+    assert.ok(Math.abs(group.position.y-.55)<.03);
+    const fingers=group.children.filter(m=>m.morphTargetDictionary);
+    assert.equal(fingers.length,4);
+    for (const finger of fingers)
+      assert.equal(finger.morphTargetInfluences[finger.morphTargetDictionary.Tunjuk],index);
   }
 });
-
 test("Meshy feet face forward without changing calf height or crossing the midline", async () => {
   const { alignNaokiFeet } = await import("../engine/naoki_meshy.js");
   const { BufferGeometry, Float32BufferAttribute } = await import("../vendor/three/three.module.js");
@@ -499,4 +606,273 @@ test("showcase stage supports mouse/touch spin, wheel/pinch zoom and reset view"
   assert.match(html, /id="btnResetView"/);
   assert.match(html, /Seret untuk memutar/);
   assert.match(html, /touch-action: none/);
+});
+
+test("Naoki gesture beats use independent hands, close at contact and honour manual controls", async () => {
+  const { handBeat } = await import("../engine/naoki_hands.js");
+  const cue = (name,u) => handBeat("AN_Popo_"+name,u,u*2);
+  const point = cue("47_point",.5);
+  assert.equal(point.R.Tunjuk,1);
+  assert.deepEqual(point.L,{});
+  assert.equal(cue("pickup",.3).R.Buka,1);
+  assert.equal(cue("pickup",.42).R.Genggam,1);
+  assert.equal(cue("catch",.25).L.Genggam,1);
+  assert.equal(cue("book_release",.7).L.Genggam,0);
+  const manual={Kepal:1};
+  assert.deepEqual(handBeat("AN_Popo_pickup",.35,1,manual),{L:manual,R:manual});
+  const manifest=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,"shared/animations/halo_clips_manifest.json")));
+  for (const {action} of [...manifest.catalog,...manifest.extreme]) {
+    for (let i=0;i<=40;i++) {
+      for (const hand of Object.values(handBeat(action,i/40,i/10))) {
+        assert.ok(Object.values(hand).every(v=>v>=0 && v<=1),action);
+        assert.ok(Object.values(hand).reduce((a,b)=>a+b,0)<=1.000001,action);
+      }
+    }
+  }
+});
+
+test("Naoki two-link reach keeps both lengths even for a parallel pole or unreachable goal", async () => {
+  const {solveReach}=await import("../engine/naoki_hands.js");
+  const {Vector3}=await import("../vendor/three/three.module.js");
+  const start=new Vector3(1,2,3), pole=new Vector3(1,0,0);
+  for (const dx of [0,.02,.25,.4,1]) {
+    const {elbow,wrist}=solveReach(start,start.clone().addScaledVector(pole,dx),pole,.23,.17);
+    assert.ok(Math.abs(start.distanceTo(elbow)-.23)<1e-6);
+    assert.ok(Math.abs(elbow.distanceTo(wrist)-.17)<1e-6);
+    assert.ok(Math.abs(start.distanceTo(wrist)-Math.min(.4,Math.max(.06,dx)))<1e-6);
+  }
+});
+
+test("Naoki targets track the character, use the correct props and leave ordinary clips alone", async () => {
+  const {contactPose}=await import("../engine/naoki_hands.js");
+  const {Bone,Group}=await import("../vendor/three/three.module.js");
+  const root=new Group(), bones=new Map();
+  for (const side of ["L","R"]) {
+    for (const [i,name] of ["UpperArm","Forearm","Hand"].entries()) {
+      const bone=new Bone();
+      root.add(bone);
+      bone.position.set(side==="L"?.3:-.3,.91-.2*i,0);
+      bones.set(name+side,{bone});
+    }
+  }
+  const solve=(name,u,target)=>contactPose(bones,root,"AN_Popo_"+name,u,target);
+  assert.equal(solve("leap",.5),null);
+  assert.equal(solve("pickup",.3).kind,"star");
+  assert.equal(solve("pickup",.3).arms.L,undefined);
+  assert.equal(solve("catch",.5).kind,"ball");
+  assert.equal(solve("cradle",.5).kind,"partner");
+  const target={center:[.1,.8,.31],radius:.13};
+  const before=solve("catch",.5,target);
+  root.rotation.y=.64;
+  root.scale.setScalar(1.5);
+  const after=solve("catch",.5,target);
+  assert.equal(after.kind,null);
+  assert.deepEqual(after.prop.toArray(),target.center);
+  assert.ok(after.arms.L[0].distanceTo(before.arms.L[0].applyQuaternion(root.quaternion))<1e-6);
+  assert.notDeepEqual(after.arms.L,solve("catch",.5,{...target,radius:.24}).arms.L);
+});
+
+test("Halo scan joins both wrist rings and preserves the four animated paw shapes", async () => {
+  const T=await import("../vendor/three/three.module.js");
+  const {fitHaloPaw,pawCreases}=await import("../engine/halo_paw.js");
+  const paw=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,"shared/characters/halo-paw.json")));
+  const material=new T.MeshBasicMaterial();
+  pawCreases(material);
+  const shader={vertexShader:"#include <begin_vertex>",fragmentShader:"#include <color_fragment>"};
+  material.onBeforeCompile(shader);
+  assert.match(shader.vertexShader,/vPawCrease\s*=\s*pawCrease/);
+  assert.match(shader.fragmentShader,/vPawCrease/);
+  for (const sign of [1,-1]) {
+    const g=new T.BufferGeometry();
+    const points=Array.from({length:32},(_,i)=>[
+      sign*(.435+.092*Math.sin(i*Math.PI/16)),.895,.185-.098*Math.cos(i*Math.PI/16)
+    ]);
+    const attr=values=>new T.Float32BufferAttribute(values.flat(),values[0].length);
+    g.setAttribute("position",attr(points));
+    g.setAttribute("skinIndex",attr(points.map(()=>[14,15,0,0])));
+    g.setAttribute("skinWeight",attr(points.map(()=>[.58,.42,0,0])));
+    g.setAttribute("uv",attr(points.map(()=>[.5,.2])));
+    g.setIndex([]);
+    g.morphTargetsRelative=true;
+    g.morphAttributes.position=["Kepal","Buka","Tunjuk","Genggam"].map(name=>{
+      const a=attr(points.map(()=>[0,0,0]));
+      a.name=name;
+      return a;
+    });
+    const mesh=new T.Mesh(g);
+    assert.ok(fitHaloPaw(T,mesh,paw));
+    const out=mesh.geometry;
+    assert.deepEqual(out.attributes.position.array.slice(0,96),g.attributes.position.array);
+    const edges=new Set();
+    for (let i=0;i<out.index.count;i+=3) {
+      const tri=Array.from(out.index.array.slice(i,i+3));
+      tri.forEach((v,k)=>{
+        assert.ok(v<out.attributes.position.count);
+        const w=tri[(k+1)%3];
+        if (!edges.delete(w+":"+v)) edges.add(v+":"+w);
+      });
+    }
+    assert.equal(edges.size,32);
+    for (const e of edges) assert.ok(e.split(":").every(v=>Number(v)<32));
+    const weights=out.attributes.skinWeight;
+    for(let i=0;i<weights.count;i++) assert.ok(Math.abs(weights.getX(i)+weights.getY(i)-1)<1e-6);
+    for(const m of out.morphAttributes.position) {
+      assert.ok(m.array.every(Number.isFinite));
+      assert.ok(m.array.some(x=>Math.abs(x)>.01));
+      assert.ok(m.array.slice(0,96).every(x=>x===0));
+    }
+  }
+});
+
+test("all 11 Halo cats pass paw splice/baked geometry, UV, skin weight, and 5-pose morph audit", async () => {
+  const T = await import("../vendor/three/three.module.js");
+  const { fitHaloPaw, markPawCreases } = await import("../engine/halo_paw.js");
+  const paw = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "shared/characters/halo-paw.json"), "utf8"));
+
+  const code = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/studio/draco/draco_decoder.js"), "utf8");
+  const ctx = { module: { exports: {} }, exports: {}, performance, console, Uint8Array, Int8Array, Uint16Array, Int16Array, Uint32Array, Int32Array, Float32Array, Float64Array, ArrayBuffer, DataView, Math, WebAssembly };
+  ctx.exports = ctx.module.exports;
+  vm.runInNewContext(code, ctx);
+  const DracoDecoderModule = ctx.DracoDecoderModule || ctx.module.exports;
+  const wasmBinary = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/studio/draco/draco_decoder.wasm"));
+  const draco = await new Promise((resolve) => {
+    DracoDecoderModule({ wasmBinary, onModuleLoaded: resolve }).then?.(resolve);
+  });
+
+  function decodeDraco(gltf, bin, prim) {
+    const ext = prim.extensions?.KHR_draco_mesh_compression;
+    const readView = (bvIdx, bOff, count, nC, ct) => {
+      const bv = gltf.bufferViews[bvIdx];
+      const base = (bv.byteOffset || 0) + (bOff || 0);
+      const out = new Float32Array(count * nC);
+      const sz = ct === 5126 ? 4 : ct === 5123 ? 2 : 1;
+      const st = bv.byteStride || nC * sz;
+      for (let i = 0; i < count; i++) {
+        for (let c = 0; c < nC; c++) {
+          const p = base + i * st + c * sz;
+          out[i * nC + c] = ct === 5126 ? bin.readFloatLE(p) : ct === 5123 ? bin.readUInt16LE(p) : bin.readUInt8(p);
+        }
+      }
+      return out;
+    };
+    const g = new T.BufferGeometry();
+    if (ext) {
+      const bv = gltf.bufferViews[ext.bufferView];
+      const raw = bin.subarray(bv.byteOffset || 0, (bv.byteOffset || 0) + bv.byteLength);
+      const decoder = new draco.Decoder();
+      const dbuf = new draco.DecoderBuffer();
+      dbuf.Init(new Int8Array(raw), raw.byteLength);
+      const dm = new draco.Mesh();
+      assert.ok(decoder.DecodeBufferToMesh(dbuf, dm).ok());
+      const numFaces = dm.num_faces();
+      const idxArr = new Uint32Array(numFaces * 3);
+      const ia = new draco.DracoInt32Array();
+      for (let i = 0; i < numFaces; i++) {
+        decoder.GetFaceFromMesh(dm, i, ia);
+        idxArr[i * 3] = ia.GetValue(0); idxArr[i * 3 + 1] = ia.GetValue(1); idxArr[i * 3 + 2] = ia.GetValue(2);
+      }
+      draco.destroy(ia);
+      g.setIndex(new T.BufferAttribute(idxArr, 1));
+      const mapAttr = { POSITION: ["position", Float32Array, 3], NORMAL: ["normal", Float32Array, 3], TEXCOORD_0: ["uv", Float32Array, 2], JOINTS_0: ["skinIndex", Uint16Array, 4], WEIGHTS_0: ["skinWeight", Float32Array, 4] };
+      for (const [gName, dId] of Object.entries(ext.attributes)) {
+        const spec = mapAttr[gName];
+        if (!spec) continue;
+        const [tName, Typed, nC] = spec;
+        const attr = decoder.GetAttributeByUniqueId(dm, dId);
+        const numPts = dm.num_points();
+        if (Typed === Float32Array) {
+          const da = new draco.DracoFloat32Array(); decoder.GetAttributeFloatForAllPoints(dm, attr, da);
+          const a = new Float32Array(numPts * nC); for (let i = 0; i < a.length; i++) a[i] = da.GetValue(i);
+          draco.destroy(da); g.setAttribute(tName, new T.BufferAttribute(a, nC, false));
+        } else {
+          const da = new draco.DracoUInt16Array(); decoder.GetAttributeUInt16ForAllPoints(dm, attr, da);
+          const a = new Uint16Array(numPts * nC); for (let i = 0; i < a.length; i++) a[i] = da.GetValue(i);
+          draco.destroy(da); g.setAttribute(tName, new T.BufferAttribute(a, nC, false));
+        }
+      }
+      draco.destroy(dm); draco.destroy(dbuf); draco.destroy(decoder);
+    } else {
+      const readUncomp = (accIdx) => {
+        const acc = gltf.accessors[accIdx];
+        const nC = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[acc.type];
+        return readView(acc.bufferView, acc.byteOffset || 0, acc.count, nC, acc.componentType);
+      };
+      g.setAttribute("position", new T.BufferAttribute(readUncomp(prim.attributes.POSITION), 3));
+      g.setAttribute("uv", new T.BufferAttribute(readUncomp(prim.attributes.TEXCOORD_0), 2));
+      g.setAttribute("skinIndex", new T.BufferAttribute(new Uint16Array(readUncomp(prim.attributes.JOINTS_0)), 4));
+      g.setAttribute("skinWeight", new T.BufferAttribute(readUncomp(prim.attributes.WEIGHTS_0), 4));
+      g.setIndex(new T.BufferAttribute(new Uint32Array(readUncomp(prim.indices)), 1));
+    }
+    const tNames = [];
+    g.morphTargetsRelative = true;
+    g.morphAttributes.position = (prim.targets || []).map((tgt) => {
+      const acc = gltf.accessors[tgt.POSITION];
+      const arr = new Float32Array(acc.count * 3);
+      if (acc.bufferView !== undefined) arr.set(readView(acc.bufferView, acc.byteOffset || 0, acc.count, 3, acc.componentType));
+      if (acc.sparse) {
+        const sp = acc.sparse;
+        const idxA = readView(sp.indices.bufferView, sp.indices.byteOffset || 0, sp.count, 1, sp.indices.componentType);
+        const valA = readView(sp.values.bufferView, sp.values.byteOffset || 0, sp.count, 3, acc.componentType);
+        for (let k = 0; k < sp.count; k++) for (let c = 0; c < 3; c++) arr[idxA[k] * 3 + c] = valA[k * 3 + c];
+      }
+      return new T.BufferAttribute(arr, 3);
+    });
+    return { g, tNames };
+  }
+
+  for (const c of SHOWCASE_CHARACTERS.filter((x) => x.rigType === "halo_cat")) {
+    const meta = JSON.parse(fs.readFileSync(resolveMount(c.metaUrl), "utf8"));
+    const buf = fs.readFileSync(resolveMount(meta.glb));
+    const jlen = buf.readUInt32LE(12);
+    const gltf = JSON.parse(buf.subarray(20, 20 + jlen).toString("utf8"));
+    const bin = buf.subarray(20 + jlen + 8);
+    const arms = gltf.meshes.filter((m) => /Lengan\.[LR]/i.test(m.name));
+    assert.equal(arms.length, 2, `${c.id} expected 2 arm meshes`);
+    for (const m of arms) {
+      const { g } = decodeDraco(gltf, bin, m.primitives[0]);
+      const tNames = m.extras?.targetNames || [];
+      const dict = Object.fromEntries(tNames.map((n, i) => [n, i]));
+      const mesh = new T.Mesh(g);
+      mesh.morphTargetDictionary = dict;
+      if (!meta.pawBaked) {
+        assert.ok(fitHaloPaw(T, mesh, paw), `${c.id} ${m.name} fitHaloPaw failed`);
+      }
+      const out = mesh.geometry;
+      assert.ok(out.attributes.position.count >= 680, `${c.id} ${m.name} unexpected vertex count`);
+      const w = out.attributes.skinWeight;
+      for (let i = 0; i < w.count; i++) {
+        assert.ok(Math.abs(w.getX(i) + w.getY(i) + w.getZ(i) + w.getW(i) - 1.0) < 1e-3, `${c.id} ${m.name} unnormalized skinWeight`);
+      }
+      const uv = out.attributes.uv;
+      for (let i = 0; i < uv.count; i++) {
+        assert.ok(Number.isFinite(uv.getX(i)) && Number.isFinite(uv.getY(i)), `${c.id} ${m.name} non-finite UV`);
+      }
+      for (const poseKey of ["Kepal", "Buka", "Tunjuk", "Genggam"]) {
+        const idx = dict[poseKey];
+        assert.notEqual(idx, undefined, `${c.id} ${m.name} missing morph ${poseKey}`);
+        const arr = out.morphAttributes.position[idx].array;
+        assert.ok(arr.some((v) => Math.abs(v) > 0.01), `${c.id} ${m.name} morph ${poseKey} is empty`);
+      }
+      if (c.id === "popo_showcase" && /Lengan\.L/i.test(m.name)) {
+        assert.equal(markPawCreases(T, out), true, "markPawCreases failed on Popo Lengan.L");
+        const cr = out.attributes.pawCrease;
+        assert.ok(cr, "missing pawCrease attribute");
+        const pos = out.attributes.position;
+        let pawCount = 0;
+        let grooveCount = 0;
+        for (let i = 0; i < pos.count; i++) {
+          const v = cr.getX(i);
+          assert.ok(v >= 0 && v <= 1, `pawCrease out of [0,1]: ${v}`);
+          if (pos.getY(i) < 0.78) {
+            pawCount++;
+            if (v > 0.5) grooveCount++;
+          } else {
+            assert.equal(v, 0, "upper arm vertex should have pawCrease=0");
+          }
+        }
+        const ratio = grooveCount / pawCount;
+        assert.ok(ratio >= 0.03 && ratio <= 0.40, `unexpected pawCrease ratio ${ratio.toFixed(3)}`);
+      }
+    }
+  }
 });

@@ -209,7 +209,7 @@ export const SHOWCASE_CHARACTERS = [
     swatch: "#F9D7B8",
     accent: "#64B5F6",
     badges: ["31 Tulang", "71 Aksi", "5 Ekstrem", "20 Viseme", "192f Dance"],
-    capabilities: { rig: true, fingers: false, eyelids: true, visemes: true, actions71: true, extreme5: true },
+    capabilities: { rig: true, fingers: true, eyelids: true, visemes: true, actions71: true, extreme5: true },
   },
 ];
 

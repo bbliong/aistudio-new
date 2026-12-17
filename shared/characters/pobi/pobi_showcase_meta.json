@@ -17,6 +17,7 @@
       0.5725
     ]
   },
+  "pawBaked": true,
   "glb": "/shared/characters/pobi/pobi_showcase.glb",
   "outlineTexture": "/blender/characters/pobi/Body_Outline.png",
   "scale": 0.7,

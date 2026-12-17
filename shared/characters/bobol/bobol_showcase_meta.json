@@ -17,6 +17,7 @@
       0.3137
     ]
   },
+  "pawBaked": true,
   "glb": "/shared/characters/bobol/bobol_showcase.glb",
   "outlineTexture": "/blender/characters/bobol/Body_Outline.png",
   "scale": 0.72,
