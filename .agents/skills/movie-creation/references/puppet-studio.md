@@ -1,5 +1,7 @@
 # Puppet Studio 2D
 
+Untuk menyusun adegan Blender baru dengan tone pastel Halo, mulai dari [Halo Scene](../../halo-scene/SKILL.md). Pilih lokasi, warna, akting dan kamera dari brief. Tombol Scene & Video memutar MP4 hasil render. Bagian berikut menjelaskan jalur pemain Canvas.
+
 Gunakan panduan ini ketika sedang mengerjakan repo Puppet Studio. Baca `AGENTS.md`, `README.md`, dan skema yang dipakai scene versi workspace. Sesuaikan dengan rute, aset, dan jalur render yang tersedia di versi itu.
 Untuk produksi dialog Blender dengan Popo dan satu kucing Halo, gunakan [alur penyutradaraan dan uji dialog](../../character-creation/references/dialog-halo.md). Periksa [handoff Popo](../../../../blender/docs/HANDOFF_POPO_DIALOG.md) sebelum meneruskan adegan.
 

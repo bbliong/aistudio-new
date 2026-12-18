@@ -1,0 +1,4 @@
+interface:
+  display_name: "Halo Scene"
+  short_description: "Arahkan scene baru dari cerita hingga warna dan gerak"
+  default_prompt: "Gunakan $halo-scene untuk membuat adegan dari brief saya dengan tone pastel Halo. Tentukan pose utama, ruang, kamera, warna, dan timing sesuai ceritanya."

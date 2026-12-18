@@ -1,0 +1,16 @@
+{
+  "id": "lorong-senja",
+  "lead": "Pobi",
+  "partner": "Pobo",
+  "palette": {
+    "wall": "FFE4CB",
+    "end": "FFDBBC",
+    "panel": "C0C4E5",
+    "groove": "AAAED1",
+    "trim": "FFF6DE",
+    "door": "7FB9B4",
+    "inset": "609D9D",
+    "raised": "9BD1BF",
+    "floor": ["F5CDA4", "F8C59A", "F7C8A0"]
+  }
+}

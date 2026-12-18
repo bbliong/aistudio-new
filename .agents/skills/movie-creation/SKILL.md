@@ -9,6 +9,7 @@ Bangun adegan dari perubahan yang perlu dirasakan atau dipahami penonton. Hubung
 
 ## Pilih tahap kerja
 
+- **Adegan baru bergaya Halo**. Gunakan [Halo Scene](../halo-scene/SKILL.md) untuk menerjemahkan brief menjadi pose penentu, tata ruang, palet pastel, kamera dan akting di lokasi pilihan pengguna.
 - **Rancang** ketika pengguna meminta konsep, storyboard, shot list, atau animatic. Tentukan beat dan framing pada tingkat detail yang dibutuhkan hasilnya.
 - **Buat atau revisi** ketika pengguna meminta adegan jadi atau memperbaiki karya yang sedang dikerjakan. Inspeksi aset, timeline, dan hasil render, lalu kerjakan perubahan melalui jalur produksi yang dipakai proyek.
 - **Review** ketika pengguna meminta penilaian. Rujuk shot, timecode, dan gejala yang terlihat. Urutkan temuan menurut dampaknya pada adegan dan bedakan pengamatan dari asumsi.

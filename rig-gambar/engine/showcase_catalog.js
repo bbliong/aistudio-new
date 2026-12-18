@@ -236,6 +236,28 @@ export const SPEECH_PRESETS = [
 
 export const SCENE_GALLERY = [
   {
+    id: "bola-lorong",
+    title: "Bola di Lorong",
+    category: "Gerak dan ekspresi",
+    duration: "8 detik · 3 karakter",
+    description: "Bambang menggelindingkan bola. Popo berlari sambil mengayun lebar, Ido menahan tangan dekat dada. Perhatikan siapa yang membuka mata lebih dulu sebelum mereka melompat ke samping.",
+    videoUrl: "/blender/scenes/bola-lorong/Bola_Lorong.mp4",
+    sheets: [
+      { label: "12 pose dari awalan hingga saling pandang", url: "/blender/scenes/bola-lorong/Pose.png" },
+    ],
+  },
+  {
+    id: "popo-sketsa",
+    title: "Popo dan Sketsa",
+    category: "Gerak dan ekspresi",
+    duration: "8 detik · 1 karakter",
+    description: "Popo mengamati gambar di lantai kamar. Matanya beralih ke kanan, lalu ia mengangkat tangan untuk bertanya. Pratinjau tanpa suara.",
+    videoUrl: "/blender/scenes/popo-sketsa/Popo_Sketsa.mp4",
+    sheets: [
+      { label: "Enam pose Popo", url: "/blender/scenes/popo-sketsa/Pose.png" },
+    ],
+  },
+  {
     id: "video-bingo",
     title: "Film Pendek 2 Menit — Masalah Bagus Popo",
     category: "Film Pendek",

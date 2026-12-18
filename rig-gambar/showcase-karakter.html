@@ -785,7 +785,7 @@
     SCENE_GALLERY,
     sampleIndonesianSpeech,
     evaluateExtremeWebState,
-  } from "./engine/showcase_catalog.js?v=fingerRig1";
+  } from "./engine/showcase_catalog.js?v=sketsa1";
 
   import { FINGER_LABELS, FINGER_NAMES, fingerPreset, resolveFingerState } from "./engine/finger_rig.js?v=3";
   const $ = (id) => document.getElementById(id);
@@ -1634,7 +1634,11 @@
   async function init() {
     renderEyeSliders();
     renderCharStrip();
-    selectScene(SCENE_GALLERY[0].id);
+    const requestedScene = new URLSearchParams(location.search).get("scene");
+    selectScene(requestedScene);
+    if (requestedScene === activeSceneId) {
+      document.querySelector('.tab-btn[data-tab="scenes"]').click();
+    }
     renderAuditTable();
 
     $("loadingMask").classList.add("show");
