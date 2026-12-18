@@ -11,6 +11,7 @@ Walk memakai segmen loop (walk-2loop) supaya preview berputar mulus;
 segmen start/end tidak dipakai. Semua klip in-place @24fps.
 Master Naoki.blend hanya dibaca, tidak pernah disimpan.
 """
+import hashlib
 import importlib.util
 import json
 import os
@@ -111,6 +112,8 @@ def main():
     print(f"[ac] ekspor {len(actions)} klip -> {OUT_GLB} "
           f"({os.path.getsize(OUT_GLB) / 1024:.0f} KB)", flush=True)
     manifest = {"naoki": {"glb": "/shared/animations/actorcore_naoki.glb",
+                          "glbHash": hashlib.sha256(
+                              open(OUT_GLB, "rb").read()).hexdigest()[:12],
                           "source": "ActorCore (gratis)", "fps": 24,
                           "clips": entries}}
     with open(OUT_MANIFEST, "w", encoding="utf-8") as f:

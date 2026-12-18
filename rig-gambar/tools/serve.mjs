@@ -47,16 +47,19 @@ function gzipped(filePath, stat, data) {
   gzipCache.set(filePath, { mtimeMs: stat.mtimeMs, size: stat.size, body });
   return body;
 }
-function cacheControl(ext, urlPath) {
+function cacheControl(ext, urlPath, versioned = false) {
   if (ext === ".html") return "no-cache";
-  // Aset berversi (?v=) & vendor: aman cache lama.
-  if (urlPath.startsWith("/vendor/")) return "public, max-age=604800, immutable";
+  // Aset berversi (?v=<hash isi>) & vendor: aman cache lama, build baru
+  // selalu URL baru jadi tidak akan basi.
+  if (versioned || urlPath.startsWith("/vendor/"))
+    return "public, max-age=604800, immutable";
   if ([".png", ".jpg", ".jpeg", ".mp4", ".webm", ".glb", ".riv", ".wasm"].includes(ext))
     return "public, max-age=86400, stale-while-revalidate=604800";
   return "public, max-age=300, stale-while-revalidate=86400";
 }
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+  const versioned = /[?&]v=[^&]+/.test(req.url || "");
   const isStudioEntry = urlPath === "/" || urlPath === "/demo-popo" || urlPath === "/demo-popo/";
   const isKatalog200 = urlPath === "/katalog200" || urlPath === "/katalog200/";
   const isRiveProof = urlPath === "/rive-proof" || urlPath === "/rive-proof/";
@@ -92,7 +95,7 @@ const server = http.createServer((req, res) => {
     const headers = {
       "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
       "Accept-Ranges": "bytes",
-      "Cache-Control": cacheControl(ext, urlPath),
+      "Cache-Control": cacheControl(ext, urlPath, versioned),
       ETag: etag,
     };
     if (req.headers["if-none-match"] === etag) {

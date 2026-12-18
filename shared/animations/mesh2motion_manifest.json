@@ -495,7 +495,8 @@
     "pose": "berdiri"
    }
   ],
-  "failed": []
+  "failed": [],
+  "glbHash": "a324ac853b3a"
  },
  "popo": {
   "glb": "/shared/animations/mesh2motion_popo.glb",
@@ -643,6 +644,7 @@
     "pose": "berdiri"
    }
   ],
-  "failed": []
+  "failed": [],
+  "glbHash": "85ab83d3eeda"
  }
 }

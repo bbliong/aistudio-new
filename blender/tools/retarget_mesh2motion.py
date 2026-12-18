@@ -16,6 +16,7 @@ Translasi Hips = rest target + delta sumber terskala, drift horizontal
 dibuang (klip in-place untuk preview).
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -310,6 +311,9 @@ def main():
             manifest = json.loads(open(mpath, encoding="utf-8").read())
         manifest[args.char] = {
             "glb": "/shared/animations/" + os.path.basename(out_path),
+            # Hash isi GLB: halaman preview-motion memuat ?v=<hash> supaya
+            # build baru tidak tertahan cache browser (max-age 86400).
+            "glbHash": hashlib.sha256(open(out_path, "rb").read()).hexdigest()[:12],
             "source": "Mesh2Motion (CC0)",
             "fps": 24,
             "clips": [{"action": name, "clip": name[4:], "frames": length,
