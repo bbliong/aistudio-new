@@ -20,6 +20,13 @@
           "title": "Duduk tegak menatap kamera",
           "description": "Duduk rapi, dada tegak, ekor melingkar di sisi kaki",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 72,
@@ -36,10 +43,17 @@
           "title": "Duduk santai ekor bergoyang",
           "description": "Duduk miring santai sambil ujung ekor bergerak pelan",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": true
         },
         {
@@ -52,6 +66,13 @@
           "title": "Berbaring miring santai",
           "description": "Rebah menyamping, kepala bertumpu telapak",
           "requiresProp": "Karpet",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 72,
@@ -68,10 +89,17 @@
           "title": "Telentang mengayuh kaki",
           "description": "Telentang, empat kaki mengayuh bergantian di udara",
           "requiresProp": "Karpet",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": false
         },
         {
@@ -84,6 +112,13 @@
           "title": "Meregang badan ke depan",
           "description": "Kaki depan lurus, dada turun, pinggul terangkat",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 72,
@@ -100,6 +135,13 @@
           "title": "Punggung melengkung",
           "description": "Berdiri empat kaki, punggung naik melengkung",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-a",
           "length": 60,
@@ -116,6 +158,13 @@
           "title": "Menguap lebar kucing",
           "description": "Mulut membuka lebar, mata menyipit, kepala sedikit menengadah",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 60,
@@ -132,6 +181,13 @@
           "title": "Menjilat telapak mengusap wajah",
           "description": "Menjilat telapak lalu mengusap pipi dan telinga bergantian",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 72,
@@ -148,6 +204,13 @@
           "title": "Menggaruk belakang telinga",
           "description": "Kaki belakang naik menggaruk cepat di belakang telinga",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu rig tambahan",
           "pack": "k200-a",
           "length": 60,
@@ -164,6 +227,13 @@
           "title": "Menggoyang kepala mengeringkan",
           "description": "Kepala bergetar kiri-kanan cepat, telinga ikut berayun",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 48,
@@ -180,6 +250,13 @@
           "title": "Berjalan santai empat kaki",
           "description": "Langkah empat kaki bergantian, ekor terangkat santai",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu rig tambahan",
           "pack": "k200-a",
           "length": 60,
@@ -196,10 +273,17 @@
           "title": "Mengendap jinjit",
           "description": "Badan rendah, langkah pelan, mata fokus ke target",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu rig tambahan",
           "pack": "k200-a",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": true
         },
         {
@@ -212,10 +296,17 @@
           "title": "Berlari kecil kucing",
           "description": "Lari empat kaki ritme cepat, ekor mengikuti arah",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu rig tambahan",
           "pack": "k200-a",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 48,
+          "durationSec": 2.0,
           "soloClean": true
         },
         {
@@ -228,6 +319,13 @@
           "title": "Melompat ke tempat tinggi",
           "description": "Jongkok, melompat, mendarat di permukaan lebih tinggi",
           "requiresProp": "Kotak/platform",
+          "propKind": "box",
+          "propAnchor": "around",
+          "propColor": [
+            0.75,
+            0.58,
+            0.38
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 60,
@@ -244,10 +342,17 @@
           "title": "Melompat turun hati-hati",
           "description": "Mengintip tepi, melompat turun, mendarat empuk",
           "requiresProp": "Platform",
+          "propKind": "box",
+          "propAnchor": "around",
+          "propColor": [
+            0.75,
+            0.58,
+            0.38
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": false
         },
         {
@@ -260,10 +365,17 @@
           "title": "Melompat kaget vertikal",
           "description": "Terkejut, badan melonjak lurus ke atas lalu mendarat",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": true
         },
         {
@@ -276,10 +388,17 @@
           "title": "Mengejar bola benang",
           "description": "Berlari mengikuti bola benang yang menggelinding",
           "requiresProp": "Bola benang",
+          "propKind": "ball",
+          "propAnchor": "ground",
+          "propColor": [
+            0.85,
+            0.35,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -292,6 +411,13 @@
           "title": "Menepuk bola kecil",
           "description": "Satu telapak menepuk bola berulang dari sisi",
           "requiresProp": "Bola kecil",
+          "propKind": "ball",
+          "propAnchor": "ground",
+          "propColor": [
+            0.85,
+            0.35,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 48,
@@ -308,10 +434,17 @@
           "title": "Menggulingkan bola dengan hidung",
           "description": "Hidung mendorong bola pelan sambil berjalan",
           "requiresProp": "Bola",
+          "propKind": "ball",
+          "propAnchor": "ground",
+          "propColor": [
+            0.85,
+            0.35,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": false
         },
         {
@@ -324,6 +457,13 @@
           "title": "Menangkap kupu-kupu mainan",
           "description": "Melompat meraih kupu-kupu mainan yang berayun",
           "requiresProp": "Tongkat kupu-kupu",
+          "propKind": "stick",
+          "propAnchor": "front",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 60,
@@ -340,6 +480,13 @@
           "title": "Mengintai dari balik kotak",
           "description": "Kepala rendah muncul perlahan dari balik kotak",
           "requiresProp": "Kotak",
+          "propKind": "box",
+          "propAnchor": "around",
+          "propColor": [
+            0.75,
+            0.58,
+            0.38
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 72,
@@ -356,6 +503,13 @@
           "title": "Masuk kotak kardus",
           "description": "Memanjat masuk lalu berputar mencari posisi nyaman",
           "requiresProp": "Kotak kardus",
+          "propKind": "box",
+          "propAnchor": "around",
+          "propColor": [
+            0.75,
+            0.58,
+            0.38
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 72,
@@ -372,6 +526,13 @@
           "title": "Mengintip keluar kotak",
           "description": "Kepala dan telapak muncul dari dalam kotak",
           "requiresProp": "Kotak kardus",
+          "propKind": "box",
+          "propAnchor": "around",
+          "propColor": [
+            0.75,
+            0.58,
+            0.38
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 72,
@@ -388,6 +549,13 @@
           "title": "Bersembunyi di bawah selimut",
           "description": "Menyusup ke bawah selimut hingga hanya ekor terlihat",
           "requiresProp": "Selimut",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 72,
@@ -404,6 +572,13 @@
           "title": "Mengintip dari balik pintu",
           "description": "Separuh wajah dan satu telapak muncul di kusen",
           "requiresProp": "Pintu",
+          "propKind": "board",
+          "propAnchor": "side",
+          "propColor": [
+            0.92,
+            0.88,
+            0.75
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 72,
@@ -420,10 +595,17 @@
           "title": "Memanjat tiang garukan",
           "description": "Kaki depan meraih, badan naik bertahap",
           "requiresProp": "Tiang garukan",
+          "propKind": "stick",
+          "propAnchor": "front",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": false
         },
         {
@@ -436,10 +618,17 @@
           "title": "Menggaruk tiang garukan",
           "description": "Berdiri, kedua telapak menggaruk tiang bergantian",
           "requiresProp": "Tiang garukan",
+          "propKind": "stick",
+          "propAnchor": "front",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -452,6 +641,13 @@
           "title": "Berguling di karpet",
           "description": "Badan berguling menyamping sekali lalu duduk",
           "requiresProp": "Karpet",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 72,
@@ -468,6 +664,13 @@
           "title": "Berguling telentang manja",
           "description": "Telentang, kaki menekuk, kepala miring meminta dielus",
           "requiresProp": "Karpet",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 72,
@@ -484,6 +687,13 @@
           "title": "Menggesekkan kepala ke partner",
           "description": "Kepala dan pipi bergesek lembut ke kaki partner",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "partner",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 72,
@@ -500,6 +710,13 @@
           "title": "Mendengkur mata terpejam",
           "description": "Duduk/rebah, mata terpejam, dada naik-turun pelan",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 72,
@@ -516,6 +733,13 @@
           "title": "Kedip lambat sayang",
           "description": "Menatap, berkedip sangat pelan dua kali",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-a",
           "length": 72,
@@ -532,10 +756,17 @@
           "title": "Telinga berputar mendengar bunyi",
           "description": "Kepala diam, telinga bergantian berputar ke sumber bunyi",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-a",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": true
         },
         {
@@ -548,6 +779,13 @@
           "title": "Ekor bergoyang penasaran",
           "description": "Duduk fokus, ujung ekor menyapu kiri-kanan",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 60,
@@ -564,6 +802,13 @@
           "title": "Ekor mengembang kaget",
           "description": "Badan menyamping, ekor membesar dan terangkat",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-a",
           "length": 60,
@@ -580,6 +825,13 @@
           "title": "Mengendus benda baru",
           "description": "Hidung mendekat, mengendus pendek-pendek lalu mundur",
           "requiresProp": "Benda kecil",
+          "propKind": "toy",
+          "propAnchor": "ground",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 60,
@@ -596,10 +848,17 @@
           "title": "Menepuk permukaan air",
           "description": "Telapak menyentuh air, terkejut, menepuk lagi",
           "requiresProp": "Mangkuk air",
+          "propKind": "bowl",
+          "propAnchor": "ground",
+          "propColor": [
+            0.4,
+            0.65,
+            0.6
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
-          "length": 48,
-          "durationSec": 2.0,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -612,6 +871,13 @@
           "title": "Minum dari mangkuk",
           "description": "Kepala turun, lidah menjilat air berulang",
           "requiresProp": "Mangkuk",
+          "propKind": "bowl",
+          "propAnchor": "ground",
+          "propColor": [
+            0.4,
+            0.65,
+            0.6
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 60,
@@ -628,6 +894,13 @@
           "title": "Makan dari mangkuk kucing",
           "description": "Kepala turun naik mengunyah dari mangkuk",
           "requiresProp": "Mangkuk makanan",
+          "propKind": "bowl",
+          "propAnchor": "ground",
+          "propColor": [
+            0.4,
+            0.65,
+            0.6
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 60,
@@ -644,10 +917,17 @@
           "title": "Membawa mainan di mulut",
           "description": "Berjalan bangga membawa mainan kecil di mulut",
           "requiresProp": "Mainan",
+          "propKind": "toy",
+          "propAnchor": "mouth",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": false
         },
         {
@@ -660,10 +940,17 @@
           "title": "Duduk di pangkuan partner",
           "description": "Naik, berputar, duduk nyaman di pangkuan",
           "requiresProp": "Partner duduk",
+          "propKind": "toy",
+          "propAnchor": "partner",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": false
         },
         {
@@ -676,6 +963,13 @@
           "title": "Tidur melingkar",
           "description": "Badan melingkar, hidung dekat ekor, napas pelan",
           "requiresProp": "Bantal",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 72,
@@ -692,6 +986,13 @@
           "title": "Tidur telentang kaki terbuka",
           "description": "Telentang santai, kaki menekuk terbuka",
           "requiresProp": "Bantal",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 72,
@@ -708,6 +1009,13 @@
           "title": "Bangun lalu meregang",
           "description": "Kepala terangkat, meregang depan lalu belakang",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 72,
@@ -724,6 +1032,13 @@
           "title": "Berdiri meraih dengan dua kaki",
           "description": "Berdiri dua kaki, telapak meraih ke atas",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 60,
@@ -740,6 +1055,13 @@
           "title": "Duduk meminta camilan",
           "description": "Duduk tegak, satu telapak terangkat meminta",
           "requiresProp": "Camilan partner",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 60,
@@ -756,6 +1078,13 @@
           "title": "Menepuk partner minta perhatian",
           "description": "Telapak menepuk lengan partner berulang lembut",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "partner",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 48,
@@ -772,10 +1101,17 @@
           "title": "Bermain tali mainan",
           "description": "Duduk, telapak bergantian menangkap tali berayun",
           "requiresProp": "Tali mainan",
+          "propKind": "stick",
+          "propAnchor": "front",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -788,6 +1124,13 @@
           "title": "Melompat menangkap tali",
           "description": "Jongkok lalu melompat meraih ujung tali",
           "requiresProp": "Tali mainan",
+          "propKind": "stick",
+          "propAnchor": "front",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-a",
           "length": 60,
@@ -804,6 +1147,13 @@
           "title": "Berputar mengejar ekor",
           "description": "Berputar cepat mengikuti ekor sendiri lalu pusing",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-a",
           "length": 72,
@@ -820,6 +1170,13 @@
           "title": "Presentasi menawarkan sesuatu",
           "description": "Berdiri, satu tangan terbuka menyamping memperkenalkan",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-c",
           "length": 60,
@@ -836,6 +1193,13 @@
           "title": "Melambai menyapa teman",
           "description": "Tangan terangkat melambai sambil tersenyum",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-c",
           "length": 60,
@@ -852,6 +1216,13 @@
           "title": "Menjelaskan dengan dua tangan",
           "description": "Tangan bergerak bergantian menekankan cerita",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-c",
           "length": 72,
@@ -868,6 +1239,13 @@
           "title": "Menunjuk papan gambar",
           "description": "Berdiri di samping papan, menunjuk gambar",
           "requiresProp": "Papan",
+          "propKind": "board",
+          "propAnchor": "front",
+          "propColor": [
+            0.92,
+            0.88,
+            0.75
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 60,
@@ -884,6 +1262,13 @@
           "title": "Bermain peran dokter",
           "description": "Memeriksa partner dengan stetoskop mainan",
           "requiresProp": "Partner+stetoskop",
+          "propKind": "stick",
+          "propAnchor": "handR",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -900,6 +1285,13 @@
           "title": "Bermain peran kasir",
           "description": "Memindai barang dan menyerahkan kantong",
           "requiresProp": "Meja+barang",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 60,
@@ -916,6 +1308,13 @@
           "title": "Bermain peran guru",
           "description": "Menunjuk papan, bertanya ke murid khayalan",
           "requiresProp": "Papan",
+          "propKind": "board",
+          "propAnchor": "front",
+          "propColor": [
+            0.92,
+            0.88,
+            0.75
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -932,10 +1331,17 @@
           "title": "Bermain peran koki",
           "description": "Aduk panci, cicipi, angguk puas",
           "requiresProp": "Panci+sendok",
+          "propKind": "stick",
+          "propAnchor": "front",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": false
         },
         {
@@ -948,6 +1354,13 @@
           "title": "Supir bus kursi",
           "description": "Duduk memutar setir khayalan, berhenti membuka pintu",
           "requiresProp": "Kursi",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 60,
@@ -964,10 +1377,17 @@
           "title": "Pilot pesawat kardus",
           "description": "Duduk di kardus, tangan memegang kemudi",
           "requiresProp": "Kardus besar",
+          "propKind": "box",
+          "propAnchor": "around",
+          "propColor": [
+            0.75,
+            0.58,
+            0.38
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": false
         },
         {
@@ -980,6 +1400,13 @@
           "title": "Membangun benteng bantal",
           "description": "Bantal ditumpuk menjadi dinding benteng",
           "requiresProp": "Bantal",
+          "propKind": "pillow",
+          "propAnchor": "front",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -996,6 +1423,13 @@
           "title": "Pesta teh boneka",
           "description": "Menuang teh khayalan ke cangkir boneka",
           "requiresProp": "Set teh+boneka",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 60,
@@ -1012,6 +1446,13 @@
           "title": "Piknik di karpet",
           "description": "Duduk di tikar, membuka keranjang makanan",
           "requiresProp": "Tikar+keranjang",
+          "propKind": "pillow",
+          "propAnchor": "ground",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1028,6 +1469,13 @@
           "title": "Berkemah tenda selimut",
           "description": "Masuk tenda selimut membawa senter",
           "requiresProp": "Selimut+senter",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1044,6 +1492,13 @@
           "title": "Mencari harta karun",
           "description": "Berjalan mengikuti petunjuk, menggali titik X",
           "requiresProp": "Peta+kotak",
+          "propKind": "box",
+          "propAnchor": "ground",
+          "propColor": [
+            0.75,
+            0.58,
+            0.38
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1060,6 +1515,13 @@
           "title": "Membaca peta petualangan",
           "description": "Peta dibuka lebar, jari menelusuri jalur",
           "requiresProp": "Peta",
+          "propKind": "board",
+          "propAnchor": "front",
+          "propColor": [
+            0.92,
+            0.88,
+            0.75
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1076,10 +1538,17 @@
           "title": "Menari bebas gembira",
           "description": "Berputar, melompat kecil, tangan berayun",
           "requiresProp": "Musik",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -1092,10 +1561,17 @@
           "title": "Bernyanyi dengan mikrofon mainan",
           "description": "Mikrofon dipegang, badan bergoyang",
           "requiresProp": "Mikrofon mainan",
+          "propKind": "stick",
+          "propAnchor": "mouth",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -1108,6 +1584,13 @@
           "title": "Menendang bola",
           "description": "Berlari pendek lalu menendang bola",
           "requiresProp": "Bola",
+          "propKind": "ball",
+          "propAnchor": "ground",
+          "propColor": [
+            0.85,
+            0.35,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 60,
@@ -1124,10 +1607,17 @@
           "title": "Lompat tali",
           "description": "Tali berputar, melompat berulang ritmis",
           "requiresProp": "Tali",
+          "propKind": "stick",
+          "propAnchor": "feet",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 48,
+          "durationSec": 2.0,
           "soloClean": false
         },
         {
@@ -1140,6 +1630,13 @@
           "title": "Petak umpet bersembunyi",
           "description": "Berjongkok di balik sofa menahan tawa",
           "requiresProp": "Sofa",
+          "propKind": "pillow",
+          "propAnchor": "side",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1156,6 +1653,13 @@
           "title": "Petak umpet menemukan",
           "description": "Melompat keluar sambil menunjuk partner",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "partner",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-c",
           "length": 60,
@@ -1172,10 +1676,17 @@
           "title": "Kejar-kejaran mengelilingi meja",
           "description": "Berlari memutar meja, sesekali berbalik arah",
           "requiresProp": "Meja+partner",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -1188,6 +1699,13 @@
           "title": "Melompat genangan air",
           "description": "Berlari, melompat melewati genangan, mendarat ciprat",
           "requiresProp": "Genangan",
+          "propKind": "toy",
+          "propAnchor": "ground",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 60,
@@ -1204,6 +1722,13 @@
           "title": "Bersepeda roda tiga",
           "description": "Kaki mengayuh, tangan memegang setang",
           "requiresProp": "Sepeda roda tiga",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu rig tambahan",
           "pack": "k200-c",
           "length": 60,
@@ -1220,10 +1745,17 @@
           "title": "Naik skuter",
           "description": "Satu kaki mendorong, satu di papan skuter",
           "requiresProp": "Skuter",
+          "propKind": "toy",
+          "propAnchor": "feet",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu rig tambahan",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -1236,6 +1768,13 @@
           "title": "Berenang gaya bebas pura-pura",
           "description": "Berbaring di bangku, lengan bergantian mengayuh",
           "requiresProp": "Bangku",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1252,10 +1791,17 @@
           "title": "Menyelam pura-pura",
           "description": "Menahan napas, berenang di bawah air khayalan",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-c",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": true
         },
         {
@@ -1268,6 +1814,13 @@
           "title": "Memancing di tepi kolam",
           "description": "Duduk, melempar kail, menunggu, menarik",
           "requiresProp": "Pancing mainan",
+          "propKind": "stick",
+          "propAnchor": "handR",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1284,10 +1837,17 @@
           "title": "Berkebun menanam benih",
           "description": "Berlutut, menggali, menaruh benih, menutup tanah",
           "requiresProp": "Pot+sekop",
+          "propKind": "bowl",
+          "propAnchor": "ground",
+          "propColor": [
+            0.4,
+            0.65,
+            0.6
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": false
         },
         {
@@ -1300,6 +1860,13 @@
           "title": "Menyiram tanaman",
           "description": "Penyiram dimiringkan, air mengalir ke pot",
           "requiresProp": "Penyiram+pot",
+          "propKind": "bowl",
+          "propAnchor": "front",
+          "propColor": [
+            0.4,
+            0.65,
+            0.6
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 60,
@@ -1316,6 +1883,13 @@
           "title": "Membangun menara tinggi",
           "description": "Balok ditumpuk makin tinggi, menahan napas",
           "requiresProp": "Balok",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1332,6 +1906,13 @@
           "title": "Balapan mobil mainan",
           "description": "Berlutut mendorong mobil, mengikuti lajunya",
           "requiresProp": "Mobil mainan",
+          "propKind": "toy",
+          "propAnchor": "ground",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 60,
@@ -1348,6 +1929,13 @@
           "title": "Kereta dari kursi",
           "description": "Kursi berderet, tangan menarik peluit khayalan",
           "requiresProp": "Kursi",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 60,
@@ -1364,10 +1952,17 @@
           "title": "Roket kardus meluncur",
           "description": "Duduk di kardus, hitung mundur, badan bergetar",
           "requiresProp": "Kardus",
+          "propKind": "box",
+          "propAnchor": "around",
+          "propColor": [
+            0.75,
+            0.58,
+            0.38
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": false
         },
         {
@@ -1380,10 +1975,17 @@
           "title": "Superhero terbang",
           "description": "Satu tangan ke depan, badan condong terbang",
           "requiresProp": "Jubah",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": false
         },
         {
@@ -1396,6 +1998,13 @@
           "title": "Menolong partner terjatuh",
           "description": "Berlari, berlutut, mengulurkan tangan membantu",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-c",
           "length": 72,
@@ -1412,6 +2021,13 @@
           "title": "Berbagi camilan",
           "description": "Camilan dibagi dua, satu diberikan ke partner",
           "requiresProp": "Camilan+partner",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 60,
@@ -1428,10 +2044,17 @@
           "title": "Meminta maaf",
           "description": "Kepala menunduk, tangan di dada, lalu menatap",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "partner",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": false
         },
         {
@@ -1444,6 +2067,13 @@
           "title": "Berpelukan hangat",
           "description": "Dua tangan terbuka lalu memeluk partner",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-c",
           "length": 72,
@@ -1460,6 +2090,13 @@
           "title": "Membaca cerita dongeng",
           "description": "Buku dibuka, jari mengikuti baris, ekspresi berubah",
           "requiresProp": "Buku",
+          "propKind": "board",
+          "propAnchor": "front",
+          "propColor": [
+            0.92,
+            0.88,
+            0.75
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1476,6 +2113,13 @@
           "title": "Menggambar di kertas",
           "description": "Pensil bergerak, sesekali mengangkat menunjukkan hasil",
           "requiresProp": "Kertas+pensil",
+          "propKind": "board",
+          "propAnchor": "front",
+          "propColor": [
+            0.92,
+            0.88,
+            0.75
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1492,10 +2136,17 @@
           "title": "Melukis dengan kuas",
           "description": "Kuas dicelup lalu disapukan lebar ke kanvas",
           "requiresProp": "Kanvas+kuas",
+          "propKind": "board",
+          "propAnchor": "front",
+          "propColor": [
+            0.92,
+            0.88,
+            0.75
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": false
         },
         {
@@ -1508,6 +2159,13 @@
           "title": "Bermain lumpur",
           "description": "Berlutut, tangan mengaduk dan membentuk lumpur",
           "requiresProp": "Lumpur mainan",
+          "propKind": "toy",
+          "propAnchor": "ground",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 60,
@@ -1524,10 +2182,17 @@
           "title": "Berlari di hujan dengan payung",
           "description": "Payung dipegang miring, melompat kecil",
           "requiresProp": "Payung",
+          "propKind": "stick",
+          "propAnchor": "head_top",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -1540,6 +2205,13 @@
           "title": "Meniup lilin ulang tahun",
           "description": "Mencondong, meniup, lilin padam, bersorak",
           "requiresProp": "Kue lilin",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1556,6 +2228,13 @@
           "title": "Membuka hadiah",
           "description": "Pita ditarik, tutup dibuka, wajah terkejut gembira",
           "requiresProp": "Kotak hadiah",
+          "propKind": "box",
+          "propAnchor": "ground",
+          "propColor": [
+            0.75,
+            0.58,
+            0.38
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1572,6 +2251,13 @@
           "title": "Mendengar dongeng sebelum tidur",
           "description": "Berbaring, mata perlahan berat mendengarkan",
           "requiresProp": "Tempat tidur",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1588,6 +2274,13 @@
           "title": "Bangun pagi semangat",
           "description": "Duduk, meregang lebar, melompat turun dari kasur",
           "requiresProp": "Kasur",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
           "length": 72,
@@ -1604,10 +2297,17 @@
           "title": "Berbaris marching band",
           "description": "Berjalan di tempat, lutut tinggi, memukul drum khayalan",
           "requiresProp": "Drum mainan",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-c",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 48,
+          "durationSec": 2.0,
           "soloClean": false
         },
         {
@@ -1620,6 +2320,13 @@
           "title": "Senyum ringan ramah",
           "description": "Bibir melengkung kecil, mata lembut",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1636,6 +2343,13 @@
           "title": "Gembira lebar",
           "description": "Mulut terbuka tersenyum, mata berbinar",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1652,6 +2366,13 @@
           "title": "Tertawa geli",
           "description": "Mata menyipit, bahu bergetar kecil",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1668,6 +2389,13 @@
           "title": "Tertawa terbahak",
           "description": "Kepala menengadah, mulut lebar, badan berguncang",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1684,6 +2412,13 @@
           "title": "Senyum malu-malu",
           "description": "Kepala menunduk, mata melirik ke atas",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1700,6 +2435,13 @@
           "title": "Bangga percaya diri",
           "description": "Dagu terangkat, dada tegak, senyum mantap",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1716,6 +2458,13 @@
           "title": "Lega setelah tegang",
           "description": "Bahu turun, napas panjang, senyum lepas",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1732,6 +2481,13 @@
           "title": "Kagum takjub",
           "description": "Mata lebar, mulut O kecil, tangan di pipi",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -1748,6 +2504,13 @@
           "title": "Penasaran ingin tahu",
           "description": "Kepala miring, alis naik, mata fokus",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -1764,6 +2527,13 @@
           "title": "Bingung tidak paham",
           "description": "Alis berkerut, mulut miring, kepala miring",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -1780,6 +2550,13 @@
           "title": "Berpikir keras",
           "description": "Mata melirik atas, jari di dagu",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1796,6 +2573,13 @@
           "title": "Dapat ide cemerlang",
           "description": "Mata membesar, telunjuk terangkat, senyum lebar",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1812,6 +2596,13 @@
           "title": "Kaget ringan",
           "description": "Alis naik, mulut sedikit terbuka",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -1828,6 +2619,13 @@
           "title": "Kaget besar",
           "description": "Mata sangat lebar, mulut O, badan mundur",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -1844,6 +2642,13 @@
           "title": "Takut gemetar",
           "description": "Bibir bergetar, tangan menempel pipi",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -1860,6 +2665,13 @@
           "title": "Cemas khawatir",
           "description": "Alis miring ke tengah, bibir menipis",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -1876,6 +2688,13 @@
           "title": "Sedih murung",
           "description": "Kelopak turun, sudut bibir turun",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1892,6 +2711,13 @@
           "title": "Menangis deras",
           "description": "Mata berair, mulut terbuka menangis",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1908,6 +2734,13 @@
           "title": "Menahan tangis",
           "description": "Bibir bergetar, mata berkaca-kaca",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -1924,6 +2757,13 @@
           "title": "Kecewa",
           "description": "Bahu merosot, tatapan turun, napas panjang",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1940,6 +2780,13 @@
           "title": "Marah ringan",
           "description": "Alis turun, bibir cemberut",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1956,6 +2803,13 @@
           "title": "Marah besar",
           "description": "Alis tajam, gigi terlihat, wajah memerah",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -1972,6 +2826,13 @@
           "title": "Kesal sebal",
           "description": "Mata menyipit menyamping, bibir miring",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -1988,6 +2849,13 @@
           "title": "Cemberut merajuk",
           "description": "Pipi mengembang, bibir maju, tangan bersilang",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2004,6 +2872,13 @@
           "title": "Jijik",
           "description": "Hidung berkerut, lidah sedikit keluar",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2020,6 +2895,13 @@
           "title": "Mencium bau aneh",
           "description": "Hidung mengendus, wajah berkerut mundur",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2036,6 +2918,13 @@
           "title": "Mengantuk berat",
           "description": "Kelopak setengah tertutup, kepala terkulai",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -2052,6 +2941,13 @@
           "title": "Lelah kehabisan tenaga",
           "description": "Bahu turun, lidah keluar kecil, napas berat",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2068,6 +2964,13 @@
           "title": "Bosan",
           "description": "Mata setengah tertutup, pipi bertumpu tangan",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -2084,6 +2987,13 @@
           "title": "Fokus serius",
           "description": "Alis sedikit turun, tatapan lurus mantap",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -2100,6 +3010,13 @@
           "title": "Bertekad pantang menyerah",
           "description": "Rahang mantap, kepalan terangkat",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -2116,6 +3033,13 @@
           "title": "Gugup sebelum tampil",
           "description": "Senyum kaku, tangan saling menggenggam",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2132,6 +3056,13 @@
           "title": "Malu pipi memerah",
           "description": "Pipi merah, mata melirik bawah",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2148,6 +3079,13 @@
           "title": "Sayang penuh kasih",
           "description": "Mata lembut, senyum hangat, kepala miring",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -2164,6 +3102,13 @@
           "title": "Rindu",
           "description": "Tatapan jauh lembut, senyum tipis sedih",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2180,6 +3125,13 @@
           "title": "Terharu bahagia",
           "description": "Mata berkaca-kaca sambil tersenyum",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2196,6 +3148,13 @@
           "title": "Bersyukur",
           "description": "Mata terpejam, tangan di dada, senyum tenang",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -2212,6 +3171,13 @@
           "title": "Cemburu ringan",
           "description": "Mata melirik menyamping, bibir cemberut",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2228,6 +3194,13 @@
           "title": "Iri ingin punya",
           "description": "Mata berbinar menatap benda, mulut kecil terbuka",
           "requiresProp": "Benda",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2244,6 +3217,13 @@
           "title": "Curiga",
           "description": "Satu alis naik, mata menyipit meneliti",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2260,6 +3240,13 @@
           "title": "Licik bermain",
           "description": "Senyum miring, mata menyipit, alis naik sebelah",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2276,6 +3263,13 @@
           "title": "Usil jahil",
           "description": "Senyum lebar nakal, mata melirik target",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2292,6 +3286,13 @@
           "title": "Puas hasil kerja",
           "description": "Angguk pelan, senyum mantap, tangan di pinggul",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -2308,6 +3309,13 @@
           "title": "Kenyang puas makan",
           "description": "Tangan di perut, mata terpejam senyum",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -2324,6 +3332,13 @@
           "title": "Lapar ingin makan",
           "description": "Mata menatap makanan, mulut menganga kecil",
           "requiresProp": "Makanan",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2340,6 +3355,13 @@
           "title": "Haus kepanasan",
           "description": "Lidah keluar, tangan mengipas wajah",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2356,6 +3378,13 @@
           "title": "Sakit perut",
           "description": "Wajah meringis, tangan memegang perut",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2372,6 +3401,13 @@
           "title": "Pusing berputar",
           "description": "Mata berputar, kepala oleng",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2388,6 +3424,13 @@
           "title": "Bersin",
           "description": "Hidung berkerut, mata terpejam, kepala menghentak",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2404,6 +3447,13 @@
           "title": "Kedip genit",
           "description": "Satu mata berkedip, senyum miring",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -2434,6 +3484,13 @@
           "title": "Merangkak maju",
           "description": "Merangkak bergantian tangan-lutut menuju mainan",
           "requiresProp": "Mainan",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu rig tambahan",
           "pack": "k200-b",
           "length": 72,
@@ -2450,10 +3507,17 @@
           "title": "Merangkak cepat semangat",
           "description": "Merangkak lebih cepat sambil tertawa",
           "requiresProp": "Mainan",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu rig tambahan",
           "pack": "k200-b",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 48,
+          "durationSec": 2.0,
           "soloClean": false
         },
         {
@@ -2466,6 +3530,13 @@
           "title": "Duduk tegak bayi",
           "description": "Duduk seimbang, tangan bertumpu sesekali",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 72,
@@ -2482,10 +3553,17 @@
           "title": "Duduk goyang mengikuti musik",
           "description": "Duduk bergoyang kiri-kanan mengikuti irama",
           "requiresProp": "Musik",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -2498,6 +3576,13 @@
           "title": "Berdiri berpegangan",
           "description": "Berdiri memegang tepi sofa, lutut sedikit menekuk",
           "requiresProp": "Sofa/meja rendah",
+          "propKind": "pillow",
+          "propAnchor": "front",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 72,
@@ -2514,6 +3599,13 @@
           "title": "Langkah pertama ragu",
           "description": "Satu langkah kecil, tangan terentang menjaga seimbang",
           "requiresProp": "Partner menyambut",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 72,
@@ -2530,6 +3622,13 @@
           "title": "Jatuh duduk empuk",
           "description": "Kehilangan seimbang lalu duduk, terkejut sesaat",
           "requiresProp": "Karpet",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 60,
@@ -2546,6 +3645,13 @@
           "title": "Tepuk tangan bayi",
           "description": "Kedua telapak bertepuk berulang sambil tersenyum",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 48,
@@ -2562,6 +3668,13 @@
           "title": "Dadah melambai bayi",
           "description": "Satu tangan membuka-menutup melambai",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 60,
@@ -2578,6 +3691,13 @@
           "title": "Cilukba",
           "description": "Wajah ditutup tangan lalu dibuka dengan senyum",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 60,
@@ -2594,6 +3714,13 @@
           "title": "Menunjuk benda bayi",
           "description": "Telunjuk mengarah, kepala menoleh ke partner",
           "requiresProp": "Benda",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 60,
@@ -2610,6 +3737,13 @@
           "title": "Meraih mainan jauh",
           "description": "Badan condong, tangan meraih sejauh mungkin",
           "requiresProp": "Mainan",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 60,
@@ -2626,6 +3760,13 @@
           "title": "Menggenggam botol susu",
           "description": "Dua tangan memegang botol, mengangkatnya",
           "requiresProp": "Botol",
+          "propKind": "bowl",
+          "propAnchor": "front",
+          "propColor": [
+            0.4,
+            0.65,
+            0.6
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 60,
@@ -2642,6 +3783,13 @@
           "title": "Minum dari botol",
           "description": "Botol miring, kepala sedikit menengadah",
           "requiresProp": "Botol",
+          "propKind": "bowl",
+          "propAnchor": "front",
+          "propColor": [
+            0.4,
+            0.65,
+            0.6
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 60,
@@ -2658,6 +3806,13 @@
           "title": "Makan dengan sendok bayi",
           "description": "Sendok diarahkan ke mulut, sebagian tumpah lucu",
           "requiresProp": "Sendok+mangkuk",
+          "propKind": "stick",
+          "propAnchor": "handR",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 60,
@@ -2674,6 +3829,13 @@
           "title": "Menguap bayi",
           "description": "Mulut membuka, tangan menutup mulut",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 60,
@@ -2690,6 +3852,13 @@
           "title": "Mengucek mata mengantuk",
           "description": "Kepalan kecil mengucek mata bergantian",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 72,
@@ -2706,10 +3875,17 @@
           "title": "Tertawa digelitik",
           "description": "Badan menggeliat, tangan menahan, tertawa",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "partner",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -2722,6 +3898,13 @@
           "title": "Berguling tengkurap ke telentang",
           "description": "Badan berputar menyamping hingga telentang",
           "requiresProp": "Karpet",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 72,
@@ -2738,6 +3921,13 @@
           "title": "Tengkurap mengangkat kepala",
           "description": "Tengkurap, lengan mendorong, kepala terangkat",
           "requiresProp": "Karpet",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu rig tambahan",
           "pack": "k200-b",
           "length": 72,
@@ -2754,10 +3944,17 @@
           "title": "Menari goyang pinggul bayi",
           "description": "Berdiri berpegangan, pinggul bergoyang",
           "requiresProp": "Pegangan",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -2770,10 +3967,17 @@
           "title": "Melambai dua tangan",
           "description": "Dua tangan terangkat melambai bergantian",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": true
         },
         {
@@ -2786,6 +3990,13 @@
           "title": "Kirim cium jauh",
           "description": "Telapak menyentuh mulut lalu ditiup ke depan",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 60,
@@ -2802,6 +4013,13 @@
           "title": "Memeluk boneka",
           "description": "Boneka dipeluk erat, pipi menempel",
           "requiresProp": "Boneka",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 72,
@@ -2818,6 +4036,13 @@
           "title": "Melempar bola lembut",
           "description": "Bola diangkat dua tangan lalu dilempar pendek",
           "requiresProp": "Bola lembut",
+          "propKind": "ball",
+          "propAnchor": "front",
+          "propColor": [
+            0.85,
+            0.35,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 60,
@@ -2834,6 +4059,13 @@
           "title": "Menumpuk balok",
           "description": "Balok diletakkan hati-hati di atas balok lain",
           "requiresProp": "Balok",
+          "propKind": "toy",
+          "propAnchor": "ground",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 72,
@@ -2850,10 +4082,17 @@
           "title": "Merobohkan menara balok",
           "description": "Tangan menyapu menara hingga roboh, tertawa",
           "requiresProp": "Balok",
+          "propKind": "toy",
+          "propAnchor": "ground",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": false
         },
         {
@@ -2866,6 +4105,13 @@
           "title": "Membuka buku gambar",
           "description": "Halaman buku dibuka lebar dengan dua tangan",
           "requiresProp": "Buku",
+          "propKind": "board",
+          "propAnchor": "front",
+          "propColor": [
+            0.92,
+            0.88,
+            0.75
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 72,
@@ -2882,6 +4128,13 @@
           "title": "Menunjuk gambar di buku",
           "description": "Telunjuk mengetuk gambar, menoleh bertanya",
           "requiresProp": "Buku",
+          "propKind": "board",
+          "propAnchor": "front",
+          "propColor": [
+            0.92,
+            0.88,
+            0.75
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 60,
@@ -2898,6 +4151,13 @@
           "title": "Memakai topi sendiri",
           "description": "Topi ditarik ke kepala, posisi miring lucu",
           "requiresProp": "Topi",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 60,
@@ -2914,6 +4174,13 @@
           "title": "Melepas kaus kaki",
           "description": "Kaki diangkat, kaus kaki ditarik lepas",
           "requiresProp": "Kaus kaki",
+          "propKind": "toy",
+          "propAnchor": "feet",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-b",
           "length": 60,
@@ -2930,10 +4197,17 @@
           "title": "Menciprat air mandi",
           "description": "Telapak menepuk air hingga terciprat",
           "requiresProp": "Bak mandi",
+          "propKind": "bowl",
+          "propAnchor": "around",
+          "propColor": [
+            0.4,
+            0.65,
+            0.6
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
-          "length": 48,
-          "durationSec": 2.0,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -2946,10 +4220,17 @@
           "title": "Bermain busa mandi",
           "description": "Busa diambil lalu ditiup/diletakkan di kepala",
           "requiresProp": "Bak+busa",
+          "propKind": "bowl",
+          "propAnchor": "around",
+          "propColor": [
+            0.4,
+            0.65,
+            0.6
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": false
         },
         {
@@ -2962,10 +4243,17 @@
           "title": "Menggosok gigi dibantu",
           "description": "Mulut membuka, sikat bergerak kecil",
           "requiresProp": "Partner+sikat",
+          "propKind": "stick",
+          "propAnchor": "mouth",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -2978,10 +4266,17 @@
           "title": "Menyisir rambut bayi",
           "description": "Sisir ditarik pelan dari depan ke belakang",
           "requiresProp": "Sisir",
+          "propKind": "stick",
+          "propAnchor": "head_top",
+          "propColor": [
+            0.45,
+            0.35,
+            0.25
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": false
         },
         {
@@ -2994,6 +4289,13 @@
           "title": "Memakai sepatu bayi",
           "description": "Kaki dimasukkan, tangan menekan tumit sepatu",
           "requiresProp": "Sepatu",
+          "propKind": "toy",
+          "propAnchor": "feet",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 60,
@@ -3010,10 +4312,17 @@
           "title": "Duduk di kursi makan",
           "description": "Duduk, kaki berayun, tangan menepuk meja",
           "requiresProp": "Kursi makan",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -3026,6 +4335,13 @@
           "title": "Mengantuk kepala mengangguk",
           "description": "Kepala terkulai lalu terangkat berulang",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 60,
@@ -3042,10 +4358,17 @@
           "title": "Bangun kaget bayi",
           "description": "Mata membuka lebar, tangan terangkat terkejut",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": true
         },
         {
@@ -3058,6 +4381,13 @@
           "title": "Menangis minta gendong",
           "description": "Dua tangan terentang ke atas sambil menangis",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "partner",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 60,
@@ -3074,10 +4404,17 @@
           "title": "Berdiri jinjit meraih",
           "description": "Jinjit, tangan meraih benda di atas",
           "requiresProp": "Benda",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": false
         },
         {
@@ -3090,6 +4427,13 @@
           "title": "Berputar lalu jatuh duduk",
           "description": "Berputar sekali, oleng, duduk empuk",
           "requiresProp": "Karpet",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 72,
@@ -3106,10 +4450,17 @@
           "title": "Melompat kecil dibantu",
           "description": "Dua tangan dipegang partner, kaki melonjak kecil",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "partner",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": false
         },
         {
@@ -3122,10 +4473,17 @@
           "title": "Menyembunyikan wajah malu",
           "description": "Wajah dibenamkan ke tangan/bahu partner",
           "requiresProp": "Partner",
+          "propKind": "toy",
+          "propAnchor": "partner",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 72,
+          "durationSec": 3.0,
           "soloClean": false
         },
         {
@@ -3138,6 +4496,13 @@
           "title": "Memberi mainan ke partner",
           "description": "Mainan disodorkan dengan dua tangan",
           "requiresProp": "Mainan+partner",
+          "propKind": "toy",
+          "propAnchor": "partner",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 60,
@@ -3154,10 +4519,17 @@
           "title": "Menerima mainan gembira",
           "description": "Tangan meraih, memeluk mainan, tersenyum",
           "requiresProp": "Mainan+partner",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
-          "length": 72,
-          "durationSec": 3.0,
+          "length": 60,
+          "durationSec": 2.5,
           "soloClean": false
         },
         {
@@ -3170,10 +4542,17 @@
           "title": "Menepuk perut kenyang",
           "description": "Telapak menepuk perut pelan, tersenyum puas",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
-          "length": 48,
-          "durationSec": 2.0,
+          "length": 54,
+          "durationSec": 2.25,
           "soloClean": true
         },
         {
@@ -3186,6 +4565,13 @@
           "title": "Menggeleng tidak mau",
           "description": "Kepala berputar kiri-kanan, bibir cemberut",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
           "length": 48,
@@ -3202,10 +4588,17 @@
           "title": "Mengangguk setuju bayi",
           "description": "Kepala mengangguk berulang semangat",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-b",
-          "length": 60,
-          "durationSec": 2.5,
+          "length": 48,
+          "durationSec": 2.0,
           "soloClean": true
         },
         {
@@ -3218,6 +4611,13 @@
           "title": "Merangkak naik bantal",
           "description": "Merangkak menaiki bantal rendah lalu duduk di atas",
           "requiresProp": "Bantal",
+          "propKind": "pillow",
+          "propAnchor": "around",
+          "propColor": [
+            0.55,
+            0.7,
+            0.85
+          ],
           "feasibility": "Perlu properti",
           "pack": "k200-b",
           "length": 72,
@@ -3234,6 +4634,13 @@
           "title": "Senyum ringan ramah",
           "description": "Bibir melengkung kecil, mata lembut",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3250,6 +4657,13 @@
           "title": "Gembira lebar",
           "description": "Mulut terbuka tersenyum, mata berbinar",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3266,6 +4680,13 @@
           "title": "Tertawa geli",
           "description": "Mata menyipit, bahu bergetar kecil",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3282,6 +4703,13 @@
           "title": "Tertawa terbahak",
           "description": "Kepala menengadah, mulut lebar, badan berguncang",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3298,6 +4726,13 @@
           "title": "Senyum malu-malu",
           "description": "Kepala menunduk, mata melirik ke atas",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3314,6 +4749,13 @@
           "title": "Bangga percaya diri",
           "description": "Dagu terangkat, dada tegak, senyum mantap",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3330,6 +4772,13 @@
           "title": "Lega setelah tegang",
           "description": "Bahu turun, napas panjang, senyum lepas",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3346,6 +4795,13 @@
           "title": "Kagum takjub",
           "description": "Mata lebar, mulut O kecil, tangan di pipi",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3362,6 +4818,13 @@
           "title": "Penasaran ingin tahu",
           "description": "Kepala miring, alis naik, mata fokus",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3378,6 +4841,13 @@
           "title": "Bingung tidak paham",
           "description": "Alis berkerut, mulut miring, kepala miring",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3394,6 +4864,13 @@
           "title": "Berpikir keras",
           "description": "Mata melirik atas, jari di dagu",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3410,6 +4887,13 @@
           "title": "Dapat ide cemerlang",
           "description": "Mata membesar, telunjuk terangkat, senyum lebar",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3426,6 +4910,13 @@
           "title": "Kaget ringan",
           "description": "Alis naik, mulut sedikit terbuka",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3442,6 +4933,13 @@
           "title": "Kaget besar",
           "description": "Mata sangat lebar, mulut O, badan mundur",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3458,6 +4956,13 @@
           "title": "Takut gemetar",
           "description": "Bibir bergetar, tangan menempel pipi",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3474,6 +4979,13 @@
           "title": "Cemas khawatir",
           "description": "Alis miring ke tengah, bibir menipis",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3490,6 +5002,13 @@
           "title": "Sedih murung",
           "description": "Kelopak turun, sudut bibir turun",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3506,6 +5025,13 @@
           "title": "Menangis deras",
           "description": "Mata berair, mulut terbuka menangis",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3522,6 +5048,13 @@
           "title": "Menahan tangis",
           "description": "Bibir bergetar, mata berkaca-kaca",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3538,6 +5071,13 @@
           "title": "Kecewa",
           "description": "Bahu merosot, tatapan turun, napas panjang",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3554,6 +5094,13 @@
           "title": "Marah ringan",
           "description": "Alis turun, bibir cemberut",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3570,6 +5117,13 @@
           "title": "Marah besar",
           "description": "Alis tajam, gigi terlihat, wajah memerah",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3586,6 +5140,13 @@
           "title": "Kesal sebal",
           "description": "Mata menyipit menyamping, bibir miring",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3602,6 +5163,13 @@
           "title": "Cemberut merajuk",
           "description": "Pipi mengembang, bibir maju, tangan bersilang",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3618,6 +5186,13 @@
           "title": "Jijik",
           "description": "Hidung berkerut, lidah sedikit keluar",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3634,6 +5209,13 @@
           "title": "Mencium bau aneh",
           "description": "Hidung mengendus, wajah berkerut mundur",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3650,6 +5232,13 @@
           "title": "Mengantuk berat",
           "description": "Kelopak setengah tertutup, kepala terkulai",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3666,6 +5255,13 @@
           "title": "Lelah kehabisan tenaga",
           "description": "Bahu turun, lidah keluar kecil, napas berat",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3682,6 +5278,13 @@
           "title": "Bosan",
           "description": "Mata setengah tertutup, pipi bertumpu tangan",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3698,6 +5301,13 @@
           "title": "Fokus serius",
           "description": "Alis sedikit turun, tatapan lurus mantap",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3714,6 +5324,13 @@
           "title": "Bertekad pantang menyerah",
           "description": "Rahang mantap, kepalan terangkat",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3730,6 +5347,13 @@
           "title": "Gugup sebelum tampil",
           "description": "Senyum kaku, tangan saling menggenggam",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3746,6 +5370,13 @@
           "title": "Malu pipi memerah",
           "description": "Pipi merah, mata melirik bawah",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3762,6 +5393,13 @@
           "title": "Sayang penuh kasih",
           "description": "Mata lembut, senyum hangat, kepala miring",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3778,6 +5416,13 @@
           "title": "Rindu",
           "description": "Tatapan jauh lembut, senyum tipis sedih",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3794,6 +5439,13 @@
           "title": "Terharu bahagia",
           "description": "Mata berkaca-kaca sambil tersenyum",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3810,6 +5462,13 @@
           "title": "Bersyukur",
           "description": "Mata terpejam, tangan di dada, senyum tenang",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3826,6 +5485,13 @@
           "title": "Cemburu ringan",
           "description": "Mata melirik menyamping, bibir cemberut",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3842,6 +5508,13 @@
           "title": "Iri ingin punya",
           "description": "Mata berbinar menatap benda, mulut kecil terbuka",
           "requiresProp": "Benda",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3858,6 +5531,13 @@
           "title": "Curiga",
           "description": "Satu alis naik, mata menyipit meneliti",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3874,6 +5554,13 @@
           "title": "Licik bermain",
           "description": "Senyum miring, mata menyipit, alis naik sebelah",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3890,6 +5577,13 @@
           "title": "Usil jahil",
           "description": "Senyum lebar nakal, mata melirik target",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3906,6 +5600,13 @@
           "title": "Puas hasil kerja",
           "description": "Angguk pelan, senyum mantap, tangan di pinggul",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3922,6 +5623,13 @@
           "title": "Kenyang puas makan",
           "description": "Tangan di perut, mata terpejam senyum",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Bisa sekarang",
           "pack": "k200-d",
           "length": 54,
@@ -3938,6 +5646,13 @@
           "title": "Lapar ingin makan",
           "description": "Mata menatap makanan, mulut menganga kecil",
           "requiresProp": "Makanan",
+          "propKind": "toy",
+          "propAnchor": "front",
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3954,6 +5669,13 @@
           "title": "Haus kepanasan",
           "description": "Lidah keluar, tangan mengipas wajah",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3970,6 +5692,13 @@
           "title": "Sakit perut",
           "description": "Wajah meringis, tangan memegang perut",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -3986,6 +5715,13 @@
           "title": "Pusing berputar",
           "description": "Mata berputar, kepala oleng",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -4002,6 +5738,13 @@
           "title": "Bersin",
           "description": "Hidung berkerut, mata terpejam, kepala menghentak",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
@@ -4018,6 +5761,13 @@
           "title": "Kedip genit",
           "description": "Satu mata berkedip, senyum miring",
           "requiresProp": null,
+          "propKind": null,
+          "propAnchor": null,
+          "propColor": [
+            0.9,
+            0.65,
+            0.3
+          ],
           "feasibility": "Perlu morph baru",
           "pack": "k200-d",
           "length": 54,
