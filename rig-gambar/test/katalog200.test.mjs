@@ -107,3 +107,15 @@ test("katalog200 ringan: UI dulu, Three.js dynamic import, kartu batch", () => {
   assert.ok(serve.includes("gzipCache"), "gzip di-cache, tidak gzipSync per request");
   assert.ok(serve.includes("if-none-match"), "ETag 304");
 });
+
+test("ukuran preview katalog200 sama dengan showcase utama", () => {
+  const page = fs.readFileSync(path.join(__dirname, "..", "katalog200.html"), "utf8");
+  const main = fs.readFileSync(path.join(__dirname, "..", "showcase-karakter.html"), "utf8");
+  for (const rule of ["aspect-ratio:16/10; max-height:62vh",
+                      "aspect-ratio:4/3.4; max-height:72vh",
+                      "aspect-ratio:4/3.1; max-height:52vh",
+                      "max-width:1180px"]) {
+    assert.ok(main.includes(rule), `showcase utama: ${rule}`);
+    assert.ok(page.includes(rule), `katalog200 sama: ${rule}`);
+  }
+});
