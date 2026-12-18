@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bake 4 motion gratis ActorCore ke rig Naoki, ekspor GLB klip
+"""Bake 10 motion gratis ActorCore ke rig Naoki, ekspor GLB klip
 armature-only + manifest untuk halaman preview-motion.
 
 Jalankan headless dari root repo:
@@ -7,7 +7,7 @@ Jalankan headless dari root repo:
 
 Sumber FBX mentah (lisensi Reallusion) di
 blender/library/motion-library/actorcore/source/ — tidak di-commit.
-Walk memakai segmen loop (walk-2loop) supaya preview berputar mulus;
+Walk dan Catwalk memakai segmen loop supaya preview berputar mulus;
 segmen start/end tidak dipakai. Semua klip in-place @24fps.
 Master Naoki.blend hanya dibaca, tidak pernah disimpan.
 """
@@ -33,6 +33,18 @@ CLIPS = [
      "Bicara sambil berdiri (ActorCore)"),
     ("dance-graceful-378939.fbx", "AC_dance-graceful", "ac-dance-graceful",
      "Dance anggun (ActorCore)"),
+    ("sit-talk-378925.fbx", "AC_sit-talk", "ac-sit-talk",
+     "Bicara sambil duduk (ActorCore)"),
+    ("stand-to-sit-378902.fbx", "AC_stand-to-sit", "ac-stand-to-sit",
+     "Berdiri lalu duduk (ActorCore)"),
+    ("relax-378947.fbx", "AC_relax", "ac-relax",
+     "Rileks (ActorCore)"),
+    ("catwalk-loop-378982.fbx", "AC_catwalk", "ac-catwalk",
+     "Jalan catwalk (ActorCore)"),
+    ("aerobic-dance_315220.fbx", "AC_aerobic-dance", "ac-aerobic-dance",
+     "Dance aerobik (ActorCore)"),
+    ("f_h_magespellcast_05.fbx", "AC_spell-cast", "ac-spell-cast",
+     "Mantra sihir (ActorCore)"),
 ]
 
 
