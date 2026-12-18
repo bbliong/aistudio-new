@@ -124,6 +124,8 @@ FACES = {
     "smirk_r": {"Smirk.R": 1.0, "Smile": .35},
     "u": {"Mouth U": 1.0},
     "e": {"Mouth E": .95, "Grin": .30},
+    "cry": {"Frown": 1.0, "Quiver": .9, "Mouth A": .40, "Jaw Open": .30},
+    "yawn": {"Mouth O": .85, "Mouth A": .45, "Jaw Open": .80},
 }
 # Nama shape key mata mesh Popo: Squint.L/R, Lid.L/R, Blink.L/R.
 # (Dulu dipakai "Squint Bawah/Kelopak Atas/Kelopak Senyum" yang tidak ada
@@ -763,7 +765,7 @@ EXPR = [
  ("quiver",(0,0),.35,.3,0,.2,.9,0,(.5,.2),0,0,"fear",(8,0,12),"cheek","cheek",-20), # D15 takut
  ("quiver",(0,0),.3,.4,0,0,1,0,(-.4,-.3),0,0,"fear",(12,10,8),"inward","inward",-16), # D16 cemas
  ("frown",(0,0),.25,.75,0,0,.95,0,(0,-.7),.25,0,"cry",(20,0,6),"down","down",-14), # D17 sedih
- ("a",(1,1),.4,.8,0,0,1,0,(0,-.3),1,0,"cry",(14,0,0),"cheek","cheek",-18),         # D18 menangis deras
+ ("cry",(1,1),.4,.8,0,0,1,0,(0,-.3),1,0,"cry",(14,0,0),"cheek","cheek",-18),         # D18 menangis deras
  ("quiver",(0,0),.45,.65,0,0,1,0,(.35,-.45),.8,0,"cry",(16,0,10),"inward","inward",-14), # D19 menahan tangis
  ("frown",(0,0),.2,.7,0,0,.9,0,(0,-.8),.15,0,"cry",(18,0,-8),"down","down",-12),   # D20 kecewa
  ("smirk",(0,0),.7,.35,0,0,.25,.75,(-.65,0),0,0,"angry",(8,0,0),"cross","cross",-22), # D21 marah ringan
@@ -772,7 +774,7 @@ EXPR = [
  ("u",(0,0),.65,.5,0,0,.55,.4,(-.7,-.2),0,.35,"",(10,0,0),"cross","cross",-12),    # D24 cemberut merajuk
  ("snarl",(1,1),.8,.6,0,0,.3,.5,(0,-.4),0,0,"angry",(12,0,-10),"front","front",-16), # D25 jijik
  ("e",(0,0),.75,.5,0,.1,.45,.35,(.45,-.3),0,0,"",(16,14,0),"reach_down","reach_down",-10), # D26 bau aneh
- ("a",(0,0),.35,.95,0,0,.35,0,(0,-.6),0,0,"",(24,0,12),"down","down",-8),          # D27 mengantuk
+ ("yawn",(0,0),.35,.95,0,0,.35,0,(0,-.6),0,0,"",(24,0,12),"down","down",-8),          # D27 mengantuk
  ("u",(0,0),.4,.85,0,0,.6,0,(0,-.5),0,.3,"",(18,0,-10),"side","side",-10),         # D28 lelah
  ("e",(0,0),.3,.9,0,0,.4,0,(-.5,-.4),0,0,"",(10,18,16),"down","cheek",-6),         # D29 bosan
  ("e",(0,0),.6,.25,0,0,.15,.55,(0,.1),0,0,"",(2,0,0),"down","down",4),             # D30 fokus serius
@@ -952,6 +954,22 @@ def apply_pose(arm, pose, char):
             kk = "K200_Mouth_" + k
             if kk not in head.keys(): head[kk] = 0.0
             head[kk] = float(pose["face"].get(k, 0.0))
+    if char == "popo" and head:
+        # Driver SM_Mata: Blink.L 0..1 = squint(<=.52)->lid(.52-.86)->blink(1);
+        # Kelopak Senyum = mata senyum. Tanpa ini Lid/Squint tidak terlihat.
+        for i, side in enumerate("LR"):
+            v = pose["blink"][i]
+            if pose["lid"][i]: v = max(v, .52 + .34*pose["lid"][i])
+            if pose["squint"][i]: v = max(v, .52*pose["squint"][i])
+            if f"Blink.{side}" in head.keys(): head[f"Blink.{side}"] = float(min(1.0, v))
+            if f"Kelopak Atas.{side}" in head.keys():
+                head[f"Kelopak Atas.{side}"] = float(max(pose["lid"][i], pose["smile_eyes"]*.8))
+            if f"Squint Bawah.{side}" in head.keys():
+                head[f"Squint Bawah.{side}"] = float(max(pose["squint"][i], pose["smile_eyes"]*.6))
+            if f"Kelopak Bawah.{side}" in head.keys():
+                head[f"Kelopak Bawah.{side}"] = float(pose["squint"][i]*.6)
+        if "Kelopak Senyum" in head.keys():
+            head["Kelopak Senyum"] = float(pose["smile_eyes"])
     if char == "popo":
         mouth = bpy.data.objects.get("SM_Rongga mulut")
         if mouth and mouth.data.shape_keys:
