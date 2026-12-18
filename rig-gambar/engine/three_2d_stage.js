@@ -2351,7 +2351,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     const base = { ball:[1,1,1], bowl:[1.15,.6,1.15], stick:[1,1,1],
       board:[1.7,.14,2.1], pillow:[1.9,1.45,.55], box:[1.85,1.7,1.6],
       toy:[1,1,1] }[kind] || [1,1,1];
-    const mul = prop.anchor === "around" ? 1.55 : 1.0;
+    const mul = prop.anchor === "around" ? 1.25 : 1.0;
     catalogProp.scale.set(base[0]*mul, base[1]*mul, base[2]*mul);
     catalogProp.rotation.set(kind === "stick" ? .9 : 0, 0, kind === "stick" ? .35 : 0);
     catalogProp.visible = true;

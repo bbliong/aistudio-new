@@ -124,7 +124,7 @@ FACES = {
     "smirk_r": {"Smirk.R": 1.0, "Smile": .35},
     "u": {"Mouth U": 1.0},
     "e": {"Mouth E": .95, "Grin": .30},
-    "cry": {"Frown": 1.0, "Quiver": .9, "Mouth A": .40, "Jaw Open": .30},
+    "cry": {"Frown": 1.0, "Quiver": .45, "Mouth A": .65, "Jaw Open": .40},
     "yawn": {"Mouth O": .85, "Mouth A": .45, "Jaw Open": .80},
 }
 # Nama shape key mata mesh Popo: Squint.L/R, Lid.L/R, Blink.L/R.
@@ -959,15 +959,15 @@ def apply_pose(arm, pose, char):
         # Kelopak Senyum = mata senyum. Tanpa ini Lid/Squint tidak terlihat.
         for i, side in enumerate("LR"):
             v = pose["blink"][i]
-            if pose["lid"][i]: v = max(v, .52 + .34*pose["lid"][i])
-            if pose["squint"][i]: v = max(v, .52*pose["squint"][i])
+            if pose["lid"][i]: v = max(v, .45 + .30*pose["lid"][i])
+            if pose["squint"][i]: v = max(v, .38*pose["squint"][i])
             if f"Blink.{side}" in head.keys(): head[f"Blink.{side}"] = float(min(1.0, v))
             if f"Kelopak Atas.{side}" in head.keys():
-                head[f"Kelopak Atas.{side}"] = float(max(pose["lid"][i], pose["smile_eyes"]*.8))
+                head[f"Kelopak Atas.{side}"] = float(pose["lid"][i]*.35)
             if f"Squint Bawah.{side}" in head.keys():
-                head[f"Squint Bawah.{side}"] = float(max(pose["squint"][i], pose["smile_eyes"]*.6))
+                head[f"Squint Bawah.{side}"] = float(max(pose["squint"][i], pose["smile_eyes"]*.6)*.45)
             if f"Kelopak Bawah.{side}" in head.keys():
-                head[f"Kelopak Bawah.{side}"] = float(pose["squint"][i]*.6)
+                head[f"Kelopak Bawah.{side}"] = float(pose["squint"][i]*.25)
         if "Kelopak Senyum" in head.keys():
             head["Kelopak Senyum"] = float(pose["smile_eyes"])
     if char == "popo":
@@ -1124,7 +1124,7 @@ def build_action(arm, char, cat, item, prop_idx):
                            hips_w + Vector((0,-.62,-.28)))
                 prop_obj.hide_render = False
                 prop_obj.location = off
-                mul = 1.8 if (pose.get("prop_anchor") or anchor) == "around" else 1.0
+                mul = 1.35 if (pose.get("prop_anchor") or anchor) == "around" else 1.0
                 prop_obj.scale = tuple(v*mul for v in prop_base_scale)
             prop_obj.keyframe_insert("location", frame=frame)
             prop_obj.keyframe_insert("scale", frame=frame)
