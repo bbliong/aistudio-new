@@ -310,7 +310,9 @@ test("Naoki flat renders with quantized pastel textures, dark Halo ink and 20 mo
   for (const mat of gltf.materials) {
     if (mat.emissiveTexture) {
       const img = gltf.images[gltf.textures[mat.emissiveTexture.index].source];
-      assert.ok(img.name.endsWith("_Flat"), `${mat.name} masih memakai bake bergradasi`);
+      // Atlas Meshy (tanpa nama Naoki_*) memang tekstur badan final, bukan bake flat.
+      if (img.name?.startsWith("Naoki_"))
+        assert.ok(img.name.endsWith("_Flat"), `${mat.name} masih memakai bake bergradasi`);
     }
   }
 });
@@ -1015,4 +1017,21 @@ test("motion slider: one horizontal card slider, SVG scene per clip, detail only
   const params = new Set(items.map((i) => JSON.stringify(motionSceneParams(i))));
   assert.ok(params.size >= 60, "SVG scenes too generic");
   for (const i of items) assert.ok(motionDescription(i).length > 10);
+});
+
+test("Naoki showcase satu GLB: badan Meshy + tangan + partner di naoki_final.glb", () => {
+  const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
+  assert.equal(meta.glb, "/shared/characters/naoki/naoki_final.glb");
+  const final = readGltfRaw(meta.glb);
+  const names = final.gltf.nodes.map((n) => n.name);
+  assert.ok(names.includes("NaokiMeshyBody"), "badan Meshy hilang");
+  assert.ok(names.includes("NaokiPartnerIdo"), "partner Ido hilang");
+  for (const side of "LR") {
+    assert.ok(names.includes("DonorTangan" + side), "telapak " + side + " hilang");
+    for (let i = 0; i < 4; i++)
+      assert.ok(names.includes("DonorTanganjari" + i + side), "jari " + i + side + " hilang");
+  }
+  assert.equal(final.gltf.animations.length, 78);
+  const stage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/engine/three_2d_stage.js"), "utf8");
+  assert.doesNotMatch(stage, /loadAsync\("[^"]*(naoki_meshy|naoki_showcase|ido_showcase)\.glb/);
 });

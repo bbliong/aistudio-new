@@ -1,5 +1,5 @@
 import { attachNaokiActing, poseMeshyArms, softenRaisedWrists, alignNaokiFeet, fitSleeveCaps } from "./naoki_meshy.js?v=14";
-import { installNaokiHands, contactPose } from "./naoki_hands.js?v=6";
+import { installNaokiHands, contactPose } from "./naoki_hands.js?v=7";
 import { FINGER_NAMES, fingerCurlDegrees, fingerPreset, pawPointAmount, resolveFingerState, samplePawTrack } from "./finger_rig.js?v=3";
 import { FINGER_INK } from "./finger_ink.js";
 import { fitHaloPaw, markPawCreases, pawCreases } from "./halo_paw.js?v=5";
@@ -1197,12 +1197,13 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     dracoLoader.setDecoderPath("/studio/draco/");
     const loader = new GLTFLoader();
     loader.setDRACOLoader(dracoLoader);
-    const [gltf, meshyAsset, handAsset, partnerAsset] = await Promise.all([
-      loader.loadAsync(meta.glb),
-      meta.id === "naoki_2d_flat" ? loader.loadAsync("/shared/characters/naoki/naoki_meshy.glb?v=feet1") : null,
-      meta.id === "naoki_2d_flat" ? loader.loadAsync("/shared/characters/naoki/naoki_showcase.glb") : null,
-      meta.id === "naoki_2d_flat" ? loader.loadAsync("/shared/characters/ido/ido_showcase.glb") : null,
-    ]);
+    // Naoki satu GLB (naoki_final.glb): rig/animasi + badan Meshy + tangan
+    // rig jari + partner Ido semua di dalam meta.glb, tanpa file terpisah.
+    const gltf = await loader.loadAsync(meta.glb);
+    const naokiFinal = meta.id === "naoki_2d_flat";
+    const meshyAsset = naokiFinal ? gltf : null;
+    const handAsset = naokiFinal ? gltf : null;
+    const partnerAsset = naokiFinal ? gltf : null;
     dracoLoader.dispose();
     const root = gltf.scene;
     characterRoot = root;
@@ -1215,6 +1216,10 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     compUniforms.uHaloInnerLines.value = human ? 2 : meshyAsset ? 3 : isHaloCat ? 1 : 0;
     let capturedSkeleton = null;
     root.traverse((obj) => {
+      // Badan Meshy, donor tangan, dan partner Ido ada di GLB yang sama;
+      // mereka disiapkan terpisah di bawah, jangan diproses sebagai mesh basis.
+      if (obj.name === "NaokiMeshyBody" || /^DonorTangan/.test(obj.name)) return;
+      for (let p = obj; p; p = p.parent) if (p.name === "NaokiPartnerIdo") return;
       if (obj.isBone && obj.name === "Root") {
         rootBone = obj;
       }
@@ -1360,7 +1365,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     meshyBody = null;
     if (meshyAsset) {
       // Reuse the animated bones in Meshy's joint order, keeping the original bind space.
-      const body = meshyAsset.scene.getObjectByProperty("isSkinnedMesh", true);
+      const body = meshyAsset.scene.getObjectByName("NaokiMeshyBody");
       const indices = body.skeleton.bones.map(b => capturedSkeleton.bones.findIndex(j => j.name === b.name));
       if (indices.includes(-1)) throw new Error("Rig Meshy Naoki tidak cocok");
       body.bind(new THREE.Skeleton(indices.map(i => capturedSkeleton.bones[i]),
@@ -1378,6 +1383,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       body.frustumCulled = false;
       // The former meshes are animation sources only, including during speech.
       root.traverse(part => { if (part.isMesh) part.layers.disableAll(); });
+      body.layers.enableAll();
       body.visible = true;
       meshyBody = body;
       root.add(body);
@@ -1457,9 +1463,10 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       const star=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.13,bevelSize:.058,bevelThickness:.055}),
         new THREE.MeshBasicMaterial({color:new THREE.Color(1,.77,.25)}));
       register(star,.67);
-      const partner=partnerAsset.scene;
+      const partner=partnerAsset.scene.getObjectByName("NaokiPartnerIdo");
       partner.traverse(part=>{
         if (!part.isMesh) return;
+        part.layers.enableAll();
         const orig=part.material;
         const role=resolveHaloMeshRole(part.name,part.parent.name).role;
         const overlay=role==="overlay";
@@ -1472,6 +1479,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
           beautyMats.set(part,part.material);
         }
       });
+      partner.removeFromParent();
       meshyBody.props={ball,star,partner};
     }
     if (meta.id === "popo_bicara" || (isHaloCat && boneMap.has("Head") && boneMap.has("Brow.L"))) {
