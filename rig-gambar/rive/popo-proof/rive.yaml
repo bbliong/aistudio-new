@@ -1,1 +1,3 @@
 name: popo-proof
+exclude:
+  - qa-sheet.png
