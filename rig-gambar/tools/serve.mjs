@@ -41,7 +41,7 @@ const gzipCache = new Map(); // path -> {mtimeMs, size, body}
 function gzipped(filePath, stat, data) {
   const hit = gzipCache.get(filePath);
   if (hit && hit.mtimeMs === stat.mtimeMs && hit.size === stat.size) return hit.body;
-  const body = gzipped(filePath, stat, data);
+  const body = zlib.gzipSync(data, { level: 6 });
   if (gzipCache.size > 64) gzipCache.clear();
   gzipCache.set(filePath, { mtimeMs: stat.mtimeMs, size: stat.size, body });
   return body;
