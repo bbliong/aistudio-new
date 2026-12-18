@@ -1,6 +1,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const STUDIO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -37,7 +38,9 @@ const port = parsePort();
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   const isStudioEntry = urlPath === "/" || urlPath === "/demo-popo" || urlPath === "/demo-popo/";
-  const rel = isStudioEntry ? "showcase-karakter.html" : urlPath.replace(/^\/+/, "");
+  const isKatalog200 = urlPath === "/katalog200" || urlPath === "/katalog200/";
+  const rel = isStudioEntry ? "showcase-karakter.html"
+    : isKatalog200 ? "katalog200.html" : urlPath.replace(/^\/+/, "");
   const mount = SIBLING_MOUNTS.find((m) => rel === m || rel.startsWith(`${m}/`));
   const baseRoot = mount ? REPO_ROOT : STUDIO_ROOT;
   let filePath = path.resolve(baseRoot, rel);
@@ -65,6 +68,17 @@ const server = http.createServer((req, res) => {
       "Cache-Control": ext === ".html" ? "no-cache" : ([".png", ".jpg", ".jpeg", ".mp4", ".webm"].includes(ext) ? "public, max-age=86400" : "public, max-age=300"),
     };
 
+    const compressible = [".html", ".js", ".mjs", ".json", ".css"].includes(ext);
+    if (compressible && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
+      fs.readFile(filePath, (err2, data) => {
+        if (err2) { res.writeHead(404); res.end("Not found"); return; }
+        const body = zlib.gzipSync(data, { level: 6 });
+        res.writeHead(200, { ...headers, "Content-Encoding": "gzip",
+          "Content-Length": body.length, Vary: "Accept-Encoding" });
+        res.end(req.method === "HEAD" ? undefined : body);
+      });
+      return;
+    }
     const range = req.headers.range;
     const m = range ? /^bytes=(\d*)-(\d*)$/.exec(range.trim()) : null;
     if (m) {
