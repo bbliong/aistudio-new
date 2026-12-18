@@ -95,7 +95,7 @@
 <div class="app">
   <header>
     <h1>Preview Motion</h1>
-    <span class="sub">Motion Mesh2Motion (CC0) + ActorCore terpasang di karakter kita</span>
+    <span class="sub">Motion Mesh2Motion (CC0) + ActorCore + Mixamo terpasang di karakter kita</span>
     <span class="pill" id="totalPill">… klip</span>
     <a href="/download-motion">Download motion</a>
     <a href="/" style="margin-left:0">← Showcase utama</a>
@@ -117,8 +117,8 @@
         <span class="time">Seret preview untuk memutar · roda/pinch untuk zoom</span>
       </div>
       <details class="note"><summary>Catatan motion ini</summary>
-        <p>Motion dari pustaka Mesh2Motion (lisensi CC0) dan 4 motion gratis ActorCore
-        (label ActorCore, khusus Naoki), di-retarget otomatis ke rig Naoki (human)
+        <p>Motion dari pustaka Mesh2Motion (lisensi CC0), 4 motion gratis ActorCore,
+        dan 39 motion Mixamo (tab Naoki · Mixamo), di-retarget otomatis ke rig Naoki (human)
         dan Popo (fox). Klip jalan/lari dibuat in-place. Ekspresi wajah tidak ikut motion ini.
         Popo tampil duduk untuk klip idle/duduk; klip lari/lompat tetap berdiri.</p></details>
     </section>
@@ -141,6 +141,8 @@
   const $ = (id) => document.getElementById(id);
   const CHARS = {
     naoki: { name: "Naoki", sub: "Bayi · motion human",
+             metaUrl: "/shared/characters/naoki/naoki_2d_flat_meta.json" },
+    "naoki-mixamo": { name: "Naoki · Mixamo", sub: "Bayi · motion Mixamo",
              metaUrl: "/shared/characters/naoki/naoki_2d_flat_meta.json" },
     popo: { name: "Popo", sub: "Kucing · motion fox",
             metaUrl: "/shared/characters/popo/popo_showcase_meta.json" },
@@ -173,6 +175,22 @@
     "scratch-ear":"Garuk telinga","shake-off":"Mengibas badan","sneak":"Mengendap",
     "swim":"Berenang kucing","fall":"Jatuh","flip":"Berputar balik","howl":"Melolong",
     "bark":"Menggonggong","bite":"Menggigit","death":"Tumbang",
+    "mix-angry":"Marah","mix-blow-a-kiss":"Tiup cium","mix-bored":"Bosan",
+    "mix-cheering":"Bersorak","mix-chicken-dance":"Dance ayam","mix-clapping":"Tepuk tangan",
+    "mix-crawling":"Merangkak","mix-crying":"Menangis","mix-drinking":"Minum",
+    "mix-excited":"Kegirangan","mix-falling-down":"Jatuh","mix-getting-up":"Bangun berdiri",
+    "mix-goalkeeper-catch":"Menangkap bola","mix-happy-idle":"Diam ceria",
+    "mix-happy-walk":"Jalan ceria","mix-head-nod-yes":"Mengangguk ya",
+    "mix-hip-hop-dancing":"Dance hip hop","mix-jumping":"Melompat","mix-kicking":"Menendang",
+    "mix-laughing":"Tertawa","mix-looking-around":"Melihat sekeliling","mix-pointing":"Menunjuk",
+    "mix-running":"Berlari","mix-sad-idle":"Diam sedih","mix-sad-walk":"Jalan sedih",
+    "mix-shaking-head-no":"Menggeleng tidak","mix-shrugging":"Mengangkat bahu",
+    "mix-silly-dancing":"Dance lucu","mix-sitting":"Duduk",
+    "mix-sitting-clap":"Duduk tepuk tangan","mix-sitting-idle":"Duduk santai",
+    "mix-sitting-laughing":"Duduk tertawa","mix-sneaking-forward":"Mengendap",
+    "mix-standing-idle":"Diam berdiri","mix-standing-up":"Berdiri dari duduk",
+    "mix-talking":"Bicara","mix-throwing":"Melempar","mix-walking":"Berjalan",
+    "mix-waving":"Melambai",
     "ac-idle":"Diam santai (ActorCore)","ac-walk":"Jalan (ActorCore)",
     "ac-stand-talk":"Bicara sambil berdiri (ActorCore)","ac-dance-graceful":"Dance anggun (ActorCore)",
   };
@@ -194,13 +212,17 @@
     return stagePromise;
   }
 
-  let manifest = null, acManifest = null, activeChar = "naoki", activeClip = null, playing = true;
+  let manifest = null, acManifest = null, mixManifest = null, activeChar = "naoki", activeClip = null, playing = true;
   let selectSeq = 0, clipTime = 0, lastTick = 0;
   const params = new URLSearchParams(location.search);
   if (CHARS[params.get("karakter")]) activeChar = params.get("karakter");
 
-  const clipsOf = (char) => [...(manifest[char]?.clips || []),
-    ...(char === "naoki" ? (acManifest?.naoki?.clips || []) : [])];
+  const versionedGlb = (entry) =>
+    entry.glb + (entry.glbHash ? `?v=${entry.glbHash}` : "");
+  const clipsOf = (char) => char === "naoki-mixamo"
+    ? [...(mixManifest?.naoki?.clips || [])]
+    : [...(manifest[char]?.clips || []),
+       ...(char === "naoki" ? (acManifest?.naoki?.clips || []) : [])];
   function syncUrl() {
     const q = new URLSearchParams({ karakter: activeChar });
     if (activeClip) q.set("klip", activeClip.clip);
@@ -268,8 +290,10 @@
       await ensureStage();
       await Promise.all([
         stage.loadCharacter(CHARS[charId].metaUrl),
-        stage.loadAnimationLibrary(manifest[charId].glb),
-        ...(charId === "naoki" && acManifest ? [stage.loadAnimationLibrary(acManifest.naoki.glb)] : []),
+        ...(charId === "naoki-mixamo"
+          ? [stage.loadAnimationLibrary(versionedGlb(mixManifest.naoki))]
+          : [stage.loadAnimationLibrary(versionedGlb(manifest[charId]))]),
+        ...(charId === "naoki" && acManifest ? [stage.loadAnimationLibrary(versionedGlb(acManifest.naoki))] : []),
       ]);
       if (seq !== selectSeq) return;
       await stage.setBackground("living_room");
@@ -307,9 +331,10 @@
 
   (async () => {
     try {
-      [manifest, acManifest] = await Promise.all([
-        fetch("/shared/animations/mesh2motion_manifest.json").then((r) => r.json()),
-        fetch("/shared/animations/actorcore_manifest.json").then((r) => r.ok ? r.json() : null).catch(() => null),
+      [manifest, acManifest, mixManifest] = await Promise.all([
+        fetch("/shared/animations/mesh2motion_manifest.json", { cache: "no-cache" }).then((r) => r.json()),
+        fetch("/shared/animations/actorcore_manifest.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).catch(() => null),
+        fetch("/shared/animations/mixamo_manifest.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).catch(() => null),
       ]);
       const total = Object.keys(CHARS).reduce((n, id) => n + clipsOf(id).length, 0);
       $("totalPill").textContent = `${total} klip terpasang`;
