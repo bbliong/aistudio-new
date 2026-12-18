@@ -60,9 +60,13 @@ const server = http.createServer((req, res) => {
   const isStudioEntry = urlPath === "/" || urlPath === "/demo-popo" || urlPath === "/demo-popo/";
   const isKatalog200 = urlPath === "/katalog200" || urlPath === "/katalog200/";
   const isRiveProof = urlPath === "/rive-proof" || urlPath === "/rive-proof/";
+  const isDownloadMotion = urlPath === "/download-motion" || urlPath === "/download-motion/";
+  const isPreviewMotion = urlPath === "/preview-motion" || urlPath === "/preview-motion/";
   const rel = isStudioEntry ? "showcase-karakter.html"
     : isKatalog200 ? "katalog200.html"
-    : isRiveProof ? "rive-proof.html" : urlPath.replace(/^\/+/, "");
+    : isRiveProof ? "rive-proof.html"
+    : isDownloadMotion ? "download-motion.html"
+    : isPreviewMotion ? "preview-motion.html" : urlPath.replace(/^\/+/, "");
   const mount = SIBLING_MOUNTS.find((m) => rel === m || rel.startsWith(`${m}/`));
   const baseRoot = mount ? REPO_ROOT : STUDIO_ROOT;
   let filePath = path.resolve(baseRoot, rel);

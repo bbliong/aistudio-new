@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Retarget motion Mesh2Motion (CC0) ke rig Naoki / Popo, bake jadi Action,
+ekspor GLB klip armature-only (pola halo_clips_all / katalog200).
+
+Jalankan headless dari root repo:
+  blender -b --python blender/tools/retarget_mesh2motion.py -- \
+      --char naoki --clips walk-happy,dance-simple \
+      --out shared/animations/mesh2motion_naoki.glb \
+      --manifest shared/animations/mesh2motion_manifest.json
+
+Metode: rotasi dunia tulang sumber disalin ke tulang target (sumbu tulang
+kedua rig sama-sama Y=arah tulang; lengan/tangan/kaki Naoki perlu flip
+180 derajat di sumbu Y karena konvensi X/Z-nya terbalik dari Mesh2Motion).
+Spine Popo memakai delta dari rest agar badan tetap tegak (fox quadruped).
+Translasi Hips = rest target + delta sumber terskala, drift horizontal
+dibuang (klip in-place untuk preview).
+"""
+import argparse
+import json
+import math
+import os
+import sys
+
+import bpy
+from mathutils import Matrix, Quaternion, Vector
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+LIB = os.path.join(REPO, "blender/library/motion-library/mesh2motion")
+
+FLIP_Y = Matrix.Diagonal((-1.0, 1.0, -1.0, 1.0))  # rotasi 180 di sumbu tulang
+
+# mode: "copy" rotasi dunia langsung, "flip" copy+flip Y, "delta" delta rest
+HUMAN_MAP = {
+    "pelvis": ("Hips", "copy"),
+    "spine_01": ("Spine", "copy"),
+    "spine_03": ("Chest", "copy"),
+    "neck_01": ("Neck", "copy"),
+    "head": ("Head", "copy"),
+}
+for side, S in (("l", "L"), ("r", "R")):
+    HUMAN_MAP[f"clavicle_{side}"] = (f"Shoulder.{S}", "copy")
+    HUMAN_MAP[f"upperarm_{side}"] = (f"UpperArm.{S}", "flip")
+    HUMAN_MAP[f"lowerarm_{side}"] = (f"Forearm.{S}", "flip")
+    HUMAN_MAP[f"hand_{side}"] = (f"Hand.{S}", "flip")
+    HUMAN_MAP[f"thigh_{side}"] = (f"Thigh.{S}", "copy")
+    HUMAN_MAP[f"calf_{side}"] = (f"Shin.{S}", "copy")
+    HUMAN_MAP[f"foot_{side}"] = (f"Foot.{S}", "flip")
+    for src, dst in (("thumb", "FingerThumb"), ("index", "FingerIndex"),
+                     ("middle", "FingerMiddle"), ("pinky", "FingerPinky")):
+        HUMAN_MAP[f"{src}_01_{side}"] = (f"{dst}1.{S}", "flip")
+        HUMAN_MAP[f"{src}_02_{side}"] = (f"{dst}2.{S}", "flip")
+
+FOX_MAP = {
+    "hips": ("Hips", "delta"),
+    "spine_2": ("Spine", "delta"),
+    "chest": ("Chest", "delta"),
+    "head": ("Head", "delta"),
+    "tail_1": ("Tail.01", "copy"),
+    "tail_2": ("Tail.02", "copy"),
+    "tail_3": ("Tail.03", "copy"),
+    "tail_4": ("Tail.04", "copy"),
+}
+for side, S in (("l", "L"), ("r", "R")):
+    FOX_MAP[f"front_leg_shoulder_{side}"] = (f"Shoulder.{S}", "copy")
+    FOX_MAP[f"front_leg_upper_{side}"] = (f"UpperArm.{S}", "copy")
+    FOX_MAP[f"front_leg_lower_{side}"] = (f"Forearm.{S}", "copy")
+    FOX_MAP[f"front_leg_foot_{side}"] = (f"Hand.{S}", "copy")
+    FOX_MAP[f"back_leg_upper_{side}"] = (f"Thigh.{S}", "copy")
+    FOX_MAP[f"back_leg_lower_{side}"] = (f"Shin.{S}", "copy")
+    FOX_MAP[f"back_leg_foot_{side}"] = (f"Foot.{S}", "copy")
+    FOX_MAP[f"ear_1_{side}"] = (f"Ear.{S}", "copy")
+    FOX_MAP[f"ear_2_{side}"] = (f"EarTip.{S}", "copy")
+
+CHARS = {
+    "naoki": dict(blend="blender/characters/naoki/Naoki.blend", arm="ARM_Naoki",
+                  rig="human", mapping=HUMAN_MAP, hips_src="pelvis"),
+    "popo": dict(blend="blender/characters/popo/Popo.blend", arm="ARM_Popo",
+                 rig="fox", mapping=FOX_MAP, hips_src="hips"),
+}
+
+
+def rest_world(arm_obj, bone_name):
+    return arm_obj.matrix_world @ arm_obj.data.bones[bone_name].matrix_local
+
+
+def bake_clip(char, cfg, clip, target_arm):
+    """Impor satu GLB Mesh2Motion, bake ke Action baru di target_arm."""
+    src_path = os.path.join(LIB, cfg["rig"], "animations", clip + ".glb")
+    if not os.path.exists(src_path):
+        return None, f"file tidak ada: {src_path}"
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=src_path)
+    new_objs = [o for o in bpy.data.objects if o not in before]
+    src_arm = next((o for o in new_objs if o.type == "ARMATURE"), None)
+    if src_arm is None:
+        for o in new_objs:
+            bpy.data.objects.remove(o, do_unlink=True)
+        return None, "tidak ada armature di GLB sumber"
+
+    mapping = {s: t for s, t in cfg["mapping"].items()
+               if s in src_arm.data.bones and t[0] in target_arm.data.bones}
+    # urutan top-down mengikuti hierarki target
+    order = sorted(mapping.items(),
+                   key=lambda kv: len(target_arm.data.bones[kv[1][0]].parent_recursive))
+    src_rest = {s: rest_world(src_arm, s) for s in mapping}
+    tgt_rest = {t[0]: rest_world(target_arm, t[0]) for t in mapping.values()}
+    hips_src, hips_tgt = cfg["hips_src"], "Hips"
+    scale = (tgt_rest[hips_tgt].translation.z /
+             max(0.01, src_rest[hips_src].translation.z))
+    scale = min(1.2, max(0.25, scale * 1.35))  # bob/naik-turun terasa, tidak tenggelam
+
+    act_src = src_arm.animation_data.action if src_arm.animation_data else None
+    f0, f1 = (1, 1)
+    if act_src:
+        f0, f1 = int(math.floor(act_src.frame_range[0])), int(math.ceil(act_src.frame_range[1]))
+    length = max(2, f1 - f0 + 1)
+
+    act = bpy.data.actions.new(name=f"M2M_{clip}")
+    act.use_fake_user = True
+    if not target_arm.animation_data:
+        target_arm.animation_data_create()
+    target_arm.animation_data.action = act
+    for pb in target_arm.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion = (1, 0, 0, 0)
+        pb.location = (0, 0, 0)
+
+    scene = bpy.context.scene
+    for i in range(length):
+        scene.frame_set(f0 + i)
+        bpy.context.view_layer.update()
+        desired = {}
+        for s, (t, mode) in mapping.items():
+            src_world = src_arm.matrix_world @ src_arm.pose.bones[s].matrix
+            if mode == "delta":
+                delta = src_world.to_3x3() @ src_rest[s].to_3x3().inverted()
+                rot = delta @ tgt_rest[t].to_3x3()
+            elif mode == "flip":
+                rot = src_world.to_3x3() @ FLIP_Y.to_3x3()
+            else:
+                rot = src_world.to_3x3()
+            desired[t] = rot.to_4x4()
+        # translasi hips: rest target + delta vertikal sumber terskala
+        src_hips = (src_arm.matrix_world @ src_arm.pose.bones[hips_src].matrix).translation
+        dz = (src_hips.z - src_rest[hips_src].translation.z) * scale
+        hips_pos = tgt_rest[hips_tgt].translation.copy()
+        hips_pos.z = max(0.04, hips_pos.z + dz)
+        for s, (t, mode) in order:
+            pb = target_arm.pose.bones[t]
+            bpy.context.view_layer.update()
+            pos = hips_pos if t == hips_tgt else pb.matrix.translation.copy()
+            pb.matrix = Matrix.Translation(pos) @ desired[t]
+            bpy.context.view_layer.update()
+            pb.keyframe_insert("rotation_quaternion", frame=i + 1)
+            if t == hips_tgt:
+                pb.keyframe_insert("location", frame=i + 1)
+    for o in new_objs:
+        bpy.data.objects.remove(o, do_unlink=True)
+    if act_src and act_src.users == 0:
+        bpy.data.actions.remove(act_src)
+    return (act, length), None
+
+
+def export_glb(target_arm, actions, out_path):
+    """Ekspor armature-only + semua Action retarget (pola katalog200)."""
+    for obj in list(bpy.data.objects):
+        if obj is not target_arm:
+            bpy.data.objects.remove(obj, do_unlink=True)
+    target_arm.parent = None
+    target_arm.scale = (1.0, 1.0, 1.0)
+    target_arm.location = (0.0, 0.0, 0.0)
+    target_arm.rotation_euler = (0.0, 0.0, 0.0)
+    ad = target_arm.animation_data
+    ad.action = None
+    ad.use_nla = True
+    for tr in list(ad.nla_tracks):
+        ad.nla_tracks.remove(tr)
+    for act in list(bpy.data.actions):
+        if act.name not in actions:
+            bpy.data.actions.remove(act)
+    for name, (act, length) in actions.items():
+        act.use_frame_range = True
+        act.frame_start = 1.0
+        act.frame_end = float(length)
+        tr = ad.nla_tracks.new()
+        tr.name = name
+        strip = tr.strips.new(name, 1, act)
+        strip.action_frame_start = 1.0
+        strip.action_frame_end = float(length)
+        if hasattr(act, "slots") and act.slots:
+            strip.action_slot = act.slots[0]
+    bpy.context.view_layer.objects.active = target_arm
+    if bpy.context.mode != "OBJECT":
+        bpy.ops.object.mode_set(mode="OBJECT")
+    for o in bpy.data.objects:
+        o.select_set(False)
+    target_arm.select_set(True)
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    bpy.ops.export_scene.gltf(
+        filepath=out_path, export_format="GLB", use_selection=True,
+        export_animations=True, export_animation_mode="NLA_TRACKS",
+        export_force_sampling=True, export_frame_step=1,
+        export_optimize_animation_size=True, export_yup=True)
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--char", required=True, choices=sorted(CHARS))
+    ap.add_argument("--clips", required=True, help="daftar klip pisah koma, tanpa .glb")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--manifest", default="")
+    args = ap.parse_args(argv)
+    cfg = CHARS[args.char]
+    clips = [c.strip() for c in args.clips.split(",") if c.strip()]
+
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(REPO, cfg["blend"]))
+    bpy.context.scene.render.fps = 24
+    target_arm = bpy.data.objects[cfg["arm"]]
+    # Buang semua objek lain dari memori: depsgraph master penuh props/mesh
+    # membuat bake per-frame sangat lambat. File master tidak pernah disimpan.
+    for obj in list(bpy.data.objects):
+        if obj is not target_arm:
+            bpy.data.objects.remove(obj, do_unlink=True)
+    actions, failed = {}, []
+    for clip in clips:
+        result, err = bake_clip(args.char, cfg, clip, target_arm)
+        if err:
+            failed.append({"clip": clip, "error": err})
+            print(f"[m2m] GAGAL {clip}: {err}", flush=True)
+        else:
+            act, length = result
+            actions[act.name] = (act, length)
+            print(f"[m2m] OK {clip} -> {act.name} {length} frame", flush=True)
+    out_path = args.out if os.path.isabs(args.out) else os.path.join(REPO, args.out)
+    export_glb(target_arm, actions, out_path)
+    print(f"[m2m] ekspor {len(actions)} klip -> {out_path} "
+          f"({os.path.getsize(out_path) / 1024:.0f} KB), gagal {len(failed)}", flush=True)
+    if args.manifest:
+        mpath = args.manifest if os.path.isabs(args.manifest) else os.path.join(REPO, args.manifest)
+        manifest = {}
+        if os.path.exists(mpath):
+            manifest = json.loads(open(mpath, encoding="utf-8").read())
+        manifest[args.char] = {
+            "glb": "/shared/animations/" + os.path.basename(out_path),
+            "source": "Mesh2Motion (CC0)",
+            "fps": 24,
+            "clips": [{"action": name, "clip": name[4:], "frames": length,
+                       "durationSec": round(length / 24, 3)}
+                      for name, (act, length) in actions.items()],
+            "failed": failed,
+        }
+        with open(mpath, "w", encoding="utf-8") as f:
+            json.dump(manifest, f, indent=1, ensure_ascii=False)
+            f.write("\n")
+        print(f"[m2m] manifest -> {mpath}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

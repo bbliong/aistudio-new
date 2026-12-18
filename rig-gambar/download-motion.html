@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Motion — Studio</title>
+<style>
+  :root{--bg:#fff7ea;--card:#fffdf8;--ink:#3b2a1a;--muted:#8a7358;--accent:#f07818;--accent2:#ffb25e;--line:#f0ddc0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+  h1{margin:0;font-size:26px}
+  .sub{color:var(--muted);margin:6px 0 0;font-size:14px;line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+  .panel h2{margin:0 0 6px;font-size:17px}
+  .panel p{margin:4px 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+  .badge{display:inline-block;background:#e8f7e4;color:#2e7d1e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+  .badge.wait{background:#fdeeda;color:#b45f06}
+  .zips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;
+       border-radius:999px;padding:9px 16px;font-size:14px;border:0;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent2)}
+  .controls{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+  #q{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{border:1.5px solid var(--accent2);background:#fff;color:var(--ink);border-radius:999px;
+        padding:7px 14px;font-size:13.5px;cursor:pointer;font-weight:600}
+  .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  #count{color:var(--muted);font-size:13px;margin:8px 2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .clip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;
+        display:flex;flex-direction:column;gap:4px}
+  .clip .name{font-weight:700;font-size:15px;word-break:break-word}
+  .clip .meta{color:var(--muted);font-size:12.5px}
+  .clip a{margin-top:auto;padding-top:8px}
+  .clip .btn{width:100%;text-align:center;padding:8px 10px;font-size:13.5px}
+  .empty{color:var(--muted);padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>Download Motion</h1>
+  <p class="sub"><a href="/preview-motion" style="color:#c2410c;font-weight:700">Lihat motion terpasang di Naoki &amp; Popo →</a></p>
+  <p class="sub">Pustaka motion gratis untuk project kita. Klik <b>Download GLB</b> untuk ambil satu klip,
+  atau ambil ZIP per rig untuk semuanya sekaligus. File GLB berisi skeleton + 1 klip animasi, siap retarget di Blender.</p>
+</header>
+<div class="wrap">
+
+  <section class="panel">
+    <h2>Mesh2Motion <span class="badge">siap download · CC0</span></h2>
+    <p><b>342 klip</b> — human 250 untuk Naoki, fox 21 untuk Popo/kucing Halo, sisanya bird, dragon, horse, kaiju, shark, snake, spider.
+    Lisensi CC0, bebas dipakai komersial.</p>
+    <div class="zips">
+      <a class="btn" href="/blender/library/motion-library/mesh2motion/zip/mesh2motion-human.zip" download>ZIP Human · 250 klip · 4,1 MB</a>
+      <a class="btn" href="/blender/library/motion-library/mesh2motion/zip/mesh2motion-fox.zip" download>ZIP Fox · 21 klip</a>
+      <a class="btn ghost" href="/blender/library/motion-library/mesh2motion/zip/mesh2motion-bird.zip" download>Bird</a>
+      <a class="btn ghost" href="/blender/library/motion-library/mesh2motion/zip/mesh2motion-dragon.zip" download>Dragon</a>
+      <a class="btn ghost" href="/blender/library/motion-library/mesh2motion/zip/mesh2motion-horse.zip" download>Horse</a>
+      <a class="btn ghost" href="/blender/library/motion-library/mesh2motion/zip/mesh2motion-kaiju.zip" download>Kaiju</a>
+      <a class="btn ghost" href="/blender/library/motion-library/mesh2motion/zip/mesh2motion-shark.zip" download>Shark</a>
+      <a class="btn ghost" href="/blender/library/motion-library/mesh2motion/zip/mesh2motion-snake.zip" download>Snake</a>
+      <a class="btn ghost" href="/blender/library/motion-library/mesh2motion/zip/mesh2motion-spider.zip" download>Spider</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Mixamo <span class="badge wait">menunggu login Adobe ID</span></h2>
+    <p>41 motion pilihan Naoki (happy idle, happy walk, skipping, silly dance, waving, clapping, laughing, crying, crawling, sitting, dll.)
+    belum terunduh karena browser belum login Adobe ID. Begitu login beres, file FBX-nya muncul di halaman ini.</p>
+  </section>
+
+  <section class="panel">
+    <h2>ActorCore <span class="badge wait">akun sedang dibuat</span></h2>
+    <p>33 motion FREE, maks 10 unduhan/hari. File yang sudah turun akan ditambahkan ke halaman ini.</p>
+  </section>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Cari motion… contoh: walk, dance, sit, cry" autocomplete="off">
+    <div class="chips" id="chips"></div>
+    <div id="count">Memuat katalog…</div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>Tidak ada motion yang cocok.</div>
+</div>
+
+<script>
+const BASE = "/blender/library/motion-library/mesh2motion/";
+const LABEL = {human:"Human · Naoki", fox:"Fox · Popo", bird:"Bird", dragon:"Dragon",
+               horse:"Horse", kaiju:"Kaiju", shark:"Shark", snake:"Snake", spider:"Spider"};
+let clips = [], rig = "semua", q = "";
+
+fetch(BASE + "catalog.json").then(r => r.json()).then(cat => {
+  clips = cat.filter(i => {
+    const p = i.file.split("/");
+    return p.length === 3 && p[1] === "animations" && i.animations && i.animations.length;
+  }).map(i => {
+    const p = i.file.split("/");
+    return {rig:p[0], name:p[2].replace(/\.glb$/,""), file:i.file,
+            dur:i.animations[0].duration_s, kb:i.size_kb};
+  }).sort((a,b) => a.rig.localeCompare(b.rig) || a.name.localeCompare(b.name));
+  buildChips(); render();
+}).catch(() => { document.getElementById("count").textContent = "Katalog gagal dimuat."; });
+
+function buildChips(){
+  const rigs = ["semua", ...Object.keys(LABEL).filter(r => clips.some(c => c.rig === r))];
+  const box = document.getElementById("chips");
+  box.innerHTML = "";
+  for (const r of rigs){
+    const n = r === "semua" ? clips.length : clips.filter(c => c.rig === r).length;
+    const b = document.createElement("button");
+    b.className = "chip" + (r === rig ? " on" : "");
+    b.textContent = (r === "semua" ? "Semua" : LABEL[r]) + " (" + n + ")";
+    b.onclick = () => { rig = r; buildChips(); render(); };
+    box.appendChild(b);
+  }
+}
+function render(){
+  const list = clips.filter(c =>
+    (rig === "semua" || c.rig === rig) &&
+    (!q || c.name.toLowerCase().includes(q)));
+  document.getElementById("count").textContent =
+    list.length + " klip" + (rig === "semua" ? "" : " · " + LABEL[rig]) + (q ? " · cari “" + q + "”" : "");
+  document.getElementById("empty").hidden = list.length > 0;
+  document.getElementById("grid").innerHTML = list.map(c =>
+    `<div class="clip"><div class="name">${c.name}</div>
+     <div class="meta">${LABEL[c.rig] || c.rig} · ${c.dur} dtk · ${c.kb} KB · GLB</div>
+     <a href="${BASE}${c.file}" download><span class="btn">Download GLB</span></a></div>`
+  ).join("");
+}
+document.getElementById("q").addEventListener("input", e => {
+  q = e.target.value.trim().toLowerCase(); render();
+});
+</script>
+</body>
+</html>

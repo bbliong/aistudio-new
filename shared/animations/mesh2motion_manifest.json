@@ -1,0 +1,348 @@
+{
+ "naoki": {
+  "glb": "/shared/animations/mesh2motion_naoki.glb",
+  "source": "Mesh2Motion (CC0)",
+  "fps": 24,
+  "clips": [
+   {
+    "action": "M2M_idle-a",
+    "clip": "idle-a",
+    "frames": 75,
+    "durationSec": 3.125
+   },
+   {
+    "action": "M2M_idle-talking",
+    "clip": "idle-talking",
+    "frames": 88,
+    "durationSec": 3.667
+   },
+   {
+    "action": "M2M_idle-listening",
+    "clip": "idle-listening",
+    "frames": 40,
+    "durationSec": 1.667
+   },
+   {
+    "action": "M2M_walk",
+    "clip": "walk",
+    "frames": 40,
+    "durationSec": 1.667
+   },
+   {
+    "action": "M2M_walk-happy",
+    "clip": "walk-happy",
+    "frames": 26,
+    "durationSec": 1.083
+   },
+   {
+    "action": "M2M_walk-relaxed",
+    "clip": "walk-relaxed",
+    "frames": 34,
+    "durationSec": 1.417
+   },
+   {
+    "action": "M2M_jog",
+    "clip": "jog",
+    "frames": 29,
+    "durationSec": 1.208
+   },
+   {
+    "action": "M2M_crawl",
+    "clip": "crawl",
+    "frames": 41,
+    "durationSec": 1.708
+   },
+   {
+    "action": "M2M_dance-simple",
+    "clip": "dance-simple",
+    "frames": 30,
+    "durationSec": 1.25
+   },
+   {
+    "action": "M2M_dance-charleston",
+    "clip": "dance-charleston",
+    "frames": 55,
+    "durationSec": 2.292
+   },
+   {
+    "action": "M2M_dance-body-roll",
+    "clip": "dance-body-roll",
+    "frames": 155,
+    "durationSec": 6.458
+   },
+   {
+    "action": "M2M_clapping",
+    "clip": "clapping",
+    "frames": 36,
+    "durationSec": 1.5
+   },
+   {
+    "action": "M2M_greeting",
+    "clip": "greeting",
+    "frames": 119,
+    "durationSec": 4.958
+   },
+   {
+    "action": "M2M_cheer-one-arms",
+    "clip": "cheer-one-arms",
+    "frames": 53,
+    "durationSec": 2.208
+   },
+   {
+    "action": "M2M_cheer-two-arms",
+    "clip": "cheer-two-arms",
+    "frames": 39,
+    "durationSec": 1.625
+   },
+   {
+    "action": "M2M_angry",
+    "clip": "angry",
+    "frames": 19,
+    "durationSec": 0.792
+   },
+   {
+    "action": "M2M_confused",
+    "clip": "confused",
+    "frames": 69,
+    "durationSec": 2.875
+   },
+   {
+    "action": "M2M_dizzy",
+    "clip": "dizzy",
+    "frames": 58,
+    "durationSec": 2.417
+   },
+   {
+    "action": "M2M_sit-ground-crying",
+    "clip": "sit-ground-crying",
+    "frames": 60,
+    "durationSec": 2.5
+   },
+   {
+    "action": "M2M_sitting-idle",
+    "clip": "sitting-idle",
+    "frames": 50,
+    "durationSec": 2.083
+   },
+   {
+    "action": "M2M_sitting-talking",
+    "clip": "sitting-talking",
+    "frames": 88,
+    "durationSec": 3.667
+   },
+   {
+    "action": "M2M_sleeping",
+    "clip": "sleeping",
+    "frames": 39,
+    "durationSec": 1.625
+   },
+   {
+    "action": "M2M_laytoidle",
+    "clip": "laytoidle",
+    "frames": 38,
+    "durationSec": 1.583
+   },
+   {
+    "action": "M2M_roll",
+    "clip": "roll",
+    "frames": 45,
+    "durationSec": 1.875
+   },
+   {
+    "action": "M2M_tumbling",
+    "clip": "tumbling",
+    "frames": 37,
+    "durationSec": 1.542
+   },
+   {
+    "action": "M2M_throw-ball",
+    "clip": "throw-ball",
+    "frames": 45,
+    "durationSec": 1.875
+   },
+   {
+    "action": "M2M_pick-up",
+    "clip": "pick-up",
+    "frames": 57,
+    "durationSec": 2.375
+   },
+   {
+    "action": "M2M_push",
+    "clip": "push",
+    "frames": 80,
+    "durationSec": 3.333
+   },
+   {
+    "action": "M2M_yes",
+    "clip": "yes",
+    "frames": 60,
+    "durationSec": 2.5
+   },
+   {
+    "action": "M2M_head-nod",
+    "clip": "head-nod",
+    "frames": 20,
+    "durationSec": 0.833
+   },
+   {
+    "action": "M2M_reject",
+    "clip": "reject",
+    "frames": 90,
+    "durationSec": 3.75
+   },
+   {
+    "action": "M2M_victory",
+    "clip": "victory",
+    "frames": 45,
+    "durationSec": 1.875
+   },
+   {
+    "action": "M2M_swim-fwd",
+    "clip": "swim-fwd",
+    "frames": 40,
+    "durationSec": 1.667
+   },
+   {
+    "action": "M2M_shiver",
+    "clip": "shiver",
+    "frames": 5,
+    "durationSec": 0.208
+   },
+   {
+    "action": "M2M_tired-hunched",
+    "clip": "tired-hunched",
+    "frames": 24,
+    "durationSec": 1.0
+   }
+  ],
+  "failed": []
+ },
+ "popo": {
+  "glb": "/shared/animations/mesh2motion_popo.glb",
+  "source": "Mesh2Motion (CC0)",
+  "fps": 24,
+  "clips": [
+   {
+    "action": "M2M_bark",
+    "clip": "bark",
+    "frames": 67,
+    "durationSec": 2.792
+   },
+   {
+    "action": "M2M_bite",
+    "clip": "bite",
+    "frames": 21,
+    "durationSec": 0.875
+   },
+   {
+    "action": "M2M_death",
+    "clip": "death",
+    "frames": 35,
+    "durationSec": 1.458
+   },
+   {
+    "action": "M2M_fall",
+    "clip": "fall",
+    "frames": 13,
+    "durationSec": 0.542
+   },
+   {
+    "action": "M2M_fetch",
+    "clip": "fetch",
+    "frames": 29,
+    "durationSec": 1.208
+   },
+   {
+    "action": "M2M_flip",
+    "clip": "flip",
+    "frames": 89,
+    "durationSec": 3.708
+   },
+   {
+    "action": "M2M_howl",
+    "clip": "howl",
+    "frames": 69,
+    "durationSec": 2.875
+   },
+   {
+    "action": "M2M_idle-alert",
+    "clip": "idle-alert",
+    "frames": 48,
+    "durationSec": 2.0
+   },
+   {
+    "action": "M2M_idle",
+    "clip": "idle",
+    "frames": 40,
+    "durationSec": 1.667
+   },
+   {
+    "action": "M2M_jump",
+    "clip": "jump",
+    "frames": 52,
+    "durationSec": 2.167
+   },
+   {
+    "action": "M2M_play-bow",
+    "clip": "play-bow",
+    "frames": 100,
+    "durationSec": 4.167
+   },
+   {
+    "action": "M2M_run",
+    "clip": "run",
+    "frames": 14,
+    "durationSec": 0.583
+   },
+   {
+    "action": "M2M_scratch-ear",
+    "clip": "scratch-ear",
+    "frames": 81,
+    "durationSec": 3.375
+   },
+   {
+    "action": "M2M_shake-off",
+    "clip": "shake-off",
+    "frames": 90,
+    "durationSec": 3.75
+   },
+   {
+    "action": "M2M_sit",
+    "clip": "sit",
+    "frames": 40,
+    "durationSec": 1.667
+   },
+   {
+    "action": "M2M_sleep",
+    "clip": "sleep",
+    "frames": 181,
+    "durationSec": 7.542
+   },
+   {
+    "action": "M2M_sneak",
+    "clip": "sneak",
+    "frames": 39,
+    "durationSec": 1.625
+   },
+   {
+    "action": "M2M_swim",
+    "clip": "swim",
+    "frames": 20,
+    "durationSec": 0.833
+   },
+   {
+    "action": "M2M_trot",
+    "clip": "trot",
+    "frames": 16,
+    "durationSec": 0.667
+   },
+   {
+    "action": "M2M_walk",
+    "clip": "walk",
+    "frames": 23,
+    "durationSec": 0.958
+   }
+  ],
+  "failed": []
+ }
+}
