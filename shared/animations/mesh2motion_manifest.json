@@ -1,6 +1,7 @@
 {
  "naoki": {
   "glb": "/shared/animations/mesh2motion_naoki.glb",
+  "glbHash": "7027ec3b1041",
   "source": "Mesh2Motion (CC0)",
   "fps": 24,
   "clips": [
@@ -495,8 +496,7 @@
     "pose": "berdiri"
    }
   ],
-  "failed": [],
-  "glbHash": "a324ac853b3a"
+  "failed": []
  },
  "popo": {
   "glb": "/shared/animations/mesh2motion_popo.glb",

@@ -92,6 +92,130 @@ def abduct(rot3, side, max_deg):
     return fwd @ Matrix.Rotation(sign * math.radians(max_deg) * down, 3, "Y") @ rot3
 
 
+def push_hands_out(target_arm, desired):
+    """Geser tangan Naoki yang masuk volume badan ke depan badan.
+
+    Pose tangan di depan dada/perut (main gitar, hormat, berdoa, drum)
+    hasil retarget sering berada di dalam jaket (setengah lebar 0,53,
+    permukaan depan y=-0,32) atau rambut (0,50 / y=-0,37) sehingga
+    tertutup badan di preview. Lengan atas diputar seputar sumbu dunia
+    X (ke depan) dan Y (ke luar) secara iteratif sampai tangan berada
+    di depan permukaan badan; rotasi dunia forearm/tangan dipertahankan
+    supaya orientasi telapak tidak berubah. Tangan istirahat di sisi
+    badan (|x|>=0,60) dan yang jauh di belakang (y>=0,35) tidak disentuh.
+    """
+    offset_bones = set()
+    for side in ("L", "R"):
+        upper = f"UpperArm.{side}"
+        if upper not in desired or f"Hand.{side}" not in desired:
+            continue
+        sign = 1.0 if side == "L" else -1.0
+        # Posisi playback ditentukan rantai parent (location anak tidak
+        # di-keyframe), jadi nolkan location rantai lengan dan terapkan
+        # ulang rotasi desired sebelum mengukur posisi tangan.
+        for bone in (upper, f"Forearm.{side}", f"Hand.{side}"):
+            pb = target_arm.pose.bones[bone]
+            pb.location = (0.0, 0.0, 0.0)
+            bpy.context.view_layer.update()
+            pb.matrix = (Matrix.Translation(pb.matrix.translation.copy())
+                         @ desired[bone])
+            bpy.context.view_layer.update()
+        bpy.context.view_layer.update()
+        head_zone = target_arm.pose.bones[f"Hand.{side}"].matrix.translation.z > 1.35
+        for _ in range(3):
+            bpy.context.view_layer.update()
+            p = target_arm.pose.bones[f"Hand.{side}"].matrix.translation.copy()
+            y_front = -0.37 if p.z > 1.1 else -0.32
+            if not (abs(p.x) < 0.60 and -0.40 < p.y < 0.35
+                    and 0.65 < p.z < 1.85 and p.y > y_front - 0.03):
+                break
+            target_y = y_front - 0.10
+            target_x = p.x
+            if head_zone and abs(p.x) < 0.58:
+                target_x = sign * 0.62  # zona kepala: keluar dari rambut
+            delta = Vector((target_x - p.x, target_y - p.y))
+            if delta.length < 0.02:
+                break
+            base_rot = desired[upper].to_3x3()
+            fore = f"Forearm.{side}"
+            base_fore = desired[fore].to_3x3() if fore in desired else None
+            upper_pb = target_arm.pose.bones[upper]
+            upper_pos = upper_pb.matrix.translation.copy()
+
+            def apply(a, b):
+                rot = (Matrix.Rotation(b, 3, "Y")
+                       @ Matrix.Rotation(a, 3, "X") @ base_rot)
+                upper_pb.location = (0.0, 0.0, 0.0)
+                bpy.context.view_layer.update()
+                upper_pb.matrix = (Matrix.Translation(
+                    upper_pb.matrix.translation.copy()) @ rot.to_4x4())
+                bpy.context.view_layer.update()
+                for bone in (f"Forearm.{side}", f"Hand.{side}"):
+                    pb = target_arm.pose.bones[bone]
+                    pb.location = (0.0, 0.0, 0.0)
+                    bpy.context.view_layer.update()
+                    bone_rot = desired[bone]
+                    if bone == fore and base_fore is not None:
+                        # Rotasi yang sama ke forearm: tangan bergeser
+                        # mengelilingi bahu, bukan hanya siku yang pindah.
+                        bone_rot = (Matrix.Rotation(b, 3, "Y")
+                                    @ Matrix.Rotation(a, 3, "X")
+                                    @ base_fore).to_4x4()
+                    pb.matrix = (Matrix.Translation(pb.matrix.translation.copy())
+                                 @ bone_rot)
+                    bpy.context.view_layer.update()
+                # Nilai posisi playback sebenarnya: location anak tidak
+                # di-keyframe, jadi nolkan sebelum mengukur tangan.
+                for bone in (upper, f"Forearm.{side}", f"Hand.{side}"):
+                    target_arm.pose.bones[bone].location = (0.0, 0.0, 0.0)
+                bpy.context.view_layer.update()
+                return target_arm.pose.bones[f"Hand.{side}"].matrix.translation.copy()
+
+            p0 = apply(0.0, 0.0)
+            eps = 0.05
+            pa = apply(eps, 0.0)
+            pb_ = apply(0.0, eps)
+            ja = Vector(((pa.x - p0.x) / eps, (pa.y - p0.y) / eps))
+            jb = Vector(((pb_.x - p0.x) / eps, (pb_.y - p0.y) / eps))
+            det = ja.x * jb.y - ja.y * jb.x
+            if abs(det) < 1e-4:
+                apply(0.0, 0.0)
+                break
+            a = (delta.x * jb.y - delta.y * jb.x) / det
+            b = (ja.x * delta.y - ja.y * delta.x) / det
+            a = max(-0.5, min(0.5, a))
+            b = max(-0.5, min(0.5, b))
+            apply(a, b)
+            desired[upper] = (Matrix.Rotation(b, 3, "Y")
+                              @ Matrix.Rotation(a, 3, "X")
+                              @ base_rot).to_4x4()
+            if base_fore is not None:
+                desired[fore] = (Matrix.Rotation(b, 3, "Y")
+                                 @ Matrix.Rotation(a, 3, "X")
+                                 @ base_fore).to_4x4()
+        # Rotasi saja sering tidak cukup (tangan drum/berdoa tetap di
+        # dalam jaket): geser bahu ke depan (tulang lengan connected,
+        # location forearm/tangan dikunci parent; bahu tidak connected),
+        # location bahu di-keyframe supaya ikut ter-ekspor.
+        bpy.context.view_layer.update()
+        p = target_arm.pose.bones[f"Hand.{side}"].matrix.translation.copy()
+        y_front = -0.37 if p.z > 1.1 else -0.32
+        if (abs(p.x) < 0.60 and -0.40 < p.y < 0.35
+                and 0.65 < p.z < 1.85 and p.y > y_front - 0.03):
+            off = min(0.22, p.y - (y_front - 0.10))
+            if off > 0.02:
+                for bone, frac in ((f"Shoulder.{side}", 1.0),):
+                    if bone not in desired:
+                        continue
+                    pb = target_arm.pose.bones[bone]
+                    pb.matrix = (Matrix.Translation(
+                        pb.matrix.translation.copy()
+                        + Vector((0.0, -off * frac, 0.0))) @ desired[bone])
+                    bpy.context.view_layer.update()
+                    offset_bones.add(bone)
+    return offset_bones
+
+
 def capture_sit_base(target_arm):
     """Ambil pose duduk resmi Popo dari Action K200_A01 di master."""
     act = bpy.data.actions.get("K200_A01_DudukTegakMenatapKamera")
@@ -217,8 +341,13 @@ def bake_clip(char, cfg, clip, target_arm):
                 pos.z += 0.035 if t == "Neck" else 0.035
             pb.matrix = Matrix.Translation(pos) @ desired[t]
             bpy.context.view_layer.update()
+        offset_bones = push_hands_out(target_arm, desired) if char == "naoki" else set()
+        for s, (t, mode) in order:
+            pb = target_arm.pose.bones[t]
             pb.keyframe_insert("rotation_quaternion", frame=i + 1)
-            if t == hips_tgt or (char == "naoki" and t in ("Neck", "Head")):
+            if (t == hips_tgt
+                    or (char == "naoki" and (t in ("Neck", "Head")
+                        or t.startswith("Shoulder.")))):
                 pb.keyframe_insert("location", frame=i + 1)
     for o in new_objs:
         bpy.data.objects.remove(o, do_unlink=True)
