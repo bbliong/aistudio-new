@@ -60,15 +60,40 @@ test("katalog200 GLB: klip cocok manifest, Naoki tanpa target tulang jari", () =
   }
 });
 
-test("katalog200 sidecar wajah/tangan Popo dan kartu SVG per klip", () => {
+test("katalog200 sidecar wajah/tangan Popo+Naoki, ekspresi D bermata/alis", () => {
   const mf = JSON.parse(fs.readFileSync(path.join(ANIM, "katalog200_manifest.json"), "utf8"));
-  const face = JSON.parse(fs.readFileSync(path.join(ANIM, "katalog200_popo_face.json"), "utf8"));
-  const hands = JSON.parse(fs.readFileSync(path.join(ANIM, "katalog200_popo_hands.json"), "utf8"));
-  const popo = mf.characters.popo.clips;
-  assert.equal(Object.keys(face.clips).length, 150);
-  assert.equal(Object.keys(hands.clips).length, 150);
-  const d02 = popo.find((c) => c.code === "D02");
-  assert.ok(Math.max(...face.clips[d02.action].Smile) > 0.5, "D02 Smile terbake");
+  for (const [char, total] of [["popo", 150], ["naoki", 100]]) {
+    const face = JSON.parse(fs.readFileSync(path.join(ANIM, `katalog200_${char}_face.json`), "utf8"));
+    const hands = JSON.parse(fs.readFileSync(path.join(ANIM, `katalog200_${char}_hands.json`), "utf8"));
+    assert.equal(Object.keys(face.clips).length, total, `${char} face clips`);
+    assert.equal(Object.keys(hands.clips).length, total, `${char} hand clips`);
+    const clips = mf.characters[char].clips;
+    const byCode = Object.fromEntries(clips.map((c) => [c.code, c]));
+    const semMax = (code, key) => Math.max(0, ...(face.clips[byCode[code].action]?.sem?.[key] || [0]));
+    const mouthMax = (code, key) => Math.max(0, ...(face.clips[byCode[code].action]?.mouth?.[key] || [0]));
+    // Ekspresi harus main di wajah, bukan hanya gerakan badan:
+    assert.ok(mouthMax("D02", "Grin") > 0.7 && semMax("D02", "SmileEyes") > 0.5, `${char} D02 grin+mata senyum`);
+    assert.ok(mouthMax("D04", "Laugh") > 0.7 && semMax("D04", "BlinkL") > 0.7, `${char} D04 tertawa mata pejam`);
+    assert.ok(semMax("D08", "BrowHappy") > 0.7 && mouthMax("D08", "Mouth O") > 0.7, `${char} D08 kagum alis naik`);
+    assert.ok(semMax("D18", "Tears") > 0.7 && semMax("D18", "MoodCry") > 0.7, `${char} D18 menangis air mata`);
+    assert.ok(semMax("D22", "BrowMad") > 0.7 && mouthMax("D22", "Snarl") > 0.7, `${char} D22 marah alis+snarl`);
+    assert.ok(semMax("D27", "LidL") > 0.7, `${char} D27 mengantuk kelopak turun`);
+    assert.ok(semMax("D50", "BlinkL") > 0.7 && semMax("D50", "BlinkR") < 0.3, `${char} D50 kedip sebelah`);
+    // Semua D punya kanal semantik wajah:
+    for (const clip of clips.filter((c) => c.category === "D")) {
+      assert.ok(Object.keys(face.clips[clip.action]?.sem || {}).length >= 3,
+        `${char} ${clip.code} kanal semantik wajah`);
+      assert.ok(Object.keys(face.clips[clip.action]?.mouth || {}).length >= 1,
+        `${char} ${clip.code} morph mulut`);
+    }
+  }
+  // Properti manifest: kind+anchor untuk preview
+  const withProp = Object.values(mf.characters).flatMap((d) => d.clips)
+    .filter((c) => c.requiresProp);
+  assert.ok(withProp.length > 80, `klip berproperti ${withProp.length}`);
+  for (const clip of withProp) {
+    assert.ok(clip.propKind && clip.propAnchor, `${clip.action} prop kind/anchor`);
+  }
   const svgs = new Set();
   for (const data of Object.values(mf.characters)) {
     for (const clip of data.clips) {
@@ -87,6 +112,9 @@ test("halaman preview terpisah + route /katalog200, showcase utama utuh", () => 
   assert.ok(page.includes("setOutlineWidth(1.5)"));
   assert.ok(page.includes("steppedFps: 0"));
   assert.ok(page.includes("glbByCategory"), "lazy-load per kategori");
+  assert.ok(page.includes("setCatalogFace"), "wajah diterapkan sebelum setTime");
+  assert.ok(page.includes("katalog200_${charId}_face.json"), "sidecar wajah kedua karakter");
+  assert.ok(!page.includes('activeChar !== "popo"'), "ekspresi Naoki tidak dilewati");
   assert.ok(!page.includes("katalog200_popo.glb"), "tidak memuat GLB gabungan besar");
   assert.ok(page.includes("1000 / 24"), "render loop dibatasi 24fps");
   const serve = fs.readFileSync(path.join(__dirname, "..", "tools", "serve.mjs"), "utf8");

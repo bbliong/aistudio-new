@@ -9,9 +9,10 @@ Keluaran (shared/animations/):
 - katalog200_naoki_<b|d>.glb    50 klip per kategori dari ARM_Naoki (tulang
                               jari dibuang: GLB Naoki live tangan donor)
 - katalog200_manifest.json   daftar klip per karakter/kategori + deskripsi
-- katalog200_popo_face.json  morph mulut per klip (key_blocks + properti Head)
-                              yang tidak ikut GLB armature-only
-- katalog200_popo_hands.json curl per jari turunan rotasi tulang Finger*1
+- katalog200_<popo|naoki>_face.json  morph mulut + kanal semantik wajah
+                              (mata/alis/tatapan/mood) per klip dari properti
+                              Head K200_*; tidak ikut GLB armature-only
+- katalog200_<popo|naoki>_hands.json curl per jari turunan rotasi Finger*1
 
 Jalankan:
   blender -b --python blender/tools/export_katalog200_preview.py
@@ -67,6 +68,9 @@ def entry(char, name, act, length):
         "title": act.get("katalog200_nama", name),
         "description": act.get("katalog200_deskripsi", ""),
         "requiresProp": None if prop in ("-", "", None) else prop,
+        "propKind": act.get("katalog200_prop_kind"),
+        "propAnchor": act.get("katalog200_prop_anchor"),
+        "propColor": [float(x) for x in act.get("katalog200_prop_warna", "0.9,0.65,0.3").split(",")],
         "feasibility": act.get("katalog200_kelayakan", ""),
         "pack": f"k200-{cat.lower()}",
         "length": length,
@@ -75,7 +79,11 @@ def entry(char, name, act, length):
     }
 
 
-def popo_sidecars(actions):
+SEM = ["BlinkL","BlinkR","SquintL","SquintR","LidL","LidR","SmileEyes",
+       "BrowHappy","BrowSad","BrowMad","GazeX","GazeY","Tears","Flush",
+       "MoodLaugh","MoodCry","MoodAngry","MoodFear","MoodShy"]
+
+def char_sidecars(actions, char):
     face, hands = {}, {}
     for name, (act, length) in actions.items():
         by_path = {}
@@ -83,7 +91,8 @@ def popo_sidecars(actions):
             by_path.setdefault(fc.data_path, fc)
         morphs = {}
         for key in MOUTH:
-            cands = [by_path.get(f'key_blocks["{key}"].value'),
+            cands = [by_path.get(f'pose.bones["Head"]["K200_Mouth_{key}"]'),
+                     by_path.get(f'key_blocks["{key}"].value'),
                      by_path.get(f'pose.bones["Head"]["{key}"]')]
             vals = None
             for fc in cands:
@@ -93,17 +102,28 @@ def popo_sidecars(actions):
                 if any(v):
                     if vals is None:
                         vals = v
-                    else:  # gabung max per sampel (prop Head vs key_block)
+                    else:
                         n = max(len(vals), len(v))
                         vals = [max(vals[min(i, len(vals) - 1)], v[min(i, len(v) - 1)])
                                 for i in range(n)]
             if vals:
                 morphs[key] = vals
-        if morphs:
-            face[name] = morphs
-        # Properti Hand tidak di-key di K200; tekukan jari ter-author di tulang
-        # Finger*1 rotasi X (-4 derajat netral .. -52 mengepal). Turunkan curl
-        # 0..1 per jari, rata-rata L/R (override stage berlaku dua tangan).
+        sem = {}
+        for key in SEM:
+            fc = by_path.get(f'pose.bones["Head"]["K200_{key}"]')
+            if fc is None:
+                continue
+            # gaze boleh negatif: sample() meng-clamp 0..1, jadi khusus
+            if key in ("GazeX", "GazeY"):
+                vals = [round(max(-1.0, min(1.0, fc.evaluate(i))), 3)
+                        for i in range(1, length + 1, 2)]
+                vals = vals[:1] if vals and min(vals) == max(vals) else vals
+            else:
+                vals = sample(fc, length)
+            if any(vals):
+                sem[key] = vals
+        if morphs or sem:
+            face[name] = {"mouth": morphs, "sem": sem}
         fingers = {}
         for fname in ("Thumb", "Index", "Middle", "Pinky"):
             per_side = []
@@ -123,11 +143,11 @@ def popo_sidecars(actions):
             if any(avg):
                 fingers[fname] = avg[:1] if min(avg) == max(avg) else avg
         hands[name] = fingers
-    (ANIM / "katalog200_popo_face.json").write_text(
+    (ANIM / f"katalog200_{char}_face.json").write_text(
         json.dumps({"fps": 12, "clips": face}, separators=(",", ":")) + "\n", encoding="utf-8")
-    (ANIM / "katalog200_popo_hands.json").write_text(
+    (ANIM / f"katalog200_{char}_hands.json").write_text(
         json.dumps({"fps": 12, "clips": hands}, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"[k200] sidecar wajah {len(face)} klip, tangan {len(hands)} klip", flush=True)
+    print(f"[k200] sidecar {char} wajah {len(face)} klip, tangan {len(hands)} klip", flush=True)
 
 
 def strip_finger_bones(arm_name):
@@ -213,7 +233,7 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(REPO / "blender/characters/popo/Popo.blend"))
     popo = collect()
     assert len(popo) == 150, f"Popo K200 {len(popo)} != 150"
-    popo_sidecars(popo)
+    char_sidecars(popo, "popo")
     manifest["characters"]["popo"] = {
         "metaUrl": "/shared/characters/popo/popo_showcase_meta.json",
         "categories": ["A", "C", "D"],
@@ -223,6 +243,7 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(REPO / "blender/characters/naoki/Naoki.blend"))
     naoki = collect()
     assert len(naoki) == 100, f"Naoki K200 {len(naoki)} != 100"
+    char_sidecars(naoki, "naoki")
     manifest["characters"]["naoki"] = {
         "metaUrl": "/shared/characters/naoki/naoki_2d_flat_meta.json",
         "categories": ["B", "D"],

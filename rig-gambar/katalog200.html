@@ -133,10 +133,8 @@
         <span class="time">Seret preview untuk memutar · roda/pinch untuk zoom</span>
       </div>
       <details class="note"><summary>Catatan pose Katalog 200</summary><p>Pose Katalog 200 prosedural dari deskripsi katalog, bukan
-        hand-keyed sekelas 71 klip lama. Properti pada deskripsi belum tampil di
-        preview (bentuk primitif di master .blend, belum terikat tangan).
-        Ekspresi Popo memakai morph mulut hasil bake; kelopak mata dan ekspresi
-        Naoki terbatas rig yang ada.</p></details>
+        hand-keyed sekelas 71 klip lama. Properti tampil sebagai bentuk primitif mengikuti anchor pose.
+        Ekspresi memakai morph mulut + mata/alis/tatapan hasil bake untuk Popo dan Naoki.</p></details>
     </section>
 
     <section class="card">
@@ -182,7 +180,7 @@
     }
     return stagePromise;
   }
-  let manifest = null, faceTracks = null, handTracks = null;
+  let manifest = null; const faceTracks = {}, handTracks = {};
   let activeChar = "popo", activeCat = "A", activeClip = null, playing = true;
   let applying = false, selectSeq = 0, lastSidecarKey = "";
   const loadedLibs = new Set();
@@ -226,30 +224,49 @@
     return values[i] + ((values[i + 1] ?? values[i]) - values[i]) * (f - i);
   }
 
-  // Morph mulut + curl jari Popo tidak ikut GLB; disalurkan dari sidecar
-  // lewat onFrame (sebelum draw) dengan guard anti-rekursi.
+  // Wajah (mulut+mata+alis+tatapan+mood) dan curl jari tidak ikut GLB
+  // armature-only; disalurkan dari sidecar per karakter. Diterapkan
+  // SEBELUM setTime agar frame yang sama sudah memakai ekspresi baru.
+  function applySidecar(seconds) {
+    if (!stage || !activeClip) return;
+    const entry = faceTracks[activeChar]?.clips[activeClip.action] || {};
+    const weights = {};
+    for (const [k, v] of Object.entries(entry.mouth || {}))
+      weights[k] = sampleArr(v, seconds);
+    const sem = {};
+    for (const [k, v] of Object.entries(entry.sem || {}))
+      sem[k] = sampleArr(v, seconds);
+    const g = (k) => sem[k] ?? 0;
+    const moodName = [["MoodLaugh","laugh"],["MoodCry","cry"],["MoodAngry","angry"],
+      ["MoodFear","fear"],["MoodShy","shy"]]
+      .sort((a,b) => g(b[0]) - g(a[0]))[0];
+    const face = {
+      eyeLookX: g("GazeX") * .055, eyeLookY: g("GazeY") * .045,
+      eyesClosed: g("BlinkL") > .8 && g("BlinkR") > .8,
+      lid: g("SmileEyes") > .55,
+      blinkTopL: 1 - Math.max(g("BlinkL"), g("LidL") * .85),
+      blinkTopR: 1 - Math.max(g("BlinkR"), g("LidR") * .85),
+      blinkBotL: Math.max(.15, .9 - g("SquintL") * .55 - g("SmileEyes") * .3),
+      blinkBotR: Math.max(.15, .9 - g("SquintR") * .55 - g("SmileEyes") * .3),
+      squntL: g("SquintL"), squntR: g("SquintR"),
+      browHappy: g("BrowHappy"), browSad: g("BrowSad"), browMad: g("BrowMad"),
+      cry: g("Tears"),
+      mood: moodName && g(moodName[0]) > .4 ? moodName[1] : undefined,
+      intensity: moodName ? g(moodName[0]) : 0,
+    };
+    const fingers = handTracks[activeChar]?.clips[activeClip.action] || {};
+    const state = {};
+    for (const name of ["Thumb", "Index", "Middle", "Pinky"]) {
+      if (fingers[name]) state[name] = { curl: sampleArr(fingers[name], seconds) };
+    }
+    stage.setCatalogFace(face, weights,
+      Object.keys(state).length ? { fingers: state } : null);
+  }
+
   function onStageFrame(frame, seconds) {
     const len = activeClip?.length || 72;
     $("timeLabel").textContent =
       `F${String(Math.min(len, Math.floor(frame))).padStart(3, "0")} / ${String(len).padStart(3, "0")} · ${seconds.toFixed(2)}s`;
-    if (applying || activeChar !== "popo" || !activeClip) return;
-    // Sidecar terbake 12fps: terapkan hanya saat indeks sampel berubah.
-    const key = `${activeClip.action}:${Math.floor(seconds * 12)}`;
-    if (key === lastSidecarKey) return;
-    lastSidecarKey = key;
-    applying = true;
-    try {
-      const morphs = faceTracks?.clips[activeClip.action] || {};
-      const weights = {};
-      for (const [k, v] of Object.entries(morphs)) weights[k] = sampleArr(v, seconds);
-      stage.setDirectMouth(weights);
-      const fingers = handTracks?.clips[activeClip.action] || {};
-      const state = {};
-      for (const name of ["Thumb", "Index", "Middle", "Pinky"]) {
-        if (fingers[name]) state[name] = { curl: sampleArr(fingers[name], seconds) };
-      }
-      stage.setHandPose(Object.keys(state).length ? { fingers: state } : null);
-    } finally { applying = false; }
   }
 
   function playItem(item) {
@@ -259,9 +276,13 @@
       syncUrl(); renderList(false);
       loadPreview(); return;
     }
+    applySidecar(0);
+    stage.setCatalogProp(item.propKind
+      ? { kind: item.propKind, anchor: item.propAnchor, color: item.propColor } : null);
     const ok = stage.playClip(item.action);
     clipTime = 0;
     stage.setPlaying(false);
+    applySidecar(0);
     stage.setTime(0);
     $("hudClip").textContent = ok ? `${item.code} · ${item.title}` : `Klip tidak ditemukan: ${item.action}`;
     syncUrl();
@@ -344,12 +365,12 @@
       await ensureStage();
       const jobs = [stage.loadAnimationLibrary(
         manifest.characters[charId].glbByCategory[cat])];
-      if (charId === "popo" && !faceTracks) {
+      if (!faceTracks[charId]) {
         jobs.push(
-          fetch("/shared/animations/katalog200_popo_face.json").then((r) => r.json())
-            .then((j) => { faceTracks = j; }),
-          fetch("/shared/animations/katalog200_popo_hands.json").then((r) => r.json())
-            .then((j) => { handTracks = j; }));
+          fetch(`/shared/animations/katalog200_${charId}_face.json`).then((r) => r.json())
+            .then((j) => { faceTracks[charId] = j; }),
+          fetch(`/shared/animations/katalog200_${charId}_hands.json`).then((r) => r.json())
+            .then((j) => { handTracks[charId] = j; }));
       }
       await Promise.all(jobs);
       loadedLibs.add(key);
@@ -375,8 +396,8 @@
       stage.setOutlineWidth(1.5);
       stage.setNprConfig({ cameraLensMm: 150, steppedFps: 0 });
       stage.setCameraPreset("full");
-      stage.setDirectMouth(null);
-      stage.setHandPose(null);
+      stage.setCatalogFace(null, null, null);
+      stage.setCatalogProp(null);
       stageReadyFor = `${charId}-${cat}`;
       $("hudName").textContent = CHARS[charId].name;
       if (activeClip) playItem(activeClip);
@@ -445,6 +466,7 @@
         const dt = Math.min(0.1, (ts - lastTick) / 1000);
         lastTick = ts;
         clipTime = (clipTime + dt) % activeClip.durationSec;
+        applySidecar(clipTime);
         stage.setTime(clipTime);
       };
       requestAnimationFrame(drive);
