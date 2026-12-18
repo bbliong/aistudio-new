@@ -65,12 +65,12 @@
       <div class="detail">
         <div class="md-tag">✦ Aksi terpilih</div>
         <div class="md-title" id="dTitle">Idle bernapas</div>
-        <div class="md-desc" id="dDesc">Popo bernapas pelan, ekor bergoyang, mata berkedip.</div>
+        <div class="md-desc" id="dDesc">Popo bernapas pelan, melirik ke samping, berkedip, ekor bergoyang.</div>
         <button class="md-play" id="btnPlay">▶ Putar</button>
       </div>
       <details class="note">
         <summary>Catatan proof Rive</summary>
-        <p>Karakter memakai potongan rig resmi Popo dari shared/characters/popo/full-rig (kepala senyum/tertawa/kaget, badan, tangan, kaki, ekor) sebagai ImageAsset Rive, dirakit dan dianimasikan timeline + state machine.
+        <p>Karakter memakai potongan rig resmi Popo dari shared/characters/popo/full-rig (kepala modular melirik + telinga, senyum, tertawa, kaget, badan, tangan, kaki, ekor) sebagai ImageAsset Rive, dirakit dan dianimasikan timeline + state machine.
         File <b>popo-proof.riv</b> dihasilkan <span class="mono">rive . --publish</span>; publish butuh login akun Rive,
         dan ekspor paket gratis menampilkan splash/watermark Rive. Bila .riv belum ada, halaman ini menampilkan sheet QA hasil render CLI di bawah.</p>
         <img class="qa" src="/rive/popo-proof/qa-sheet.png" alt="Sheet QA Popo Rive: idle, melambai, presentasi, senang, kaget" loading="lazy" />
@@ -80,11 +80,11 @@
 </div>
 <script>
 const ACTIONS=[
- {name:"Idle bernapas",desc:"Popo bernapas pelan, ekor bergoyang, mata berkedip."},
- {name:"Melambai",desc:"Tangan kanan terangkat melambai, mulut terbuka senang."},
- {name:"Presentasi",desc:"Tangan kanan menunjuk menyamping mempersembahkan, bintang berkilau, mulut bicara."},
- {name:"Senang",desc:"Melompat kecil, kedua tangan terangkat, mata pejam senang."},
- {name:"Kaget",desc:"Terlonjak, tangan terangkat, pupil mengecil, mulut O."},
+ {name:"Idle bernapas",desc:"Popo bernapas pelan, melirik ke samping, berkedip, ekor bergoyang."},
+ {name:"Melambai",desc:"Tangan kanan melambai sambil tertawa, sesekali senyum memanggil."},
+ {name:"Presentasi",desc:"Melirik ke bintang, menunjuk mempersembahkan, mulut bicara buka-tutup."},
+ {name:"Senang",desc:"Jongkok lalu melompat dua kali tertawa, tangan terangkat, blush naik."},
+ {name:"Kaget",desc:"Terlonjak kaget, alis naik, pupil mengecil, mulut O, lalu kedip pulih."},
 ];
 let selected=0, riveInst=null, aksiProp=null, loadingStarted=false;
 const slider=document.getElementById("slider");
