@@ -92,7 +92,25 @@ def abduct(rot3, side, max_deg):
     return fwd @ Matrix.Rotation(sign * math.radians(max_deg) * down, 3, "Y") @ rot3
 
 
-def push_hands_out(target_arm, desired):
+# Klip yang kedua tangannya rapat di tengah depan dada: didorong ke depan
+# saja tidak cukup, tangan tetap tertutup siluet kepala/dada Naoki yang
+# besar (berdoa paling parah: kepala menunduk menutupi tangan). Untuk klip
+# ini tangan juga digeser keluar ke samping sampai |x| mencapai target,
+# siku membuka keluar, pose aslinya tetap terbaca. Tepuk tangan (clapping)
+# sengaja tidak masuk: tangannya memang harus bertemu di tengah.
+SIDE_PUSH_CLIPS = {
+    "pray": 0.48,             # berdoa: tangan rapat, kepala menunduk
+                              # (target kecil: rotasi lengan bawah yang
+                              #  panjang mengovershoot ke ~0,62 di ekspor)
+    "shiver": 0.52,           # menggigil: tangan menyilang rapat di dada
+    "sit-ground-crying": 0.52,
+    "reject": 0.55,           # menolak: dua tangan mendorong ke depan
+    "fishing-reel": 0.50,     # memutar reel rapat di depan perut
+    "bow": 0.55,              # membungkuk: tangan rapat di sisi paha
+}
+
+
+def push_hands_out(target_arm, desired, clip=""):
     """Geser tangan Naoki yang masuk volume badan ke depan badan.
 
     Pose tangan di depan dada/perut (main gitar, hormat, berdoa, drum)
@@ -103,7 +121,9 @@ def push_hands_out(target_arm, desired):
     di depan permukaan badan; rotasi dunia forearm/tangan dipertahankan
     supaya orientasi telapak tidak berubah. Tangan istirahat di sisi
     badan (|x|>=0,60) dan yang jauh di belakang (y>=0,35) tidak disentuh.
+    Klip di SIDE_PUSH_CLIPS tangannya juga digeser keluar ke samping.
     """
+    side_target = SIDE_PUSH_CLIPS.get(clip, 0.0)
     offset_bones = set()
     for side in ("L", "R"):
         upper = f"UpperArm.{side}"
@@ -122,17 +142,25 @@ def push_hands_out(target_arm, desired):
             bpy.context.view_layer.update()
         bpy.context.view_layer.update()
         head_zone = target_arm.pose.bones[f"Hand.{side}"].matrix.translation.z > 1.35
-        for _ in range(3):
+        for _ in range(4):
             bpy.context.view_layer.update()
             p = target_arm.pose.bones[f"Hand.{side}"].matrix.translation.copy()
             y_front = -0.37 if p.z > 1.1 else -0.32
-            if not (abs(p.x) < 0.60 and -0.40 < p.y < 0.35
-                    and 0.65 < p.z < 1.85 and p.y > y_front - 0.03):
+            in_body = (abs(p.x) < 0.60 and -0.40 < p.y < 0.35
+                       and 0.65 < p.z < 1.85 and p.y > y_front - 0.03)
+            # Tangan rapat di tengah dada klip SIDE_PUSH: walau sudah di
+            # depan permukaan jaket, tetap tertutup siluet kepala/dada.
+            side_push = (side_target and abs(p.x) < side_target
+                         and -0.75 < p.y < 0.10 and 0.55 < p.z < 1.85)
+            if not (in_body or side_push):
                 break
             target_y = y_front - 0.10
             target_x = p.x
             if head_zone and abs(p.x) < 0.58:
                 target_x = sign * 0.62  # zona kepala: keluar dari rambut
+            if side_push:
+                target_x = sign * side_target
+                target_y = min(p.y, y_front - 0.16)
             delta = Vector((target_x - p.x, target_y - p.y))
             if delta.length < 0.02:
                 break
@@ -200,17 +228,23 @@ def push_hands_out(target_arm, desired):
         bpy.context.view_layer.update()
         p = target_arm.pose.bones[f"Hand.{side}"].matrix.translation.copy()
         y_front = -0.37 if p.z > 1.1 else -0.32
-        if (abs(p.x) < 0.60 and -0.40 < p.y < 0.35
-                and 0.65 < p.z < 1.85 and p.y > y_front - 0.03):
-            off = min(0.22, p.y - (y_front - 0.10))
-            if off > 0.02:
+        in_body = (abs(p.x) < 0.60 and -0.40 < p.y < 0.35
+                   and 0.65 < p.z < 1.85 and p.y > y_front - 0.03)
+        side_push = (side_target and abs(p.x) < side_target
+                     and -0.75 < p.y < 0.10 and 0.55 < p.z < 1.85)
+        if in_body or side_push:
+            off_y = min(0.22, p.y - (y_front - 0.10)) if in_body else 0.0
+            off_x = (sign * min(0.18, side_target - abs(p.x))
+                     if side_push else 0.0)
+            if off_y > 0.02 or abs(off_x) > 0.02:
                 for bone, frac in ((f"Shoulder.{side}", 1.0),):
                     if bone not in desired:
                         continue
                     pb = target_arm.pose.bones[bone]
                     pb.matrix = (Matrix.Translation(
                         pb.matrix.translation.copy()
-                        + Vector((0.0, -off * frac, 0.0))) @ desired[bone])
+                        + Vector((off_x * frac, -off_y * frac, 0.0)))
+                        @ desired[bone])
                     bpy.context.view_layer.update()
                     offset_bones.add(bone)
     return offset_bones
@@ -341,7 +375,8 @@ def bake_clip(char, cfg, clip, target_arm):
                 pos.z += 0.035 if t == "Neck" else 0.035
             pb.matrix = Matrix.Translation(pos) @ desired[t]
             bpy.context.view_layer.update()
-        offset_bones = push_hands_out(target_arm, desired) if char == "naoki" else set()
+        offset_bones = (push_hands_out(target_arm, desired, clip)
+                        if char == "naoki" else set())
         for s, (t, mode) in order:
             pb = target_arm.pose.bones[t]
             pb.keyframe_insert("rotation_quaternion", frame=i + 1)
