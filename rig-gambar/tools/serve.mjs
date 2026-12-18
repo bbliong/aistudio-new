@@ -18,6 +18,7 @@ const MIME_TYPES = {
   ".jpeg": "image/jpeg",
   ".css": "text/css; charset=utf-8",
   ".glb": "model/gltf-binary",
+  ".riv": "application/octet-stream",
   ".wasm": "application/wasm",
   ".wav": "audio/wav",
   ".mp4": "video/mp4",
@@ -50,7 +51,7 @@ function cacheControl(ext, urlPath) {
   if (ext === ".html") return "no-cache";
   // Aset berversi (?v=) & vendor: aman cache lama.
   if (urlPath.startsWith("/vendor/")) return "public, max-age=604800, immutable";
-  if ([".png", ".jpg", ".jpeg", ".mp4", ".webm", ".glb"].includes(ext))
+  if ([".png", ".jpg", ".jpeg", ".mp4", ".webm", ".glb", ".riv", ".wasm"].includes(ext))
     return "public, max-age=86400, stale-while-revalidate=604800";
   return "public, max-age=300, stale-while-revalidate=86400";
 }
@@ -58,8 +59,10 @@ const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   const isStudioEntry = urlPath === "/" || urlPath === "/demo-popo" || urlPath === "/demo-popo/";
   const isKatalog200 = urlPath === "/katalog200" || urlPath === "/katalog200/";
+  const isRiveProof = urlPath === "/rive-proof" || urlPath === "/rive-proof/";
   const rel = isStudioEntry ? "showcase-karakter.html"
-    : isKatalog200 ? "katalog200.html" : urlPath.replace(/^\/+/, "");
+    : isKatalog200 ? "katalog200.html"
+    : isRiveProof ? "rive-proof.html" : urlPath.replace(/^\/+/, "");
   const mount = SIBLING_MOUNTS.find((m) => rel === m || rel.startsWith(`${m}/`));
   const baseRoot = mount ? REPO_ROOT : STUDIO_ROOT;
   let filePath = path.resolve(baseRoot, rel);
