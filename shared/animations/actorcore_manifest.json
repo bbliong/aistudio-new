@@ -1,0 +1,41 @@
+{
+ "naoki": {
+  "glb": "/shared/animations/actorcore_naoki.glb",
+  "source": "ActorCore (gratis)",
+  "fps": 24,
+  "clips": [
+   {
+    "action": "AC_idle",
+    "clip": "ac-idle",
+    "label": "Diam santai (ActorCore)",
+    "frames": 137,
+    "durationSec": 5.708,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_walk",
+    "clip": "ac-walk",
+    "label": "Jalan (ActorCore)",
+    "frames": 40,
+    "durationSec": 1.667,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_stand-talk",
+    "clip": "ac-stand-talk",
+    "label": "Bicara sambil berdiri (ActorCore)",
+    "frames": 676,
+    "durationSec": 28.167,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_dance-graceful",
+    "clip": "ac-dance-graceful",
+    "label": "Dance anggun (ActorCore)",
+    "frames": 558,
+    "durationSec": 23.25,
+    "source": "ActorCore (gratis)"
+   }
+  ]
+ }
+}

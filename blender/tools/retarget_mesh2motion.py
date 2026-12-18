@@ -34,8 +34,8 @@ HUMAN_MAP = {
     "pelvis": ("Hips", "copy"),
     "spine_01": ("Spine", "copy"),
     "spine_03": ("Chest", "copy"),
-    "neck_01": ("Neck", "copy"),
-    "head": ("Head", "copy"),
+    "neck_01": ("Neck", "delta"),
+    "head": ("Head", "delta"),
 }
 for side, S in (("l", "L"), ("r", "R")):
     HUMAN_MAP[f"clavicle_{side}"] = (f"Shoulder.{S}", "copy")
@@ -70,6 +70,52 @@ for side, S in (("l", "L"), ("r", "R")):
     FOX_MAP[f"back_leg_foot_{side}"] = (f"Foot.{S}", "copy")
     FOX_MAP[f"ear_1_{side}"] = (f"Ear.{S}", "copy")
     FOX_MAP[f"ear_2_{side}"] = (f"EarTip.{S}", "copy")
+
+
+# Klip Popo yang dimainkan dari pose duduk kucing (bukan berdiri biped).
+POPO_SIT_CLIPS = {"idle", "idle-alert", "sit", "sleep", "scratch-ear",
+                  "howl", "bark", "bite", "shake-off"}
+SIT_BASE = {}  # nama tulang -> (rotasi dunia 3x3, posisi hips) pose duduk
+
+
+def abduct(rot3, side, max_deg):
+    """Geser lengan menjauhi torso: rotasi dunia seputar sumbu Y (depan
+    karakter -Y), besar sebanding seberapa mengarah ke bawah lengan itu.
+    Mencegah tangan tertutup/menembus badan hoodie Naoki yang lebar."""
+    direction = rot3 @ Vector((0.0, 1.0, 0.0))  # sumbu tulang
+    down = max(0.0, min(1.0, -direction.z))
+    if down <= 0.01:
+        return rot3
+    sign = -1.0 if side == "L" else 1.0
+    fwd = Matrix.Rotation(math.radians(-10.0) * down, 3, "X")
+    return fwd @ Matrix.Rotation(sign * math.radians(max_deg) * down, 3, "Y") @ rot3
+
+
+def capture_sit_base(target_arm):
+    """Ambil pose duduk resmi Popo dari Action K200_A01 di master."""
+    act = bpy.data.actions.get("K200_A01_DudukTegakMenatapKamera")
+    if not act:
+        print("[m2m] pose duduk K200_A01 tidak ada, Popo tetap berdiri")
+        return
+    if not target_arm.animation_data:
+        target_arm.animation_data_create()
+    target_arm.animation_data.use_nla = False
+    target_arm.animation_data.action = act
+    if act.slots:
+        target_arm.animation_data.action_slot = act.slots[0]
+    bpy.context.scene.frame_set(int(act.frame_range[1] // 2))
+    bpy.context.view_layer.update()
+    for pb in target_arm.pose.bones:
+        SIT_BASE[pb.name] = (target_arm.matrix_world @ pb.matrix).to_3x3()
+    hips = target_arm.matrix_world @ target_arm.pose.bones["Hips"].head
+    SIT_BASE["__hips_pos__"] = hips.copy()
+    target_arm.animation_data.action = None
+    for pb in target_arm.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion = (1, 0, 0, 0)
+        pb.location = (0, 0, 0)
+    print("[m2m] pose duduk Popo tertangkap, hips z",
+          round(hips.z, 3), flush=True)
 
 CHARS = {
     "naoki": dict(blend="blender/characters/naoki/Naoki.blend", arm="ARM_Naoki",
@@ -125,6 +171,7 @@ def bake_clip(char, cfg, clip, target_arm):
         pb.rotation_quaternion = (1, 0, 0, 0)
         pb.location = (0, 0, 0)
 
+    sitting = char == "popo" and clip in POPO_SIT_CLIPS and bool(SIT_BASE)
     scene = bpy.context.scene
     for i in range(length):
         scene.frame_set(f0 + i)
@@ -139,20 +186,38 @@ def bake_clip(char, cfg, clip, target_arm):
                 rot = src_world.to_3x3() @ FLIP_Y.to_3x3()
             else:
                 rot = src_world.to_3x3()
+            if char == "naoki" and t.startswith(("UpperArm.", "Forearm.")):
+                rot = abduct(rot, t[-1], 38.0 if t.startswith("UpperArm") else 18.0)
+            if sitting and t in SIT_BASE and not t.startswith(("Tail", "Ear")):
+                delta = src_world.to_3x3() @ src_rest[s].to_3x3().inverted()
+                if t.startswith(("Thigh", "Shin", "Foot")) or t == "Hips":
+                    factor = 0.10
+                elif t.startswith(("UpperArm", "Forearm", "Hand", "Shoulder")):
+                    factor = 0.35
+                else:
+                    factor = 0.6
+                damped = Quaternion().slerp(delta.to_quaternion(), factor)
+                rot = damped.to_matrix() @ SIT_BASE[t]
             desired[t] = rot.to_4x4()
         # translasi hips: rest target + delta vertikal sumber terskala
         src_hips = (src_arm.matrix_world @ src_arm.pose.bones[hips_src].matrix).translation
         dz = (src_hips.z - src_rest[hips_src].translation.z) * scale
         hips_pos = tgt_rest[hips_tgt].translation.copy()
         hips_pos.z = max(0.04, hips_pos.z + dz)
+        if sitting:
+            hips_pos = SIT_BASE["__hips_pos__"].copy()
+            hips_pos.z += dz * 0.3
         for s, (t, mode) in order:
             pb = target_arm.pose.bones[t]
             bpy.context.view_layer.update()
             pos = hips_pos if t == hips_tgt else pb.matrix.translation.copy()
+            if char == "naoki" and t in ("Neck", "Head"):
+                pos = pos.copy()
+                pos.z += 0.035 if t == "Neck" else 0.035
             pb.matrix = Matrix.Translation(pos) @ desired[t]
             bpy.context.view_layer.update()
             pb.keyframe_insert("rotation_quaternion", frame=i + 1)
-            if t == hips_tgt:
+            if t == hips_tgt or (char == "naoki" and t in ("Neck", "Head")):
                 pb.keyframe_insert("location", frame=i + 1)
     for o in new_objs:
         bpy.data.objects.remove(o, do_unlink=True)
@@ -217,6 +282,8 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=os.path.join(REPO, cfg["blend"]))
     bpy.context.scene.render.fps = 24
     target_arm = bpy.data.objects[cfg["arm"]]
+    if args.char == "popo":
+        capture_sit_base(target_arm)
     # Buang semua objek lain dari memori: depsgraph master penuh props/mesh
     # membuat bake per-frame sangat lambat. File master tidak pernah disimpan.
     for obj in list(bpy.data.objects):
@@ -246,7 +313,8 @@ def main():
             "source": "Mesh2Motion (CC0)",
             "fps": 24,
             "clips": [{"action": name, "clip": name[4:], "frames": length,
-                       "durationSec": round(length / 24, 3)}
+                       "durationSec": round(length / 24, 3),
+                        "pose": "duduk" if name[4:] in POPO_SIT_CLIPS and args.char == "popo" else "berdiri"}
                       for name, (act, length) in actions.items()],
             "failed": failed,
         }

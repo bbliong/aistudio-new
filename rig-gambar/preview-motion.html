@@ -95,7 +95,7 @@
 <div class="app">
   <header>
     <h1>Preview Motion</h1>
-    <span class="sub">Motion Mesh2Motion (CC0) terpasang di karakter kita</span>
+    <span class="sub">Motion Mesh2Motion (CC0) + ActorCore terpasang di karakter kita</span>
     <span class="pill" id="totalPill">… klip</span>
     <a href="/download-motion">Download motion</a>
     <a href="/" style="margin-left:0">← Showcase utama</a>
@@ -117,9 +117,10 @@
         <span class="time">Seret preview untuk memutar · roda/pinch untuk zoom</span>
       </div>
       <details class="note"><summary>Catatan motion ini</summary>
-        <p>Motion dari pustaka Mesh2Motion (lisensi CC0), di-retarget otomatis ke rig Naoki (human)
-        dan Popo (fox). Klip jalan/lari dibuat in-place. Ekspresi wajah dan jari tidak ikut motion ini;
-        Popo tetap tegak biped, ayunan kaki fox menjadi ayunan lengan/kaki.</p></details>
+        <p>Motion dari pustaka Mesh2Motion (lisensi CC0) dan 4 motion gratis ActorCore
+        (label ActorCore, khusus Naoki), di-retarget otomatis ke rig Naoki (human)
+        dan Popo (fox). Klip jalan/lari dibuat in-place. Ekspresi wajah tidak ikut motion ini.
+        Popo tampil duduk untuk klip idle/duduk; klip lari/lompat tetap berdiri.</p></details>
     </section>
 
     <section class="card">
@@ -172,6 +173,8 @@
     "scratch-ear":"Garuk telinga","shake-off":"Mengibas badan","sneak":"Mengendap",
     "swim":"Berenang kucing","fall":"Jatuh","flip":"Berputar balik","howl":"Melolong",
     "bark":"Menggonggong","bite":"Menggigit","death":"Tumbang",
+    "ac-idle":"Diam santai (ActorCore)","ac-walk":"Jalan (ActorCore)",
+    "ac-stand-talk":"Bicara sambil berdiri (ActorCore)","ac-dance-graceful":"Dance anggun (ActorCore)",
   };
   const labelOf = (clip) => LABEL[clip] ||
     clip.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -191,12 +194,13 @@
     return stagePromise;
   }
 
-  let manifest = null, activeChar = "naoki", activeClip = null, playing = true;
+  let manifest = null, acManifest = null, activeChar = "naoki", activeClip = null, playing = true;
   let selectSeq = 0, clipTime = 0, lastTick = 0;
   const params = new URLSearchParams(location.search);
   if (CHARS[params.get("karakter")]) activeChar = params.get("karakter");
 
-  const clipsOf = (char) => manifest[char]?.clips || [];
+  const clipsOf = (char) => [...(manifest[char]?.clips || []),
+    ...(char === "naoki" ? (acManifest?.naoki?.clips || []) : [])];
   function syncUrl() {
     const q = new URLSearchParams({ karakter: activeChar });
     if (activeClip) q.set("klip", activeClip.clip);
@@ -231,7 +235,7 @@
       <div class="md-meta">
         <span>Durasi <b>${item.durationSec.toFixed(1)} detik</b></span>
         <span>Frame <b>${item.frames} frame</b></span>
-        <span>Sumber <b>Mesh2Motion CC0</b></span>
+        <span>Sumber <b>${item.source || "Mesh2Motion CC0"}</b></span>
         <span class="mono">${item.action}</span>
       </div>
       <button class="md-play" id="btnPlayItem">▶ Putar</button>`;
@@ -265,6 +269,7 @@
       await Promise.all([
         stage.loadCharacter(CHARS[charId].metaUrl),
         stage.loadAnimationLibrary(manifest[charId].glb),
+        ...(charId === "naoki" && acManifest ? [stage.loadAnimationLibrary(acManifest.naoki.glb)] : []),
       ]);
       if (seq !== selectSeq) return;
       await stage.setBackground("living_room");
@@ -302,7 +307,10 @@
 
   (async () => {
     try {
-      manifest = await fetch("/shared/animations/mesh2motion_manifest.json").then((r) => r.json());
+      [manifest, acManifest] = await Promise.all([
+        fetch("/shared/animations/mesh2motion_manifest.json").then((r) => r.json()),
+        fetch("/shared/animations/actorcore_manifest.json").then((r) => r.ok ? r.json() : null).catch(() => null),
+      ]);
       const total = Object.keys(CHARS).reduce((n, id) => n + clipsOf(id).length, 0);
       $("totalPill").textContent = `${total} klip terpasang`;
       selectCharacter(activeChar);
