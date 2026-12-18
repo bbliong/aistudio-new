@@ -35,6 +35,25 @@ function parsePort() {
 }
 
 const port = parsePort();
+// Cache gzip di memori: gzipSync per request memblokir event loop server
+// (penyebab lag saat load tinggi, mis. three.module.js 644KB).
+const gzipCache = new Map(); // path -> {mtimeMs, size, body}
+function gzipped(filePath, stat, data) {
+  const hit = gzipCache.get(filePath);
+  if (hit && hit.mtimeMs === stat.mtimeMs && hit.size === stat.size) return hit.body;
+  const body = gzipped(filePath, stat, data);
+  if (gzipCache.size > 64) gzipCache.clear();
+  gzipCache.set(filePath, { mtimeMs: stat.mtimeMs, size: stat.size, body });
+  return body;
+}
+function cacheControl(ext, urlPath) {
+  if (ext === ".html") return "no-cache";
+  // Aset berversi (?v=) & vendor: aman cache lama.
+  if (urlPath.startsWith("/vendor/")) return "public, max-age=604800, immutable";
+  if ([".png", ".jpg", ".jpeg", ".mp4", ".webm", ".glb"].includes(ext))
+    return "public, max-age=86400, stale-while-revalidate=604800";
+  return "public, max-age=300, stale-while-revalidate=86400";
+}
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   const isStudioEntry = urlPath === "/" || urlPath === "/demo-popo" || urlPath === "/demo-popo/";
@@ -62,17 +81,22 @@ const server = http.createServer((req, res) => {
       return;
     }
     const ext = path.extname(filePath).toLowerCase();
+    const etag = `"${stat.size.toString(36)}-${Math.floor(stat.mtimeMs).toString(36)}"`;
     const headers = {
       "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
       "Accept-Ranges": "bytes",
-      "Cache-Control": ext === ".html" ? "no-cache" : ([".png", ".jpg", ".jpeg", ".mp4", ".webm"].includes(ext) ? "public, max-age=86400" : "public, max-age=300"),
+      "Cache-Control": cacheControl(ext, urlPath),
+      ETag: etag,
     };
+    if (req.headers["if-none-match"] === etag) {
+      res.writeHead(304, headers); res.end(); return;
+    }
 
     const compressible = [".html", ".js", ".mjs", ".json", ".css"].includes(ext);
     if (compressible && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
       fs.readFile(filePath, (err2, data) => {
         if (err2) { res.writeHead(404); res.end("Not found"); return; }
-        const body = zlib.gzipSync(data, { level: 6 });
+        const body = gzipped(filePath, stat, data);
         res.writeHead(200, { ...headers, "Content-Encoding": "gzip",
           "Content-Length": body.length, Vary: "Accept-Encoding" });
         res.end(req.method === "HEAD" ? undefined : body);

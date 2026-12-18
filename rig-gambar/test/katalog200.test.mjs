@@ -94,3 +94,16 @@ test("halaman preview terpisah + route /katalog200, showcase utama utuh", () => 
   const main = fs.readFileSync(path.join(__dirname, "..", "showcase-karakter.html"), "utf8");
   assert.ok(!main.includes("katalog200"), "showcase utama tidak dicampur K200");
 });
+
+test("katalog200 ringan: UI dulu, Three.js dynamic import, kartu batch", () => {
+  const page = fs.readFileSync(path.join(__dirname, "..", "katalog200.html"), "utf8");
+  assert.ok(!page.includes('import { createThree2DStage }'), "stage tidak diimpor statis");
+  assert.ok(page.includes('import("./engine/three_2d_stage.js'), "stage dynamic import");
+  assert.ok(page.includes("requestIdleCallback"), "preview dimuat saat idle");
+  assert.ok(page.includes("appendBatch") && page.includes("IntersectionObserver"),
+    "kartu dirender per batch");
+  assert.ok(page.includes("content-visibility:auto"), "kartu di luar layar dilewati render");
+  const serve = fs.readFileSync(path.join(__dirname, "..", "tools", "serve.mjs"), "utf8");
+  assert.ok(serve.includes("gzipCache"), "gzip di-cache, tidak gzipSync per request");
+  assert.ok(serve.includes("if-none-match"), "ETag 304");
+});
