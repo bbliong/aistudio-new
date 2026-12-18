@@ -213,6 +213,216 @@
     "clip": "tired-hunched",
     "frames": 24,
     "durationSec": 1.0
+   },
+   {
+    "action": "M2M_idle-subtle",
+    "clip": "idle-subtle",
+    "frames": 62,
+    "durationSec": 2.583
+   },
+   {
+    "action": "M2M_dance-arm-pump",
+    "clip": "dance-arm-pump",
+    "frames": 48,
+    "durationSec": 2.0
+   },
+   {
+    "action": "M2M_dab",
+    "clip": "dab",
+    "frames": 47,
+    "durationSec": 1.958
+   },
+   {
+    "action": "M2M_jumping-jacks",
+    "clip": "jumping-jacks",
+    "frames": 31,
+    "durationSec": 1.292
+   },
+   {
+    "action": "M2M_moonwalk",
+    "clip": "moonwalk",
+    "frames": 24,
+    "durationSec": 1.0
+   },
+   {
+    "action": "M2M_walk-backwards",
+    "clip": "walk-backwards",
+    "frames": 24,
+    "durationSec": 1.0
+   },
+   {
+    "action": "M2M_walk-carry",
+    "clip": "walk-carry",
+    "frames": 48,
+    "durationSec": 2.0
+   },
+   {
+    "action": "M2M_walk-cautious",
+    "clip": "walk-cautious",
+    "frames": 44,
+    "durationSec": 1.833
+   },
+   {
+    "action": "M2M_turn-left-90",
+    "clip": "turn-left-90",
+    "frames": 49,
+    "durationSec": 2.042
+   },
+   {
+    "action": "M2M_turn-right-90",
+    "clip": "turn-right-90",
+    "frames": 49,
+    "durationSec": 2.042
+   },
+   {
+    "action": "M2M_bow",
+    "clip": "bow",
+    "frames": 89,
+    "durationSec": 3.708
+   },
+   {
+    "action": "M2M_salute",
+    "clip": "salute",
+    "frames": 106,
+    "durationSec": 4.417
+   },
+   {
+    "action": "M2M_singing",
+    "clip": "singing",
+    "frames": 96,
+    "durationSec": 4.0
+   },
+   {
+    "action": "M2M_drumming",
+    "clip": "drumming",
+    "frames": 97,
+    "durationSec": 4.042
+   },
+   {
+    "action": "M2M_guitar-playing",
+    "clip": "guitar-playing",
+    "frames": 96,
+    "durationSec": 4.0
+   },
+   {
+    "action": "M2M_fishing-cast",
+    "clip": "fishing-cast",
+    "frames": 72,
+    "durationSec": 3.0
+   },
+   {
+    "action": "M2M_fishing-reel",
+    "clip": "fishing-reel",
+    "frames": 36,
+    "durationSec": 1.5
+   },
+   {
+    "action": "M2M_farm-watering",
+    "clip": "farm-watering",
+    "frames": 92,
+    "durationSec": 3.833
+   },
+   {
+    "action": "M2M_consume",
+    "clip": "consume",
+    "frames": 32,
+    "durationSec": 1.333
+   },
+   {
+    "action": "M2M_interact",
+    "clip": "interact",
+    "frames": 60,
+    "durationSec": 2.5
+   },
+   {
+    "action": "M2M_knock",
+    "clip": "knock",
+    "frames": 70,
+    "durationSec": 2.917
+   },
+   {
+    "action": "M2M_open-door",
+    "clip": "open-door",
+    "frames": 110,
+    "durationSec": 4.583
+   },
+   {
+    "action": "M2M_climb-ladder",
+    "clip": "climb-ladder",
+    "frames": 87,
+    "durationSec": 3.625
+   },
+   {
+    "action": "M2M_meditate",
+    "clip": "meditate",
+    "frames": 35,
+    "durationSec": 1.458
+   },
+   {
+    "action": "M2M_pray",
+    "clip": "pray",
+    "frames": 96,
+    "durationSec": 4.0
+   },
+   {
+    "action": "M2M_pushup",
+    "clip": "pushup",
+    "frames": 38,
+    "durationSec": 1.583
+   },
+   {
+    "action": "M2M_chest-open",
+    "clip": "chest-open",
+    "frames": 33,
+    "durationSec": 1.375
+   },
+   {
+    "action": "M2M_sit-ground-idle",
+    "clip": "sit-ground-idle",
+    "frames": 72,
+    "durationSec": 3.0
+   },
+   {
+    "action": "M2M_sitting-writing",
+    "clip": "sitting-writing",
+    "frames": 96,
+    "durationSec": 4.0
+   },
+   {
+    "action": "M2M_swim-idle",
+    "clip": "swim-idle",
+    "frames": 100,
+    "durationSec": 4.167
+   },
+   {
+    "action": "M2M_tightrope-walk",
+    "clip": "tightrope-walk",
+    "frames": 56,
+    "durationSec": 2.333
+   },
+   {
+    "action": "M2M_backflip",
+    "clip": "backflip",
+    "frames": 61,
+    "durationSec": 2.542
+   },
+   {
+    "action": "M2M_levitate-idle",
+    "clip": "levitate-idle",
+    "frames": 47,
+    "durationSec": 1.958
+   },
+   {
+    "action": "M2M_help-two-arms",
+    "clip": "help-two-arms",
+    "frames": 39,
+    "durationSec": 1.625
+   },
+   {
+    "action": "M2M_jump-running",
+    "clip": "jump-running",
+    "frames": 30,
+    "durationSec": 1.25
    }
   ],
   "failed": []
