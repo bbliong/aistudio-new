@@ -36,3 +36,11 @@ tanpa sesi berhenti dengan "Not logged in" dan tidak menulis file.
 Ekspor paket gratis menampilkan splash/watermark Rive.
 Halaman `/rive-proof` otomatis memainkan .riv begitu file itu ada;
 sebelum itu ia menampilkan `qa-sheet.png` hasil render CLI.
+
+## Status publish
+
+18 Des 2026: sudah login dan ter-publish — `build/popo-proof.riv`
+580.693 byte, 0 error. Workspace paket gratis, jadi file memuat
+splash Rive (layar hitam beberapa detik pertama di runtime).
+Preview interaktif live di https://studio.bbliong.io/rive-proof —
+klik kartu aksi mengubah state machine, terverifikasi Chrome headless.
