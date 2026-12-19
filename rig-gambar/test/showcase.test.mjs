@@ -1341,3 +1341,73 @@ test("showcase character strip supports arrows, visible scrollbar, wheel, and dr
   assert.match(page, /function enableHorizontalScroll/);
   assert.match(page, /enableHorizontalScroll\(\$\("charStrip"\)/);
 });
+
+test("showcase motion list uses filtered evaluasi_pilihan.json data and includes Bluey showcase items", async () => {
+  const {
+    PACK_LABELS,
+    filterEvaluatedClips,
+    buildBlueyMotionItems,
+    buildShowcaseMotionList,
+  } = await import("../engine/showcase_catalog.js");
+  const { BLUEY_POPO_SAMPLES } = await import("../engine/bluey_popo_samples.js");
+
+  assert.equal(PACK_LABELS.bluey, "Bluey");
+  assert.equal(PACK_LABELS.dance, "Dance");
+
+  const manifest = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/showcase_all_manifest.json"), "utf8"));
+  const evalSel = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/evaluasi_pilihan.json"), "utf8"));
+  const naokiEvalSel = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/naoki_evaluasi_pilihan.json"), "utf8"));
+  const dropSet = new Set(evalSel.drop || []);
+
+  const haloList = buildShowcaseMotionList({
+    manifest,
+    evalSelection: evalSel,
+    naokiEvalSelection: naokiEvalSel,
+    rigType: "halo_cat",
+    blueySamples: BLUEY_POPO_SAMPLES,
+  });
+  const blueyItems = haloList.filter((c) => c.pack === "bluey");
+  assert.equal(blueyItems.length, BLUEY_POPO_SAMPLES.length);
+  assert.equal(blueyItems.length, 68);
+  assert.ok(haloList.some((c) => c.action === "DANCE_192" && c.pack === "dance"));
+  assert.equal(haloList.length, 154 + 1 + 68);
+  for (const c of haloList) {
+    assert.ok(!dropSet.has(c.action), `Dropped clip leaked into Halo showcase list: ${c.action}`);
+  }
+
+  // Simulated unfiltered clip should also be stripped when filterEvaluatedClips runs.
+  const withDropped = filterEvaluatedClips(
+    [...manifest.haloClips, { action: "K200_A01_DudukTegakMenatapKamera", pack: "katalog200", title: "Dropped" }],
+    evalSel,
+    { rigType: "halo_cat" },
+  );
+  assert.ok(!withDropped.some((c) => c.action === "K200_A01_DudukTegakMenatapKamera"));
+
+  // Naoki uses naoki_evaluasi_pilihan.json matching Halo's filtered selection.
+  const naokiList = buildShowcaseMotionList({
+    manifest,
+    evalSelection: evalSel,
+    naokiEvalSelection: naokiEvalSel,
+    rigType: "naoki_human",
+    blueySamples: BLUEY_POPO_SAMPLES,
+  });
+  assert.equal(naokiList.length, 137);
+  assert.equal(naokiList.filter((c) => c.pack === "mixamo").length, 30);
+  assert.equal(naokiList.filter((c) => c.pack === "katalog200").length, 25);
+  assert.equal(naokiList.filter((c) => c.pack === "mesh2motion").length, 0);
+  assert.equal(naokiList.filter((c) => c.pack === "actorcore").length, 10);
+  assert.ok(!naokiList.some((c) => c.action === "AN_Popo_47_point"));
+  assert.ok(!naokiList.some((c) => c.action.startsWith("MIX_")));
+  assert.ok(naokiList.some((c) => c.action === "K200_D11_BerpikirKeras_Naoki"));
+
+  const builtBluey = buildBlueyMotionItems(BLUEY_POPO_SAMPLES);
+  assert.equal(builtBluey[0].action, `BLUEY_${BLUEY_POPO_SAMPLES[0].id}`);
+  assert.ok(builtBluey.every((b) => b.pack === "bluey" && b.refImage && b.durationSec === 3.6));
+
+  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  assert.match(page, /\/shared\/animations\/evaluasi_pilihan\.json/);
+  assert.match(page, /\/shared\/animations\/naoki_evaluasi_pilihan\.json/);
+  assert.match(page, /BLUEY_POPO_SAMPLES/);
+  assert.match(page, /evaluateBlueyPopoScene/);
+  assert.match(page, /buildShowcaseMotionList/);
+});

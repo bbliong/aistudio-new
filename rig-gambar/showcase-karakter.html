@@ -159,6 +159,13 @@
     .motion-card.active { border-color:var(--accent); background:#fff7ea;
       box-shadow:0 0 0 2px rgba(249,115,22,.4),0 6px 16px rgba(249,115,22,.18); }
     .motion-card svg { width:100%; height:auto; display:block; border-radius:10px; }
+    .motion-card .mc-thumb { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:10px; background:#fff7ea; }
+    .motion-detail .md-bluey-ref { display:flex; gap:10px; align-items:flex-start; background:#fff;
+      border:1px solid var(--border); border-radius:12px; padding:10px; }
+    .motion-detail .md-bluey-ref img { width:84px; height:64px; object-fit:cover; border-radius:8px;
+      border:1px solid var(--border); flex-shrink:0; }
+    .motion-detail .md-bluey-ref a { color:var(--accent-2); font-weight:700; font-size:12px; text-decoration:none; }
+    .motion-detail .md-bluey-ref a:hover { text-decoration:underline; }
     .motion-card .mc-num { font-size:10.5px; font-weight:800; color:#b45309;
       background:#ffedd5; align-self:flex-start; padding:1px 7px; border-radius:999px; }
     .motion-card .mc-name { font-size:12px; font-weight:800; line-height:1.25; min-height:30px; overflow-wrap:anywhere; }
@@ -266,7 +273,7 @@
     <div class="topbar-head">
       <div class="brand">
         <span class="brand-title">Showcase Karakter</span><span class="brand-sub">Pilih &amp; putar animasi gerakan</span>
-        <span class="pill">12 karakter · 77 gerakan</span>
+        <span class="pill">12 karakter · gerakan terfilter</span>
       </div>
       <div class="nav-links">
         <a href="/poc-bingo-3d-2d.html" target="_blank">PoC Bingo</a>
@@ -288,7 +295,7 @@
     <section class="stage-col">
       <div class="canvas-wrap">
         <canvas id="stageCanvas"></canvas>
-        <div class="loading-mask" id="loadingMask">Memuat rig karakter & pustaka 76 klip animasi…</div>
+        <div class="loading-mask" id="loadingMask">Memuat rig karakter & pustaka animasi terfilter…</div>
 
         <div class="stage-hud-top">
           <div class="hud-box">
@@ -362,7 +369,7 @@
     <!-- RIGHT: 5 EVALUATION TABS -->
     <aside class="inspector">
       <nav class="tabs" id="tabBar">
-        <button class="tab-btn active" data-tab="motions">🏃 Gerakan (76)</button>
+        <button class="tab-btn active" data-tab="motions">🏃 Gerakan</button>
         <button class="tab-btn" data-tab="speech">🗣️ Bicara & Rig</button>
         <button class="tab-btn" data-tab="extreme">🎭 Ekstrem (5)</button>
         <button class="tab-btn" data-tab="scenes">🎬 Scene & Video</button>
@@ -376,7 +383,7 @@
             <div><div class="motion-h">Pilih Gerakan</div><div class="motion-sub">Geser untuk melihat gerakan lain</div></div>
             <span class="geser-hint">Geser →</span>
           </div>
-          <details class="motion-tools"><summary>🔎 Cari &amp; filter gerakan</summary>
+          <details class="motion-tools" open><summary>🔎 Cari &amp; filter gerakan</summary>
           <input type="text" id="motionSearch" class="search-input" placeholder="Cari gerakan (mis. lompat, lari, bola, gendong, merangkak, kucing)..." />
           <div class="pill-row" id="packFilters"></div>
           <button class="btn sm" id="btnDance192">💃 Dance 192f</button>
@@ -595,7 +602,9 @@
     SCENE_GALLERY,
     sampleIndonesianSpeech,
     evaluateExtremeWebState,
-  } from "./engine/showcase_catalog.js?v=sketsa1";
+    buildShowcaseMotionList,
+  } from "./engine/showcase_catalog.js?v=sketsa2";
+  import { BLUEY_POPO_SAMPLES, evaluateBlueyPopoScene } from "./engine/bluey_popo_samples.js?v=1";
 
   import { FINGER_LABELS, FINGER_NAMES, fingerPreset, resolveFingerState } from "./engine/finger_rig.js?v=3";
   import { motionSceneSvg, motionDescription } from "./engine/motion_svg.js?v=1";
@@ -604,16 +613,20 @@
   const stage = createThree2DStage(canvas, { batchFrames: true });
 
   let animManifest = null;
+  let evalSelection = null;
+  let naokiEvalSelection = null;
   let allClips = [];
   let activeChar = SHOWCASE_CHARACTERS[0];
+  let activeIsDanceGlb = false;
   let activePackFilter = "all";
   let activeClipName = "AN_Popo_49_present";
   let autoSpin = false;
   let spinDeg = 0;
 
-  // Speech & Extreme playback state
+  // Speech, Extreme & Bluey showcase playback state
   let speechState = null; // { text, mood, startTs, duration, audioEl?, envelope? }
   let extremeState = null; // { mood, u01, autoPlay, lastTs }
+  let blueyState = null; // { id, u01, autoPlay, lastTs }
   let manualEyeState = { eyeLookX: 0, eyeLookY: 0, eyesClosed: false, blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9, squntL: 0, squntR: 0 };
   let manualMouthWeights = {};
   let useManualRig = false;
@@ -719,9 +732,27 @@
     remesh = !remesh;
     selectCharacter("naoki");
   };
+  function refreshMotionListForChar(c, useNew = true) {
+    if (!animManifest) return;
+    allClips = buildShowcaseMotionList({
+      manifest: animManifest,
+      evalSelection,
+      naokiEvalSelection,
+      rigType: c.rigType === "naoki_human" && useNew ? "naoki_human" : "halo_cat",
+      blueySamples: BLUEY_POPO_SAMPLES,
+    });
+    const mobBtn = document.querySelector('[data-tab="motions"]');
+    if (mobBtn) mobBtn.textContent = `🏃 Gerakan (${allClips.length})`;
+    if (activePackFilter !== "all" && !allClips.some((cl) => cl.pack === activePackFilter)) {
+      activePackFilter = "all";
+    }
+    renderPackFilters();
+  }
+
   async function selectCharacter(charId, { useDanceGlb = false } = {}) {
     const seq = ++selectSeq;
     const c = SHOWCASE_CHARACTERS.find((x) => x.id === charId) || SHOWCASE_CHARACTERS[0];
+    const resumeBluey = !useDanceGlb && c.rigType === "halo_cat" && activeClipName.startsWith("BLUEY_");
     activeChar = c;
     renderCharStrip();
     document.querySelector(".char-chip.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -732,12 +763,14 @@
     try {
       stopSpeech();
       stopExtreme(true);
+      stopBluey(true);
       const url = useDanceGlb ? c.danceMetaUrl : c.metaUrl;
       const useNew = c.id === "naoki" && remesh;
       const model = await stage.loadCharacter(c.id === "naoki" && !useNew
         ? {...await (await fetch(url)).json(), glb:"/shared/characters/naoki/naoki_final.glb"}
         : url);
       if (seq !== selectSeq) return; // pilihan lebih baru sudah mengambil alih
+      activeIsDanceGlb = Boolean(useDanceGlb);
       $("modelBlend").href = "/" + c.blendPath;
       $("modelBlend").textContent = c.blendPath.split("/").pop();
       $("modelGlb").href = model.glb;
@@ -747,17 +780,7 @@
         : (animManifest?.haloFbx || "/shared/animations/halo_animations_all.fbx");
       $("modelFbx").href = fbxUrl;
       $("modelFbx").textContent = fbxUrl.split("/").pop();
-      if (animManifest) {
-        allClips = c.rigType === "naoki_human" && useNew
-          ? (animManifest.naokiClips || [])
-          : (animManifest.haloClips || []);
-        const mobBtn = document.querySelector('[data-tab="motions"]');
-        if (mobBtn) mobBtn.textContent = `🏃 Gerakan (${allClips.length})`;
-        if (activePackFilter !== "all" && !allClips.some((cl) => cl.pack === activePackFilter)) {
-          activePackFilter = "all";
-        }
-        renderPackFilters();
-      }
+      refreshMotionListForChar(c, useNew);
       stage.setCatalogFace(null, null, null);
       stage.setCatalogProp(null);
       const hasMeshy = c.id !== "naoki";
@@ -784,17 +807,23 @@
       const activeCamBtn = document.querySelector("[data-cam].active");
       stage.setCameraPreset(activeCamBtn ? activeCamBtn.dataset.cam : "full");
 
-      if (c.capabilities.actions71 && !useDanceGlb) {
-        if (activeClipName.startsWith("EX_")) activeClipName = "AN_Popo_49_present";
+      if (resumeBluey && allClips.some((cl) => cl.action === activeClipName)) {
+        startBlueySample(activeClipName.slice("BLUEY_".length), true);
+      } else if (c.capabilities.actions71 && !useDanceGlb) {
+        if (activeClipName.startsWith("EX_") || activeClipName.startsWith("BLUEY_")) {
+          activeClipName = "AN_Popo_49_present";
+        }
         if (!stage.playClip(activeClipName)) {
           stage.playClip("AN_Popo_49_present");
           activeClipName = "AN_Popo_49_present";
         }
+        stage.setPlaying(true);
+        $("btnPlay").textContent = "⏸ Pause";
       } else {
         stage.playClip("default");
+        stage.setPlaying(true);
+        $("btnPlay").textContent = "⏸ Pause";
       }
-      stage.setPlaying(true);
-      $("btnPlay").textContent = "⏸ Pause";
 
       const caps = stage.getCapabilities();
       currentFingerRig = caps.fingerRig;
@@ -864,7 +893,6 @@
     }
   }
 
-  const DANCE_ITEM = { action: "DANCE_192", title: "Dance 192f", pack: "dance", length: 192, durationSec: 8, index: 77, soloClean: true };
   const k200FaceCache = {};
   async function ensureK200Face(kind) {
     if (k200FaceCache[kind]) return k200FaceCache[kind];
@@ -880,6 +908,7 @@
   async function playMotionItem(item) {
     stopSpeech();
     stopExtreme(true);
+    stopBluey(true);
     stage.setCatalogFace(null, null, null);
     stage.setCatalogProp(null);
     if (item.action === "DANCE_192") {
@@ -890,10 +919,15 @@
       renderClipList();
       return;
     }
-    if (stage.getCapabilities().characterId !== activeChar.id) {
+    if (stage.getCapabilities().characterId !== activeChar.id || activeIsDanceGlb) {
       await selectCharacter(activeChar.id);
     }
     activeClipName = item.action;
+    if (item.pack === "bluey") {
+      startBlueySample(item.blueyId, true);
+      renderClipList();
+      return;
+    }
     if (item.pack === "katalog200") {
       const fk = activeChar.rigType === "naoki_human" ? "naoki" : "popo";
       const fjson = await ensureK200Face(fk);
@@ -929,11 +963,25 @@
     const box = $("motionDetail");
     if (!item) { box.innerHTML = `<div class="md-desc">Tidak ada gerakan yang cocok dengan pencarian/filter.</div>`; return; }
     const num = clipDisplayIndex(item);
-    const mode = item.emotion ? "3 fase" : "Loop";
+    const mode = item.emotion || item.pack === "bluey" ? "3 fase" : "Loop";
+    const desc = item.pack === "bluey"
+      ? `${item.expr || ""}${item.gesture ? ` · Gestur: ${item.gesture}` : ""}${item.moment ? ` (${item.moment})` : ""}`
+      : motionDescription(item);
+    const blueyRefHtml = item.pack === "bluey" && item.refImage
+      ? `<div class="md-bluey-ref">
+          <img src="${item.refImage}" alt="${item.title}" loading="lazy" />
+          <div>
+            <div style="font-weight:800;font-size:12.5px;margin-bottom:2px">Referensi Showcase Bluey · ${item.category}</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:4px">${item.refLabel || ""}</div>
+            <a href="/review-bluey-popo.html" target="_blank">Buka Review 68 Bluey ↗</a>
+          </div>
+        </div>`
+      : "";
     box.innerHTML = `
       <div class="md-tag">✦ Gerakan Terpilih</div>
       <div class="md-title">${item.title} <span class="md-num">${num ? String(num).padStart(2, "0") : ""}</span></div>
-      <div class="md-desc">${motionDescription(item)}</div>
+      ${blueyRefHtml}
+      <div class="md-desc">${desc}</div>
       <div class="md-meta">
         <span>Durasi <b>${item.durationSec.toFixed(1)} detik</b></span>
         <span>Frame <b>${item.length} frame</b></span>
@@ -953,10 +1001,10 @@
     const q = $("motionSearch").value.trim().toLowerCase();
     const list = $("clipList");
     list.innerHTML = "";
-    const items = [...allClips, DANCE_ITEM];
+    const items = allClips;
     const filtered = items.filter((c) => {
       if (activePackFilter !== "all" && c.pack !== activePackFilter) return false;
-      if (q && !`${c.title} ${c.action} ${c.pack}`.toLowerCase().includes(q)) return false;
+      if (q && !`${c.title} ${c.action} ${c.pack} ${c.category || ""} ${c.expr || ""}`.toLowerCase().includes(q)) return false;
       return true;
     });
     let selected = filtered.find((c) => c.action === activeClipName) || filtered[0] || null;
@@ -965,9 +1013,12 @@
       btn.className = "motion-card" + (selected && item.action === selected.action ? " active" : "");
       btn.dataset.action = item.action;
       const num = clipDisplayIndex(item);
+      const preview = item.pack === "bluey" && item.refImage
+        ? `<img class="mc-thumb" src="${item.refImage}" alt="${item.title}" loading="lazy" />`
+        : motionSceneSvg(item);
       btn.innerHTML = `
         <span class="mc-num">${num || ""}</span>
-        ${motionSceneSvg(item)}
+        ${preview}
         <span class="mc-name">${item.title}</span>
         <span class="mc-frames">${item.length} frame</span>`;
       btn.onclick = () => playMotionItem(item);
@@ -1143,6 +1194,7 @@
 
   function startIndonesianSpeech(text, mood) {
     stopExtreme(true);
+    stopBluey(true);
     stopSpeech();
     const clean = (text || "").trim();
     if (!clean) return;
@@ -1168,6 +1220,7 @@
 
   async function startWavSpeechTest() {
     stopExtreme(true);
+    stopBluey(true);
     stopSpeech();
     const wavUrl = "/blender/scenes/bicara/contoh.wav";
     const resp = await fetch(wavUrl);
@@ -1205,7 +1258,7 @@
     }
     speechState = null;
     $("speechBubble").classList.remove("show");
-    if (!extremeState) {
+    if (!extremeState && !blueyState) {
       stage.setDirectMouth(null);
       if (!useManualRig) stage.setManualFace(null);
       $("hudPhase").className = "hud-phase";
@@ -1245,6 +1298,7 @@
 
   function startExtreme(mood, autoPlay = true) {
     stopSpeech();
+    stopBluey(true);
     extremeState = { mood, u01: autoPlay ? 0 : 0.48, autoPlay, lastTs: performance.now() };
     document.querySelectorAll(".ex-btn").forEach((b) => b.classList.toggle("active", b.dataset.ex === mood));
     $("exDesc").textContent = activeChar.rigType === "naoki_human" && mood === "angry"
@@ -1262,6 +1316,43 @@
     extremeState = null;
     document.querySelectorAll(".ex-btn").forEach((b) => b.classList.remove("active"));
     if (resetVisuals) {
+      stage.setManualFace(null);
+      stage.setDirectMouth(null);
+      stage.setHandPose(null);
+      resetFingerControls();
+      $("hudPhase").className = "hud-phase";
+      $("hudPhase").textContent = "Mode: Gerakan Live";
+    }
+  }
+
+  function applyBlueyAt(blueyId, u01) {
+    const ev = evaluateBlueyPopoScene(blueyId, u01, 3.6, { feel: false });
+    stage.setManualFace(ev.face);
+    stage.setDirectMouth(ev.mouth);
+    stage.setHandPose(ev.hand);
+    stage.setManualBones(ev.bones);
+    $("btnPlay").textContent = blueyState?.autoPlay ? "⏸ Pause" : "▶ Play";
+    $("scrubber").value = String(u01 * 100);
+    const frame = Math.round(u01 * 86) + 1;
+    $("timeLabel").textContent = `F${String(frame).padStart(3, "0")} / 086 · ${(u01 * 3.6).toFixed(2)}s`;
+    $("hudPhase").className = `hud-phase ${ev.envelope.phaseKey}`;
+    $("hudPhase").textContent = `🐾 Bluey · ${ev.sample.title} (${ev.envelope.phaseLabel})`;
+  }
+
+  function startBlueySample(blueyId, autoPlay = true) {
+    stopSpeech();
+    stopExtreme(true);
+    blueyState = { id: blueyId, u01: autoPlay ? 0 : 0.45, autoPlay, lastTs: performance.now() };
+    stage.playClip("rest");
+    stage.setPlaying(false);
+    applyBlueyAt(blueyId, blueyState.u01);
+  }
+
+  function stopBluey(resetVisuals = true) {
+    if (!blueyState) return;
+    blueyState = null;
+    if (resetVisuals) {
+      stage.setManualBones(null);
       stage.setManualFace(null);
       stage.setDirectMouth(null);
       stage.setHandPose(null);
@@ -1432,9 +1523,13 @@
 
   $("btnPlay").onclick = () => {
     const st = stage.getState();
-    const next = extremeState ? !extremeState.autoPlay : !st.playing;
+    const next = extremeState ? !extremeState.autoPlay : blueyState ? !blueyState.autoPlay : !st.playing;
     if (extremeState) {
       extremeState.autoPlay = next;
+      extremeState.lastTs = performance.now();
+    } else if (blueyState) {
+      blueyState.autoPlay = next;
+      blueyState.lastTs = performance.now();
     } else {
       stage.setPlaying(next);
     }
@@ -1448,6 +1543,10 @@
       extremeState.autoPlay = false;
       extremeState.u01 = Number($("scrubber").value) / 100;
       applyExtremeAt(extremeState.mood, extremeState.u01);
+    } else if (blueyState) {
+      blueyState.autoPlay = false;
+      blueyState.u01 = Number($("scrubber").value) / 100;
+      applyBlueyAt(blueyState.id, blueyState.u01);
     } else {
       stage.setPlaying(false);
       $("btnPlay").textContent = "▶ Play";
@@ -1561,6 +1660,7 @@
   });
 
   stage.onFrame((frame, timeSec) => {
+    if (blueyState) return;
     const st = stage.getState();
     const totalF = extremeState ? 54 : Math.max(1, Math.round(st.duration * st.fps));
     $("timeLabel").textContent = `F${String(Math.round(frame)).padStart(3, "0")} / ${String(totalF).padStart(3, "0")} · ${timeSec.toFixed(2)}s`;
@@ -1569,7 +1669,7 @@
     }
   });
 
-  // Main live loop for turntable, live speech lip-sync, and 3-phase extreme animations
+  // Main live loop for turntable, live speech lip-sync, 3-phase extreme animations, and Bluey showcase
   function liveLoop(ts) {
     requestAnimationFrame(liveLoop);
 
@@ -1580,11 +1680,18 @@
     }
 
     if (extremeState && extremeState.autoPlay) {
-      const dt = Math.min(0.08, (ts - extremeState.lastTs) / 1000) * Number($("selSpeed").value);
+      const dt = Math.max(0, Math.min(0.08, (ts - extremeState.lastTs) / 1000)) * Number($("selSpeed").value);
       extremeState.lastTs = ts;
       extremeState.u01 = (extremeState.u01 + dt / 2.25) % 1.0;
       applyExtremeAt(extremeState.mood, extremeState.u01);
       $("scrubber").value = String(extremeState.u01 * 100);
+    }
+
+    if (blueyState && blueyState.autoPlay) {
+      const dt = Math.max(0, Math.min(0.08, (ts - blueyState.lastTs) / 1000)) * Number($("selSpeed").value);
+      blueyState.lastTs = ts;
+      blueyState.u01 = (blueyState.u01 + dt / 3.6) % 1.0;
+      applyBlueyAt(blueyState.id, blueyState.u01);
     }
 
     if (speechState) {
@@ -1634,11 +1741,20 @@
     renderAuditTable();
 
     $("loadingMask").classList.add("show");
-    $("loadingMask").textContent = "Memuat manifest klip animasi terpadu (276 Halo / 326 Naoki)…";
-    const manifest = await fetch("/shared/animations/showcase_all_manifest.json").then((r) => r.json());
+    $("loadingMask").textContent = "Memuat daftar gerakan terfilter & Showcase Bluey…";
+    const [manifest, evalJson, naokiEvalJson] = await Promise.all([
+      fetch("/shared/animations/showcase_all_manifest.json", { cache: "no-cache" }).then((r) => r.json()),
+      fetch("/shared/animations/evaluasi_pilihan.json", { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch("/shared/animations/naoki_evaluasi_pilihan.json", { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+    ]);
     animManifest = manifest;
-    allClips = manifest.haloClips || [];
-    renderPackFilters();
+    evalSelection = evalJson;
+    naokiEvalSelection = naokiEvalJson;
+    refreshMotionListForChar(activeChar, remesh);
     renderClipList();
 
     const runPreview = new URLSearchParams(location.search).get("preview") === "naoki-run";

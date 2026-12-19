@@ -230,6 +230,8 @@ export const PACK_LABELS = {
   rubah: "Rubah",
   monster: "Monster",
   actorcore: "ActorCore",
+  bluey: "Bluey",
+  dance: "Dance",
 };
 
 export const SPEECH_PRESETS = [
@@ -550,4 +552,87 @@ export function evaluateExtremeWebState(mood, u01) {
     mouth,
     hand,
   };
+}
+
+/**
+ * Filter showcase motion clips against an evaluation selection JSON (`keep` / `drop`)
+ * so the showcase list only surfaces evaluated/kept clips.
+ */
+export function filterEvaluatedClips(clips, evalSelection, { rigType = "halo_cat" } = {}) {
+  const list = Array.isArray(clips) ? clips : [];
+  if (!evalSelection) return list.map((c, i) => ({ ...c, index: i + 1 }));
+  const dropSet = new Set(Array.isArray(evalSelection.drop) ? evalSelection.drop : []);
+  const keepSet = Array.isArray(evalSelection.keep) && evalSelection.keep.length
+    ? new Set(evalSelection.keep)
+    : null;
+  const isHaloFallbackOnNaoki = rigType === "naoki_human" && evalSelection.character !== "naoki";
+  const filtered = list.filter((c) => {
+    if (!c || !c.action) return false;
+    if (isHaloFallbackOnNaoki) {
+      return !(c.action.startsWith("AN_Popo_") && dropSet.has(c.action));
+    }
+    if (dropSet.has(c.action)) return false;
+    if (keepSet && c.pack !== "bluey" && c.pack !== "dance") {
+      return keepSet.has(c.action);
+    }
+    return true;
+  });
+  return filtered.map((c, i) => ({ ...c, index: i + 1 }));
+}
+
+/**
+ * Convert `BLUEY_POPO_SAMPLES` entries into motion-slider items for `showcase-karakter.html`.
+ */
+export function buildBlueyMotionItems(samples = []) {
+  return (Array.isArray(samples) ? samples : []).map((s) => ({
+    action: `BLUEY_${s.id}`,
+    blueyId: s.id,
+    title: s.title,
+    pack: "bluey",
+    category: `Bluey · ${s.category}`,
+    length: 86,
+    durationSec: 3.6,
+    soloClean: true,
+    refImage: s.refImage,
+    refLabel: s.refLabel,
+    expr: s.expr,
+    gesture: s.gesture,
+    moment: s.moment,
+    defaultCamera: s.defaultCamera || "medium",
+  }));
+}
+
+/**
+ * Build the complete filtered motion list for a character (`halo_cat` or `naoki_human`),
+ * combining evaluated manifest clips, Dance 192f (when not already present), and Bluey samples.
+ */
+export function buildShowcaseMotionList({
+  manifest,
+  evalSelection = null,
+  naokiEvalSelection = null,
+  rigType = "halo_cat",
+  blueySamples = [],
+} = {}) {
+  const raw = rigType === "naoki_human"
+    ? (manifest?.naokiClips || [])
+    : (manifest?.haloClips || []);
+  const activeEval = rigType === "naoki_human"
+    ? (naokiEvalSelection || evalSelection)
+    : evalSelection;
+  const kept = filterEvaluatedClips(raw, activeEval, { rigType });
+  if (rigType === "halo_cat") {
+    if (!kept.some((c) => c.action === "DANCE_192")) {
+      kept.push({
+        action: "DANCE_192",
+        title: "Dance 192f",
+        pack: "dance",
+        category: "Dance",
+        length: 192,
+        durationSec: 8,
+        soloClean: true,
+      });
+    }
+    kept.push(...buildBlueyMotionItems(blueySamples));
+  }
+  return kept.map((c, i) => ({ ...c, index: i + 1 }));
 }
