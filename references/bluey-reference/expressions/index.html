@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ekspresi Wajah Bluey — Contact Sheet</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: system-ui, "Segoe UI", sans-serif; background: #fdf8f2; color: #2b2320; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  p.sub { color: #6b5d55; margin: 0 0 20px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  figure { margin: 0; background: #fff; border: 1px solid #e7dcd0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / 6%); }
+  img { width: 100%; height: 190px; object-fit: contain; background: #f6efe6; display: block; }
+  figcaption { padding: 7px 9px 9px; font-size: 12px; }
+  .label { font-weight: 600; }
+  .preset { color: #8a6d3b; }
+  .judul { color: #9a8c82; font-style: italic; margin-top: 2px; font-size: 11.5px; }
+  .gesture { color: #7c5a2e; margin-top: 2px; font-size: 11.5px; }
+  .moment { color: #4e6a8a; margin-top: 2px; font-size: 11.5px; }
+  a { color: #3d7c83; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<h1>Ekspresi Wajah Bluey — Katalog Referensi</h1>
+<p class="sub">16 referensi terkurasi + <span id="pinCount">…</span> pin panen massal, dikelompokkan per bentuk wajah. Rincian sumber ada di <a href="README.md">README.md</a>.</p>
+<h2>Kurasi utama (berlabel emosi + preset studio)</h2>
+<div class="grid" id="grid"></div>
+<div id="pinGrid"></div>
+<script>
+const items = [
+  ["bluey_happy.png", "Senang", "happy · torso_smile"],
+  ["bluey_laughing.png", "Tertawa lepas", "laugh · torso_laugh"],
+  ["bluey_sly_render.png", "Serem / nyengir licik", "smug / cheeky · torso_grin_ee"],
+  ["bluey_please_face.jpg", "Muka please (mata anjing)", "shy"],
+  ["bluey_surprised_pin.jpg", "Kaget (pin sumber)", "surprised"],
+  ["bluey_shocked.jpg", "Terkejut", "surprised"],
+  ["bluey_scream.jpg", "Menjerit", "angry + mulut terbuka"],
+  ["bluey_worried.png", "Khawatir / bingung", "worried · torso_worried"],
+  ["bluey_being_sad.png", "Sedih", "sad · torso_sad"],
+  ["bluey_sad_render.jpg", "Sedih (render resmi)", "sad"],
+  ["bluey_crying_render.png", "Menangis berair", "sad · torso_crying"],
+  ["bluey_angry.png", "Marah", "angry"],
+  ["bluey_sleeping.png", "Tertidur", "relaxed · torso_blink"],
+  ["bluey_tired_render.png", "Lelah mengantuk", "relaxed + desk_hunch"],
+  ["bluey_sitting_render.png", "Netral / idle duduk", "neutral"],
+  ["bingo_sad.png", "Bingo sedih", "worried (Bingo)"],
+];
+document.getElementById("grid").innerHTML = items
+  .map(([file, label, preset]) =>
+    `<figure><img src="${file}" alt="${label}" loading="lazy"><figcaption><div class="label">${label}</div><div class="preset">${preset}</div></figcaption></figure>`)
+  .join("");
+</script>
+<script src="pins/manifest.js"></script>
+<script>
+const pins = window.PINS || [];
+document.getElementById("pinCount").textContent = pins.length;
+const order = ["Kaget", "Terkejut", "Takut", "Seram", "Tatapan tajam", "Marah", "Bersungut-sungut", "Sedih", "Menangis", "Khawatir", "Bingung", "Skeptis", "Bosan", "Membela-belah (mata anak anjing)", "Mulut menganga", "Berteriak", "Pusing", "Mengantuk", "Antusias", "Gembira", "Tertawa", "Tersenyum", "Menyeringai", "Ekspresi lucu", "Netral tenang", "Lain-lain", "Belum terklasifikasi"];
+const byCat = new Map();
+for (const p of pins) {
+  if (!byCat.has(p.cat)) byCat.set(p.cat, []);
+  byCat.get(p.cat).push(p);
+}
+const cats = [...byCat.keys()].sort((a, b) => {
+  const ia = order.indexOf(a), ib = order.indexOf(b);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+});
+document.getElementById("pinGrid").innerHTML = cats.map(cat => `
+  <h2>${cat} <small style="color:#8a6d3b;font-weight:400">(${byCat.get(cat).length})</small></h2>
+  <div class="grid">${byCat.get(cat).map(p =>
+    `<figure><a href="${p.pin}" target="_blank"><img src="pins/${p.file}" alt="" loading="lazy"></a><figcaption><div class="label">${p.expr}</div>${p.gesture ? `<div class="gesture">🖐 ${p.gesture}</div>` : ""}${(p.moment || p.scene) ? `<div class="moment">🎬 ${(p.moment || p.scene)}</div>` : ""}${p.judul ? `<div class="judul">"${p.judul}"</div>` : ""}</figcaption></figure>`).join("")}
+  </div>`).join("");
+</script>
+</body>
+</html>

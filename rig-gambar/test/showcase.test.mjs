@@ -53,6 +53,99 @@ test("all 12 showcase characters reference existing meta JSON, GLB, outline text
   }
 });
 
+test("Ido Meshy variants have independent skins, animation and embedded PBR maps", () => {
+  const ido = SHOWCASE_CHARACTERS.find(c => c.id === "ido");
+  assert.equal(ido.blendPath, "blender/characters/ido/Ido.blend");
+  assert.equal(ido.metaUrl, "/shared/characters/ido/ido_showcase_meta.json");
+  assert.equal(ido.danceMetaUrl, "/shared/characters/ido/ido_2d_meta.json");
+  assert.ok(fs.existsSync(resolveMount("/blender/characters/ido/meshy/Ido_Meshy.blend")));
+  for (const feet of [2, 4]) {
+    const data = fs.readFileSync(resolveMount(`/shared/characters/ido/ido_meshy_${feet}.glb`));
+    const gltf = JSON.parse(data.subarray(20, 20 + data.readUInt32LE(12)).toString("utf8"));
+    const body = gltf.nodes.find(node => node.name === `Ido_${feet}_Body`);
+    const joints = gltf.skins[body.skin].joints;
+    assert.equal(joints.length, 26);
+    const head = joints.find(id => gltf.nodes[id].name === "Head");
+    assert.ok(gltf.animations[0].channels.some(({target, sampler}) =>
+      target.node === head && target.path === "rotation" &&
+      gltf.accessors[gltf.animations[0].samplers[sampler].input].count > 2));
+    const primitive = gltf.meshes[body.mesh].primitives[0];
+    for (const key of ["TEXCOORD_0", "JOINTS_0", "WEIGHTS_0"]) {
+      assert.ok(Number.isInteger(primitive.attributes[key]));
+    }
+    const mat = gltf.materials[primitive.material];
+    const pbr = mat.pbrMetallicRoughness;
+    // Halo's flat colour and the lit component must share the same palette.
+    const coat = gltf.textures[pbr.baseColorTexture.index].source;
+    assert.equal(gltf.images[coat].name, `Ido_${feet}_Halo`);
+    assert.equal(gltf.textures[mat.emissiveTexture.index].source, coat);
+    for (const i of [0, 1, 2]) {
+      const gain = pbr.baseColorFactor[i] + mat.emissiveFactor[i];
+      assert.ok(Math.abs(gain - 1) < .05, "Avoid washing out the coat in neutral light");
+    }
+    for (const map of [pbr.baseColorTexture, pbr.metallicRoughnessTexture, mat.normalTexture]) {
+      const texture = gltf.textures[map.index];
+      const source = texture.extensions?.EXT_texture_webp?.source ?? texture.source;
+      const image = gltf.images[source];
+      assert.ok(image.name.startsWith(`Ido_${feet}_`) && Number.isInteger(image.bufferView));
+    }
+  }
+});
+
+test("All 11 Halo cat Meshy variants share independent 26-bone skins, 741 anims, PBR maps, and unified viewer", () => {
+  const specs = [
+    { id: "popo", cap: "Popo", blend: "blender/characters/popo/meshy/Popo_Meshy.blend", feetList: [2, 4] },
+    { id: "cupi", cap: "Cupi", blend: "blender/characters/cupi/meshy/Cupi_Meshy.blend", feetList: [2, 4] },
+    { id: "bambang", cap: "Bambang", blend: "blender/characters/bambang/meshy/Bambang_Meshy.blend", feetList: [2] },
+    { id: "belang", cap: "Belang", blend: "blender/characters/belang/meshy/Belang_Meshy.blend", feetList: [2, 4] },
+    { id: "bobol", cap: "Bobol", blend: "blender/characters/bobol/meshy/Bobol_Meshy.blend", feetList: [2, 4] },
+    { id: "ireng", cap: "Ireng", blend: "blender/characters/ireng/meshy/Ireng_Meshy.blend", feetList: [2, 4] },
+    { id: "pobi", cap: "Pobi", blend: "blender/characters/pobi/meshy/Pobi_Meshy.blend", feetList: [2, 4] },
+    { id: "pobo", cap: "Pobo", blend: "blender/characters/pobo/meshy/Pobo_Meshy.blend", feetList: [2, 4] },
+    { id: "poncat", cap: "Poncat", blend: "blender/characters/poncat/meshy/Poncat_Meshy.blend", feetList: [2, 4] },
+    { id: "pontu", cap: "Pontu", blend: "blender/characters/pontu/meshy/Pontu_Meshy.blend", feetList: [2, 4] },
+  ];
+  for (const spec of specs) {
+    assert.ok(fs.existsSync(path.join(REPO_ROOT, spec.blend)), `Missing ${spec.blend}`);
+    for (const feet of spec.feetList) {
+      const glb = fs.readFileSync(resolveMount(`/shared/characters/${spec.id}/${spec.id}_meshy_${feet}.glb`));
+      const gltf = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString("utf8"));
+      assert.equal(gltf.skins.length, 1);
+      assert.equal(gltf.skins[0].joints.length, 26);
+      assert.equal(gltf.animations.length, 741);
+      assert.equal(gltf.animations[0].name, `${spec.cap}_Menoleh`);
+      assert.equal(gltf.animations[1].extras?.bounds?.length, 2);
+      const body = gltf.meshes.find((mesh) => mesh.name === `${spec.cap}_${feet}_Body`);
+      assert.ok(body, `Missing ${spec.cap}_${feet}_Body`);
+      const material = gltf.materials[body.primitives[0].material];
+      const texIndices = [
+        material.pbrMetallicRoughness.baseColorTexture.index,
+        material.pbrMetallicRoughness.metallicRoughnessTexture.index,
+        material.normalTexture.index,
+        material.emissiveTexture.index,
+      ];
+      assert.equal(new Set(texIndices).size, 4);
+      assert.ok(gltf.images.some((img) => img.name === `${spec.cap}_${feet}_Halo` && Number.isInteger(img.bufferView)));
+    }
+  }
+  const viewer = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/ido-meshy.html"), "utf8");
+  for (const cid of ["popo", "cupi", "bambang", "belang", "bobol", "ido", "ireng", "pobi", "pobo", "poncat", "pontu"]) {
+    assert.ok(viewer.includes(`data-char="${cid}"`), `ido-meshy.html missing switcher for ${cid}`);
+  }
+  for (const token of ["SPEECH_PRESETS", "sampleIndonesianSpeech", "evaluateExtremeWebState", "uGaze"]) {
+    assert.ok(viewer.includes(token), `ido-meshy.html missing studio facial token ${token}`);
+  }
+  for (const mood of ["laugh", "cry", "angry", "fear", "shy"]) {
+    assert.ok(viewer.includes(`data-ex="${mood}"`), `ido-meshy.html missing extreme emotion button ${mood}`);
+  }
+  const cupiGlb = fs.readFileSync(resolveMount("/shared/characters/cupi/cupi_meshy_2.glb"));
+  const cupiGltf = JSON.parse(cupiGlb.subarray(20, 20 + cupiGlb.readUInt32LE(12)).toString("utf8"));
+  const exFear = cupiGltf.animations.find((a) => a.name === "EX_fear");
+  assert.ok(exFear?.extras?.face?.gaze?.length >= 4, "Cupi EX_fear should include baked gaze tracks");
+  const showcaseHtml = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  assert.ok(showcaseHtml.includes('/ido-meshy.html?char=${c.id}'));
+});
+
 test("Cupi showcase binds blue to Mata.R (screen left) and white to Mata.L", () => {
   const cupi = SHOWCASE_CHARACTERS.find((c) => c.id === "cupi");
   const meta = JSON.parse(fs.readFileSync(resolveMount(cupi.metaUrl), "utf8"));

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Editor Deskripsi Ekspresi Bluey</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: system-ui, "Segoe UI", sans-serif; background: #fdf8f2; color: #2b2320; padding: 20px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.sub { color: #6b5d55; margin: 0 0 14px; font-size: 13.5px; }
+  .bar { position: sticky; top: 0; background: #fdf8f2; padding: 10px 0 8px; border-bottom: 1px solid #e7dcd0; z-index: 2; }
+  button { font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid #c9b9a8; background: #fff; cursor: pointer; }
+  button.primary { background: #3d7c83; border-color: #3d7c83; color: #fff; }
+  .progress { margin-left: 10px; font-size: 13px; color: #6b5d55; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  figure { margin: 0; background: #fff; border: 1px solid #e7dcd0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / 6%); }
+  img { width: 100%; height: 230px; object-fit: contain; background: #f6efe6; display: block; cursor: zoom-in; }
+  figure.zoomed { position: fixed; inset: 3vh 3vw; z-index: 10; display: flex; align-items: center; justify-content: center; background: rgb(0 0 0 / 80%); }
+  figure.zoomed img { height: auto; max-height: 90vh; max-width: 92vw; object-fit: contain; cursor: zoom-out; }
+  .cap { padding: 6px 8px 8px; font-size: 11px; color: #9a8c82; }
+  .cap b { color: #6b5d55; font-weight: 600; }
+  input { width: 100%; margin-top: 4px; font: inherit; font-size: 12.5px; padding: 6px 8px; border: 1px solid #d9cbbc; border-radius: 8px; background: #fffdf8; }
+  input:focus { outline: 2px solid #3d7c83; background: #fff; }
+  input.dirty { border-color: #3d7c83; background: #eef6f6; }
+  input.gesture:not(:placeholder-shown) { border-color: #a8834b; }
+  .hint { font-size: 11.5px; color: #9a8c82; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Editor Deskripsi Ekspresi Bluey</h1>
+  <p class="sub">Tiga kolom per gambar: <b>bentuk wajah</b> (mis. <i>menangis sambil menyeringai</i>), <b>gesture tangan &amp; kaki</b>, dan <b>momen paling cocok</b> (mis. <i>pas dimarahin gara-gara berantakan</i>). Klik gambar untuk memperbesar; setiap ketikan tersimpan otomatis.</p>
+  <button class="primary" id="download">Unduh hasil deskripsi</button>
+  <button id="copy">Salin ke clipboard</button>
+  <span class="progress" id="progress"></span>
+  <span class="progress" id="autosave"></span>
+</div>
+<div class="grid" id="grid"></div>
+<script src="pins/manifest.js"></script>
+<script>
+const pins = window.PINS || [];
+const edited = new Map();
+const grid = document.getElementById("grid");
+grid.innerHTML = pins.map((p, i) => `
+  <figure data-i="${i}">
+    <img src="pins/${p.file}" alt="" loading="lazy">
+    <div class="cap">
+      <b>${i + 1}. ${p.file}</b>${p.judul ? ` <span class="hint">"${p.judul}"</span>` : ""}
+      <input type="text" class="expr" data-i="${i}" data-field="expr" placeholder="deskripsi bentuk wajah…" value="${(p.expr || "").replace(/"/g, "&quot;")}">
+      <input type="text" class="gesture" data-i="${i}" data-field="gesture" placeholder="gesture tangan & kaki…" value="${(p.gesture || "").replace(/"/g, "&quot;")}">
+      <input type="text" class="moment" data-i="${i}" data-field="moment" placeholder="momen paling cocok (pas/saat…)…" value="${(p.moment || p.scene || "").replace(/"/g, "&quot;")}">
+    </div>
+  </figure>`).join("");
+grid.addEventListener("click", (e) => {
+  if (e.target.tagName === "IMG") e.target.closest("figure").classList.toggle("zoomed");
+  if (e.target.tagName !== "INPUT") return;
+});
+grid.addEventListener("input", (e) => {
+  if (e.target.tagName !== "INPUT") return;
+  const i = e.target.dataset.i, field = e.target.dataset.field;
+  edited.set(pins[i].file + "::" + field, e.target.value);
+  const base = field === "expr" ? (pins[i].expr || "") : (pins[i].gesture || "");
+  e.target.classList.toggle("dirty", e.target.value !== base);
+  document.getElementById("progress").textContent = `${edited.size} kolom diubah`;
+});
+const result = () => pins.map((p, i) => ({
+  file: p.file,
+  pin: p.pin,
+  expr: edited.get(p.file + "::expr") ?? (p.expr || ""),
+  gesture: edited.get(p.file + "::gesture") ?? (p.gesture || ""),
+  scene: edited.get(p.file + "::moment") ?? (p.moment || p.scene || ""),
+}));
+document.getElementById("download").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(result(), null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "deskripsi-bluey.json";
+  a.click();
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(JSON.stringify(result()));
+  document.getElementById("progress").textContent = "tersalin ke clipboard — tempel di chat ya";
+});
+const canAutosave = location.protocol === "http:";
+let saveTimer = null;
+if (canAutosave) {
+  document.getElementById("autosave").textContent = "auto-save aktif";
+  grid.addEventListener("input", (e) => {
+    if (e.target.tagName !== "INPUT") return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async () => {
+      try {
+        const r = await fetch("/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(result()) });
+        const j = await r.json();
+        const t = new Date(j.at || Date.now());
+        document.getElementById("autosave").textContent = "tersimpan otomatis " + t.toLocaleTimeString("id-ID");
+      } catch (err) {
+        document.getElementById("autosave").textContent = "gagal menyimpan: " + String(err).slice(0, 60);
+      }
+    }, 1000);
+  });
+} else {
+  document.getElementById("autosave").textContent = "file:// tidak bisa auto-save — pakai tombol Unduh/Salin, atau buka lewat server lokal";
+}
+</script>
+</body>
+</html>

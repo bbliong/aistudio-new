@@ -6,23 +6,26 @@ Repo: github.com/bbliong/aistudio-new, branch `feature/shorts-pipeline`.
 
 ## 1. Karakter (12 produksi)
 
-11 kucing Halo berbagi rig dan katalog gerak yang sama; bedanya mesh, tekstur, dan skala kanon.
-Naoki manusia kecil (hoodie biru-kuning, popok) dengan rig manusia sendiri.
+Daftar ini mengikuti [katalog Studio](https://studio.bbliong.io/engine/showcase_catalog.js?v=fingerRig1) dan metadata kedua mode, diperiksa 19 Desember 2026. Saat dibuka biasa, [Studio](https://studio.bbliong.io/) memilih Popo. Kolom Blender menunjukkan `blendPath` di repo. Browser memuat GLB yang ditunjuk oleh `metaUrl` (Gerakan Live) atau `danceMetaUrl` (Dance 192f).
 
-| Karakter | Deskripsi | Skala kanon | GLB showcase | Meta JSON |
-|---|---|---|---|---|
-| Popo | Kucing Putih Mungil · Utama | 0.70 | [popo_showcase.glb](https://studio.bbliong.io/shared/characters/popo/popo_showcase.glb) (749K) | [popo_showcase_meta.json](https://studio.bbliong.io/shared/characters/popo/popo_showcase_meta.json) |
-| Cupi | Putih Medium · Heterokromia (mata kiri biru muda, kanan putih) | 0.96 | [cupi_showcase.glb](https://studio.bbliong.io/shared/characters/cupi/cupi_showcase.glb) (816K) | [cupi_showcase_meta.json](https://studio.bbliong.io/shared/characters/cupi/cupi_showcase_meta.json) |
-| Bambang | Oranye Besar · Lonceng Merah | 1.18 | [bambang_showcase.glb](https://studio.bbliong.io/shared/characters/bambang/bambang_showcase.glb) (829K) | [bambang_showcase_meta.json](https://studio.bbliong.io/shared/characters/bambang/bambang_showcase_meta.json) |
-| Belang | Calico Tiga Warna · Ibu | 0.98 | [belang_showcase.glb](https://studio.bbliong.io/shared/characters/belang/belang_showcase.glb) (754K) | [belang_showcase_meta.json](https://studio.bbliong.io/shared/characters/belang/belang_showcase_meta.json) |
-| Bobol | Loreng Oranye Mungil | 0.72 | [bobol_showcase.glb](https://studio.bbliong.io/shared/characters/bobol/bobol_showcase.glb) (770K) | [bobol_showcase_meta.json](https://studio.bbliong.io/shared/characters/bobol/bobol_showcase_meta.json) |
-| Ido | Hitam Belang Mungil | 0.70 | [ido_showcase.glb](https://studio.bbliong.io/shared/characters/ido/ido_showcase.glb) (679K) | [ido_showcase_meta.json](https://studio.bbliong.io/shared/characters/ido/ido_showcase_meta.json) |
-| Ireng | Hitam Medium · Jantan | 1.00 | [ireng_showcase.glb](https://studio.bbliong.io/shared/characters/ireng/ireng_showcase.glb) (670K) | [ireng_showcase_meta.json](https://studio.bbliong.io/shared/characters/ireng/ireng_showcase_meta.json) |
-| Taytay (id/path lama: pobi) | Kembar Kecil · Abu-Cokelat | 0.70 | [pobi_showcase.glb](https://studio.bbliong.io/shared/characters/pobi/pobi_showcase.glb) (672K) | [pobi_showcase_meta.json](https://studio.bbliong.io/shared/characters/pobi/pobi_showcase_meta.json) |
-| Pobo | Kembar Kecil · Cokelat Hangat | 0.70 | [pobo_showcase.glb](https://studio.bbliong.io/shared/characters/pobo/pobo_showcase.glb) (659K) | [pobo_showcase_meta.json](https://studio.bbliong.io/shared/characters/pobo/pobo_showcase_meta.json) |
-| Poncat | Putih-Krem · Jantan | 0.70 | [poncat_showcase.glb](https://studio.bbliong.io/shared/characters/poncat/poncat_showcase.glb) (726K) | [poncat_showcase_meta.json](https://studio.bbliong.io/shared/characters/poncat/poncat_showcase_meta.json) |
-| Pontu | Putih-Krem · Betina | 0.70 | [pontu_showcase.glb](https://studio.bbliong.io/shared/characters/pontu/pontu_showcase.glb) (751K) | [pontu_showcase_meta.json](https://studio.bbliong.io/shared/characters/pontu/pontu_showcase_meta.json) |
-| Naoki | Hoodie Biru-Kuning · rig manusia 31 tulang | 0.68 | lihat bagian Naoki di bawah | [naoki_2d_flat_meta.json](https://studio.bbliong.io/shared/characters/naoki/naoki_2d_flat_meta.json) |
+| Karakter | Skala | Master Blender | Gerakan Live | Dance 192f |
+|---|---:|---|---|---|
+| Popo | 0.70 | [Popo.blend](../characters/popo/Popo.blend) | [popo_showcase.glb](https://studio.bbliong.io/shared/characters/popo/popo_showcase.glb) | [popo_2d.glb](https://studio.bbliong.io/shared/characters/popo/popo_2d.glb) |
+| Cupi | 0.96 | [Cupi.blend](../characters/cupi/Cupi.blend) | [cupi_showcase.glb](https://studio.bbliong.io/shared/characters/cupi/cupi_showcase.glb) | [cupi_2d.glb](https://studio.bbliong.io/shared/characters/cupi/cupi_2d.glb) |
+| Bambang | 1.18 | [Bambang.blend](../characters/bambang/Bambang.blend) | [bambang_showcase.glb](https://studio.bbliong.io/shared/characters/bambang/bambang_showcase.glb) | [bambang_2d.glb](https://studio.bbliong.io/shared/characters/bambang/bambang_2d.glb) |
+| Belang | 0.98 | [Belang.blend](../characters/belang/Belang.blend) | [belang_showcase.glb](https://studio.bbliong.io/shared/characters/belang/belang_showcase.glb) | [belang_2d.glb](https://studio.bbliong.io/shared/characters/belang/belang_2d.glb) |
+| Bobol | 0.72 | [Bobol.blend](../characters/bobol/Bobol.blend) | [bobol_showcase.glb](https://studio.bbliong.io/shared/characters/bobol/bobol_showcase.glb) | [bobol_2d.glb](https://studio.bbliong.io/shared/characters/bobol/bobol_2d.glb) |
+| Ido | 0.70 | [Ido.blend](../characters/ido/Ido.blend) | [ido_showcase.glb](https://studio.bbliong.io/shared/characters/ido/ido_showcase.glb) | [ido_2d.glb](https://studio.bbliong.io/shared/characters/ido/ido_2d.glb) |
+| Ireng | 1.00 | [Ireng.blend](../characters/ireng/Ireng.blend) | [ireng_showcase.glb](https://studio.bbliong.io/shared/characters/ireng/ireng_showcase.glb) | [ireng_2d.glb](https://studio.bbliong.io/shared/characters/ireng/ireng_2d.glb) |
+| Taytay | 0.70 | [Pobi.blend](../characters/pobi/Pobi.blend) | [pobi_showcase.glb](https://studio.bbliong.io/shared/characters/pobi/pobi_showcase.glb) | [pobi_2d.glb](https://studio.bbliong.io/shared/characters/pobi/pobi_2d.glb) |
+| Pobo | 0.70 | [Pobo.blend](../characters/pobo/Pobo.blend) | [pobo_showcase.glb](https://studio.bbliong.io/shared/characters/pobo/pobo_showcase.glb) | [pobo_2d.glb](https://studio.bbliong.io/shared/characters/pobo/pobo_2d.glb) |
+| Poncat | 0.70 | [Poncat.blend](../characters/poncat/Poncat.blend) | [poncat_showcase.glb](https://studio.bbliong.io/shared/characters/poncat/poncat_showcase.glb) | [poncat_2d.glb](https://studio.bbliong.io/shared/characters/poncat/poncat_2d.glb) |
+| Pontu | 0.70 | [Pontu.blend](../characters/pontu/Pontu.blend) | [pontu_showcase.glb](https://studio.bbliong.io/shared/characters/pontu/pontu_showcase.glb) | [pontu_2d.glb](https://studio.bbliong.io/shared/characters/pontu/pontu_2d.glb) |
+| Naoki | 0.68 | [Naoki.blend](../characters/naoki/Naoki.blend) | [naoki_final.glb](https://studio.bbliong.io/shared/characters/naoki/naoki_final.glb) | [naoki_final.glb](https://studio.bbliong.io/shared/characters/naoki/naoki_final.glb) |
+
+**Ido.** [Exporter Halo](../tools/halo_cats/export_showcase_assets.py) membuka `blender/characters/ido/Ido.blend` untuk membuat aset showcase. Master berisi `ARM_Ido` dengan 54 tulang dan 71 Action. Browser memuat [metadata showcase](https://studio.bbliong.io/shared/characters/ido/ido_showcase_meta.json) untuk rig 54 tulang dan [metadata Dance](https://studio.bbliong.io/shared/characters/ido/ido_2d_meta.json) untuk rig 38 tulang. Kedua GLB yang dimuat di situs sama persis dengan salinan lokal saat diperiksa. Taytay memakai ID folder `pobi`.
+
+[Varian Meshy Ido](../characters/ido/meshy/README.md) memakai dua rig terpisah dan tersedia melalui pratinjau lokal. Kedua mode produksi di tabel tetap memakai model Halo.
 
 Karakter sprite-only (belum ada GLB/rig, hanya sprite PNG di repo `shared/characters/<nama>/sprites/`):
 babi, cimpuis, gemas, kukka, maung. Jangan asumsikan mereka bisa memakai katalog 71 aksi.
@@ -50,18 +53,9 @@ Isi tiap GLB kucing (contoh Popo, 749K, Draco-compressed `KHR_draco_mesh_compres
 - Meta JSON per karakter memuat: skala, fps 24, `mouthShapes`, `handShapes`, warna kelopak, parameter NPR
   (lensa kamera, stepped fps, ketebalan outline), dan `outlineTexture`
 
-## 3. Naoki — tiga file, beda peran
+## 3. Naoki
 
-| File | URL | Ukuran | Isi |
-|---|---|---|---|
-| naoki_meshy.glb | https://studio.bbliong.io/shared/characters/naoki/naoki_meshy.glb | 13 MB | Model visual terbaru buatan pemilik (Meshy): 1 mesh bertekstur, rig 31 tulang, TANPA animasi, TANPA morph |
-| naoki_showcase.glb | https://studio.bbliong.io/shared/characters/naoki/naoki_showcase.glb | 3,1 MB | Model flat dengan 77 animasi tertanam (71 aksi + 5 ekstrem + dance `AN_Naoki_Expressive_192f`), morph mulut 20, morph jari 4, morph alis/mata/blush/air mata |
-| naoki_2d_flat.glb | https://studio.bbliong.io/shared/characters/naoki/naoki_2d_flat.glb | 2,6 MB | Versi flat 2D sebelumnya (r10): 78 animasi tertanam, morph mulut 22 (20 + `Tertawa` + `Tatapan tajam`), Draco |
-
-Di showcase hidup, tampilan Naoki = mesh `naoki_meshy.glb` yang digerakkan rig/animasi dari `naoki_showcase.glb`
-(engine `rig-gambar/engine/naoki_meshy.js` memasang acting-nya). Untuk AI lain yang mau simpel:
-pakai `naoki_showcase.glb` saja (semua tertanam); pakai `naoki_meshy.glb` hanya bila sanggup memasang ulang
-animasi/morph dari file showcase ke mesh-nya. Skala kanon Naoki 0,68.
+[Metadata Naoki](https://studio.bbliong.io/shared/characters/naoki/naoki_2d_flat_meta.json) menunjuk ke satu berkas `naoki_final.glb` untuk kedua mode. [Skrip penggabung](../tools/naoki/merge_naoki_final.py) menyatukan badan Meshy, animasi, tangan dan partner Ido. Untuk menguji Naoki seperti di Studio, gunakan GLB gabungan itu.
 
 ## 4. Katalog 71 aksi (berlaku semua kucing + Naoki)
 
@@ -243,10 +237,26 @@ Rendering gaya 2D (yang membuat model terlihat flat seperti kartun, bukan 3D men
 
 ## 10. Batasan & jangan diasumsikan
 
-- GLB kucing tidak berisi animasi — tanpa `halo_clips_all.glb` mereka diam. Sebaliknya file klip tidak berisi mesh karakter.
+- GLB `*_showcase.glb` kucing tidak berisi animasi — tanpa `halo_clips_all.glb` mereka diam. Sebaliknya file klip tidak berisi mesh karakter.
 - `naoki_meshy.glb` tidak berisi animasi/morph; jangan berharap lip-sync/ekspresi darinya tanpa memasang dari file showcase.
 - 5 karakter sprite-only (babi, cimpuis, gemas, kukka, maung) belum punya rig/GLB.
 - Klip berkebutuhan properti/partner (bola, kursi, tangga, kasur, partner) akan terlihat menggantung tanpa pasangannya.
 - Alis naik-miring independen dan mata melebar/pupil mengecil belum ada shape key-nya di kucing.
-- File `*_2d.glb` di folder yang sama adalah versi lama pra-katalog; jangan dipakai, pakai `*_showcase.glb`.
+- Gunakan `*_2d.glb` kucing untuk Dance 192f dan `*_showcase.glb` untuk katalog gerakan.
 - Karakter orisinal proyek ini; jangan dicampur aset/karakter berhak cipta pihak lain.
+
+## 11. Varian Meshy Terpadu (`ido-meshy.html?char=...`) — 11 Kucing Halo
+
+Halaman penampil Meshy kini digabung menjadi satu halaman terpadu [`rig-gambar/ido-meshy.html`](../../rig-gambar/ido-meshy.html) dengan tombol pemilih seluruh **11 kucing Halo** (semua karakter lineup kecuali Naoki) serta tautan langsung dari [`showcase-karakter.html`](../../rig-gambar/showcase-karakter.html) (`?char=<id>`):
+
+- **Ido** (`ido_meshy_2/4.glb`, `blender/characters/ido/meshy/Ido_Meshy.blend`) — 26 tulang per model, 741 klip retargeted, skala `0.70`, betina (`Lash` + `Blush`).
+- **Popo** (`popo_meshy_2/4.glb`, `blender/characters/popo/meshy/Popo_Meshy.blend`) — 26 tulang, 741 klip, skala `0.70`, betina, bulu dada krem zig-zag & ekor mengembang.
+- **Cupi** (`cupi_meshy_2/4.glb`, `blender/characters/cupi/meshy/Cupi_Meshy.blend`) — 26 tulang, 741 klip, skala `0.96`, betina, putih bersih dengan mata heterokromia (`#9AD2F5` + `#0B090B`) & ekor mengembang.
+- **Bambang** (`bambang_meshy_2.glb`, `blender/characters/bambang/meshy/Bambang_Meshy.blend`) — 26 tulang (khusus 2 kaki, tombol `Keduanya`/`Empat kaki` dinonaktifkan otomatis di viewer), 741 klip, skala `1.18`, jantan, kalung cokelat tua + lonceng merah.
+- **Belang** (`belang_meshy_2/4.glb`, `blender/characters/belang/meshy/Belang_Meshy.blend`) — 26 tulang, 741 klip, skala `0.98`, betina, pola calico tiga warna.
+- **Bobol** (`bobol_meshy_2/4.glb`, `blender/characters/bobol/meshy/Bobol_Meshy.blend`) — 26 tulang, 741 klip, skala `0.72`, betina, tabby loreng oranye dengan ujung ekor putih.
+- **Ireng** (`ireng_meshy_2/4.glb`, `blender/characters/ireng/meshy/Ireng_Meshy.blend`) — 26 tulang, 741 klip, skala `1.00`, jantan, hitam dengan ring mata hangat terbaca.
+- **Taytay (`pobi`)** (`pobi_meshy_2/4.glb`, `blender/characters/pobi/meshy/Pobi_Meshy.blend`) — 26 tulang, 741 klip, skala `0.70`, jantan, abu-cokelat dengan bercak pipi & tubuh krem.
+- **Pobo** (`pobo_meshy_2/4.glb`, `blender/characters/pobo/meshy/Pobo_Meshy.blend`) — 26 tulang, 741 klip, skala `0.70`, jantan, cokelat-abu tua kembar Taytay.
+- **Poncat** (`poncat_meshy_2/4.glb`, `blender/characters/poncat/meshy/Poncat_Meshy.blend`) — 26 tulang, 741 klip, skala `0.70`, jantan, telinga kanan arang & ekor mengembang arang.
+- **Pontu** (`pontu_meshy_2/4.glb`, `blender/characters/pontu/meshy/Pontu_Meshy.blend`) — 26 tulang, 741 klip, skala `0.70`, betina, kedua telinga simetris arang, bulu mata lentik & ekor mengembang arang.
