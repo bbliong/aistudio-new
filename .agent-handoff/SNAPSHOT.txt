@@ -1,0 +1,7 @@
+## feature/shorts-pipeline...origin/feature/shorts-pipeline
+?? .agent-handoff/
+126b810 feat(popo): fix dialog medium framing, add 5 extreme emotions demo pack, and render Scene_Library.mp4
+d5feb3d feat(popo): consolidate 71 actions and direct solo and two-cat Blender performances
+7dc8bc2 feat(popo): add Bluey-style scene library (16 shots, 6 framings, 3 angles, 180-degree axis)
+/dev/vda1        58G   55G  2.7G  96% /
+tracked files: 3002

@@ -1,0 +1,911 @@
+{
+  "K": 0.66,
+  "fps": 24,
+  "clips": [
+    {
+      "clip": "Chicken_Dance",
+      "file": "Chicken_Dance.fbx",
+      "action": "AN_Mixamo_ChickenDance",
+      "src_frames": [
+        1.0,
+        144.0
+      ],
+      "src_fps": 30.0,
+      "frames": 115,
+      "fps": 24,
+      "duration": 4.75,
+      "reach_min": 0.516,
+      "reach_max": 1.038,
+      "hips_x": [
+        -0.13,
+        -0.0
+      ],
+      "hips_y": [
+        -0.0,
+        0.08
+      ],
+      "hips_z": [
+        0.54,
+        0.71
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Macarena_Dance",
+      "file": "Macarena_Dance.fbx",
+      "action": "AN_Mixamo_MacarenaDance",
+      "src_frames": [
+        1.0,
+        248.0
+      ],
+      "src_fps": 30.0,
+      "frames": 199,
+      "fps": 24,
+      "duration": 8.25,
+      "reach_min": 0.372,
+      "reach_max": 1.021,
+      "hips_x": [
+        -0.05,
+        0.04
+      ],
+      "hips_y": [
+        -0.05,
+        0.03
+      ],
+      "hips_z": [
+        0.47,
+        0.76
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Ymca_Dance",
+      "file": "Ymca_Dance.fbx",
+      "action": "AN_Mixamo_YmcaDance",
+      "src_frames": [
+        1.0,
+        136.0
+      ],
+      "src_fps": 30.0,
+      "frames": 109,
+      "fps": 24,
+      "duration": 4.5,
+      "reach_min": 0.727,
+      "reach_max": 1.015,
+      "hips_x": [
+        -0.05,
+        0.0
+      ],
+      "hips_y": [
+        -0.0,
+        0.03
+      ],
+      "hips_z": [
+        0.61,
+        0.73
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Gangnam_Style",
+      "file": "Gangnam_Style.fbx",
+      "action": "AN_Mixamo_GangnamStyle",
+      "src_frames": [
+        1.0,
+        372.0
+      ],
+      "src_fps": 30.0,
+      "frames": 298,
+      "fps": 24,
+      "duration": 12.375,
+      "reach_min": 0.487,
+      "reach_max": 1.038,
+      "hips_x": [
+        -0.24,
+        0.7
+      ],
+      "hips_y": [
+        -0.11,
+        0.05
+      ],
+      "hips_z": [
+        0.66,
+        0.76
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Silly_Dancing",
+      "file": "Silly_Dancing.fbx",
+      "action": "AN_Mixamo_SillyDancing",
+      "src_frames": [
+        1.0,
+        116.0
+      ],
+      "src_fps": 30.0,
+      "frames": 93,
+      "fps": 24,
+      "duration": 3.833,
+      "reach_min": 0.712,
+      "reach_max": 1.106,
+      "hips_x": [
+        -0.07,
+        0.13
+      ],
+      "hips_y": [
+        -0.07,
+        0.02
+      ],
+      "hips_z": [
+        0.64,
+        0.71
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Silly_Dancing_2",
+      "file": "Silly_Dancing_2.fbx",
+      "action": "AN_Mixamo_SillyDancing2",
+      "src_frames": [
+        1.0,
+        164.0
+      ],
+      "src_fps": 30.0,
+      "frames": 131,
+      "fps": 24,
+      "duration": 5.417,
+      "reach_min": 0.6,
+      "reach_max": 0.922,
+      "hips_x": [
+        -0.16,
+        0.13
+      ],
+      "hips_y": [
+        0.11,
+        0.14
+      ],
+      "hips_z": [
+        0.58,
+        0.64
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Hip_Hop_Dancing_10",
+      "file": "Hip_Hop_Dancing_10.fbx",
+      "action": "AN_Mixamo_HipHopDancing10",
+      "src_frames": [
+        1.0,
+        143.0
+      ],
+      "src_fps": 30.0,
+      "frames": 115,
+      "fps": 24,
+      "duration": 4.75,
+      "reach_min": 0.57,
+      "reach_max": 1.101,
+      "hips_x": [
+        -0.04,
+        0.06
+      ],
+      "hips_y": [
+        -0.05,
+        0.04
+      ],
+      "hips_z": [
+        0.68,
+        0.77
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Salsa_Dancing_10",
+      "file": "Salsa_Dancing_10.fbx",
+      "action": "AN_Mixamo_SalsaDancing10",
+      "src_frames": [
+        1.0,
+        69.0
+      ],
+      "src_fps": 30.0,
+      "frames": 55,
+      "fps": 24,
+      "duration": 2.25,
+      "reach_min": 0.716,
+      "reach_max": 1.04,
+      "hips_x": [
+        -0.26,
+        0.18
+      ],
+      "hips_y": [
+        -0.1,
+        0.01
+      ],
+      "hips_z": [
+        0.66,
+        0.7
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Rumba_Dancing",
+      "file": "Rumba_Dancing.fbx",
+      "action": "AN_Mixamo_RumbaDancing",
+      "src_frames": [
+        1.0,
+        72.0
+      ],
+      "src_fps": 30.0,
+      "frames": 58,
+      "fps": 24,
+      "duration": 2.375,
+      "reach_min": 0.772,
+      "reach_max": 1.091,
+      "hips_x": [
+        -0.08,
+        0.09
+      ],
+      "hips_y": [
+        -0.02,
+        0.01
+      ],
+      "hips_z": [
+        0.69,
+        0.73
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Jazz_Dancing_3",
+      "file": "Jazz_Dancing_3.fbx",
+      "action": "AN_Mixamo_JazzDancing3",
+      "src_frames": [
+        1.0,
+        62.0
+      ],
+      "src_fps": 30.0,
+      "frames": 50,
+      "fps": 24,
+      "duration": 2.042,
+      "reach_min": 0.79,
+      "reach_max": 1.014,
+      "hips_x": [
+        -0.23,
+        0.03
+      ],
+      "hips_y": [
+        -0.08,
+        0.22
+      ],
+      "hips_z": [
+        0.69,
+        0.74
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Walk",
+      "file": "Walk.fbx",
+      "action": "AN_Mixamo_Walk",
+      "src_frames": [
+        1.0,
+        31.0
+      ],
+      "src_fps": 30.0,
+      "frames": 25,
+      "fps": 24,
+      "duration": 1.0,
+      "reach_min": 0.734,
+      "reach_max": 0.993,
+      "hips_x": [
+        -0.0,
+        0.02
+      ],
+      "hips_y": [
+        -0.01,
+        0.02
+      ],
+      "hips_z": [
+        0.69,
+        0.72
+      ],
+      "drift_flat": 1.06,
+      "in_place": true,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Walking_13",
+      "file": "Walking_13.fbx",
+      "action": "AN_Mixamo_Walking13",
+      "src_frames": [
+        1.0,
+        32.0
+      ],
+      "src_fps": 30.0,
+      "frames": 26,
+      "fps": 24,
+      "duration": 1.042,
+      "reach_min": 0.773,
+      "reach_max": 0.989,
+      "hips_x": [
+        -0.01,
+        0.03
+      ],
+      "hips_y": [
+        -0.03,
+        0.01
+      ],
+      "hips_z": [
+        0.69,
+        0.74
+      ],
+      "drift_flat": 1.09,
+      "in_place": true,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Catwalk_Walking",
+      "file": "Catwalk_Walking.fbx",
+      "action": "AN_Mixamo_CatwalkWalking",
+      "src_frames": [
+        1.0,
+        36.0
+      ],
+      "src_fps": 30.0,
+      "frames": 29,
+      "fps": 24,
+      "duration": 1.167,
+      "reach_min": 0.458,
+      "reach_max": 1.017,
+      "hips_x": [
+        -0.01,
+        0.02
+      ],
+      "hips_y": [
+        -0.02,
+        0.03
+      ],
+      "hips_z": [
+        0.7,
+        0.73
+      ],
+      "drift_flat": 0.78,
+      "in_place": true,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Fast_Run",
+      "file": "Fast_Run.fbx",
+      "action": "AN_Mixamo_FastRun",
+      "src_frames": [
+        1.0,
+        17.0
+      ],
+      "src_fps": 30.0,
+      "frames": 14,
+      "fps": 24,
+      "duration": 0.542,
+      "reach_min": 0.424,
+      "reach_max": 0.997,
+      "hips_x": [
+        -0.01,
+        0.01
+      ],
+      "hips_y": [
+        -0.03,
+        0.01
+      ],
+      "hips_z": [
+        0.68,
+        0.71
+      ],
+      "drift_flat": 1.91,
+      "in_place": true,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Jogging",
+      "file": "Jogging.fbx",
+      "action": "AN_Mixamo_Jogging",
+      "src_frames": [
+        1.0,
+        78.0
+      ],
+      "src_fps": 30.0,
+      "frames": 63,
+      "fps": 24,
+      "duration": 2.583,
+      "reach_min": 0.652,
+      "reach_max": 1.009,
+      "hips_x": [
+        -0.01,
+        0.04
+      ],
+      "hips_y": [
+        -0.05,
+        0.03
+      ],
+      "hips_z": [
+        0.67,
+        0.75
+      ],
+      "drift_flat": 3.21,
+      "in_place": true,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Moonwalk",
+      "file": "Moonwalk.fbx",
+      "action": "AN_Mixamo_Moonwalk",
+      "src_frames": [
+        1.0,
+        32.0
+      ],
+      "src_fps": 30.0,
+      "frames": 26,
+      "fps": 24,
+      "duration": 1.042,
+      "reach_min": 0.798,
+      "reach_max": 1.004,
+      "hips_x": [
+        -0.0,
+        0.01
+      ],
+      "hips_y": [
+        -0.02,
+        0.02
+      ],
+      "hips_z": [
+        0.72,
+        0.74
+      ],
+      "drift_flat": 0.64,
+      "in_place": true,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Zombie_Run",
+      "file": "Zombie_Run.fbx",
+      "action": "AN_Mixamo_ZombieRun",
+      "src_frames": [
+        1.0,
+        25.0
+      ],
+      "src_fps": 30.0,
+      "frames": 20,
+      "fps": 24,
+      "duration": 0.792,
+      "reach_min": 0.618,
+      "reach_max": 0.968,
+      "hips_x": [
+        0.0,
+        0.05
+      ],
+      "hips_y": [
+        -0.02,
+        0.02
+      ],
+      "hips_z": [
+        0.63,
+        0.67
+      ],
+      "drift_flat": 1.57,
+      "in_place": true,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Jumping_Jacks",
+      "file": "Jumping_Jacks.fbx",
+      "action": "AN_Mixamo_JumpingJacks",
+      "src_frames": [
+        1.0,
+        33.0
+      ],
+      "src_fps": 30.0,
+      "frames": 27,
+      "fps": 24,
+      "duration": 1.083,
+      "reach_min": 0.866,
+      "reach_max": 0.954,
+      "hips_x": [
+        -0.0,
+        0.01
+      ],
+      "hips_y": [
+        0.0,
+        0.05
+      ],
+      "hips_z": [
+        0.65,
+        0.84
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Kicking_6",
+      "file": "Kicking_6.fbx",
+      "action": "AN_Mixamo_Kicking6",
+      "src_frames": [
+        1.0,
+        46.0
+      ],
+      "src_fps": 30.0,
+      "frames": 37,
+      "fps": 24,
+      "duration": 1.5,
+      "reach_min": 0.742,
+      "reach_max": 1.065,
+      "hips_x": [
+        -0.03,
+        0.06
+      ],
+      "hips_y": [
+        -0.12,
+        0.0
+      ],
+      "hips_z": [
+        0.66,
+        0.75
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Boxing_10",
+      "file": "Boxing_10.fbx",
+      "action": "AN_Mixamo_Boxing10",
+      "src_frames": [
+        1.0,
+        61.0
+      ],
+      "src_fps": 30.0,
+      "frames": 49,
+      "fps": 24,
+      "duration": 2.0,
+      "reach_min": 0.777,
+      "reach_max": 0.978,
+      "hips_x": [
+        0.03,
+        0.11
+      ],
+      "hips_y": [
+        -0.4,
+        -0.07
+      ],
+      "hips_z": [
+        0.63,
+        0.7
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Waving_2",
+      "file": "Waving_2.fbx",
+      "action": "AN_Mixamo_Waving2",
+      "src_frames": [
+        1.0,
+        96.0
+      ],
+      "src_fps": 30.0,
+      "frames": 77,
+      "fps": 24,
+      "duration": 3.167,
+      "reach_min": 0.963,
+      "reach_max": 1.01,
+      "hips_x": [
+        -0.09,
+        -0.05
+      ],
+      "hips_y": [
+        -0.08,
+        -0.04
+      ],
+      "hips_z": [
+        0.74,
+        0.75
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Blow_A_Kiss",
+      "file": "Blow_A_Kiss.fbx",
+      "action": "AN_Mixamo_BlowAKiss",
+      "src_frames": [
+        1.0,
+        138.0
+      ],
+      "src_fps": 30.0,
+      "frames": 111,
+      "fps": 24,
+      "duration": 4.583,
+      "reach_min": 0.968,
+      "reach_max": 0.986,
+      "hips_x": [
+        -0.01,
+        -0.0
+      ],
+      "hips_y": [
+        -0.01,
+        0.01
+      ],
+      "hips_z": [
+        0.73,
+        0.74
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Salute",
+      "file": "Salute.fbx",
+      "action": "AN_Mixamo_Salute",
+      "src_frames": [
+        1.0,
+        86.0
+      ],
+      "src_fps": 30.0,
+      "frames": 69,
+      "fps": 24,
+      "duration": 2.833,
+      "reach_min": 0.979,
+      "reach_max": 0.995,
+      "hips_x": [
+        0.0,
+        0.0
+      ],
+      "hips_y": [
+        -0.0,
+        0.01
+      ],
+      "hips_z": [
+        0.74,
+        0.74
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Shrugging",
+      "file": "Shrugging.fbx",
+      "action": "AN_Mixamo_Shrugging",
+      "src_frames": [
+        1.0,
+        61.0
+      ],
+      "src_fps": 30.0,
+      "frames": 49,
+      "fps": 24,
+      "duration": 2.0,
+      "reach_min": 0.976,
+      "reach_max": 0.991,
+      "hips_x": [
+        -0.0,
+        0.0
+      ],
+      "hips_y": [
+        -0.0,
+        0.01
+      ],
+      "hips_z": [
+        0.74,
+        0.75
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Clapping",
+      "file": "Clapping.fbx",
+      "action": "AN_Mixamo_Clapping",
+      "src_frames": [
+        1.0,
+        36.0
+      ],
+      "src_fps": 30.0,
+      "frames": 29,
+      "fps": 24,
+      "duration": 1.167,
+      "reach_min": 0.964,
+      "reach_max": 0.967,
+      "hips_x": [
+        -0.0,
+        0.0
+      ],
+      "hips_y": [
+        -0.0,
+        0.0
+      ],
+      "hips_z": [
+        0.73,
+        0.73
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Pointing_Gesture",
+      "file": "Pointing_Gesture.fbx",
+      "action": "AN_Mixamo_PointingGesture",
+      "src_frames": [
+        1.0,
+        60.0
+      ],
+      "src_fps": 30.0,
+      "frames": 48,
+      "fps": 24,
+      "duration": 1.958,
+      "reach_min": 0.612,
+      "reach_max": 1.023,
+      "hips_x": [
+        -0.01,
+        0.02
+      ],
+      "hips_y": [
+        0.03,
+        0.08
+      ],
+      "hips_z": [
+        0.61,
+        0.7
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Annoyed_Head_Shake",
+      "file": "Annoyed_Head_Shake.fbx",
+      "action": "AN_Mixamo_AnnoyedHeadShake",
+      "src_frames": [
+        1.0,
+        78.0
+      ],
+      "src_fps": 30.0,
+      "frames": 63,
+      "fps": 24,
+      "duration": 2.583,
+      "reach_min": 0.958,
+      "reach_max": 1.012,
+      "hips_x": [
+        0.0,
+        0.0
+      ],
+      "hips_y": [
+        -0.01,
+        0.0
+      ],
+      "hips_z": [
+        0.74,
+        0.74
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Cheering_2",
+      "file": "Cheering_2.fbx",
+      "action": "AN_Mixamo_Cheering2",
+      "src_frames": [
+        1.0,
+        58.0
+      ],
+      "src_fps": 30.0,
+      "frames": 47,
+      "fps": 24,
+      "duration": 1.917,
+      "reach_min": 0.794,
+      "reach_max": 0.907,
+      "hips_x": [
+        -0.02,
+        -0.0
+      ],
+      "hips_y": [
+        -0.02,
+        0.02
+      ],
+      "hips_z": [
+        0.67,
+        0.69
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Victory_Idle_2",
+      "file": "Victory_Idle_2.fbx",
+      "action": "AN_Mixamo_VictoryIdle2",
+      "src_frames": [
+        1.0,
+        51.0
+      ],
+      "src_fps": 30.0,
+      "frames": 41,
+      "fps": 24,
+      "duration": 1.667,
+      "reach_min": 0.826,
+      "reach_max": 1.037,
+      "hips_x": [
+        -0.06,
+        -0.0
+      ],
+      "hips_y": [
+        -0.0,
+        0.03
+      ],
+      "hips_z": [
+        0.67,
+        0.91
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    },
+    {
+      "clip": "Idle_16",
+      "file": "Idle_16.fbx",
+      "action": "AN_Mixamo_Idle16",
+      "src_frames": [
+        1.0,
+        60.0
+      ],
+      "src_fps": 30.0,
+      "frames": 48,
+      "fps": 24,
+      "duration": 1.958,
+      "reach_min": 0.908,
+      "reach_max": 0.92,
+      "hips_x": [
+        0.0,
+        0.0
+      ],
+      "hips_y": [
+        0.0,
+        0.01
+      ],
+      "hips_z": [
+        0.7,
+        0.7
+      ],
+      "drift_flat": 0.0,
+      "in_place": false,
+      "refs_corrections": 25
+    }
+  ],
+  "character": "bobol",
+  "characterName": "Bobol",
+  "pack": "Bobol_Mixamo_Pack.blend",
+  "glb": "bobol_mixamo.glb",
+  "note": "Action AN_Mixamo_* di-append dari Pobo_Mixamo_Pack.blend (rig 11 kucing Halo identik — hash rest-pose sama), tanpa menyentuh master .blend."
+}

@@ -1,0 +1,618 @@
+{
+  "character": "pontu",
+  "characterName": "Pontu",
+  "pack": "Pontu_Mixamo_Pack.blend",
+  "manifest": "Pontu_Mixamo_Pack_manifest.json",
+  "glb": "pontu_mixamo.glb?v=2",
+  "fps": 24,
+  "scale_K": 0.66,
+  "total": 30,
+  "categories": [
+    "Dance",
+    "Lokomosi",
+    "Aksi & Gestur",
+    "Idle"
+  ],
+  "clips": [
+    {
+      "clip": "Chicken_Dance",
+      "title": "Chicken Dance",
+      "category": "Dance",
+      "description": "Gerakan klasik mengepakkan tangan seperti ayam sambil goyang pinggul.",
+      "source_desc": "Doing The Chicken Dance",
+      "source_file": "Chicken_Dance.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Chicken_Dance.fbx",
+      "action": "AN_Mixamo_ChickenDance",
+      "frames": 115,
+      "fps": 24,
+      "duration": 4.75,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.516,
+        1.038
+      ],
+      "video": null
+    },
+    {
+      "clip": "Macarena_Dance",
+      "title": "Macarena",
+      "category": "Dance",
+      "description": "Dansa Macarena lengkap dengan putaran pinggul dan ayunan tangan.",
+      "source_desc": "Dancing The Macarena",
+      "source_file": "Macarena_Dance.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Macarena_Dance.fbx",
+      "action": "AN_Mixamo_MacarenaDance",
+      "frames": 199,
+      "fps": 24,
+      "duration": 8.25,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.372,
+        1.021
+      ],
+      "video": null
+    },
+    {
+      "clip": "Ymca_Dance",
+      "title": "YMCA",
+      "category": "Dance",
+      "description": "Formasi tangan Y-M-C-A khas lagu YMCA.",
+      "source_desc": "Doing The Ymca Dance",
+      "source_file": "Ymca_Dance.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Ymca_Dance.fbx",
+      "action": "AN_Mixamo_YmcaDance",
+      "frames": 109,
+      "fps": 24,
+      "duration": 4.5,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.727,
+        1.015
+      ],
+      "video": null
+    },
+    {
+      "clip": "Gangnam_Style",
+      "title": "Gangnam Style",
+      "category": "Dance",
+      "description": "Dansa K-pop dengan gerakan kuda dan ayunan tangan.",
+      "source_desc": "The Popular K-Pop Dance",
+      "source_file": "Gangnam_Style.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Gangnam_Style.fbx",
+      "action": "AN_Mixamo_GangnamStyle",
+      "frames": 298,
+      "fps": 24,
+      "duration": 12.375,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.487,
+        1.038
+      ],
+      "video": null
+    },
+    {
+      "clip": "Silly_Dancing",
+      "title": "Cabbage Patch",
+      "category": "Dance",
+      "description": "Gerakan lucu “Cabbage Patch” dengan tangan memutar di depan badan.",
+      "source_desc": "Silly Dancing The Cabbage Patch",
+      "source_file": "Silly_Dancing.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Silly_Dancing.fbx",
+      "action": "AN_Mixamo_SillyDancing",
+      "frames": 93,
+      "fps": 24,
+      "duration": 3.833,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.712,
+        1.106
+      ],
+      "video": null
+    },
+    {
+      "clip": "Silly_Dancing_2",
+      "title": "The Twist",
+      "category": "Dance",
+      "description": "Goyang pinggul model twist tahun 60-an.",
+      "source_desc": "Silly Dancing The Twist",
+      "source_file": "Silly_Dancing_2.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Silly_Dancing_2.fbx",
+      "action": "AN_Mixamo_SillyDancing2",
+      "frames": 131,
+      "fps": 24,
+      "duration": 5.417,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.6,
+        0.922
+      ],
+      "video": null
+    },
+    {
+      "clip": "Hip_Hop_Dancing_10",
+      "title": "Running Man",
+      "category": "Dance",
+      "description": "Langkah kaki “running man” khas hip hop.",
+      "source_desc": "Female Hip Hop 'Running Man' Dancing",
+      "source_file": "Hip_Hop_Dancing_10.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Hip_Hop_Dancing_10.fbx",
+      "action": "AN_Mixamo_HipHopDancing10",
+      "frames": 115,
+      "fps": 24,
+      "duration": 4.75,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.57,
+        1.101
+      ],
+      "video": null
+    },
+    {
+      "clip": "Salsa_Dancing_10",
+      "title": "Salsa — Side to Side",
+      "category": "Dance",
+      "description": "Langkah salsa cepat kiri–kanan.",
+      "source_desc": "Salsa Dancing Side To Side",
+      "source_file": "Salsa_Dancing_10.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Salsa_Dancing_10.fbx",
+      "action": "AN_Mixamo_SalsaDancing10",
+      "frames": 55,
+      "fps": 24,
+      "duration": 2.25,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.716,
+        1.04
+      ],
+      "video": null
+    },
+    {
+      "clip": "Rumba_Dancing",
+      "title": "Rumba",
+      "category": "Dance",
+      "description": "Rumba lambat dengan ayunan pinggul.",
+      "source_desc": "Female Rumba Dancing -  Loop",
+      "source_file": "Rumba_Dancing.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Rumba_Dancing.fbx",
+      "action": "AN_Mixamo_RumbaDancing",
+      "frames": 58,
+      "fps": 24,
+      "duration": 2.375,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.772,
+        1.091
+      ],
+      "video": null
+    },
+    {
+      "clip": "Jazz_Dancing_3",
+      "title": "Jazz — Square Dancing",
+      "category": "Dance",
+      "description": "Jazz square empat langkah.",
+      "source_desc": "Female Jazz Square Dancing",
+      "source_file": "Jazz_Dancing_3.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Jazz_Dancing_3.fbx",
+      "action": "AN_Mixamo_JazzDancing3",
+      "frames": 50,
+      "fps": 24,
+      "duration": 2.042,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.79,
+        1.014
+      ],
+      "video": null
+    },
+    {
+      "clip": "Walk",
+      "title": "Walk",
+      "category": "Lokomosi",
+      "description": "Satu siklus jalan santai, sudah dibuat in-place.",
+      "source_desc": "Female Walk",
+      "source_file": "Walk.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Walk.fbx",
+      "action": "AN_Mixamo_Walk",
+      "frames": 25,
+      "fps": 24,
+      "duration": 1.0,
+      "in_place": true,
+      "drift_flat": 1.06,
+      "reach": [
+        0.734,
+        0.993
+      ],
+      "video": null
+    },
+    {
+      "clip": "Walking_13",
+      "title": "Swagger Walk",
+      "category": "Lokomosi",
+      "description": "Jalan dengan gaya swagger, sudah dibuat in-place.",
+      "source_desc": "Walking With A Swagger",
+      "source_file": "Walking_13.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Walking_13.fbx",
+      "action": "AN_Mixamo_Walking13",
+      "frames": 26,
+      "fps": 24,
+      "duration": 1.042,
+      "in_place": true,
+      "drift_flat": 1.09,
+      "reach": [
+        0.773,
+        0.989
+      ],
+      "video": null
+    },
+    {
+      "clip": "Catwalk_Walking",
+      "title": "Catwalk",
+      "category": "Lokomosi",
+      "description": "Jalan model di catwalk, sudah dibuat in-place.",
+      "source_desc": "Catwalk Walk",
+      "source_file": "Catwalk_Walking.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Catwalk_Walking.fbx",
+      "action": "AN_Mixamo_CatwalkWalking",
+      "frames": 29,
+      "fps": 24,
+      "duration": 1.167,
+      "in_place": true,
+      "drift_flat": 0.78,
+      "reach": [
+        0.458,
+        1.017
+      ],
+      "video": null
+    },
+    {
+      "clip": "Fast_Run",
+      "title": "Fast Run",
+      "category": "Lokomosi",
+      "description": "Sprint cepat satu siklus, sudah dibuat in-place.",
+      "source_desc": "Running Fast",
+      "source_file": "Fast_Run.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Fast_Run.fbx",
+      "action": "AN_Mixamo_FastRun",
+      "frames": 14,
+      "fps": 24,
+      "duration": 0.542,
+      "in_place": true,
+      "drift_flat": 1.91,
+      "reach": [
+        0.424,
+        0.997
+      ],
+      "video": null
+    },
+    {
+      "clip": "Jogging",
+      "title": "Jogging",
+      "category": "Lokomosi",
+      "description": "Jogging santai beberapa siklus, sudah dibuat in-place.",
+      "source_desc": "Jogging santai beberapa siklus, sudah dibuat in-place.",
+      "source_file": "Jogging.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Jogging.fbx",
+      "action": "AN_Mixamo_Jogging",
+      "frames": 63,
+      "fps": 24,
+      "duration": 2.583,
+      "in_place": true,
+      "drift_flat": 3.21,
+      "reach": [
+        0.652,
+        1.009
+      ],
+      "video": null
+    },
+    {
+      "clip": "Moonwalk",
+      "title": "Moonwalk",
+      "category": "Lokomosi",
+      "description": "Langkah moonwalk meluncur mundur, sudah dibuat in-place.",
+      "source_desc": "Walking Backwards Sliding Feet",
+      "source_file": "Moonwalk.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Moonwalk.fbx",
+      "action": "AN_Mixamo_Moonwalk",
+      "frames": 26,
+      "fps": 24,
+      "duration": 1.042,
+      "in_place": true,
+      "drift_flat": 0.64,
+      "reach": [
+        0.798,
+        1.004
+      ],
+      "video": null
+    },
+    {
+      "clip": "Zombie_Run",
+      "title": "Zombie Run",
+      "category": "Lokomosi",
+      "description": "Lari zombie dengan tangan terentang, sudah dibuat in-place.",
+      "source_desc": "Zombie Running",
+      "source_file": "Zombie_Run.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Zombie_Run.fbx",
+      "action": "AN_Mixamo_ZombieRun",
+      "frames": 20,
+      "fps": 24,
+      "duration": 0.792,
+      "in_place": true,
+      "drift_flat": 1.57,
+      "reach": [
+        0.618,
+        0.968
+      ],
+      "video": null
+    },
+    {
+      "clip": "Jumping_Jacks",
+      "title": "Jumping Jacks",
+      "category": "Aksi & Gestur",
+      "description": "Senam jumping jack: lompat, kaki buka-tutup, tangan naik-turun.",
+      "source_desc": "Standard Jumping Jacks",
+      "source_file": "Jumping_Jacks.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Jumping_Jacks.fbx",
+      "action": "AN_Mixamo_JumpingJacks",
+      "frames": 27,
+      "fps": 24,
+      "duration": 1.083,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.866,
+        0.954
+      ],
+      "video": null
+    },
+    {
+      "clip": "Kicking_6",
+      "title": "Roundhouse Kick",
+      "category": "Aksi & Gestur",
+      "description": "Tendangan roundhouse dengan kaki belakang.",
+      "source_desc": "Roundhouse Kick With The Rear Foot",
+      "source_file": "Kicking_6.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Kicking_6.fbx",
+      "action": "AN_Mixamo_Kicking6",
+      "frames": 37,
+      "fps": 24,
+      "duration": 1.5,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.742,
+        1.065
+      ],
+      "video": null
+    },
+    {
+      "clip": "Boxing_10",
+      "title": "Boxing Hook",
+      "category": "Aksi & Gestur",
+      "description": "Pukulan hook tangan depan ala tinju.",
+      "source_desc": "Boxing Lead Hand Hook",
+      "source_file": "Boxing_10.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Boxing_10.fbx",
+      "action": "AN_Mixamo_Boxing10",
+      "frames": 49,
+      "fps": 24,
+      "duration": 2.0,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.777,
+        0.978
+      ],
+      "video": null
+    },
+    {
+      "clip": "Waving_2",
+      "title": "Waving (Two Hands)",
+      "category": "Aksi & Gestur",
+      "description": "Melambai dengan kedua tangan.",
+      "source_desc": "Waving With Both Hands",
+      "source_file": "Waving_2.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Waving_2.fbx",
+      "action": "AN_Mixamo_Waving2",
+      "frames": 77,
+      "fps": 24,
+      "duration": 3.167,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.963,
+        1.01
+      ],
+      "video": null
+    },
+    {
+      "clip": "Blow_A_Kiss",
+      "title": "Blow a Kiss",
+      "category": "Aksi & Gestur",
+      "description": "Mencium ujung jari lalu meniupkan ciuman.",
+      "source_desc": "Blowing A Kiss",
+      "source_file": "Blow_A_Kiss.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Blow_A_Kiss.fbx",
+      "action": "AN_Mixamo_BlowAKiss",
+      "frames": 111,
+      "fps": 24,
+      "duration": 4.583,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.968,
+        0.986
+      ],
+      "video": null
+    },
+    {
+      "clip": "Salute",
+      "title": "Salute",
+      "category": "Aksi & Gestur",
+      "description": "Salam hormat ala militer.",
+      "source_desc": "Formal Military Salute",
+      "source_file": "Salute.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Salute.fbx",
+      "action": "AN_Mixamo_Salute",
+      "frames": 69,
+      "fps": 24,
+      "duration": 2.833,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.979,
+        0.995
+      ],
+      "video": null
+    },
+    {
+      "clip": "Shrugging",
+      "title": "Shrug",
+      "category": "Aksi & Gestur",
+      "description": "Angkat bahu tanda bingung / tidak tahu.",
+      "source_desc": "Shoulder Shrug",
+      "source_file": "Shrugging.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Shrugging.fbx",
+      "action": "AN_Mixamo_Shrugging",
+      "frames": 49,
+      "fps": 24,
+      "duration": 2.0,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.976,
+        0.991
+      ],
+      "video": null
+    },
+    {
+      "clip": "Clapping",
+      "title": "Clapping",
+      "category": "Aksi & Gestur",
+      "description": "Tepuk tangan sambil berdiri.",
+      "source_desc": "Clap While Standing",
+      "source_file": "Clapping.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Clapping.fbx",
+      "action": "AN_Mixamo_Clapping",
+      "frames": 29,
+      "fps": 24,
+      "duration": 1.167,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.964,
+        0.967
+      ],
+      "video": null
+    },
+    {
+      "clip": "Pointing_Gesture",
+      "title": "Pointing Gesture",
+      "category": "Aksi & Gestur",
+      "description": "Menunjuk ke depan dengan gerakan tegas.",
+      "source_desc": "Big Vegas Pointing Gesture",
+      "source_file": "Pointing_Gesture.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Pointing_Gesture.fbx",
+      "action": "AN_Mixamo_PointingGesture",
+      "frames": 48,
+      "fps": 24,
+      "duration": 1.958,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.612,
+        1.023
+      ],
+      "video": null
+    },
+    {
+      "clip": "Annoyed_Head_Shake",
+      "title": "Annoyed Head Shake",
+      "category": "Aksi & Gestur",
+      "description": "Menggelengkan kepala kesal.",
+      "source_desc": "Shaking Head No Annoyed",
+      "source_file": "Annoyed_Head_Shake.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Annoyed_Head_Shake.fbx",
+      "action": "AN_Mixamo_AnnoyedHeadShake",
+      "frames": 63,
+      "fps": 24,
+      "duration": 2.583,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.958,
+        1.012
+      ],
+      "video": null
+    },
+    {
+      "clip": "Cheering_2",
+      "title": "Cheering",
+      "category": "Aksi & Gestur",
+      "description": "Bersorak girang sambil menggerakkan kepala.",
+      "source_desc": "Male Cheering Head Banging",
+      "source_file": "Cheering_2.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Cheering_2.fbx",
+      "action": "AN_Mixamo_Cheering2",
+      "frames": 47,
+      "fps": 24,
+      "duration": 1.917,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.794,
+        0.907
+      ],
+      "video": null
+    },
+    {
+      "clip": "Victory_Idle_2",
+      "title": "Victory Idle",
+      "category": "Idle",
+      "description": "Pose kemenangan sambil berdiri.",
+      "source_desc": "Aj Victory Idle",
+      "source_file": "Victory_Idle_2.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Victory_Idle_2.fbx",
+      "action": "AN_Mixamo_VictoryIdle2",
+      "frames": 41,
+      "fps": 24,
+      "duration": 1.667,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.826,
+        1.037
+      ],
+      "video": null
+    },
+    {
+      "clip": "Idle_16",
+      "title": "Standing Idle",
+      "category": "Idle",
+      "description": "Idle berdiri singkat dengan napas dan ayunan kecil.",
+      "source_desc": "Standing Short Idle",
+      "source_file": "Idle_16.fbx",
+      "source_fbx": "/shared/animations/mixamo/source/Idle_16.fbx",
+      "action": "AN_Mixamo_Idle16",
+      "frames": 48,
+      "fps": 24,
+      "duration": 1.958,
+      "in_place": false,
+      "drift_flat": 0.0,
+      "reach": [
+        0.908,
+        0.92
+      ],
+      "video": null
+    }
+  ]
+}
