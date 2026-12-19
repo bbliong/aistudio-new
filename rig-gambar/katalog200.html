@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" as="fetch" crossorigin href="/shared/animations/katalog200_manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23f59e0b'/></svg>" />
+  <title>Katalog 200 — Preview Gerakan &amp; Ekspresi</title>
+  <style>
+    /* Preview terpisah Katalog 200; struktur mengikuti mockup showcase:
+       header ringkas, preview besar, slider kartu SVG, panel terpilih. */
+    :root { --bg:#fdf6ec; --card:#fffdf8; --ink:#3b2a1c; --muted:#8a715c;
+      --accent:#f97316; --accent-soft:#ffedd5; --line:#f0ddc4; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:var(--bg); color:var(--ink); }
+    .app { max-width:1180px; margin:0 auto; padding:10px 14px 28px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+    header { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; }
+    h1 { font-size:22px; font-weight:800; letter-spacing:-.01em; margin:0; }
+    .sub { color:var(--muted); font-size:13px; }
+    .pill { background:var(--accent-soft); color:#9a3412; border-radius:999px;
+      padding:3px 10px; font-size:12px; font-weight:600; }
+    header a { margin-left:auto; color:#c2410c; font-size:13px; font-weight:600;
+      text-decoration:none; }
+    .label { font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+      color:var(--muted); margin:2px 0 0; font-weight:800; }
+    .chip-row { display:flex; gap:6px; overflow-x:auto; padding:2px 2px 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+    .chip-row::-webkit-scrollbar { display:none; }
+    .chip { flex:0 0 auto; border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+      border-radius:999px; padding:7px 13px; font-size:13px; font-weight:700;
+      cursor:pointer; min-height:40px; white-space:nowrap; }
+    .chip.active { border-color:var(--accent); background:var(--accent-soft);
+      color:#9a3412; }
+    .workspace { display:flex; flex-direction:column; gap:12px; min-width:0; }
+    @media (min-width:1024px) { .workspace { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; } .canvas-wrap { aspect-ratio:4/3.4; max-height:72vh; } .motion-card { flex-basis:122px; } }
+    .canvas-wrap { position:relative; width:100%; aspect-ratio:16/10; max-height:62vh;
+      border-radius:20px; overflow:hidden; border:1px solid var(--line);
+      background:#f7ead2; box-shadow:0 6px 24px rgba(154,90,20,.10); }
+    canvas { width:100%; height:100%; display:block; touch-action:none; }
+    .loading { position:absolute; inset:0; display:none; align-items:center;
+      justify-content:center; background:rgba(253,246,236,.82); font-weight:600;
+      color:#9a3412; z-index:3; text-align:center; padding:16px; }
+    .loading.show { display:flex; }
+    .hud { position:absolute; top:10px; left:10px; background:rgba(255,253,248,.92);
+      border:1px solid var(--line); border-radius:12px; padding:6px 12px;
+      font-size:13px; font-weight:700; z-index:2; }
+    .hud small { display:block; font-weight:500; color:var(--muted); font-size:11px; }
+    .transport { display:flex; align-items:center; gap:10px; margin-top:10px; }
+    .btn { border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+      border-radius:999px; padding:8px 18px; font-weight:700; cursor:pointer;
+      min-height:40px; font-size:14px; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .time { font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .card { background:var(--card); border:1px solid var(--line);
+      border-radius:18px; padding:14px; }
+    .motion-h { font-size:18px; font-weight:800; }
+    .motion-sub { color:var(--muted); font-size:12px; }
+    .search { width:100%; margin:10px 0 4px; padding:10px 12px; border-radius:12px;
+      border:1.5px solid var(--line); background:#fff; font-size:14px; color:var(--ink); }
+    .slider-wrap { display:flex; align-items:stretch; gap:6px; margin-top:8px; }
+    .arrow { border:1.5px solid var(--line); background:var(--card); border-radius:12px;
+      width:34px; font-size:18px; cursor:pointer; color:var(--muted); }
+    .slider { display:flex; gap:9px; overflow-x:auto; overflow-y:hidden; flex:1;
+      min-width:0; padding:4px 2px 10px; scroll-snap-type:x proximity;
+      scrollbar-width:thin; }
+    .motion-card { flex:0 0 112px; content-visibility:auto; contain-intrinsic-size:112px 168px; scroll-snap-align:center; border:2px solid var(--line);
+      background:#fff; border-radius:14px; padding:8px 8px 10px; cursor:pointer;
+      text-align:left; color:var(--ink); font-family:inherit; }
+    .motion-card.active { border-color:var(--accent); background:#fff7ea;
+      box-shadow:0 4px 14px rgba(249,115,22,.22); }
+    .motion-card svg { width:100%; height:auto; display:block; border-radius:8px; }
+    .mc-num { font-size:11px; font-weight:800; color:#c2410c; }
+    .mc-name { display:block; font-size:12px; font-weight:700; line-height:1.25;
+      margin-top:5px; min-height:30px; }
+    .mc-frames { font-size:11px; color:var(--muted); }
+    .detail { margin-top:6px; background:#fff7ea; border:1px solid var(--line);
+      border-radius:14px; padding:14px; }
+    .md-tag { font-size:11px; font-weight:800; letter-spacing:.06em;
+      text-transform:uppercase; color:#c2410c; }
+    .md-title { font-size:24px; font-weight:800; margin:4px 0; }
+    .md-title .num { color:var(--accent); font-size:17px; }
+    .md-desc { font-size:14px; line-height:1.5; }
+    .md-meta { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+    .md-meta span { background:#fff; border:1px solid var(--line); border-radius:999px;
+      padding:4px 10px; font-size:12px; color:var(--muted); }
+    .md-meta b { color:var(--ink); }
+    .md-play { width:100%; background:var(--accent); color:#fff; border:0;
+      border-radius:999px; padding:13px; font-size:16px; font-weight:800; cursor:pointer; }
+    .note { font-size:12px; color:var(--muted); line-height:1.55; margin-top:12px; }
+    .sentinel { flex:0 0 8px; }
+    .mono { font-family:ui-monospace,monospace; font-size:11px; }
+
+    @media (max-width:640px) {
+      .app { padding:8px 10px 24px; }
+      h1 { font-size:20px; }
+      .canvas-wrap { aspect-ratio:4/3.1; max-height:52vh; border-radius:18px; }
+      .motion-card { flex-basis:104px; }
+      .md-title { font-size:23px; }
+    }
+  </style>
+  <script type="importmap">
+  { "imports": {
+      "three": "/vendor/three/three.module.js",
+      "three/examples/jsm/": "/vendor/three/examples/jsm/",
+      "three/addons/": "/vendor/three/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Katalog 200</h1>
+    <span class="sub">Preview gerakan &amp; ekspresi tambahan</span>
+    <span class="pill">200 item · 250 klip</span>
+    <a href="/">← Showcase utama</a>
+  </header>
+
+  <div class="label">Karakter</div>
+  <div class="chip-row" id="charRow"><button class="chip active">Popo · Kucing · A/C/D</button><button class="chip">Naoki · Bayi · B/D</button></div>
+  <div class="label">Kategori</div>
+  <div class="chip-row" id="catRow"><button class="chip active">A · Kucing (50)</button><button class="chip">C · Kartun Anak (50)</button><button class="chip">D · Ekspresi (50)</button></div>
+
+  <main class="workspace">
+    <section>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="stageCanvas"></canvas>
+        <div class="hud"><span id="hudName">Popo</span><small id="hudClip">—</small></div>
+        <div class="loading show" id="loading">Menyiapkan daftar gerakan…</div>
+      </div>
+      <div class="transport">
+        <button class="btn primary" id="btnPlay">⏸ Pause</button>
+        <span class="time" id="timeLabel">F001 / 072 · 0.00s</span>
+        <span class="time">Seret preview untuk memutar · roda/pinch untuk zoom</span>
+      </div>
+      <details class="note"><summary>Catatan pose Katalog 200</summary><p>Pose Katalog 200 prosedural dari deskripsi katalog, bukan
+        hand-keyed sekelas 71 klip lama. Properti tampil sebagai bentuk primitif mengikuti anchor pose.
+        Ekspresi memakai morph mulut + mata/alis/tatapan hasil bake untuk Popo dan Naoki.</p></details>
+    </section>
+
+    <section class="card">
+      <div class="motion-h">Pilih Gerakan</div>
+      <div class="motion-sub">Geser untuk melihat gerakan lain</div>
+      <input class="search" id="search" type="text"
+        placeholder="Cari gerakan (mis. cilukba, kotak, dokter, kagum)…" />
+      <div class="slider-wrap">
+        <button class="arrow" id="prev" aria-label="Geser sebelumnya">‹</button>
+        <div class="slider" id="clipList" aria-label="Slider pilihan gerakan Katalog 200"></div>
+        <button class="arrow" id="next" aria-label="Geser berikutnya">›</button>
+      </div>
+      <div class="detail" id="detail"><div class="md-desc">Memuat daftar gerakan…</div></div>
+    </section>
+  </main>
+</div>
+
+<script type="module">
+  import { motionSceneSvg } from "./engine/motion_svg.js?v=1";
+  // Three.js + stage (~160KB gzip) TIDAK diimpor statis: UI+slider tampil
+  // dan interaktif dulu, 3D dimuat saat idle / saat Putar diklik.
+
+  const $ = (id) => document.getElementById(id);
+  const CHARS = {
+    popo: { name: "Popo", sub: "Kucing · A/C/D", metaUrl: "/shared/characters/popo/popo_showcase_meta.json" },
+    naoki: { name: "Naoki", sub: "Bayi · B/D", metaUrl: "/shared/characters/naoki/naoki_2d_flat_meta.json" },
+  };
+  const CAT_LABEL = { A: "A · Kucing (50)", B: "B · Bayi (50)",
+    C: "C · Kartun Anak (50)", D: "D · Ekspresi (50)" };
+
+  let stage = null, stagePromise = null, stageReadyFor = "";
+  function ensureStage() {
+    if (!stagePromise) {
+      stagePromise = import("./engine/three_2d_stage.js?v=naokiFinal1").then((m) => {
+        stage = m.createThree2DStage($("stageCanvas"), { batchFrames: true });
+        stage.onFrame(onStageFrame);
+        stage.resize(); stage.start();
+        window.addEventListener("resize", () => stage.resize());
+        if (typeof ResizeObserver !== "undefined")
+          new ResizeObserver(() => stage.resize()).observe($("canvasWrap"));
+        return stage;
+      });
+    }
+    return stagePromise;
+  }
+  let manifest = null; const faceTracks = {}, handTracks = {};
+  let activeChar = "popo", activeCat = "A", activeClip = null, playing = true;
+  let applying = false, selectSeq = 0, lastSidecarKey = "";
+  const loadedLibs = new Set();
+  let clipTime = 0, lastTick = 0;
+
+  const params = new URLSearchParams(location.search);
+  if (CHARS[params.get("karakter")]) activeChar = params.get("karakter");
+
+  function clipsOf(char, cat) {
+    return manifest.characters[char].clips.filter((c) => c.category === cat);
+  }
+  function syncUrl() {
+    const q = new URLSearchParams({ karakter: activeChar, kategori: activeCat });
+    if (activeClip) q.set("klip", activeClip.action);
+    history.replaceState(null, "", `?${q}`);
+  }
+
+  function renderChips() {
+    $("charRow").innerHTML = "";
+    for (const [id, c] of Object.entries(CHARS)) {
+      const b = document.createElement("button");
+      b.className = "chip" + (id === activeChar ? " active" : "");
+      b.textContent = `${c.name} · ${c.sub}`;
+      b.onclick = () => selectCharacter(id);
+      $("charRow").appendChild(b);
+    }
+    $("catRow").innerHTML = "";
+    for (const cat of manifest.characters[activeChar].categories) {
+      const b = document.createElement("button");
+      b.className = "chip" + (cat === activeCat ? " active" : "");
+      b.textContent = CAT_LABEL[cat];
+      b.onclick = () => selectCategory(cat);
+      $("catRow").appendChild(b);
+    }
+  }
+
+  function sampleArr(values, seconds) {
+    if (!values?.length) return 0;
+    const f = Math.max(0, seconds * 12);
+    const i = Math.min(Math.floor(f), values.length - 1);
+    return values[i] + ((values[i + 1] ?? values[i]) - values[i]) * (f - i);
+  }
+
+  // Wajah (mulut+mata+alis+tatapan+mood) dan curl jari tidak ikut GLB
+  // armature-only; disalurkan dari sidecar per karakter. Diterapkan
+  // SEBELUM setTime agar frame yang sama sudah memakai ekspresi baru.
+  function applySidecar(seconds) {
+    if (!stage || !activeClip) return;
+    const entry = faceTracks[activeChar]?.clips[activeClip.action] || {};
+    const weights = {};
+    for (const [k, v] of Object.entries(entry.mouth || {}))
+      weights[k] = sampleArr(v, seconds);
+    const sem = {};
+    for (const [k, v] of Object.entries(entry.sem || {}))
+      sem[k] = sampleArr(v, seconds);
+    const g = (k) => sem[k] ?? 0;
+    const moodName = [["MoodLaugh","laugh"],["MoodCry","cry"],["MoodAngry","angry"],
+      ["MoodFear","fear"],["MoodShy","shy"]]
+      .sort((a,b) => g(b[0]) - g(a[0]))[0];
+    const face = {
+      eyeLookX: g("GazeX") * .055, eyeLookY: g("GazeY") * .045,
+      eyesClosed: g("BlinkL") > .8 && g("BlinkR") > .8,
+      lid: g("SmileEyes") > .55,
+      blinkTopL: 1 - Math.max(g("BlinkL"), g("LidL") * .85),
+      blinkTopR: 1 - Math.max(g("BlinkR"), g("LidR") * .85),
+      blinkBotL: Math.max(.15, .9 - g("SquintL") * .55 - g("SmileEyes") * .3),
+      blinkBotR: Math.max(.15, .9 - g("SquintR") * .55 - g("SmileEyes") * .3),
+      squntL: g("SquintL"), squntR: g("SquintR"),
+      browHappy: g("BrowHappy"), browSad: g("BrowSad"), browMad: g("BrowMad"),
+      cry: g("Tears"),
+      mood: moodName && g(moodName[0]) > .4 ? moodName[1] : undefined,
+      intensity: moodName ? g(moodName[0]) : 0,
+    };
+    const fingers = handTracks[activeChar]?.clips[activeClip.action] || {};
+    const state = {};
+    for (const name of ["Thumb", "Index", "Middle", "Pinky"]) {
+      if (fingers[name]) state[name] = { curl: sampleArr(fingers[name], seconds) };
+    }
+    stage.setCatalogFace(face, weights,
+      Object.keys(state).length ? { fingers: state } : null);
+  }
+
+  function onStageFrame(frame, seconds) {
+    const len = activeClip?.length || 72;
+    $("timeLabel").textContent =
+      `F${String(Math.min(len, Math.floor(frame))).padStart(3, "0")} / ${String(len).padStart(3, "0")} · ${seconds.toFixed(2)}s`;
+  }
+
+  function playItem(item) {
+    activeClip = item;
+    if (!stage || stageReadyFor !== `${activeChar}-${activeCat}`) {
+      $("hudClip").textContent = `${item.code} · ${item.title}`;
+      syncUrl(); renderList(false);
+      loadPreview(); return;
+    }
+    applySidecar(0);
+    stage.setCatalogProp(item.propKind
+      ? { kind: item.propKind, anchor: item.propAnchor, color: item.propColor } : null);
+    const ok = stage.playClip(item.action);
+    clipTime = 0;
+    stage.setPlaying(false);
+    applySidecar(0);
+    stage.setTime(0);
+    $("hudClip").textContent = ok ? `${item.code} · ${item.title}` : `Klip tidak ditemukan: ${item.action}`;
+    syncUrl();
+    renderList(false);
+  }
+
+  function renderDetail(item) {
+    const box = $("detail");
+    if (!item) { box.innerHTML = `<div class="md-desc">Tidak ada gerakan yang cocok.</div>`; return; }
+    box.innerHTML = `
+      <div class="md-tag">✦ Gerakan Terpilih · ${item.categoryLabel}</div>
+      <div class="md-title">${item.title} <span class="num">${item.code}</span></div>
+      <div class="md-desc">${item.description}${item.requiresProp
+        ? ` Properti: ${item.requiresProp} (belum tampil di preview).` : ""}</div>
+      <div class="md-meta">
+        <span>Durasi <b>${item.durationSec.toFixed(1)} detik</b></span>
+        <span>Frame <b>${item.length} frame</b></span>
+        <span>Kelayakan <b>${item.feasibility}</b></span>
+        <span class="mono">${item.action}</span>
+      </div>
+      <button class="md-play" id="btnPlayItem">▶ Putar</button>`;
+    $("btnPlayItem").onclick = () => { playing = true; $("btnPlay").textContent = "⏸ Pause"; playItem(item); };
+  }
+
+  let listItems = [], listShown = 0, listSelected = null;
+  const BATCH = 12;
+  function cardEl(item) {
+    const btn = document.createElement("button");
+    btn.className = "motion-card" + (listSelected && item.action === listSelected.action ? " active" : "");
+    btn.dataset.action = item.action;
+    btn.innerHTML = `<span class="mc-num">${item.code}</span>${motionSceneSvg(item)}
+      <span class="mc-name">${item.title}</span>
+      <span class="mc-frames">${item.length} frame</span>`;
+    btn.onclick = () => playItem(item);
+    return btn;
+  }
+  function appendBatch() {
+    const list = $("clipList");
+    list.querySelector(".sentinel")?.remove();
+    const frag = document.createDocumentFragment();
+    const end = Math.min(listShown + BATCH, listItems.length);
+    for (; listShown < end; listShown++) frag.appendChild(cardEl(listItems[listShown]));
+    if (listShown < listItems.length) {
+      const sen = document.createElement("div");
+      sen.className = "sentinel"; frag.appendChild(sen);
+      cardObserver.observe(sen);
+    }
+    list.appendChild(frag);
+  }
+  const cardObserver = typeof IntersectionObserver !== "undefined"
+    ? new IntersectionObserver((es) => {
+        for (const e of es) if (e.isIntersecting) { cardObserver.unobserve(e.target); appendBatch(); }
+      }, { root: $("clipList"), rootMargin: "0px 400px" })
+    : { observe() { appendBatch(); }, unobserve() {} };
+
+  function renderList(autoPlayFirst) {
+    const q = $("search").value.trim().toLowerCase();
+    listItems = clipsOf(activeChar, activeCat).filter((c) =>
+      !q || `${c.title} ${c.description} ${c.code}`.toLowerCase().includes(q));
+    listSelected = listItems.find((c) => c.action === activeClip?.action) || listItems[0] || null;
+    // Pastikan kartu terpilih ikut batch pertama supaya highlight terlihat.
+    const selIdx = listSelected ? listItems.indexOf(listSelected) : 0;
+    listShown = 0;
+    $("clipList").innerHTML = "";
+    appendBatch();
+    while (listShown <= selIdx && listShown < listItems.length) appendBatch();
+    renderDetail(listSelected);
+    if (selIdx >= BATCH)
+      $("clipList").querySelector(".motion-card.active")
+        ?.scrollIntoView({ block: "nearest", inline: "center" });
+    if (autoPlayFirst && listSelected) playItem(listSelected);
+  }
+
+  async function ensureCategoryLoaded(charId, cat) {
+    const key = `${charId}-${cat}`;
+    if (loadedLibs.has(key)) return;
+    $("loading").classList.add("show");
+    $("loading").textContent = `Memuat kategori ${cat}…`;
+    try {
+      await ensureStage();
+      const jobs = [stage.loadAnimationLibrary(
+        manifest.characters[charId].glbByCategory[cat])];
+      if (!faceTracks[charId]) {
+        jobs.push(
+          fetch(`/shared/animations/katalog200_${charId}_face.json`).then((r) => r.json())
+            .then((j) => { faceTracks[charId] = j; }),
+          fetch(`/shared/animations/katalog200_${charId}_hands.json`).then((r) => r.json())
+            .then((j) => { handTracks[charId] = j; }));
+      }
+      await Promise.all(jobs);
+      loadedLibs.add(key);
+    } finally {
+      $("loading").classList.remove("show");
+    }
+  }
+
+  // UI dulu (chip+slider+detail dari manifest), preview 3D menyusul async.
+  async function loadPreview() {
+    const seq = ++selectSeq;
+    const charId = activeChar, cat = activeCat;
+    $("loading").classList.add("show");
+    $("loading").textContent = `Memuat preview ${CHARS[charId].name}…`;
+    try {
+      await ensureStage();
+      await Promise.all([
+        stage.loadCharacter(CHARS[charId].metaUrl),
+        ensureCategoryLoaded(charId, cat),
+      ]);
+      if (seq !== selectSeq) return;
+      await stage.setBackground("living_room");
+      stage.setOutlineWidth(1.5);
+      stage.setNprConfig({ cameraLensMm: 150, steppedFps: 0 });
+      stage.setCameraPreset("full");
+      stage.setCatalogFace(null, null, null);
+      stage.setCatalogProp(null);
+      stageReadyFor = `${charId}-${cat}`;
+      $("hudName").textContent = CHARS[charId].name;
+      if (activeClip) playItem(activeClip);
+    } catch (err) {
+      if (seq === selectSeq) $("loading").textContent = `Preview gagal dimuat: ${err.message}`;
+      console.error(err); return;
+    }
+    if (seq === selectSeq) $("loading").classList.remove("show");
+  }
+
+  function selectCategory(cat) {
+    activeCat = cat; stageReadyFor = "";
+    renderChips(); renderList(false);
+    if (listSelected) { activeClip = listSelected; syncUrl(); }
+    schedulePreview();
+  }
+
+  function selectCharacter(charId) {
+    activeChar = charId; stageReadyFor = "";
+    const cats = manifest.characters[charId].categories;
+    if (!cats.includes(activeCat)) activeCat = cats[0];
+    renderChips(); renderList(false);
+    const wanted = params.get("klip");
+    activeClip = clipsOf(charId, activeCat).find((c) => c.action === wanted) || listSelected;
+    renderList(false); syncUrl();
+    schedulePreview();
+  }
+
+  let previewTimer = 0;
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    // Beri browser kesempatan menggambar slider & merespons sentuhan dulu.
+    const run = () => loadPreview();
+    if (typeof requestIdleCallback !== "undefined")
+      previewTimer = setTimeout(() => requestIdleCallback(run, { timeout: 1500 }), 60);
+    else previewTimer = setTimeout(run, 350);
+  }
+
+  $("btnPlay").onclick = () => {
+    playing = !playing;
+    $("btnPlay").textContent = playing ? "⏸ Pause" : "▶ Putar";
+  };
+  let searchTimer = 0;
+  $("search").oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => renderList(false), 140); };
+  $("prev").onclick = () => $("clipList").scrollBy({ left: -340, behavior: "smooth" });
+  $("next").onclick = () => $("clipList").scrollBy({ left: 340, behavior: "smooth" });
+  $("clipList").addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      $("clipList").scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+
+  (async () => {
+    try {
+      manifest = await fetch("/shared/animations/katalog200_manifest.json")
+        .then((r) => r.json());
+      const cat = params.get("kategori");
+      if (manifest.characters[activeChar].categories.includes(cat)) activeCat = cat;
+      // Slider + detail interaktif SEKARANG, tanpa menunggu Three.js/GLB.
+      selectCharacter(activeChar);
+      const drive = (ts) => {
+        requestAnimationFrame(drive);
+        if (!stage || !playing || !activeClip || document.hidden) { lastTick = ts; return; }
+        if (ts - lastTick < 1000 / 24) return;
+        const dt = Math.min(0.1, (ts - lastTick) / 1000);
+        lastTick = ts;
+        clipTime = (clipTime + dt) % activeClip.durationSec;
+        applySidecar(clipTime);
+        stage.setTime(clipTime);
+      };
+      requestAnimationFrame(drive);
+    } catch (err) {
+      $("detail").innerHTML = `<div class="md-desc">Gagal memuat daftar: ${err.message}</div>`;
+      console.error(err);
+    }
+  })();
+</script>
+</body>
+</html>

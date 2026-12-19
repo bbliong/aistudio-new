@@ -8,3 +8,9 @@ coverage/
 !.env.example
 .aistudio/
 out/
+
+# FBX upload ActorCore (besar, regenerasi via blender/tools/actorcore)
+blender/exports/actorcore-uji/
+
+# Motion mentah ActorCore (lisensi Reallusion, jangan commit)
+blender/library/motion-library/actorcore/source/

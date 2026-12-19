@@ -128,7 +128,7 @@ export const SHOWCASE_CHARACTERS = [
   },
   {
     id: "pobi",
-    name: "Pobi",
+    name: "Taytay",
     subtitle: "Kembar Kecil · Abu-Cokelat",
     gender: "Jantan",
     scale: 0.70,

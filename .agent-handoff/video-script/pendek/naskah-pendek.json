@@ -1,0 +1,587 @@
+{
+  "videos": [
+    {
+      "id": "dance",
+      "title": "Pesta Menari Keluarga Halo",
+      "kind": "dance",
+      "durationSec": 48,
+      "shots": [
+        {
+          "title": "Panggung Menyala",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "stage",
+          "actors": ["popo", "cupi", "bambang", "belang", "bobol", "ido", "naoki"],
+          "dialog": [
+            { "speaker": "bambang", "text": "Satu, dua, tiga, mulai!" },
+            { "speaker": "popo", "text": "Semua siap menari?" }
+          ]
+        },
+        {
+          "title": "Goyang Ekor",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "stage",
+          "actors": ["popo", "cupi", "bobol"],
+          "dialog": [
+            { "speaker": "cupi", "text": "Goyang ekor ke kiri!" },
+            { "speaker": "bobol", "text": "Lalu ke kanan!" }
+          ]
+        },
+        {
+          "title": "Putar Cepat",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "stage",
+          "actors": ["popo"],
+          "dialog": [
+            { "speaker": "popo", "text": "Putar! Putar!" }
+          ]
+        },
+        {
+          "title": "Lompat Kecil",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "stage",
+          "actors": ["bambang", "belang", "ido", "popo"],
+          "dialog": [
+            { "speaker": "belang", "text": "Lompat kecil saja, ya." },
+            { "speaker": "ido", "text": "Aku bisa tinggi!" }
+          ]
+        },
+        {
+          "title": "Tepuk Tangan",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "stage",
+          "actors": ["cupi", "bobol", "ido"],
+          "dialog": [
+            { "speaker": "cupi", "text": "Tepuk tangan dua kali!" },
+            { "speaker": "bobol", "text": "Prak! Prak!" }
+          ]
+        },
+        {
+          "title": "Naoki Ikut",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "stage",
+          "actors": ["naoki", "popo"],
+          "dialog": [
+            { "speaker": "naoki", "text": "Awa!" },
+            { "speaker": "popo", "text": "Naoki ikut menari!" }
+          ]
+        },
+        {
+          "title": "Lingkaran Keluarga",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "stage",
+          "actors": ["popo", "cupi", "bambang", "belang", "bobol", "ido", "naoki"],
+          "dialog": [
+            { "speaker": "bambang", "text": "Putar bersama, satu lingkaran!" },
+            { "speaker": "belang", "text": "Pegang tangan Naoki." }
+          ]
+        },
+        {
+          "title": "Pose Terakhir",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "stage",
+          "actors": ["popo", "cupi", "belang", "naoki"],
+          "dialog": [
+            { "speaker": "belang", "text": "Pose hebat, semuanya!" },
+            { "speaker": "naoki", "text": "Awa!" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emosi",
+      "title": "Wajah-Wajah Keluarga Halo",
+      "kind": "emosi",
+      "durationSec": 60,
+      "shots": [
+        {
+          "title": "Senyum Pagi",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "room",
+          "emotion": "senang",
+          "actors": ["popo"],
+          "dialog": [
+            { "speaker": "popo", "text": "Aku senang hari ini!" }
+          ]
+        },
+        {
+          "title": "Tertawa Bersama",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "room",
+          "emotion": "senang",
+          "actors": ["cupi", "popo"],
+          "dialog": [
+            { "speaker": "cupi", "text": "Senang itu rasanya ringan." },
+            { "speaker": "popo", "text": "Ketawa sampai perut sakit." }
+          ]
+        },
+        {
+          "title": "Air Mata Pertama",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "room",
+          "emotion": "sedih",
+          "actors": ["popo"],
+          "dialog": [
+            { "speaker": "popo", "text": "Aku sedih, mainanku hilang." }
+          ]
+        },
+        {
+          "title": "Pelukan Hangat",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "room",
+          "emotion": "sedih",
+          "actors": ["cupi", "popo", "naoki"],
+          "dialog": [
+            { "speaker": "cupi", "text": "Sedih boleh, aku temani." },
+            { "speaker": "naoki", "text": "Awa!" },
+            { "speaker": "popo", "text": "Terima kasih, kakak." }
+          ]
+        },
+        {
+          "title": "Suara Keras",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "room",
+          "emotion": "kaget",
+          "actors": ["cupi"],
+          "dialog": [
+            { "speaker": "cupi", "text": "Kaget! Pintu berbunyi keras." }
+          ]
+        },
+        {
+          "title": "Mata Membelalak",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "room",
+          "emotion": "kaget",
+          "actors": ["popo", "cupi"],
+          "dialog": [
+            { "speaker": "popo", "text": "Kaget bikin jantung cepat." },
+            { "speaker": "cupi", "text": "Tarik napas pelan." }
+          ]
+        },
+        {
+          "title": "Wajah Panas",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "room",
+          "emotion": "marah",
+          "actors": ["cupi"],
+          "dialog": [
+            { "speaker": "cupi", "text": "Aku marah, mainanku dipakai." }
+          ]
+        },
+        {
+          "title": "Napas Tenang",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "room",
+          "emotion": "marah",
+          "actors": ["popo", "cupi"],
+          "dialog": [
+            { "speaker": "cupi", "text": "Marah boleh, tapi jangan memukul." },
+            { "speaker": "popo", "text": "Aku hitung sampai lima." }
+          ]
+        },
+        {
+          "title": "Pipi Merah",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "room",
+          "emotion": "malu",
+          "actors": ["cupi"],
+          "dialog": [
+            { "speaker": "cupi", "text": "Malu, semua melihatku." }
+          ]
+        },
+        {
+          "title": "Tersipu Senyum",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "room",
+          "emotion": "malu",
+          "actors": ["naoki", "cupi"],
+          "dialog": [
+            { "speaker": "naoki", "text": "Awa!" },
+            { "speaker": "cupi", "text": "Malu tapi senang, ya." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "latihan",
+      "title": "Kelas Gerak Bu Belang",
+      "kind": "latihan",
+      "durationSec": 60,
+      "shots": [
+        {
+          "title": "Lompat Dulu",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "room",
+          "move": "Lompat",
+          "actors": ["belang", "popo"],
+          "dialog": [
+            { "speaker": "belang", "text": "Lompat pelan, mendarat lembut." },
+            { "speaker": "popo", "text": "Aku coba, Bu!" }
+          ]
+        },
+        {
+          "title": "Putar Badan",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "room",
+          "move": "Putar",
+          "actors": ["belang", "cupi", "bobol"],
+          "dialog": [
+            { "speaker": "belang", "text": "Putar badan, tangan di pinggang." },
+            { "speaker": "cupi", "text": "Sudah, Bu!" }
+          ]
+        },
+        {
+          "title": "Jongkok Rapi",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "room",
+          "move": "Jongkok",
+          "actors": ["belang", "ido"],
+          "dialog": [
+            { "speaker": "belang", "text": "Jongkok, lutut jangan keluar." },
+            { "speaker": "ido", "text": "Aku bisa, Bu!" }
+          ]
+        },
+        {
+          "title": "Tepuk Tiga Kali",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "room",
+          "move": "Tepuk tangan",
+          "actors": ["belang", "popo", "bobol"],
+          "dialog": [
+            { "speaker": "belang", "text": "Tepuk tiga kali, keras!" },
+            { "speaker": "bobol", "text": "Satu, dua, tiga!" }
+          ]
+        },
+        {
+          "title": "Lari di Tempat",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "room",
+          "move": "Lari di tempat",
+          "actors": ["belang", "cupi", "ido"],
+          "dialog": [
+            { "speaker": "belang", "text": "Lari di tempat, angkat lutut." },
+            { "speaker": "ido", "text": "Cepat sekali, Bu!" }
+          ]
+        },
+        {
+          "title": "Regangkan Badan",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "room",
+          "move": "Regangkan badan",
+          "actors": ["belang", "popo"],
+          "dialog": [
+            { "speaker": "belang", "text": "Angkat tangan, regangkan badan." },
+            { "speaker": "popo", "text": "Tarik napas panjang." }
+          ]
+        },
+        {
+          "title": "Satu Kaki",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "room",
+          "move": "Keseimbangan satu kaki",
+          "actors": ["belang", "bobol"],
+          "dialog": [
+            { "speaker": "belang", "text": "Berdiri satu kaki, sepuluh hitungan." },
+            { "speaker": "bobol", "text": "Jangan goyang, ya!" }
+          ]
+        },
+        {
+          "title": "Merangkak Pelan",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "room",
+          "move": "Merangkak",
+          "actors": ["belang", "ido", "naoki"],
+          "dialog": [
+            { "speaker": "belang", "text": "Merangkak pelan, punggung lurus." },
+            { "speaker": "naoki", "text": "Awa!" }
+          ]
+        },
+        {
+          "title": "Melambai Tangan",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "room",
+          "move": "Melambai",
+          "actors": ["belang", "popo", "cupi"],
+          "dialog": [
+            { "speaker": "belang", "text": "Melambai ke kanan dan kiri." },
+            { "speaker": "cupi", "text": "Halo, halo!" }
+          ]
+        },
+        {
+          "title": "Membungkuk Sopan",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "room",
+          "move": "Membungkuk",
+          "actors": ["belang", "popo", "cupi", "bobol", "ido"],
+          "dialog": [
+            { "speaker": "belang", "text": "Membungkuk sopan, lalu berdiri." },
+            { "speaker": "popo", "text": "Terima kasih, Bu Belang!" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "petualangan",
+      "title": "Harta Karun Kotak Bekal",
+      "kind": "petualangan",
+      "durationSec": 60,
+      "shots": [
+        {
+          "title": "Mulai dari Kiri",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "outdoor",
+          "actors": ["bambang", "popo"],
+          "dialog": [
+            { "speaker": "bambang", "text": "Kita mulai dari sini." },
+            { "speaker": "popo", "text": "Cari harta karun!" }
+          ]
+        },
+        {
+          "title": "Peta Kecil",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "outdoor",
+          "actors": ["cupi", "bobol"],
+          "dialog": [
+            { "speaker": "cupi", "text": "Peta bilang ke kanan." },
+            { "speaker": "bobol", "text": "Ayo jalan pelan." }
+          ]
+        },
+        {
+          "title": "Rumput Tinggi",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "outdoor",
+          "actors": ["ido", "popo"],
+          "dialog": [
+            { "speaker": "ido", "text": "Rumputnya tinggi sekali!" },
+            { "speaker": "popo", "text": "Lewat sini, hati-hati." }
+          ]
+        },
+        {
+          "title": "Bunga Merah",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "outdoor",
+          "actors": ["bobol", "cupi"],
+          "dialog": [
+            { "speaker": "bobol", "text": "Bunga merah, bukan harta." },
+            { "speaker": "cupi", "text": "Lanjut ke kanan!" }
+          ]
+        },
+        {
+          "title": "Jembatan Kayu",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "outdoor",
+          "actors": ["bambang", "ido"],
+          "dialog": [
+            { "speaker": "bambang", "text": "Seberangi jembatan satu-satu." },
+            { "speaker": "ido", "text": "Aku duluan, Ayah!" }
+          ]
+        },
+        {
+          "title": "Pohon Besar",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "outdoor",
+          "actors": ["cupi", "popo", "naoki"],
+          "dialog": [
+            { "speaker": "cupi", "text": "Ada kotak di balik pohon?" },
+            { "speaker": "naoki", "text": "Awa!" }
+          ]
+        },
+        {
+          "title": "Kotak Bekal",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "outdoor",
+          "actors": ["popo", "cupi"],
+          "dialog": [
+            { "speaker": "popo", "text": "Ketemu! Kotak bekal kita." },
+            { "speaker": "cupi", "text": "Harta karunnya ternyata makanan!" }
+          ]
+        },
+        {
+          "title": "Buka Tutup",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "outdoor",
+          "actors": ["bambang", "belang"],
+          "dialog": [
+            { "speaker": "bambang", "text": "Buka pelan-pelan, ya." },
+            { "speaker": "belang", "text": "Isinya roti dan buah." }
+          ]
+        },
+        {
+          "title": "Makan Bersama",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "outdoor",
+          "actors": ["popo", "cupi", "bambang", "belang", "bobol", "ido", "naoki"],
+          "dialog": [
+            { "speaker": "popo", "text": "Harta terbaik itu kebersamaan." },
+            { "speaker": "bambang", "text": "Setuju, anak hebat." }
+          ]
+        },
+        {
+          "title": "Pulang ke Kanan",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "outdoor",
+          "actors": ["popo", "cupi", "belang", "naoki"],
+          "dialog": [
+            { "speaker": "belang", "text": "Pulang ke kanan, bawa harta." },
+            { "speaker": "naoki", "text": "Awa!" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tidur",
+      "title": "Bintang Kecil Belajar Tidur",
+      "kind": "tidur",
+      "durationSec": 60,
+      "shots": [
+        {
+          "title": "Lampu Hangat",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "night",
+          "actors": ["belang", "popo"],
+          "dialog": [
+            { "speaker": "belang", "text": "Lampu hangat, waktunya tidur." },
+            { "speaker": "popo", "text": "Aku belum mengantuk." }
+          ]
+        },
+        {
+          "title": "Selimut Sampai Dagu",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "night",
+          "actors": ["belang", "cupi"],
+          "dialog": [
+            { "speaker": "belang", "text": "Selimut ditarik sampai dagu." },
+            { "speaker": "cupi", "text": "Nyaman sekali, Bu." }
+          ]
+        },
+        {
+          "title": "Bantal Empuk",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "night",
+          "actors": ["bobol", "belang"],
+          "dialog": [
+            { "speaker": "bobol", "text": "Bantalku empuk sekali." },
+            { "speaker": "belang", "text": "Kepala di bantal, ya." }
+          ]
+        },
+        {
+          "title": "Cerita Bintang",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "night",
+          "actors": ["belang", "ido", "naoki"],
+          "dialog": [
+            { "speaker": "belang", "text": "Bintang kecil belajar tidur." },
+            { "speaker": "ido", "text": "Bintang juga mengantuk?" }
+          ]
+        },
+        {
+          "title": "Bulan Tersenyum",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "night",
+          "actors": ["belang", "popo"],
+          "dialog": [
+            { "speaker": "belang", "text": "Bulan tersenyum dari jendela." },
+            { "speaker": "popo", "text": "Bulan juga mau tidur?" }
+          ]
+        },
+        {
+          "title": "Angin Malam",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "night",
+          "actors": ["belang", "cupi"],
+          "dialog": [
+            { "speaker": "belang", "text": "Angin bernyanyi pelan di luar." },
+            { "speaker": "cupi", "text": "Aku mulai mengantuk." }
+          ]
+        },
+        {
+          "title": "Selamat Malam Naoki",
+          "dur": 6,
+          "framing": "Medium",
+          "env": "night",
+          "actors": ["naoki", "belang"],
+          "dialog": [
+            { "speaker": "naoki", "text": "Awa!" },
+            { "speaker": "belang", "text": "Selamat malam, bayi kecil." }
+          ]
+        },
+        {
+          "title": "Mata Berat",
+          "dur": 6,
+          "framing": "Close-up",
+          "env": "night",
+          "actors": ["popo", "belang"],
+          "dialog": [
+            { "speaker": "popo", "text": "Mataku berat sekali." },
+            { "speaker": "belang", "text": "Pejamkan, sayang." }
+          ]
+        },
+        {
+          "title": "Rumah Tenang",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "night",
+          "actors": ["bambang", "belang"],
+          "dialog": [
+            { "speaker": "bambang", "text": "Semua sudah tidur?" },
+            { "speaker": "belang", "text": "Sudah, semua tenang." }
+          ]
+        },
+        {
+          "title": "Lampu Dimatikan",
+          "dur": 6,
+          "framing": "Wide",
+          "env": "night",
+          "actors": ["belang", "popo"],
+          "dialog": [
+            { "speaker": "belang", "text": "Lampu dimatikan, mimpi indah." },
+            { "speaker": "popo", "text": "Mimpi indah, Bu." }
+          ]
+        }
+      ]
+    }
+  ]
+}

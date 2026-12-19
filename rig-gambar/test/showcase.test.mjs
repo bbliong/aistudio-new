@@ -310,7 +310,9 @@ test("Naoki flat renders with quantized pastel textures, dark Halo ink and 20 mo
   for (const mat of gltf.materials) {
     if (mat.emissiveTexture) {
       const img = gltf.images[gltf.textures[mat.emissiveTexture.index].source];
-      assert.ok(img.name.endsWith("_Flat"), `${mat.name} masih memakai bake bergradasi`);
+      // Atlas Meshy (tanpa nama Naoki_*) memang tekstur badan final, bukan bake flat.
+      if (img.name?.startsWith("Naoki_"))
+        assert.ok(img.name.endsWith("_Flat"), `${mat.name} masih memakai bake bergradasi`);
     }
   }
 });
@@ -990,4 +992,46 @@ test("tangan rig jari menempel pergelangan: bbox GLB tumpang tindih lengan (regr
       assert.ok(handMax > armMin, `${c.id} SM_Tangan${side} tidak tumpang tindih lengan (${handMax} <= ${armMin})`);
     }
   }
+});
+
+test("motion slider: one horizontal card slider, SVG scene per clip, detail only for selected", async () => {
+  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  assert.match(page, /class="motion-slider" id="clipList"/);
+  assert.match(page, /id="motionDetail"/);
+  assert.match(page, /id="motionPrev"/);
+  assert.match(page, /motionSceneSvg\(item\)/);
+  // Struktur mockup: header ringkas, preview, Pilih Gerakan, detail terpilih, tema terang.
+  assert.match(page, /brand-title">Showcase Karakter</);
+  assert.match(page, /class="motion-h">Pilih Gerakan</);
+  assert.match(page, /Geser untuk melihat gerakan lain/);
+  assert.match(page, /--bg:#fdf6ec/);
+  assert.match(page, /class="stage-tools"/);
+  assert.ok(page.indexOf('id="stageCanvas"') < page.indexOf('class="motion-h">Pilih Gerakan'));
+  assert.ok(page.indexOf('class="motion-slider" id="clipList"') < page.indexOf('id="motionDetail"'));
+  const { motionSceneSvg, motionSceneParams, motionDescription } = await import("../engine/motion_svg.js");
+  const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "shared/animations/halo_clips_manifest.json"), "utf8"));
+  const items = [...manifest.catalog, ...manifest.extreme, { action: "DANCE_192", title: "Dance 192f" }];
+  assert.equal(items.length, 77);
+  const svgs = items.map((i) => motionSceneSvg(i));
+  assert.equal(new Set(svgs).size, 77);
+  const params = new Set(items.map((i) => JSON.stringify(motionSceneParams(i))));
+  assert.ok(params.size >= 60, "SVG scenes too generic");
+  for (const i of items) assert.ok(motionDescription(i).length > 10);
+});
+
+test("Naoki showcase satu GLB: badan Meshy + tangan + partner di naoki_final.glb", () => {
+  const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
+  assert.equal(meta.glb, "/shared/characters/naoki/naoki_final.glb");
+  const final = readGltfRaw(meta.glb);
+  const names = final.gltf.nodes.map((n) => n.name);
+  assert.ok(names.includes("NaokiMeshyBody"), "badan Meshy hilang");
+  assert.ok(names.includes("NaokiPartnerIdo"), "partner Ido hilang");
+  for (const side of "LR") {
+    assert.ok(names.includes("DonorTangan" + side), "telapak " + side + " hilang");
+    for (let i = 0; i < 4; i++)
+      assert.ok(names.includes("DonorTanganjari" + i + side), "jari " + i + side + " hilang");
+  }
+  assert.equal(final.gltf.animations.length, 78);
+  const stage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/engine/three_2d_stage.js"), "utf8");
+  assert.doesNotMatch(stage, /loadAsync\("[^"]*(naoki_meshy|naoki_showcase|ido_showcase)\.glb/);
 });

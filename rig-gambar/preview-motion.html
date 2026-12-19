@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" as="fetch" crossorigin href="/shared/animations/mesh2motion_manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23f59e0b'/></svg>" />
+  <title>Preview Motion — Naoki &amp; Popo</title>
+  <style>
+    :root { --bg:#fdf6ec; --card:#fffdf8; --ink:#3b2a1c; --muted:#8a715c;
+      --accent:#f97316; --accent-soft:#ffedd5; --line:#f0ddc4; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:var(--bg); color:var(--ink); }
+    .app { max-width:1180px; margin:0 auto; padding:10px 14px 28px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+    header { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; }
+    h1 { font-size:22px; font-weight:800; letter-spacing:-.01em; margin:0; }
+    .sub { color:var(--muted); font-size:13px; }
+    .pill { background:var(--accent-soft); color:#9a3412; border-radius:999px;
+      padding:3px 10px; font-size:12px; font-weight:600; }
+    header a { margin-left:auto; color:#c2410c; font-size:13px; font-weight:600; text-decoration:none; }
+    .label { font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+      color:var(--muted); margin:2px 0 0; font-weight:800; }
+    .chip-row { display:flex; gap:6px; overflow-x:auto; padding:2px 2px 6px; scrollbar-width:none; }
+    .chip { flex:0 0 auto; border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+      border-radius:999px; padding:7px 13px; font-size:13px; font-weight:700;
+      cursor:pointer; min-height:40px; white-space:nowrap; }
+    .chip.active { border-color:var(--accent); background:var(--accent-soft); color:#9a3412; }
+    .workspace { display:flex; flex-direction:column; gap:12px; min-width:0; }
+    @media (min-width:1024px) { .workspace { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; } .canvas-wrap { aspect-ratio:4/3.4; max-height:72vh; } }
+    .canvas-wrap { position:relative; width:100%; aspect-ratio:16/10; max-height:62vh;
+      border-radius:20px; overflow:hidden; border:1px solid var(--line);
+      background:#f7ead2; box-shadow:0 6px 24px rgba(154,90,20,.10); }
+    canvas { width:100%; height:100%; display:block; touch-action:none; }
+    .loading { position:absolute; inset:0; display:none; align-items:center;
+      justify-content:center; background:rgba(253,246,236,.82); font-weight:600;
+      color:#9a3412; z-index:3; text-align:center; padding:16px; }
+    .loading.show { display:flex; }
+    .hud { position:absolute; top:10px; left:10px; background:rgba(255,253,248,.92);
+      border:1px solid var(--line); border-radius:12px; padding:6px 12px;
+      font-size:13px; font-weight:700; z-index:2; }
+    .hud small { display:block; font-weight:500; color:var(--muted); font-size:11px; }
+    .transport { display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+    .btn { border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+      border-radius:999px; padding:8px 18px; font-weight:700; cursor:pointer;
+      min-height:40px; font-size:14px; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .time { font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px; }
+    .motion-h { font-size:18px; font-weight:800; }
+    .motion-sub { color:var(--muted); font-size:12px; }
+    .search { width:100%; margin:10px 0 4px; padding:10px 12px; border-radius:12px;
+      border:1.5px solid var(--line); background:#fff; font-size:14px; color:var(--ink); }
+    .slider-wrap { display:flex; align-items:stretch; gap:6px; margin-top:8px; }
+    .arrow { border:1.5px solid var(--line); background:var(--card); border-radius:12px;
+      width:34px; font-size:18px; cursor:pointer; color:var(--muted); }
+    .slider { display:flex; gap:9px; overflow-x:auto; overflow-y:hidden; flex:1;
+      min-width:0; padding:4px 2px 10px; scroll-snap-type:x proximity; scrollbar-width:thin; }
+    .motion-card { flex:0 0 112px; scroll-snap-align:center; border:2px solid var(--line);
+      background:#fff; border-radius:14px; padding:10px 8px; cursor:pointer;
+      text-align:left; color:var(--ink); font-family:inherit; min-height:86px; }
+    .motion-card.active { border-color:var(--accent); background:#fff7ea;
+      box-shadow:0 4px 14px rgba(249,115,22,.22); }
+    .mc-num { font-size:11px; font-weight:800; color:#c2410c; }
+    .mc-name { display:block; font-size:13px; font-weight:700; line-height:1.25; margin-top:4px; }
+    .mc-frames { font-size:11px; color:var(--muted); }
+    .detail { margin-top:6px; background:#fff7ea; border:1px solid var(--line);
+      border-radius:14px; padding:14px; }
+    .md-tag { font-size:11px; font-weight:800; letter-spacing:.06em;
+      text-transform:uppercase; color:#c2410c; }
+    .md-title { font-size:24px; font-weight:800; margin:4px 0; }
+    .md-meta { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+    .md-meta span { background:#fff; border:1px solid var(--line); border-radius:999px;
+      padding:4px 10px; font-size:12px; color:var(--muted); }
+    .md-meta b { color:var(--ink); }
+    .md-play { width:100%; background:var(--accent); color:#fff; border:0;
+      border-radius:999px; padding:13px; font-size:16px; font-weight:800; cursor:pointer; }
+    .note { font-size:12px; color:var(--muted); line-height:1.55; margin-top:12px; }
+    .mono { font-family:ui-monospace,monospace; font-size:11px; }
+    @media (max-width:640px) {
+      .app { padding:8px 10px 24px; } h1 { font-size:20px; }
+      .canvas-wrap { aspect-ratio:4/3.1; max-height:52vh; border-radius:18px; }
+      .motion-card { flex-basis:104px; } .md-title { font-size:23px; }
+    }
+  </style>
+  <script type="importmap">
+  { "imports": {
+      "three": "/vendor/three/three.module.js",
+      "three/examples/jsm/": "/vendor/three/examples/jsm/",
+      "three/addons/": "/vendor/three/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Preview Motion</h1>
+    <span class="sub">Motion Mesh2Motion (CC0) + ActorCore + Mixamo terpasang di karakter kita</span>
+    <span class="pill" id="totalPill">… klip</span>
+    <a href="/download-motion">Download motion</a>
+    <a href="/" style="margin-left:0">← Showcase utama</a>
+  </header>
+
+  <div class="label">Karakter</div>
+  <div class="chip-row" id="charRow"></div>
+
+  <main class="workspace">
+    <section>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="stageCanvas"></canvas>
+        <div class="hud"><span id="hudName">Naoki</span><small id="hudClip">—</small></div>
+        <div class="loading show" id="loading">Menyiapkan daftar gerakan…</div>
+      </div>
+      <div class="transport">
+        <button class="btn primary" id="btnPlay">⏸ Pause</button>
+        <span class="time" id="timeLabel">0.00s</span>
+        <span class="time">Seret preview untuk memutar · roda/pinch untuk zoom</span>
+      </div>
+      <details class="note"><summary>Catatan motion ini</summary>
+        <p>Motion dari pustaka Mesh2Motion (lisensi CC0), 4 motion gratis ActorCore,
+        dan 39 motion Mixamo (tab Naoki · Mixamo), di-retarget otomatis ke rig Naoki (human)
+        dan Popo (fox). Klip jalan/lari dibuat in-place. Ekspresi wajah tidak ikut motion ini.
+        Popo tampil duduk untuk klip idle/duduk; klip lari/lompat tetap berdiri.</p></details>
+    </section>
+
+    <section class="card">
+      <div class="motion-h">Pilih Gerakan</div>
+      <div class="motion-sub">Klik kartu, karakter langsung memainkan motion-nya</div>
+      <input class="search" id="search" type="text" placeholder="Cari gerakan (mis. jalan, dance, tidur, walk)…" />
+      <div class="slider-wrap">
+        <button class="arrow" id="prev" aria-label="Geser sebelumnya">‹</button>
+        <div class="slider" id="clipList" aria-label="Slider pilihan gerakan"></div>
+        <button class="arrow" id="next" aria-label="Geser berikutnya">›</button>
+      </div>
+      <div class="detail" id="detail"><div>Memuat daftar gerakan…</div></div>
+    </section>
+  </main>
+</div>
+
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  const CHARS = {
+    naoki: { name: "Naoki", sub: "Bayi · motion human",
+             metaUrl: "/shared/characters/naoki/naoki_2d_flat_meta.json" },
+    "naoki-mixamo": { name: "Naoki · Mixamo", sub: "Bayi · motion Mixamo",
+             metaUrl: "/shared/characters/naoki/naoki_2d_flat_meta.json" },
+    popo: { name: "Popo", sub: "Kucing · motion fox",
+            metaUrl: "/shared/characters/popo/popo_showcase_meta.json" },
+  };
+  const LABEL = {
+    "idle-a":"Diam santai","idle-talking":"Bicara sambil berdiri","idle-listening":"Mendengarkan",
+    "walk":"Jalan","walk-happy":"Jalan ceria","walk-relaxed":"Jalan santai","jog":"Lari kecil",
+    "crawl":"Merangkak","dance-simple":"Dance sederhana","dance-charleston":"Dance charleston",
+    "dance-body-roll":"Dance goyang badan","clapping":"Tepuk tangan","greeting":"Menyapa",
+    "cheer-one-arms":"Sorak satu tangan","cheer-two-arms":"Sorak dua tangan","angry":"Marah",
+    "confused":"Bingung","dizzy":"Pusing","sit-ground-crying":"Duduk menangis",
+    "sitting-idle":"Duduk santai","sitting-talking":"Duduk bicara","sleeping":"Tidur",
+    "laytoidle":"Bangun dari rebah","roll":"Berguling","tumbling":"Jungkir balik",
+    "throw-ball":"Lempar bola","pick-up":"Memungut","push":"Mendorong","yes":"Mengangguk ya",
+    "head-nod":"Angguk kepala","reject":"Menolak","victory":"Menang","swim-fwd":"Berenang",
+    "idle-subtle":"Diam halus","dance-arm-pump":"Dance pompa tangan","dab":"Dab",
+    "jumping-jacks":"Lompat bintang","moonwalk":"Moonwalk","walk-backwards":"Jalan mundur",
+    "walk-carry":"Jalan membawa","walk-cautious":"Jalan hati-hati","turn-left-90":"Putar kiri",
+    "turn-right-90":"Putar kanan","bow":"Membungkuk hormat","salute":"Hormat","singing":"Bernyanyi",
+    "drumming":"Main drum","guitar-playing":"Main gitar","fishing-cast":"Lempar kail",
+    "fishing-reel":"Gulung kail","farm-watering":"Menyiram tanaman","consume":"Makan/minum",
+    "interact":"Berinteraksi","knock":"Mengetuk pintu","open-door":"Membuka pintu",
+    "climb-ladder":"Naik tangga","meditate":"Meditasi","pray":"Berdoa","pushup":"Push-up",
+    "chest-open":"Membuka dada","sit-ground-idle":"Duduk di lantai","sitting-writing":"Duduk menulis",
+    "swim-idle":"Mengapung","tightrope-walk":"Jalan di tali","backflip":"Salto belakang",
+    "levitate-idle":"Melayang","help-two-arms":"Meminta tolong","jump-running":"Lompat sambil lari",
+    "shiver":"Menggigil","tired-hunched":"Lelah membungkuk","trot":"Jalan cepat kucing",
+    "run":"Lari","idle":"Diam","idle-alert":"Diam waspada","sit":"Duduk","sleep":"Tidur kucing",
+    "jump":"Melompat","play-bow":"Membungkuk ajak main","fetch":"Ambil bola",
+    "scratch-ear":"Garuk telinga","shake-off":"Mengibas badan","sneak":"Mengendap",
+    "swim":"Berenang kucing","fall":"Jatuh","flip":"Berputar balik","howl":"Melolong",
+    "bark":"Menggonggong","bite":"Menggigit","death":"Tumbang",
+    "mix-angry":"Marah","mix-blow-a-kiss":"Tiup cium","mix-bored":"Bosan",
+    "mix-cheering":"Bersorak","mix-chicken-dance":"Dance ayam","mix-clapping":"Tepuk tangan",
+    "mix-crawling":"Merangkak","mix-crying":"Menangis","mix-drinking":"Minum",
+    "mix-excited":"Kegirangan","mix-falling-down":"Jatuh","mix-getting-up":"Bangun berdiri",
+    "mix-goalkeeper-catch":"Menangkap bola","mix-happy-idle":"Diam ceria",
+    "mix-happy-walk":"Jalan ceria","mix-head-nod-yes":"Mengangguk ya",
+    "mix-hip-hop-dancing":"Dance hip hop","mix-jumping":"Melompat","mix-kicking":"Menendang",
+    "mix-laughing":"Tertawa","mix-looking-around":"Melihat sekeliling","mix-pointing":"Menunjuk",
+    "mix-running":"Berlari","mix-sad-idle":"Diam sedih","mix-sad-walk":"Jalan sedih",
+    "mix-shaking-head-no":"Menggeleng tidak","mix-shrugging":"Mengangkat bahu",
+    "mix-silly-dancing":"Dance lucu","mix-sitting":"Duduk",
+    "mix-sitting-clap":"Duduk tepuk tangan","mix-sitting-idle":"Duduk santai",
+    "mix-sitting-laughing":"Duduk tertawa","mix-sneaking-forward":"Mengendap",
+    "mix-standing-idle":"Diam berdiri","mix-standing-up":"Berdiri dari duduk",
+    "mix-talking":"Bicara","mix-throwing":"Melempar","mix-walking":"Berjalan",
+    "mix-waving":"Melambai",
+    "ac-idle":"Diam santai (ActorCore)","ac-walk":"Jalan (ActorCore)",
+    "ac-stand-talk":"Bicara sambil berdiri (ActorCore)","ac-dance-graceful":"Dance anggun (ActorCore)",
+  };
+  const labelOf = (clip) => LABEL[clip] ||
+    clip.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+  let stage = null, stagePromise = null, stageReadyFor = "";
+  function ensureStage() {
+    if (!stagePromise) {
+      stagePromise = import("./engine/three_2d_stage.js?v=naokiFinal1").then((m) => {
+        stage = m.createThree2DStage($("stageCanvas"), { batchFrames: true });
+        stage.resize(); stage.start();
+        window.addEventListener("resize", () => stage.resize());
+        if (typeof ResizeObserver !== "undefined")
+          new ResizeObserver(() => stage.resize()).observe($("canvasWrap"));
+        return stage;
+      });
+    }
+    return stagePromise;
+  }
+
+  let manifest = null, acManifest = null, mixManifest = null, activeChar = "naoki", activeClip = null, playing = true;
+  let selectSeq = 0, clipTime = 0, lastTick = 0;
+  const params = new URLSearchParams(location.search);
+  if (CHARS[params.get("karakter")]) activeChar = params.get("karakter");
+
+  const versionedGlb = (entry) =>
+    entry.glb + (entry.glbHash ? `?v=${entry.glbHash}` : "");
+  const clipsOf = (char) => char === "naoki-mixamo"
+    ? [...(mixManifest?.naoki?.clips || [])]
+    : [...(manifest[char]?.clips || []),
+       ...(char === "naoki" ? (acManifest?.naoki?.clips || []) : [])];
+  function syncUrl() {
+    const q = new URLSearchParams({ karakter: activeChar });
+    if (activeClip) q.set("klip", activeClip.clip);
+    history.replaceState(null, "", `?${q}`);
+  }
+  function renderChips() {
+    $("charRow").innerHTML = "";
+    for (const [id, c] of Object.entries(CHARS)) {
+      const b = document.createElement("button");
+      b.className = "chip" + (id === activeChar ? " active" : "");
+      b.textContent = `${c.name} · ${c.sub} (${clipsOf(id).length})`;
+      b.onclick = () => selectCharacter(id);
+      $("charRow").appendChild(b);
+    }
+  }
+  function playItem(item) {
+    activeClip = item;
+    $("hudClip").textContent = labelOf(item.clip);
+    syncUrl(); renderList();
+    if (!stage || stageReadyFor !== activeChar) { loadPreview(); return; }
+    const ok = stage.playClip(item.action);
+    clipTime = 0;
+    stage.setPlaying(false);
+    stage.setTime(0);
+    if (!ok) $("hudClip").textContent = `Klip tidak ditemukan: ${item.action}`;
+  }
+  function renderDetail(item) {
+    if (!item) { $("detail").innerHTML = "<div>Tidak ada gerakan yang cocok.</div>"; return; }
+    $("detail").innerHTML = `
+      <div class="md-tag">✦ Gerakan Terpilih · ${CHARS[activeChar].name}</div>
+      <div class="md-title">${labelOf(item.clip)}</div>
+      <div class="md-meta">
+        <span>Durasi <b>${item.durationSec.toFixed(1)} detik</b></span>
+        <span>Frame <b>${item.frames} frame</b></span>
+        <span>Sumber <b>${item.source || "Mesh2Motion CC0"}</b></span>
+        <span class="mono">${item.action}</span>
+      </div>
+      <button class="md-play" id="btnPlayItem">▶ Putar</button>`;
+    $("btnPlayItem").onclick = () => {
+      playing = true; $("btnPlay").textContent = "⏸ Pause"; playItem(item);
+    };
+  }
+  function renderList() {
+    const q = $("search").value.trim().toLowerCase();
+    const list = clipsOf(activeChar).filter((c) =>
+      !q || `${labelOf(c.clip)} ${c.clip}`.toLowerCase().includes(q));
+    const sel = list.find((c) => c.action === activeClip?.action) || list[0] || null;
+    $("clipList").innerHTML = "";
+    list.forEach((item, i) => {
+      const btn = document.createElement("button");
+      btn.className = "motion-card" + (sel && item.action === sel.action ? " active" : "");
+      btn.innerHTML = `<span class="mc-num">${String(i + 1).padStart(2, "0")}</span>
+        <span class="mc-name">${labelOf(item.clip)}</span>
+        <span class="mc-frames">${item.durationSec.toFixed(1)} dtk · ${item.clip}</span>`;
+      btn.onclick = () => playItem(item);
+      $("clipList").appendChild(btn);
+    });
+    renderDetail(sel);
+  }
+  async function loadPreview() {
+    const seq = ++selectSeq, charId = activeChar;
+    $("loading").classList.add("show");
+    $("loading").textContent = `Memuat preview ${CHARS[charId].name}…`;
+    try {
+      await ensureStage();
+      await Promise.all([
+        stage.loadCharacter(CHARS[charId].metaUrl),
+        ...(charId === "naoki-mixamo"
+          ? [stage.loadAnimationLibrary(versionedGlb(mixManifest.naoki))]
+          : [stage.loadAnimationLibrary(versionedGlb(manifest[charId]))]),
+        ...(charId === "naoki" && acManifest ? [stage.loadAnimationLibrary(versionedGlb(acManifest.naoki))] : []),
+      ]);
+      if (seq !== selectSeq) return;
+      await stage.setBackground("living_room");
+      stage.setOutlineWidth(1.5);
+      stage.setNprConfig({ cameraLensMm: 150, steppedFps: 0 });
+      stage.setCameraPreset("full");
+      stageReadyFor = charId;
+      $("hudName").textContent = CHARS[charId].name;
+      if (activeClip) playItem(activeClip);
+    } catch (err) {
+      if (seq === selectSeq) $("loading").textContent = `Preview gagal dimuat: ${err.message}`;
+      console.error(err); return;
+    }
+    if (seq === selectSeq) $("loading").classList.remove("show");
+  }
+  function selectCharacter(charId) {
+    activeChar = charId; stageReadyFor = "";
+    renderChips();
+    const wanted = params.get("klip");
+    activeClip = clipsOf(charId).find((c) => c.clip === wanted) || clipsOf(charId)[0] || null;
+    renderList(); syncUrl();
+    // UI tampil dulu, 3D menyusul saat idle.
+    if (typeof requestIdleCallback !== "undefined")
+      requestIdleCallback(() => loadPreview(), { timeout: 1500 });
+    else setTimeout(loadPreview, 350);
+  }
+  $("btnPlay").onclick = () => {
+    playing = !playing;
+    $("btnPlay").textContent = playing ? "⏸ Pause" : "▶ Putar";
+  };
+  let searchTimer = 0;
+  $("search").oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderList, 140); };
+  $("prev").onclick = () => $("clipList").scrollBy({ left: -340, behavior: "smooth" });
+  $("next").onclick = () => $("clipList").scrollBy({ left: 340, behavior: "smooth" });
+
+  (async () => {
+    try {
+      [manifest, acManifest, mixManifest] = await Promise.all([
+        fetch("/shared/animations/mesh2motion_manifest.json", { cache: "no-cache" }).then((r) => r.json()),
+        fetch("/shared/animations/actorcore_manifest.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).catch(() => null),
+        fetch("/shared/animations/mixamo_manifest.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).catch(() => null),
+      ]);
+      const total = Object.keys(CHARS).reduce((n, id) => n + clipsOf(id).length, 0);
+      $("totalPill").textContent = `${total} klip terpasang`;
+      selectCharacter(activeChar);
+      const drive = (ts) => {
+        requestAnimationFrame(drive);
+        if (!stage || !playing || !activeClip || document.hidden) { lastTick = ts; return; }
+        if (ts - lastTick < 1000 / 24) return;
+        const dt = Math.min(0.1, (ts - lastTick) / 1000);
+        lastTick = ts;
+        clipTime = (clipTime + dt) % activeClip.durationSec;
+        stage.setTime(clipTime);
+        $("timeLabel").textContent = `${clipTime.toFixed(2)}s / ${activeClip.durationSec.toFixed(2)}s`;
+      };
+      requestAnimationFrame(drive);
+    } catch (err) {
+      $("detail").innerHTML = `<div>Gagal memuat daftar: ${err.message}</div>`;
+      console.error(err);
+    }
+  })();
+</script>
+</body>
+</html>

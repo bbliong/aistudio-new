@@ -1,5 +1,5 @@
 import { attachNaokiActing, poseMeshyArms, softenRaisedWrists, alignNaokiFeet, fitSleeveCaps } from "./naoki_meshy.js?v=14";
-import { installNaokiHands, contactPose } from "./naoki_hands.js?v=6";
+import { installNaokiHands, contactPose } from "./naoki_hands.js?v=7";
 import { FINGER_NAMES, fingerCurlDegrees, fingerPreset, pawPointAmount, resolveFingerState, samplePawTrack } from "./finger_rig.js?v=3";
 import { FINGER_INK } from "./finger_ink.js";
 import { fitHaloPaw, markPawCreases, pawCreases } from "./halo_paw.js?v=5";
@@ -1163,6 +1163,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     haloArmMeshes = [];
     humanShapes.length = 0;
     directMouthOverride = handPoseOverride = manualFace = null;
+    if (catalogProp) catalogProp.visible = false;
     defaultClips = [];
     activeClipName = null;
     meshyBody = null;
@@ -1196,12 +1197,13 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     dracoLoader.setDecoderPath("/studio/draco/");
     const loader = new GLTFLoader();
     loader.setDRACOLoader(dracoLoader);
-    const [gltf, meshyAsset, handAsset, partnerAsset] = await Promise.all([
-      loader.loadAsync(meta.glb),
-      meta.id === "naoki_2d_flat" ? loader.loadAsync("/shared/characters/naoki/naoki_meshy.glb?v=feet1") : null,
-      meta.id === "naoki_2d_flat" ? loader.loadAsync("/shared/characters/naoki/naoki_showcase.glb") : null,
-      meta.id === "naoki_2d_flat" ? loader.loadAsync("/shared/characters/ido/ido_showcase.glb") : null,
-    ]);
+    // Naoki satu GLB (naoki_final.glb): rig/animasi + badan Meshy + tangan
+    // rig jari + partner Ido semua di dalam meta.glb, tanpa file terpisah.
+    const gltf = await loader.loadAsync(meta.glb);
+    const naokiFinal = meta.id === "naoki_2d_flat";
+    const meshyAsset = naokiFinal ? gltf : null;
+    const handAsset = naokiFinal ? gltf : null;
+    const partnerAsset = naokiFinal ? gltf : null;
     dracoLoader.dispose();
     const root = gltf.scene;
     characterRoot = root;
@@ -1214,6 +1216,10 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     compUniforms.uHaloInnerLines.value = human ? 2 : meshyAsset ? 3 : isHaloCat ? 1 : 0;
     let capturedSkeleton = null;
     root.traverse((obj) => {
+      // Badan Meshy, donor tangan, dan partner Ido ada di GLB yang sama;
+      // mereka disiapkan terpisah di bawah, jangan diproses sebagai mesh basis.
+      if (obj.name === "NaokiMeshyBody" || /^DonorTangan/.test(obj.name)) return;
+      for (let p = obj; p; p = p.parent) if (p.name === "NaokiPartnerIdo") return;
       if (obj.isBone && obj.name === "Root") {
         rootBone = obj;
       }
@@ -1359,7 +1365,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     meshyBody = null;
     if (meshyAsset) {
       // Reuse the animated bones in Meshy's joint order, keeping the original bind space.
-      const body = meshyAsset.scene.getObjectByProperty("isSkinnedMesh", true);
+      const body = meshyAsset.scene.getObjectByName("NaokiMeshyBody");
       const indices = body.skeleton.bones.map(b => capturedSkeleton.bones.findIndex(j => j.name === b.name));
       if (indices.includes(-1)) throw new Error("Rig Meshy Naoki tidak cocok");
       body.bind(new THREE.Skeleton(indices.map(i => capturedSkeleton.bones[i]),
@@ -1377,6 +1383,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       body.frustumCulled = false;
       // The former meshes are animation sources only, including during speech.
       root.traverse(part => { if (part.isMesh) part.layers.disableAll(); });
+      body.layers.enableAll();
       body.visible = true;
       meshyBody = body;
       root.add(body);
@@ -1456,9 +1463,10 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       const star=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.13,bevelSize:.058,bevelThickness:.055}),
         new THREE.MeshBasicMaterial({color:new THREE.Color(1,.77,.25)}));
       register(star,.67);
-      const partner=partnerAsset.scene;
+      const partner=partnerAsset.scene.getObjectByName("NaokiPartnerIdo");
       partner.traverse(part=>{
         if (!part.isMesh) return;
+        part.layers.enableAll();
         const orig=part.material;
         const role=resolveHaloMeshRole(part.name,part.parent.name).role;
         const overlay=role==="overlay";
@@ -1471,6 +1479,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
           beautyMats.set(part,part.material);
         }
       });
+      partner.removeFromParent();
       meshyBody.props={ball,star,partner};
     }
     if (meta.id === "popo_bicara" || (isHaloCat && boneMap.has("Head") && boneMap.has("Brow.L"))) {
@@ -2310,6 +2319,52 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     renderFrame();
   }
 
+  // Katalog200: simpan wajah/mulut/tangan tanpa apply; halaman memanggil
+  // ini SEBELUM setTime supaya frame yang sama sudah memakai ekspresi baru
+  // (onFrame terpanggil sesudah morph diterapkan, jadi selalu telat 1 frame).
+  function setCatalogFace(face, mouth, hand) {
+    manualFace = face ? { ...face } : null;
+    directMouthOverride = mouth ? { ...mouth } : null;
+    handPoseOverride = hand ? { ...hand } : null;
+  }
+
+  // Properti sederhana Katalog200 di preview: bentuk primitif mengikuti
+  // anchor pose (tangan/mulut/depan/tanah/badan/partner), bukan kubus tetap.
+  let catalogProp = null;
+  function setCatalogProp(prop) {
+    if (!prop) { if (catalogProp) catalogProp.visible = false; return; }
+    const kind = prop.kind || "toy";
+    if (!catalogProp || catalogProp.userData.kind !== kind) {
+      if (catalogProp) { pivot.remove(catalogProp); }
+      const geo = kind === "ball" || kind === "bowl"
+        ? new THREE.SphereGeometry(.16, 24, 16)
+        : kind === "stick" ? new THREE.CylinderGeometry(.028, .028, .62, 10)
+        : new THREE.BoxGeometry(.34, .34, .34);
+      catalogProp = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff }));
+      catalogProp.userData.kind = kind;
+      catalogProp.frustumCulled = false;
+      pivot.add(catalogProp);
+      if (!nonMaskObjects.includes(catalogProp)) nonMaskObjects.push(catalogProp);
+    }
+    const c = (prop.color || [0.9,0.65,0.3]);
+    catalogProp.material.color.setRGB(c[0], c[1], c[2]);
+    const anchors = {
+      handR: [.44,.74,.20], handL: [-.44,.74,.20], mouth: [0,1.00,.24],
+      head_top: [0,1.30,.02], front: [0,.48,.44], ground: [0,.15,.50],
+      around: [0,.44,.02], feet: [0,.12,.38], partner: [.58,.44,.26],
+      side: [.54,.38,.22],
+    };
+    const pos = anchors[prop.anchor] || anchors.front;
+    catalogProp.position.set(pos[0], pos[1], pos[2]);
+    const base = { ball:[1,1,1], bowl:[1.15,.6,1.15], stick:[1,1,1],
+      board:[1.7,.14,2.1], pillow:[1.9,1.45,.55], box:[1.85,1.7,1.6],
+      toy:[1,1,1] }[kind] || [1,1,1];
+    const mul = prop.anchor === "around" ? 1.25 : 1.0;
+    catalogProp.scale.set(base[0]*mul, base[1]*mul, base[2]*mul);
+    catalogProp.rotation.set(kind === "stick" ? .9 : 0, 0, kind === "stick" ? .35 : 0);
+    catalogProp.visible = true;
+  }
+
   function setCameraPreset(preset) {
     activeCameraPreset = preset || "full";
     const lens = nprConfig.cameraLensMm || 150;
@@ -2388,6 +2443,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     },
     setHandPose,
     setDirectMouth,
+    setCatalogFace,
+    setCatalogProp,
     setCameraPreset,
     getCapabilities,
     setSceneMode,

@@ -102,7 +102,7 @@ export function installNaokiHands(T,body,donor,bones,register) {
     const align = new T.Quaternion().setFromUnitVectors(down,new T.Vector3(0,1,0).applyQuaternion(rest));
     const offset = rest.invert().multiply(align);
     donor.traverse(source => {
-      if (!source.isMesh || !new RegExp("^Tangan(?:_?jari[0-3])?"+side+"$").test(source.name)) return;
+      if (!source.isMesh || !new RegExp("^(?:Donor)?Tangan(?:_?jari[0-3])?"+side+"$").test(source.name)) return;
       const part = new T.Mesh(source.geometry,source.name.includes("jari") ? finger : skin);
       if (part.material===finger && !part.geometry.attributes.normal) part.geometry.computeVertexNormals();
       // Emphasize the extended index against the rounded palm in silhouette.

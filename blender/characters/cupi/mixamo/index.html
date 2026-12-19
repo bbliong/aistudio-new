@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cupi × Mixamo</title>
+<style>html,body{margin:0;background:#141519;color:#efe6d7;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Inter,Arial,sans-serif;}
+.loading{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(17,18,20,.86);text-align:center;padding:24px;z-index:5;}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three/three.module.js",
+    "three/addons/": "/vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="nav">
+    <div class="brand"><span class="dot"></span> Cupi <span class="t">×</span> Mixamo</div>
+    <span class="pill accent" id="navCount" style="font-size:11px">30 animasi</span>
+    <span class="spacer"></span>
+    <a class="navlink" href="/shared/animations/mixamo/" title="Galeri semua karakter">← Semua karakter</a>
+    <a class="navlink" href="/shared/animations/mixamo/README.md" target="_blank" rel="noopener">README</a>
+    <a class="navlink" href="https://huggingface.co/datasets/tanish434/Mixamo-Animations-Characters" target="_blank" rel="noopener">Dataset ↗</a>
+    <a class="navbtn" href="Cupi_Mixamo_Pack.blend" download>Unduh Pack .blend</a>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="viewer-col" aria-label="Viewer animasi">
+    <div class="viewer-card">
+      <div class="stage" id="stage">
+        <canvas id="canvas" aria-label="Viewer 3D Pobo"></canvas>
+        <div class="stage-top">
+          <div><span class="pill accent" id="stageCat">Dance</span></div>
+          <div><span class="pill green" id="stageIP" hidden>in-place</span></div>
+        </div>
+        <div class="stage-hint">drag: putar · scroll: zoom</div>
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <div id="loadingText">Memuat 30 animasi…</div>
+          <div class="loading-sub" id="loadingSub">Jika macet lebih dari 25 detik, coba <a href="javascript:location.reload()">muat ulang</a> · <a href="Cupi_Mixamo_Pack.blend" download>unduh pack</a>.</div>
+        </div>
+        <div class="fallback" id="fallback" hidden>
+          <p id="fallbackText">Viewer 3D tidak bisa dijalankan di browser ini. Kamu tetap bisa melihat preview dan mengunduh file di bawah.</p>
+          <p class="fb-actions">
+            <a class="btn primary" id="onlineLink" href="https://studio.bbliong.io/blender/characters/cupi/mixamo/index.html" target="_blank" rel="noopener" hidden>Buka versi online</a>
+            <a class="btn primary" href="Cupi_Mixamo_Pack.blend" download>Unduh Pack .blend</a>
+            <button class="btn" type="button" onclick="location.reload()">Muat ulang</button>
+          </p>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="ctl-btn" id="prevBtn" title="Sebelumnya (←)" aria-label="Sebelumnya">‹</button>
+        <button class="ctl-btn primary" id="playBtn" title="Putar / jeda (spasi)" aria-label="Putar atau jeda">❚❚</button>
+        <button class="ctl-btn" id="nextBtn" title="Berikutnya (→)" aria-label="Berikutnya">›</button>
+        <div class="progress" id="progress" title="Klik untuk seek"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="time" id="timeLabel">0.0 / 0.0 dtk</span>
+        <label title="Kecepatan animasi">
+          <select id="speedSel" aria-label="Kecepatan animasi">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+        <label title="Ulangi animasi"><input type="checkbox" id="loopChk" checked> Loop</label>
+        <label title="Garis tepi di sekitar tubuh Pobo"><input type="checkbox" id="outlineChk" checked> Outline</label>
+      </div>
+      <div class="now">
+        <div class="now-head">
+          <span class="pill accent" id="nowCat">Dance</span>
+          <span class="now-num" id="nowNum">01 / 30</span>
+        </div>
+        <h2 id="nowTitle">Chicken Dance</h2>
+        <p class="desc" id="nowDesc">Memuat…</p>
+        <div class="specs" id="specs"></div>
+        <div class="now-actions">
+          <a class="btn primary" id="dlSource" href="#" download>Unduh FBX sumber</a>
+          <a class="btn" href="Cupi_Mixamo_Pack.blend" download>Pack .blend</a>
+          <a class="btn" href="Cupi_Mixamo_Pack_manifest.json" target="_blank" rel="noopener">Manifest JSON</a>
+          <a class="btn" href="https://huggingface.co/datasets/tanish434/Mixamo-Animations-Characters" target="_blank" rel="noopener">Sumber dataset ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="side-col">
+    <div class="intro">
+      <div class="eyebrow">Retarget Mixamo → ARM_Pobo · Blender 5.3</div>
+      <h1>30 animasi Mixamo, <em>hidup</em> di badan Cupi.</h1>
+      <p>Semua klip di bawah di-retarget dari dataset
+        <a href="https://huggingface.co/datasets/tanish434/Mixamo-Animations-Characters" target="_blank" rel="noopener">tanish434/Mixamo-Animations-Characters</a>
+        ke rig <code>ARM_Pobo</code> dan disimpan sebagai 30 Action di satu file <code>Cupi_Mixamo_Pack.blend</code>.
+        File produksi <code>Pobo.blend</code> tidak diubah; 71 Action asli Popo + NLA <code>Gerak Popo</code> tetap utuh.
+        Model di viewer diekspor dengan pipeline showcase yang sama — geometri &amp; material identik dengan
+        <code>cupi_showcase.glb</code> — lalu ditambah 30 animasi <code>AN_Mixamo_*</code>.</p>
+      <div class="statrow">
+        <span class="stat"><b>30</b> klip terpilih</span>
+        <span class="stat"><b>2.317</b> total klip di dataset</span>
+        <span class="stat"><b>24</b> fps timeline Pobo</span>
+        <span class="stat"><b>7</b> klip lokomosi in-place</span>
+      </div>
+    </div>
+
+    <div class="searchrow">
+      <div class="searchbox"><input id="search" type="search" placeholder="Cari klip… (mis. salsa, run, wave, kick)" autocomplete="off" aria-label="Cari klip"></div>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter kategori"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Tidak ada klip yang cocok dengan pencarian itu.</div>
+
+    <div class="howto">
+      <h3>Cara memakai di Blender</h3>
+      <ol>
+        <li>Buka <code>Cupi_Mixamo_Pack.blend</code> (default aktif <code>AN_Mixamo_ChickenDance</code>, frame 1–115).</li>
+        <li>Klik <code>ARM_Pobo</code> → <b>Dope Sheet → Action Editor</b> → pilih Action <code>AN_Mixamo_*</code>.</li>
+        <li>Samakan <b>Frame End</b> timeline dengan panjang klip (lihat kartu / tabel di README). Blender tidak otomatis mengubahnya saat ganti Action.</li>
+      </ol>
+      <p class="tiny">Tidak punya Blender? Viewer di kiri memutar <code>cupi_mixamo.glb</code> yang diekspor dengan pipeline showcase (<code>export_showcase_assets.py</code>: subsurf Kepala/Hidung, tanpa mesh tersembunyi/outline shell, material unlit asli) + 30 animasi yang sudah di-bake. Detail teknis, cara menambah klip, dan batasan ada di <a href="/shared/animations/mixamo/README.md" target="_blank" rel="noopener">README.md</a>.</p>
+    </div>
+
+    <footer class="foot">
+      Mixamo animations © Adobe, digunakan sesuai <a href="https://huggingface.co/datasets/tanish434/Mixamo-Animations-Characters" target="_blank" rel="noopener">Adobe Mixamo Terms</a>.
+      Dataset di-host di Hugging Face oleh <code>tanish434</code>; retarget, skrip (<code>retarget_mixamo.py</code>), dan viewer ini dibuat untuk proyek Pobo.
+      File lain: <a href="/blender/tools/mixamo/build_all_mixamo_packs.py">skrip builder semua karakter</a> · 30 FBX sumber di <code>shared/animations/mixamo/source/</code> · <a href="/shared/animations/mixamo/README.md">dokumentasi lengkap</a>.
+    </footer>
+  </section>
+</main>
+
+<script type="module">
+  import { initMixamoViewer } from '/shared/animations/mixamo/viewer.js?v=2';
+  initMixamoViewer({"characterId": "cupi", "characterName": "Cupi", "glb": "cupi_mixamo.glb?v=2", "gallery": "gallery.json", "outlineTexture": "../Body_Outline.png", "onlineUrl": "https://studio.bbliong.io/blender/characters/cupi/mixamo/index.html"});
+</script>
+</body>
+</html>

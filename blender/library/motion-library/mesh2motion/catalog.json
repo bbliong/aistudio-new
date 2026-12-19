@@ -1,0 +1,4400 @@
+[
+ {
+  "file": "bird/animations/death.glb",
+  "size_kb": 55,
+  "animations": [
+   {
+    "name": "Death",
+    "duration_s": 1.67
+   }
+  ],
+  "bones": 55
+ },
+ {
+  "file": "bird/animations/flap.glb",
+  "size_kb": 49,
+  "animations": [
+   {
+    "name": "Flap",
+    "duration_s": 0.54
+   }
+  ],
+  "bones": 55
+ },
+ {
+  "file": "bird/animations/glide.glb",
+  "size_kb": 50,
+  "animations": [
+   {
+    "name": "Glide",
+    "duration_s": 0.54
+   }
+  ],
+  "bones": 55
+ },
+ {
+  "file": "bird/animations/hop.glb",
+  "size_kb": 52,
+  "animations": [
+   {
+    "name": "Hop",
+    "duration_s": 0.83
+   }
+  ],
+  "bones": 55
+ },
+ {
+  "file": "bird/animations/idle.glb",
+  "size_kb": 49,
+  "animations": [
+   {
+    "name": "Idle",
+    "duration_s": 1.17
+   }
+  ],
+  "bones": 55
+ },
+ {
+  "file": "bird/animations/land.glb",
+  "size_kb": 56,
+  "animations": [
+   {
+    "name": "Land",
+    "duration_s": 1.67
+   }
+  ],
+  "bones": 55
+ },
+ {
+  "file": "bird/animations/rest-pose.glb",
+  "size_kb": 48,
+  "animations": [
+   {
+    "name": "Rest Pose",
+    "duration_s": 0.33
+   }
+  ],
+  "bones": 55
+ },
+ {
+  "file": "bird/animations/take-off.glb",
+  "size_kb": 55,
+  "animations": [
+   {
+    "name": "Take_Off",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 55
+ },
+ {
+  "file": "bird/animations/walk.glb",
+  "size_kb": 49,
+  "animations": [
+   {
+    "name": "Walk",
+    "duration_s": 0.42
+   }
+  ],
+  "bones": 55
+ },
+ {
+  "file": "bird/model.glb",
+  "size_kb": 125,
+  "animations": [],
+  "bones": 55
+ },
+ {
+  "file": "bird/skeleton.glb",
+  "size_kb": 15,
+  "animations": [],
+  "bones": 55
+ },
+ {
+  "file": "bird/variations/eagle.glb",
+  "size_kb": 165,
+  "animations": [],
+  "bones": 55
+ },
+ {
+  "file": "bird/variations/seagull.glb",
+  "size_kb": 128,
+  "animations": [],
+  "bones": 55
+ },
+ {
+  "file": "dragon/animations/attack.glb",
+  "size_kb": 91,
+  "animations": [
+   {
+    "name": "Attack",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/animations/death.glb",
+  "size_kb": 104,
+  "animations": [
+   {
+    "name": "Death",
+    "duration_s": 4.17
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/animations/fire-breath.glb",
+  "size_kb": 92,
+  "animations": [
+   {
+    "name": "Fire_Breath",
+    "duration_s": 3.12
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/animations/fly-flap.glb",
+  "size_kb": 89,
+  "animations": [
+   {
+    "name": "Fly Flap",
+    "duration_s": 1.29
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/animations/fly-glide.glb",
+  "size_kb": 90,
+  "animations": [
+   {
+    "name": "Fly Glide",
+    "duration_s": 1.96
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/animations/hurt.glb",
+  "size_kb": 88,
+  "animations": [
+   {
+    "name": "Hurt",
+    "duration_s": 1.21
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/animations/idle.glb",
+  "size_kb": 87,
+  "animations": [
+   {
+    "name": "Idle",
+    "duration_s": 1.96
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/animations/land.glb",
+  "size_kb": 108,
+  "animations": [
+   {
+    "name": "Land",
+    "duration_s": 3.75
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/animations/rest-pose.glb",
+  "size_kb": 79,
+  "animations": [
+   {
+    "name": "Rest Pose",
+    "duration_s": 0.12
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/animations/roar.glb",
+  "size_kb": 108,
+  "animations": [
+   {
+    "name": "Roar",
+    "duration_s": 4.46
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/animations/take-off.glb",
+  "size_kb": 108,
+  "animations": [
+   {
+    "name": "Take_Off",
+    "duration_s": 3.33
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/animations/walk.glb",
+  "size_kb": 88,
+  "animations": [
+   {
+    "name": "Walk",
+    "duration_s": 1.29
+   }
+  ],
+  "bones": 99
+ },
+ {
+  "file": "dragon/model.glb",
+  "size_kb": 326,
+  "animations": [],
+  "bones": 99
+ },
+ {
+  "file": "dragon/skeleton.glb",
+  "size_kb": 27,
+  "animations": [],
+  "bones": 99
+ },
+ {
+  "file": "fox/animations/bark.glb",
+  "size_kb": 51,
+  "animations": [
+   {
+    "name": "Bark",
+    "duration_s": 2.75
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/bite.glb",
+  "size_kb": 50,
+  "animations": [
+   {
+    "name": "Bite",
+    "duration_s": 0.83
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/death.glb",
+  "size_kb": 53,
+  "animations": [
+   {
+    "name": "Death",
+    "duration_s": 1.42
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/fall.glb",
+  "size_kb": 48,
+  "animations": [
+   {
+    "name": "Fall",
+    "duration_s": 0.5
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/fetch.glb",
+  "size_kb": 51,
+  "animations": [
+   {
+    "name": "Fetch",
+    "duration_s": 1.17
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/flip.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Flip",
+    "duration_s": 3.67
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/howl.glb",
+  "size_kb": 52,
+  "animations": [
+   {
+    "name": "Howl",
+    "duration_s": 2.83
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/idle-alert.glb",
+  "size_kb": 55,
+  "animations": [
+   {
+    "name": "Idle Alert",
+    "duration_s": 1.96
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/idle.glb",
+  "size_kb": 51,
+  "animations": [
+   {
+    "name": "Idle",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/jump.glb",
+  "size_kb": 54,
+  "animations": [
+   {
+    "name": "Jump",
+    "duration_s": 2.12
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/play-bow.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Play Bow",
+    "duration_s": 4.12
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/rest-pose.glb",
+  "size_kb": 46,
+  "animations": [
+   {
+    "name": "Rest Pose",
+    "duration_s": 0.25
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/run.glb",
+  "size_kb": 48,
+  "animations": [
+   {
+    "name": "Run",
+    "duration_s": 0.54
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/scratch-ear.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Scratch_Ear",
+    "duration_s": 3.33
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/shake-off.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Shake_Off",
+    "duration_s": 3.71
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/sit.glb",
+  "size_kb": 49,
+  "animations": [
+   {
+    "name": "Sit",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/sleep.glb",
+  "size_kb": 53,
+  "animations": [
+   {
+    "name": "Sleep",
+    "duration_s": 7.5
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/sneak.glb",
+  "size_kb": 51,
+  "animations": [
+   {
+    "name": "Sneak",
+    "duration_s": 1.58
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/swim.glb",
+  "size_kb": 49,
+  "animations": [
+   {
+    "name": "Swim",
+    "duration_s": 0.79
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/trot.glb",
+  "size_kb": 49,
+  "animations": [
+   {
+    "name": "Trot",
+    "duration_s": 0.62
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/animations/walk.glb",
+  "size_kb": 49,
+  "animations": [
+   {
+    "name": "Walk",
+    "duration_s": 0.92
+   }
+  ],
+  "bones": 53
+ },
+ {
+  "file": "fox/model.glb",
+  "size_kb": 115,
+  "animations": [],
+  "bones": 53
+ },
+ {
+  "file": "fox/skeleton.glb",
+  "size_kb": 15,
+  "animations": [],
+  "bones": 53
+ },
+ {
+  "file": "fox/variations/base.glb",
+  "size_kb": 113,
+  "animations": [],
+  "bones": 53
+ },
+ {
+  "file": "fox/variations/cat.glb",
+  "size_kb": 272,
+  "animations": [],
+  "bones": 53
+ },
+ {
+  "file": "fox/variations/dog.glb",
+  "size_kb": 385,
+  "animations": [],
+  "bones": 53
+ },
+ {
+  "file": "fox/variations/horse.glb",
+  "size_kb": 135,
+  "animations": [],
+  "bones": 53
+ },
+ {
+  "file": "fox/variations/panda.glb",
+  "size_kb": 139,
+  "animations": [],
+  "bones": 53
+ },
+ {
+  "file": "horse/animations/death.glb",
+  "size_kb": 55,
+  "animations": [
+   {
+    "name": "Death",
+    "duration_s": 1.5
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/eating.glb",
+  "size_kb": 56,
+  "animations": [
+   {
+    "name": "Eating",
+    "duration_s": 2.63
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/headbut.glb",
+  "size_kb": 53,
+  "animations": [
+   {
+    "name": "Head_But",
+    "duration_s": 0.97
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/idle.glb",
+  "size_kb": 54,
+  "animations": [
+   {
+    "name": "Idle",
+    "duration_s": 2.63
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/kick.glb",
+  "size_kb": 54,
+  "animations": [
+   {
+    "name": "Kick",
+    "duration_s": 1.3
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/lay-to-idle.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "lay_to_idle",
+    "duration_s": 2.67
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/rear.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Rear",
+    "duration_s": 2.9
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/rest-pose.glb",
+  "size_kb": 48,
+  "animations": [
+   {
+    "name": "Rest_Pose",
+    "duration_s": 0.93
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/run.glb",
+  "size_kb": 51,
+  "animations": [
+   {
+    "name": "Run",
+    "duration_s": 0.43
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/sleep.glb",
+  "size_kb": 48,
+  "animations": [
+   {
+    "name": "Sleep",
+    "duration_s": 1.97
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/trot.glb",
+  "size_kb": 53,
+  "animations": [
+   {
+    "name": "Trot",
+    "duration_s": 0.67
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/turn-left.glb",
+  "size_kb": 71,
+  "animations": [
+   {
+    "name": "Turn_Left",
+    "duration_s": 4.63
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/turn-right.glb",
+  "size_kb": 71,
+  "animations": [
+   {
+    "name": "Turn_Right",
+    "duration_s": 4.63
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/animations/walk.glb",
+  "size_kb": 54,
+  "animations": [
+   {
+    "name": "Walk",
+    "duration_s": 0.93
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "horse/model.glb",
+  "size_kb": 215,
+  "animations": [],
+  "bones": 56
+ },
+ {
+  "file": "horse/skeleton.glb",
+  "size_kb": 16,
+  "animations": [],
+  "bones": 56
+ },
+ {
+  "file": "human/animations/angry.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Angry",
+    "duration_s": 0.75
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/attack-ground-pound.glb",
+  "size_kb": 66,
+  "animations": [
+   {
+    "name": "Attack_Ground_Pound",
+    "duration_s": 2.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/backflip.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Backflip",
+    "duration_s": 2.5
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/bow-pull-hold.glb",
+  "size_kb": 55,
+  "animations": [
+   {
+    "name": "Bow Pull Hold",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/bow-pull.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Bow Pull Back",
+    "duration_s": 2.5
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/bow-release.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Bow Release",
+    "duration_s": 1
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/bow.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Bow",
+    "duration_s": 3.67
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/burpee.glb",
+  "size_kb": 71,
+  "animations": [
+   {
+    "name": "Burpee",
+    "duration_s": 3.29
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/cheer-one-arms.glb",
+  "size_kb": 67,
+  "animations": [
+   {
+    "name": "Cheer_One_arm",
+    "duration_s": 2.15
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/cheer-two-arms.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Cheering_Two_Hands",
+    "duration_s": 1.57
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/chest-open.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Chest_Open",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/chop-tree.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Chop_Tree",
+    "duration_s": 0.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/chop-wood.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Chop_Wood",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/clapping.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Clapping",
+    "duration_s": 1.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/climb-ladder.glb",
+  "size_kb": 81,
+  "animations": [
+   {
+    "name": "Climb Ladder",
+    "duration_s": 3.58
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/climb-pipe.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Pipe Climb",
+    "duration_s": 1.83
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/climb-wall.glb",
+  "size_kb": 69,
+  "animations": [
+   {
+    "name": "Climb Wall",
+    "duration_s": 2.04
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/climbup-1m-rm.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "ClimbUp_1m_RM",
+    "duration_s": 0.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/confused.glb",
+  "size_kb": 67,
+  "animations": [
+   {
+    "name": "Confused",
+    "duration_s": 2.83
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/consume-powerup.glb",
+  "size_kb": 66,
+  "animations": [
+   {
+    "name": "Consume Item",
+    "duration_s": 4.12
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/consume.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Consume",
+    "duration_s": 1.29
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/crawl-rm.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Crawl RM",
+    "duration_s": 1.67
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/crawl.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Crawl",
+    "duration_s": 1.67
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/crouch-idle.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Crouch_Idle",
+    "duration_s": 3.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/crouch-walk.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Crouch_Walk",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dab.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Dab",
+    "duration_s": 1.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dagger-stab.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Dagger Stab",
+    "duration_s": 1.42
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dance-arm-pump.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Dance_Arm_Pump",
+    "duration_s": 1.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dance-body-roll.glb",
+  "size_kb": 92,
+  "animations": [
+   {
+    "name": "Dance Body Roll",
+    "duration_s": 6.42
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dance-charleston.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Dance Charleston",
+    "duration_s": 2.25
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dance-reach-hip.glb",
+  "size_kb": 73,
+  "animations": [
+   {
+    "name": "Dance Reach Hip",
+    "duration_s": 2.5
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dance-simple.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Dance_Simple",
+    "duration_s": 1.21
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/death-a.glb",
+  "size_kb": 70,
+  "animations": [
+   {
+    "name": "Death_A",
+    "duration_s": 4.58
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/death-b.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Death_B",
+    "duration_s": 2
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/death-c.glb",
+  "size_kb": 67,
+  "animations": [
+   {
+    "name": "Death_C",
+    "duration_s": 2.5
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/death-d.glb",
+  "size_kb": 76,
+  "animations": [
+   {
+    "name": "Death_D",
+    "duration_s": 2.17
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/death-spin-rm.glb",
+  "size_kb": 79,
+  "animations": [
+   {
+    "name": "Spin_Death",
+    "duration_s": 4.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/defend.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Defend",
+    "duration_s": 0.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dizzy.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Dizzy",
+    "duration_s": 2.38
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dodge-back-rm.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Dodge_back_RM",
+    "duration_s": 1
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dodge-back.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Dodge_back",
+    "duration_s": 1
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dodge-left-rm.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Dodge_left_RM",
+    "duration_s": 1
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dodge-left.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Dodge_left",
+    "duration_s": 1
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dodge-right-rm.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Dodge_right_RM",
+    "duration_s": 1
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dodge-right.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Dodge_right",
+    "duration_s": 1
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/driving.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Driving",
+    "duration_s": 2
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/drumming.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Drumming",
+    "duration_s": 4
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/drunk-walk.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Drunk Walk",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dual-wield-combo.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Dual_Wield_Combo",
+    "duration_s": 2.21
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/dual-wield-cross-slash.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Dual_Wield_Cross_Slash",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/farm-harvest.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Farm_Harvest",
+    "duration_s": 2.29
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/farm-plantseed.glb",
+  "size_kb": 67,
+  "animations": [
+   {
+    "name": "Farm_PlantSeed",
+    "duration_s": 2.75
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/farm-watering.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Farm_Watering",
+    "duration_s": 3.79
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/fighting-idle.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Fighting Idle",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/fighting-left-jab.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Fighting Left Jab",
+    "duration_s": 0.88
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/fighting-right-jab.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Fighting Right Jab",
+    "duration_s": 0.83
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/fishing-cast.glb",
+  "size_kb": 69,
+  "animations": [
+   {
+    "name": "Fishing_Cast",
+    "duration_s": 2.93
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/fishing-catch.glb",
+  "size_kb": 70,
+  "animations": [
+   {
+    "name": "Fishing_Catch",
+    "duration_s": 2.27
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/fishing-reel.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Fishing_Reel",
+    "duration_s": 1.43
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/fixing-kneeling.glb",
+  "size_kb": 88,
+  "animations": [
+   {
+    "name": "Fixing_Kneeling",
+    "duration_s": 6.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/flying-forward-super.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Flying Forward Super",
+    "duration_s": 0.42
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/flying-forward.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Flying Forward",
+    "duration_s": 0.42
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/freefall.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Freefall",
+    "duration_s": 1.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/glide.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Glide",
+    "duration_s": 0.75
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/golf-drive.glb",
+  "size_kb": 76,
+  "animations": [
+   {
+    "name": "Golf_Drive",
+    "duration_s": 3.32
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/golf-idle.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Golf_idle",
+    "duration_s": 3.63
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/greeting.glb",
+  "size_kb": 73,
+  "animations": [
+   {
+    "name": "Greeting",
+    "duration_s": 4.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/grenade-throw.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Grenade_Throw",
+    "duration_s": 1.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/guitar-playing.glb",
+  "size_kb": 69,
+  "animations": [
+   {
+    "name": "Guitar_Playing",
+    "duration_s": 3.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/hammering.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Hammering",
+    "duration_s": 0.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/head-nod.glb",
+  "size_kb": 55,
+  "animations": [
+   {
+    "name": "Head Nod",
+    "duration_s": 0.79
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/help-one-arm.glb",
+  "size_kb": 66,
+  "animations": [
+   {
+    "name": "Help_One_Arm",
+    "duration_s": 2.65
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/help-two-arms.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Help_Two_Arms",
+    "duration_s": 1.57
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/hit-chest.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Hit_Chest",
+    "duration_s": 0.38
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/hit-head.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Hit_Head",
+    "duration_s": 0.5
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/hit-knockback-rm.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Hit_Knockback_RM",
+    "duration_s": 0.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/hit-knockback.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Hit_Knockback",
+    "duration_s": 0.79
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-a.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Idle_A",
+    "duration_s": 3.08
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-foldarms.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Idle_FoldArms",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-hurt.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Idle Hurt",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-lantern.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Idle_Lantern",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-listening.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Idle Listening",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-rail-call.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Idle_Rail_Call",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-rail.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Idle_Rail",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-shakeoff.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Idle_ShakeOff",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-shield-break.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Idle_Shield_Break",
+    "duration_s": 1.04
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-shield.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Idle_Shield",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-subtle.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Idle_Subtle",
+    "duration_s": 2.54
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-sword.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Idle_Sword",
+    "duration_s": 2.04
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-talking.glb",
+  "size_kb": 67,
+  "animations": [
+   {
+    "name": "Idle_Talking",
+    "duration_s": 3.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-talkingphone.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Idle_TalkingPhone",
+    "duration_s": 2.88
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/idle-torch.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Idle_Torch",
+    "duration_s": 1.54
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/insult.glb",
+  "size_kb": 81,
+  "animations": [
+   {
+    "name": "Insult",
+    "duration_s": 2.77
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/interact.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Interact",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/jog.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Jog",
+    "duration_s": 1.17
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/jump-2-rm.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Jump_2_RM",
+    "duration_s": 1.67
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/jump-2.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Jump_2",
+    "duration_s": 1.67
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/jump-air.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Jump_air",
+    "duration_s": 3.08
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/jump-attack.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Attack_Jump",
+    "duration_s": 2.42
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/jump-land.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Jump_Land",
+    "duration_s": 1.58
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/jump-running.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Run Jump",
+    "duration_s": 1.21
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/jump-start.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Jump_Start",
+    "duration_s": 1.67
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/jumping-jacks.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Jumping Jacks",
+    "duration_s": 1.25
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/kick-breach.glb",
+  "size_kb": 70,
+  "animations": [
+   {
+    "name": "Kick_Breach",
+    "duration_s": 1.98
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/kick-front.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Kick Front",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/kick-roundhouse.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Kick Roundhouse",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/kick-side.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Kick Side",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/kick-spin.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Kick_Spin",
+    "duration_s": 1.88
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/kneel.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Kneel",
+    "duration_s": 2.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/knife-throw.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Knife_Throw",
+    "duration_s": 1.17
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/knock.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Knock",
+    "duration_s": 2.88
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/ladder-idle.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Ladder_Idle",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/land-three-point.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Land_Three_Point",
+    "duration_s": 1.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/laytoidle.glb",
+  "size_kb": 66,
+  "animations": [
+   {
+    "name": "LayToIdle",
+    "duration_s": 1.54
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/ledge-climb-up.glb",
+  "size_kb": 70,
+  "animations": [
+   {
+    "name": "Ledge Climb Up",
+    "duration_s": 3.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/ledge-hang.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Ledge Hang",
+    "duration_s": 1.83
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/levitate-entrance.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Levitate Entrance",
+    "duration_s": 1.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/levitate-idle.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Levitate Idle",
+    "duration_s": 1.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/meditate.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Meditate",
+    "duration_s": 1.42
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/melee-hook-rec.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Melee_Hook_Rec",
+    "duration_s": 0.58
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/melee-hook.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Melee_Hook",
+    "duration_s": 0.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/mining.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Mining",
+    "duration_s": 1.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/moonwalk.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Moonwalk",
+    "duration_s": 0.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/mount-idle.glb",
+  "size_kb": 55,
+  "animations": [
+   {
+    "name": "Mount_Idle",
+    "duration_s": 3.71
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/ninjajump-idle.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "NinjaJump_Idle",
+    "duration_s": 1.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/ninjajump-land.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "NinjaJump_Land",
+    "duration_s": 1.25
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/ninjajump-start.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "NinjaJump_Start",
+    "duration_s": 0.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/one-hand-slash-combo.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "One_Hand_Slash_Combo",
+    "duration_s": 1.75
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/one-hand-weapon-idle.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "One Hand Weapon Idle",
+    "duration_s": 2.58
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/open-door.glb",
+  "size_kb": 73,
+  "animations": [
+   {
+    "name": "Open Door",
+    "duration_s": 4.54
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/overhandthrow.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "OverhandThrow",
+    "duration_s": 1.29
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pick-up.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Pick Up",
+    "duration_s": 2.33
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pickup-table.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "PickUp_Table",
+    "duration_s": 1
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pistol-aim-down.glb",
+  "size_kb": 55,
+  "animations": [
+   {
+    "name": "Pistol_Aim_Down",
+    "duration_s": 0.12
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pistol-aim-neutral.glb",
+  "size_kb": 55,
+  "animations": [
+   {
+    "name": "Pistol_Aim_Neutral",
+    "duration_s": 0.12
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pistol-aim-up.glb",
+  "size_kb": 55,
+  "animations": [
+   {
+    "name": "Pistol_Aim_Up",
+    "duration_s": 0.12
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pistol-fire.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Pistol Fire",
+    "duration_s": 0.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pistol-idle-aim.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Pistol_Idle_Aim",
+    "duration_s": 1.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pistol-idle.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Pistol_Idle",
+    "duration_s": 2.04
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pistol-prone.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Pistol_Prone",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pistol-reload-2.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Pistol_Reload_2",
+    "duration_s": 2.04
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pistol-reload.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Pistol_Reload",
+    "duration_s": 2.5
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pistol-shoot.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Pistol_Shoot",
+    "duration_s": 0.75
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pistol-walk.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Pistol Walk",
+    "duration_s": 1.29
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/polearm-idle.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Polearm Idle",
+    "duration_s": 2.58
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/polearm-run.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Polearm_Run",
+    "duration_s": 0.79
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/power-burst.glb",
+  "size_kb": 80,
+  "animations": [
+   {
+    "name": "Power_Burst",
+    "duration_s": 4.21
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/power-up.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Power Up",
+    "duration_s": 0.67
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pray.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Pray",
+    "duration_s": 3.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/punch-cross.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Punch_Cross",
+    "duration_s": 1.21
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/punch-jab.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Punch_Jab",
+    "duration_s": 1.04
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/push.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Push",
+    "duration_s": 3.29
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/pushup.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Pushup",
+    "duration_s": 1.54
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/reject.glb",
+  "size_kb": 68,
+  "animations": [
+   {
+    "name": "Reject",
+    "duration_s": 3.71
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/rest-pose.glb",
+  "size_kb": 55,
+  "animations": [
+   {
+    "name": "Rest Pose",
+    "duration_s": 0.33
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/rifle-fire.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Rifle_Fire",
+    "duration_s": 1.21
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/rifle-idle.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Rifle_Idle",
+    "duration_s": 1.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/rifle-reload.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Rifle_Reload",
+    "duration_s": 2.71
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/rifle-run.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Rifle_Run",
+    "duration_s": 0.79
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/rifle-walk.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Rifle_Walk",
+    "duration_s": 1.29
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/roll-rm.glb",
+  "size_kb": 70,
+  "animations": [
+   {
+    "name": "Roll_RM",
+    "duration_s": 1.83
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/roll.glb",
+  "size_kb": 70,
+  "animations": [
+   {
+    "name": "Roll",
+    "duration_s": 1.83
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/rope-hang.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Rope_Hang",
+    "duration_s": 2.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/rope-pull.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Rope Pull",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/rope-swing.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Rope Swing",
+    "duration_s": 2
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/run-anime.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Run_Anime",
+    "duration_s": 0.71
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/run-female.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Run_Female",
+    "duration_s": 0.83
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/run-stealth.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Run_Stealth",
+    "duration_s": 0.5
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/salute.glb",
+  "size_kb": 68,
+  "animations": [
+   {
+    "name": "Salute",
+    "duration_s": 4.37
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/shield-dash-rm.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Shield_Dash_RM",
+    "duration_s": 1.08
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/shield-oneshot.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Shield_OneShot",
+    "duration_s": 0.79
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/shiver.glb",
+  "size_kb": 56,
+  "animations": [
+   {
+    "name": "Shivering",
+    "duration_s": 0.17
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/shovel-dig.glb",
+  "size_kb": 66,
+  "animations": [
+   {
+    "name": "Shovel Dig",
+    "duration_s": 4.08
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/singing.glb",
+  "size_kb": 69,
+  "animations": [
+   {
+    "name": "Singing",
+    "duration_s": 3.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sit-ground-crying.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Sit_Ground_Crying",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sit-ground-idle.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Sit_Ground_Idle",
+    "duration_s": 2.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sitting-enter.glb",
+  "size_kb": 68,
+  "animations": [
+   {
+    "name": "Sitting_Enter",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sitting-exit.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Sitting_Exit",
+    "duration_s": 1.29
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sitting-idle.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Sitting_Idle",
+    "duration_s": 2.04
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sitting-talking.glb",
+  "size_kb": 68,
+  "animations": [
+   {
+    "name": "Sitting_Talking",
+    "duration_s": 3.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sitting-writing.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Sitting Writing",
+    "duration_s": 3.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sleeping.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Sleeping",
+    "duration_s": 1.58
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/slide-exit.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Slide_Exit",
+    "duration_s": 0.5
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/slide-start.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Slide_Start",
+    "duration_s": 0.79
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/slide.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Slide",
+    "duration_s": 1.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/spear-throw.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Spear_Throw",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/spear-thrust.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Spear_Thrust",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/spell-simple-enter.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Spell_Simple_Enter",
+    "duration_s": 0.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/spell-simple-exit.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Spell_Simple_Exit",
+    "duration_s": 0.5
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/spell-simple-idle.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Spell_Simple_Idle",
+    "duration_s": 2.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/spell-simple-shoot.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Spell_Simple_Shoot",
+    "duration_s": 0.58
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sprint.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Sprint",
+    "duration_s": 0.79
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/staff-combo.glb",
+  "size_kb": 67,
+  "animations": [
+   {
+    "name": "Staff_Combo",
+    "duration_s": 2.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/staff-spin.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Staff_Spin",
+    "duration_s": 0.79
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/strafe-left.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Strafe_left",
+    "duration_s": 0.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/strafe-right.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Strafe_right",
+    "duration_s": 0.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/swim-2.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Swim_2",
+    "duration_s": 2
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/swim-fwd.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Swim_Fwd",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/swim-idle.glb",
+  "size_kb": 71,
+  "animations": [
+   {
+    "name": "Swim_Idle",
+    "duration_s": 4.12
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-attack-air-vertical.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Sword_Attack_Air_Vertical",
+    "duration_s": 4.83
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-attack-rm.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Sword_Attack_RM",
+    "duration_s": 1.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-attack.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Sword_Attack",
+    "duration_s": 1.88
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-block.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Sword_Block",
+    "duration_s": 1.21
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-dash-rm.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Sword_Dash_RM",
+    "duration_s": 1.58
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-regular-a-rec.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Sword_Regular_A_Rec",
+    "duration_s": 0.92
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-regular-a.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Sword_Regular_A",
+    "duration_s": 0.42
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-regular-b-rec.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Sword_Regular_B_Rec",
+    "duration_s": 0.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-regular-b.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Sword_Regular_B",
+    "duration_s": 0.54
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-regular-c-rm.glb",
+  "size_kb": 64,
+  "animations": [
+   {
+    "name": "Sword_Regular_C_RM",
+    "duration_s": 1.67
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-regular-c.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Sword_Regular_C",
+    "duration_s": 1.67
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/sword-regular-combo.glb",
+  "size_kb": 70,
+  "animations": [
+   {
+    "name": "Sword_Regular_Combo",
+    "duration_s": 2.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/texting-walk.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Walk_Texting",
+    "duration_s": 1.12
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/throw-ball.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Throw Object",
+    "duration_s": 1.83
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/tightrope-walk.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Walk_Tightrope",
+    "duration_s": 2.29
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/tired-hunched.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Tired Hunched",
+    "duration_s": 0.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/tired-kneeling.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Kneeling Tired",
+    "duration_s": 0.75
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/tumbling.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Fall_Tumbling",
+    "duration_s": 1.5
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/turn-left-180.glb",
+  "size_kb": 67,
+  "animations": [
+   {
+    "name": "Turn_Left_180",
+    "duration_s": 2.48
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/turn-left-90.glb",
+  "size_kb": 68,
+  "animations": [
+   {
+    "name": "Turn_Left_90",
+    "duration_s": 1.98
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/turn-right-180.glb",
+  "size_kb": 70,
+  "animations": [
+   {
+    "name": "Turn_Right_180",
+    "duration_s": 3.97
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/turn-right-90.glb",
+  "size_kb": 66,
+  "animations": [
+   {
+    "name": "Turn_Right_90",
+    "duration_s": 1.98
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/two-hand-blast.glb",
+  "size_kb": 57,
+  "animations": [
+   {
+    "name": "Two-hand Blast",
+    "duration_s": 0.42
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/two-handed-horizontal-swing.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Two_Handed_Horizontal_Swing",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/two-handed-overhead-slam.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Two_Handed_Overhead_Slam",
+    "duration_s": 1.79
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/victory-fist-pump.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Victory Fist Pump",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/victory.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Victory",
+    "duration_s": 1.83
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/walk-backwards.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Walk_Backwards",
+    "duration_s": 0.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/walk-carry.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Walk_Carry",
+    "duration_s": 1.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/walk-cautious.glb",
+  "size_kb": 69,
+  "animations": [
+   {
+    "name": "Walk_Cautious",
+    "duration_s": 1.79
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/walk-female.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Walk_Female",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/walk-formal.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Walk_Formal",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/walk-happy.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Walk_Happy",
+    "duration_s": 1.04
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/walk-injured.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Walk Injured",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/walk-large.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Walk_Large",
+    "duration_s": 1.42
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/walk-relaxed.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Walk_Relaxed",
+    "duration_s": 1.38
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/walk-stealth.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Walk_Stealth",
+    "duration_s": 1.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/walk.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Walk",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/wall-run.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Wall_Run",
+    "duration_s": 0.71
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/weapon-block.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Weapon_Block",
+    "duration_s": 1.88
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/weapon-draw.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Weapon_Draw",
+    "duration_s": 1.5
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/yes.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Yes",
+    "duration_s": 2.46
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/zombie-idle-2.glb",
+  "size_kb": 66,
+  "animations": [
+   {
+    "name": "Zombie_Idle",
+    "duration_s": 1.29
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/zombie-idle.glb",
+  "size_kb": 62,
+  "animations": [
+   {
+    "name": "Zombie_Idle_Crouch",
+    "duration_s": 2.96
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/zombie-rise.glb",
+  "size_kb": 68,
+  "animations": [
+   {
+    "name": "Zombie_Rise",
+    "duration_s": 3.75
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/zombie-run.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Zombie Run",
+    "duration_s": 0.75
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/zombie-scratch.glb",
+  "size_kb": 66,
+  "animations": [
+   {
+    "name": "Zombie_Scratch",
+    "duration_s": 1.75
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/zombie-walk-2.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Zombie_Walk_2",
+    "duration_s": 2.88
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/zombie-walk-3.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Zombie_Walk_3",
+    "duration_s": 2.04
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/zombie-walk.glb",
+  "size_kb": 60,
+  "animations": [
+   {
+    "name": "Zombie_Walk",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/animations/zombie-yell.glb",
+  "size_kb": 81,
+  "animations": [
+   {
+    "name": "Zombie Yell",
+    "duration_s": 3.67
+   }
+  ],
+  "bones": 66
+ },
+ {
+  "file": "human/model.glb",
+  "size_kb": 519,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/skeleton.glb",
+  "size_kb": 18,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/base.glb",
+  "size_kb": 519,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/bunny.glb",
+  "size_kb": 315,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/jay.glb",
+  "size_kb": 4765,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/mannequin-female.glb",
+  "size_kb": 1324,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-05.glb",
+  "size_kb": 322,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-06.glb",
+  "size_kb": 343,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-10.glb",
+  "size_kb": 361,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-15.glb",
+  "size_kb": 336,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-17-female-police.glb",
+  "size_kb": 383,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-18-police.glb",
+  "size_kb": 339,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-21-police.glb",
+  "size_kb": 273,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-26-doctor.glb",
+  "size_kb": 331,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-28-female-hm.glb",
+  "size_kb": 399,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-28-hm.glb",
+  "size_kb": 373,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-31-female.glb",
+  "size_kb": 409,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-32.glb",
+  "size_kb": 382,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-female-08.glb",
+  "size_kb": 434,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-female-09.glb",
+  "size_kb": 352,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-killer-04.glb",
+  "size_kb": 398,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-killer-05.glb",
+  "size_kb": 431,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-killer-06.glb",
+  "size_kb": 434,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-killer-07.glb",
+  "size_kb": 405,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-monster-03.glb",
+  "size_kb": 384,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-monster-04.glb",
+  "size_kb": 372,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-monster-05.glb",
+  "size_kb": 460,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/psx-monster.glb",
+  "size_kb": 399,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/sintel.glb",
+  "size_kb": 3116,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/sophia.glb",
+  "size_kb": 1709,
+  "animations": [],
+  "bones": 66
+ },
+ {
+  "file": "human/variations/zombie.glb",
+  "size_kb": 157,
+  "animations": [],
+  "bones": 42
+ },
+ {
+  "file": "kaiju/animations/attack.glb",
+  "size_kb": 58,
+  "animations": [
+   {
+    "name": "Attack",
+    "duration_s": 1.03
+   }
+  ],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/animations/death.glb",
+  "size_kb": 70,
+  "animations": [
+   {
+    "name": "Death",
+    "duration_s": 4.53
+   }
+  ],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/animations/hit.glb",
+  "size_kb": 54,
+  "animations": [
+   {
+    "name": "Hit",
+    "duration_s": 0.97
+   }
+  ],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/animations/idle.glb",
+  "size_kb": 59,
+  "animations": [
+   {
+    "name": "Idle",
+    "duration_s": 2.37
+   }
+  ],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/animations/rest-pose.glb",
+  "size_kb": 49,
+  "animations": [
+   {
+    "name": "Rest Pose",
+    "duration_s": 0.47
+   }
+  ],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/animations/roar.glb",
+  "size_kb": 77,
+  "animations": [
+   {
+    "name": "Roar",
+    "duration_s": 6
+   }
+  ],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/animations/swim.glb",
+  "size_kb": 63,
+  "animations": [
+   {
+    "name": "Swim",
+    "duration_s": 2.8
+   }
+  ],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/animations/tail-attack.glb",
+  "size_kb": 65,
+  "animations": [
+   {
+    "name": "Tail Attack",
+    "duration_s": 2.73
+   }
+  ],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/animations/walk-rm.glb",
+  "size_kb": 67,
+  "animations": [
+   {
+    "name": "Walk RM",
+    "duration_s": 3.37
+   }
+  ],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/animations/walk.glb",
+  "size_kb": 67,
+  "animations": [
+   {
+    "name": "Walk",
+    "duration_s": 3.1
+   }
+  ],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/model.glb",
+  "size_kb": 153,
+  "animations": [],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/skeleton.glb",
+  "size_kb": 16,
+  "animations": [],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/variations/base.glb",
+  "size_kb": 154,
+  "animations": [],
+  "bones": 58
+ },
+ {
+  "file": "kaiju/variations/trex.glb",
+  "size_kb": 609,
+  "animations": [],
+  "bones": 58
+ },
+ {
+  "file": "props/AK.glb",
+  "size_kb": 52,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/GrenadeLauncher.glb",
+  "size_kb": 60,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/Knife_1.glb",
+  "size_kb": 24,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/Knife_2.glb",
+  "size_kb": 26,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/Pistol.glb",
+  "size_kb": 46,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/Revolver.glb",
+  "size_kb": 65,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/Revolver_Small.glb",
+  "size_kb": 59,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/RocketLauncher.glb",
+  "size_kb": 55,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/SMG.glb",
+  "size_kb": 48,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/ShortCannon.glb",
+  "size_kb": 25,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/Shotgun.glb",
+  "size_kb": 52,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/Shovel.glb",
+  "size_kb": 26,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/Sickle.glb",
+  "size_kb": 29,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/Sniper.glb",
+  "size_kb": 83,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/Sniper_2.glb",
+  "size_kb": 64,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/arrow_A.glb",
+  "size_kb": 22,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/arrow_B.glb",
+  "size_kb": 45,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/axe_A.glb",
+  "size_kb": 66,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/axe_B.glb",
+  "size_kb": 68,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/axe_C.glb",
+  "size_kb": 55,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/bow_A.glb",
+  "size_kb": 55,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/bow_A_withString.glb",
+  "size_kb": 68,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/bow_B.glb",
+  "size_kb": 191,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/bow_B_withString.glb",
+  "size_kb": 206,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/dagger_A.glb",
+  "size_kb": 36,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/dagger_B.glb",
+  "size_kb": 38,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/fistweapon_A.glb",
+  "size_kb": 29,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/fistweapon_A_stacked.glb",
+  "size_kb": 39,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/fistweapon_B.glb",
+  "size_kb": 29,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/fistweapon_B_stacked.glb",
+  "size_kb": 40,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/halberd.glb",
+  "size_kb": 83,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/hammer_A.glb",
+  "size_kb": 42,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/hammer_B.glb",
+  "size_kb": 47,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/hammer_C.glb",
+  "size_kb": 51,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/odache.glb",
+  "size_kb": 39,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/shield_A.glb",
+  "size_kb": 34,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/shield_B.glb",
+  "size_kb": 34,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/shield_C.glb",
+  "size_kb": 47,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/spear_A.glb",
+  "size_kb": 71,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/staff_A.glb",
+  "size_kb": 39,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/staff_B.glb",
+  "size_kb": 51,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/sword_A.glb",
+  "size_kb": 32,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/sword_B.glb",
+  "size_kb": 39,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/sword_C.glb",
+  "size_kb": 36,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/sword_D.glb",
+  "size_kb": 44,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/sword_E.glb",
+  "size_kb": 49,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/sword_F.glb",
+  "size_kb": 31,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "props/wand_A.glb",
+  "size_kb": 38,
+  "animations": [],
+  "bones": 0
+ },
+ {
+  "file": "shark/animations/bite.glb",
+  "size_kb": 33,
+  "animations": [
+   {
+    "name": "Bite",
+    "duration_s": 2.96
+   }
+  ],
+  "bones": 33
+ },
+ {
+  "file": "shark/animations/dead-floating.glb",
+  "size_kb": 31,
+  "animations": [
+   {
+    "name": "Dead Floating",
+    "duration_s": 3.29
+   }
+  ],
+  "bones": 33
+ },
+ {
+  "file": "shark/animations/hit.glb",
+  "size_kb": 29,
+  "animations": [
+   {
+    "name": "Hit",
+    "duration_s": 0.79
+   }
+  ],
+  "bones": 33
+ },
+ {
+  "file": "shark/animations/idle.glb",
+  "size_kb": 31,
+  "animations": [
+   {
+    "name": "Idle",
+    "duration_s": 2.5
+   }
+  ],
+  "bones": 33
+ },
+ {
+  "file": "shark/animations/rest-pose.glb",
+  "size_kb": 28,
+  "animations": [
+   {
+    "name": "Rest Pose",
+    "duration_s": 0
+   }
+  ],
+  "bones": 33
+ },
+ {
+  "file": "shark/animations/swim-horizontal.glb",
+  "size_kb": 32,
+  "animations": [
+   {
+    "name": "Swim Horizontal",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 33
+ },
+ {
+  "file": "shark/animations/swim-vertical.glb",
+  "size_kb": 33,
+  "animations": [
+   {
+    "name": "Swim Vertical",
+    "duration_s": 3.33
+   }
+  ],
+  "bones": 33
+ },
+ {
+  "file": "shark/model.glb",
+  "size_kb": 237,
+  "animations": [],
+  "bones": 33
+ },
+ {
+  "file": "shark/skeleton.glb",
+  "size_kb": 9,
+  "animations": [],
+  "bones": 33
+ },
+ {
+  "file": "shark/variations/shark.glb",
+  "size_kb": 237,
+  "animations": [],
+  "bones": 33
+ },
+ {
+  "file": "shark/variations/whale.glb",
+  "size_kb": 70,
+  "animations": [],
+  "bones": 33
+ },
+ {
+  "file": "snake/animations/bite.glb",
+  "size_kb": 28,
+  "animations": [
+   {
+    "name": "Bite",
+    "duration_s": 1.21
+   }
+  ],
+  "bones": 28
+ },
+ {
+  "file": "snake/animations/coiled.glb",
+  "size_kb": 30,
+  "animations": [
+   {
+    "name": "Coiled",
+    "duration_s": 1.62
+   }
+  ],
+  "bones": 28
+ },
+ {
+  "file": "snake/animations/dance.glb",
+  "size_kb": 29,
+  "animations": [
+   {
+    "name": "Dance",
+    "duration_s": 1.96
+   }
+  ],
+  "bones": 28
+ },
+ {
+  "file": "snake/animations/death.glb",
+  "size_kb": 29,
+  "animations": [
+   {
+    "name": "Death",
+    "duration_s": 2.25
+   }
+  ],
+  "bones": 28
+ },
+ {
+  "file": "snake/animations/hit.glb",
+  "size_kb": 27,
+  "animations": [
+   {
+    "name": "Hit",
+    "duration_s": 1
+   }
+  ],
+  "bones": 28
+ },
+ {
+  "file": "snake/animations/idle.glb",
+  "size_kb": 32,
+  "animations": [
+   {
+    "name": "Idle",
+    "duration_s": 2.25
+   }
+  ],
+  "bones": 28
+ },
+ {
+  "file": "snake/animations/rest-pose.glb",
+  "size_kb": 24,
+  "animations": [
+   {
+    "name": "Rest Pose",
+    "duration_s": 0.17
+   }
+  ],
+  "bones": 28
+ },
+ {
+  "file": "snake/animations/sidewinding.glb",
+  "size_kb": 30,
+  "animations": [
+   {
+    "name": "Side winding",
+    "duration_s": 1.83
+   }
+  ],
+  "bones": 28
+ },
+ {
+  "file": "snake/model.glb",
+  "size_kb": 91,
+  "animations": [],
+  "bones": 28
+ },
+ {
+  "file": "snake/skeleton.glb",
+  "size_kb": 8,
+  "animations": [],
+  "bones": 28
+ },
+ {
+  "file": "spider/animations/attack.glb",
+  "size_kb": 51,
+  "animations": [
+   {
+    "name": "Attack",
+    "duration_s": 1.21
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "spider/animations/bite.glb",
+  "size_kb": 50,
+  "animations": [
+   {
+    "name": "Bite",
+    "duration_s": 1.21
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "spider/animations/death-2.glb",
+  "size_kb": 50,
+  "animations": [
+   {
+    "name": "Death 2",
+    "duration_s": 1.21
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "spider/animations/death.glb",
+  "size_kb": 52,
+  "animations": [
+   {
+    "name": "Death",
+    "duration_s": 1.46
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "spider/animations/eating.glb",
+  "size_kb": 56,
+  "animations": [
+   {
+    "name": "Eating",
+    "duration_s": 2.21
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "spider/animations/hit.glb",
+  "size_kb": 49,
+  "animations": [
+   {
+    "name": "Hit",
+    "duration_s": 0.67
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "spider/animations/idle.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Idle",
+    "duration_s": 3.21
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "spider/animations/jump.glb",
+  "size_kb": 53,
+  "animations": [
+   {
+    "name": "Jump",
+    "duration_s": 1.33
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "spider/animations/rest-pose.glb",
+  "size_kb": 46,
+  "animations": [
+   {
+    "name": "Rest Pose",
+    "duration_s": 0.17
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "spider/animations/threat-display.glb",
+  "size_kb": 61,
+  "animations": [
+   {
+    "name": "Threat",
+    "duration_s": 2.96
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "spider/animations/walk.glb",
+  "size_kb": 50,
+  "animations": [
+   {
+    "name": "Walk",
+    "duration_s": 1
+   }
+  ],
+  "bones": 56
+ },
+ {
+  "file": "spider/model.glb",
+  "size_kb": 78,
+  "animations": [],
+  "bones": 56
+ },
+ {
+  "file": "spider/skeleton.glb",
+  "size_kb": 15,
+  "animations": [],
+  "bones": 56
+ }
+]

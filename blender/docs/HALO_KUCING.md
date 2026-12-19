@@ -4,9 +4,9 @@
 
 Sepuluh karakter menggunakan tekstur mata Bingo di folder `halo-mata-hitam` masing-masing. Buka file Blender di bawah untuk melihat animasinya. Setiap folder juga berisi empat PNG yang harus tetap bersama file Blender. [Cupi](../characters/cupi/halo/Cupi_Halo.blend) mempertahankan mata biru muda dan krem.
 
-Kembar tiga [Pobi](../characters/pobi/halo-mata-hitam/Pobi_Halo.blend), [Ido](../characters/ido/halo-mata-hitam/Ido_Halo.blend), dan [Pobo](../characters/pobo/halo-mata-hitam/Pobo_Halo.blend) berbagi bentuk kepala bulat, telinga pendek dan bentuk mata. Ketiganya memakai skala 0,70 dengan corak dan ekor masing-masing.
+Kembar tiga [Taytay](../characters/pobi/halo-mata-hitam/Pobi_Halo.blend), [Ido](../characters/ido/halo-mata-hitam/Ido_Halo.blend), dan [Pobo](../characters/pobo/halo-mata-hitam/Pobo_Halo.blend) berbagi bentuk kepala bulat, telinga pendek dan bentuk mata. Ketiganya memakai skala 0,70 dengan corak dan ekor masing-masing.
 
-![Pobi, Ido, dan Pobo dari kiri ke kanan](halo_cats/kembar-tiga.png)
+![Taytay, Ido, dan Pobo dari kiri ke kanan](halo_cats/kembar-tiga.png)
 
 Karakter lainnya meliputi [Bambang](../characters/bambang/halo-mata-hitam/Bambang_Halo.blend), [Belang](../characters/belang/halo-mata-hitam/Belang_Halo.blend), [Ireng](../characters/ireng/halo-mata-hitam/Ireng_Halo.blend), [Popo](../characters/popo/halo-mata-hitam/Popo_Halo.blend), [Bobol](../characters/bobol/halo-mata-hitam/Bobol_Halo.blend), [Poncat](../characters/poncat/halo-mata-hitam/Poncat_Halo.blend), dan [Pontu](../characters/pontu/halo-mata-hitam/Pontu_Halo.blend).
 
@@ -29,14 +29,14 @@ Buka file Blender 5.3 pilihanmu dan tekan **Spasi**. Setiap karakter memakai ger
 | 2 | Cupi | Perempuan | 0,96 | Dua warna mata | [Blender](../characters/cupi/halo/Cupi_Halo.blend) · [MP4](../characters/cupi/halo/Cupi_Halo.mp4) |
 | 2 | Ido | Perempuan | 0,70 | Ekor ramping melengkung dengan tiga bintik jingga | [Blender](../characters/ido/halo/Ido_Halo.blend) · [MP4](../characters/ido/halo/Ido_Halo.mp4) |
 | 2 | Ireng | Laki-laki | 1,00 | Kembaran Belang, bulu hitam | [Blender](../characters/ireng/halo/Ireng_Halo.blend) · [MP4](../characters/ireng/halo/Ireng_Halo.mp4) |
-| 3 | Pobi | Laki-laki | 0,70 | Ekor gelap, pipi bergaris | [Blender](../characters/pobi/halo/Pobi_Halo.blend) · [MP4](../characters/pobi/halo/Pobi_Halo.mp4) |
+| 3 | Taytay | Laki-laki | 0,70 | Ekor gelap, pipi bergaris | [Blender](../characters/pobi/halo/Pobi_Halo.blend) · [MP4](../characters/pobi/halo/Pobi_Halo.mp4) |
 | 3 | Pobo | Laki-laki | 0,70 | Bulu abu kecokelatan | [Blender](../characters/pobo/halo/Pobo_Halo.blend) · [MP4](../characters/pobo/halo/Pobo_Halo.mp4) |
 | 3 | Poncat | Laki-laki | 0,70 | Satu telinga gelap | [Blender](../characters/poncat/halo/Poncat_Halo.blend) · [MP4](../characters/poncat/halo/Poncat_Halo.mp4) |
 | 3 | Pontu | Perempuan | 0,70 | Dua telinga gelap | [Blender](../characters/pontu/halo/Pontu_Halo.blend) · [MP4](../characters/pontu/halo/Pontu_Halo.mp4) |
 
 ## Mengedit karakter
 
-- Untuk rig Blender Halo, Poncat, Pontu, Pobo, Pobi dan Ido memakai skala kecil yang sama (0,70). Fungsi `profile()` di `blender/tools/halo_cats/profiles.py` menerapkan ukuran ini tanpa mengubah profil adegan 2D.
+- Untuk rig Blender Halo, Poncat, Pontu, Pobo, Taytay dan Ido memakai skala kecil yang sama (0,70). Fungsi `profile()` di `blender/tools/halo_cats/profiles.py` menerapkan ukuran ini tanpa mengubah profil adegan 2D.
 - Pertahankan empat tekstur di folder yang sama dengan file Blender. Nama filenya `Body.png`, `Body_Outline.png`, `<Nama>_Eye.png`, dan `eye_outline.png`. Pindahkan seluruh folder `halo` kalau ingin memakai satu karakter di proyek lain.
 - Pilih `ARM_<Nama>` di Pose Mode untuk mengedit rig. Buka NLA Editor untuk mengatur klip dan Asset Browser di Current File untuk melihat enam pose. Petunjuk tambahan tersedia di Text Editor pada teks `MULAI DI SINI`.
 - Objek induk `<Nama> • Skala` mengatur tinggi karakter dan bayangan. Pertahankan skala tersebut saat menggabungkan beberapa karakter. Enam karakter perempuan memakai blush dan bulu mata yang bergerak saat berkedip.
