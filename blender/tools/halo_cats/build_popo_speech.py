@@ -14,55 +14,149 @@ POPO = export.ROOT / "characters/popo"
 OUT = export.ROOT / "scenes/bicara"
 MODEL = POPO / "Popo.blend"
 SOURCE = export.ROOT / "packs/studi-gerak/Popo_Studi.blend"
-COLS = 49
-# width, gape, muzzle dip, corner lift, upper teeth, tongue, asymmetry, roundness
+COLS = 53
+# width, gape, muzzle dip, corner lift, upper teeth, lower teeth, tongue, bite, asymmetry, roundness, dimple, z_off
 POSES = {
-    "Basis":     (.194, 0,    .044, .031, 0,   0,    0, 0),
-    "Jaw Mid":   (.193, .096, .038, .025, .17, .35,  0, 0),
-    "Jaw Open":  (.198, .156, .027, .025, .17, .39,  0, 0),
-    "Mouth A":   (.162, .151, .012,-.015, .16, .38,  0, .43),
-    "Mouth I":   (.202, .063, .012, .034, .69, .06,  0, 0),
-    "Mouth U":   (.059, .081, 0,   -.041, 0,   .05,  0, 1),
-    "Mouth E":   (.179, .098, .015, .017, .29, .31,  0, .08),
-    "Mouth O":   (.089, .149, 0,   -.075, 0,   .23,  0, 1),
-    "Mouth MBP": (.128, 0,    .009,-.012, 0,   0,    0, 0),
-    "Mouth FV":  (.143, .048, .012,-.006, .79, 0,    0, 0),
-    "Mouth SZ":  (.172, .056, .008, .009, .47, .04,  0, .22),
-    "Mouth L":   (.138, .108, .009,-.011, .17, .82,  0, .28),
-    "Mouth TD":  (.150, .075, .011, .002, .27, .50,  0, .18),
-    "Smile":     (.205, 0,    .038, .055, 0,   0,    0, 0),
-    "Grin":      (.213, .094, .017, .056, .94, 0,    0, 0),
-    "Laugh":     (.215, .161, .011, .043, .22, .42,  0, .1),
-    "Frown":     (.151, 0,    .002,-.083, 0,   0,    0, 0),
-    "Quiver":    (.143, .033, .006,-.065, 0,   .26,  0, 0),
-    "Snarl":     (.184, .079,-.008,-.058, .84, .03, .018, 0),
-    "Smirk.L":   (.178, .022, .021, .013, 0,   0,   .052, 0),
-    "Smirk.R":   (.178, .022, .021, .013, 0,   0,  -.052, 0),
+    "Basis":     (.196, 0,    .028, .034, 0,   0,    0,   0,     0,    0,   .30, 0),
+    "Jaw Mid":   (.216, .122, .016, .032, .26, .08, .40, 0,     0,   .12, .50, .012),
+    "Jaw Open":  (.236, .184, .006, .026, .26, .15, .44, 0,     0,   .18, .55, .020),
+    "Mouth A":   (.202, .168, .004,-.008, .25, .12, .42, 0,     0,   .38, .12, .016),
+    "Mouth I":   (.232, .092, .006, .036, .50, .50, 0,   .0048, 0,   .12, .65, .010),
+    "Mouth U":   (.074, .094, 0,   -.034, 0,   0,   .14, 0,     0,   1.0, 0,   .008),
+    "Mouth E":   (.210, .126, .008, .024, .32, .12, .36, 0,     0,   .14, .45, .012),
+    "Mouth O":   (.132, .174, 0,   -.048, .22, .14, .36, 0,     0,   1.0, 0,   .016),
+    "Mouth MBP": (.134, 0,    .006,-.010, 0,   0,   0,   0,     0,   0,   0,   0),
+    "Mouth FV":  (.164, .062, .008,-.002, .80, .12, 0,   0,     0,   .08, .20, .006),
+    "Mouth SZ":  (.200, .078, .006, .014, .48, .48, 0,   .0042, 0,   .16, .35, .008),
+    "Mouth L":   (.168, .126, .006,-.006, .24, .10, .72, 0,     0,   .26, .12, .012),
+    "Mouth TD":  (.174, .094, .008, .008, .30, .14, .48, 0,     0,   .18, .22, .008),
+    "Smile":     (.236, 0,    .026, .066, 0,   0,   0,   0,     0,   0,   .85, .006),
+    "Grin":      (.242, .104, .006, .048, .50, .50, 0,   .0048, 0,   .10, .82, .012),
+    "Laugh":     (.256, .186, .002, .054, .26, .06, .44, 0,     0,   .16, .92, .022),
+    "Frown":     (.172, 0,    .002,-.072, 0,   0,   0,   0,     0,   0,   0,   -.004),
+    "Quiver":    (.162, .052, .004,-.054, .14, .12, .26, 0,     0,   .16, 0,   0),
+    "Snarl":     (.206, .098,-.006,-.050, .78, .22, .08, 0,     .018,.08, .15, .006),
+    "Smirk.L":   (.204, 0,    .014, .022, 0,   0,   0,   0,     .056,0,   .42, .004),
+    "Smirk.R":   (.204, 0,    .014, .022, 0,   0,   0,   0,    -.056,0,   .42, .004),
 }
-# Cross-section through the line, teeth, throat and tongue, from top to bottom.
-MATERIALS = (2, 3, 0, 0, 1, 2)
+# Top-to-bottom bands: outer ink, upper teeth, teeth/bite ink, cavity, tongue ink, tongue top, tongue hl, tongue bot, low-teeth ink, lower teeth, outer ink
+MATERIALS = (2, 3, 2, 0, 2, 1, 4, 1, 2, 3, 2)
+
+
+def _clamp01(v):
+    return 0.0 if v < 0.0 else (1.0 if v > 1.0 else v)
 
 
 def geometry(project, name):
-    width, gape, dip, lift, teeth, tongue, bias, oval = POSES[name]
-    rows = [[] for _ in range(len(MATERIALS)+1)]
-    for i in range(COLS):
-        a = pi * (i/(COLS-1) - .5)
-        t, c = sin(a), max(0, cos(a))
-        x = width*t
-        u = abs(t)
-        top = 1.86 - dip*4*u*(1-u) + lift*((1-oval)*u*u + oval*(1-c)) + bias*t
-        if name == "Quiver":
-            top += .009*sin(4*pi*t)
-        height = gape*((1-oval)*c**2 + oval*c)
-        if name.startswith("Smirk"):
-            height *= max(0, 1 + t*bias/.052)
-        rim = .008*(1-.60*u**8)
-        band = height*teeth*(1-.3*t*t)
-        pink = height*tongue*max(0, 1-1.6*t*t)
-        low = top-height
-        for row, z in zip(rows, (top+rim, top, top-band, (top-band+low+pink)/2,
-                                 low+pink, low, low-rim)):
+    width, gape, dip, lift, teeth, low_teeth, tongue, bite, bias, oval, dimple, z_off = POSES[name]
+    rows = [[] for _ in range(len(MATERIALS) + 1)]
+    arch_cols = COLS - 4
+    z_base = 1.86 + z_off
+    for col in range(COLS):
+        if col < 2:
+            # Left cheek dimple curl "(" hugging corner cleanly with X strictly increasing (col 0 -> 1 -> 2).
+            corner_z = z_base + lift - bias
+            d = _clamp01(dimple * (1.0 - max(0.0, -bias / 0.056) * 0.75))
+            if col == 0:
+                x = -width - 0.008 * d
+                zm = corner_z + 0.015 * d
+                ht = 0.0028 * d
+            else:
+                x = -width - 0.007 * d
+                zm = corner_z + 0.004 * d
+                ht = 0.0046 * d
+            zs = (zm + ht,) + (zm - ht,) * len(MATERIALS)
+        elif col >= COLS - 2:
+            # Right cheek dimple curl ")" with X strictly increasing (COLS-3 -> COLS-2 -> COLS-1).
+            corner_z = z_base + lift + bias
+            d = _clamp01(dimple * (1.0 - max(0.0, bias / 0.056) * 0.75))
+            if col == COLS - 2:
+                x = width + 0.007 * d
+                zm = corner_z + 0.004 * d
+                ht = 0.0046 * d
+            else:
+                x = width + 0.008 * d
+                zm = corner_z + 0.015 * d
+                ht = 0.0028 * d
+            zs = (zm + ht,) + (zm - ht,) * len(MATERIALS)
+        else:
+            i = col - 2
+            a = pi * (i / (arch_cols - 1) - 0.5)
+            t, c = sin(a), max(0.0, cos(a))
+            x = width * t
+            u = abs(t)
+            top = z_base - dip * 4 * u * (1 - u) + lift * ((1 - oval) * (u ** 1.5) + oval * (1 - c)) + bias * t
+            if name == "Quiver":
+                top += 0.009 * sin(4 * pi * t)
+            # Canvas-matched plump shapes: squircle D for smiles/vowels, smooth oval for O/U, rounded capsule when clenched
+            squircle = max(0.0, 1.0 - (u ** 3.4)) ** 0.48
+            round_oval = max(0.0, 1.0 - (u ** 2.1)) ** 0.55
+            capsule = max(0.0, 1.0 - (u ** 5.2)) ** 0.36
+            if bite > 0.0:
+                shape_curve = capsule
+            else:
+                shape_curve = (1.0 - oval) * squircle + oval * round_oval
+            height = gape * shape_curve
+            if name.startswith("Smirk"):
+                height *= max(0.0, 1.0 + t * bias / 0.056)
+            rim = 0.0102 * (1.0 - 0.48 * (u ** 8))
+            low = top - height
+
+            if bite > 0.001 and height > 0.006:
+                # Clenched Bluey teeth capsule: white upper half + horizontal bite ink line + white lower half
+                bite_band = min(height * 0.25, bite * max(0.0, 1.0 - 0.55 * (u ** 4)))
+                half_teeth = max(0.0, 0.5 * (height - bite_band))
+                z_mid_top = top - half_teeth
+                z_mid_bot = z_mid_top - bite_band
+                zs = (
+                    top + rim,
+                    top,
+                    z_mid_top,
+                    z_mid_bot,
+                    z_mid_bot,
+                    z_mid_bot,
+                    z_mid_bot,
+                    z_mid_bot,
+                    z_mid_bot,
+                    z_mid_bot,
+                    low,
+                    low - rim,
+                )
+            else:
+                teeth_band = height * teeth * (1.0 - 0.14 * t * t)
+                t_ink = 0.0040 if (teeth > 0.02 and teeth_band > 0.005) else 0.0
+                low_teeth_band = height * low_teeth * max(0.0, 1.0 - 0.24 * t * t)
+                lt_ink = 0.0036 if (low_teeth > 0.02 and low_teeth_band > 0.004) else 0.0
+                z_up_end = top - teeth_band - t_ink
+                z_low_end = low + low_teeth_band + lt_ink
+                avail = max(0.0, z_up_end - z_low_end)
+                mound = max(0.0, 1.0 - (u / 0.72) ** 2)
+                tongue_h = min(avail * 0.68, height * tongue * (mound ** 0.78))
+                tong_ink = (
+                    0.0044
+                    if (tongue_h > 0.006 and avail - tongue_h > 0.005)
+                    else min(0.0044, max(0.0, avail - tongue_h))
+                )
+                # Glossy pink tongue highlight island centered in upper ~55% of tongue mound
+                hl_mound = max(0.0, 1.0 - (u / 0.36) ** 2)
+                hl_h = tongue_h * 0.32 * hl_mound if tongue_h > 0.012 else 0.0
+                hl_bot = z_low_end + tongue_h * 0.44
+                hl_top = hl_bot + hl_h
+                zs = (
+                    top + rim,
+                    top,
+                    top - teeth_band,
+                    z_up_end,
+                    z_low_end + tongue_h + tong_ink,
+                    z_low_end + tongue_h,
+                    hl_top,
+                    hl_bot,
+                    z_low_end,
+                    low + low_teeth_band,
+                    low,
+                    low - rim,
+                )
+        for row, z in zip(rows, zs):
             row.append(project(x, z))
     return sum(rows, [])
 

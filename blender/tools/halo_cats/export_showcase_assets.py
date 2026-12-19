@@ -150,7 +150,12 @@ def export_one_cat_showcase(cat_id: str):
 
     if root_empty is not None:
         root_empty.scale = (1.0, 1.0, 1.0)
-        bpy.context.view_layer.update()
+        root_empty.location = (0.0, 0.0, 0.0)
+        root_empty.rotation_euler = (0.0, 0.0, 0.0)
+    arm.location = (0.0, 0.0, 0.0)
+    arm.rotation_euler = (0.0, 0.0, 0.0)
+    arm.scale = (1.0, 1.0, 1.0)
+    bpy.context.view_layer.update()
 
     # Clear all animations/NLA so character GLB is pure rest-pose rig + morph targets (lightweight!)
     for obj in bpy.data.objects:
@@ -177,6 +182,7 @@ def export_one_cat_showcase(cat_id: str):
                 pb[k] = 0.0
     if "Head" in arm.pose.bones:
         arm.pose.bones["Head"]["Mulut Manual"] = 1.0
+    bpy.context.view_layer.update()
 
     # Showcase uses black pupils and neutral white on Cupi's left. Keep the
     # right eye's original blue and the master .blend's warm palette on disk.

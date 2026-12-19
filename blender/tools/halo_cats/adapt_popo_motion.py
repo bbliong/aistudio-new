@@ -506,24 +506,38 @@ def install_speech_viseme_rig(cat_id: str, arm: bpy.types.Object):
 
     mesh = bpy.data.meshes.new(f"Rongga bicara {cat_id.capitalize()}")
     mesh.from_pydata(speech.geometry(project, "Basis"), [], faces)
-    for mat in obj.data.materials:
+    old_mesh = obj.data
+    for mat in old_mesh.materials:
         mesh.materials.append(mat)
+
+    def _set_slot(idx, mat):
+        while len(mesh.materials) <= idx:
+            mesh.materials.append(mat)
+        mesh.materials[idx] = mat
+
+    # Rich dark maroon cavity + bright coral tongue contrast with crisp white teeth
+    _set_slot(0, speech.flat_color(f"Rongga {cat_id.capitalize()}", (0.058, 0.005, 0.004)))
+    _set_slot(1, speech.flat_color(f"Lidah {cat_id.capitalize()}", (0.82, 0.105, 0.075)))
 
     # Match mouth contour ink color to each cat's own palette smile color
     smile_rgb = profiles.rgba(profiles.palette(cat_id)["smile"])[:3]
     ink = speech.flat_color(f"Kontur mulut {cat_id.capitalize()}", smile_rgb)
-    if len(mesh.materials) > 2:
-        mesh.materials[2] = ink
-    else:
-        mesh.materials.append(ink)
+    _set_slot(2, ink)
     mulut_obj = bpy.data.objects.get("Mulut")
     if mulut_obj and mulut_obj.data and len(mulut_obj.data.materials) > 0:
         mulut_obj.data.materials[0] = ink
-    mesh.materials.append(speech.flat_color(f"Gigi {cat_id.capitalize()}", (1.0, 0.94, 0.80)))
+    _set_slot(3, speech.flat_color(f"Gigi {cat_id.capitalize()}", (1.0, 0.98, 0.92)))
+    _set_slot(4, speech.flat_color(f"Lidah Highlight {cat_id.capitalize()}", (0.93, 0.29, 0.25)))
+
     for p in mesh.polygons:
         p.material_index = speech.MATERIALS[p.index // (speech.COLS - 1)]
     mesh.update()
+    if obj.data.shape_keys and obj.data.shape_keys.animation_data:
+        for d in list(obj.data.shape_keys.animation_data.drivers):
+            obj.data.shape_keys.animation_data.drivers.remove(d)
     obj.data = mesh
+    if old_mesh and old_mesh.users == 0:
+        bpy.data.meshes.remove(old_mesh)
 
     for name in ("Senyum.L", "Senyum.R"):
         s_obj = bpy.data.objects.get(name)
@@ -1079,8 +1093,20 @@ def main():
         out_dir = Path(argv[idx + 2])
         use_gpu = "--gpu" in argv
         render_qa_frames(cat_id, out_dir, use_gpu=use_gpu)
+    elif "--upgrade-speech" in argv:
+        cats = [a.lower() for a in argv if not a.startswith("--")] or (["popo"] + COMPATIBLE_CATS)
+        for cat_id in cats:
+            cap = cat_id.capitalize()
+            master_blend = ROOT / "characters" / cat_id / f"{cap}.blend"
+            bpy.ops.wm.open_mainfile(filepath=str(master_blend))
+            arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+            install_speech_viseme_rig(cat_id, arm)
+            bpy.context.preferences.filepaths.save_version = 0
+            bpy.ops.file.pack_all()
+            bpy.ops.wm.save_as_mainfile(filepath=str(master_blend), compress=True)
+            print(f"[upgrade-speech] Updated {master_blend.relative_to(ROOT)}", flush=True)
     else:
-        print("Specify --build, --check, or --render-qa <cat_id> <out_dir>")
+        print("Specify --build, --check, --upgrade-speech, or --render-qa <cat_id> <out_dir>")
         sys.exit(2)
 
 

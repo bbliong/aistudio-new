@@ -1,4 +1,5 @@
-import { attachNaokiActing, poseMeshyArms, softenRaisedWrists, alignNaokiFeet, fitSleeveCaps } from "./naoki_meshy.js?v=14";
+import { fitNaokiDance } from "./naoki_dance.js";
+import { attachNaokiActing, poseMeshyArms, softenRaisedWrists, alignNaokiFeet, fitSleeveCaps } from "./naoki_meshy.js?v=original7";
 import { installNaokiHands, contactPose } from "./naoki_hands.js?v=7";
 import { FINGER_NAMES, fingerCurlDegrees, fingerPreset, pawPointAmount, resolveFingerState, samplePawTrack } from "./finger_rig.js?v=3";
 import { FINGER_INK } from "./finger_ink.js";
@@ -9,11 +10,51 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { emotionalMouth, popoExpression } from "./popo_expression.js";
 import { createPopoFaceRig } from "./popo_face_rig.js";
+import { drawBlueyMouth2D } from "./bluey_mouth_canvas.js";
 import {
   SHOT05_BINGO_SCENE,
   evaluateShot05Bingo,
   mapBgPixelToThreeWorld,
 } from "./three_2d_director.js";
+
+const OPEN_MOUTH_MORPH_KEYS = new Set([
+  "Jaw Mid",
+  "Jaw Open",
+  "Mouth A",
+  "Mouth I",
+  "Mouth U",
+  "Mouth E",
+  "Mouth O",
+  "Mouth FV",
+  "Mouth SZ",
+  "Mouth L",
+  "Mouth TD",
+  "Grin",
+  "Laugh",
+  "Quiver",
+  "Snarl",
+]);
+
+/**
+ * Pure math helper: clamps additive open-mouth morph weights so blended presets
+ * never over-stack vertical jaw/dip displacements beyond ~1.12x on glTF meshes.
+ */
+export function normalizeMouthMorphWeights(weights, maxOpenSum = 1.02) {
+  const out = {};
+  let openSum = 0;
+  for (const [k, raw] of Object.entries(weights || {})) {
+    const v = Math.max(0, Number(raw) || 0);
+    out[k] = v;
+    if (OPEN_MOUTH_MORPH_KEYS.has(k)) openSum += v;
+  }
+  if (openSum > maxOpenSum && maxOpenSum > 0) {
+    const scale = maxOpenSum / openSum;
+    for (const k of OPEN_MOUTH_MORPH_KEYS) {
+      if (out[k] !== undefined) out[k] *= scale;
+    }
+  }
+  return out;
+}
 
 /**
  * Pure math helper: linearly sample [frame, x, y] gaze keyframes.
@@ -627,6 +668,7 @@ function createHaloExpressiveEyeMaterial(
   botCloseUniform,
   squintUniform,
   furRgb = [0.996, 0.953, 0.894],
+  extraUniforms = {},
 ) {
   if (eyeMap) {
     eyeMap.offset.set(0, 0);
@@ -648,6 +690,10 @@ function createHaloExpressiveEyeMaterial(
     shader.uniforms.uTopClose = topCloseUniform;
     shader.uniforms.uBotClose = botCloseUniform;
     shader.uniforms.uSquint = squintUniform;
+    shader.uniforms.uPupilScale = extraUniforms.pupilScaleUniform || { value: 1.0 };
+    shader.uniforms.uSparkle = extraUniforms.eyeSparkleUniform || { value: 0.0 };
+    shader.uniforms.uWatery = extraUniforms.wateryUniform || { value: 0.0 };
+    shader.uniforms.uLidTilt = extraUniforms.lidTiltUniform || { value: 0.0 };
     shader.uniforms.uHeadFurCol = { value: new THREE.Vector3(...pal.fur) };
     shader.uniforms.uLidInkCol = { value: new THREE.Vector3(...pal.ink) };
     shader.uniforms.uSmileLidCol = { value: new THREE.Vector3(...pal.smileLid) };
@@ -681,6 +727,10 @@ function createHaloExpressiveEyeMaterial(
         uniform float uTopClose;
         uniform float uBotClose;
         uniform float uSquint;
+        uniform float uPupilScale;
+        uniform float uSparkle;
+        uniform float uWatery;
+        uniform float uLidTilt;
         uniform vec3 uHeadFurCol;
         uniform vec3 uLidInkCol;
         uniform vec3 uSmileLidCol;
@@ -693,8 +743,20 @@ function createHaloExpressiveEyeMaterial(
         /* glsl */ `
         #ifdef USE_MAP
           vec2 safeLook = clamp(uEyeLook, vec2(-0.08, -0.06), vec2(0.08, 0.06));
-          vec2 gazeUv = clamp(vMapUv + vec2(safeLook.x, -safeLook.y), vec2(0.002), vec2(0.998));
+          float pScale = clamp(uPupilScale, 0.50, 1.85);
+          vec2 pCenter = vec2(0.546, 0.477);
+          vec2 gazeUv = clamp(pCenter + (vMapUv - pCenter) / pScale + vec2(safeLook.x, -safeLook.y), vec2(0.002), vec2(0.998));
           vec3 eyeSrgb = pow(max(texture2D(map, gazeUv).rgb, vec3(0.0)), vec3(1.0 / 2.2));
+          vec2 eyeNorm = vec2((vSenyumUv.x + 0.043) / 0.235, 1.0 - vSenyumUv.y);
+          if (uSparkle > 0.02) {
+            float isDarkPupil = clamp((0.45 - dot(eyeSrgb, vec3(0.333))) * 4.0, 0.0, 1.0);
+            vec2 pupilRel = gazeUv - pCenter;
+            float dSp1 = length((pupilRel - vec2(0.015, -0.022)) / vec2(0.015, 0.017));
+            float dSp2 = length((pupilRel - vec2(-0.014, 0.018)) / vec2(0.009, 0.010));
+            float dSp3 = length((pupilRel - vec2(0.021, 0.004)) / vec2(0.005, 0.0055));
+            float spMask = max(1.0 - smoothstep(0.84, 1.02, dSp1), max(1.0 - smoothstep(0.82, 1.02, dSp2), 1.0 - smoothstep(0.82, 1.02, dSp3)));
+            eyeSrgb = mix(eyeSrgb, vec3(1.0), spMask * isDarkPupil * clamp(uSparkle, 0.0, 1.0));
+          }
           float blinkCov = clamp((uBlinkCover - 0.90) * 10.0, 0.0, 1.0);
           eyeSrgb = mix(eyeSrgb, vec3(0.0), blinkCov);
 
@@ -705,18 +767,28 @@ function createHaloExpressiveEyeMaterial(
           float lidMask = clamp(dSmile * 180.0 + 1.65, 0.0, 1.0);
           vec3 closedLid = mix(uSmileLineCol, uSmileLidCol, lineMask);
           vec3 col = mix(eyeSrgb, closedLid, lidMask);
+          float notSmile = clamp(1.0 - uSmileLid * 2.0, 0.0, 1.0);
+          if (uWatery > 0.02 && notSmile > 0.25) {
+            float wt = clamp(uWatery, 0.0, 1.0);
+            float rimBand = (1.0 - smoothstep(-0.62, -0.30, eyeNorm.y - 0.14 * wt)) * smoothstep(-0.95, -0.55, eyeNorm.y);
+            float tearBead = 1.0 - smoothstep(0.14, 0.20, length((eyeNorm - vec2(0.45, -0.45)) / vec2(1.0, 1.15)));
+            float tearMask = max(rimBand * 0.72, tearBead * 0.92) * wt * notSmile;
+            col = mix(col, vec3(0.48, 0.84, 0.98), tearMask);
+            float glint = 1.0 - smoothstep(0.05, 0.08, length(eyeNorm - vec2(0.42, -0.38)));
+            col = mix(col, vec3(1.0), glint * wt * notSmile * 0.9);
+          }
 
           // Bingo/Bluey-style sliding Upper & Lower fur-colored eyelids with crisp dark crease
-          float notSmile = clamp(1.0 - uSmileLid * 2.0, 0.0, 1.0);
           float zNorm = 1.0 - vSenyumUv.y; // glTF flips V: v_gltf = 1 - zNorm => zNorm = 1 - uv1.y
-          float topOn = step(0.005, uTopClose) * notSmile;
-          float botOn = step(0.005, max(uBotClose, uSquint)) * notSmile;
-          float zTop = 1.05 - uTopClose * 1.10;
-          float zBot = -1.05 + uBotClose * 1.10 + uSquint * 0.18;
-          float dTop = zNorm - zTop;
+          float tiltShift = uLidTilt * vSenyumUv.x * 0.55;
+          float topOn = smoothstep(0.0, 0.05, uTopClose) * notSmile;
+          float botOn = smoothstep(0.0, 0.05, max(uBotClose, uSquint)) * notSmile;
+          float zTop = 1.06 - uTopClose * 1.10;
+          float zBot = -1.06 + max(uBotClose * 1.10, uSquint * 0.65);
+          float dTop = (zNorm + tiltShift) - zTop;
           float dBot = zBot - zNorm;
-          float topLine = clamp((dTop + 0.060) * 90.0, 0.0, 1.0) * topOn;
-          float botLine = clamp((dBot + 0.060) * 90.0, 0.0, 1.0) * botOn;
+          float topLine = clamp((dTop + 0.042) * 95.0, 0.0, 1.0) * topOn;
+          float botLine = clamp((dBot + 0.042) * 95.0, 0.0, 1.0) * botOn;
           float topFur = clamp(dTop * 90.0, 0.0, 1.0) * topOn;
           float botFur = clamp(dBot * 90.0, 0.0, 1.0) * botOn;
           float lidLineM = max(topLine, botLine);
@@ -738,6 +810,7 @@ function createHaloExpressiveRimMaterial(
   botCloseUniform,
   squintUniform,
   furRgb = [0.996, 0.953, 0.894],
+  extraUniforms = {},
 ) {
   const pal = computeHaloEyelidPalette(furRgb);
   const baseCol = new THREE.Color(0.01, 0.005, 0.003);
@@ -750,6 +823,7 @@ function createHaloExpressiveRimMaterial(
     shader.uniforms.uTopClose = topCloseUniform;
     shader.uniforms.uBotClose = botCloseUniform;
     shader.uniforms.uSquint = squintUniform;
+    shader.uniforms.uLidTilt = extraUniforms.lidTiltUniform || { value: 0.0 };
     shader.uniforms.uHeadFurCol = { value: new THREE.Vector3(...pal.fur) };
     shader.vertexShader = shader.vertexShader
       .replace(
@@ -778,6 +852,7 @@ function createHaloExpressiveRimMaterial(
         uniform float uTopClose;
         uniform float uBotClose;
         uniform float uSquint;
+        uniform float uLidTilt;
         uniform vec3 uHeadFurCol;
         varying vec2 vSenyumUv;
         `,
@@ -789,11 +864,12 @@ function createHaloExpressiveRimMaterial(
         vec3 col = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(1.0 / 2.2));
         float notSmile = clamp(1.0 - uSmileLid * 2.0, 0.0, 1.0);
         float zNorm = 1.0 - vSenyumUv.y;
-        float topOn = step(0.005, uTopClose) * notSmile;
-        float botOn = step(0.005, max(uBotClose, uSquint)) * notSmile;
+        float tiltShift = uLidTilt * vSenyumUv.x * 0.55;
+        float topOn = smoothstep(0.0, 0.05, uTopClose) * notSmile;
+        float botOn = smoothstep(0.0, 0.05, max(uBotClose, uSquint)) * notSmile;
         float zTop = 1.08 - uTopClose * 1.12;
-        float zBot = -1.08 + uBotClose * 1.12 + uSquint * 0.18;
-        float topFur = clamp((zNorm - zTop) * 90.0, 0.0, 1.0) * topOn;
+        float zBot = -1.08 + max(uBotClose * 1.12, uSquint * 0.65);
+        float topFur = clamp(((zNorm + tiltShift) - zTop) * 90.0, 0.0, 1.0) * topOn;
         float botFur = clamp((zBot - zNorm) * 90.0, 0.0, 1.0) * botOn;
         diffuseColor.rgb = mix(col, uHeadFurCol, max(topFur, botFur));
         `,
@@ -1004,6 +1080,11 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
 
   // State
   const eyeLookUniform = { value: new THREE.Vector2(0, 0) };
+  const pupilScaleUniform = { value: 1.0 };
+  const eyeSparkleUniform = { value: 0.0 };
+  const wateryUniform = { value: 0.0 };
+  const lidTiltLUniform = { value: 0.0 };
+  const lidTiltRUniform = { value: 0.0 };
   const smileLidUniform = { value: 0 };
   const blinkCoverUniform = { value: 0 };
   const topCloseLUniform = { value: 0 };
@@ -1012,6 +1093,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   const botCloseRUniform = { value: 0 };
   const squintLUniform = { value: 0 };
   const squintRUniform = { value: 0 };
+  let manualBonesOverride = null;
   const beautyMats = new Map();
   const maskMats = new Map();
   const boneMap = new Map(); // normalized bone name -> { bone, restPos, restQuat }
@@ -1050,6 +1132,14 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   let haloKelopakL = [];
   let haloKelopakR = [];
   let haloMouthCavity = [];
+  let haloStaticMouthMeshes = [];
+  let blueyMouthEnabled = false;
+  let blueyMouthMesh = null;
+  let blueyMouthCanvas = null;
+  let blueyMouthCtx = null;
+  let blueyMouthTex = null;
+  let blueyMouthLastKey = "";
+  let blueyMouthInk = "#461f10";
   let playing = true;
   let speed = 1.0;
   let currentTime = 0;
@@ -1160,7 +1250,14 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     haloKelopakR = [];
     flatFaceLayers.clear();
     haloMouthCavity = [];
+    haloStaticMouthMeshes = [];
     haloArmMeshes = [];
+    if (blueyMouthMesh && blueyMouthMesh.parent) blueyMouthMesh.parent.remove(blueyMouthMesh);
+    blueyMouthMesh = null;
+    blueyMouthCanvas = null;
+    blueyMouthCtx = null;
+    if (blueyMouthTex) { blueyMouthTex.dispose(); blueyMouthTex = null; }
+    blueyMouthLastKey = "";
     humanShapes.length = 0;
     directMouthOverride = handPoseOverride = manualFace = null;
     if (catalogProp) catalogProp.visible = false;
@@ -1269,7 +1366,11 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
           /^Mulut/i.test(meshName) ||
           /^Mulut/i.test(parentName)
         ) {
-          haloMouthCavity.push(obj);
+          if (obj.morphTargetDictionary && "Jaw Open" in obj.morphTargetDictionary) {
+            haloMouthCavity.push(obj);
+          } else {
+            haloStaticMouthMeshes.push(obj);
+          }
         }
         if (obj.morphTargetDictionary && "Kepal" in obj.morphTargetDictionary) {
           haloArmMeshes.push(obj);
@@ -1288,9 +1389,16 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         const shadeTint = info.role === "tail" ? [0.955, 0.935, 0.91] : [1.0, 1.0, 1.0];
         const bMat =
           useExprEye && isRimMat
-            ? createHaloExpressiveRimMaterial(origMat, smileLidUniform, tU, bU, sU, lidFurRgb)
+            ? createHaloExpressiveRimMaterial(origMat, smileLidUniform, tU, bU, sU, lidFurRgb, {
+                lidTiltUniform: isRightSide ? lidTiltRUniform : lidTiltLUniform,
+              })
             : useExprEye && origMap
-              ? createHaloExpressiveEyeMaterial(origMap, eyeLookUniform, smileLidUniform, blinkCoverUniform, tU, bU, sU, lidFurRgb)
+              ? createHaloExpressiveEyeMaterial(origMap, eyeLookUniform, smileLidUniform, blinkCoverUniform, tU, bU, sU, lidFurRgb, {
+                  pupilScaleUniform,
+                  eyeSparkleUniform,
+                  wateryUniform,
+                  lidTiltUniform: isRightSide ? lidTiltRUniform : lidTiltLUniform,
+                })
               : info.role === "eye" && origMap && !isRimMat
                 ? createEyeMaterial(origMap, eyeLookUniform, false)
                 : createHaloUnlitMaterial(origMat, {
@@ -1370,16 +1478,45 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       if (indices.includes(-1)) throw new Error("Rig Meshy Naoki tidak cocok");
       body.bind(new THREE.Skeleton(indices.map(i => capturedSkeleton.bones[i]),
         indices.map(i => capturedSkeleton.boneInverses[i])), new THREE.Matrix4());
-      // Meshy islands have very narrow gutters. Coarser mip levels bleed
-      // unrelated fabric and hair colours into the cheek and forehead.
-      const atlas = body.material.map;
-      atlas.generateMipmaps = false;
-      atlas.minFilter = THREE.LinearFilter;
-      atlas.magFilter = THREE.LinearFilter;
-      body.material = createHaloUnlitMaterial(body.material);
-      fitSleeveCaps(body.geometry);
-      alignNaokiFeet(body.geometry);
-      body.updateExpression = attachNaokiActing(body.material);
+      if (meta.glb.includes("naoki_remesh")) {
+        body.userData.originalMeshy = true;
+        const key = new THREE.DirectionalLight(0xfff5e9, 1.25);
+        key.position.set(-3, 5, 5);
+        root.add(key, new THREE.HemisphereLight(0xfffcf5, 0xffe2cf, 2.45));
+        body.material.normalScale.set(.55, .55);
+        body.material.onBeforeCompile = shader => {
+          // Grade the original atlas in display space. Use the unlit hue so
+          // the jacket and trim keep their palette as the rig turns.
+          shader.fragmentShader = shader.fragmentShader.replace(
+            "#include <colorspace_fragment>", `
+              vec3 paint = sRGBTransferOETF(diffuseColor).rgb;
+              vec3 lit = sRGBTransferOETF(gl_FragColor).rgb;
+              float blue = smoothstep(.08,.30,paint.b-paint.r);
+              float gold = smoothstep(.22,.44,paint.g-paint.b);
+              float peach = smoothstep(.12,.29,paint.r-paint.g)
+                * smoothstep(.38,.62,paint.g) * (1.0-gold);
+              float dark = 1.0-smoothstep(.10,.32,max(paint.r,max(paint.g,paint.b)));
+              vec3 pastel = paint + dark*vec3(.135,.092,.082);
+              pastel = mix(pastel,vec3(.45,.72,.84),.78*blue);
+              pastel = mix(pastel,vec3(1.0,.87,.56),.72*gold);
+              pastel = mix(pastel,vec3(1.0,.785,.66),.48*peach);
+              float shade = 1.0-smoothstep(.16,.38,dot(normal,normalize(vec3(-.45,.72,.62))));
+              pastel *= mix(vec3(1.),vec3(.94,.90,.89),shade);
+              gl_FragColor.rgb = mix(pastel,lit,.31);
+            `);
+        };
+      } else {
+        // Meshy islands have very narrow gutters. Coarser mip levels bleed
+        // unrelated fabric and hair colours into the cheek and forehead.
+        const atlas = body.material.map;
+        atlas.generateMipmaps = false;
+        atlas.minFilter = THREE.LinearFilter;
+        atlas.magFilter = THREE.LinearFilter;
+        body.material = createHaloUnlitMaterial(body.material);
+        fitSleeveCaps(body.geometry);
+        alignNaokiFeet(body.geometry);
+        body.updateExpression = attachNaokiActing(body.material);
+      }
       body.frustumCulled = false;
       // The former meshes are animation sources only, including during speech.
       root.traverse(part => { if (part.isMesh) part.layers.disableAll(); });
@@ -1441,7 +1578,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         maskMats.set(mesh,createOutlineMaskMaterial(outlineTex,id,meta.outlineColor));
         beautyMats.set(mesh,mesh.material);
       };
-      meshyBody.updateHands = installNaokiHands(THREE,meshyBody,handAsset.scene,boneMap,register);
+      if (!meshyBody.userData.originalMeshy) meshyBody.updateHands = installNaokiHands(THREE,meshyBody,handAsset.scene,boneMap,register);
       const ball = new THREE.Mesh(new THREE.SphereGeometry(1,48,32),
         new THREE.MeshBasicMaterial({vertexColors:true}));
       const vertices=ball.geometry.attributes.position;
@@ -1482,8 +1619,49 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       partner.removeFromParent();
       meshyBody.props={ball,star,partner};
     }
-    if (meta.id === "popo_bicara" || (isHaloCat && boneMap.has("Head") && boneMap.has("Brow.L"))) {
+    // Popo's expressive rig requires the complete ear set. Other Halo packs
+    // may share Head/Brow bones while intentionally omitting Popo's ear bones.
+    if (meta.id === "popo_bicara" || meta.characterId === "popo" || meta.id === "popo_showcase") {
       popoRig = createPopoFaceRig(boneMap);
+    }
+    if (isHaloCat && !human && boneMap.has("Head")) {
+      const headBone = boneMap.get("Head").bone;
+      const geo = new THREE.PlaneGeometry(0.64, 0.44, 16, 8);
+      const posAttr = geo.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        const vx = posAttr.getX(i);
+        const vy = posAttr.getY(i);
+        const vz = 0.734 - 1.32 * vx * vx;
+        posAttr.setXYZ(i, vx, vy + 0.165, vz);
+      }
+      geo.computeVertexNormals();
+      blueyMouthCanvas = document.createElement("canvas");
+      blueyMouthCanvas.width = 512;
+      blueyMouthCanvas.height = 352;
+      blueyMouthCtx = blueyMouthCanvas.getContext("2d");
+      blueyMouthTex = new THREE.CanvasTexture(blueyMouthCanvas);
+      blueyMouthTex.colorSpace = THREE.SRGBColorSpace;
+      blueyMouthTex.minFilter = THREE.LinearFilter;
+      blueyMouthTex.magFilter = THREE.LinearFilter;
+      const furL = meta?.eyelidColors?.L || [0.996, 0.953, 0.894];
+      const pal = computeHaloEyelidPalette(furL);
+      blueyMouthInk = `#${[pal.ink[0], pal.ink[1], pal.ink[2]]
+        .map((c) => Math.max(0, Math.min(255, Math.round(Math.pow(c, 1 / 2.2) * 255))).toString(16).padStart(2, "0"))
+        .join("")}`;
+      const bMouthMat = new THREE.MeshBasicMaterial({
+        map: blueyMouthTex,
+        transparent: true,
+        alphaTest: 0.02,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      blueyMouthMesh = new THREE.Mesh(geo, bMouthMat);
+      blueyMouthMesh.name = "Popo_BlueyMouth2D";
+      blueyMouthMesh.renderOrder = 12;
+      blueyMouthMesh.visible = blueyMouthEnabled;
+      headBone.add(blueyMouthMesh);
+      nonMaskObjects.push(blueyMouthMesh);
+      blueyMouthLastKey = "";
     }
     mixer = new THREE.AnimationMixer(root);
     defaultClips = gltf.animations || [];
@@ -1552,6 +1730,11 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
 
   function applyFaceControls(face) {
     eyeLookUniform.value.set(face.eyeLookX ?? 0, face.eyeLookY ?? 0);
+    pupilScaleUniform.value = face.pupilScale ?? 1.0;
+    eyeSparkleUniform.value = face.sparkle ?? 0.0;
+    wateryUniform.value = face.watery ?? 0.0;
+    lidTiltLUniform.value = face.lidTiltL ?? face.lidTilt ?? 0.0;
+    lidTiltRUniform.value = -(face.lidTiltR ?? face.lidTilt ?? 0.0);
     setMorph(bodyMesh, "Smile", face.smile ?? 0);
     setMorph(bodyMesh, "Sad", face.sad ?? 0);
     setMorph(bodyMesh, "Mouth A", face.mouthA ?? 0);
@@ -1657,15 +1840,19 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
 
       const browHappy = face.browHappy ?? 0;
       const browSad = Math.max(face.browSad ?? 0, cryAmount);
+      const browMad = face.browMad ?? 0;
       const browSadGain = Number(meta?.npr?.browSadGain) > 0 ? Number(meta.npr.browSadGain) : 1;
-      const browLift = browHappy * 0.07 - browSad * 0.04 + cryAmount * 0.064;
-      const browTilt = browHappy * 0.14 - browSad * 0.22 * browSadGain;
-      for (const [bName, sign] of [
-        ["Brow.L", 1],
-        ["Brow.R", -1],
+      for (const [bName, sign, suf] of [
+        ["Brow.L", 1, "L"],
+        ["Brow.R", -1, "R"],
       ]) {
-        const bEntry = boneMap.get(bName) ?? (flatFaceLayers.size ? boneMap.get(bName.replace(".", "")) : null);
+        const bEntry = boneMap.get(bName) ?? boneMap.get(bName.replace(/\./g, "")) ?? null;
         if (!bEntry) continue;
+        const bh = face[`browHappy${suf}`] ?? browHappy;
+        const bs = face[`browSad${suf}`] ?? browSad;
+        const bm = face[`browMad${suf}`] ?? browMad;
+        const browLift = bh * 0.15 + bs * 0.08 - bm * 0.055 + cryAmount * 0.064;
+        const browTilt = bh * 0.22 - bs * 0.38 * browSadGain + bm * 0.34;
         bEntry.bone.position.set(bEntry.restPos.x, bEntry.restPos.y + browLift, bEntry.restPos.z);
         tmpEuler.set(0, 0, sign * browTilt, "ZYX");
         tmpQuat.setFromEuler(tmpEuler);
@@ -1678,7 +1865,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     if (!meta?.mouthShapes) return;
     const jaw = face ? Math.max(face.mouthA ?? 0, face.mouthA2 ?? 0, face.mouthO ?? 0)
       : sampleScalarAtFrame(meta.jawKeys, frame, 0);
-    const weights = emotionalMouth(mouthControl ?? {face}, jaw, mouthControl?.seconds ?? currentTime, pose);
+    const rawWeights = emotionalMouth(mouthControl ?? {face}, jaw, mouthControl?.seconds ?? currentTime, pose);
+    const weights = normalizeMouthMorphWeights(rawWeights);
     for (const mesh of haloMouthCavity) {
       for (const key of meta.mouthShapes) setMorph(mesh, key, weights[key] ?? 0);
     }
@@ -1882,10 +2070,29 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       mixer.update(0);
     }
     applyFingerRig(evalTime);
+    if (manualBonesOverride) {
+      for (const [bName, deg] of Object.entries(manualBonesOverride)) {
+        const entry = boneMap.get(bName) || boneMap.get(bName.replace(/\./g, ""));
+        if (!entry || !Array.isArray(deg) || deg.length < 3) continue;
+        tmpEuler.set(
+          THREE.MathUtils.degToRad(deg[0] || 0),
+          THREE.MathUtils.degToRad(deg[1] || 0),
+          THREE.MathUtils.degToRad(deg[2] || 0),
+          "ZYX",
+        );
+        tmpQuat.setFromEuler(tmpEuler);
+        entry.bone.quaternion.copy(entry.restQuat).multiply(tmpQuat);
+      }
+    }
 
     if (manualFace) {
       applyFaceControls(flatFace ? { ...manualFace, ...flatFace } : manualFace);
     } else {
+      pupilScaleUniform.value = 1.0;
+      eyeSparkleUniform.value = 0.0;
+      wateryUniform.value = 0.0;
+      lidTiltLUniform.value = 0.0;
+      lidTiltRUniform.value = 0.0;
       if (meta?.eyeLookKeys) {
         const g = sampleEyeLookAtFrame(meta.eyeLookKeys, frame);
         eyeLookUniform.value.set(g.x, g.y);
@@ -1919,11 +2126,41 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       applyPopoEyes(pose);
     }
     if (!humanShapes.length) applyMouth(frame, manualFace, pose);
+    let activeMouthWeights = null;
     if (!humanShapes.length && directMouthOverride) {
+      activeMouthWeights = flatFace?.mouth ?? directMouthOverride;
+      const gltfWeights = normalizeMouthMorphWeights(activeMouthWeights);
       for (const mesh of haloMouthCavity) {
         if (!mesh.morphTargetDictionary || !mesh.morphTargetInfluences) continue;
         for (const [k, idx] of Object.entries(mesh.morphTargetDictionary)) {
-          mesh.morphTargetInfluences[idx] = (flatFace?.mouth ?? directMouthOverride)[k] ?? 0;
+          mesh.morphTargetInfluences[idx] = gltfWeights[k] ?? 0;
+        }
+      }
+    }
+    if (blueyMouthMesh && blueyMouthCtx && blueyMouthTex) {
+      const use2DMouth = Boolean(blueyMouthEnabled);
+      blueyMouthMesh.visible = use2DMouth;
+      for (const m of [...haloMouthCavity, ...haloStaticMouthMeshes]) m.visible = !use2DMouth;
+      if (use2DMouth) {
+        const w = activeMouthWeights || (() => {
+          const out = {};
+          const m = haloMouthCavity[0];
+          if (m?.morphTargetDictionary && m?.morphTargetInfluences) {
+            for (const [k, idx] of Object.entries(m.morphTargetDictionary)) out[k] = m.morphTargetInfluences[idx] || 0;
+          }
+          return out;
+        })();
+        const key = Object.entries(w).map(([k, v]) => `${k}:${Number(v || 0).toFixed(3)}`).join("|") + "|" + blueyMouthInk;
+        if (key !== blueyMouthLastKey) {
+          blueyMouthLastKey = key;
+          drawBlueyMouth2D(
+            blueyMouthCtx,
+            blueyMouthCanvas.width,
+            blueyMouthCanvas.height,
+            w,
+            blueyMouthInk,
+          );
+          blueyMouthTex.needsUpdate = true;
         }
       }
     }
@@ -1945,7 +2182,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     if (eyeRingsMesh) eyeRingsMesh.visible = isClosed;
     if (closedSmileMesh) closedSmileMesh.visible = isClosed;
 
-    meshyBody?.updateExpression(activeClipName, evalTime / duration, evalTime, manualFace, directMouthOverride);
+    meshyBody?.updateExpression?.(activeClipName, evalTime / duration, evalTime, manualFace, directMouthOverride);
     if (humanShapes.length) {
       const pose = naokiPerformance(activeClipName, evalTime / duration, evalTime,
         manualFace, directMouthOverride, handPoseOverride);
@@ -2016,10 +2253,11 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       }
       characterRoot.add(prop);
     }
-    const restoreArms = halo ? poseMeshyArms(
+    const fitDance = meshyBody?.userData.originalMeshy && /^AN_Mixamo_(GangnamStyle|MacarenaDance)$/.test(activeClipName);
+    const restoreArms = fitDance ? fitNaokiDance(boneMap) : halo ? poseMeshyArms(
       boneMap, activeClipName ?? "", time / duration, manualFace?.intensity, !meshyBody,contact) : null;
     const restoreWrists = halo ? softenRaisedWrists(boneMap) : null;
-    meshyBody?.updateHands(activeClipName ?? "",time/duration,time,
+    meshyBody?.updateHands?.(activeClipName ?? "",time/duration,time,
       handPoseOverride ?? (reachTarget ? {Genggam:.78} : null));
     const savedVis = nonMaskObjects.map((o) => o.visible);
     shadowMesh.visible = false;
@@ -2460,6 +2698,17 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     setTransform,
     setOutlineWidth,
     setManualFace,
+    setBlueyMouth(enabled) {
+      blueyMouthEnabled = Boolean(enabled);
+      blueyMouthLastKey = "";
+      applyStateAtTime(currentTime);
+      renderFrame();
+    },
+    setManualBones(bonesMap) {
+      manualBonesOverride = bonesMap ? { ...bonesMap } : null;
+      applyStateAtTime(currentTime);
+      renderFrame();
+    },
     setMouth(control) {
       setTime(currentTime, control);
     },

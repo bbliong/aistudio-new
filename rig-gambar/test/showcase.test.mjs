@@ -308,7 +308,7 @@ test("Naoki R4 preserves v2 Draco and bind data with every catalog action plus D
   const manifest = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/halo_clips_manifest.json")));
   const expected = [...manifest.catalog, ...manifest.extreme].map((c) => c.action);
   const animNames = flat.gltf.animations.map((a) => a.name);
-  assert.equal(animNames.length, 78);
+  assert.equal(animNames.length, 327);
   assert.ok(animNames.includes(meta.defaultClip));
   const joints = flat.gltf.skins[0].joints;
   const signatures = new Set();
@@ -1112,9 +1112,9 @@ test("motion slider: one horizontal card slider, SVG scene per clip, detail only
   for (const i of items) assert.ok(motionDescription(i).length > 10);
 });
 
-test("Naoki showcase satu GLB: badan Meshy + tangan + partner di naoki_final.glb", () => {
+test("Naoki showcase satu GLB: badan Meshy + tangan + partner di naoki_remesh.glb", () => {
   const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
-  assert.equal(meta.glb, "/shared/characters/naoki/naoki_final.glb");
+  assert.equal(meta.glb, "/shared/characters/naoki/naoki_remesh.glb");
   const final = readGltfRaw(meta.glb);
   const names = final.gltf.nodes.map((n) => n.name);
   assert.ok(names.includes("NaokiMeshyBody"), "badan Meshy hilang");
@@ -1124,7 +1124,175 @@ test("Naoki showcase satu GLB: badan Meshy + tangan + partner di naoki_final.glb
     for (let i = 0; i < 4; i++)
       assert.ok(names.includes("DonorTanganjari" + i + side), "jari " + i + side + " hilang");
   }
-  assert.equal(final.gltf.animations.length, 78);
+  assert.equal(final.gltf.animations.length, 327);
+  const original = readGltfRaw("/shared/characters/naoki/naoki_final.glb").gltf;
+  assert.deepEqual(final.gltf.animations.slice(0, 78), original.animations);
+  assert.equal(final.gltf.animations.filter(a=>a.name.startsWith("AN_Mixamo_")).length, 30);
+  const body = final.gltf.nodes.find(n=>n.name==="NaokiMeshyBody");
+  const attrs = final.gltf.meshes[body.mesh].primitives[0].attributes;
+  for (const key of ["POSITION","JOINTS_0","WEIGHTS_0","TEXCOORD_0"]) assert.equal(final.gltf.accessors[attrs[key]].count,11700);
   const stage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/engine/three_2d_stage.js"), "utf8");
   assert.doesNotMatch(stage, /loadAsync\("[^"]*(naoki_meshy|naoki_showcase|ido_showcase)\.glb/);
+});
+
+test("Unified non-Meshy showcase: 11 kucing 305 anims, 2 shared FBX bundles, dan viewer single-GLB", () => {
+  for (const c of SHOWCASE_CHARACTERS.filter((x) => x.rigType === "halo_cat")) {
+    const glb = readGltfRaw(`/shared/characters/${c.id}/${c.id}_showcase.glb`).gltf;
+    assert.equal(glb.animations.length, 305, `${c.id}_showcase.glb expected 305 animations`);
+  }
+  for (const fbx of ["/shared/animations/halo_animations_all.fbx", "/shared/animations/naoki_animations_all.fbx"]) {
+    const p = resolveMount(fbx);
+    assert.ok(fs.existsSync(p), `Missing shared FBX ${fbx}`);
+    assert.ok(fs.statSync(p).size > 5_000_000, `Shared FBX unexpectedly small: ${fbx}`);
+  }
+  const unified = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/showcase_all_manifest.json"), "utf8"));
+  assert.equal(unified.haloTotalClips, 304);
+  assert.equal(unified.naokiTotalClips, 326);
+  const showcaseHtml = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  assert.ok(showcaseHtml.includes("/shared/animations/showcase_all_manifest.json"));
+  assert.ok(!showcaseHtml.includes('loadAnimationLibrary("/shared/animations/halo_clips_all.glb")'));
+});
+
+test("Naoki original Meshy keeps its scan, PBR textures and attached fingers", () => {
+  const {gltf, floats, accessorBytes} = readGltfRaw("/shared/characters/naoki/naoki_remesh.glb");
+  const body = gltf.nodes.find(n => n.name === "NaokiMeshyBody");
+  const primitive = gltf.meshes[body.mesh].primitives[0];
+  assert.equal(gltf.accessors[primitive.indices].count, 31152);
+  const mat = gltf.materials[primitive.material];
+  const maps = [mat.normalTexture, mat.pbrMetallicRoughness.baseColorTexture,
+    mat.pbrMetallicRoughness.metallicRoughnessTexture];
+  assert.equal(new Set(maps.map(m => gltf.textures[m.index].extensions.EXT_texture_webp.source)).size, 3);
+  const a = primitive.attributes, p = floats(a.POSITION), w = floats(a.WEIGHTS_0);
+  const joints = accessorBytes(a.JOINTS_0);
+  const bones = gltf.skins[body.skin].joints.map(i => gltf.nodes[i].name);
+  for (let i=0; i<p.length/3; i++) {
+    const k=i*4;
+    assert.ok(Math.abs(1-w[k]-w[k+1]-w[k+2]-w[k+3]) < 1e-5);
+    if (p[3*i+1] > 1.01) {
+      assert.equal(bones[joints[k]], "Head");
+      assert.equal(w[k],1);
+    }
+    if (Math.abs(p[3*i]) > .39 && p[3*i+1] < .49) {
+      assert.match(bones[joints[k+1]], /^Hand\.[LR]$/);
+      assert.equal(w[k+1],1);
+    }
+  }
+});
+
+test("Bluey 25 expression samples for Popo are pure, valid, and paired with review-bluey-popo.html", async () => {
+  const {
+    BLUEY_POPO_NEUTRAL,
+    BLUEY_POPO_SAMPLES,
+    evaluateBlueyPopoSample,
+    evaluateBlueyPopoScene,
+    evaluateBlueyPopoTransition,
+    getBlueyPopoSample,
+    sampleBlueyPopoActingEnvelope,
+    sampleBlueyPopoTransitionEnvelope,
+  } = await import("../engine/bluey_popo_samples.js");
+
+  assert.equal(BLUEY_POPO_SAMPLES.length, 25);
+  const ids = new Set(BLUEY_POPO_SAMPLES.map((s) => s.id));
+  assert.equal(ids.size, 25);
+
+  const popoMeta = JSON.parse(fs.readFileSync(resolveMount("/shared/characters/popo/popo_showcase_meta.json"), "utf8"));
+  const validMouthKeys = new Set(popoMeta.mouthShapes);
+
+  for (const s of BLUEY_POPO_SAMPLES) {
+    assert.ok(s.expr && s.gesture && s.moment, `${s.id} missing verbatim fields`);
+    const refPath = resolveMount(s.refImage);
+    assert.ok(fs.existsSync(refPath), `Missing reference image for ${s.id}: ${refPath}`);
+
+    for (const mouthKey of Object.keys(s.mouth)) {
+      assert.ok(validMouthKeys.has(mouthKey), `${s.id} unknown mouth morph ${mouthKey}`);
+    }
+
+    const atZero = evaluateBlueyPopoSample(s.id, 0);
+    assert.deepEqual(atZero.face, BLUEY_POPO_NEUTRAL.face);
+    assert.deepEqual(atZero.mouth, BLUEY_POPO_NEUTRAL.mouth);
+
+    const atHalf = evaluateBlueyPopoSample(s.id, 0.5);
+    const atFull = evaluateBlueyPopoSample(s.id, 1);
+    assert.equal(getBlueyPopoSample(s.id).id, s.id);
+    assert.ok(Number.isFinite(atHalf.face.pupilScale));
+    assert.ok(atFull.face.pupilScale >= 0.5 && atFull.face.pupilScale <= 1.7);
+  }
+
+  // Transition envelope: quick attack (<0.22), long hold (>0.50 of cycle), non-zero emotional quiver feel
+  const attackEnv = sampleBlueyPopoTransitionEnvelope(0.18);
+  const holdStart = sampleBlueyPopoTransitionEnvelope(0.25);
+  const holdLate = sampleBlueyPopoTransitionEnvelope(0.75);
+  assert.equal(attackEnv.phase, "attack");
+  assert.equal(holdStart.phase, "hold");
+  assert.equal(holdLate.phase, "hold");
+  assert.equal(holdLate.holdAmount, 1);
+
+  const cleanHoldA = evaluateBlueyPopoTransition("please_face", 0.45, 0.11);
+  const cleanHoldB = evaluateBlueyPopoTransition("please_face", 0.45, 0.145);
+  assert.deepEqual(cleanHoldA.bones.Head, cleanHoldB.bones.Head, "quiver is off by default during hold");
+
+  const qA = evaluateBlueyPopoTransition("please_face", 0.45, 0.11, { feel: true });
+  const qB = evaluateBlueyPopoTransition("please_face", 0.45, 0.145, { feel: true });
+  assert.notDeepEqual(qA.bones.Head, qB.bones.Head, "optional feel quiver should animate Head during hold");
+
+  const { deriveBlueyMouthParams } = await import("../engine/bluey_mouth_canvas.js");
+  const laughM = deriveBlueyMouthParams({ Smile: 0.4, Laugh: 0.9, "Jaw Open": 0.8, "Mouth A": 0.55 });
+  assert.equal(laughM.mode, "open");
+  assert.ok(laughM.showTeeth > 0.5);
+  assert.ok(laughM.widthFactor > 0.7);
+  const nervousM = deriveBlueyMouthParams({ Smile: 0.85, "Mouth I": 0.78, "Mouth SZ": 0.45, Grin: 0.08 });
+  assert.equal(nervousM.mode, "clenched");
+  assert.ok(nervousM.clenched > 0.6);
+  const panicM = deriveBlueyMouthParams({ "Jaw Open": 0.96, "Mouth A": 0.72, "Mouth O": 0.40, Frown: 0.35 });
+  assert.equal(panicM.mode, "open");
+  assert.ok(panicM.showTeeth > 0.5, "panicked open mouth must show upper teeth");
+  assert.ok(panicM.showLowerTeeth > 0.15, "panicked open mouth shows lower teeth");
+  const yawnM = deriveBlueyMouthParams({ "Jaw Open": 0.90, "Mouth O": 0.72, "Mouth A": 0.35 });
+  assert.ok(yawnM.showTeeth > 0.5, "yawn open mouth keeps upper teeth visible");
+
+  const { normalizeMouthMorphWeights } = await import("../engine/three_2d_stage.js");
+  const solo = normalizeMouthMorphWeights({ "Jaw Open": 1.0, Smile: 0.4 });
+  assert.equal(solo["Jaw Open"], 1.0);
+  assert.equal(solo.Smile, 0.4);
+  const stacked = normalizeMouthMorphWeights({ Laugh: 0.95, "Jaw Open": 0.80, "Mouth A": 0.55, Smile: 0.35 });
+  const stackedOpenSum = stacked.Laugh + stacked["Jaw Open"] + stacked["Mouth A"];
+  assert.ok(Math.abs(stackedOpenSum - 1.02) < 1e-6, "stacked open mouth morphs normalize to 1.02");
+  assert.equal(stacked.Smile, 0.35, "corner Smile stays unscaled");
+
+  // 3.6s 3-phase living scene acting (Sebelum -> Puncak -> Pulih) with Tail.01..04, sub-motion, & blink
+  const envSeb = sampleBlueyPopoActingEnvelope(0.10);
+  const envPun = sampleBlueyPopoActingEnvelope(0.45);
+  const envPul = sampleBlueyPopoActingEnvelope(0.855);
+  assert.equal(envSeb.phaseKey, "sebelum");
+  assert.equal(envPun.phaseKey, "puncak");
+  assert.equal(envPul.phaseKey, "pulih");
+  assert.ok(envPul.recBlink > 0.8, "Pulih phase includes natural 2-frame blink");
+
+  for (const s of BLUEY_POPO_SAMPLES) {
+    const sc = evaluateBlueyPopoScene(s.id, 0.45, 3.6);
+    for (const tb of ["Tail.01", "Tail.02", "Tail.03", "Tail.04"]) {
+      assert.ok(Array.isArray(sc.bones[tb]), `${s.id} scene animates ${tb}`);
+    }
+  }
+  const waveA = evaluateBlueyPopoScene("wave_hello", 0.32, 3.6);
+  const waveB = evaluateBlueyPopoScene("wave_hello", 0.44, 3.6);
+  assert.notDeepEqual(waveA.bones["Forearm.L"], waveB.bones["Forearm.L"], "wave_hello actively waves Forearm.L");
+  assert.notDeepEqual(waveA.bones["Tail.01"], waveB.bones["Tail.01"], "wave_hello wags tail dynamically");
+  assert.notDeepEqual(waveA.mouth["Jaw Open"], waveB.mouth["Jaw Open"], "wave_hello chats in Puncak");
+  const yawnMid = evaluateBlueyPopoScene("yawn_exhausted", 0.45, 3.6);
+  assert.ok(yawnMid.mouth["Mouth O"] > 0.6, "yawn_stretch opens wide at peak yawn");
+  const waveBlink = evaluateBlueyPopoScene("wave_hello", 0.855, 3.6);
+  assert.ok(waveBlink.face.blinkTopL < 0.25, "Pulih blinks naturally on wave_hello recovery");
+
+  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/review-bluey-popo.html"), "utf8");
+  assert.match(page, /<script type="importmap">/);
+  assert.match(page, /three_2d_stage\.js/);
+  assert.match(page, /bluey_popo_samples\.js/);
+  assert.match(page, /evaluateBlueyPopoScene/);
+  assert.match(page, /popo_showcase_meta\.json/);
+  assert.match(page, /id="sampleStrip"/);
+  assert.match(page, /id="rngScenePhase"/);
+  assert.match(page, /id="stageCanvas"/);
+  assert.match(page, /id="btnSnap"/);
+  assert.match(page, /id="chkFeel"/);
 });

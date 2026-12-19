@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23f97316'/></svg>" />
+  <title>Review 25 Ekspresi Bluey → Popo (3D-to-2D)</title>
+  <style>
+    :root {
+      --bg: #fdf6ec;
+      --panel: #fffdf8;
+      --panel-2: #fff7ea;
+      --border: #f0ddc4;
+      --text: #2e2118;
+      --muted: #8a6f55;
+      --accent: #f97316;
+      --accent-2: #ea580c;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+    }
+    .app {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand-title { font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12.5px; color: var(--muted); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--accent-2); border-color: var(--accent); }
+    .review-summary {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cat-tab {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent-2);
+    }
+    .sample-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      scrollbar-width: thin;
+      scroll-behavior: smooth;
+    }
+    .sample-btn {
+      flex: 0 0 232px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.12s, background 0.12s, transform 0.1s;
+    }
+    .sample-btn:hover { border-color: #f5b97a; transform: translateY(-1px); }
+    .sample-btn.active {
+      border-color: var(--accent);
+      background: #ffedd5;
+      box-shadow: 0 0 0 1.5px var(--accent) inset;
+    }
+    .sample-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: #f5eadb;
+    }
+    .sample-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .sample-num { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sample-name { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sample-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d6c5b3;
+      flex-shrink: 0;
+    }
+    .sample-status-dot.pass { background: var(--ok); }
+    .sample-status-dot.revise { background: var(--warn); }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.95fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 16px rgba(154, 90, 20, 0.06);
+    }
+
+    .stage-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 66vh;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f7ead2;
+      box-shadow: 0 6px 24px rgba(154, 90, 20, 0.11);
+    }
+    #stageCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #stageCanvas:active { cursor: grabbing; }
+    .loading-mask {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(253, 246, 236, 0.85);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      z-index: 5;
+    }
+    .loading-mask.show { display: flex; }
+    .stage-hud {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .hud-box {
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+    .hud-title { font-size: 13px; font-weight: 800; }
+    .hud-sub { font-size: 11px; color: var(--muted); }
+    .spin-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      pointer-events: none;
+      background: rgba(255, 253, 248, 0.88);
+      color: #7c5a36;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .controls-grid { grid-template-columns: 1fr; }
+    }
+    .ctrl-group { display: flex; flex-direction: column; gap: 5px; }
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .ctrl-label b { color: var(--text); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.active { background: var(--accent); color: #fff; border-color: var(--accent-2); }
+    .btn.ok.active { background: var(--ok); color: #fff; border-color: #15803d; }
+    .btn.warn.active { background: var(--warn); color: #fff; border-color: #b45309; }
+    select, input[type="range"], textarea {
+      font: inherit;
+    }
+    select {
+      padding: 6px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .review-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .ref-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .ref-title { font-size: 15px; font-weight: 800; }
+    .cat-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      white-space: nowrap;
+    }
+    .ref-img-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff7ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+    .ref-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .ref-caption { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+
+    .spec-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .spec-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 10px;
+    }
+    .spec-k { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .spec-v { font-size: 12.5px; font-weight: 600; margin-top: 2px; line-height: 1.4; }
+
+    .param-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .param-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 58px;
+      resize: vertical;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      padding: 7px 10px;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 16, 10, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 24px;
+    }
+    .lightbox.show { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 14px; background: #fff; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/three.module.js",
+      "three/examples/jsm/": "/vendor/three/examples/jsm/",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">Review 25 Ekspresi Bluey → Popo (3D-to-2D)</div>
+      <div class="brand-sub">Perbandingan side-by-side 25 referensi Bluey lintas seluruh kategori emosi &amp; gestur pada rig 54-tulang + alis + shader mata + morph mulut Popo</div>
+    </div>
+    <div class="nav-links">
+      <span id="reviewSummary" class="review-summary">0/25 Sesuai</span>
+      <a href="/references/bluey-reference/expressions/index.html" target="_blank">Katalog Bluey ↗</a>
+      <a href="/showcase-karakter.html">Showcase Karakter ↗</a>
+    </div>
+  </header>
+
+  <div class="cat-bar">
+    <div id="catTabs" class="cat-tabs" role="tablist" aria-label="Filter kategori emosi"></div>
+    <div class="btn-row">
+      <button id="btnPrevSample" class="btn" type="button">← Sebelumnya</button>
+      <button id="btnNextSample" class="btn" type="button">Berikutnya →</button>
+    </div>
+  </div>
+  <section id="sampleStrip" class="sample-strip" aria-label="Pilih 15 sampel ekspresi Bluey"></section>
+
+  <main class="workspace">
+    <section class="stage-col">
+      <div class="canvas-wrap">
+        <canvas id="stageCanvas"></canvas>
+        <div id="loadingMask" class="loading-mask show">Memuat Popo 3D-to-2D (54 tulang + shader mata Bluey)...</div>
+        <div class="stage-hud">
+          <div class="hud-box">
+            <div id="hudTitle" class="hud-title">Popo — Muka "Please"</div>
+            <div id="hudSub" class="hud-sub">Intensitas 100% · Kamera Closeup · Lens 150mm</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-title">Popo (54 Tulang)</div>
+            <div class="hud-sub">20 Morph Mulut · v3-paw · popo_expressive</div>
+          </div>
+        </div>
+        <div class="spin-hint">Geser canvas untuk putar Popo · Scroll untuk zoom</div>
+      </div>
+
+      <div class="card controls-grid">
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Adegan 3 Fase (Sebelum → Pulih)</span>
+            <b id="valScenePhase" style="white-space:nowrap;">Puncak · 1.4s / 3.6s</b>
+          </div>
+          <input id="rngScenePhase" type="range" min="0" max="1000" value="350" />
+          <div class="ctrl-label" style="margin-top:4px;">
+            <span>Intensitas Pose Statis</span>
+            <b id="valIntensity">100%</b>
+          </div>
+          <input id="rngIntensity" type="range" min="0" max="100" value="100" />
+          <div class="btn-row">
+            <button id="btnCycle" class="btn active" type="button">⏸ Jeda Adegan</button>
+            <button id="btnFull" class="btn" type="button">Penuh Statis (100%)</button>
+            <button id="btnNeutral" class="btn" type="button">Netral (0%)</button>
+            <button id="btnSnap" class="btn" type="button">⚡ Snap + Tahan</button>
+          </div>
+          <div class="btn-row" style="align-items:center;margin-top:2px;">
+            <label style="display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;cursor:pointer;">
+              <input id="chkFeel" type="checkbox" />
+              <span>Opsional: Getar Emosi Ekstra</span>
+            </label>
+            <select id="selCycleSpeed" title="Durasi adegan" style="margin-left:auto;padding:4px 8px;font-size:11.5px;">
+              <option value="0.7">0.7× Lambat (5.1s)</option>
+              <option value="1.0" selected>1.0× Alami (3.6s)</option>
+              <option value="1.4">1.4× Cepat (2.6s)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Sudut Putar &amp; Kamera</span>
+            <b id="valYaw">0°</b>
+          </div>
+          <input id="rngYaw" type="range" min="-55" max="55" value="0" />
+          <div class="btn-row">
+            <button class="btn" type="button" data-cam="closeup">Closeup</button>
+            <button class="btn active" type="button" data-cam="medium">Medium</button>
+            <button class="btn" type="button" data-cam="full">Full Body</button>
+            <button id="btnResetYaw" class="btn" type="button">0°</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Latar Belakang</span>
+            <span>Skala Popo 0.70</span>
+          </div>
+          <select id="selBg">
+            <option value="living_room" selected>Ruang Tamu (Living Room)</option>
+            <option value="bluey_sky">Langit Bluey Pastel</option>
+            <option value="garden">Taman (Garden)</option>
+            <option value="foyer">Lorong (Foyer)</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Tebal Garis Tepi (Outline)</span>
+            <b id="valOutline">1.5px</b>
+          </div>
+          <input id="rngOutline" type="range" min="0" max="3" step="0.1" value="1.5" />
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;margin-top:2px;">
+            <input id="chkBlueyMouth" type="checkbox" />
+            <span>Overlay Mulut Kanvas 2D (Opsional)</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <aside class="review-col">
+      <div class="card">
+        <div class="ref-header">
+          <div id="refTitle" class="ref-title">1. Muka "Please"</div>
+          <span id="refCat" class="cat-pill">Membela-belah</span>
+        </div>
+        <div id="refImgBox" class="ref-img-box" title="Klik untuk perbesar referensi Bluey">
+          <img id="refImg" src="" alt="Referensi Ekspresi Bluey" />
+        </div>
+        <div id="refCaption" class="ref-caption">Referensi Bluey</div>
+
+        <div class="spec-list">
+          <div class="spec-item">
+            <div class="spec-k">Ekspresi (expr)</div>
+            <div id="specExpr" class="spec-v">-</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-k">Gestur (gesture)</div>
+            <div id="specGesture" class="spec-v">-</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-k">Momen (moment)</div>
+            <div id="specMoment" class="spec-v">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ctrl-label"><span>Mapping Parameter Rig Popo Aktif</span><b id="paramCount">0 aktif</b></div>
+        <div id="paramPills" class="param-pills"></div>
+      </div>
+
+      <div class="card">
+        <div class="ctrl-label"><span>Checklist Review Sampel Ini</span><b id="statusText">Belum direview</b></div>
+        <div class="btn-row" style="margin-top:6px;">
+          <button id="btnMarkPass" class="btn ok" type="button">✓ Sesuai</button>
+          <button id="btnMarkRevise" class="btn warn" type="button">✎ Perlu Revisi</button>
+          <button id="btnMarkClear" class="btn" type="button">Reset</button>
+        </div>
+        <textarea id="txtNote" placeholder="Catatan evaluasi ekspresi mata, kelopak, mulut, atau gestur tangan Popo..."></textarea>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div id="lightbox" class="lightbox">
+  <img id="lightboxImg" src="" alt="Perbesaran referensi Bluey" />
+</div>
+
+<script type="module">
+  import { createThree2DStage } from "./engine/three_2d_stage.js?v=bluey21";
+  import {
+    BLUEY_POPO_SAMPLES,
+    evaluateBlueyPopoSample,
+    evaluateBlueyPopoScene,
+    evaluateBlueyPopoTransition,
+    getBlueyPopoSample,
+  } from "./engine/bluey_popo_samples.js?v=bluey21";
+
+  const $ = (id) => document.getElementById(id);
+  const STORAGE_KEY = "halo_bluey_popo_review_v1";
+
+  let reviews = {};
+  try {
+    reviews = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+  } catch {
+    reviews = {};
+  }
+
+  function saveReviews() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+    } catch {
+      // Ignore storage quota errors in restricted sandboxes.
+    }
+  }
+
+  let activeId = BLUEY_POPO_SAMPLES[0].id;
+  let activeCat = "Semua";
+  let intensityPct = 100;
+  let cycleActive = true;
+  let snapOnceActive = false;
+  let cyclePhase = 0;
+  let animClockSec = 0;
+  let lastTs = 0;
+  let activeCam = "medium";
+  let stageReady = false;
+
+  const canvas = $("stageCanvas");
+  const stage = createThree2DStage(canvas, { batchFrames: true });
+
+  const CAT_GROUPS = [
+    { label: "Semua", match: () => true },
+    { label: "Gembira & Senyum", match: (s) => ["Gembira", "Tersenyum", "Smug / Cheeky"].includes(s.category) },
+    { label: "Sedih, Mengantuk & Malu", match: (s) => ["Membela-belah", "Sedih", "Menangis", "Mengantuk"].includes(s.category) },
+    { label: "Marah & Bosan", match: (s) => ["Marah", "Bosan", "Lain-lain"].includes(s.category) },
+    { label: "Kaget, Takut & Gugup", match: (s) => ["Kaget", "Takut", "Pusing", "Menyeringai", "Khawatir"].includes(s.category) },
+  ];
+
+  function renderCatTabs() {
+    const wrap = $("catTabs");
+    wrap.innerHTML = CAT_GROUPS.map((g) => {
+      const count = BLUEY_POPO_SAMPLES.filter(g.match).length;
+      const cls = g.label === activeCat ? " active" : "";
+      return `<button class="cat-tab${cls}" type="button" data-cat="${g.label}">${g.label} (${count})</button>`;
+    }).join("");
+    wrap.querySelectorAll("[data-cat]").forEach((btn) => {
+      btn.onclick = () => {
+        activeCat = btn.dataset.cat;
+        renderCatTabs();
+        renderSampleStrip();
+      };
+    });
+  }
+
+  function getFilteredSamples() {
+    const grp = CAT_GROUPS.find((g) => g.label === activeCat) || CAT_GROUPS[0];
+    return BLUEY_POPO_SAMPLES.filter(grp.match);
+  }
+
+  function renderSampleStrip() {
+    renderCatTabs();
+    const strip = $("sampleStrip");
+    const list = getFilteredSamples();
+    strip.innerHTML = list.map((s) => {
+      const idx = BLUEY_POPO_SAMPLES.findIndex((x) => x.id === s.id);
+      const st = reviews[s.id]?.status || "";
+      const activeCls = s.id === activeId ? " active" : "";
+      const dotCls = st ? ` ${st}` : "";
+      return `
+        <button class="sample-btn${activeCls}" type="button" data-sample="${s.id}">
+          <img class="sample-thumb" src="${s.refImage}" alt="${s.title}" />
+          <div class="sample-meta">
+            <span class="sample-num">Sampel #${idx + 1} · ${s.category}</span>
+            <span class="sample-name">${s.title}</span>
+          </div>
+          <span class="sample-status-dot${dotCls}" title="${st || 'Belum direview'}"></span>
+        </button>
+      `;
+    }).join("");
+
+    strip.querySelectorAll("[data-sample]").forEach((btn) => {
+      btn.onclick = () => selectSample(btn.dataset.sample, true);
+    });
+    const activeBtn = strip.querySelector(".sample-btn.active");
+    if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+      activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+
+    const passCount = BLUEY_POPO_SAMPLES.filter((s) => reviews[s.id]?.status === "pass").length;
+    $("reviewSummary").textContent = `${passCount}/${BLUEY_POPO_SAMPLES.length} Sesuai`;
+  }
+
+  function formatParams(ev) {
+    const items = [];
+    const f = ev.face;
+    if (f.eyesClosed > 0.5) items.push("Mata Tertutup Bahagia");
+    if (Math.abs(f.pupilScale - 1) > 0.02) items.push(`Pupil ${f.pupilScale.toFixed(2)}x`);
+    if (f.sparkle > 0.05) items.push(`Binar ${(f.sparkle * 100).toFixed(0)}%`);
+    if (f.watery > 0.05) items.push(`Air Mata ${(f.watery * 100).toFixed(0)}%`);
+    if (Math.abs(f.lidTiltL) > 0.02 || Math.abs(f.lidTiltR) > 0.02) {
+      items.push(`Lid Tilt ${f.lidTiltL.toFixed(2)}/${f.lidTiltR.toFixed(2)}`);
+    }
+    if (f.blinkTopL < 0.96 || f.blinkTopR < 0.96) items.push(`Kelopak Atas ${f.blinkTopL.toFixed(2)}/${f.blinkTopR.toFixed(2)}`);
+    if (f.blinkBotL < 0.88 || f.blinkBotR < 0.88) items.push(`Kelopak Bawah ${f.blinkBotL.toFixed(2)}/${f.blinkBotR.toFixed(2)}`);
+    if (Math.abs(f.eyeLookX) > 0.02 || Math.abs(f.eyeLookY) > 0.02) {
+      items.push(`Lirik (${f.eyeLookX.toFixed(2)}, ${f.eyeLookY.toFixed(2)})`);
+    }
+    if (f.browHappyL > 0.05 || f.browHappyR > 0.05) items.push(`Alis Naik ${f.browHappyL.toFixed(2)}/${f.browHappyR.toFixed(2)}`);
+    if (f.browSadL > 0.05 || f.browSadR > 0.05) items.push(`Alis Memelas ${f.browSadL.toFixed(2)}`);
+    if (f.browMadL > 0.05 || f.browMadR > 0.05) items.push(`Alis Sinis ${f.browMadL.toFixed(2)}/${f.browMadR.toFixed(2)}`);
+
+    for (const [k, v] of Object.entries(ev.mouth)) {
+      if (v > 0.04) items.push(`${k} ${v.toFixed(2)}`);
+    }
+    for (const [k, v] of Object.entries(ev.hand)) {
+      if (v > 0.04) items.push(`Jari ${k} ${(v * 100).toFixed(0)}%`);
+    }
+    const boneNames = Object.keys(ev.bones);
+    if (boneNames.length > 0) items.push(`${boneNames.length} Tulang Pose`);
+
+    $("paramCount").textContent = `${items.length} aktif`;
+    $("paramPills").innerHTML = items.length
+      ? items.map((text) => `<span class="param-pill">${text}</span>`).join("")
+      : `<span class="param-pill">Pose Netral</span>`;
+  }
+
+  function applyEvaluationResult(ev, phaseLabel = null) {
+    intensityPct = ev.intensity * 100;
+    $("valIntensity").textContent = `${Math.round(intensityPct)}%`;
+    $("rngIntensity").value = String(Math.round(intensityPct));
+    const isAnim = cycleActive || snapOnceActive;
+    $("btnNeutral").classList.toggle("active", !isAnim && Math.round(intensityPct) === 0);
+    $("btnFull").classList.toggle("active", !isAnim && Math.round(intensityPct) === 100);
+    $("btnSnap").classList.toggle("active", snapOnceActive);
+
+    const camLabel = activeCam === "closeup" ? "Closeup" : activeCam === "full" ? "Full Body" : "Medium";
+    const feelTag = phaseLabel ? ` · ${phaseLabel}` : "";
+    $("hudTitle").textContent = `Popo — ${ev.sample.title}`;
+    $("hudSub").textContent = `Intensitas ${Math.round(intensityPct)}%${feelTag} · Kamera ${camLabel} · Lens 150mm`;
+
+    formatParams(ev);
+
+    if (!stageReady) return;
+    stage.setManualFace(ev.face);
+    stage.setDirectMouth(ev.mouth);
+    stage.setHandPose(ev.hand);
+    stage.setManualBones(ev.bones);
+    stage.setTime(0);
+  }
+
+  function applyCurrentEvaluation() {
+    const t = intensityPct / 100;
+    const ev = evaluateBlueyPopoSample(activeId, t);
+    applyEvaluationResult(ev, null);
+  }
+
+  function updateChecklistUI() {
+    const rec = reviews[activeId] || {};
+    $("btnMarkPass").classList.toggle("active", rec.status === "pass");
+    $("btnMarkRevise").classList.toggle("active", rec.status === "revise");
+    $("statusText").textContent =
+      rec.status === "pass" ? "Sesuai Referensi" : rec.status === "revise" ? "Perlu Revisi" : "Belum direview";
+    $("txtNote").value = rec.note || "";
+  }
+
+  function startLivingScene(startPhase = 0) {
+    snapOnceActive = false;
+    cycleActive = true;
+    cyclePhase = startPhase;
+    animClockSec = 0;
+    lastTs = performance.now();
+    $("btnCycle").classList.add("active");
+    $("btnCycle").textContent = "⏸ Jeda Adegan";
+    $("btnSnap").classList.remove("active");
+  }
+
+  function selectSample(id, applyDefaultCam = false) {
+    activeId = getBlueyPopoSample(id).id;
+    const sample = getBlueyPopoSample(activeId);
+
+    const idx = BLUEY_POPO_SAMPLES.findIndex((s) => s.id === activeId);
+    $("refTitle").textContent = `${idx + 1}. ${sample.title}`;
+    $("refCat").textContent = sample.category;
+    $("refImg").src = sample.refImage;
+    $("refCaption").textContent = sample.refLabel;
+    $("specExpr").textContent = sample.expr;
+    $("specGesture").textContent = sample.gesture;
+    $("specMoment").textContent = sample.moment;
+
+    if (applyDefaultCam && sample.defaultCamera && stageReady) {
+      activeCam = sample.defaultCamera;
+      document.querySelectorAll("[data-cam]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.cam === activeCam);
+      });
+      stage.setCameraPreset(activeCam);
+    }
+
+    renderSampleStrip();
+    updateChecklistUI();
+    startLivingScene(0);
+    const spd = Number($("selCycleSpeed").value) || 1.0;
+    const ev = evaluateBlueyPopoScene(activeId, 0, 3.6 / spd, { feel: $("chkFeel").checked });
+    applyEvaluationResult(ev, `${ev.envelope.phaseLabel} (Antisipasi)`);
+  }
+
+  function stopAnimModes() {
+    cycleActive = false;
+    snapOnceActive = false;
+    $("btnCycle").classList.remove("active");
+    $("btnCycle").textContent = "▶ Putar Adegan (3.6s)";
+    $("btnSnap").classList.remove("active");
+  }
+
+  // UI Events
+  $("rngScenePhase").oninput = () => {
+    stopAnimModes();
+    cyclePhase = Number($("rngScenePhase").value) / 1000;
+    const spd = Number($("selCycleSpeed").value) || 1.0;
+    const dur = 3.6 / spd;
+    const ev = evaluateBlueyPopoScene(activeId, cyclePhase, dur, { feel: $("chkFeel").checked });
+    $("valScenePhase").textContent = `${ev.envelope.phaseLabel} · ${(cyclePhase * dur).toFixed(2)}s / ${dur.toFixed(1)}s`;
+    applyEvaluationResult(ev, ev.envelope.phaseLabel);
+  };
+  $("rngIntensity").oninput = () => {
+    stopAnimModes();
+    intensityPct = Number($("rngIntensity").value);
+    applyCurrentEvaluation();
+  };
+  $("btnNeutral").onclick = () => {
+    stopAnimModes();
+    intensityPct = 0;
+    applyCurrentEvaluation();
+  };
+  $("btnFull").onclick = () => {
+    stopAnimModes();
+    intensityPct = 100;
+    applyCurrentEvaluation();
+  };
+  $("btnSnap").onclick = () => {
+    stopAnimModes();
+    snapOnceActive = true;
+    cyclePhase = 0.05;
+    animClockSec = 0;
+    lastTs = performance.now();
+    $("btnSnap").classList.add("active");
+  };
+  $("btnCycle").onclick = () => {
+    if (cycleActive) {
+      stopAnimModes();
+    } else {
+      startLivingScene(cyclePhase);
+    }
+  };
+
+  $("rngYaw").oninput = () => {
+    const yaw = Number($("rngYaw").value);
+    $("valYaw").textContent = `${yaw}°`;
+    if (stageReady) stage.setOrbitYaw(yaw);
+  };
+  $("btnResetYaw").onclick = () => {
+    $("rngYaw").value = "0";
+    $("valYaw").textContent = "0°";
+    if (stageReady) stage.setOrbitYaw(0);
+  };
+
+  document.querySelectorAll("[data-cam]").forEach((btn) => {
+    btn.onclick = () => {
+      activeCam = btn.dataset.cam;
+      document.querySelectorAll("[data-cam]").forEach((b) => b.classList.toggle("active", b === btn));
+      if (stageReady) stage.setCameraPreset(activeCam);
+      applyCurrentEvaluation();
+    };
+  });
+
+  $("selBg").onchange = async () => {
+    if (stageReady) await stage.setBackground($("selBg").value);
+  };
+
+  $("rngOutline").oninput = () => {
+    const val = Number($("rngOutline").value);
+    $("valOutline").textContent = `${val.toFixed(1)}px`;
+    if (stageReady) stage.setOutlineWidth(val);
+  };
+  $("chkBlueyMouth").onchange = () => {
+    if (stageReady) stage.setBlueyMouth($("chkBlueyMouth").checked);
+  };
+
+  function setSampleReviewStatus(status) {
+    reviews[activeId] = { ...(reviews[activeId] || {}), status };
+    saveReviews();
+    renderSampleStrip();
+    updateChecklistUI();
+  }
+  $("btnMarkPass").onclick = () => setSampleReviewStatus("pass");
+  $("btnMarkRevise").onclick = () => setSampleReviewStatus("revise");
+  $("btnMarkClear").onclick = () => {
+    if (reviews[activeId]) delete reviews[activeId].status;
+    saveReviews();
+    renderSampleStrip();
+    updateChecklistUI();
+  };
+  $("txtNote").oninput = () => {
+    reviews[activeId] = { ...(reviews[activeId] || {}), note: $("txtNote").value };
+    saveReviews();
+  };
+
+  $("refImgBox").onclick = () => {
+    $("lightboxImg").src = $("refImg").src;
+    $("lightbox").classList.add("show");
+  };
+  function stepSample(delta) {
+    const idx = BLUEY_POPO_SAMPLES.findIndex((s) => s.id === activeId);
+    const next = (idx + delta + BLUEY_POPO_SAMPLES.length) % BLUEY_POPO_SAMPLES.length;
+    activeCat = "Semua";
+    selectSample(BLUEY_POPO_SAMPLES[next].id, true);
+  }
+  $("btnPrevSample").onclick = () => stepSample(-1);
+  $("btnNextSample").onclick = () => stepSample(1);
+
+  $("lightbox").onclick = () => $("lightbox").classList.remove("show");
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") $("lightbox").classList.remove("show");
+    if (document.activeElement?.tagName === "TEXTAREA") return;
+    if (e.key === "ArrowLeft") stepSample(-1);
+    if (e.key === "ArrowRight") stepSample(1);
+  });
+
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    if (cycleActive || snapOnceActive) {
+      const dt = Math.min(0.08, (ts - (lastTs || ts)) / 1000);
+      lastTs = ts;
+      const spd = Number($("selCycleSpeed").value) || 1.0;
+      const sceneDur = (snapOnceActive ? 2.4 : 3.6) / spd;
+      animClockSec += dt;
+      cyclePhase += dt / sceneDur;
+
+      if (snapOnceActive && cyclePhase >= 0.77) {
+        snapOnceActive = false;
+        cyclePhase = 0.77;
+        intensityPct = 100;
+        applyCurrentEvaluation();
+        return;
+      }
+
+      cyclePhase = cyclePhase % 1.0;
+      if (snapOnceActive) {
+        const ev = evaluateBlueyPopoTransition(activeId, cyclePhase, animClockSec, {
+          feel: $("chkFeel").checked,
+        });
+        const phaseMap = { rest: "Siap", attack: "Snap Cepat!", hold: "Tahan Puncak", release: "Kembali" };
+        applyEvaluationResult(ev, phaseMap[ev.envelope.phase] || null);
+      } else {
+        const ev = evaluateBlueyPopoScene(activeId, cyclePhase, sceneDur, {
+          feel: $("chkFeel").checked,
+        });
+        $("rngScenePhase").value = String(Math.round(cyclePhase * 1000));
+        $("valScenePhase").textContent = `${ev.envelope.phaseLabel} · ${(cyclePhase * sceneDur).toFixed(2)}s / ${sceneDur.toFixed(1)}s`;
+        const phaseDesc = ev.envelope.phaseKey === "sebelum"
+          ? "Sebelum (Antisipasi)"
+          : ev.envelope.phaseKey === "puncak"
+          ? "Puncak (Akting + Ekor)"
+          : "Pulih (Kedip & Napas)";
+        applyEvaluationResult(ev, phaseDesc);
+      }
+    }
+  }
+
+  async function init() {
+    selectSample(BLUEY_POPO_SAMPLES[0].id, false);
+    await stage.loadCharacter("/shared/characters/popo/popo_showcase_meta.json");
+    await stage.setBackground($("selBg").value);
+    stage.setOutlineWidth(Number($("rngOutline").value));
+    stage.setNprConfig({ cameraLensMm: 150, steppedFps: 0 });
+    stage.setOrbitYaw(0);
+    stage.playClip("rest");
+    stage.setPlaying(false);
+    stage.setBlueyMouth($("chkBlueyMouth").checked);
+    stage.setCameraPreset(activeCam);
+    stageReady = true;
+    selectSample(activeId, true);
+    stage.resize();
+    stage.start();
+    $("loadingMask").classList.remove("show");
+    window.addEventListener("resize", () => stage.resize());
+    if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+      new ResizeObserver(() => stage.resize()).observe(canvas.parentElement);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  init().catch((err) => {
+    console.error(err);
+    $("loadingMask").classList.add("show");
+    $("loadingMask").textContent = `Gagal memuat halaman review: ${err.message}`;
+  });
+</script>
+</body>
+</html>
