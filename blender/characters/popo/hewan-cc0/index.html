@@ -1,0 +1,144 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popo · Gerak Kucing CC0</title>
+<style>html,body{margin:0;background:#141519;color:#efe6d7;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Inter,Arial,sans-serif;}
+.loading{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(17,18,20,.86);text-align:center;padding:24px;z-index:5;}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three/three.module.js",
+    "three/addons/": "/vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="nav">
+    <div class="brand"><span class="dot"></span> Popo <span class="t">×</span> Gerak Kucing CC0</div>
+    <span class="pill accent" id="navCount" style="font-size:11px">32 animasi</span>
+    <span class="spacer"></span>
+    <a class="navlink" href="/blender/packs/gerak-kucing/" title="Paket gerak-kucing asli">← gerak-kucing asli</a>
+    <a class="navlink" href="README.md" target="_blank" rel="noopener">README</a>
+    <a class="navlink" href="https://github.com/Vuena/free-low-poly-animals-cc0" target="_blank" rel="noopener">Sumber CC0 ↗</a>
+    <a class="navbtn" href="Popo_Hewan_CC0.blend" download>Unduh Pack .blend</a>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="viewer-col" aria-label="Viewer animasi">
+    <div class="viewer-card">
+      <div class="stage" id="stage">
+        <canvas id="canvas" aria-label="Viewer 3D Popo"></canvas>
+        <div class="stage-top">
+          <div><span class="pill accent" id="stageCat">Lokomosi</span></div>
+          <div><span class="pill green" id="stageIP" hidden>in-place</span></div>
+        </div>
+        <div class="stage-hint">drag: putar · scroll: zoom</div>
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <div id="loadingText">Memuat 32 animasi…</div>
+          <div class="loading-sub" id="loadingSub">Jika macet lebih dari 25 detik, coba <a href="javascript:location.reload()">muat ulang</a> · <a href="Popo_Hewan_CC0.blend" download>unduh pack</a>.</div>
+        </div>
+        <div class="fallback" id="fallback" hidden>
+          <p id="fallbackText">Viewer 3D tidak bisa dijalankan di browser ini. Kamu tetap bisa melihat preview dan mengunduh file di bawah.</p>
+          <p class="fb-actions">
+            <a class="btn primary" id="onlineLink" href="https://studio.bbliong.io/blender/characters/popo/hewan-cc0/index.html" target="_blank" rel="noopener" hidden>Buka versi online</a>
+            <a class="btn primary" href="Popo_Hewan_CC0.blend" download>Unduh Pack .blend</a>
+            <button class="btn" type="button" onclick="location.reload()">Muat ulang</button>
+          </p>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="ctl-btn" id="prevBtn" title="Sebelumnya (←)" aria-label="Sebelumnya">‹</button>
+        <button class="ctl-btn primary" id="playBtn" title="Putar / jeda (spasi)" aria-label="Putar atau jeda">❚❚</button>
+        <button class="ctl-btn" id="nextBtn" title="Berikutnya (→)" aria-label="Berikutnya">›</button>
+        <div class="progress" id="progress" title="Klik untuk seek"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="time" id="timeLabel">0.0 / 0.0 dtk</span>
+        <label title="Kecepatan animasi">
+          <select id="speedSel" aria-label="Kecepatan animasi">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+        <label title="Ulangi animasi"><input type="checkbox" id="loopChk" checked> Loop</label>
+        <label title="Garis tepi di sekitar tubuh Popo"><input type="checkbox" id="outlineChk" checked> Outline</label>
+      </div>
+      <div class="now">
+        <div class="now-head">
+          <span class="pill accent" id="nowCat">Lokomosi</span>
+          <span class="now-num" id="nowNum">01 / 14</span>
+        </div>
+        <h2 id="nowTitle">Jalan empat kaki</h2>
+        <p class="desc" id="nowDesc">Memuat…</p>
+        <div class="specs" id="specs"></div>
+        <div class="now-actions">
+          <a class="btn primary" id="dlSource" href="#" download>Unduh klip sumber</a>
+          <a class="btn" href="Popo_Hewan_CC0.blend" download>Pack .blend</a>
+          <a class="btn" href="manifest.json" target="_blank" rel="noopener">Manifest JSON</a>
+          <a class="btn" href="https://github.com/Vuena/free-low-poly-animals-cc0" target="_blank" rel="noopener">Sumber CC0 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="side-col">
+    <div class="intro">
+      <div class="eyebrow">Retarget CC0 → ARM_Popo · Blender 5.3</div>
+      <h1>32 gerak kucing, rubah, dan <em>monster</em>, hidup langsung di browser.</h1>
+      <p>18 klip baru di-retarget dari kucing CC0, rubah, kaiju, dan naga
+        <a href="https://github.com/Vuena/free-low-poly-animals-cc0" target="_blank" rel="noopener">Vuena free-low-poly-animals-cc0</a>
+        dan mesh2motion (public domain) ke rig <code>ARM_Popo</code> dalam pose empat kaki — sama seperti 4 latihan
+        <code>gerak-kucing</code> asli yang ikut ditampilkan di sini. Semua klip berdiri sendiri di kanal
+        <code>ARM_Popo</code>, dipasang lewat pengendali IK telapak, dan bebas dipakai tanpa atribusi (CC0).</p>
+      <div class="statrow">
+        <span class="stat"><b>32</b> klip (10 kucing + 8 rubah + 10 monster + 4 asli)</span>
+        <span class="stat"><b>24</b> fps timeline Popo</span>
+        <span class="stat"><b>CC0</b> lisensi klip baru</span>
+        <span class="stat"><b>4</b> kaki sepanjang klip</span>
+      </div>
+    </div>
+
+    <div class="searchrow">
+      <div class="searchbox"><input id="search" type="search" placeholder="Cari klip… (mis. jalan, duduk, tidur, mengiau)" autocomplete="off" aria-label="Cari klip"></div>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter kategori"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Tidak ada klip yang cocok dengan pencarian itu.</div>
+
+    <div class="howto">
+      <h3>Cara memakai di Blender</h3>
+      <ol>
+        <li>Buka <code>Popo_Hewan_CC0.blend</code> (berisi 32 Action <code>AN_Popo_*</code> + 4 latihan asli).</li>
+        <li>Klik <code>ARM_Popo</code> → <b>Dope Sheet → Action Editor</b> → pilih Action gerak kucing.</li>
+        <li>Samakan <b>Frame End</b> timeline dengan panjang klip (lihat kartu / manifest).</li>
+      </ol>
+      <p class="tiny">Viewer di kiri memutar <code>popo_hewan_cc0.glb</code> hasil pipeline showcase + 32 animasi ter-bake.
+        Membangun ulang: <code>retarget_animal_cc0.py</code> lalu <code>export_viewer_glb.py</code>. Detail di
+        <a href="README.md" target="_blank" rel="noopener">README.md</a>.</p>
+    </div>
+
+    <footer class="foot">
+      Klip baru dari <a href="https://github.com/Vuena/free-low-poly-animals-cc0" target="_blank" rel="noopener">Vuena free-low-poly-animals-cc0</a> —
+      <b>CC0 1.0</b>, tanpa atribusi. 4 latihan asli milik proyek Puppet Studio (<code>packs/gerak-kucing</code>).
+      Salinan sumber: <code>blender/library/motion-library/animals_cc0/</code> ·
+      <a href="/blender/packs/gerak-kucing/">paket gerak-kucing asli</a>.
+    </footer>
+  </section>
+</main>
+
+<script type="module">
+  import { initMixamoViewer } from '/shared/animations/mixamo/viewer.js?v=2';
+  initMixamoViewer({"characterId": "popo", "characterName": "Popo", "glb": "popo_hewan_cc0.glb", "gallery": "gallery.json", "outlineTexture": "../Body_Outline.png", "onlineUrl": "https://studio.bbliong.io/blender/characters/popo/hewan-cc0/index.html"});
+</script>
+</body>
+</html>

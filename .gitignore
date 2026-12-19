@@ -8,6 +8,11 @@ coverage/
 !.env.example
 .aistudio/
 out/
+__pycache__/
+*.pyc
+
+# Backup otomatis Blender (regenerasi saat save, tidak untuk repositori)
+*.blend1
 
 # FBX upload ActorCore (besar, regenerasi via blender/tools/actorcore)
 blender/exports/actorcore-uji/

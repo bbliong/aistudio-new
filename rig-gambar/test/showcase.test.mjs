@@ -1135,10 +1135,10 @@ test("Naoki showcase satu GLB: badan Meshy + tangan + partner di naoki_remesh.gl
   assert.doesNotMatch(stage, /loadAsync\("[^"]*(naoki_meshy|naoki_showcase|ido_showcase)\.glb/);
 });
 
-test("Unified non-Meshy showcase: 11 kucing 305 anims, 2 shared FBX bundles, dan viewer single-GLB", () => {
+test("Unified non-Meshy showcase: 11 kucing 154 anims (hasil evaluasi), 2 shared FBX bundles, dan viewer single-GLB", () => {
   for (const c of SHOWCASE_CHARACTERS.filter((x) => x.rigType === "halo_cat")) {
     const glb = readGltfRaw(`/shared/characters/${c.id}/${c.id}_showcase.glb`).gltf;
-    assert.equal(glb.animations.length, 305, `${c.id}_showcase.glb expected 305 animations`);
+    assert.equal(glb.animations.length, 154, `${c.id}_showcase.glb expected 154 animations`);
   }
   for (const fbx of ["/shared/animations/halo_animations_all.fbx", "/shared/animations/naoki_animations_all.fbx"]) {
     const p = resolveMount(fbx);
@@ -1146,7 +1146,7 @@ test("Unified non-Meshy showcase: 11 kucing 305 anims, 2 shared FBX bundles, dan
     assert.ok(fs.statSync(p).size > 5_000_000, `Shared FBX unexpectedly small: ${fbx}`);
   }
   const unified = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/showcase_all_manifest.json"), "utf8"));
-  assert.equal(unified.haloTotalClips, 304);
+  assert.equal(unified.haloTotalClips, 154);
   assert.equal(unified.naokiTotalClips, 326);
   const showcaseHtml = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
   assert.ok(showcaseHtml.includes("/shared/animations/showcase_all_manifest.json"));
@@ -1179,7 +1179,7 @@ test("Naoki original Meshy keeps its scan, PBR textures and attached fingers", (
   }
 });
 
-test("Bluey 25 expression samples for Popo are pure, valid, and paired with review-bluey-popo.html", async () => {
+test("Bluey 68 unique expression samples for Popo are pure, valid, and paired with review-bluey-popo.html", async () => {
   const {
     BLUEY_POPO_NEUTRAL,
     BLUEY_POPO_SAMPLES,
@@ -1191,9 +1191,11 @@ test("Bluey 25 expression samples for Popo are pure, valid, and paired with revi
     sampleBlueyPopoTransitionEnvelope,
   } = await import("../engine/bluey_popo_samples.js");
 
-  assert.equal(BLUEY_POPO_SAMPLES.length, 25);
+  assert.equal(BLUEY_POPO_SAMPLES.length, 68);
   const ids = new Set(BLUEY_POPO_SAMPLES.map((s) => s.id));
-  assert.equal(ids.size, 25);
+  assert.equal(ids.size, 68);
+  const refFiles = new Set(BLUEY_POPO_SAMPLES.map((s) => path.basename(s.refImage)));
+  assert.equal(refFiles.size, 68, "all 68 Bluey reference images are distinct");
 
   const popoMeta = JSON.parse(fs.readFileSync(resolveMount("/shared/characters/popo/popo_showcase_meta.json"), "utf8"));
   const validMouthKeys = new Set(popoMeta.mouthShapes);
@@ -1283,6 +1285,38 @@ test("Bluey 25 expression samples for Popo are pure, valid, and paired with revi
   assert.ok(yawnMid.mouth["Mouth O"] > 0.6, "yawn_stretch opens wide at peak yawn");
   const waveBlink = evaluateBlueyPopoScene("wave_hello", 0.855, 3.6);
   assert.ok(waveBlink.face.blinkTopL < 0.25, "Pulih blinks naturally on wave_hello recovery");
+  const accuseA = evaluateBlueyPopoScene("accuse_point", 0.35, 3.6);
+  const accuseB = evaluateBlueyPopoScene("accuse_point", 0.50, 3.6);
+  assert.ok(accuseA.hand.Tunjuk > 0.9, "accuse_point points Hand.L index finger");
+  assert.notDeepEqual(accuseA.bones["Forearm.L"], accuseB.bones["Forearm.L"], "accuse_point animates pointing jab");
+  const snoreA = evaluateBlueyPopoScene("snore_asleep", 0.35, 3.6);
+  const snoreB = evaluateBlueyPopoScene("snore_asleep", 0.60, 3.6);
+  assert.notEqual(snoreA.mouth["Jaw Open"], snoreB.mouth["Jaw Open"], "snore_asleep breathes open/shut rhythmically");
+  const jumpA = evaluateBlueyPopoScene("jump_open_arms", 0.35, 3.6);
+  const jumpB = evaluateBlueyPopoScene("jump_open_arms", 0.55, 3.6);
+  assert.notDeepEqual(jumpA.bones["Thigh.L"], jumpB.bones["Thigh.L"], "jump_open_arms kicks legs dynamically in air");
+  const deadpanBlink = evaluateBlueyPopoScene("poker_deadpan", 0.48, 3.6);
+  assert.ok(deadpanBlink.face.blinkTopL < 0.25, "poker_deadpan includes a dry blink during hold");
+  const winkPeak = evaluateBlueyPopoScene("awkward_wink_grin", 0.45, 3.6);
+  assert.ok(winkPeak.face.blinkTopL < 0.15 && winkPeak.face.blinkTopR > 0.85, "awkward_wink_grin keeps left eye shut and right eye open");
+  const splatPeak = evaluateBlueyPopoScene("splat_exhausted", 0.45, 3.6);
+  assert.ok(splatPeak.bones.Root[0] > 60, "splat_exhausted pitches Root forward into floor splat");
+  const squintPeak = evaluateBlueyPopoScene("suspicious_glare", 0.45, 3.6);
+  assert.ok(squintPeak.face.blinkTopL < 0.5 && squintPeak.face.blinkBotL < 0.5, "suspicious_glare pinches both top and bottom lids");
+  const snarlA = evaluateBlueyPopoScene("snarl_growl", 0.35, 3.6);
+  const snarlB = evaluateBlueyPopoScene("snarl_growl", 0.55, 3.6);
+  assert.ok(snarlA.mouth.Snarl > 0.65, "snarl_growl drives Popo Snarl morph strongly");
+  assert.notEqual(snarlA.mouth.Snarl, snarlB.mouth.Snarl, "snarl_growl modulates growl intensity across Puncak");
+  const hugPeak = evaluateBlueyPopoScene("hug_knees_sad", 0.45, 3.6);
+  assert.ok(hugPeak.face.watery >= 0.9, "hug_knees_sad keeps watery tear eye active");
+  const creepA = evaluateBlueyPopoScene("four_legs_creep", 0.35, 3.6);
+  const creepB = evaluateBlueyPopoScene("four_legs_creep", 0.55, 3.6);
+  assert.ok(creepA.bones.Root[0] > 45, "four_legs_creep tilts Root into four-legged stance");
+  assert.notDeepEqual(creepA.bones["UpperArm.L"], creepB.bones["UpperArm.L"], "four_legs_creep steps arms cyclically");
+  const earTug = evaluateBlueyPopoScene("ear_tug_scared", 0.45, 3.6);
+  assert.ok(earTug.bones["Ear.L"][0] > 55, "ear_tug_scared flops ears forward sharply");
+  const spitPeak = evaluateBlueyPopoScene("spit_shock_recoil", 0.40, 3.6);
+  assert.ok(spitPeak.mouth["Mouth U"] > 0.70, "spit_shock_recoil purses lips sharply with Mouth U");
 
   const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/review-bluey-popo.html"), "utf8");
   assert.match(page, /<script type="importmap">/);
@@ -1295,4 +1329,15 @@ test("Bluey 25 expression samples for Popo are pure, valid, and paired with revi
   assert.match(page, /id="stageCanvas"/);
   assert.match(page, /id="btnSnap"/);
   assert.match(page, /id="chkFeel"/);
+});
+
+test("showcase character strip supports arrows, visible scrollbar, wheel, and drag scrolling", () => {
+  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  assert.match(page, /class="char-strip-wrap"/);
+  assert.match(page, /id="charPrev"/);
+  assert.match(page, /id="charNext"/);
+  assert.match(page, /id="charStrip"/);
+  assert.doesNotMatch(page, /\.char-strip\s*\{[^}]*scrollbar-width:\s*none/);
+  assert.match(page, /function enableHorizontalScroll/);
+  assert.match(page, /enableHorizontalScroll\(\$\("charStrip"\)/);
 });

@@ -200,7 +200,7 @@
   let stage = null, stagePromise = null, stageReadyFor = "";
   function ensureStage() {
     if (!stagePromise) {
-      stagePromise = import("./engine/three_2d_stage.js?v=naokiFinal1").then((m) => {
+      stagePromise = import("./engine/three_2d_stage.js?v=original7").then((m) => {
         stage = m.createThree2DStage($("stageCanvas"), { batchFrames: true });
         stage.resize(); stage.start();
         window.addEventListener("resize", () => stage.resize());
@@ -297,7 +297,7 @@
       ]);
       if (seq !== selectSeq) return;
       await stage.setBackground("living_room");
-      stage.setOutlineWidth(1.5);
+      stage.setOutlineWidth(charId.startsWith("naoki") ? 0 : 1.5);
       stage.setNprConfig({ cameraLensMm: 150, steppedFps: 0 });
       stage.setCameraPreset("full");
       stageReadyFor = charId;

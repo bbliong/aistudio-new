@@ -32,9 +32,22 @@
     .nav-links a:hover { color:var(--accent-2); border-color:var(--accent); }
     .char-strip-label { font-size:11px; font-weight:800; color:var(--muted);
       text-transform:uppercase; letter-spacing:.06em; }
-    .char-strip { display:flex; gap:6px; overflow-x:auto; padding:2px 2px 6px;
-      scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
-    .char-strip::-webkit-scrollbar { display:none; }
+    .char-strip-wrap { display:flex; align-items:center; gap:6px; min-width:0; }
+    .strip-arrow { flex:0 0 30px; height:36px; border-radius:999px; border:1.5px solid var(--border);
+      background:var(--panel); color:#9a3412; font-size:18px; line-height:1; cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; padding:0; }
+    .strip-arrow:hover:not(:disabled) { border-color:var(--accent); background:#fff7ea; }
+    .strip-arrow:disabled { opacity:.35; cursor:default; }
+    .strip-arrow[hidden] { display:none; }
+    .char-strip { flex:1; min-width:0; display:flex; gap:6px; overflow-x:auto; overflow-y:hidden;
+      padding:2px 2px 6px; scrollbar-width:thin; scrollbar-color:#e5c9a8 transparent;
+      -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; touch-action:pan-x;
+      user-select:none; }
+    .char-strip::-webkit-scrollbar { height:6px; }
+    .char-strip::-webkit-scrollbar-track { background:transparent; }
+    .char-strip::-webkit-scrollbar-thumb { background:#e5c9a8; border-radius:999px; }
+    .char-strip::-webkit-scrollbar-thumb:hover { background:#d9a973; }
+    .char-strip.dragging, .char-strip.dragging .char-chip { cursor:grabbing; }
     .char-chip { flex:0 0 auto; display:flex; align-items:center; gap:7px; min-height:40px;
       padding:7px 13px; border-radius:999px; border:1.5px solid var(--border);
       background:var(--panel); color:var(--text); cursor:pointer; font-size:13px; font-weight:700; }
@@ -262,7 +275,11 @@
       </div>
     </div>
     <div class="char-strip-label">Karakter</div>
-    <div class="char-strip" id="charStrip"></div>
+    <div class="char-strip-wrap">
+      <button class="strip-arrow" id="charPrev" type="button" aria-label="Geser karakter sebelumnya">‹</button>
+      <div class="char-strip" id="charStrip" aria-label="Daftar karakter"></div>
+      <button class="strip-arrow" id="charNext" type="button" aria-label="Geser karakter berikutnya">›</button>
+    </div>
   </header>
 
   <!-- MAIN WORKSPACE -->
@@ -334,8 +351,10 @@
         </div></details>
         <div class="asset-row">
           <span>Master <a id="modelBlend" download></a></span>
-          <span>Model aktif <a id="modelGlb" download></a></span>
+          <span>Model 1-GLB <a id="modelGlb" download></a></span>
+          <span>FBX Bersama <a id="modelFbx" download></a></span>
           <a id="idoMeshy" href="/ido-meshy.html" hidden>Bandingkan Meshy ↗</a>
+          <button id="toggleNaoki" hidden>Naoki baru</button>
         </div>
       </div>
     </section>
@@ -567,7 +586,7 @@
   }, 20000);
 </script>
 <script type="module">
-  import { createThree2DStage } from "./engine/three_2d_stage.js?v=naokiFinal1";
+  import { createThree2DStage } from "./engine/three_2d_stage.js?v=original7";
   import { analyzePcmEnvelope, sampleSpeechLevel } from "./engine/lipsync.js";
   import {
     SHOWCASE_CHARACTERS,
@@ -607,9 +626,74 @@
     try { localStorage.setItem(EVAL_KEY, JSON.stringify(evalStore)); } catch {}
   }
 
+  // ---- Horizontal scroll helper (mouse wheel + click-drag + optional arrow buttons) ----
+  function enableHorizontalScroll(el, { prevBtn, nextBtn, stepPx = 280 } = {}) {
+    const syncArrows = () => {
+      if (!prevBtn || !nextBtn) return;
+      const overflows = el.scrollWidth > el.clientWidth + 2;
+      prevBtn.hidden = !overflows;
+      nextBtn.hidden = !overflows;
+      prevBtn.disabled = el.scrollLeft <= 1;
+      nextBtn.disabled = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+    };
+    el.addEventListener("wheel", (e) => {
+      if (el.scrollWidth <= el.clientWidth) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+    let drag = null;
+    let suppressClick = false;
+    el.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = { id: e.pointerId, startX: e.clientX, startScroll: el.scrollLeft, moved: false };
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.startX;
+      if (!drag.moved && Math.abs(dx) > 5) {
+        drag.moved = true;
+        el.classList.add("dragging");
+      }
+      if (drag.moved) el.scrollLeft = drag.startScroll - dx;
+    });
+    const endDrag = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved) {
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 0);
+      }
+      el.classList.remove("dragging");
+      drag = null;
+    };
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    el.addEventListener("click", (e) => {
+      if (!suppressClick) return;
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClick = false;
+    }, true);
+    if (prevBtn) prevBtn.onclick = () => el.scrollBy({ left: -stepPx, behavior: "smooth" });
+    if (nextBtn) nextBtn.onclick = () => el.scrollBy({ left: stepPx, behavior: "smooth" });
+    el.addEventListener("scroll", syncArrows, { passive: true });
+    window.addEventListener("resize", syncArrows);
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncArrows).observe(el);
+    return syncArrows;
+  }
+
+  const syncCharArrows = enableHorizontalScroll($("charStrip"), {
+    prevBtn: $("charPrev"),
+    nextBtn: $("charNext"),
+    stepPx: 260,
+  });
+  enableHorizontalScroll($("tabBar"));
+
   // ---- Build Character Strip ----
   function renderCharStrip() {
     const strip = $("charStrip");
+    const prevScroll = strip.scrollLeft;
     strip.innerHTML = "";
     for (const c of SHOWCASE_CHARACTERS) {
       const st = evalStore[c.id]?.status || "pending";
@@ -625,15 +709,23 @@
       btn.onclick = () => selectCharacter(c.id);
       strip.appendChild(btn);
     }
+    strip.scrollLeft = prevScroll;
+    syncCharArrows();
   }
 
   let selectSeq = 0;
+  let remesh = new URLSearchParams(location.search).get("naoki") !== "lama";
+  $("toggleNaoki").onclick = () => {
+    remesh = !remesh;
+    selectCharacter("naoki");
+  };
   async function selectCharacter(charId, { useDanceGlb = false } = {}) {
     const seq = ++selectSeq;
     const c = SHOWCASE_CHARACTERS.find((x) => x.id === charId) || SHOWCASE_CHARACTERS[0];
     activeChar = c;
     renderCharStrip();
     document.querySelector(".char-chip.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    syncCharArrows();
     $("loadingMask").classList.add("show");
     $("loadingMask").textContent = `Memuat ${c.name}…`;
 
@@ -641,13 +733,36 @@
       stopSpeech();
       stopExtreme(true);
       const url = useDanceGlb ? c.danceMetaUrl : c.metaUrl;
-      const model = await stage.loadCharacter(url);
+      const useNew = c.id === "naoki" && remesh;
+      const model = await stage.loadCharacter(c.id === "naoki" && !useNew
+        ? {...await (await fetch(url)).json(), glb:"/shared/characters/naoki/naoki_final.glb"}
+        : url);
       if (seq !== selectSeq) return; // pilihan lebih baru sudah mengambil alih
       $("modelBlend").href = "/" + c.blendPath;
       $("modelBlend").textContent = c.blendPath.split("/").pop();
       $("modelGlb").href = model.glb;
       $("modelGlb").textContent = model.glb.split("/").pop();
+      const fbxUrl = c.rigType === "naoki_human"
+        ? (animManifest?.naokiFbx || "/shared/animations/naoki_animations_all.fbx")
+        : (animManifest?.haloFbx || "/shared/animations/halo_animations_all.fbx");
+      $("modelFbx").href = fbxUrl;
+      $("modelFbx").textContent = fbxUrl.split("/").pop();
+      if (animManifest) {
+        allClips = c.rigType === "naoki_human" && useNew
+          ? (animManifest.naokiClips || [])
+          : (animManifest.haloClips || []);
+        const mobBtn = document.querySelector('[data-tab="motions"]');
+        if (mobBtn) mobBtn.textContent = `🏃 Gerakan (${allClips.length})`;
+        if (activePackFilter !== "all" && !allClips.some((cl) => cl.pack === activePackFilter)) {
+          activePackFilter = "all";
+        }
+        renderPackFilters();
+      }
+      stage.setCatalogFace(null, null, null);
+      stage.setCatalogProp(null);
       const hasMeshy = c.id !== "naoki";
+      $("toggleNaoki").hidden = hasMeshy;
+      $("toggleNaoki").textContent = useNew ? "Lihat Naoki lama" : "Lihat Naoki baru";
       $("idoMeshy").hidden = !hasMeshy;
       if (hasMeshy) {
         $("idoMeshy").href = `/ido-meshy.html?char=${c.id}`;
@@ -655,6 +770,10 @@
       }
       await stage.setBackground($("selBg").value);
       if (seq !== selectSeq) return;
+      if ($("rngOutline").dataset.original !== String(useNew)) {
+        $("rngOutline").value = useNew ? "0" : "1.5";
+        $("rngOutline").dataset.original = String(useNew);
+      }
       stage.setOutlineWidth(Number($("rngOutline").value));
       stage.setNprConfig({
         cameraLensMm: 150,
@@ -724,14 +843,18 @@
     }
   }
 
-  // ---- Tab 1: 76 Live Motion Clips ----
+  // ---- Tab 1: Unified Motion Clips from Character GLB ----
   function renderPackFilters() {
     const box = $("packFilters");
     box.innerHTML = "";
+    const counts = new Map();
+    for (const c of allClips) counts.set(c.pack, (counts.get(c.pack) || 0) + 1);
     for (const [k, lbl] of Object.entries(PACK_LABELS)) {
+      const n = k === "all" ? allClips.length : (counts.get(k) || 0);
+      if (k !== "all" && n === 0) continue;
       const btn = document.createElement("button");
       btn.className = "filter-pill" + (k === activePackFilter ? " active" : "");
-      btn.textContent = lbl;
+      btn.textContent = `${lbl} (${n})`;
       btn.onclick = () => {
         activePackFilter = k;
         renderPackFilters();
@@ -742,6 +865,13 @@
   }
 
   const DANCE_ITEM = { action: "DANCE_192", title: "Dance 192f", pack: "dance", length: 192, durationSec: 8, index: 77, soloClean: true };
+  const k200FaceCache = {};
+  async function ensureK200Face(kind) {
+    if (k200FaceCache[kind]) return k200FaceCache[kind];
+    const data = await fetch(`/shared/animations/katalog200_${kind}_face.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    k200FaceCache[kind] = data;
+    return data;
+  }
   function clipDisplayIndex(item) {
     if (item.index) return item.index;
     const ex = allClips.filter((c) => c.emotion).findIndex((c) => c.action === item.action);
@@ -750,6 +880,8 @@
   async function playMotionItem(item) {
     stopSpeech();
     stopExtreme(true);
+    stage.setCatalogFace(null, null, null);
+    stage.setCatalogProp(null);
     if (item.action === "DANCE_192") {
       activeClipName = item.action;
       await selectCharacter(activeChar.id, { useDanceGlb: true });
@@ -762,6 +894,29 @@
       await selectCharacter(activeChar.id);
     }
     activeClipName = item.action;
+    if (item.pack === "katalog200") {
+      const fk = activeChar.rigType === "naoki_human" ? "naoki" : "popo";
+      const fjson = await ensureK200Face(fk);
+      const entry = fjson?.clips?.[item.action];
+      if (entry) {
+        const at0 = (arr) => (Array.isArray(arr) ? (arr[0] ?? 0) : 0);
+        const sm = entry.sem || {};
+        stage.setCatalogFace({
+          eyeLookX: at0(sm.GazeX) * 0.04,
+          eyeLookY: at0(sm.GazeY) * 0.04,
+          eyesClosed: false,
+          blinkTopL: 1 - at0(sm.BlinkL),
+          blinkTopR: 1 - at0(sm.BlinkR),
+          blinkBotL: 0.9,
+          blinkBotR: 0.9,
+          squntL: at0(sm.SquintL),
+          squntR: at0(sm.SquintR),
+          browHappy: at0(sm.BrowHappy),
+          browSad: at0(sm.BrowSad),
+          browMad: at0(sm.BrowMad),
+        }, entry.mouth ? Object.fromEntries(Object.entries(entry.mouth).map(([k, v]) => [k, at0(v)])) : null, null);
+      }
+    }
     stage.playClip(item.action);
     stage.setPlaying(true);
     $("btnPlay").textContent = "⏸ Pause";
@@ -789,6 +944,11 @@
       <button class="md-play" id="btnPlayMotion">▶ Putar</button>`;
     $("btnPlayMotion").onclick = () => playMotionItem(item);
   }
+  const syncMotionArrows = enableHorizontalScroll($("clipList"), {
+    prevBtn: $("motionPrev"),
+    nextBtn: $("motionNext"),
+    stepPx: 340,
+  });
   function renderClipList() {
     const q = $("motionSearch").value.trim().toLowerCase();
     const list = $("clipList");
@@ -816,15 +976,8 @@
     renderMotionDetail(selected);
     const activeCard = list.querySelector(".motion-card.active");
     if (activeCard) activeCard.scrollIntoView({ block: "nearest", inline: "center" });
+    syncMotionArrows();
   }
-  $("motionPrev").onclick = () => $("clipList").scrollBy({ left: -340, behavior: "smooth" });
-  $("motionNext").onclick = () => $("clipList").scrollBy({ left: 340, behavior: "smooth" });
-  $("clipList").addEventListener("wheel", (e) => {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      e.preventDefault();
-      $("clipList").scrollLeft += e.deltaY;
-    }
-  }, { passive: false });
 
   $("motionSearch").oninput = renderClipList;
   $("btnDance192").onclick = () => selectCharacter(activeChar.id, { useDanceGlb: true });
@@ -1481,19 +1634,16 @@
     renderAuditTable();
 
     $("loadingMask").classList.add("show");
-    $("loadingMask").textContent = "Memuat pustaka 76 klip animasi (71 Aksi + 5 Ekspresi Ekstrem)…";
-    const [manifest] = await Promise.all([
-      fetch("/shared/animations/halo_clips_manifest.json").then((r) => r.json()),
-      stage.loadAnimationLibrary("/shared/animations/halo_clips_all.glb"),
-    ]);
+    $("loadingMask").textContent = "Memuat manifest klip animasi terpadu (276 Halo / 326 Naoki)…";
+    const manifest = await fetch("/shared/animations/showcase_all_manifest.json").then((r) => r.json());
     animManifest = manifest;
-    allClips = [...manifest.catalog, ...manifest.extreme];
+    allClips = manifest.haloClips || [];
     renderPackFilters();
     renderClipList();
 
     const runPreview = new URLSearchParams(location.search).get("preview") === "naoki-run";
     if (runPreview) activeClipName = "AN_Popo_run_front_read";
-    await selectCharacter(runPreview ? "naoki" : "popo");
+    await selectCharacter(runPreview || new URLSearchParams(location.search).has("naoki") ? "naoki" : "popo");
     if (runPreview) {
       $("hudPhase").textContent = "Naoki - Lari tampak depan";
       renderClipList();

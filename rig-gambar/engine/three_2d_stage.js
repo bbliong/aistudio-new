@@ -1094,6 +1094,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   const squintLUniform = { value: 0 };
   const squintRUniform = { value: 0 };
   let manualBonesOverride = null;
+  let prevManualBoneKeys = [];
   const beautyMats = new Map();
   const maskMats = new Map();
   const boneMap = new Map(); // normalized bone name -> { bone, restPos, restQuat }
@@ -2063,6 +2064,13 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     pivot.scale.setScalar(userScaleMul);
     pivot.rotation.y = THREE.MathUtils.degToRad(userYawOffsetDeg);
 
+    if (prevManualBoneKeys.length > 0) {
+      for (const bName of prevManualBoneKeys) {
+        const entry = boneMap.get(bName) || boneMap.get(bName.replace(/\./g, ""));
+        if (entry) entry.bone.quaternion.copy(entry.restQuat);
+      }
+      prevManualBoneKeys = [];
+    }
     if (mixer && actions.length > 0) {
       for (const act of actions) {
         act.time = evalTime;
@@ -2071,9 +2079,11 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     }
     applyFingerRig(evalTime);
     if (manualBonesOverride) {
+      const nextKeys = [];
       for (const [bName, deg] of Object.entries(manualBonesOverride)) {
         const entry = boneMap.get(bName) || boneMap.get(bName.replace(/\./g, ""));
         if (!entry || !Array.isArray(deg) || deg.length < 3) continue;
+        nextKeys.push(bName);
         tmpEuler.set(
           THREE.MathUtils.degToRad(deg[0] || 0),
           THREE.MathUtils.degToRad(deg[1] || 0),
@@ -2083,6 +2093,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         tmpQuat.setFromEuler(tmpEuler);
         entry.bone.quaternion.copy(entry.restQuat).multiply(tmpQuat);
       }
+      prevManualBoneKeys = nextKeys;
     }
 
     if (manualFace) {

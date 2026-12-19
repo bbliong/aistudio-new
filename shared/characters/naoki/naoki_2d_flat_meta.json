@@ -23,7 +23,7 @@
     0.09,
     0.05
   ],
-  "glb": "/shared/characters/naoki/naoki_final.glb",
+  "glb": "/shared/characters/naoki/naoki_remesh.glb",
   "outlineTexture": null,
   "scale": 0.68,
   "fps": 24,

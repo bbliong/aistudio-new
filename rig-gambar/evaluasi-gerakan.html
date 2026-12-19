@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluasi Gerakan — Pilih klip untuk FBX</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#141519;--card:#1d1f24;--ink:#efe6d7;--muted:#9aa3a0;--ok:#7ddb9a;--drop:#ff8a80;--accent:#e8b168;--line:#2b2e35}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 ui-sans-serif,system-ui,'Segoe UI',Roboto,Inter,Arial,sans-serif}
+body{display:grid;grid-template-columns:minmax(300px,29%) 1fr;height:100vh;overflow:hidden}
+button{border:1px solid var(--line);color:var(--ink);background:#22252b;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+button:hover{background:#2a2e35}
+button.primary{background:var(--accent);border-color:var(--accent);color:#22201a;font-weight:800}
+button.primary:hover{background:#f0c078}
+.pill{border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:#22252b;cursor:pointer;font-size:12.5px;color:var(--ink)}
+.pill.active{background:var(--accent);border-color:var(--accent);color:#22201a;font-weight:700}
+
+/* ---- kolom kiri: preview + aksi ---- */
+aside{display:flex;flex-direction:column;border-right:1px solid var(--line);min-width:0}
+aside header{padding:14px 16px 10px;border-bottom:1px solid var(--line);flex:0 0 auto}
+aside header h1{font-size:17px;margin:0 0 6px}
+.counts{display:flex;gap:14px;font-size:14px;margin-bottom:10px}
+.counts b{font-size:18px}
+.badge-ok{color:var(--ok)} .badge-drop{color:var(--drop)}
+#stageWrap{position:relative;flex:1;min-height:0;background:#e4efe9;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#stage{position:absolute;inset:0}
+#canvas{width:100%;height:100%;display:block}
+#nowName{position:absolute;left:12px;top:10px;font-weight:700;background:rgba(16,17,21,.72);padding:4px 10px;border-radius:8px}
+#stageHint{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--muted)}
+.aside-actions{padding:12px 16px;display:flex;flex-direction:column;gap:10px;flex:0 0 auto}
+.aside-actions .row{display:flex;gap:8px}
+.aside-actions .row button{flex:1}
+.tiny{font-size:12px;color:var(--muted)}
+
+/* ---- kolom kanan: filter + kartu ---- */
+.right{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.tools{padding:12px 16px 6px;display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+#search{background:#22252b;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:9px 12px;font:inherit;width:100%}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}
+.scroll{overflow-y:auto;padding:8px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
+.card:hover{border-color:var(--accent)}
+.card.sel-drop{opacity:.6;outline:2px solid var(--drop)}
+.card.sel-keep{outline:2px solid transparent}
+.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e4efe9}
+.card .ttl{font-weight:700;font-size:13px;line-height:1.25;padding:7px 10px 2px;max-height:2.6em;overflow:hidden}
+.card .sub{font-size:11px;color:var(--muted);padding:0 10px 6px}
+.marks{display:flex;gap:6px;padding:0 10px 10px}
+.marks button{flex:1;padding:11px 0;font-size:19px;font-weight:900;border-radius:10px}
+.marks .b-keep{color:var(--ok)}
+.marks .b-drop{color:var(--drop)}
+.marks .b-keep.on{background:var(--ok);color:#12331c;border-color:var(--ok)}
+.marks .b-drop.on{background:var(--drop);color:#40100d;border-color:var(--drop)}
+#empty{color:var(--muted);padding:20px}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(16,17,21,.94);z-index:9}
+.spinner{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:560px){body{grid-template-columns:1fr;grid-template-rows:minmax(280px,42%) 1fr}aside{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three/three.module.js",
+  "three/addons/": "/vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="loading"><div class="spinner"></div><div id="loadingText">Memuat model Popo (42 MB)…</div><div class="tiny">Poster tiap kartu dibuat progresif setelah model siap.</div></div>
+
+<!-- kolom kiri: preview -->
+<aside>
+  <header>
+    <h1>Evaluasi Gerakan</h1>
+    <div class="row" style="display:flex;gap:6px;margin:0 0 8px">
+      <button data-char="popo" class="pill active">🐱 Popo (halo_cat)</button>
+      <button data-char="naoki" class="pill">🧒 Naoki (human)</button>
+    </div>
+    <div class="counts">
+      <span>Simpan <b class="badge-ok" id="cntKeep">0</b></span>
+      <span>Buang <b class="badge-drop" id="cntDrop">0</b></span>
+      <span class="tiny">tersimpan otomatis</span>
+    </div>
+    <div class="row">
+      <button id="btnAllKeep">Tandai semua ✓</button>
+      <button id="btnCopy">Salin daftar ✓</button>
+      <button id="btnDownload" class="primary">Unduh JSON pilihan</button>
+    </div>
+  </header>
+  <div id="stageWrap">
+    <div id="stage"><canvas id="canvas" aria-label="Preview 3D"></canvas></div>
+    <div id="nowName">Klik kartu di kanan untuk memutar</div>
+    <div id="stageHint">drag: putar · scroll: zoom</div>
+  </div>
+  <div class="aside-actions">
+    <div class="tiny">Klik kartu = putar di panel ini · tombol besar ✓/✗ di kartu = tandai masuk/buang FBX</div>
+  </div>
+</aside>
+
+<!-- kolom kanan: daftar -->
+<section class="right">
+  <div class="tools">
+    <input id="search" type="search" placeholder="Cari gerakan… (mis. mengaum, lompat, duduk, AN_Popo_…)">
+    <div class="pill-row" id="packFilters"></div>
+  </div>
+  <div class="scroll">
+    <div class="grid" id="grid"></div>
+    <p id="empty" hidden>Tidak ada klip yang cocok.</p>
+  </div>
+</section>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const POSTER_SIZE = 300;
+const $ = (id) => document.getElementById(id);
+
+// ---------- karakter ----------
+const CHARACTERS = {
+  popo: { name: 'Popo', glb: '/shared/characters/popo/popo_showcase.glb?v=154', store: 'evaluasi_gerakan_v1' },
+  naoki: { name: 'Naoki', glb: '/shared/characters/naoki/naoki_remesh.glb', store: 'evaluasi_gerakan_v1_naoki' },
+};
+let currentChar = 'popo';
+const loadedChars = new Map(); // id -> { model, anims: Map }
+
+// ---------- state ----------
+let marks = (() => {
+  try { return JSON.parse(localStorage.getItem(CHARACTERS[currentChar].store) || '{}'); } catch { return {}; }
+})();
+function loadMarks(id) {
+  try { return JSON.parse(localStorage.getItem(CHARACTERS[id].store) || '{}'); } catch { return {}; }
+}
+let clips = [];
+let activePack = 'all';
+let animMap = new Map();
+function markOf(action) { return marks[action] === 'drop' ? 'drop' : 'keep'; }
+function setMark(action, value) {
+  marks[action] = value;
+  localStorage.setItem(CHARACTERS[currentChar].store, JSON.stringify(marks));
+  updateCounters();
+  const card = document.querySelector(`.card[data-action="${CSS.escape(action)}"]`);
+  if (card) {
+    card.classList.toggle('sel-keep', markOf(action) === 'keep');
+    card.classList.toggle('sel-drop', markOf(action) === 'drop');
+    card.querySelector('.b-keep').classList.toggle('on', markOf(action) === 'keep');
+    card.querySelector('.b-drop').classList.toggle('on', markOf(action) === 'drop');
+  }
+}
+function updateCounters() {
+  let keep = 0, drop = 0;
+  for (const c of clips) { if (markOf(c.action) === 'drop') drop++; else keep++; }
+  $('cntKeep').textContent = keep; $('cntDrop').textContent = drop;
+}
+
+// ---------- three.js ----------
+let renderer, scene, camera, mixer, model, loaderRef = null;
+const clock = new THREE.Clock();
+const orbit = { az: 0.35, el: 0.34, dist: 4, target: new THREE.Vector3() };
+function updateCamera() {
+  const ce = Math.cos(orbit.el), se = Math.sin(orbit.el);
+  camera.position.set(
+    orbit.target.x + Math.sin(orbit.az) * ce * orbit.dist,
+    orbit.target.y + se * orbit.dist,
+    orbit.target.z + Math.cos(orbit.az) * ce * orbit.dist
+  );
+  camera.lookAt(orbit.target);
+}
+function bindOrbit(el) {
+  let dragging = false, px = 0, py = 0;
+  el.addEventListener('pointerdown', (e) => { dragging = true; px = e.clientX; py = e.clientY; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointerup', () => { dragging = false; });
+  el.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    orbit.az -= (e.clientX - px) * 0.006;
+    orbit.el = Math.max(-0.15, Math.min(1.25, orbit.el + (e.clientY - py) * 0.005));
+    px = e.clientX; py = e.clientY;
+  });
+  el.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    orbit.dist = Math.max(1.2, Math.min(20, orbit.dist * Math.exp(e.deltaY * 0.0012)));
+  }, { passive: false });
+}
+
+async function init3d() {
+  renderer = new THREE.WebGLRenderer({ canvas: $('canvas'), antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xe4efe9);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8fa39b, 1.15));
+  const dir = new THREE.DirectionalLight(0xffffff, 1.5);
+  dir.position.set(-2.4, 4.2, 3.2);
+  scene.add(dir);
+
+  camera = new THREE.PerspectiveCamera(30, 1, 0.05, 100);
+  bindOrbit(renderer.domElement);
+
+  loaderRef = new GLTFLoader();
+  try {
+    const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js');
+    const draco = new DRACOLoader();
+    draco.setDecoderPath('/studio/draco/');
+    loaderRef.setDRACOLoader(draco);
+  } catch (e) { console.warn('draco loader gagal', e); }
+  await loadCharacter(currentChar, loaderRef);
+  onResize();
+  window.addEventListener('resize', onResize);
+  window.__evalDebug = { THREE, renderer, scene, camera, mixer, model, orbit, animMap };
+window.switchCharacter = switchCharacter;   // akses debug/konsol
+window.evalSelection = selection;
+  renderer.setAnimationLoop(tick);
+}
+
+// Muat (dan cache) model + animasi satu karakter, pasang ke scene.
+async function loadCharacter(id, loader) {
+  const cached = loadedChars.get(id);
+  if (cached) {
+    if (model && model.parent === scene) scene.remove(model);
+    model = cached.model;
+    animMap = cached.anims;
+    scene.add(model);
+    mixer = new THREE.AnimationMixer(model);
+    orbit.target.set(0, cached.size.y * 0.52, 0);
+    orbit.dist = (cached.size.y / (2 * Math.tan(THREE.MathUtils.degToRad(15)))) * 1.05;
+    updateCamera();
+    return cached.size;
+  }
+  const cfg = CHARACTERS[id];
+  const gltf = await new Promise((res, rej) => loader.load(
+    cfg.glb, res,
+    (ev) => { if (ev.total) $('loadingText').textContent = `Memuat model ${cfg.name}… ${Math.round(ev.loaded / ev.total * 100)}%`; },
+    rej));
+  if (model && model.parent === scene) scene.remove(model);
+  model = gltf.scene;
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  model.position.x -= center.x;
+  model.position.z -= center.z;
+  model.position.y -= box.min.y;
+  const h = size.y || 1.7;
+  orbit.target.set(0, h * 0.52, 0);
+  orbit.dist = (h / (2 * Math.tan(THREE.MathUtils.degToRad(15)))) * 1.05;
+  updateCamera();
+  const anims = new Map();
+  for (const a of gltf.animations || []) anims.set(a.name, a);
+  scene.add(model);
+  loadedChars.set(id, { model, anims, size });
+  animMap = anims;
+  mixer = new THREE.AnimationMixer(model);
+  if (window.__evalDebug) {
+    window.__evalDebug.model = model;
+    window.__evalDebug.mixer = mixer;
+    window.__evalDebug.animMap = animMap;
+  }
+  return size;
+}
+
+// Ganti karakter: tukar model + daftar klip + papan pilihan tersendiri.
+async function switchCharacter(id) {
+  if (id === currentChar) return;
+  $('loading').hidden = false;
+  $('loadingText').textContent = `Memuat model ${CHARACTERS[id].name}…`;
+  try {
+    currentChar = id;
+    marks = loadMarks(id);
+    clips = (currentChar === 'naoki' ? manifest.naokiClips : manifest.haloClips).map(c => ({ ...c }));
+    activePack = 'all';
+    mainName = ''; mainAction = null;
+    $('nowName').textContent = `Karakter: ${CHARACTERS[id].name}`;
+    posterDone.clear(); posterQueue.length = 0;
+    await loadCharacter(id, loaderRef);
+    updateCounters();
+    packChips();
+    renderGrid();
+    for (const b of document.querySelectorAll('[data-char]')) b.classList.toggle('active', b.dataset.char === id);
+  } finally {
+    $('loading').hidden = true;
+  }
+}
+function onResize() {
+  const w = $('stage').clientWidth || 640, h2 = $('stage').clientHeight || 420;
+  renderer.setSize(w, h2, false);
+  camera.aspect = w / h2;
+  camera.updateProjectionMatrix();
+}
+let mainAction = null, mainName = '';
+function playClip(action) {
+  const clip = animMap.get(action);
+  const el = $('nowName');
+  if (!clip) { el.textContent = action + ' — klip tidak ditemukan di GLB'; return false; }
+  mixer.stopAllAction();
+  mainAction = mixer.clipAction(clip);
+  mainAction.reset().play();
+  mainName = action;
+  el.textContent = action;
+  return true;
+}
+function tick() {
+  const dt = clock.getDelta();
+  if (mixer) mixer.update(dt);
+  updateCamera();
+  renderer.render(scene, camera);
+}
+
+// ---------- poster ----------
+const posterQueue = [];
+const posterDone = new Set();
+let posterBusy = false;
+function queuePoster(action, front) {
+  if (posterDone.has(action) || posterQueue.includes(action)) return;
+  if (front) posterQueue.unshift(action); else posterQueue.push(action);
+  drainPosters();
+}
+async function drainPosters() {
+  if (posterBusy) return;
+  posterBusy = true;
+  while (posterQueue.length) {
+    const action = posterQueue.shift();
+    try { renderPoster(action); posterDone.add(action); } catch (e) { console.warn('poster', action, e); }
+    await new Promise(r => requestAnimationFrame(r));
+  }
+  posterBusy = false;
+}
+function renderPoster(action) {
+  const clip = animMap.get(action);
+  const card = document.querySelector(`.card[data-action="${CSS.escape(action)}"] img`);
+  if (!clip || !card) return;
+  const w = $('stage').clientWidth, h2 = $('stage').clientHeight;
+  renderer.setSize(POSTER_SIZE, POSTER_SIZE, false);
+  camera.aspect = 1; camera.updateProjectionMatrix();
+  mixer.stopAllAction();
+  const a = mixer.clipAction(clip);
+  a.reset().play();
+  const t = Math.min(Math.max(clip.duration * 0.34, 0.08), Math.max(0.08, clip.duration - 0.05));
+  mixer.setTime(t);
+  renderer.render(scene, camera);
+  const pc = document.createElement('canvas');
+  pc.width = pc.height = POSTER_SIZE;
+  pc.getContext('2d').drawImage(renderer.domElement, 0, 0, POSTER_SIZE, POSTER_SIZE);
+  let url = '';
+  try { url = pc.toDataURL('image/webp', 0.86); } catch { }
+  if (!url.startsWith('data:image/')) { try { url = pc.toDataURL('image/png'); } catch { } }
+  if (url) card.src = url;
+  mixer.stopAllAction();
+  if (mainName && animMap.get(mainName)) { mixer.clipAction(animMap.get(mainName)).reset().play(); }
+  onResize();
+}
+
+// ---------- UI ----------
+function packChips() {
+  const counts = new Map();
+  for (const c of clips) counts.set(c.pack, (counts.get(c.pack) || 0) + 1);
+  const LABELS = {
+    all: 'Semua', 'studi-gerak': 'Studi', 'gerak-fisik': 'Fisik', 'gerak-kucing': 'Kucing',
+    'gerak-lari': 'Lari/Lompat', 'gerak-benda': 'Benda', 'gerak-interaksi': 'Interaksi',
+    'gerak-akting': 'Akting', 'ekspresi-ekstrem': 'Ekstrem', mixamo: 'Mixamo',
+    katalog200: 'Katalog 200', mesh2motion: 'Mesh2Motion', 'kucing-cc0': 'Kucing CC0',
+    rubah: 'Rubah', monster: 'Monster',
+  };
+  const box = $('packFilters');
+  box.innerHTML = '';
+  for (const [k, n] of [['all', clips.length], ...counts]) {
+    const b = document.createElement('button');
+    b.className = 'pill' + (activePack === k ? ' active' : '');
+    b.textContent = `${LABELS[k] || k} (${n})`;
+    b.onclick = () => { activePack = k; packChips(); renderGrid(); };
+    box.appendChild(b);
+  }
+}
+function visibleClips() {
+  const q = $('search').value.trim().toLowerCase();
+  return clips.filter(c =>
+    (activePack === 'all' || c.pack === activePack) &&
+    (!q || `${c.title} ${c.action} ${c.pack} ${c.category || ''}`.toLowerCase().includes(q)));
+}
+function renderGrid() {
+  const list = visibleClips();
+  const grid = $('grid');
+  grid.innerHTML = '';
+  $('empty').hidden = list.length > 0;
+  for (const c of list) {
+    const card = document.createElement('div');
+    card.className = 'card ' + (markOf(c.action) === 'drop' ? 'sel-drop' : 'sel-keep');
+    card.dataset.action = c.action;
+    card.innerHTML = `
+      <img alt="poster ${c.title}" loading="lazy">
+      <div class="ttl"></div><div class="sub"></div>
+      <div class="marks">
+        <button class="b-keep${markOf(c.action) === 'keep' ? ' on' : ''}" title="Simpan di FBX">✓ Simpan</button>
+        <button class="b-drop${markOf(c.action) === 'drop' ? ' on' : ''}" title="Buang dari FBX">✗ Buang</button>
+      </div>`;
+    card.querySelector('.ttl').textContent = c.title;
+    card.querySelector('.sub').textContent = `${c.action} · ${c.length || '?'}f · ${c.pack}`;
+    card.onclick = (e) => {
+      if (e.target.closest('.marks')) return;
+      playClip(c.action);
+      queuePoster(c.action, true);
+    };
+    card.querySelector('.b-keep').onclick = () => setMark(c.action, 'keep');
+    card.querySelector('.b-drop').onclick = () => setMark(c.action, 'drop');
+    grid.appendChild(card);
+    queuePoster(c.action);
+  }
+}
+
+// ---------- export ----------
+function selection() {
+  const keep = [], drop = [];
+  for (const c of clips) (markOf(c.action) === 'drop' ? drop : keep).push(c.action);
+  return { character: currentChar, keep, drop, savedAt: new Date().toISOString() };
+}
+$('btnDownload').onclick = () => {
+  const blob = new Blob([JSON.stringify(selection(), null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${currentChar}_evaluasi_pilihan.json`;
+  a.click();
+};
+$('btnCopy').onclick = async () => {
+  const s = selection();
+  try { await navigator.clipboard.writeText(JSON.stringify(s.keep)); $('btnCopy').textContent = 'Tersalin ✓'; }
+  catch { $('btnCopy').textContent = 'Gagal — pakai Unduh'; }
+  setTimeout(() => { $('btnCopy').textContent = 'Salin daftar ✓'; }, 1600);
+};
+$('btnAllKeep').onclick = () => { for (const c of clips) setMark(c.action, 'keep'); renderGrid(); };
+$('search').oninput = () => renderGrid();
+for (const b of document.querySelectorAll('[data-char]')) b.onclick = () => switchCharacter(b.dataset.char);
+
+// ---------- boot ----------
+const manifest = await fetch('/shared/animations/showcase_all_manifest.json').then(r => r.json());
+clips = (manifest.haloClips || []).map(c => ({ ...c }));
+await init3d();
+updateCounters();
+packChips();
+renderGrid();
+$('loading').hidden = true;
+</script>
+</body>
+</html>

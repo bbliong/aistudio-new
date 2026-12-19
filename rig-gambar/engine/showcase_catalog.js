@@ -214,15 +214,22 @@ export const SHOWCASE_CHARACTERS = [
 ];
 
 export const PACK_LABELS = {
-  all: "Semua (76)",
-  "studi-gerak": "Studi (8)",
-  "gerak-fisik": "Fisik (6)",
-  "gerak-kucing": "Kucing (4)",
-  "gerak-lari": "Lari/Lompat (18)",
-  "gerak-benda": "Benda (13)",
-  "gerak-interaksi": "Interaksi (14)",
-  "gerak-akting": "Akting (8)",
-  "ekspresi-ekstrem": "Ekstrem (5)",
+  all: "Semua",
+  "studi-gerak": "Studi",
+  "gerak-fisik": "Fisik",
+  "gerak-kucing": "Kucing",
+  "gerak-lari": "Lari/Lompat",
+  "gerak-benda": "Benda",
+  "gerak-interaksi": "Interaksi",
+  "gerak-akting": "Akting",
+  "ekspresi-ekstrem": "Ekstrem",
+  mixamo: "Mixamo",
+  katalog200: "Katalog 200",
+  mesh2motion: "Mesh2Motion",
+  "kucing-cc0": "Kucing CC0",
+  rubah: "Rubah",
+  monster: "Monster",
+  actorcore: "ActorCore",
 };
 
 export const SPEECH_PRESETS = [

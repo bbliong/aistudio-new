@@ -46,9 +46,10 @@ export function createPopoFaceRig(boneMap) {
   const names = ["Head","Brow.L","Brow.R","Ear.L","Ear.R","EarTip.L","EarTip.R"];
   const bones = names.map(name => {
     const bone = (boneMap.get(name) ?? boneMap.get(THREE.PropertyBinding.sanitizeNodeName(name)))?.bone;
-    if (!bone) throw new Error("Tulang ekspresi Popo tidak ditemukan — " + name);
     return bone;
   });
+  // Legacy Popo previews can omit ear controls. Keep the showcase usable.
+  if (bones.some(bone => !bone)) return null;
   const base = bones.map(b => ({p:b.position.clone(), q:b.quaternion.clone()}));
   const rot = new THREE.Euler(0,0,0,"ZYX");
   const q = new THREE.Quaternion();
