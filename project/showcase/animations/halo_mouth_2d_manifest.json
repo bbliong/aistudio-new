@@ -1,0 +1,497 @@
+{
+  "atlas": "halo_mouth_2d_atlas.png",
+  "width": 2560,
+  "height": 2304,
+  "cellSize": 256,
+  "cols": 10,
+  "rows": 9,
+  "cells": [
+    {
+      "cell": 0,
+      "col": 0,
+      "row": 0,
+      "id": "neutral",
+      "label": "Neutral"
+    },
+    {
+      "cell": 1,
+      "col": 1,
+      "row": 0,
+      "id": "please_face"
+    },
+    {
+      "cell": 2,
+      "col": 2,
+      "row": 0,
+      "id": "smug_sly"
+    },
+    {
+      "cell": 3,
+      "col": 3,
+      "row": 0,
+      "id": "cynical_bored"
+    },
+    {
+      "cell": 4,
+      "col": 4,
+      "row": 0,
+      "id": "nervous_grin"
+    },
+    {
+      "cell": 5,
+      "col": 5,
+      "row": 0,
+      "id": "panicked_shock"
+    },
+    {
+      "cell": 6,
+      "col": 6,
+      "row": 0,
+      "id": "angry_crossed"
+    },
+    {
+      "cell": 7,
+      "col": 7,
+      "row": 0,
+      "id": "laugh_belly"
+    },
+    {
+      "cell": 8,
+      "col": 8,
+      "row": 0,
+      "id": "excited_cheer"
+    },
+    {
+      "cell": 9,
+      "col": 9,
+      "row": 0,
+      "id": "crying_tears"
+    },
+    {
+      "cell": 10,
+      "col": 0,
+      "row": 1,
+      "id": "sad_slump"
+    },
+    {
+      "cell": 11,
+      "col": 1,
+      "row": 1,
+      "id": "fear_clenched"
+    },
+    {
+      "cell": 12,
+      "col": 2,
+      "row": 1,
+      "id": "bored_chinrest"
+    },
+    {
+      "cell": 13,
+      "col": 3,
+      "row": 1,
+      "id": "hush_secret"
+    },
+    {
+      "cell": 14,
+      "col": 4,
+      "row": 1,
+      "id": "shy_apology"
+    },
+    {
+      "cell": 15,
+      "col": 5,
+      "row": 1,
+      "id": "dizzy_dazed"
+    },
+    {
+      "cell": 16,
+      "col": 6,
+      "row": 1,
+      "id": "proud_crossed"
+    },
+    {
+      "cell": 17,
+      "col": 7,
+      "row": 1,
+      "id": "facepalm_cringe"
+    },
+    {
+      "cell": 18,
+      "col": 8,
+      "row": 1,
+      "id": "hide_eyes"
+    },
+    {
+      "cell": 19,
+      "col": 9,
+      "row": 1,
+      "id": "cheeks_hopeful"
+    },
+    {
+      "cell": 20,
+      "col": 0,
+      "row": 2,
+      "id": "wave_hello"
+    },
+    {
+      "cell": 21,
+      "col": 1,
+      "row": 2,
+      "id": "shrug_awkward"
+    },
+    {
+      "cell": 22,
+      "col": 2,
+      "row": 2,
+      "id": "innocent_smile"
+    },
+    {
+      "cell": 23,
+      "col": 3,
+      "row": 2,
+      "id": "sleepy_dreamy"
+    },
+    {
+      "cell": 24,
+      "col": 4,
+      "row": 2,
+      "id": "panicked_hands_up"
+    },
+    {
+      "cell": 25,
+      "col": 5,
+      "row": 2,
+      "id": "yawn_exhausted"
+    },
+    {
+      "cell": 26,
+      "col": 6,
+      "row": 2,
+      "id": "accuse_point"
+    },
+    {
+      "cell": 27,
+      "col": 7,
+      "row": 2,
+      "id": "thinking_chin"
+    },
+    {
+      "cell": 28,
+      "col": 8,
+      "row": 2,
+      "id": "splash_flinch"
+    },
+    {
+      "cell": 29,
+      "col": 9,
+      "row": 2,
+      "id": "hold_tears"
+    },
+    {
+      "cell": 30,
+      "col": 0,
+      "row": 3,
+      "id": "peek_grin"
+    },
+    {
+      "cell": 31,
+      "col": 1,
+      "row": 3,
+      "id": "cringe_teeth"
+    },
+    {
+      "cell": 32,
+      "col": 2,
+      "row": 3,
+      "id": "snore_asleep"
+    },
+    {
+      "cell": 33,
+      "col": 3,
+      "row": 3,
+      "id": "starstruck_awe"
+    },
+    {
+      "cell": 34,
+      "col": 4,
+      "row": 3,
+      "id": "peek_surprise_grin"
+    },
+    {
+      "cell": 35,
+      "col": 5,
+      "row": 3,
+      "id": "pinch_nose_tease"
+    },
+    {
+      "cell": 36,
+      "col": 6,
+      "row": 3,
+      "id": "jump_open_arms"
+    },
+    {
+      "cell": 37,
+      "col": 7,
+      "row": 3,
+      "id": "beg_palms_grin"
+    },
+    {
+      "cell": 38,
+      "col": 8,
+      "row": 3,
+      "id": "sneak_salute"
+    },
+    {
+      "cell": 39,
+      "col": 9,
+      "row": 3,
+      "id": "clueless_caught"
+    },
+    {
+      "cell": 40,
+      "col": 0,
+      "row": 4,
+      "id": "poker_deadpan"
+    },
+    {
+      "cell": 41,
+      "col": 1,
+      "row": 4,
+      "id": "awkward_wink_grin"
+    },
+    {
+      "cell": 42,
+      "col": 2,
+      "row": 4,
+      "id": "splat_exhausted"
+    },
+    {
+      "cell": 43,
+      "col": 3,
+      "row": 4,
+      "id": "reluctant_slump"
+    },
+    {
+      "cell": 44,
+      "col": 4,
+      "row": 4,
+      "id": "suspicious_glare"
+    },
+    {
+      "cell": 45,
+      "col": 5,
+      "row": 4,
+      "id": "gasp_look_up"
+    },
+    {
+      "cell": 46,
+      "col": 6,
+      "row": 4,
+      "id": "chaos_meltdown"
+    },
+    {
+      "cell": 47,
+      "col": 7,
+      "row": 4,
+      "id": "sleepy_groggy_mumble"
+    },
+    {
+      "cell": 48,
+      "col": 8,
+      "row": 4,
+      "id": "howl_dramatic"
+    },
+    {
+      "cell": 49,
+      "col": 9,
+      "row": 4,
+      "id": "snarl_growl"
+    },
+    {
+      "cell": 50,
+      "col": 0,
+      "row": 5,
+      "id": "hands_on_hips_glare"
+    },
+    {
+      "cell": 51,
+      "col": 1,
+      "row": 5,
+      "id": "hand_ear_listen"
+    },
+    {
+      "cell": 52,
+      "col": 2,
+      "row": 5,
+      "id": "hug_knees_sad"
+    },
+    {
+      "cell": 53,
+      "col": 3,
+      "row": 5,
+      "id": "shy_lap_wait"
+    },
+    {
+      "cell": 54,
+      "col": 4,
+      "row": 5,
+      "id": "crouch_rain_wonder"
+    },
+    {
+      "cell": 55,
+      "col": 5,
+      "row": 5,
+      "id": "four_legs_creep"
+    },
+    {
+      "cell": 56,
+      "col": 6,
+      "row": 5,
+      "id": "groovy_dance_point"
+    },
+    {
+      "cell": 57,
+      "col": 7,
+      "row": 5,
+      "id": "tiptoe_sneak"
+    },
+    {
+      "cell": 58,
+      "col": 8,
+      "row": 5,
+      "id": "ear_tug_scared"
+    },
+    {
+      "cell": 59,
+      "col": 9,
+      "row": 5,
+      "id": "grit_furious_glare"
+    },
+    {
+      "cell": 60,
+      "col": 0,
+      "row": 6,
+      "id": "diamond_squint_scowl"
+    },
+    {
+      "cell": 61,
+      "col": 1,
+      "row": 6,
+      "id": "spit_shock_recoil"
+    },
+    {
+      "cell": 62,
+      "col": 2,
+      "row": 6,
+      "id": "proud_eager_fists"
+    },
+    {
+      "cell": 63,
+      "col": 3,
+      "row": 6,
+      "id": "welcome_open_hug"
+    },
+    {
+      "cell": 64,
+      "col": 4,
+      "row": 6,
+      "id": "skip_balance_cheer"
+    },
+    {
+      "cell": 65,
+      "col": 5,
+      "row": 6,
+      "id": "cheeky_smirk_crouch"
+    },
+    {
+      "cell": 66,
+      "col": 6,
+      "row": 6,
+      "id": "eye_roll_exhausted"
+    },
+    {
+      "cell": 67,
+      "col": 7,
+      "row": 6,
+      "id": "guilty_look_away"
+    },
+    {
+      "cell": 68,
+      "col": 8,
+      "row": 6,
+      "id": "laugh_reclined_relax"
+    },
+    {
+      "cell": 69,
+      "col": 9,
+      "row": 6,
+      "id": "hands_under_eyes_worried"
+    },
+    {
+      "cell": 70,
+      "col": 0,
+      "row": 7,
+      "id": "cry_shut_curl"
+    },
+    {
+      "cell": 71,
+      "col": 1,
+      "row": 7,
+      "id": "scream_fists_chest"
+    },
+    {
+      "cell": 72,
+      "col": 2,
+      "row": 7,
+      "id": "sit_floor_v_happy"
+    },
+    {
+      "cell": 73,
+      "col": 3,
+      "row": 7,
+      "id": "lie_awake_sulking"
+    },
+    {
+      "cell": 74,
+      "col": 4,
+      "row": 7,
+      "id": "sparkling_starry_fists"
+    },
+    {
+      "cell": 75,
+      "col": 5,
+      "row": 7,
+      "id": "shy_open_paws_bingo"
+    },
+    {
+      "cell": 76,
+      "col": 6,
+      "row": 7,
+      "id": "chair_worried_gasp"
+    },
+    {
+      "cell": 77,
+      "col": 7,
+      "row": 7,
+      "id": "puffed_cheeks_chew"
+    },
+    {
+      "cell": 78,
+      "col": 8,
+      "row": 7,
+      "id": "chill_smug_lean"
+    },
+    {
+      "cell": 79,
+      "col": 9,
+      "row": 7,
+      "id": "slumped_fist_chin"
+    },
+    {
+      "cell": 80,
+      "col": 0,
+      "row": 8,
+      "id": "cozy_slumber_teeth"
+    }
+  ]
+}

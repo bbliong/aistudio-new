@@ -22,3 +22,6 @@ blender/library/motion-library/actorcore/source/
 
 # File Blender > 100 MB (melebihi batas GitHub, simpan lokal)
 project/cat_purkour/cat_purkour.blend
+
+# Unduhan mentah Meshy AI (lokal)
+blender/library/motion-library/meshy-auto-downloads/

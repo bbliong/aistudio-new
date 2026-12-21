@@ -1,7 +1,0 @@
-ONA — POTONGAN ASLI
-
-Ona-Referensi-Asli.png adalah file kiriman, tak diubah sama sekali. Potongan-asli/ berisi pixel sumber dengan koordinat di panduan-pivot.json; susunan ulangnya ada di Ona-Pose-Asli-Transparan.png.
-
-Untuk rig, buka character.json dan jaga folder sprites/ di lokasi relatifnya. Isinya lima bagian dari pose yang terlihat: torso_smile (kepala + badan), arm_near_open (diputar 90° agar horizontal), leg_near, leg_far, dan tail. Torso untuk rig hanya diisi ulang warna bulunya di area yang semula tertutup lengan. Tidak ada perubahan wajah, telinga, tompel, warna atau ukuran dari bagian yang terlihat. Kanvas mengikuti ukuran piksel potongan asli, bukan dipaksa ke ukuran Bluey.
-
-Tidak ada tampak belakang, depan, ekspresi tambahan, atau lengan jauh karena tidak terlihat pada sumber ini. Jika loader mengharuskan slot itu, jangan aktifkan slot tersebut untuk pose ini. Nilai proportions adalah titik awal, bukan hasil uji pada renderer pengguna. Jangkar berbasis piksel ada di panduan-pivot.json.

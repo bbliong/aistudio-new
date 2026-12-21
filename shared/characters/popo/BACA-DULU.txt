@@ -1,6 +1,0 @@
-KREM / POTONGAN ASLI
-
-Ada 5 PNG transparan di sprites/ dan satu character.json. Hanya satu pose. Tidak ada ekspresi tambahan atau sisi/anggota tubuh yang tak terlihat pada sumber. Ukuran PNG adalah ukuran potongan asli. Nilai proportions titik awal; belum diuji di renderer pemakai. Lihat panduan-pivot.json untuk titik jangkar dan koordinat.
-
-Folder potongan-asli/ berisi potongan dengan warna piksel sumber. Dirakit ke Pose-Asli-Transparan.png. Gambar Referensi-Asli.png disimpan tanpa diubah. Untuk rig, lengan yang ditata horizontal hanya diputar; bila ada isian di balik lengan, isian diambil dari warna bulu di sekitarnya.
-
