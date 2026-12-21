@@ -1,0 +1,542 @@
+{
+ "animationLibrary": "/project/showcase/animations/halo_showcase_anims.glb",
+ "captions": [
+  [
+   0.6,
+   3.8,
+   "Naoki: MAIN YUUUK!"
+  ],
+  [
+   4.2,
+   6.8,
+   "Naoki: Kucing-kucingku… BANGUN!"
+  ],
+  [
+   7.3,
+   9.4,
+   "Semua kucing: MAIN! MAIN! MAIN!"
+  ],
+  [
+   9.8,
+   11.8,
+   "Taytay: Joget!  Belang: Catwalk!  Pobo: Makan!"
+  ],
+  [
+   12.2,
+   14.6,
+   "Bambang: Tenang…  Bobol: Zzz…"
+  ],
+  [
+   15.2,
+   17.8,
+   "Naoki: SEMUANYA MAIN BARENG!"
+  ],
+  [
+   18.4,
+   21.5,
+   "Joget + catwalk + petak umpet… sekaligus!"
+  ],
+  [
+   22.0,
+   24.6,
+   "Popo: Hihihi!  Ido: Aku ikut!"
+  ],
+  [
+   25.2,
+   26.8,
+   "…Ibu pulang!"
+  ],
+  [
+   27.4,
+   29.8,
+   "Naoki: Besok main lagi… hihihi."
+  ]
+ ],
+ "cats": [
+  {
+   "chaos": "AN_Mixamo_SillyDancing",
+   "face": "FACE_65_cheeky_smirk_crouch",
+   "heboh": "AN_Mixamo_ChickenDance",
+   "home": [
+    -2.2,
+    -0.6
+   ],
+   "id": "popo",
+   "label": "Popo",
+   "offset": 0.0,
+   "ordinary": "AN_Popo_sit",
+   "play": [
+    -1.7,
+    0.5
+   ]
+  },
+  {
+   "chaos": "AN_Mixamo_Clapping",
+   "face": "FACE_08_excited_cheer",
+   "heboh": "AN_Mixamo_Waving2",
+   "home": [
+    2.3,
+    -1.2
+   ],
+   "id": "cupi",
+   "label": "Cupi",
+   "offset": 0.7,
+   "ordinary": "AN_Popo_idle",
+   "play": [
+    1.8,
+    0.4
+   ]
+  },
+  {
+   "chaos": "AN_Mixamo_VictoryIdle2",
+   "face": "FACE_16_proud_crossed",
+   "heboh": "AN_Mixamo_Salute",
+   "home": [
+    -3.0,
+    0.9
+   ],
+   "id": "bambang",
+   "label": "Bambang",
+   "offset": 1.3,
+   "ordinary": "AN_Popo_sit",
+   "play": [
+    -2.6,
+    -0.7
+   ]
+  },
+  {
+   "chaos": "AN_Mixamo_MacarenaDance",
+   "face": "FACE_02_smug_sly",
+   "heboh": "AN_Mixamo_CatwalkWalking",
+   "home": [
+    3.1,
+    0.8
+   ],
+   "id": "belang",
+   "label": "Belang",
+   "offset": 0.4,
+   "ordinary": "AN_Popo_idle_alt",
+   "play": [
+    2.7,
+    -0.6
+   ]
+  },
+  {
+   "chaos": "AN_Popo_sleep",
+   "face": "FACE_32_snore_asleep",
+   "heboh": "AN_Popo_sleep",
+   "home": [
+    1.5,
+    0.55
+   ],
+   "id": "bobol",
+   "label": "Bobol",
+   "offset": 0.0,
+   "ordinary": "AN_Popo_sleep",
+   "play": [
+    1.65,
+    -0.25
+   ]
+  },
+  {
+   "chaos": "AN_Mixamo_JumpingJacks",
+   "face": "FACE_53_shy_lap_wait",
+   "heboh": "AN_Mixamo_Shrugging",
+   "home": [
+    -1.2,
+    0.9
+   ],
+   "id": "ido",
+   "label": "Ido",
+   "offset": 1.9,
+   "ordinary": "AN_Popo_sit",
+   "play": [
+    -1.55,
+    0.15
+   ]
+  },
+  {
+   "chaos": "AN_Popo_25_glance",
+   "face": "FACE_40_poker_deadpan",
+   "heboh": "AN_Mixamo_Idle16",
+   "home": [
+    3.35,
+    -1.7
+   ],
+   "id": "ireng",
+   "label": "Ireng",
+   "offset": 2.4,
+   "ordinary": "AN_Popo_idle",
+   "play": [
+    3.0,
+    -1.55
+   ]
+  },
+  {
+   "chaos": "AN_Mixamo_HipHopDancing10",
+   "face": "FACE_08_excited_cheer",
+   "heboh": "AN_Mixamo_YmcaDance",
+   "home": [
+    -0.4,
+    -1.55
+   ],
+   "id": "pobi",
+   "label": "Taytay",
+   "offset": 0.2,
+   "ordinary": "AN_Popo_idle_alt",
+   "play": [
+    -0.75,
+    -1.15
+   ]
+  },
+  {
+   "chaos": "AN_Mixamo_Clapping",
+   "face": "FACE_77_puffed_cheeks_chew",
+   "heboh": "AN_Popo_eat",
+   "home": [
+    1.7,
+    -1.7
+   ],
+   "id": "pobo",
+   "label": "Pobo",
+   "offset": 1.1,
+   "ordinary": "AN_Popo_eat",
+   "play": [
+    1.35,
+    -1.2
+   ]
+  },
+  {
+   "chaos": "AN_Mixamo_SalsaDancing10",
+   "face": "FACE_56_groovy_dance_point",
+   "heboh": "AN_Mixamo_GangnamStyle",
+   "home": [
+    -2.9,
+    -1.75
+   ],
+   "id": "poncat",
+   "label": "Poncat",
+   "offset": 0.9,
+   "ordinary": "AN_Popo_idle",
+   "play": [
+    -2.45,
+    -1.45
+   ]
+  },
+  {
+   "chaos": "AN_Mixamo_RumbaDancing",
+   "face": "FACE_56_groovy_dance_point",
+   "heboh": "AN_Mixamo_Moonwalk",
+   "home": [
+    0.35,
+    -1.85
+   ],
+   "id": "pontu",
+   "label": "Pontu",
+   "offset": 1.6,
+   "ordinary": "AN_Popo_idle_alt",
+   "play": [
+    0.45,
+    -1.35
+   ]
+  }
+ ],
+ "duration": 30,
+ "faceLibrary": "/project/showcase/animations/halo_face_anims.glb",
+ "fps": 12,
+ "frameCount": 360,
+ "height": 540,
+ "naoki": {
+  "clip": "AN_Naoki_Expressive_192f",
+  "model": "/project/showcase/characters/naoki/naoki_final.glb",
+  "scale": 0.68
+ },
+ "qaFrames": [
+  12,
+  48,
+  72,
+  96,
+  132,
+  180,
+  204,
+  252,
+  300,
+  324,
+  348,
+  358
+ ],
+ "shots": [
+  {
+   "keys": [
+    [
+     0,
+     0,
+     2.3,
+     6.4,
+     0,
+     0.75,
+     -0.6,
+     55,
+     0
+    ],
+    [
+     4,
+     0.7,
+     2.0,
+     6.4,
+     0,
+     0.8,
+     -0.4,
+     55,
+     0
+    ]
+   ],
+   "name": "wide-kamar"
+  },
+  {
+   "keys": [
+    [
+     4,
+     1.9,
+     0.65,
+     3.4,
+     0,
+     0.95,
+     0,
+     62,
+     0
+    ],
+    [
+     7,
+     1.5,
+     0.8,
+     3.0,
+     0,
+     0.95,
+     0,
+     62,
+     -0.03
+    ]
+   ],
+   "name": "low-naoki-teriak"
+  },
+  {
+   "keys": [
+    [
+     7,
+     -0.4,
+     1.7,
+     4.6,
+     0,
+     0.85,
+     -0.7,
+     66,
+     0
+    ],
+    [
+     9,
+     0.4,
+     1.9,
+     5.2,
+     0,
+     0.85,
+     -0.7,
+     66,
+     0.04
+    ]
+   ],
+   "name": "pov-belakang-naoki-kucing-berdiri"
+  },
+  {
+   "keys": [
+    [
+     9,
+     -3.4,
+     1.5,
+     5.6,
+     0,
+     0.8,
+     -0.5,
+     64,
+     -0.09
+    ],
+    [
+     12,
+     -2.6,
+     1.8,
+     6.2,
+     0,
+     0.8,
+     -0.5,
+     64,
+     0.06
+    ]
+   ],
+   "name": "dutch-heboh"
+  },
+  {
+   "keys": [
+    [
+     12,
+     3.6,
+     1.6,
+     4.4,
+     0,
+     0.85,
+     -0.6,
+     60,
+     0
+    ],
+    [
+     15,
+     3.0,
+     1.4,
+     4.0,
+     0,
+     0.9,
+     -0.3,
+     60,
+     -0.04
+    ]
+   ],
+   "name": "over-shoulder-grup"
+  },
+  {
+   "keys": [
+    [
+     15,
+     0.9,
+     1.05,
+     2.7,
+     0,
+     1.0,
+     0.1,
+     58,
+     0
+    ],
+    [
+     18,
+     0.6,
+     1.15,
+     2.45,
+     0,
+     1.0,
+     0.1,
+     58,
+     0.03
+    ]
+   ],
+   "name": "cu-semua-main-bareng"
+  },
+  {
+   "keys": [
+    [
+     18,
+     -3.8,
+     3.4,
+     6.4,
+     0,
+     0.6,
+     0,
+     62,
+     0
+    ],
+    [
+     22,
+     3.8,
+     3.2,
+     6.4,
+     0,
+     0.6,
+     0,
+     62,
+     0
+    ]
+   ],
+   "name": "high-orbit-kacau"
+  },
+  {
+   "keys": [
+    [
+     22,
+     0,
+     0.55,
+     6.4,
+     0,
+     0.9,
+     -0.4,
+     68,
+     -0.07
+    ],
+    [
+     25,
+     0.8,
+     0.8,
+     6.4,
+     0,
+     0.9,
+     -0.4,
+     68,
+     0.07
+    ]
+   ],
+   "name": "low-wide-kacau"
+  },
+  {
+   "keys": [
+    [
+     25,
+     -1.8,
+     1.7,
+     6.4,
+     0,
+     0.9,
+     -0.8,
+     60,
+     0
+    ],
+    [
+     27,
+     -1.2,
+     1.6,
+     6.2,
+     0,
+     0.9,
+     -0.8,
+     60,
+     0
+    ]
+   ],
+   "name": "pintu-terbuka-membeku"
+  },
+  {
+   "keys": [
+    [
+     27,
+     1.5,
+     1.25,
+     4.6,
+     0,
+     0.95,
+     -0.2,
+     56,
+     0
+    ],
+    [
+     30,
+     1.15,
+     1.15,
+     3.9,
+     0,
+     1.0,
+     -0.1,
+     56,
+     0
+    ]
+   ],
+   "name": "siluet-ibu-penutup"
+  }
+ ],
+ "title": "Imajinasi Naoki — Kucing-Kucingku Bisa Bicara! (proof 30 detik)",
+ "width": 960
+}
