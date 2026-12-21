@@ -3,52 +3,62 @@
  "captions": [
   [
    0.6,
-   3.8,
+   3.0,
    "Naoki: MAIN YUUUK!"
   ],
   [
-   4.2,
-   6.8,
-   "Naoki: Kucing-kucingku… BANGUN!"
+   3.4,
+   6.0,
+   "Naoki: SEKARANG MAIN!"
   ],
   [
-   7.3,
-   9.4,
+   6.4,
+   9.0,
    "Semua kucing: MAIN! MAIN! MAIN!"
   ],
   [
-   9.8,
+   9.4,
    11.8,
-   "Taytay: Joget!  Belang: Catwalk!  Pobo: Makan!"
+   "Popo: Petak umpet!"
   ],
   [
    12.2,
-   14.6,
-   "Bambang: Tenang…  Bobol: Zzz…"
+   14.4,
+   "Taytay: Joget!  Belang: Fashion show!"
   ],
   [
-   15.2,
-   17.8,
+   14.8,
+   16.8,
+   "Pobo: Masak-masakan!  Bobol: Zzz…"
+  ],
+  [
+   17.2,
+   19.2,
+   "Bambang: Tenang, anak-anak…"
+  ],
+  [
+   19.6,
+   21.4,
+   "Cupi: Semuanya bisa main…"
+  ],
+  [
+   21.8,
+   23.6,
    "Naoki: SEMUANYA MAIN BARENG!"
   ],
   [
-   18.4,
-   21.5,
+   24.0,
+   26.0,
    "Joget + catwalk + petak umpet… sekaligus!"
   ],
   [
-   22.0,
-   24.6,
-   "Popo: Hihihi!  Ido: Aku ikut!"
-  ],
-  [
-   25.2,
-   26.8,
+   26.4,
+   27.4,
    "…Ibu pulang!"
   ],
   [
-   27.4,
-   29.8,
+   27.8,
+   29.9,
    "Naoki: Besok main lagi… hihihi."
   ]
  ],
@@ -243,27 +253,27 @@
  ],
  "duration": 30,
  "faceLibrary": "/project/showcase/animations/halo_face_anims.glb",
- "fps": 12,
- "frameCount": 360,
- "height": 540,
+ "fps": 24,
+ "frameCount": 720,
+ "height": 720,
  "naoki": {
   "clip": "AN_Naoki_Expressive_192f",
   "model": "/project/showcase/characters/naoki/naoki_final.glb",
   "scale": 0.68
  },
  "qaFrames": [
-  12,
-  48,
-  72,
-  96,
-  132,
+  36,
+  120,
   180,
-  204,
   252,
-  300,
   324,
-  348,
-  358
+  384,
+  444,
+  504,
+  552,
+  612,
+  648,
+  708
  ],
  "shots": [
   {
@@ -538,5 +548,5 @@
   }
  ],
  "title": "Imajinasi Naoki — Kucing-Kucingku Bisa Bicara! (proof 30 detik)",
- "width": 960
+ "width": 1280
 }

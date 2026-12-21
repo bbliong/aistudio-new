@@ -12,7 +12,8 @@ import {createReadStream, existsSync, mkdirSync, statSync, writeFileSync} from '
 import {spawn} from 'node:child_process';
 import {extname, resolve, sep} from 'node:path';
 
-const full = process.argv.includes('full');
+const rangeArg = process.argv.find((a) => /^\d+-\d+$/.test(a));
+const full = process.argv.includes('full') || !!rangeArg;
 const outDir = resolve(process.env.TEMP || '/tmp', 'naoki-imajinasi');
 mkdirSync(outDir, {recursive: true});
 const mime = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
@@ -47,11 +48,11 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 const chrome = process.env.CHROME || 'google-chrome';
-const page = `http://127.0.0.1:${port}/project/movie-generator/naoki-imajinasi.html?capture${full ? '=full' : ''}`;
+const page = `http://127.0.0.1:${port}/project/movie-generator/naoki-imajinasi.html?capture${rangeArg ? '=' + rangeArg : full ? '=full' : ''}`;
 console.log('capture', page, '->', outDir);
 const proc = spawn(chrome, [
   '--headless=new', '--no-sandbox', '--disable-gpu', '--enable-unsafe-swiftshader',
-  '--window-size=1280,800', `--user-data-dir=${outDir}/chrome-profile`, page,
+  '--window-size=1280,800', `--user-data-dir=${outDir}/chrome-profile-${rangeArg || 'qa'}`, page,
 ], {stdio: ['ignore', 'pipe', 'pipe']});
 proc.stderr.on('data', (d) => { const s = String(d); if (/error|failed/i.test(s)) process.stderr.write(s.slice(0, 300)); });
 const timeout = setTimeout(() => { console.error('TIMEOUT, frame diterima:', received); proc.kill('SIGKILL'); server.close(); process.exit(2); },
