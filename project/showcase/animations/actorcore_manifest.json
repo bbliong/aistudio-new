@@ -1,0 +1,90 @@
+{
+ "naoki": {
+  "glb": "/project/showcase/animations/actorcore_naoki.glb",
+  "glbHash": "aca2e580c0cd",
+  "source": "ActorCore (gratis)",
+  "fps": 24,
+  "clips": [
+   {
+    "action": "AC_idle",
+    "clip": "ac-idle",
+    "label": "Diam santai (ActorCore)",
+    "frames": 137,
+    "durationSec": 5.708,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_walk",
+    "clip": "ac-walk",
+    "label": "Jalan (ActorCore)",
+    "frames": 40,
+    "durationSec": 1.667,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_stand-talk",
+    "clip": "ac-stand-talk",
+    "label": "Bicara sambil berdiri (ActorCore)",
+    "frames": 676,
+    "durationSec": 28.167,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_dance-graceful",
+    "clip": "ac-dance-graceful",
+    "label": "Dance anggun (ActorCore)",
+    "frames": 558,
+    "durationSec": 23.25,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_sit-talk",
+    "clip": "ac-sit-talk",
+    "label": "Bicara sambil duduk (ActorCore)",
+    "frames": 473,
+    "durationSec": 19.708,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_stand-to-sit",
+    "clip": "ac-stand-to-sit",
+    "label": "Berdiri lalu duduk (ActorCore)",
+    "frames": 122,
+    "durationSec": 5.083,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_relax",
+    "clip": "ac-relax",
+    "label": "Rileks (ActorCore)",
+    "frames": 425,
+    "durationSec": 17.708,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_catwalk",
+    "clip": "ac-catwalk",
+    "label": "Jalan catwalk (ActorCore)",
+    "frames": 32,
+    "durationSec": 1.333,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_aerobic-dance",
+    "clip": "ac-aerobic-dance",
+    "label": "Dance aerobik (ActorCore)",
+    "frames": 364,
+    "durationSec": 15.167,
+    "source": "ActorCore (gratis)"
+   },
+   {
+    "action": "AC_spell-cast",
+    "clip": "ac-spell-cast",
+    "label": "Mantra sihir (ActorCore)",
+    "frames": 233,
+    "durationSec": 9.708,
+    "source": "ActorCore (gratis)"
+   }
+  ]
+ }
+}

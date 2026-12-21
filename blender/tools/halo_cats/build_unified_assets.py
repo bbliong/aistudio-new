@@ -249,9 +249,9 @@ def build_halo_master_and_bundles(halo_glb_out: Path | None, save_blends: bool, 
     arm = bpy.data.objects["ARM_Popo"]
 
     ido_meta = json.loads((BLENDER_ROOT / "characters" / "ido" / "gerak.json").read_text(encoding="utf-8"))
-    k200_meta = json.loads((REPO_ROOT / "shared" / "animations" / "katalog200_manifest.json").read_text(encoding="utf-8"))["characters"]["popo"]
+    k200_meta = json.loads((REPO_ROOT / "project" / "showcase" / "animations" / "katalog200_manifest.json").read_text(encoding="utf-8"))["characters"]["popo"]
     pobo_mix_blend = BLENDER_ROOT / "characters" / "pobo" / "mixamo" / "Pobo_Mixamo_Pack.blend"
-    m2m_popo_glb = REPO_ROOT / "shared" / "animations" / "mesh2motion_popo.glb"
+    m2m_popo_glb = REPO_ROOT / "project" / "showcase" / "animations" / "mesh2motion_popo.glb"
 
     actions_276: dict[str, tuple] = {}
     # 1. 71 Halo actions
@@ -314,7 +314,7 @@ def build_halo_master_and_bundles(halo_glb_out: Path | None, save_blends: bool, 
         print(f"[save-blend] Updated {popo_blend} ({len(actions_276)} actions)", flush=True)
 
     # Export shared Halo FBX & GLB clip bundle from normalized ARM_Popo
-    fbx_out = (REPO_ROOT / "shared" / "animations" / "halo_animations_all.fbx") if export_fbx else None
+    fbx_out = (REPO_ROOT / "project" / "showcase" / "animations" / "halo_animations_all.fbx") if export_fbx else None
     if fbx_out is not None or halo_glb_out is not None:
         _export_fbx_and_glb(arm, actions_276, fbx_out, halo_glb_out)
 
@@ -349,7 +349,7 @@ def build_naoki_master_and_fbx(naoki_skel_glb: Path | None, save_blend: bool, ex
 
     naoki_actions: dict[str, tuple] = {}
     # 1. Existing 100 K200_* actions + AN_Naoki_Halo_Loop in Naoki.blend
-    k200_naoki = json.loads((REPO_ROOT / "shared" / "animations" / "katalog200_manifest.json").read_text(encoding="utf-8"))["characters"]["naoki"]
+    k200_naoki = json.loads((REPO_ROOT / "project" / "showcase" / "animations" / "katalog200_manifest.json").read_text(encoding="utf-8"))["characters"]["naoki"]
     for c in k200_naoki["clips"]:
         act = bpy.data.actions.get(c["action"])
         if act is not None:
@@ -361,17 +361,27 @@ def build_naoki_master_and_fbx(naoki_skel_glb: Path | None, save_blend: bool, ex
         imported = _import_glb_actions(naoki_skel_glb, arm, lambda n: n != "Mulut • senyum dan tawaAction")
         for n, item in imported.items():
             naoki_actions[n] = item
+    else:
+        # Tanpa GLB skel (mis. rebuild FBX saja): ambil action yang sudah ada di Naoki.blend.
+        for act in bpy.data.actions:
+            n = act.name
+            if n == "AN_Naoki_Halo_Loop":
+                continue
+            if n.startswith(("AN_Popo_", "AN_Naoki_Expressive_", "EX_")):
+                act.use_fake_user = True
+                naoki_actions[n] = (act, max(2, round(_action_end_frame(act))))
     # Also ensure Mulut action exists or count 78 -> check if already present in Naoki.blend
     if bpy.data.actions.get("Mulut • senyum dan tawaAction"):
         ma = bpy.data.actions["Mulut • senyum dan tawaAction"]
         ma.use_fake_user = True
         naoki_actions[ma.name] = (ma, max(2, round(_action_end_frame(ma))))
 
-    # 3. 70 Mesh2Motion + 39 Mixamo + 10 ActorCore
+    # 3. 70 Mesh2Motion + 39 Mixamo + 10 ActorCore + klip Meshy AI (3)
     for glb_rel, pref in [
-        ("shared/animations/mesh2motion_naoki.glb", "M2M_"),
-        ("shared/animations/mixamo_naoki.glb", "MIX_"),
-        ("shared/animations/actorcore_naoki.glb", "AC_"),
+        ("project/showcase/animations/mesh2motion_naoki.glb", "M2M_"),
+        ("project/showcase/animations/mixamo_naoki.glb", "MIX_"),
+        ("project/showcase/animations/actorcore_naoki.glb", "AC_"),
+        ("shared/archive/animations/meshy_naoki.glb", "MESHY_"),
     ]:
         existing = {a.name: (a, max(2, round(_action_end_frame(a)))) for a in bpy.data.actions if a.name.startswith(pref)}
         if not existing:
@@ -394,7 +404,7 @@ def build_naoki_master_and_fbx(naoki_skel_glb: Path | None, save_blend: bool, ex
     if export_fbx:
         fbx_actions = {k: v for k, v in naoki_actions.items() if k != "Mulut • senyum dan tawaAction"}
         fbx_actions.update(mix30)
-        _export_fbx_and_glb(arm, fbx_actions, REPO_ROOT / "shared" / "animations" / "naoki_animations_all.fbx", None)
+        _export_fbx_and_glb(arm, fbx_actions, REPO_ROOT / "project" / "showcase" / "animations" / "naoki_animations_all.fbx", None)
 
 
 def main():

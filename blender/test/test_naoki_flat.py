@@ -83,7 +83,7 @@ def png_pixels(doc, data, image_index):
 class NaokiFlat(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.doc, cls.data = read_glb(NAOKI / "naoki_2d_flat.glb")
+        cls.doc, cls.data = read_glb(SHARED / "archive/characters/naoki/naoki_2d_flat.glb")
         cls.src, cls.sdata = read_glb(NAOKI / "naoki_2d.glb")
         cls.meta = json.loads((NAOKI / "naoki_2d_flat_meta.json").read_text())
         cls.live_meta = json.loads((NAOKI / "naoki_2d_meta.json").read_text())

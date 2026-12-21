@@ -1,0 +1,16 @@
+{
+  "name": "meshy-auto",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Playwright automation: batch-add Meshy preset animations, download/save, delete batch, repeat.",
+  "scripts": {
+    "start": "node auto.mjs",
+    "login": "node auto.mjs --login-only",
+    "plan": "node auto.mjs --dry-run",
+    "index": "node build_downloads_index.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

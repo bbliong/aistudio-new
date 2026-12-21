@@ -1,260 +1,1236 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%2338bdf8'/></svg>" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%2338bdf8'/></svg>" />
   <title>Showcase Karakter — Pilih & Putar Animasi Gerakan</title>
   <style>
     /* Struktur mengikuti mockup: header ringkas, preview besar, Pilih Gerakan
        satu slider kartu SVG, panel Gerakan Terpilih. Tema terang krem/oranye. */
     :root {
-      --bg:#fdf6ec; --panel:#fffdf8; --panel-2:#fff7ea; --border:#f0ddc4;
-      --text:#2e2118; --muted:#8a6f55; --accent:#f97316; --accent-2:#ea580c;
-      --ok:#16a34a; --warn:#d97706; --bad:#dc2626;
-    }
-    * { box-sizing:border-box; }
-    html,body { margin:0; width:100%; max-width:100%; overflow-x:clip;
-      background:var(--bg); color:var(--text);
-      font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:14px; }
-    .app { max-width:1180px; margin:0 auto; padding:10px 14px 28px;
-      display:flex; flex-direction:column; gap:10px; min-width:0; }
-    /* Header ringkas */
-    .topbar { display:flex; flex-direction:column; gap:8px; min-width:0; }
-    .topbar-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-    .brand { display:flex; flex-direction:column; gap:1px; min-width:0; }
-    .brand-title { font-size:22px; font-weight:800; letter-spacing:-.01em; }
-    .brand-sub { font-size:12.5px; color:var(--muted); }
-    .brand .pill { display:none; }
-    .nav-links { display:flex; gap:6px; flex-shrink:0; padding-top:4px; }
-    .nav-links a { color:var(--muted); text-decoration:none; font-size:11.5px; font-weight:600;
-      padding:5px 9px; border-radius:999px; border:1px solid var(--border); background:var(--panel); white-space:nowrap; }
-    .nav-links a:hover { color:var(--accent-2); border-color:var(--accent); }
-    .char-strip-label { font-size:11px; font-weight:800; color:var(--muted);
-      text-transform:uppercase; letter-spacing:.06em; }
-    .char-strip-wrap { display:flex; align-items:center; gap:6px; min-width:0; }
-    .strip-arrow { flex:0 0 30px; height:36px; border-radius:999px; border:1.5px solid var(--border);
-      background:var(--panel); color:#9a3412; font-size:18px; line-height:1; cursor:pointer;
-      display:inline-flex; align-items:center; justify-content:center; padding:0; }
-    .strip-arrow:hover:not(:disabled) { border-color:var(--accent); background:#fff7ea; }
-    .strip-arrow:disabled { opacity:.35; cursor:default; }
-    .strip-arrow[hidden] { display:none; }
-    .char-strip { flex:1; min-width:0; display:flex; gap:6px; overflow-x:auto; overflow-y:hidden;
-      padding:2px 2px 6px; scrollbar-width:thin; scrollbar-color:#e5c9a8 transparent;
-      -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; touch-action:pan-x;
-      user-select:none; }
-    .char-strip::-webkit-scrollbar { height:6px; }
-    .char-strip::-webkit-scrollbar-track { background:transparent; }
-    .char-strip::-webkit-scrollbar-thumb { background:#e5c9a8; border-radius:999px; }
-    .char-strip::-webkit-scrollbar-thumb:hover { background:#d9a973; }
-    .char-strip.dragging, .char-strip.dragging .char-chip { cursor:grabbing; }
-    .char-chip { flex:0 0 auto; display:flex; align-items:center; gap:7px; min-height:40px;
-      padding:7px 13px; border-radius:999px; border:1.5px solid var(--border);
-      background:var(--panel); color:var(--text); cursor:pointer; font-size:13px; font-weight:700; }
-    .char-chip:hover { border-color:#f5b97a; }
-    .char-chip.active { border-color:var(--accent); background:#ffedd5;
-      box-shadow:0 0 0 1.5px var(--accent) inset; color:#9a3412; }
-    .char-dot { width:14px; height:14px; border-radius:50%; border:2px solid rgba(0,0,0,.12); flex-shrink:0; }
-    .char-scale { font-size:10.5px; color:var(--muted); font-weight:600; }
-    .char-check { font-size:11px; }
-    /* Workspace satu kolom seperti mockup */
-    .workspace { display:flex; flex-direction:column; gap:12px; min-width:0; }
-    .stage-col { display:flex; flex-direction:column; gap:8px; min-width:0; }
-    .canvas-wrap { position:relative; width:100%; aspect-ratio:16/10; max-height:62vh;
-      border-radius:20px; overflow:hidden; border:1px solid var(--border);
-      background:#f7ead2; box-shadow:0 6px 24px rgba(154,90,20,.10); }
-    #stageCanvas { width:100%; height:100%; display:block; touch-action: none; cursor:grab; }
-    #stageCanvas:active { cursor:grabbing; }
-    .spin-hint { position:absolute; bottom:10px; right:10px; pointer-events:none;
-      background:rgba(255,253,248,.88); color:#7c5a36; font-size:11px; font-weight:600;
-      padding:4px 9px; border-radius:999px; border:1px solid var(--border); }
-    .stage-hud-top { position:absolute; top:10px; left:10px; right:10px;
-      display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; }
-    .hud-box { background:rgba(255,253,248,.9); backdrop-filter:blur(6px);
-      border:1px solid var(--border); border-radius:14px; padding:6px 12px; pointer-events:auto; }
-    .hud-title { font-weight:800; font-size:15px; }
-    .hud-sub { font-size:11.5px; color:var(--muted); margin-top:1px; }
-    .hud-badges { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
-    .mini-badge { font-size:10px; padding:1px 7px; border-radius:999px;
-      background:#ffedd5; color:#9a3412; border:1px solid #fed7aa; font-weight:700; }
-    .mini-badge.warn { background:#fef3c7; color:#92400e; border-color:#fde68a; }
-    .hud-phase { display:flex; align-items:center; gap:6px; font-weight:700; font-size:12px;
-      padding:6px 12px; border-radius:999px; background:rgba(255,253,248,.92);
-      border:1px solid var(--border); color:#57534e; max-width:52%;
-      overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .live-dot { width:8px; height:8px; border-radius:50%; background:#22c55e; flex-shrink:0; }
-    .hud-phase.sebelum { background:#dbeafe; } .hud-phase.puncak { background:#fee2e2; }
-    .hud-phase.pulih { background:#dcfce7; }
-    .speech-bubble { position:absolute; bottom:14px; left:50%; transform:translateX(-50%);
-      max-width:86%; padding:8px 14px; border-radius:14px; background:rgba(46,33,24,.9);
-      color:#fff8eb; font-weight:600; font-size:13px; text-align:center; display:none; pointer-events:none; }
-    .speech-bubble.show { display:block; }
-    .loading-mask { position:absolute; inset:0; background:rgba(253,246,236,.78);
-      display:none; align-items:center; justify-content:center; font-weight:800; font-size:15px;
-      color:#c2410c; z-index:20; text-align:center; padding:16px; }
-    .loading-mask.show { display:flex; }
-    /* Bar transport ringkas + alat dilipat */
-    .stage-bar { display:flex; flex-direction:column; gap:6px; min-width:0; }
-    .bar-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0; }
-    .ctrl-group,.cam-group { display:inline-flex; align-items:center; gap:6px; min-width:0; }
-    button,select,input[type="text"],textarea { font-family:inherit; font-size:13px; }
-    .btn { padding:7px 13px; border-radius:999px; border:1.5px solid var(--border);
-      background:var(--panel); color:var(--text); cursor:pointer; font-weight:700; white-space:nowrap; }
-    .btn:hover { border-color:#f5b97a; }
-    .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-    .btn.primary:hover { background:var(--accent-2); }
-    .btn.active { background:#ffedd5; border-color:var(--accent); color:#9a3412; }
-    .btn.sm { padding:5px 11px; font-size:12px; }
-    .select { padding:6px 10px; border-radius:999px; border:1.5px solid var(--border);
-      background:var(--panel); color:var(--text); max-width:100%; }
-    input[type="range"] { accent-color:var(--accent); cursor:pointer; min-width:0; }
-    .scrubber { flex:1 1 120px; min-width:70px; }
-    .mono { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:11.5px; color:var(--muted); }
-    .stage-tools,.motion-tools { border:1px solid var(--border); border-radius:14px;
-      background:var(--panel); padding:8px 12px; }
-    .stage-tools summary,.motion-tools summary { cursor:pointer; font-weight:700;
-      font-size:12.5px; color:#7c5a36; padding:2px 0; }
-    .stage-tools .bar-row { margin-top:8px; }
-    .asset-row { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-size:12px; }
-    .asset-row a { color:#984415; overflow-wrap:anywhere; }
-    .motion-tools { display:flex; flex-direction:column; gap:8px; }
-    .motion-tools[open] { gap:8px; }
-    /* Tab sekunder: pill geser, tidak mendominasi */
-    .inspector { display:flex; flex-direction:column; gap:10px; min-width:0; }
-    .tabs { display:flex; gap:6px; overflow-x:auto; padding:2px; scrollbar-width:none;
-      -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
-    .tabs::-webkit-scrollbar { display:none; }
-    .tab-btn { flex:0 0 auto; padding:8px 15px; border-radius:999px; border:1.5px solid var(--border);
-      background:var(--panel); color:var(--muted); cursor:pointer; font-weight:800; font-size:13px; }
-    .tab-btn:hover { color:var(--text); border-color:#f5b97a; }
-    .tab-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
-    .tab-body { display:none; flex-direction:column; gap:10px; min-width:0; }
-    .tab-body.active { display:flex; }
-    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px;
-      padding:14px; display:flex; flex-direction:column; gap:10px; min-width:0;
-      box-shadow:0 4px 18px rgba(154,90,20,.06); }
-    .card-title { font-weight:800; font-size:15px; display:flex; align-items:center;
-      justify-content:space-between; gap:8px; flex-wrap:wrap; }
-    .pill-row { display:flex; flex-wrap:wrap; gap:5px; }
-    .filter-pill { padding:5px 12px; border-radius:999px; border:1.5px solid var(--border);
-      background:var(--panel); color:var(--muted); cursor:pointer; font-size:12px; font-weight:700; }
-    .filter-pill.active { background:#ffedd5; color:#9a3412; border-color:var(--accent); }
-    .search-input { width:100%; padding:9px 13px; border-radius:12px; border:1.5px solid var(--border);
-      background:#fff; color:var(--text); }
-    /* Pilih Gerakan + slider kartu SVG (inti mockup) */
-    .motion-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-    .motion-h { font-size:19px; font-weight:800; }
-    .motion-sub { font-size:12.5px; color:var(--muted); margin-top:1px; }
-    .geser-hint { font-size:12px; font-weight:800; color:#c2410c; background:#ffedd5;
-      border:1px solid #fed7aa; padding:5px 11px; border-radius:999px; white-space:nowrap; }
-    .motion-slider-wrap { display:flex; align-items:stretch; gap:6px; min-width:0; }
-    .motion-slider { display:flex; gap:9px; overflow-x:auto; overflow-y:hidden; flex:1; min-width:0;
-      scroll-snap-type:x mandatory; overscroll-behavior-x:contain; padding:6px 2px 10px;
-      scrollbar-width:thin; -webkit-overflow-scrolling:touch; }
-    .motion-card { flex:0 0 112px; scroll-snap-align:center; display:flex; flex-direction:column; gap:3px;
-      padding:8px; border-radius:16px; border:2px solid var(--border); background:#fff;
-      color:#3b2a1c; cursor:pointer; text-align:left; font:inherit;
-      box-shadow:0 3px 10px rgba(154,90,20,.07); }
-    .motion-card:hover { border-color:#f5b97a; }
-    .motion-card.active { border-color:var(--accent); background:#fff7ea;
-      box-shadow:0 0 0 2px rgba(249,115,22,.4),0 6px 16px rgba(249,115,22,.18); }
-    .motion-card svg { width:100%; height:auto; display:block; border-radius:10px; }
-    .motion-card .mc-thumb { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:10px; background:#fff7ea; }
-    .motion-detail .md-bluey-ref { display:flex; gap:10px; align-items:flex-start; background:#fff;
-      border:1px solid var(--border); border-radius:12px; padding:10px; }
-    .motion-detail .md-bluey-ref img { width:84px; height:64px; object-fit:cover; border-radius:8px;
-      border:1px solid var(--border); flex-shrink:0; }
-    .motion-detail .md-bluey-ref a { color:var(--accent-2); font-weight:700; font-size:12px; text-decoration:none; }
-    .motion-detail .md-bluey-ref a:hover { text-decoration:underline; }
-    .motion-card .mc-num { font-size:10.5px; font-weight:800; color:#b45309;
-      background:#ffedd5; align-self:flex-start; padding:1px 7px; border-radius:999px; }
-    .motion-card .mc-name { font-size:12px; font-weight:800; line-height:1.25; min-height:30px; overflow-wrap:anywhere; }
-    .motion-card .mc-frames { font-size:11px; color:#a07a4e; }
-    .motion-arrow { flex:0 0 34px; border-radius:999px; border:1.5px solid var(--border);
-      background:var(--panel); color:#9a3412; font-size:20px; cursor:pointer; align-self:center; height:56px; }
-    .motion-arrow:hover { border-color:var(--accent); }
-    /* Panel Gerakan Terpilih */
-    .motion-detail { border:1.5px solid #fed7aa; background:linear-gradient(180deg,#fff7ea,#fffdf8);
-      border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:8px; min-width:0; }
-    .motion-detail .md-tag { font-size:11px; font-weight:800; color:#c2410c;
-      text-transform:uppercase; letter-spacing:.05em; }
-    .motion-detail .md-title { font-size:26px; font-weight:800; line-height:1.15; overflow-wrap:anywhere; }
-    .motion-detail .md-title .md-num { color:#f59e0b; font-size:17px; }
-    .motion-detail .md-desc { color:#5c4632; line-height:1.55; font-size:14.5px; overflow-wrap:anywhere; }
-    .motion-detail .md-meta { display:flex; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:12px; }
-    .motion-detail .md-meta > span { background:#fff; border:1px solid var(--border);
-      border-radius:12px; padding:7px 11px; }
-    .motion-detail .md-meta b { color:var(--text); font-size:13.5px; }
-    .motion-detail .md-play { align-self:stretch; padding:14px; border:0; border-radius:14px;
-      cursor:pointer; background:var(--accent); color:#fff; font-size:16px; font-weight:800;
-      box-shadow:0 6px 18px rgba(249,115,22,.35); }
-    .motion-detail .md-play:hover { background:var(--accent-2); }
-    /* Isi tab lain */
-    .clip-list { display:flex; flex-direction:column; gap:5px; max-height:420px; overflow-y:auto; }
-    .clip-item { display:flex; align-items:center; justify-content:space-between; gap:8px;
-      padding:9px 12px; border-radius:12px; border:1.5px solid var(--border);
-      background:#fff; cursor:pointer; text-align:left; color:var(--text); width:100%; min-width:0; }
-    .clip-item > div:first-child { min-width:0; flex:1; overflow-wrap:anywhere; }
-    .clip-item:hover { border-color:#f5b97a; }
-    .clip-item.active { border-color:var(--accent); background:#fff7ea; }
-    .clip-meta { font-size:11px; color:var(--muted); margin-top:2px; overflow-wrap:anywhere; }
-    .tag { font-size:10.5px; padding:2px 8px; border-radius:999px; background:#f5e9d5;
-      color:#7c5a36; white-space:nowrap; font-weight:700; }
-    .tag.solo { background:#dcfce7; color:#166534; }
-    .tag.prop { background:#fef3c7; color:#92400e; }
-    .tag.ex { background:#fee2e2; color:#991b1b; }
-    .slider-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; }
-    .slider-row { display:flex; flex-direction:column; gap:2px; }
-    .slider-label { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
-    .slider-label b { color:var(--text); }
-    .extreme-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; }
-    .ex-btn { padding:11px 4px; border-radius:14px; border:1.5px solid var(--border);
-      background:#fff; color:var(--text); cursor:pointer; font-weight:800;
-      display:flex; flex-direction:column; align-items:center; gap:3px; font-size:12px; }
-    .ex-btn span.ico { font-size:20px; }
-    .ex-btn:hover { border-color:#f5b97a; }
-    .ex-btn.active { border-color:var(--accent); background:#ffedd5; color:#9a3412; }
-    .scene-video { width:100%; border-radius:14px; background:#000; max-height:320px; border:1px solid var(--border); }
-    .sheet-thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:7px; }
-    .sheet-thumb { border:1.5px solid var(--border); border-radius:12px; overflow:hidden; background:#fff; cursor:pointer; }
-    .sheet-thumb img { width:100%; height:80px; object-fit:cover; display:block; }
-    .sheet-thumb div { padding:5px 6px; font-size:11px; color:var(--muted); text-align:center; }
-    .table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-    table.eval-tbl { width:100%; border-collapse:collapse; font-size:12.5px; }
-    table.eval-tbl th,table.eval-tbl td { border-bottom:1px solid var(--border); padding:7px 6px; text-align:left; }
-    table.eval-tbl th { color:var(--muted); position:sticky; top:0; background:var(--panel-2); }
-    .ok { color:var(--ok); font-weight:800; } .no { color:var(--muted); }
-    .note-in { width:100%; min-width:110px; padding:5px 8px; border-radius:8px;
-      border:1.5px solid var(--border); background:#fff; color:var(--text); font-size:12px; }
-    .lightbox { position:fixed; inset:0; background:rgba(46,33,24,.92); display:none;
-      flex-direction:column; align-items:center; justify-content:center; z-index:100; padding:20px; gap:12px; }
-    .lightbox.show { display:flex; }
-    .lightbox img { max-width:95vw; max-height:85vh; border-radius:14px; }
-    /* Desktop melebar rapi: preview + gerakan berdampingan di layar lebar */
-    @media (min-width:1024px) {
-      .workspace { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-        align-items:start; }
-      .canvas-wrap { aspect-ratio:4/3.4; max-height:72vh; }
-      .motion-card { flex-basis:122px; }
-    }
-    @media (max-width:640px) {
-      .app { padding:8px 10px 24px; }
-      .brand-title { font-size:20px; }
-      .nav-links { display:none; }
-      .canvas-wrap { aspect-ratio:4/3.1; max-height:52vh; border-radius:18px; }
-      .hud-sub,.hud-badges { display:none; }
-      .hud-box { border-radius:999px; padding:5px 12px; }
-      .hud-title { font-size:13px; }
-      .spin-hint { display:none; }
-      .motion-card { flex-basis:104px; }
-      .motion-detail .md-title { font-size:23px; }
-      .slider-grid { grid-template-columns:minmax(0,1fr); }
-      .extreme-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
-      .btn,.select,.filter-pill,.tab-btn { min-height:40px; }
-      .bar-transport { flex-wrap:nowrap; }
-      .bar-transport .time-label { display:none; }
+      --bg: #fdf6ec;
+      --panel: #fffdf8;
+      --panel-2: #fff7ea;
+      --border: #f0ddc4;
+      --text: #2e2118;
+      --muted: #8a6f55;
+      --accent: #f97316;
+      --accent-2: #ea580c;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --bad: #dc2626;
     }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+    }
+
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* Header ringkas */
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .topbar-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .brand .pill {
+      display: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-2);
+      border-color: var(--accent);
+    }
+
+    .char-strip-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .char-strip-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .strip-arrow {
+      flex: 0 0 30px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--panel);
+      color: #9a3412;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .strip-arrow:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #fff7ea;
+    }
+
+    .strip-arrow:disabled {
+      opacity: .35;
+      cursor: default;
+    }
+
+    .strip-arrow[hidden] {
+      display: none;
+    }
+
+    .char-strip {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 2px 2px 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #e5c9a8 transparent;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x;
+      user-select: none;
+    }
+
+    .char-strip::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .char-strip::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .char-strip::-webkit-scrollbar-thumb {
+      background: #e5c9a8;
+      border-radius: 999px;
+    }
+
+    .char-strip::-webkit-scrollbar-thumb:hover {
+      background: #d9a973;
+    }
+
+    .char-strip.dragging,
+    .char-strip.dragging .char-chip {
+      cursor: grabbing;
+    }
+
+    .char-chip {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .char-chip:hover {
+      border-color: #f5b97a;
+    }
+
+    .char-chip.active {
+      border-color: var(--accent);
+      background: #ffedd5;
+      box-shadow: 0 0 0 1.5px var(--accent) inset;
+      color: #9a3412;
+    }
+
+    .char-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, .12);
+      flex-shrink: 0;
+    }
+
+    .char-scale {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .char-check {
+      font-size: 11px;
+    }
+
+    /* Workspace satu kolom seperti mockup */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/10;
+      max-height: 62vh;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f7ead2;
+      box-shadow: 0 6px 24px rgba(154, 90, 20, .10);
+    }
+
+    #stageCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #stageCanvas:active {
+      cursor: grabbing;
+    }
+
+    .spin-hint {
+      text-align: right;
+      color: #7c5a36;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 0 4px;
+    }
+
+    .stage-hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 12px;
+    }
+
+    .hud-title {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .hud-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .hud-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .mini-badge {
+      font-size: 10px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+      font-weight: 700;
+    }
+
+    .mini-badge.warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .hud-phase {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, .92);
+      border: 1px solid var(--border);
+      color: #57534e;
+      max-width: 52%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+    }
+
+    .hud-phase.sebelum {
+      background: #dbeafe;
+    }
+
+    .hud-phase.puncak {
+      background: #fee2e2;
+    }
+
+    .hud-phase.pulih {
+      background: #dcfce7;
+    }
+
+    .speech-bubble {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 86%;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(46, 33, 24, .9);
+      color: #fff8eb;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: center;
+      display: none;
+      pointer-events: none;
+    }
+
+    .speech-bubble.show {
+      display: block;
+    }
+
+    .loading-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(253, 246, 236, .78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #c2410c;
+      z-index: 20;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .loading-mask.show {
+      display: flex;
+    }
+
+    /* Bar transport ringkas + alat dilipat */
+    .stage-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .ctrl-group,
+    .cam-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    button,
+    select,
+    input[type="text"],
+    textarea {
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: #f5b97a;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-2);
+    }
+
+    .btn.active {
+      background: #ffedd5;
+      border-color: var(--accent);
+      color: #9a3412;
+    }
+
+    .btn.sm {
+      padding: 5px 11px;
+      font-size: 12px;
+    }
+
+    .select {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .scrubber {
+      flex: 1 1 120px;
+      min-width: 70px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .stage-tools,
+    .motion-tools {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--panel);
+      padding: 8px 12px;
+    }
+
+    .stage-tools summary,
+    .motion-tools summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #7c5a36;
+      padding: 2px 0;
+    }
+
+    .stage-tools .bar-row {
+      margin-top: 8px;
+    }
+
+    .asset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .asset-row a {
+      color: #984415;
+      overflow-wrap: anywhere;
+    }
+
+    .naoki-variants {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .naoki-variants[hidden] {
+      display: none;
+    }
+
+    .motion-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .motion-tools[open] {
+      gap: 8px;
+    }
+
+    /* Tab sekunder: pill geser, tidak mendominasi */
+    .inspector {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #f5b97a;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .tab-body {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tab-body.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      box-shadow: 0 4px 18px rgba(154, 90, 20, .06);
+    }
+
+    .card-title {
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .filter-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .filter-pill.active {
+      background: #ffedd5;
+      color: #9a3412;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Pilih Gerakan + slider kartu SVG (inti mockup) */
+    .motion-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .motion-h {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .motion-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .geser-hint {
+      font-size: 12px;
+      font-weight: 800;
+      color: #c2410c;
+      background: #ffedd5;
+      border: 1px solid #fed7aa;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .motion-slider-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .motion-slider {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      flex: 1;
+      min-width: 0;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      padding: 6px 2px 10px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .motion-card {
+      flex: 0 0 112px;
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 8px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: #3b2a1c;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      box-shadow: 0 3px 10px rgba(154, 90, 20, .07);
+    }
+
+    .motion-card:hover {
+      border-color: #f5b97a;
+    }
+
+    .motion-card.active {
+      border-color: var(--accent);
+      background: #fff7ea;
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, .4), 0 6px 16px rgba(249, 115, 22, .18);
+    }
+
+    .motion-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .motion-card .mc-thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      border-radius: 10px;
+      background: #fff7ea;
+    }
+
+    .motion-detail .md-bluey-ref {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .motion-detail .md-bluey-ref img {
+      width: 84px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .motion-detail .md-bluey-ref a {
+      color: var(--accent-2);
+      font-weight: 700;
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .motion-detail .md-bluey-ref a:hover {
+      text-decoration: underline;
+    }
+
+    .motion-card .mc-num {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #b45309;
+      background: #ffedd5;
+      align-self: flex-start;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .motion-card .mc-name {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+      min-height: 30px;
+      overflow-wrap: anywhere;
+    }
+
+    .motion-card .mc-frames {
+      font-size: 11px;
+      color: #a07a4e;
+    }
+
+    .motion-arrow {
+      flex: 0 0 34px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--panel);
+      color: #9a3412;
+      font-size: 20px;
+      cursor: pointer;
+      align-self: center;
+      height: 56px;
+    }
+
+    .motion-arrow:hover {
+      border-color: var(--accent);
+    }
+
+    /* Panel Gerakan Terpilih */
+    .motion-detail {
+      border: 1.5px solid #fed7aa;
+      background: linear-gradient(180deg, #fff7ea, #fffdf8);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .motion-detail .md-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #c2410c;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .motion-detail .md-title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    .motion-detail .md-title .md-num {
+      color: #f59e0b;
+      font-size: 17px;
+    }
+
+    .motion-detail .md-desc {
+      color: #5c4632;
+      line-height: 1.55;
+      font-size: 14.5px;
+      overflow-wrap: anywhere;
+    }
+
+    .motion-detail .md-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .motion-detail .md-meta>span {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 11px;
+    }
+
+    .motion-detail .md-meta b {
+      color: var(--text);
+      font-size: 13.5px;
+    }
+
+    .motion-detail .md-play {
+      align-self: stretch;
+      padding: 14px;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, .35);
+    }
+
+    .motion-detail .md-play:hover {
+      background: var(--accent-2);
+    }
+
+    /* Isi tab lain */
+    .clip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .clip-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      width: 100%;
+      min-width: 0;
+    }
+
+    .clip-item>div:first-child {
+      min-width: 0;
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    .clip-item:hover {
+      border-color: #f5b97a;
+    }
+
+    .clip-item.active {
+      border-color: var(--accent);
+      background: #fff7ea;
+    }
+
+    .clip-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .tag {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f5e9d5;
+      color: #7c5a36;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .tag.solo {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .tag.prop {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tag.ex {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .slider-label b {
+      color: var(--text);
+    }
+
+    .extreme-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .ex-btn {
+      padding: 11px 4px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+    }
+
+    .ex-btn span.ico {
+      font-size: 20px;
+    }
+
+    .ex-btn:hover {
+      border-color: #f5b97a;
+    }
+
+    .ex-btn.active {
+      border-color: var(--accent);
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .scene-video {
+      width: 100%;
+      border-radius: 14px;
+      background: #000;
+      max-height: 320px;
+      border: 1px solid var(--border);
+    }
+
+    .sheet-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 7px;
+    }
+
+    .sheet-thumb {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .sheet-thumb img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sheet-thumb div {
+      padding: 5px 6px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.eval-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.eval-tbl th,
+    table.eval-tbl td {
+      border-bottom: 1px solid var(--border);
+      padding: 7px 6px;
+      text-align: left;
+    }
+
+    table.eval-tbl th {
+      color: var(--muted);
+      position: sticky;
+      top: 0;
+      background: var(--panel-2);
+    }
+
+    .ok {
+      color: var(--ok);
+      font-weight: 800;
+    }
+
+    .no {
+      color: var(--muted);
+    }
+
+    .note-in {
+      width: 100%;
+      min-width: 110px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 33, 24, .92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+      gap: 12px;
+    }
+
+    .lightbox.show {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 85vh;
+      border-radius: 14px;
+    }
+
+    /* Desktop melebar rapi: preview + gerakan berdampingan di layar lebar */
+    @media (min-width:1024px) {
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        align-items: start;
+      }
+
+      .canvas-wrap {
+        aspect-ratio: 4/3.4;
+        max-height: 72vh;
+      }
+
+      .motion-card {
+        flex-basis: 122px;
+      }
+    }
+
+    @media (max-width:640px) {
+      .app {
+        padding: 8px 10px 24px;
+      }
+
+      .brand-title {
+        font-size: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .canvas-wrap {
+        aspect-ratio: 4/3.1;
+        max-height: 52vh;
+        border-radius: 18px;
+      }
+
+      .hud-sub,
+      .hud-badges {
+        display: none;
+      }
+
+      .hud-box {
+        border-radius: 999px;
+        padding: 5px 12px;
+      }
+
+      .hud-title {
+        font-size: 13px;
+      }
+
+      .spin-hint {
+        display: none;
+      }
+
+      .motion-card {
+        flex-basis: 104px;
+      }
+
+      .motion-detail .md-title {
+        font-size: 23px;
+      }
+
+      .slider-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .extreme-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .btn,
+      .select,
+      .filter-pill,
+      .tab-btn {
+        min-height: 40px;
+      }
+
+      .bar-transport {
+        flex-wrap: nowrap;
+      }
+
+      .bar-transport .time-label {
+        display: none;
+      }
+    }
   </style>
   <script type="importmap">
   {
@@ -266,37 +1242,35 @@
   }
   </script>
 </head>
+
 <body>
-<div class="app">
-  <!-- TOP CHARACTER BAR -->
-  <header class="topbar">
-    <div class="topbar-head">
-      <div class="brand">
-        <span class="brand-title">Showcase Karakter</span><span class="brand-sub">Pilih &amp; putar animasi gerakan</span>
-        <span class="pill">12 karakter · gerakan terfilter</span>
+  <div class="app">
+    <!-- TOP CHARACTER BAR -->
+    <header class="topbar">
+      <div class="topbar-head">
+        <div class="brand">
+          <span class="brand-title">Showcase Karakter</span><span class="brand-sub">Pilih &amp; putar animasi
+            gerakan</span>
+          <span class="pill">12 karakter · gerakan terfilter</span>
+        </div>
+        <div class="nav-links">
+          <a href="/poc-bingo-3d-2d.html" target="_blank">PoC Bingo</a>
+          <a href="/studio/index.html" target="_blank">Studio 2D</a>
+          <a href="/blender/scenes/dialog/" target="_blank">Studio Dialog</a>
+        </div>
       </div>
-      <div class="nav-links">
-        <a href="/poc-bingo-3d-2d.html" target="_blank">PoC Bingo</a>
-        <a href="/studio/index.html" target="_blank">Studio 2D</a>
-        <a href="/blender/scenes/dialog/" target="_blank">Studio Dialog</a>
+      <div class="char-strip-label">Karakter</div>
+      <div class="char-strip-wrap">
+        <button class="strip-arrow" id="charPrev" type="button" aria-label="Geser karakter sebelumnya">‹</button>
+        <div class="char-strip" id="charStrip" aria-label="Daftar karakter"></div>
+        <button class="strip-arrow" id="charNext" type="button" aria-label="Geser karakter berikutnya">›</button>
       </div>
-    </div>
-    <div class="char-strip-label">Karakter</div>
-    <div class="char-strip-wrap">
-      <button class="strip-arrow" id="charPrev" type="button" aria-label="Geser karakter sebelumnya">‹</button>
-      <div class="char-strip" id="charStrip" aria-label="Daftar karakter"></div>
-      <button class="strip-arrow" id="charNext" type="button" aria-label="Geser karakter berikutnya">›</button>
-    </div>
-  </header>
+    </header>
 
-  <!-- MAIN WORKSPACE -->
-  <main class="workspace">
-    <!-- LEFT: REALTIME 3D-TO-2D STAGE -->
-    <section class="stage-col">
-      <div class="canvas-wrap">
-        <canvas id="stageCanvas"></canvas>
-        <div class="loading-mask" id="loadingMask">Memuat rig karakter & pustaka animasi terfilter…</div>
-
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT: REALTIME 3D-TO-2D STAGE -->
+      <section class="stage-col">
         <div class="stage-hud-top">
           <div class="hud-box">
             <div class="hud-title" id="hudCharName">Popo</div>
@@ -306,669 +1280,739 @@
           <div class="hud-phase" id="hudPhase"><span class="live-dot"></span>Preview Langsung</div>
         </div>
 
-        <div class="speech-bubble" id="speechBubble"></div>
+        <div class="canvas-wrap">
+          <canvas id="stageCanvas"></canvas>
+          <div class="loading-mask" id="loadingMask">Memuat rig karakter & pustaka animasi terfilter…</div>
+          <div class="speech-bubble" id="speechBubble"></div>
+        </div>
         <div class="spin-hint">Seret untuk memutar · roda/pinch untuk zoom</div>
-      </div>
 
-      <!-- STAGE CONTROLS -->
-      <div class="stage-bar">
-        <div class="bar-row bar-transport">
-          <button class="btn primary" id="btnPlay">⏸ Pause</button>
-          <input type="range" id="scrubber" class="scrubber" min="0" max="100" step="0.1" value="0" />
-          <span class="mono time-label" id="timeLabel">F001 / 048 · 0.00s</span>
-          <select class="select" id="selSpeed" title="Kecepatan putar">
-            <option value="0.5">0.5×</option>
-            <option value="1" selected>1.0×</option>
-            <option value="1.5">1.5×</option>
-          </select>
-        </div>
-        <details class="stage-tools"><summary>⚙ Kamera, putar, zoom, latar &amp; outline</summary><div class="bar-row bar-camera">
-          <span class="mono cam-label">Kamera:</span>
-          <button class="btn sm" data-cam="wide">Wide</button>
-          <button class="btn sm active" data-cam="full">Full</button>
-          <button class="btn sm" data-cam="medium">Medium</button>
-          <button class="btn sm" data-cam="closeup">Close-Up</button>
-        </div>
-        <div class="bar-row bar-secondary">
-          <span class="ctrl-group">
-            <span class="mono">Putar 360°:</span>
-            <input type="range" id="rngYaw" min="-180" max="180" value="0" style="width:92px" />
-            <button class="btn sm" id="btnSpin">↻ Spin</button>
-          </span>
-          <span class="ctrl-group">
-            <span class="mono">Zoom:</span>
-            <button class="btn sm" id="btnZoomOut" title="Zoom out">−</button>
-            <button class="btn sm" id="btnZoomIn" title="Zoom in">+</button>
-            <button class="btn sm" id="btnResetView" title="Kembali ke tampang depan">⌂ Reset</button>
-          </span>
-
-          <select class="select" id="selBg" title="Latar belakang">
-            <option value="living_room" selected>Latar: Ruang Keluarga</option>
-            <option value="garden">Latar: Taman Picnic</option>
-            <option value="bluey_sky">Latar: Langit Bluey</option>
-          </select>
-
-          <label class="mono ctrl-group">
-            <input type="checkbox" id="chkOnTwos" /> 12fps
-          </label>
-          <label class="mono ctrl-group">
-            Outline:
-            <input type="range" id="rngOutline" min="0" max="6" step="0.5" value="1.5" style="width:55px" />
-          </label>
-        </div></details>
-        <div class="asset-row">
-          <span>Master <a id="modelBlend" download></a></span>
-          <span>Model 1-GLB <a id="modelGlb" download></a></span>
-          <span>FBX Bersama <a id="modelFbx" download></a></span>
-          <a id="idoMeshy" href="/ido-meshy.html" hidden>Bandingkan Meshy ↗</a>
-          <button id="toggleNaoki" hidden>Naoki baru</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- RIGHT: 5 EVALUATION TABS -->
-    <aside class="inspector">
-      <nav class="tabs" id="tabBar">
-        <button class="tab-btn active" data-tab="motions">🏃 Gerakan</button>
-        <button class="tab-btn" data-tab="speech">🗣️ Bicara & Rig</button>
-        <button class="tab-btn" data-tab="extreme">🎭 Ekstrem (5)</button>
-        <button class="tab-btn" data-tab="scenes">🎬 Scene & Video</button>
-        <button class="tab-btn" data-tab="audit">✅ Evaluasi (12)</button>
-      </nav>
-
-      <!-- TAB 1: MOTIONS (71 CATALOG + 5 EXTREME + DANCE 192F) -->
-      <div class="tab-body active" id="tab-motions">
-        <div class="card">
-          <div class="motion-head">
-            <div><div class="motion-h">Pilih Gerakan</div><div class="motion-sub">Geser untuk melihat gerakan lain</div></div>
-            <span class="geser-hint">Geser →</span>
-          </div>
-          <details class="motion-tools" open><summary>🔎 Cari &amp; filter gerakan</summary>
-          <input type="text" id="motionSearch" class="search-input" placeholder="Cari gerakan (mis. lompat, lari, bola, gendong, merangkak, kucing)..." />
-          <div class="pill-row" id="packFilters"></div>
-          <button class="btn sm" id="btnDance192">💃 Dance 192f</button>
-          </details>
-          <div class="motion-slider-wrap">
-            <button class="motion-arrow" id="motionPrev" aria-label="Geser gerakan sebelumnya">‹</button>
-            <div class="motion-slider" id="clipList" aria-label="Slider pilihan gerakan"></div>
-            <button class="motion-arrow" id="motionNext" aria-label="Geser gerakan berikutnya">›</button>
-          </div>
-          <div class="motion-detail" id="motionDetail"></div>
-        </div>
-        <div class="card" id="naokiMotionNote" style="display:none;border-color:#f59e0b;background:#fff7ea">
-          <div class="card-title" style="color:#b45309">Catatan Rig Manusia Naoki (31 Tulang)</div>
-          <div class="mono" style="color:#6b5540;line-height:1.45">
-            Coba #10 untuk mengambil bintang, #11 untuk menangkap bola, dan #13 untuk menggendong Ido. Pilih Otomatis di Bicara &amp; Rig agar jari mengikuti gerakan. Sebagian klip lainnya masih berupa pantomim solo.
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: SPEECH, LIP-SYNC, HANDS & EYELIDS -->
-      <div class="tab-body" id="tab-speech">
-        <div class="card">
-          <div class="card-title">
-            <span>Uji Bicara Live (Indonesia → 10 Viseme Mulut)</span>
-            <button class="btn sm" id="btnPlayWav">🔊 Uji Audio WAV (contoh.wav)</button>
-          </div>
-          <textarea id="speechInput" rows="2" class="search-input">Halo semuanya! Ayo kita main petualangan ruang tamu hari ini!</textarea>
-          <div class="bar-row">
-            <button class="btn primary" id="btnSpeak">▶ Ucapkan (Live Lip-Sync)</button>
-            <button class="btn" id="btnStopSpeak">⏹ Stop</button>
-            <select class="select" id="selSpeakMood">
-              <option value="joy">Mood: Ceria</option>
-              <option value="curious">Mood: Penasaran</option>
-              <option value="laugh">Mood: Tertawa</option>
-              <option value="cry">Mood: Sedih/Menangis</option>
-              <option value="angry">Mood: Marah</option>
-              <option value="shy">Mood: Malu</option>
+        <!-- STAGE CONTROLS -->
+        <div class="stage-bar">
+          <div class="bar-row bar-transport">
+            <button class="btn primary" id="btnPlay">⏸ Pause</button>
+            <input type="range" id="scrubber" class="scrubber" min="0" max="100" step="0.1" value="0" />
+            <span class="mono time-label" id="timeLabel">F001 / 048 · 0.00s</span>
+            <select class="select" id="selSpeed" title="Kecepatan putar">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1.0×</option>
+              <option value="1.5">1.5×</option>
             </select>
           </div>
-          <div class="pill-row" id="speechPresets"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>Kontrol Manual: Kelopak Mata, Tatapan, & Rig Jari</span>
-            <button class="btn sm" id="btnResetFace">Reset Netral</button>
-          </div>
-          <div class="bar-row">
-            <label class="mono" style="display:flex;align-items:center;gap:5px;color:#3b2a1c">
-              <input type="checkbox" id="chkSmileLid" /> Kelopak Senyum (^ ^)
-            </label>
-            <button class="btn sm" data-hand="Auto">Otomatis</button>
-            <button class="btn sm" data-hand="Santai">✋ Santai</button>
-            <button class="btn sm" data-hand="Kepal">✊ Kepal</button>
-            <button class="btn sm" data-hand="Buka">🖐️ Buka</button>
-            <button class="btn sm" data-hand="Tunjuk">☝️ Tunjuk</button>
-            <button class="btn sm" data-hand="Genggam">🤏 Genggam</button>
-            <button class="btn sm" data-finger-preset="Terbuka">🖐️ Terbuka Megar</button>
-            <button class="btn sm" data-finger-preset="Melambai">👋 Melambai</button>
-            <button class="btn sm" data-finger-preset="Menunjuk">☝️ Menunjuk</button>
-            <button class="btn sm" data-finger-preset="Mengepal">✊ Mengepal</button>
-            <button class="btn sm" data-finger-preset="Menggenggam">🤏 Menggenggam</button>
-          </div>
-          <div class="slider-grid" id="fingerSliders"></div>
-          <div class="slider-grid" id="eyeSliders"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>20 Shape Key Mulut (SM_Rongga mulut)</span>
-            <button class="btn sm" id="btnClearMouth">Reset Mulut</button>
-          </div>
-          <div class="slider-grid" id="mouthSliders"></div>
-        </div>
-      </div>
-
-      <!-- TAB 3: 5 EXTREME EMOTIONS (3 PHASES) -->
-      <div class="tab-body" id="tab-extreme">
-        <div class="card">
-          <div class="card-title">
-            <span>5 Ekspresi Ekstrem Live 3D (Sebelum → Puncak → Pulih)</span>
-            <button class="btn sm" id="btnExtremeStop">Reset Netral</button>
-          </div>
-          <div class="extreme-grid" id="extremeGrid">
-            <button class="ex-btn" data-ex="laugh"><span class="ico">😆</span>Tertawa</button>
-            <button class="ex-btn" data-ex="cry"><span class="ico">😭</span>Menangis</button>
-            <button class="ex-btn" data-ex="angry"><span class="ico">😠</span>Marah</button>
-            <button class="ex-btn" data-ex="fear"><span class="ico">😱</span>Takut</button>
-            <button class="ex-btn" data-ex="shy"><span class="ico">😳</span>Malu</button>
-          </div>
-          <div class="bar-row">
-            <button class="btn primary sm" id="btnExAuto">▶ Putar Siklus 3 Fase (2.25s)</button>
-            <button class="btn sm" data-phase="0.15">1 · Sebelum</button>
-            <button class="btn sm" data-phase="0.48">2 · Puncak</button>
-            <button class="btn sm" data-phase="0.87">3 · Pulih</button>
-          </div>
-          <div class="slider-row">
-            <div class="slider-label">
-              <span>Progres 3 Fase (<b id="exPhaseTxt">Puncak</b>)</span>
-              <span class="mono" id="exFrameTxt">F26 / 54</span>
+          <details class="stage-tools">
+            <summary>⚙ Kamera, putar, zoom, latar &amp; outline</summary>
+            <div class="bar-row bar-camera">
+              <span class="mono cam-label">Kamera:</span>
+              <button class="btn sm" data-cam="wide">Wide</button>
+              <button class="btn sm active" data-cam="full">Full</button>
+              <button class="btn sm" data-cam="medium">Medium</button>
+              <button class="btn sm" data-cam="closeup">Close-Up</button>
             </div>
-            <input type="range" id="rngExPhase" min="0" max="1" step="0.01" value="0.48" />
-          </div>
-          <div class="mono" id="exDesc" style="color:#6b5540;line-height:1.45">
-            Pilih salah satu emosi ekstrem di atas untuk langsung menggerakkan tubuh, kelopak mata, tatapan, 4 jari, dan mulut karakter aktif.
-          </div>
-        </div>
+            <div class="bar-row bar-secondary">
+              <span class="ctrl-group">
+                <span class="mono">Putar 360°:</span>
+                <input type="range" id="rngYaw" min="-180" max="180" value="0" style="width:92px" />
+                <button class="btn sm" id="btnSpin">↻ Spin</button>
+              </span>
+              <span class="ctrl-group">
+                <span class="mono">Zoom:</span>
+                <button class="btn sm" id="btnZoomOut" title="Zoom out">−</button>
+                <button class="btn sm" id="btnZoomIn" title="Zoom in">+</button>
+                <button class="btn sm" id="btnResetView" title="Kembali ke tampang depan">⌂ Reset</button>
+              </span>
 
-        <div class="card">
-          <div class="card-title">Perbandingan Render QA Blender (Klik untuk Zoom)</div>
-          <div class="sheet-thumbs">
-            <div class="sheet-thumb" data-zoom="/blender/scenes/ekspresi-ekstrem/Ringkas.png">
-              <img src="/blender/scenes/ekspresi-ekstrem/Ringkas.png" alt="Matriks 4x5" loading="lazy" />
-              <div>Matriks 4×5 Puncak</div>
+              <select class="select" id="selBg" title="Latar belakang">
+                <option value="living_room" selected>Latar: Ruang Keluarga</option>
+                <option value="garden">Latar: Taman Picnic</option>
+                <option value="bluey_sky">Latar: Langit Bluey</option>
+              </select>
+
+              <label class="mono ctrl-group">
+                <input type="checkbox" id="chkOnTwos" /> 12fps
+              </label>
+              <label class="mono ctrl-group">
+                Outline:
+                <input type="range" id="rngOutline" min="0" max="6" step="0.5" value="1.5" style="width:55px" />
+              </label>
             </div>
-            <div class="sheet-thumb" data-zoom="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Popo.png">
-              <img src="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Popo.png" alt="Popo 3 Fase" loading="lazy" />
-              <div>Popo (5×3 Fase)</div>
+          </details>
+          <div class="asset-row">
+            <span>Master <a id="modelBlend" download></a></span>
+            <span>Model 1-GLB <a id="modelGlb" download></a></span>
+            <span>FBX Bersama <a id="modelFbx" download></a></span>
+            <a id="idoMeshy" href="/ido-meshy.html" hidden>Bandingkan Meshy ↗</a>
+            <a id="naokiRawReview" href="/naoki-meshy-raw.html" hidden>Cek GLB unduhan mentah ↗</a>
+            <span class="naoki-variants" id="naokiVariants" hidden>
+              <button class="btn sm" data-naoki-variant="lama" title="Naoki lama (naoki_final.glb)">Naoki lama</button>
+              <button class="btn sm" data-naoki-variant="baru" title="Naoki baru (naoki_remesh.glb)">Naoki baru</button>
+              <button class="btn sm" data-naoki-variant="meshy"
+                title="Model RAW hasil unduhan Meshy (naoki_meshy_raw.glb, 34 tulang Mixamo)">Naoki Meshy
+                (default)</button>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: 5 EVALUATION TABS -->
+      <aside class="inspector">
+        <nav class="tabs" id="tabBar">
+          <button class="tab-btn active" data-tab="motions">🏃 Gerakan</button>
+          <button class="tab-btn" data-tab="speech">🗣️ Bicara & Rig</button>
+          <button class="tab-btn" data-tab="extreme">🎭 Ekstrem (5)</button>
+          <button class="tab-btn" data-tab="scenes">🎬 Scene & Video</button>
+          <button class="tab-btn" data-tab="audit">✅ Evaluasi (12)</button>
+        </nav>
+
+        <!-- TAB 1: MOTIONS (71 CATALOG + 5 EXTREME + DANCE 192F) -->
+        <div class="tab-body active" id="tab-motions">
+          <div class="card">
+            <div class="motion-head">
+              <div>
+                <div class="motion-h">Pilih Gerakan</div>
+                <div class="motion-sub">Geser untuk melihat gerakan lain</div>
+              </div>
+              <span class="geser-hint">Geser →</span>
             </div>
-            <div class="sheet-thumb" data-zoom="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png">
-              <img src="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png" alt="Cupi Heterokromia" loading="lazy" />
-              <div>Cupi Heterokromia</div>
+            <details class="motion-tools" open>
+              <summary>🔎 Cari &amp; filter gerakan</summary>
+              <input type="text" id="motionSearch" class="search-input"
+                placeholder="Cari gerakan (mis. lompat, lari, bola, gendong, merangkak, kucing)..." />
+              <div class="pill-row" id="packFilters"></div>
+              <button class="btn sm" id="btnDance192">💃 Dance 192f</button>
+            </details>
+            <div class="motion-slider-wrap">
+              <button class="motion-arrow" id="motionPrev" aria-label="Geser gerakan sebelumnya">‹</button>
+              <div class="motion-slider" id="clipList" aria-label="Slider pilihan gerakan"></div>
+              <button class="motion-arrow" id="motionNext" aria-label="Geser gerakan berikutnya">›</button>
+            </div>
+            <div class="motion-detail" id="motionDetail"></div>
+          </div>
+          <div class="card" id="naokiMotionNote" style="display:none;border-color:#f59e0b;background:#fff7ea">
+            <div class="card-title" style="color:#b45309">Catatan Rig Manusia Naoki (31 Tulang)</div>
+            <div class="mono" style="color:#6b5540;line-height:1.45">
+              Coba #10 untuk mengambil bintang, #11 untuk menangkap bola, dan #13 untuk menggendong Ido. Pilih Otomatis
+              di Bicara &amp; Rig agar jari mengikuti gerakan. Sebagian klip lainnya masih berupa pantomim solo.
             </div>
           </div>
-          <video class="scene-video" controls preload="metadata" src="/blender/scenes/ekspresi-ekstrem/Ekspresi_Ekstrem.mp4"></video>
         </div>
-      </div>
 
-      <!-- TAB 4: PRODUCTION SCENES & VIDEO GALLERY -->
-      <div class="tab-body" id="tab-scenes">
-        <div class="card">
-          <div class="card-title">
-            <span id="sceneTitle">Pilih Video Produksi / Paket Gerak</span>
-            <span class="tag" id="sceneDur"></span>
+        <!-- TAB 2: SPEECH, LIP-SYNC, HANDS & EYELIDS -->
+        <div class="tab-body" id="tab-speech">
+          <div class="card">
+            <div class="card-title">
+              <span>Uji Bicara Live (Indonesia → 10 Viseme Mulut)</span>
+              <button class="btn sm" id="btnPlayWav">🔊 Uji Audio WAV (contoh.wav)</button>
+            </div>
+            <textarea id="speechInput" rows="2"
+              class="search-input">Halo semuanya! Ayo kita main petualangan ruang tamu hari ini!</textarea>
+            <div class="bar-row">
+              <button class="btn primary" id="btnSpeak">▶ Ucapkan (Live Lip-Sync)</button>
+              <button class="btn" id="btnStopSpeak">⏹ Stop</button>
+              <select class="select" id="selSpeakMood">
+                <option value="joy">Mood: Ceria</option>
+                <option value="curious">Mood: Penasaran</option>
+                <option value="laugh">Mood: Tertawa</option>
+                <option value="cry">Mood: Sedih/Menangis</option>
+                <option value="angry">Mood: Marah</option>
+                <option value="shy">Mood: Malu</option>
+              </select>
+            </div>
+            <div class="pill-row" id="speechPresets"></div>
           </div>
-          <video class="scene-video" id="scenePlayer" controls preload="metadata"></video>
-          <div class="mono" id="sceneDesc" style="color:#6b5540;line-height:1.4"></div>
-          <div class="sheet-thumbs" id="sceneSheets"></div>
-        </div>
 
-        <div class="card">
-          <div class="card-title">Daftar Scene, Film Pendek, & Paket Gerak Blender</div>
-          <div class="clip-list" id="sceneList" style="max-height:240px"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Lembar QA Karakter Aktif (<span id="charSheetName">Popo</span>)</div>
-          <div class="sheet-thumbs" id="charSheetBox"></div>
-        </div>
-      </div>
-
-      <!-- TAB 5: 12-CHARACTER EVALUATION MATRIX -->
-      <div class="tab-body" id="tab-audit">
-        <div class="card">
-          <div class="card-title">
-            <span>Checklist Evaluasi 12 Karakter (Tersimpan Otomatis)</span>
-            <button class="btn primary sm" id="btnCopyReport">📋 Salin Laporan MD</button>
+          <div class="card">
+            <div class="card-title">
+              <span>Kontrol Manual: Kelopak Mata, Tatapan, & Rig Jari</span>
+              <button class="btn sm" id="btnResetFace">Reset Netral</button>
+            </div>
+            <div class="bar-row">
+              <label class="mono" style="display:flex;align-items:center;gap:5px;color:#3b2a1c">
+                <input type="checkbox" id="chkSmileLid" /> Kelopak Senyum (^ ^)
+              </label>
+              <button class="btn sm" data-hand="Auto">Otomatis</button>
+              <button class="btn sm" data-hand="Santai">✋ Santai</button>
+              <button class="btn sm" data-hand="Kepal">✊ Kepal</button>
+              <button class="btn sm" data-hand="Buka">🖐️ Buka</button>
+              <button class="btn sm" data-hand="Tunjuk">☝️ Tunjuk</button>
+              <button class="btn sm" data-hand="Genggam">🤏 Genggam</button>
+              <button class="btn sm" data-finger-preset="Terbuka">🖐️ Terbuka Megar</button>
+              <button class="btn sm" data-finger-preset="Melambai">👋 Melambai</button>
+              <button class="btn sm" data-finger-preset="Menunjuk">☝️ Menunjuk</button>
+              <button class="btn sm" data-finger-preset="Mengepal">✊ Mengepal</button>
+              <button class="btn sm" data-finger-preset="Menggenggam">🤏 Menggenggam</button>
+            </div>
+            <div class="slider-grid" id="fingerSliders"></div>
+            <div class="slider-grid" id="eyeSliders"></div>
           </div>
-          <div class="mono" id="auditSummary" style="color:#c2410c"></div>
-          <div class="table-wrap">
-            <table class="eval-tbl">
-              <thead>
-                <tr>
-                  <th>Karakter</th>
-                  <th>Skala</th>
-                  <th>Rig</th>
-                  <th>4 Jari</th>
-                  <th>Morph Mulut</th>
-                  <th>71 Aksi</th>
-                  <th>Status</th>
-                  <th>Catatan Evaluasi</th>
-                </tr>
-              </thead>
-              <tbody id="auditBody"></tbody>
-            </table>
+
+          <div class="card">
+            <div class="card-title">
+              <span>20 Shape Key Mulut (SM_Rongga mulut)</span>
+              <button class="btn sm" id="btnClearMouth">Reset Mulut</button>
+            </div>
+            <div class="slider-grid" id="mouthSliders"></div>
           </div>
         </div>
-      </div>
-    </aside>
-  </main>
-</div>
 
-<!-- IMAGE LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-  <img id="lightboxImg" alt="Preview QA" />
-  <button class="btn primary" id="btnCloseLb">Tutup Preview (Esc)</button>
-</div>
+        <!-- TAB 3: 5 EXTREME EMOTIONS (3 PHASES) -->
+        <div class="tab-body" id="tab-extreme">
+          <div class="card">
+            <div class="card-title">
+              <span>5 Ekspresi Ekstrem Live 3D (Sebelum → Puncak → Pulih)</span>
+              <button class="btn sm" id="btnExtremeStop">Reset Netral</button>
+            </div>
+            <div class="extreme-grid" id="extremeGrid">
+              <button class="ex-btn" data-ex="laugh"><span class="ico">😆</span>Tertawa</button>
+              <button class="ex-btn" data-ex="cry"><span class="ico">😭</span>Menangis</button>
+              <button class="ex-btn" data-ex="angry"><span class="ico">😠</span>Marah</button>
+              <button class="ex-btn" data-ex="fear"><span class="ico">😱</span>Takut</button>
+              <button class="ex-btn" data-ex="shy"><span class="ico">😳</span>Malu</button>
+            </div>
+            <div class="bar-row">
+              <button class="btn primary sm" id="btnExAuto">▶ Putar Siklus 3 Fase (2.25s)</button>
+              <button class="btn sm" data-phase="0.15">1 · Sebelum</button>
+              <button class="btn sm" data-phase="0.48">2 · Puncak</button>
+              <button class="btn sm" data-phase="0.87">3 · Pulih</button>
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>Progres 3 Fase (<b id="exPhaseTxt">Puncak</b>)</span>
+                <span class="mono" id="exFrameTxt">F26 / 54</span>
+              </div>
+              <input type="range" id="rngExPhase" min="0" max="1" step="0.01" value="0.48" />
+            </div>
+            <div class="mono" id="exDesc" style="color:#6b5540;line-height:1.45">
+              Pilih salah satu emosi ekstrem di atas untuk langsung menggerakkan tubuh, kelopak mata, tatapan, 4 jari,
+              dan mulut karakter aktif.
+            </div>
+          </div>
 
-<script>
-  // Penangkap error: kalau modul gagal dimuat, tampilkan sebabnya, jangan blank diam.
-  window.__showcaseBootError = function (msg) {
-    var strip = document.getElementById("charStrip");
-    var mask = document.getElementById("loadingMask");
-    if (strip && !strip.children.length) {
-      strip.innerHTML = "<span style=\"color:#fca5a5;font-weight:600\">Gagal memuat daftar karakter: " + msg + " — coba refresh (tarik ke bawah).</span>";
-    }
-    if (mask) { mask.classList.add("show"); mask.textContent = "Gagal memuat: " + msg; }
-  };
-  window.addEventListener("error", function (e) {
-    if (e && e.message) window.__showcaseBootError(e.message);
-  }, true);
-  setTimeout(function () {
-    var strip = document.getElementById("charStrip");
-    if (strip && !strip.children.length) {
-      window.__showcaseBootError("modul showcase tidak kunjung jalan (jaringan/cache).");
-    }
-  }, 20000);
-</script>
-<script type="module">
-  import { createThree2DStage } from "./engine/three_2d_stage.js?v=original7";
-  import { analyzePcmEnvelope, sampleSpeechLevel } from "./engine/lipsync.js";
-  import {
-    SHOWCASE_CHARACTERS,
-    PACK_LABELS,
-    SPEECH_PRESETS,
-    SCENE_GALLERY,
-    sampleIndonesianSpeech,
-    evaluateExtremeWebState,
-    buildShowcaseMotionList,
-  } from "./engine/showcase_catalog.js?v=sketsa2";
-  import { BLUEY_POPO_SAMPLES, evaluateBlueyPopoScene } from "./engine/bluey_popo_samples.js?v=1";
+          <div class="card">
+            <div class="card-title">Perbandingan Render QA Blender (Klik untuk Zoom)</div>
+            <div class="sheet-thumbs">
+              <div class="sheet-thumb" data-zoom="/blender/scenes/ekspresi-ekstrem/Ringkas.png">
+                <img src="/blender/scenes/ekspresi-ekstrem/Ringkas.png" alt="Matriks 4x5" loading="lazy" />
+                <div>Matriks 4×5 Puncak</div>
+              </div>
+              <div class="sheet-thumb" data-zoom="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Popo.png">
+                <img src="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Popo.png" alt="Popo 3 Fase"
+                  loading="lazy" />
+                <div>Popo (5×3 Fase)</div>
+              </div>
+              <div class="sheet-thumb" data-zoom="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png">
+                <img src="/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png" alt="Cupi Heterokromia"
+                  loading="lazy" />
+                <div>Cupi Heterokromia</div>
+              </div>
+            </div>
+            <video class="scene-video" controls preload="metadata"
+              src="/blender/scenes/ekspresi-ekstrem/Ekspresi_Ekstrem.mp4"></video>
+          </div>
+        </div>
 
-  import { FINGER_LABELS, FINGER_NAMES, fingerPreset, resolveFingerState } from "./engine/finger_rig.js?v=3";
-  import { motionSceneSvg, motionDescription } from "./engine/motion_svg.js?v=1";
-  const $ = (id) => document.getElementById(id);
-  const canvas = $("stageCanvas");
-  const stage = createThree2DStage(canvas, { batchFrames: true });
+        <!-- TAB 4: PRODUCTION SCENES & VIDEO GALLERY -->
+        <div class="tab-body" id="tab-scenes">
+          <div class="card">
+            <div class="card-title">
+              <span id="sceneTitle">Pilih Video Produksi / Paket Gerak</span>
+              <span class="tag" id="sceneDur"></span>
+            </div>
+            <video class="scene-video" id="scenePlayer" controls preload="metadata"></video>
+            <div class="mono" id="sceneDesc" style="color:#6b5540;line-height:1.4"></div>
+            <div class="sheet-thumbs" id="sceneSheets"></div>
+          </div>
 
-  let animManifest = null;
-  let evalSelection = null;
-  let naokiEvalSelection = null;
-  let allClips = [];
-  let activeChar = SHOWCASE_CHARACTERS[0];
-  let activeIsDanceGlb = false;
-  let activePackFilter = "all";
-  let activeClipName = "AN_Popo_49_present";
-  let autoSpin = false;
-  let spinDeg = 0;
+          <div class="card">
+            <div class="card-title">Daftar Scene, Film Pendek, & Paket Gerak Blender</div>
+            <div class="clip-list" id="sceneList" style="max-height:240px"></div>
+          </div>
 
-  // Speech, Extreme & Bluey showcase playback state
-  let speechState = null; // { text, mood, startTs, duration, audioEl?, envelope? }
-  let extremeState = null; // { mood, u01, autoPlay, lastTs }
-  let blueyState = null; // { id, u01, autoPlay, lastTs }
-  let manualEyeState = { eyeLookX: 0, eyeLookY: 0, eyesClosed: false, blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9, squntL: 0, squntR: 0 };
-  let manualMouthWeights = {};
-  let useManualRig = false;
+          <div class="card">
+            <div class="card-title">Lembar QA Karakter Aktif (<span id="charSheetName">Popo</span>)</div>
+            <div class="sheet-thumbs" id="charSheetBox"></div>
+          </div>
+        </div>
 
-  // Saved evaluation state in localStorage
-  const EVAL_KEY = "puppet_studio_char_eval_v1";
-  let evalStore = {};
-  try { evalStore = JSON.parse(localStorage.getItem(EVAL_KEY) || "{}"); } catch {}
-  function saveEval() {
-    try { localStorage.setItem(EVAL_KEY, JSON.stringify(evalStore)); } catch {}
-  }
+        <!-- TAB 5: 12-CHARACTER EVALUATION MATRIX -->
+        <div class="tab-body" id="tab-audit">
+          <div class="card">
+            <div class="card-title">
+              <span>Checklist Evaluasi 12 Karakter (Tersimpan Otomatis)</span>
+              <button class="btn primary sm" id="btnCopyReport">📋 Salin Laporan MD</button>
+            </div>
+            <div class="mono" id="auditSummary" style="color:#c2410c"></div>
+            <div class="table-wrap">
+              <table class="eval-tbl">
+                <thead>
+                  <tr>
+                    <th>Karakter</th>
+                    <th>Skala</th>
+                    <th>Rig</th>
+                    <th>4 Jari</th>
+                    <th>Morph Mulut</th>
+                    <th>71 Aksi</th>
+                    <th>Status</th>
+                    <th>Catatan Evaluasi</th>
+                  </tr>
+                </thead>
+                <tbody id="auditBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
 
-  // ---- Horizontal scroll helper (mouse wheel + click-drag + optional arrow buttons) ----
-  function enableHorizontalScroll(el, { prevBtn, nextBtn, stepPx = 280 } = {}) {
-    const syncArrows = () => {
-      if (!prevBtn || !nextBtn) return;
-      const overflows = el.scrollWidth > el.clientWidth + 2;
-      prevBtn.hidden = !overflows;
-      nextBtn.hidden = !overflows;
-      prevBtn.disabled = el.scrollLeft <= 1;
-      nextBtn.disabled = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+  <!-- IMAGE LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" alt="Preview QA" />
+    <button class="btn primary" id="btnCloseLb">Tutup Preview (Esc)</button>
+  </div>
+
+  <script>
+    // Penangkap error: kalau modul gagal dimuat, tampilkan sebabnya, jangan blank diam.
+    window.__showcaseBootError = function (msg) {
+      var strip = document.getElementById("charStrip");
+      var mask = document.getElementById("loadingMask");
+      if (strip && !strip.children.length) {
+        strip.innerHTML = "<span style=\"color:#fca5a5;font-weight:600\">Gagal memuat daftar karakter: " + msg + " — coba refresh (tarik ke bawah).</span>";
+      }
+      if (mask) { mask.classList.add("show"); mask.textContent = "Gagal memuat: " + msg; }
     };
-    el.addEventListener("wheel", (e) => {
-      if (el.scrollWidth <= el.clientWidth) return;
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        el.scrollLeft += e.deltaY;
-      }
-    }, { passive: false });
-    let drag = null;
-    let suppressClick = false;
-    el.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      drag = { id: e.pointerId, startX: e.clientX, startScroll: el.scrollLeft, moved: false };
-    });
-    window.addEventListener("pointermove", (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.startX;
-      if (!drag.moved && Math.abs(dx) > 5) {
-        drag.moved = true;
-        el.classList.add("dragging");
-      }
-      if (drag.moved) el.scrollLeft = drag.startScroll - dx;
-    });
-    const endDrag = (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      if (drag.moved) {
-        suppressClick = true;
-        setTimeout(() => { suppressClick = false; }, 0);
-      }
-      el.classList.remove("dragging");
-      drag = null;
-    };
-    window.addEventListener("pointerup", endDrag);
-    window.addEventListener("pointercancel", endDrag);
-    el.addEventListener("click", (e) => {
-      if (!suppressClick) return;
-      e.preventDefault();
-      e.stopPropagation();
-      suppressClick = false;
+    window.addEventListener("error", function (e) {
+      if (e && e.message) window.__showcaseBootError(e.message);
     }, true);
-    if (prevBtn) prevBtn.onclick = () => el.scrollBy({ left: -stepPx, behavior: "smooth" });
-    if (nextBtn) nextBtn.onclick = () => el.scrollBy({ left: stepPx, behavior: "smooth" });
-    el.addEventListener("scroll", syncArrows, { passive: true });
-    window.addEventListener("resize", syncArrows);
-    if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncArrows).observe(el);
-    return syncArrows;
-  }
+    setTimeout(function () {
+      var strip = document.getElementById("charStrip");
+      if (strip && !strip.children.length) {
+        window.__showcaseBootError("modul showcase tidak kunjung jalan (jaringan/cache).");
+      }
+    }, 20000);
+  </script>
+  <script type="module">
+    import { createThree2DStage } from "./engine/three_2d_stage.js?v=original22";
+    import { analyzePcmEnvelope, sampleSpeechLevel } from "./engine/lipsync.js";
+    import {
+      SHOWCASE_CHARACTERS,
+      PACK_LABELS,
+      SPEECH_PRESETS,
+      SCENE_GALLERY,
+      sampleIndonesianSpeech,
+      evaluateExtremeWebState,
+      buildShowcaseMotionList,
+    } from "./engine/showcase_catalog.js?v=sketsa2";
+    import { BLUEY_POPO_SAMPLES, evaluateBlueyPopoScene } from "./engine/bluey_popo_samples.js?v=bluey33";
 
-  const syncCharArrows = enableHorizontalScroll($("charStrip"), {
-    prevBtn: $("charPrev"),
-    nextBtn: $("charNext"),
-    stepPx: 260,
-  });
-  enableHorizontalScroll($("tabBar"));
+    import { FINGER_LABELS, FINGER_NAMES, fingerPreset, resolveFingerState } from "./engine/finger_rig.js?v=3";
+    import { motionSceneSvg, motionDescription } from "./engine/motion_svg.js?v=1";
+    const $ = (id) => document.getElementById(id);
+    const canvas = $("stageCanvas");
+    const stage = createThree2DStage(canvas, { batchFrames: true });
 
-  // ---- Build Character Strip ----
-  function renderCharStrip() {
-    const strip = $("charStrip");
-    const prevScroll = strip.scrollLeft;
-    strip.innerHTML = "";
-    for (const c of SHOWCASE_CHARACTERS) {
-      const st = evalStore[c.id]?.status || "pending";
-      const icon = st === "pass" ? "✅" : st === "revise" ? "🛠️" : "";
-      const btn = document.createElement("button");
-      btn.className = "char-chip" + (c.id === activeChar.id ? " active" : "");
-      btn.innerHTML = `
+    let animManifest = null;
+    let evalSelection = null;
+    let naokiEvalSelection = null;
+    let allClips = [];
+    let activeChar = SHOWCASE_CHARACTERS[0];
+    let activeIsDanceGlb = false;
+    let activePackFilter = "all";
+    let activeClipName = "AN_Popo_49_present";
+    let autoSpin = false;
+    let spinDeg = 0;
+
+    // Speech, Extreme & Bluey showcase playback state
+    let speechState = null; // { text, mood, startTs, duration, audioEl?, envelope? }
+    let extremeState = null; // { mood, u01, autoPlay, lastTs }
+    let blueyState = null; // { id, u01, autoPlay, lastTs }
+    let manualEyeState = { eyeLookX: 0, eyeLookY: 0, eyesClosed: false, blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9, squntL: 0, squntR: 0 };
+    let manualMouthWeights = {};
+    let useManualRig = false;
+
+    // Saved evaluation state in localStorage
+    const EVAL_KEY = "puppet_studio_char_eval_v1";
+    let evalStore = {};
+    try { evalStore = JSON.parse(localStorage.getItem(EVAL_KEY) || "{}"); } catch { }
+    function saveEval() {
+      try { localStorage.setItem(EVAL_KEY, JSON.stringify(evalStore)); } catch { }
+    }
+
+    // ---- Horizontal scroll helper (mouse wheel + click-drag + optional arrow buttons) ----
+    function enableHorizontalScroll(el, { prevBtn, nextBtn, stepPx = 280 } = {}) {
+      const syncArrows = () => {
+        if (!prevBtn || !nextBtn) return;
+        const overflows = el.scrollWidth > el.clientWidth + 2;
+        prevBtn.hidden = !overflows;
+        nextBtn.hidden = !overflows;
+        prevBtn.disabled = el.scrollLeft <= 1;
+        nextBtn.disabled = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+      };
+      el.addEventListener("wheel", (e) => {
+        if (el.scrollWidth <= el.clientWidth) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          el.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+      let drag = null;
+      let suppressClick = false;
+      el.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        drag = { id: e.pointerId, startX: e.clientX, startScroll: el.scrollLeft, moved: false };
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.startX;
+        if (!drag.moved && Math.abs(dx) > 5) {
+          drag.moved = true;
+          el.classList.add("dragging");
+        }
+        if (drag.moved) el.scrollLeft = drag.startScroll - dx;
+      });
+      const endDrag = (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (drag.moved) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 0);
+        }
+        el.classList.remove("dragging");
+        drag = null;
+      };
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+      el.addEventListener("click", (e) => {
+        if (!suppressClick) return;
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick = false;
+      }, true);
+      if (prevBtn) prevBtn.onclick = () => el.scrollBy({ left: -stepPx, behavior: "smooth" });
+      if (nextBtn) nextBtn.onclick = () => el.scrollBy({ left: stepPx, behavior: "smooth" });
+      el.addEventListener("scroll", syncArrows, { passive: true });
+      window.addEventListener("resize", syncArrows);
+      if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncArrows).observe(el);
+      return syncArrows;
+    }
+
+    const syncCharArrows = enableHorizontalScroll($("charStrip"), {
+      prevBtn: $("charPrev"),
+      nextBtn: $("charNext"),
+      stepPx: 260,
+    });
+    enableHorizontalScroll($("tabBar"));
+
+    // ---- Build Character Strip ----
+    function renderCharStrip() {
+      const strip = $("charStrip");
+      const prevScroll = strip.scrollLeft;
+      strip.innerHTML = "";
+      for (const c of SHOWCASE_CHARACTERS) {
+        const st = evalStore[c.id]?.status || "pending";
+        const icon = st === "pass" ? "✅" : st === "revise" ? "🛠️" : "";
+        const btn = document.createElement("button");
+        btn.className = "char-chip" + (c.id === activeChar.id ? " active" : "");
+        btn.innerHTML = `
         <span class="char-dot" style="background:${c.swatch};box-shadow:inset 0 0 0 2px ${c.accent}"></span>
         <span>${c.name}</span>
         <span class="char-scale">${c.scale.toFixed(2)}</span>
         ${icon ? `<span class="char-check">${icon}</span>` : ""}
       `;
-      btn.onclick = () => selectCharacter(c.id);
-      strip.appendChild(btn);
+        btn.onclick = () => selectCharacter(c.id);
+        strip.appendChild(btn);
+      }
+      strip.scrollLeft = prevScroll;
+      syncCharArrows();
     }
-    strip.scrollLeft = prevScroll;
-    syncCharArrows();
-  }
 
-  let selectSeq = 0;
-  let remesh = new URLSearchParams(location.search).get("naoki") !== "lama";
-  $("toggleNaoki").onclick = () => {
-    remesh = !remesh;
-    selectCharacter("naoki");
-  };
-  function refreshMotionListForChar(c, useNew = true) {
-    if (!animManifest) return;
-    allClips = buildShowcaseMotionList({
-      manifest: animManifest,
-      evalSelection,
-      naokiEvalSelection,
-      rigType: c.rigType === "naoki_human" && useNew ? "naoki_human" : "halo_cat",
-      blueySamples: BLUEY_POPO_SAMPLES,
-    });
-    const mobBtn = document.querySelector('[data-tab="motions"]');
-    if (mobBtn) mobBtn.textContent = `🏃 Gerakan (${allClips.length})`;
-    if (activePackFilter !== "all" && !allClips.some((cl) => cl.pack === activePackFilter)) {
-      activePackFilter = "all";
+    let selectSeq = 0;
+    const NAOKI_VARIANTS = {
+      lama: { glb: "/shared/archive/characters/naoki/naoki_final.glb" },
+      baru: { glb: null }, // ikuti glb di naoki_2d_flat_meta.json (naoki_remesh.glb)
+      meshy: {
+        // Model RAW persis hasil unduhan Meshy (rig auto Mixamo 34 tulang) +
+        // 648 klip Meshy AI mentah (tidak di-retarget), nama aksi tetap MESHY_*.
+        glb: "/project/showcase/characters/naoki/naoki_meshy_raw.glb",
+        overrides: {
+          animationLibrary: "/project/showcase/animations/naoki_meshy_raw_anims.glb",
+          defaultClip: "MESHY_Idle",
+          originalMeshy: true,
+        },
+      },
+    };
+    function parseNaokiVariant(raw) {
+      return raw === "lama" || raw === "meshy" ? raw : "baru";
     }
-    renderPackFilters();
-  }
+    let naokiVariant = parseNaokiVariant(new URLSearchParams(location.search).get("naoki"));
+    $("naokiVariants").onclick = (e) => {
+      const btn = e.target.closest("[data-naoki-variant]");
+      if (!btn) return;
+      const next = parseNaokiVariant(btn.dataset.naokiVariant);
+      if (next === naokiVariant) return;
+      naokiVariant = next;
+      const u = new URL(location.href);
+      u.searchParams.set("naoki", next === "baru" ? "1" : next);
+      history.replaceState(null, "", u);
+      selectCharacter("naoki");
+    };
+    function refreshMotionListForChar(c, useNew = true) {
+      if (!animManifest) return;
+      allClips = buildShowcaseMotionList({
+        manifest: animManifest,
+        evalSelection,
+        naokiEvalSelection,
+        rigType: c.rigType === "naoki_human" && useNew ? "naoki_human" : "halo_cat",
+        blueySamples: BLUEY_POPO_SAMPLES,
+      });
+      // Varian Meshy RAW (rig Mixamo 34 tulang): Meshy AI (648) + Mixamo (30) +
+      // Monster (10) yang sudah di-retarget ke rig RAW di naoki_meshy_raw_anims.glb.
+      if (c.id === "naoki" && naokiVariant === "meshy") {
+        const rawPacks = new Set(["meshy", "mixamo", "monster"]);
+        const owned = allClips.filter((cl) => rawPacks.has(cl.pack));
+        const ownedActions = new Set(owned.map((cl) => cl.action));
+        const monster = (animManifest.haloClips || []).filter(
+          (cl) => cl.pack === "monster" && !ownedActions.has(cl.action),
+        );
+        allClips = [...owned, ...monster];
+      }
+      const mobBtn = document.querySelector('[data-tab="motions"]');
+      if (mobBtn) mobBtn.textContent = `🏃 Gerakan (${allClips.length})`;
+      if (activePackFilter !== "all" && !allClips.some((cl) => cl.pack === activePackFilter)) {
+        activePackFilter = "all";
+      }
+      renderPackFilters();
+    }
 
-  async function selectCharacter(charId, { useDanceGlb = false } = {}) {
-    const seq = ++selectSeq;
-    const c = SHOWCASE_CHARACTERS.find((x) => x.id === charId) || SHOWCASE_CHARACTERS[0];
-    const resumeBluey = !useDanceGlb && c.rigType === "halo_cat" && activeClipName.startsWith("BLUEY_");
-    activeChar = c;
-    renderCharStrip();
-    document.querySelector(".char-chip.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
-    syncCharArrows();
-    $("loadingMask").classList.add("show");
-    $("loadingMask").textContent = `Memuat ${c.name}…`;
+    async function selectCharacter(charId, { useDanceGlb = false } = {}) {
+      const seq = ++selectSeq;
+      const c = SHOWCASE_CHARACTERS.find((x) => x.id === charId) || SHOWCASE_CHARACTERS[0];
+      const resumeBluey = !useDanceGlb && c.rigType === "halo_cat" && activeClipName.startsWith("BLUEY_");
+      activeChar = c;
+      renderCharStrip();
+      document.querySelector(".char-chip.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      syncCharArrows();
+      $("loadingMask").classList.add("show");
+      $("loadingMask").textContent = `Memuat ${c.name}…`;
 
-    try {
+      try {
+        stopSpeech();
+        stopExtreme(true);
+        stopBluey(true);
+        const url = useDanceGlb ? c.danceMetaUrl : c.metaUrl;
+        const useNew = c.id === "naoki" && naokiVariant !== "lama";
+        const variant = c.id === "naoki" ? NAOKI_VARIANTS[naokiVariant] : null;
+        const variantGlb = variant?.glb || null;
+        const variantOverrides = variant?.overrides || {};
+        const model = await stage.loadCharacter(
+          variantGlb ? { ...await (await fetch(url)).json(), glb: variantGlb, ...variantOverrides } : url
+        );
+        if (seq !== selectSeq) return; // pilihan lebih baru sudah mengambil alih
+        activeIsDanceGlb = Boolean(useDanceGlb);
+        $("modelBlend").href = "/" + c.blendPath;
+        $("modelBlend").textContent = c.blendPath.split("/").pop();
+        $("modelGlb").href = model.glb;
+        $("modelGlb").textContent = model.glb.split("/").pop();
+        const fbxUrl = c.rigType === "naoki_human"
+          ? (animManifest?.naokiFbx || "/project/showcase/animations/naoki_animations_all.fbx")
+          : (animManifest?.haloFbx || "/project/showcase/animations/halo_animations_all.fbx");
+        $("modelFbx").href = fbxUrl;
+        $("modelFbx").textContent = fbxUrl.split("/").pop();
+        refreshMotionListForChar(c, useNew);
+        stage.setCatalogFace(null, null, null);
+        stage.setCatalogProp(null);
+        const isNaoki = c.id === "naoki";
+        $("naokiVariants").hidden = !isNaoki;
+        $("naokiVariants").querySelectorAll("[data-naoki-variant]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.naokiVariant === naokiVariant);
+        });
+        $("idoMeshy").hidden = isNaoki;
+        if (!isNaoki) {
+          $("idoMeshy").href = `/ido-meshy.html?char=${c.id}`;
+          $("idoMeshy").textContent = `Bandingkan ${c.name} Meshy ↗`;
+        }
+        $("naokiRawReview").hidden = !isNaoki;
+        // Dance 192f hidup di rig Naoki 31 tulang; varian Meshy RAW hanya punya pustaka MESHY_*.
+        $("btnDance192").hidden = isNaoki && naokiVariant === "meshy";
+        await stage.setBackground($("selBg").value);
+        if (seq !== selectSeq) return;
+        if ($("rngOutline").dataset.original !== String(useNew)) {
+          $("rngOutline").value = useNew ? "0" : "1.5";
+          $("rngOutline").dataset.original = String(useNew);
+        }
+        stage.setOutlineWidth(Number($("rngOutline").value));
+        stage.setNprConfig({
+          cameraLensMm: 150,
+          steppedFps: $("chkOnTwos").checked ? 12 : 0,
+        });
+        stage.setOrbitYaw(Number($("rngYaw").value));
+
+        const activeCamBtn = document.querySelector("[data-cam].active");
+        stage.setCameraPreset(activeCamBtn ? activeCamBtn.dataset.cam : "full");
+
+        if (resumeBluey && allClips.some((cl) => cl.action === activeClipName)) {
+          startBlueySample(activeClipName.slice("BLUEY_".length), true);
+        } else if (c.capabilities.actions71 && !useDanceGlb && !(isNaoki && naokiVariant === "meshy")) {
+          if (activeClipName.startsWith("EX_") || activeClipName.startsWith("BLUEY_")) {
+            activeClipName = "AN_Popo_49_present";
+          }
+          if (!stage.playClip(activeClipName)) {
+            stage.playClip("AN_Popo_49_present");
+            activeClipName = "AN_Popo_49_present";
+          }
+          stage.setPlaying(true);
+          $("btnPlay").textContent = "⏸ Pause";
+        } else {
+          stage.playClip("default");
+          stage.setPlaying(true);
+          $("btnPlay").textContent = "⏸ Pause";
+        }
+        // Sinkronkan highlight daftar gerakan dengan klip yang benar-benar diputar.
+        const playedName = stage.getCapabilities().activeClipName;
+        if (allClips.some((cl) => cl.action === playedName)) activeClipName = playedName;
+
+        const caps = stage.getCapabilities();
+        currentFingerRig = caps.fingerRig;
+        resetFingerControls();
+        $("hudCharName").textContent = `${c.name} — ${c.subtitle}`;
+        $("hudCharSub").textContent = `${c.gender} · Skala Kanon ${c.scale.toFixed(2)} · ${caps.boneCount} Tulang · ${caps.mouthMorphs.length} Morph Mulut · ${caps.handMorphs.length} Morph Jari`;
+        $("hudBadges").innerHTML = c.badges
+          .map((b) => `<span class="mini-badge${b.includes("Manusia") ? " warn" : ""}">${b}</span>`)
+          .join("");
+
+        $("naokiMotionNote").style.display = (c.rigType === "halo_cat" || (isNaoki && naokiVariant === "meshy")) ? "none" : "flex";
+        const autoHand = document.querySelector('[data-hand="Auto"]');
+        autoHand.hidden = c.id !== "naoki" && currentFingerRig !== "v3-paw";
+        autoHand.classList.toggle("active", !autoHand.hidden);
+        $("charSheetName").textContent = c.name;
+        renderCharSheet(c);
+        renderMouthSliders(caps.mouthMorphs);
+        renderClipList();
+        renderAuditTable();
+      } finally {
+        if (seq === selectSeq) $("loadingMask").classList.remove("show");
+      }
+    }
+
+    function renderCharSheet(c) {
+      const box = $("charSheetBox");
+      box.innerHTML = "";
+      const imgs = [];
+      if (c.ringkasImg) imgs.push({ label: c.id === "naoki" ? "Naoki · Acuan desain" : `${c.name} · QA Sheet`, url: c.ringkasImg });
+      if (c.id === "cupi") {
+        imgs.push({ label: "Cupi · 3 Fase Ekstrem (Heterokromia)", url: "/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png" });
+      }
+      if (["popo", "cupi", "bambang", "ido"].includes(c.id)) {
+        imgs.push({ label: "Matriks 4×5 Ekspresi Ekstrem", url: "/blender/scenes/ekspresi-ekstrem/Ringkas.png" });
+      }
+      if (!imgs.length) {
+        box.innerHTML = `<div class="mono">Tidak ada sheet Blender terpisah untuk ${c.name} — evaluasi langsung di stage 3D.</div>`;
+        return;
+      }
+      for (const it of imgs) {
+        const div = document.createElement("div");
+        div.className = "sheet-thumb";
+        div.innerHTML = `<img src="${it.url}" alt="${it.label}" loading="lazy"/><div>${it.label}</div>`;
+        div.onclick = () => openLightbox(it.url);
+        box.appendChild(div);
+      }
+    }
+
+    // ---- Tab 1: Unified Motion Clips from Character GLB ----
+    function renderPackFilters() {
+      const box = $("packFilters");
+      box.innerHTML = "";
+      const counts = new Map();
+      for (const c of allClips) counts.set(c.pack, (counts.get(c.pack) || 0) + 1);
+      for (const [k, lbl] of Object.entries(PACK_LABELS)) {
+        const n = k === "all" ? allClips.length : (counts.get(k) || 0);
+        if (k !== "all" && n === 0) continue;
+        const btn = document.createElement("button");
+        btn.className = "filter-pill" + (k === activePackFilter ? " active" : "");
+        btn.textContent = `${lbl} (${n})`;
+        btn.onclick = () => {
+          activePackFilter = k;
+          renderPackFilters();
+          renderClipList();
+        };
+        box.appendChild(btn);
+      }
+    }
+
+    const k200FaceCache = {};
+    async function ensureK200Face(kind) {
+      if (k200FaceCache[kind]) return k200FaceCache[kind];
+      const data = await fetch(`/project/showcase/animations/katalog200_${kind}_face.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      k200FaceCache[kind] = data;
+      return data;
+    }
+    function clipDisplayIndex(item) {
+      if (item.index) return item.index;
+      const ex = allClips.filter((c) => c.emotion).findIndex((c) => c.action === item.action);
+      return ex >= 0 ? 72 + ex : "";
+    }
+    async function playMotionItem(item) {
       stopSpeech();
       stopExtreme(true);
       stopBluey(true);
-      const url = useDanceGlb ? c.danceMetaUrl : c.metaUrl;
-      const useNew = c.id === "naoki" && remesh;
-      const model = await stage.loadCharacter(c.id === "naoki" && !useNew
-        ? {...await (await fetch(url)).json(), glb:"/shared/characters/naoki/naoki_final.glb"}
-        : url);
-      if (seq !== selectSeq) return; // pilihan lebih baru sudah mengambil alih
-      activeIsDanceGlb = Boolean(useDanceGlb);
-      $("modelBlend").href = "/" + c.blendPath;
-      $("modelBlend").textContent = c.blendPath.split("/").pop();
-      $("modelGlb").href = model.glb;
-      $("modelGlb").textContent = model.glb.split("/").pop();
-      const fbxUrl = c.rigType === "naoki_human"
-        ? (animManifest?.naokiFbx || "/shared/animations/naoki_animations_all.fbx")
-        : (animManifest?.haloFbx || "/shared/animations/halo_animations_all.fbx");
-      $("modelFbx").href = fbxUrl;
-      $("modelFbx").textContent = fbxUrl.split("/").pop();
-      refreshMotionListForChar(c, useNew);
       stage.setCatalogFace(null, null, null);
       stage.setCatalogProp(null);
-      const hasMeshy = c.id !== "naoki";
-      $("toggleNaoki").hidden = hasMeshy;
-      $("toggleNaoki").textContent = useNew ? "Lihat Naoki lama" : "Lihat Naoki baru";
-      $("idoMeshy").hidden = !hasMeshy;
-      if (hasMeshy) {
-        $("idoMeshy").href = `/ido-meshy.html?char=${c.id}`;
-        $("idoMeshy").textContent = `Bandingkan ${c.name} Meshy ↗`;
-      }
-      await stage.setBackground($("selBg").value);
-      if (seq !== selectSeq) return;
-      if ($("rngOutline").dataset.original !== String(useNew)) {
-        $("rngOutline").value = useNew ? "0" : "1.5";
-        $("rngOutline").dataset.original = String(useNew);
-      }
-      stage.setOutlineWidth(Number($("rngOutline").value));
-      stage.setNprConfig({
-        cameraLensMm: 150,
-        steppedFps: $("chkOnTwos").checked ? 12 : 0,
-      });
-      stage.setOrbitYaw(Number($("rngYaw").value));
-
-      const activeCamBtn = document.querySelector("[data-cam].active");
-      stage.setCameraPreset(activeCamBtn ? activeCamBtn.dataset.cam : "full");
-
-      if (resumeBluey && allClips.some((cl) => cl.action === activeClipName)) {
-        startBlueySample(activeClipName.slice("BLUEY_".length), true);
-      } else if (c.capabilities.actions71 && !useDanceGlb) {
-        if (activeClipName.startsWith("EX_") || activeClipName.startsWith("BLUEY_")) {
-          activeClipName = "AN_Popo_49_present";
-        }
-        if (!stage.playClip(activeClipName)) {
-          stage.playClip("AN_Popo_49_present");
-          activeClipName = "AN_Popo_49_present";
-        }
-        stage.setPlaying(true);
-        $("btnPlay").textContent = "⏸ Pause";
-      } else {
-        stage.playClip("default");
-        stage.setPlaying(true);
-        $("btnPlay").textContent = "⏸ Pause";
-      }
-
-      const caps = stage.getCapabilities();
-      currentFingerRig = caps.fingerRig;
-      resetFingerControls();
-      $("hudCharName").textContent = `${c.name} — ${c.subtitle}`;
-      $("hudCharSub").textContent = `${c.gender} · Skala Kanon ${c.scale.toFixed(2)} · ${caps.boneCount} Tulang · ${caps.mouthMorphs.length} Morph Mulut · ${caps.handMorphs.length} Morph Jari`;
-      $("hudBadges").innerHTML = c.badges
-        .map((b) => `<span class="mini-badge${b.includes("Manusia") ? " warn" : ""}">${b}</span>`)
-        .join("");
-
-      $("naokiMotionNote").style.display = c.rigType === "halo_cat" ? "none" : "flex";
-      const autoHand = document.querySelector('[data-hand="Auto"]');
-      autoHand.hidden = c.id !== "naoki" && currentFingerRig !== "v3-paw";
-      autoHand.classList.toggle("active", !autoHand.hidden);
-      $("charSheetName").textContent = c.name;
-      renderCharSheet(c);
-      renderMouthSliders(caps.mouthMorphs);
-      renderClipList();
-      renderAuditTable();
-    } finally {
-      if (seq === selectSeq) $("loadingMask").classList.remove("show");
-    }
-  }
-
-  function renderCharSheet(c) {
-    const box = $("charSheetBox");
-    box.innerHTML = "";
-    const imgs = [];
-    if (c.ringkasImg) imgs.push({ label: c.id === "naoki" ? "Naoki · Acuan desain" : `${c.name} · QA Sheet`, url: c.ringkasImg });
-    if (c.id === "cupi") {
-      imgs.push({ label: "Cupi · 3 Fase Ekstrem (Heterokromia)", url: "/blender/scenes/ekspresi-ekstrem/Sebelum_Puncak_Pulih_Cupi.png" });
-    }
-    if (["popo", "cupi", "bambang", "ido"].includes(c.id)) {
-      imgs.push({ label: "Matriks 4×5 Ekspresi Ekstrem", url: "/blender/scenes/ekspresi-ekstrem/Ringkas.png" });
-    }
-    if (!imgs.length) {
-      box.innerHTML = `<div class="mono">Tidak ada sheet Blender terpisah untuk ${c.name} — evaluasi langsung di stage 3D.</div>`;
-      return;
-    }
-    for (const it of imgs) {
-      const div = document.createElement("div");
-      div.className = "sheet-thumb";
-      div.innerHTML = `<img src="${it.url}" alt="${it.label}" loading="lazy"/><div>${it.label}</div>`;
-      div.onclick = () => openLightbox(it.url);
-      box.appendChild(div);
-    }
-  }
-
-  // ---- Tab 1: Unified Motion Clips from Character GLB ----
-  function renderPackFilters() {
-    const box = $("packFilters");
-    box.innerHTML = "";
-    const counts = new Map();
-    for (const c of allClips) counts.set(c.pack, (counts.get(c.pack) || 0) + 1);
-    for (const [k, lbl] of Object.entries(PACK_LABELS)) {
-      const n = k === "all" ? allClips.length : (counts.get(k) || 0);
-      if (k !== "all" && n === 0) continue;
-      const btn = document.createElement("button");
-      btn.className = "filter-pill" + (k === activePackFilter ? " active" : "");
-      btn.textContent = `${lbl} (${n})`;
-      btn.onclick = () => {
-        activePackFilter = k;
-        renderPackFilters();
+      if (item.action === "DANCE_192") {
+        activeClipName = item.action;
+        await selectCharacter(activeChar.id, { useDanceGlb: true });
+        $("hudPhase").className = "hud-phase";
+        $("hudPhase").textContent = `Aksi: ${item.title}`;
         renderClipList();
-      };
-      box.appendChild(btn);
-    }
-  }
-
-  const k200FaceCache = {};
-  async function ensureK200Face(kind) {
-    if (k200FaceCache[kind]) return k200FaceCache[kind];
-    const data = await fetch(`/shared/animations/katalog200_${kind}_face.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    k200FaceCache[kind] = data;
-    return data;
-  }
-  function clipDisplayIndex(item) {
-    if (item.index) return item.index;
-    const ex = allClips.filter((c) => c.emotion).findIndex((c) => c.action === item.action);
-    return ex >= 0 ? 72 + ex : "";
-  }
-  async function playMotionItem(item) {
-    stopSpeech();
-    stopExtreme(true);
-    stopBluey(true);
-    stage.setCatalogFace(null, null, null);
-    stage.setCatalogProp(null);
-    if (item.action === "DANCE_192") {
+        return;
+      }
+      if (stage.getCapabilities().characterId !== activeChar.id || activeIsDanceGlb) {
+        await selectCharacter(activeChar.id);
+      }
       activeClipName = item.action;
-      await selectCharacter(activeChar.id, { useDanceGlb: true });
+      if (item.pack === "bluey") {
+        startBlueySample(item.blueyId, true);
+        renderClipList();
+        return;
+      }
+      if (item.pack === "katalog200") {
+        const fk = activeChar.rigType === "naoki_human" ? "naoki" : "popo";
+        const fjson = await ensureK200Face(fk);
+        const entry = fjson?.clips?.[item.action];
+        if (entry) {
+          const at0 = (arr) => (Array.isArray(arr) ? (arr[0] ?? 0) : 0);
+          const sm = entry.sem || {};
+          stage.setCatalogFace({
+            eyeLookX: at0(sm.GazeX) * 0.04,
+            eyeLookY: at0(sm.GazeY) * 0.04,
+            eyesClosed: false,
+            blinkTopL: 1 - at0(sm.BlinkL),
+            blinkTopR: 1 - at0(sm.BlinkR),
+            blinkBotL: 0.9,
+            blinkBotR: 0.9,
+            squntL: at0(sm.SquintL),
+            squntR: at0(sm.SquintR),
+            browHappy: at0(sm.BrowHappy),
+            browSad: at0(sm.BrowSad),
+            browMad: at0(sm.BrowMad),
+          }, entry.mouth ? Object.fromEntries(Object.entries(entry.mouth).map(([k, v]) => [k, at0(v)])) : null, null);
+        }
+      }
+      stage.playClip(item.action);
+      stage.setPlaying(true);
+      $("btnPlay").textContent = "⏸ Pause";
       $("hudPhase").className = "hud-phase";
       $("hudPhase").textContent = `Aksi: ${item.title}`;
+      if (item.emotion) startExtreme(item.emotion, true);
       renderClipList();
-      return;
     }
-    if (stage.getCapabilities().characterId !== activeChar.id || activeIsDanceGlb) {
-      await selectCharacter(activeChar.id);
-    }
-    activeClipName = item.action;
-    if (item.pack === "bluey") {
-      startBlueySample(item.blueyId, true);
-      renderClipList();
-      return;
-    }
-    if (item.pack === "katalog200") {
-      const fk = activeChar.rigType === "naoki_human" ? "naoki" : "popo";
-      const fjson = await ensureK200Face(fk);
-      const entry = fjson?.clips?.[item.action];
-      if (entry) {
-        const at0 = (arr) => (Array.isArray(arr) ? (arr[0] ?? 0) : 0);
-        const sm = entry.sem || {};
-        stage.setCatalogFace({
-          eyeLookX: at0(sm.GazeX) * 0.04,
-          eyeLookY: at0(sm.GazeY) * 0.04,
-          eyesClosed: false,
-          blinkTopL: 1 - at0(sm.BlinkL),
-          blinkTopR: 1 - at0(sm.BlinkR),
-          blinkBotL: 0.9,
-          blinkBotR: 0.9,
-          squntL: at0(sm.SquintL),
-          squntR: at0(sm.SquintR),
-          browHappy: at0(sm.BrowHappy),
-          browSad: at0(sm.BrowSad),
-          browMad: at0(sm.BrowMad),
-        }, entry.mouth ? Object.fromEntries(Object.entries(entry.mouth).map(([k, v]) => [k, at0(v)])) : null, null);
-      }
-    }
-    stage.playClip(item.action);
-    stage.setPlaying(true);
-    $("btnPlay").textContent = "⏸ Pause";
-    $("hudPhase").className = "hud-phase";
-    $("hudPhase").textContent = `Aksi: ${item.title}`;
-    if (item.emotion) startExtreme(item.emotion, true);
-    renderClipList();
-  }
-  function renderMotionDetail(item) {
-    const box = $("motionDetail");
-    if (!item) { box.innerHTML = `<div class="md-desc">Tidak ada gerakan yang cocok dengan pencarian/filter.</div>`; return; }
-    const num = clipDisplayIndex(item);
-    const mode = item.emotion || item.pack === "bluey" ? "3 fase" : "Loop";
-    const desc = item.pack === "bluey"
-      ? `${item.expr || ""}${item.gesture ? ` · Gestur: ${item.gesture}` : ""}${item.moment ? ` (${item.moment})` : ""}`
-      : motionDescription(item);
-    const blueyRefHtml = item.pack === "bluey" && item.refImage
-      ? `<div class="md-bluey-ref">
+    function renderMotionDetail(item) {
+      const box = $("motionDetail");
+      if (!item) { box.innerHTML = `<div class="md-desc">Tidak ada gerakan yang cocok dengan pencarian/filter.</div>`; return; }
+      const num = clipDisplayIndex(item);
+      const mode = item.emotion || item.pack === "bluey" ? "3 fase" : "Loop";
+      const desc = item.pack === "bluey"
+        ? `${item.expr || ""}${item.gesture ? ` · Gestur: ${item.gesture}` : ""}${item.moment ? ` (${item.moment})` : ""}`
+        : motionDescription(item);
+      const blueyRefHtml = item.pack === "bluey" && item.refImage
+        ? `<div class="md-bluey-ref">
           <img src="${item.refImage}" alt="${item.title}" loading="lazy" />
           <div>
             <div style="font-weight:800;font-size:12.5px;margin-bottom:2px">Referensi Showcase Bluey · ${item.category}</div>
@@ -976,8 +2020,8 @@
             <a href="/review-bluey-popo.html" target="_blank">Buka Review 68 Bluey ↗</a>
           </div>
         </div>`
-      : "";
-    box.innerHTML = `
+        : "";
+      box.innerHTML = `
       <div class="md-tag">✦ Gerakan Terpilih</div>
       <div class="md-title">${item.title} <span class="md-num">${num ? String(num).padStart(2, "0") : ""}</span></div>
       ${blueyRefHtml}
@@ -990,467 +2034,467 @@
         <span class="mono">${item.action}</span>
       </div>
       <button class="md-play" id="btnPlayMotion">▶ Putar</button>`;
-    $("btnPlayMotion").onclick = () => playMotionItem(item);
-  }
-  const syncMotionArrows = enableHorizontalScroll($("clipList"), {
-    prevBtn: $("motionPrev"),
-    nextBtn: $("motionNext"),
-    stepPx: 340,
-  });
-  function renderClipList() {
-    const q = $("motionSearch").value.trim().toLowerCase();
-    const list = $("clipList");
-    list.innerHTML = "";
-    const items = allClips;
-    const filtered = items.filter((c) => {
-      if (activePackFilter !== "all" && c.pack !== activePackFilter) return false;
-      if (q && !`${c.title} ${c.action} ${c.pack} ${c.category || ""} ${c.expr || ""}`.toLowerCase().includes(q)) return false;
-      return true;
+      $("btnPlayMotion").onclick = () => playMotionItem(item);
+    }
+    const syncMotionArrows = enableHorizontalScroll($("clipList"), {
+      prevBtn: $("motionPrev"),
+      nextBtn: $("motionNext"),
+      stepPx: 340,
     });
-    let selected = filtered.find((c) => c.action === activeClipName) || filtered[0] || null;
-    for (const item of filtered) {
-      const btn = document.createElement("button");
-      btn.className = "motion-card" + (selected && item.action === selected.action ? " active" : "");
-      btn.dataset.action = item.action;
-      const num = clipDisplayIndex(item);
-      const preview = item.pack === "bluey" && item.refImage
-        ? `<img class="mc-thumb" src="${item.refImage}" alt="${item.title}" loading="lazy" />`
-        : motionSceneSvg(item);
-      btn.innerHTML = `
+    function renderClipList() {
+      const q = $("motionSearch").value.trim().toLowerCase();
+      const list = $("clipList");
+      list.innerHTML = "";
+      const items = allClips;
+      const filtered = items.filter((c) => {
+        if (activePackFilter !== "all" && c.pack !== activePackFilter) return false;
+        if (q && !`${c.title} ${c.action} ${c.pack} ${c.category || ""} ${c.expr || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      let selected = filtered.find((c) => c.action === activeClipName) || filtered[0] || null;
+      for (const item of filtered) {
+        const btn = document.createElement("button");
+        btn.className = "motion-card" + (selected && item.action === selected.action ? " active" : "");
+        btn.dataset.action = item.action;
+        const num = clipDisplayIndex(item);
+        const preview = item.pack === "bluey" && item.refImage
+          ? `<img class="mc-thumb" src="${item.refImage}" alt="${item.title}" loading="lazy" />`
+          : motionSceneSvg(item);
+        btn.innerHTML = `
         <span class="mc-num">${num || ""}</span>
         ${preview}
         <span class="mc-name">${item.title}</span>
         <span class="mc-frames">${item.length} frame</span>`;
-      btn.onclick = () => playMotionItem(item);
-      list.appendChild(btn);
+        btn.onclick = () => playMotionItem(item);
+        list.appendChild(btn);
+      }
+      renderMotionDetail(selected);
+      const activeCard = list.querySelector(".motion-card.active");
+      if (activeCard) activeCard.scrollIntoView({ block: "nearest", inline: "center" });
+      syncMotionArrows();
     }
-    renderMotionDetail(selected);
-    const activeCard = list.querySelector(".motion-card.active");
-    if (activeCard) activeCard.scrollIntoView({ block: "nearest", inline: "center" });
-    syncMotionArrows();
-  }
 
-  $("motionSearch").oninput = renderClipList;
-  $("btnDance192").onclick = () => selectCharacter(activeChar.id, { useDanceGlb: true });
+    $("motionSearch").oninput = renderClipList;
+    $("btnDance192").onclick = () => selectCharacter(activeChar.id, { useDanceGlb: true });
 
-  // ---- Tab 2: Speech, Eye/Hand & 20 Mouth Morphs ----
-  const EYE_CONTROLS = [
-    { key: "eyeLookX", label: "Tatapan X (Kiri↔Kanan)", min: -0.055, max: 0.055, step: 0.002, def: 0 },
-    { key: "eyeLookY", label: "Tatapan Y (Bawah↔Atas)", min: -0.045, max: 0.045, step: 0.002, def: 0 },
-    { key: "blinkTopL", label: "Kelopak Atas Kiri (Buka)", min: 0, max: 1, step: 0.02, def: 1 },
-    { key: "blinkTopR", label: "Kelopak Atas Kanan (Buka)", min: 0, max: 1, step: 0.02, def: 1 },
-    { key: "blinkBotL", label: "Kelopak Bawah Kiri", min: 0, max: 0.9, step: 0.02, def: 0.9 },
-    { key: "blinkBotR", label: "Kelopak Bawah Kanan", min: 0, max: 0.9, step: 0.02, def: 0.9 },
-    { key: "squntL", label: "Squint Pipi Kiri", min: 0, max: 1, step: 0.02, def: 0 },
-    { key: "squntR", label: "Squint Pipi Kanan", min: 0, max: 1, step: 0.02, def: 0 },
-  ];
+    // ---- Tab 2: Speech, Eye/Hand & 20 Mouth Morphs ----
+    const EYE_CONTROLS = [
+      { key: "eyeLookX", label: "Tatapan X (Kiri↔Kanan)", min: -0.055, max: 0.055, step: 0.002, def: 0 },
+      { key: "eyeLookY", label: "Tatapan Y (Bawah↔Atas)", min: -0.045, max: 0.045, step: 0.002, def: 0 },
+      { key: "blinkTopL", label: "Kelopak Atas Kiri (Buka)", min: 0, max: 1, step: 0.02, def: 1 },
+      { key: "blinkTopR", label: "Kelopak Atas Kanan (Buka)", min: 0, max: 1, step: 0.02, def: 1 },
+      { key: "blinkBotL", label: "Kelopak Bawah Kiri", min: 0, max: 0.9, step: 0.02, def: 0.9 },
+      { key: "blinkBotR", label: "Kelopak Bawah Kanan", min: 0, max: 0.9, step: 0.02, def: 0.9 },
+      { key: "squntL", label: "Squint Pipi Kiri", min: 0, max: 1, step: 0.02, def: 0 },
+      { key: "squntR", label: "Squint Pipi Kanan", min: 0, max: 1, step: 0.02, def: 0 },
+    ];
 
-  function renderEyeSliders() {
-    const box = $("eyeSliders");
-    box.innerHTML = "";
-    for (const c of EYE_CONTROLS) {
-      const row = document.createElement("div");
-      row.className = "slider-row";
-      row.innerHTML = `
+    function renderEyeSliders() {
+      const box = $("eyeSliders");
+      box.innerHTML = "";
+      for (const c of EYE_CONTROLS) {
+        const row = document.createElement("div");
+        row.className = "slider-row";
+        row.innerHTML = `
         <div class="slider-label"><span>${c.label}</span><b id="val_${c.key}">${c.def.toFixed(2)}</b></div>
         <input type="range" id="rng_${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.def}" />
       `;
-      const inp = row.querySelector("input");
-      inp.oninput = () => {
-        useManualRig = true;
-        if (extremeState) stopExtreme();
-        manualEyeState[c.key] = Number(inp.value);
-        $(`val_${c.key}`).textContent = Number(inp.value).toFixed(2);
-        stage.setManualFace({ ...manualEyeState });
-      };
-      box.appendChild(row);
+        const inp = row.querySelector("input");
+        inp.oninput = () => {
+          useManualRig = true;
+          if (extremeState) stopExtreme();
+          manualEyeState[c.key] = Number(inp.value);
+          $(`val_${c.key}`).textContent = Number(inp.value).toFixed(2);
+          stage.setManualFace({ ...manualEyeState });
+        };
+        box.appendChild(row);
+      }
     }
-  }
 
-  $("chkSmileLid").onchange = () => {
-    useManualRig = true;
-    if (extremeState) stopExtreme();
-    manualEyeState.eyesClosed = $("chkSmileLid").checked;
-    stage.setManualFace({ ...manualEyeState });
-  };
+    $("chkSmileLid").onchange = () => {
+      useManualRig = true;
+      if (extremeState) stopExtreme();
+      manualEyeState.eyesClosed = $("chkSmileLid").checked;
+      stage.setManualFace({ ...manualEyeState });
+    };
 
-  // Kontrol manual kedua tangan. Mode otomatis mengikuti masing-masing klip.
-  let currentFingerRig, fingerState;
-  function resetFingerControls() {
-    fingerState = fingerPreset("Terbuka", currentFingerRig);
-    document.querySelectorAll("[data-hand],[data-finger-preset]").forEach(b =>
-      b.classList.toggle("active", b.dataset.hand === "Auto" && !b.hidden));
-    renderFingerSliders();
-  }
-  function renderFingerSliders() {
-    const box = $("fingerSliders");
-    box.innerHTML = "";
-    const fields = [["curl", "Tekuk", 0, 1, 0.02]];
-    if (currentFingerRig === "v3-paw") fields.push(["spread", "Renggang", -50, 30, 1]);
-    for (const [key, label, min, max, step] of fields) for (const name of FINGER_NAMES) {
-      const row = document.createElement("div");
-      row.className = "slider-row";
-      const value = () => key === "curl" ? fingerState[name].curl.toFixed(2) : Math.round(fingerState[name].spread) + "°";
-      row.innerHTML = `
+    // Kontrol manual kedua tangan. Mode otomatis mengikuti masing-masing klip.
+    let currentFingerRig, fingerState;
+    function resetFingerControls() {
+      fingerState = fingerPreset("Terbuka", currentFingerRig);
+      document.querySelectorAll("[data-hand],[data-finger-preset]").forEach(b =>
+        b.classList.toggle("active", b.dataset.hand === "Auto" && !b.hidden));
+      renderFingerSliders();
+    }
+    function renderFingerSliders() {
+      const box = $("fingerSliders");
+      box.innerHTML = "";
+      const fields = [["curl", "Tekuk", 0, 1, 0.02]];
+      if (currentFingerRig === "v3-paw") fields.push(["spread", "Renggang", -50, 30, 1]);
+      for (const [key, label, min, max, step] of fields) for (const name of FINGER_NAMES) {
+        const row = document.createElement("div");
+        row.className = "slider-row";
+        const value = () => key === "curl" ? fingerState[name].curl.toFixed(2) : Math.round(fingerState[name].spread) + "°";
+        row.innerHTML = `
         <div class="slider-label"><span>${label} ${FINGER_LABELS[name]}</span><b>${value()}</b></div>
         <input aria-label="${label} ${FINGER_LABELS[name]}" type="range" min="${min}" max="${max}" step="${step}" value="${fingerState[name][key]}" />`;
-      const inp = row.querySelector("input");
-      inp.oninput = () => {
-        fingerState[name][key] = Number(inp.value);
-        row.querySelector("b").textContent = value();
-        document.querySelectorAll("[data-finger-preset],[data-hand]").forEach((b) => b.classList.remove("active"));
-        stage.setHandPose({ fingers: fingerState });
-      };
-      box.appendChild(row);
-    }
-  }
-  resetFingerControls();
-  document.querySelectorAll("[data-finger-preset]").forEach((btn) => {
-    btn.onclick = () => {
-      fingerState = fingerPreset(btn.dataset.fingerPreset, currentFingerRig);
-      renderFingerSliders();
-      stage.setHandPose({ preset: btn.dataset.fingerPreset });
-      document.querySelectorAll("[data-finger-preset]").forEach((b) => b.classList.toggle("active", b === btn));
-      document.querySelectorAll("[data-hand]").forEach((b) => b.classList.remove("active"));
-    };
-  });
-  document.querySelectorAll("[data-hand]").forEach((btn) => {
-    btn.onclick = () => {
-      const mode = btn.dataset.hand;
-      const pose = { Kepal: 0, Buka: 0, Tunjuk: 0, Genggam: 0 };
-      if (mode !== "Santai" && mode !== "Auto") pose[mode] = 1.0;
-      if (currentFingerRig === "v3-paw") {
-        fingerState = mode === "Auto" ? fingerPreset("Terbuka", currentFingerRig) : resolveFingerState(pose, currentFingerRig);
-        renderFingerSliders();
+        const inp = row.querySelector("input");
+        inp.oninput = () => {
+          fingerState[name][key] = Number(inp.value);
+          row.querySelector("b").textContent = value();
+          document.querySelectorAll("[data-finger-preset],[data-hand]").forEach((b) => b.classList.remove("active"));
+          stage.setHandPose({ fingers: fingerState });
+        };
+        box.appendChild(row);
       }
-      stage.setHandPose(mode==="Auto" ? null : pose);
-      document.querySelectorAll("[data-hand]").forEach((b) => b.classList.toggle("active", b === btn));
-      document.querySelectorAll("[data-finger-preset]").forEach((b) => b.classList.remove("active"));
-    };
-  });
-
-  function renderMouthSliders(morphNames) {
-    const box = $("mouthSliders");
-    box.innerHTML = "";
-    manualMouthWeights = {};
-    if (!morphNames.length) {
-      box.innerHTML = `<div class="mono">Tidak ada morph mulut terdeteksi pada model ini.</div>`;
-      return;
     }
-    for (const key of morphNames) {
-      manualMouthWeights[key] = 0;
-      const row = document.createElement("div");
-      row.className = "slider-row";
-      const safeId = key.replace(/[^a-zA-Z0-9]/g, "_");
-      row.innerHTML = `
+    resetFingerControls();
+    document.querySelectorAll("[data-finger-preset]").forEach((btn) => {
+      btn.onclick = () => {
+        fingerState = fingerPreset(btn.dataset.fingerPreset, currentFingerRig);
+        renderFingerSliders();
+        stage.setHandPose({ preset: btn.dataset.fingerPreset });
+        document.querySelectorAll("[data-finger-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("[data-hand]").forEach((b) => b.classList.remove("active"));
+      };
+    });
+    document.querySelectorAll("[data-hand]").forEach((btn) => {
+      btn.onclick = () => {
+        const mode = btn.dataset.hand;
+        const pose = { Kepal: 0, Buka: 0, Tunjuk: 0, Genggam: 0 };
+        if (mode !== "Santai" && mode !== "Auto") pose[mode] = 1.0;
+        if (currentFingerRig === "v3-paw") {
+          fingerState = mode === "Auto" ? fingerPreset("Terbuka", currentFingerRig) : resolveFingerState(pose, currentFingerRig);
+          renderFingerSliders();
+        }
+        stage.setHandPose(mode === "Auto" ? null : pose);
+        document.querySelectorAll("[data-hand]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("[data-finger-preset]").forEach((b) => b.classList.remove("active"));
+      };
+    });
+
+    function renderMouthSliders(morphNames) {
+      const box = $("mouthSliders");
+      box.innerHTML = "";
+      manualMouthWeights = {};
+      if (!morphNames.length) {
+        box.innerHTML = `<div class="mono">Tidak ada morph mulut terdeteksi pada model ini.</div>`;
+        return;
+      }
+      for (const key of morphNames) {
+        manualMouthWeights[key] = 0;
+        const row = document.createElement("div");
+        row.className = "slider-row";
+        const safeId = key.replace(/[^a-zA-Z0-9]/g, "_");
+        row.innerHTML = `
         <div class="slider-label"><span>${key}</span><b id="mval_${safeId}">0.00</b></div>
         <input type="range" min="0" max="1" step="0.02" value="0" />
       `;
-      const inp = row.querySelector("input");
-      inp.oninput = () => {
-        stopSpeech();
-        if (extremeState) stopExtreme();
-        manualMouthWeights[key] = Number(inp.value);
-        $(`mval_${safeId}`).textContent = Number(inp.value).toFixed(2);
-        stage.setDirectMouth({ ...manualMouthWeights });
+        const inp = row.querySelector("input");
+        inp.oninput = () => {
+          stopSpeech();
+          if (extremeState) stopExtreme();
+          manualMouthWeights[key] = Number(inp.value);
+          $(`mval_${safeId}`).textContent = Number(inp.value).toFixed(2);
+          stage.setDirectMouth({ ...manualMouthWeights });
+        };
+        box.appendChild(row);
+      }
+    }
+
+    $("btnClearMouth").onclick = () => {
+      stopSpeech();
+      stage.setDirectMouth(null);
+      for (const k of Object.keys(manualMouthWeights)) manualMouthWeights[k] = 0;
+      $("mouthSliders").querySelectorAll("input[type=range]").forEach((i) => (i.value = "0"));
+      $("mouthSliders").querySelectorAll("b").forEach((b) => (b.textContent = "0.00"));
+    };
+
+    $("btnResetFace").onclick = () => {
+      useManualRig = false;
+      stopSpeech();
+      stopExtreme(true);
+      manualEyeState = { eyeLookX: 0, eyeLookY: 0, eyesClosed: false, blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9, squntL: 0, squntR: 0 };
+      $("chkSmileLid").checked = false;
+      renderEyeSliders();
+      stage.setManualFace(null);
+      stage.setHandPose(null);
+      stage.setDirectMouth(null);
+    };
+
+    // Speech Presets
+    const spBox = $("speechPresets");
+    for (const pr of SPEECH_PRESETS) {
+      const btn = document.createElement("button");
+      btn.className = "filter-pill";
+      btn.textContent = pr.label;
+      btn.onclick = () => {
+        $("speechInput").value = pr.text;
+        $("selSpeakMood").value = pr.mood;
+        startIndonesianSpeech(pr.text, pr.mood);
       };
-      box.appendChild(row);
+      spBox.appendChild(btn);
     }
-  }
 
-  $("btnClearMouth").onclick = () => {
-    stopSpeech();
-    stage.setDirectMouth(null);
-    for (const k of Object.keys(manualMouthWeights)) manualMouthWeights[k] = 0;
-    $("mouthSliders").querySelectorAll("input[type=range]").forEach((i) => (i.value = "0"));
-    $("mouthSliders").querySelectorAll("b").forEach((b) => (b.textContent = "0.00"));
-  };
+    function startIndonesianSpeech(text, mood) {
+      stopExtreme(true);
+      stopBluey(true);
+      stopSpeech();
+      const clean = (text || "").trim();
+      if (!clean) return;
+      // Use a talking gesture from the active rig
+      if (activeChar.capabilities.visemes) {
+        stage.playClip("AN_Popo_43_explain");
+        activeClipName = "AN_Popo_43_explain";
+        stage.setPlaying(true);
+        $("btnPlay").textContent = "⏸ Pause";
+      }
+      speechState = {
+        text: clean,
+        mood,
+        startTs: performance.now(),
+        audioEl: null,
+        envelope: null,
+      };
+      $("speechBubble").textContent = `${activeChar.name}: "${clean}"`;
+      $("speechBubble").classList.add("show");
+      $("hudPhase").className = "hud-phase puncak";
+      $("hudPhase").textContent = `🗣️ Bicara Live (${mood})`;
+    }
 
-  $("btnResetFace").onclick = () => {
-    useManualRig = false;
-    stopSpeech();
-    stopExtreme(true);
-    manualEyeState = { eyeLookX: 0, eyeLookY: 0, eyesClosed: false, blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9, squntL: 0, squntR: 0 };
-    $("chkSmileLid").checked = false;
-    renderEyeSliders();
-    stage.setManualFace(null);
-    stage.setHandPose(null);
-    stage.setDirectMouth(null);
-  };
+    async function startWavSpeechTest() {
+      stopExtreme(true);
+      stopBluey(true);
+      stopSpeech();
+      const wavUrl = "/blender/scenes/bicara/contoh.wav";
+      const resp = await fetch(wavUrl);
+      const buf = await resp.arrayBuffer();
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const decoded = await audioCtx.decodeAudioData(buf.slice(0));
+      const pcm = decoded.getChannelData(0);
+      const env = analyzePcmEnvelope(pcm, decoded.sampleRate, 24);
+      const audioEl = new Audio(wavUrl);
 
-  // Speech Presets
-  const spBox = $("speechPresets");
-  for (const pr of SPEECH_PRESETS) {
-    const btn = document.createElement("button");
-    btn.className = "filter-pill";
-    btn.textContent = pr.label;
-    btn.onclick = () => {
-      $("speechInput").value = pr.text;
-      $("selSpeakMood").value = pr.mood;
-      startIndonesianSpeech(pr.text, pr.mood);
+      if (activeChar.capabilities.actions71) {
+        stage.playClip("AN_Popo_49_present");
+        activeClipName = "AN_Popo_49_present";
+        stage.setPlaying(true);
+      }
+      const sampleText = "Halo semuanya! Ini uji sinkronisasi audio WAV dengan viseme mulut karakter kita.";
+      speechState = {
+        text: sampleText,
+        mood: "joy",
+        startTs: performance.now(),
+        audioEl,
+        envelope: env,
+      };
+      $("speechBubble").textContent = `🔊 ${activeChar.name} — Uji Audio WAV (contoh.wav)`;
+      $("speechBubble").classList.add("show");
+      $("hudPhase").className = "hud-phase puncak";
+      $("hudPhase").textContent = "🔊 Audio PCM Lip-Sync";
+      audioEl.play().catch(() => { });
+    }
+
+    function stopSpeech() {
+      if (speechState?.audioEl) {
+        speechState.audioEl.pause();
+        speechState.audioEl = null;
+      }
+      speechState = null;
+      $("speechBubble").classList.remove("show");
+      if (!extremeState && !blueyState) {
+        stage.setDirectMouth(null);
+        if (!useManualRig) stage.setManualFace(null);
+        $("hudPhase").className = "hud-phase";
+        $("hudPhase").textContent = "Mode: Gerakan Live";
+      }
+    }
+
+    $("btnSpeak").onclick = () => startIndonesianSpeech($("speechInput").value, $("selSpeakMood").value);
+    $("btnStopSpeak").onclick = stopSpeech;
+    $("btnPlayWav").onclick = startWavSpeechTest;
+
+    // ---- Tab 3: 5 Extreme Emotions (Sebelum -> Puncak -> Pulih) ----
+    const EX_DESCS = {
+      laugh: "Tertawa Lepas: kepala mendongak berayun, Kelopak Senyum penuh (^ ^), mulut Laugh lebar, telapak terbuka gembira.",
+      cry: "Menangis: kepala menunduk terisak, kelopak menyipit bergetar, alis dalam naik, mulut Quiver + Frown, tangan ke pipi.",
+      angry: "Marah: dagu maju, alis V tajam, mata menyipit, mulut Snarl, telinga rebah, kepalan tangan kuat (Kepal).",
+      fear: "Takut: badan mundur gemetar, mata terbuka lebar, alis naik panik, mulut Mouth O + Quiver, telapak naik bertahan (Buka).",
+      shy: "Malu: kepala tertunduk miring, tatapan melirik ke samping, squint pipi lembut, Smirk.L + Smile, tangan rapat di dada.",
     };
-    spBox.appendChild(btn);
-  }
 
-  function startIndonesianSpeech(text, mood) {
-    stopExtreme(true);
-    stopBluey(true);
-    stopSpeech();
-    const clean = (text || "").trim();
-    if (!clean) return;
-    // Use a talking gesture from the active rig
-    if (activeChar.capabilities.visemes) {
-      stage.playClip("AN_Popo_43_explain");
-      activeClipName = "AN_Popo_43_explain";
-      stage.setPlaying(true);
-      $("btnPlay").textContent = "⏸ Pause";
+    function applyExtremeAt(mood, u01) {
+      const st = evaluateExtremeWebState(mood, u01);
+      if (activeChar.capabilities.extreme5) {
+        stage.setTime(Math.min(u01 * (53 / 24), stage.getState().duration - .0001));
+      }
+      stage.setManualFace({ ...st.face, mood, intensity: st.peak + .4 * st.setup + .22 * st.recover });
+      stage.setDirectMouth(st.mouth);
+      stage.setHandPose(st.hand);
+
+      $("btnPlay").textContent = extremeState?.autoPlay ? "⏸ Pause" : "▶ Play";
+      $("rngExPhase").value = String(u01);
+      $("exPhaseTxt").textContent = st.phaseLabel;
+      $("exFrameTxt").textContent = `F${String(st.frame).padStart(2, "0")} / 54`;
+      $("hudPhase").className = `hud-phase ${st.phaseKey}`;
+      $("hudPhase").textContent = `🎭 ${mood.toUpperCase()} · ${st.phaseLabel} (F${st.frame})`;
     }
-    speechState = {
-      text: clean,
-      mood,
-      startTs: performance.now(),
-      audioEl: null,
-      envelope: null,
-    };
-    $("speechBubble").textContent = `${activeChar.name}: "${clean}"`;
-    $("speechBubble").classList.add("show");
-    $("hudPhase").className = "hud-phase puncak";
-    $("hudPhase").textContent = `🗣️ Bicara Live (${mood})`;
-  }
 
-  async function startWavSpeechTest() {
-    stopExtreme(true);
-    stopBluey(true);
-    stopSpeech();
-    const wavUrl = "/blender/scenes/bicara/contoh.wav";
-    const resp = await fetch(wavUrl);
-    const buf = await resp.arrayBuffer();
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const decoded = await audioCtx.decodeAudioData(buf.slice(0));
-    const pcm = decoded.getChannelData(0);
-    const env = analyzePcmEnvelope(pcm, decoded.sampleRate, 24);
-    const audioEl = new Audio(wavUrl);
-
-    if (activeChar.capabilities.actions71) {
-      stage.playClip("AN_Popo_49_present");
-      activeClipName = "AN_Popo_49_present";
-      stage.setPlaying(true);
+    function startExtreme(mood, autoPlay = true) {
+      stopSpeech();
+      stopBluey(true);
+      extremeState = { mood, u01: autoPlay ? 0 : 0.48, autoPlay, lastTs: performance.now() };
+      document.querySelectorAll(".ex-btn").forEach((b) => b.classList.toggle("active", b.dataset.ex === mood));
+      $("exDesc").textContent = activeChar.rigType === "naoki_human" && mood === "angry"
+        ? "Marah. Dagu maju, alis menukik, mata menyipit, gigi terkatup dan tangan mengepal."
+        : EX_DESCS[mood] || "";
+      if (activeChar.capabilities.extreme5) {
+        stage.playClip(`EX_${mood}`);
+        stage.setPlaying(false); // driven cleanly by extreme loop so skeleton + eyelids + mouth stay 100% locked!
+        activeClipName = `EX_${mood}`;
+      }
+      applyExtremeAt(mood, extremeState.u01);
     }
-    const sampleText = "Halo semuanya! Ini uji sinkronisasi audio WAV dengan viseme mulut karakter kita.";
-    speechState = {
-      text: sampleText,
-      mood: "joy",
-      startTs: performance.now(),
-      audioEl,
-      envelope: env,
-    };
-    $("speechBubble").textContent = `🔊 ${activeChar.name} — Uji Audio WAV (contoh.wav)`;
-    $("speechBubble").classList.add("show");
-    $("hudPhase").className = "hud-phase puncak";
-    $("hudPhase").textContent = "🔊 Audio PCM Lip-Sync";
-    audioEl.play().catch(() => {});
-  }
 
-  function stopSpeech() {
-    if (speechState?.audioEl) {
-      speechState.audioEl.pause();
-      speechState.audioEl = null;
+    function stopExtreme(resetVisuals = true) {
+      extremeState = null;
+      document.querySelectorAll(".ex-btn").forEach((b) => b.classList.remove("active"));
+      if (resetVisuals) {
+        stage.setManualFace(null);
+        stage.setDirectMouth(null);
+        stage.setHandPose(null);
+        resetFingerControls();
+        $("hudPhase").className = "hud-phase";
+        $("hudPhase").textContent = "Mode: Gerakan Live";
+      }
     }
-    speechState = null;
-    $("speechBubble").classList.remove("show");
-    if (!extremeState && !blueyState) {
-      stage.setDirectMouth(null);
-      if (!useManualRig) stage.setManualFace(null);
-      $("hudPhase").className = "hud-phase";
-      $("hudPhase").textContent = "Mode: Gerakan Live";
+
+    function applyBlueyAt(blueyId, u01) {
+      const ev = evaluateBlueyPopoScene(blueyId, u01, 3.6, { feel: false });
+      stage.setManualFace(ev.face);
+      stage.setDirectMouth(ev.mouth);
+      stage.setHandPose(ev.hand);
+      stage.setManualBones(ev.bones);
+      $("btnPlay").textContent = blueyState?.autoPlay ? "⏸ Pause" : "▶ Play";
+      $("scrubber").value = String(u01 * 100);
+      const frame = Math.round(u01 * 86) + 1;
+      $("timeLabel").textContent = `F${String(frame).padStart(3, "0")} / 086 · ${(u01 * 3.6).toFixed(2)}s`;
+      $("hudPhase").className = `hud-phase ${ev.envelope.phaseKey}`;
+      $("hudPhase").textContent = `🐾 Bluey · ${ev.sample.title} (${ev.envelope.phaseLabel})`;
     }
-  }
 
-  $("btnSpeak").onclick = () => startIndonesianSpeech($("speechInput").value, $("selSpeakMood").value);
-  $("btnStopSpeak").onclick = stopSpeech;
-  $("btnPlayWav").onclick = startWavSpeechTest;
-
-  // ---- Tab 3: 5 Extreme Emotions (Sebelum -> Puncak -> Pulih) ----
-  const EX_DESCS = {
-    laugh: "Tertawa Lepas: kepala mendongak berayun, Kelopak Senyum penuh (^ ^), mulut Laugh lebar, telapak terbuka gembira.",
-    cry: "Menangis: kepala menunduk terisak, kelopak menyipit bergetar, alis dalam naik, mulut Quiver + Frown, tangan ke pipi.",
-    angry: "Marah: dagu maju, alis V tajam, mata menyipit, mulut Snarl, telinga rebah, kepalan tangan kuat (Kepal).",
-    fear: "Takut: badan mundur gemetar, mata terbuka lebar, alis naik panik, mulut Mouth O + Quiver, telapak naik bertahan (Buka).",
-    shy: "Malu: kepala tertunduk miring, tatapan melirik ke samping, squint pipi lembut, Smirk.L + Smile, tangan rapat di dada.",
-  };
-
-  function applyExtremeAt(mood, u01) {
-    const st = evaluateExtremeWebState(mood, u01);
-    if (activeChar.capabilities.extreme5) {
-      stage.setTime(Math.min(u01 * (53 / 24), stage.getState().duration - .0001));
+    function startBlueySample(blueyId, autoPlay = true) {
+      stopSpeech();
+      stopExtreme(true);
+      blueyState = { id: blueyId, u01: autoPlay ? 0 : 0.45, autoPlay, lastTs: performance.now() };
+      stage.playClip("rest");
+      stage.setPlaying(false);
+      applyBlueyAt(blueyId, blueyState.u01);
     }
-    stage.setManualFace({ ...st.face, mood, intensity: st.peak + .4 * st.setup + .22 * st.recover });
-    stage.setDirectMouth(st.mouth);
-    stage.setHandPose(st.hand);
 
-    $("btnPlay").textContent = extremeState?.autoPlay ? "⏸ Pause" : "▶ Play";
-    $("rngExPhase").value = String(u01);
-    $("exPhaseTxt").textContent = st.phaseLabel;
-    $("exFrameTxt").textContent = `F${String(st.frame).padStart(2, "0")} / 54`;
-    $("hudPhase").className = `hud-phase ${st.phaseKey}`;
-    $("hudPhase").textContent = `🎭 ${mood.toUpperCase()} · ${st.phaseLabel} (F${st.frame})`;
-  }
-
-  function startExtreme(mood, autoPlay = true) {
-    stopSpeech();
-    stopBluey(true);
-    extremeState = { mood, u01: autoPlay ? 0 : 0.48, autoPlay, lastTs: performance.now() };
-    document.querySelectorAll(".ex-btn").forEach((b) => b.classList.toggle("active", b.dataset.ex === mood));
-    $("exDesc").textContent = activeChar.rigType === "naoki_human" && mood === "angry"
-      ? "Marah. Dagu maju, alis menukik, mata menyipit, gigi terkatup dan tangan mengepal."
-      : EX_DESCS[mood] || "";
-    if (activeChar.capabilities.extreme5) {
-      stage.playClip(`EX_${mood}`);
-      stage.setPlaying(false); // driven cleanly by extreme loop so skeleton + eyelids + mouth stay 100% locked!
-      activeClipName = `EX_${mood}`;
+    function stopBluey(resetVisuals = true) {
+      if (!blueyState) return;
+      blueyState = null;
+      if (resetVisuals) {
+        stage.setManualBones(null);
+        stage.setManualFace(null);
+        stage.setDirectMouth(null);
+        stage.setHandPose(null);
+        resetFingerControls();
+        $("hudPhase").className = "hud-phase";
+        $("hudPhase").textContent = "Mode: Gerakan Live";
+      }
     }
-    applyExtremeAt(mood, extremeState.u01);
-  }
 
-  function stopExtreme(resetVisuals = true) {
-    extremeState = null;
-    document.querySelectorAll(".ex-btn").forEach((b) => b.classList.remove("active"));
-    if (resetVisuals) {
-      stage.setManualFace(null);
-      stage.setDirectMouth(null);
-      stage.setHandPose(null);
-      resetFingerControls();
-      $("hudPhase").className = "hud-phase";
-      $("hudPhase").textContent = "Mode: Gerakan Live";
-    }
-  }
-
-  function applyBlueyAt(blueyId, u01) {
-    const ev = evaluateBlueyPopoScene(blueyId, u01, 3.6, { feel: false });
-    stage.setManualFace(ev.face);
-    stage.setDirectMouth(ev.mouth);
-    stage.setHandPose(ev.hand);
-    stage.setManualBones(ev.bones);
-    $("btnPlay").textContent = blueyState?.autoPlay ? "⏸ Pause" : "▶ Play";
-    $("scrubber").value = String(u01 * 100);
-    const frame = Math.round(u01 * 86) + 1;
-    $("timeLabel").textContent = `F${String(frame).padStart(3, "0")} / 086 · ${(u01 * 3.6).toFixed(2)}s`;
-    $("hudPhase").className = `hud-phase ${ev.envelope.phaseKey}`;
-    $("hudPhase").textContent = `🐾 Bluey · ${ev.sample.title} (${ev.envelope.phaseLabel})`;
-  }
-
-  function startBlueySample(blueyId, autoPlay = true) {
-    stopSpeech();
-    stopExtreme(true);
-    blueyState = { id: blueyId, u01: autoPlay ? 0 : 0.45, autoPlay, lastTs: performance.now() };
-    stage.playClip("rest");
-    stage.setPlaying(false);
-    applyBlueyAt(blueyId, blueyState.u01);
-  }
-
-  function stopBluey(resetVisuals = true) {
-    if (!blueyState) return;
-    blueyState = null;
-    if (resetVisuals) {
-      stage.setManualBones(null);
-      stage.setManualFace(null);
-      stage.setDirectMouth(null);
-      stage.setHandPose(null);
-      resetFingerControls();
-      $("hudPhase").className = "hud-phase";
-      $("hudPhase").textContent = "Mode: Gerakan Live";
-    }
-  }
-
-  document.querySelectorAll(".ex-btn").forEach((btn) => {
-    btn.onclick = () => startExtreme(btn.dataset.ex, true);
-  });
-  $("btnExAuto").onclick = () => {
-    const mood = extremeState?.mood || "laugh";
-    startExtreme(mood, true);
-  };
-  document.querySelectorAll("[data-phase]").forEach((btn) => {
-    btn.onclick = () => {
+    document.querySelectorAll(".ex-btn").forEach((btn) => {
+      btn.onclick = () => startExtreme(btn.dataset.ex, true);
+    });
+    $("btnExAuto").onclick = () => {
       const mood = extremeState?.mood || "laugh";
-      const u = Number(btn.dataset.phase);
+      startExtreme(mood, true);
+    };
+    document.querySelectorAll("[data-phase]").forEach((btn) => {
+      btn.onclick = () => {
+        const mood = extremeState?.mood || "laugh";
+        const u = Number(btn.dataset.phase);
+        if (!extremeState) startExtreme(mood, false);
+        extremeState.autoPlay = false;
+        extremeState.u01 = u;
+        applyExtremeAt(mood, u);
+      };
+    });
+    $("rngExPhase").oninput = () => {
+      const mood = extremeState?.mood || "laugh";
+      const u = Number($("rngExPhase").value);
       if (!extremeState) startExtreme(mood, false);
       extremeState.autoPlay = false;
       extremeState.u01 = u;
       applyExtremeAt(mood, u);
     };
-  });
-  $("rngExPhase").oninput = () => {
-    const mood = extremeState?.mood || "laugh";
-    const u = Number($("rngExPhase").value);
-    if (!extremeState) startExtreme(mood, false);
-    extremeState.autoPlay = false;
-    extremeState.u01 = u;
-    applyExtremeAt(mood, u);
-  };
-  $("btnExtremeStop").onclick = () => {
-    stopExtreme(true);
-    if (activeChar.capabilities.actions71) {
-      activeClipName = "AN_Popo_49_present";
-      stage.playClip(activeClipName);
-      stage.setPlaying(true);
-      $("btnPlay").textContent = "⏸ Pause";
-      renderClipList();
-    }
-  };
+    $("btnExtremeStop").onclick = () => {
+      stopExtreme(true);
+      if (activeChar.capabilities.actions71) {
+        activeClipName = "AN_Popo_49_present";
+        stage.playClip(activeClipName);
+        stage.setPlaying(true);
+        $("btnPlay").textContent = "⏸ Pause";
+        renderClipList();
+      }
+    };
 
-  // ---- Tab 4: Scene & Video Gallery ----
-  let activeSceneId = SCENE_GALLERY[0].id;
-  function selectScene(sceneId) {
-    const sc = SCENE_GALLERY.find((s) => s.id === sceneId) || SCENE_GALLERY[0];
-    activeSceneId = sc.id;
-    $("sceneTitle").textContent = sc.title;
-    $("sceneDur").textContent = sc.duration;
-    $("sceneDesc").textContent = sc.description;
-    const vid = $("scenePlayer");
-    if (vid.getAttribute("src") !== sc.videoUrl) {
-      vid.src = sc.videoUrl;
+    // ---- Tab 4: Scene & Video Gallery ----
+    let activeSceneId = SCENE_GALLERY[0].id;
+    function selectScene(sceneId) {
+      const sc = SCENE_GALLERY.find((s) => s.id === sceneId) || SCENE_GALLERY[0];
+      activeSceneId = sc.id;
+      $("sceneTitle").textContent = sc.title;
+      $("sceneDur").textContent = sc.duration;
+      $("sceneDesc").textContent = sc.description;
+      const vid = $("scenePlayer");
+      if (vid.getAttribute("src") !== sc.videoUrl) {
+        vid.src = sc.videoUrl;
+      }
+      const sh = $("sceneSheets");
+      sh.innerHTML = "";
+      for (const s of sc.sheets) {
+        const div = document.createElement("div");
+        div.className = "sheet-thumb";
+        div.innerHTML = `<img src="${s.url}" alt="${s.label}" loading="lazy"/><div>${s.label}</div>`;
+        div.onclick = () => openLightbox(s.url);
+        sh.appendChild(div);
+      }
+      renderSceneList();
     }
-    const sh = $("sceneSheets");
-    sh.innerHTML = "";
-    for (const s of sc.sheets) {
-      const div = document.createElement("div");
-      div.className = "sheet-thumb";
-      div.innerHTML = `<img src="${s.url}" alt="${s.label}" loading="lazy"/><div>${s.label}</div>`;
-      div.onclick = () => openLightbox(s.url);
-      sh.appendChild(div);
-    }
-    renderSceneList();
-  }
 
-  function renderSceneList() {
-    const list = $("sceneList");
-    list.innerHTML = "";
-    for (const sc of SCENE_GALLERY) {
-      const btn = document.createElement("button");
-      btn.className = "clip-item" + (sc.id === activeSceneId ? " active" : "");
-      btn.innerHTML = `
+    function renderSceneList() {
+      const list = $("sceneList");
+      list.innerHTML = "";
+      for (const sc of SCENE_GALLERY) {
+        const btn = document.createElement("button");
+        btn.className = "clip-item" + (sc.id === activeSceneId ? " active" : "");
+        btn.innerHTML = `
         <div>
           <div style="font-weight:600">${sc.title}</div>
           <div class="clip-meta">${sc.duration}</div>
         </div>
         <span class="tag">${sc.category}</span>
       `;
-      btn.onclick = () => selectScene(sc.id);
-      list.appendChild(btn);
+        btn.onclick = () => selectScene(sc.id);
+        list.appendChild(btn);
+      }
     }
-  }
 
-  // ---- Tab 5: 12-Character Audit Table ----
-  function renderAuditTable() {
-    const body = $("auditBody");
-    body.innerHTML = "";
-    let passed = 0, revise = 0;
-    for (const c of SHOWCASE_CHARACTERS) {
-      const saved = evalStore[c.id] || { status: "pending", note: "" };
-      if (saved.status === "pass") passed++;
-      if (saved.status === "revise") revise++;
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
+    // ---- Tab 5: 12-Character Audit Table ----
+    function renderAuditTable() {
+      const body = $("auditBody");
+      body.innerHTML = "";
+      let passed = 0, revise = 0;
+      for (const c of SHOWCASE_CHARACTERS) {
+        const saved = evalStore[c.id] || { status: "pending", note: "" };
+        if (saved.status === "pass") passed++;
+        if (saved.status === "revise") revise++;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
         <td><button class="btn sm" data-load="${c.id}">${c.name}</button></td>
         <td class="mono">${c.scale.toFixed(2)}</td>
         <td class="${c.capabilities.rig ? "ok" : "no"}">${c.bones}t</td>
@@ -1466,318 +2510,322 @@
         </td>
         <td><input class="note-in" data-note="${c.id}" value="${(saved.note || "").replace(/"/g, "&quot;")}" placeholder="Catatan..." /></td>
       `;
-      body.appendChild(tr);
-    }
-    $("auditSummary").textContent = `Progres Evaluasi: ${passed} Pas · ${revise} Perlu Revisi · ${SHOWCASE_CHARACTERS.length - passed - revise} Belum Dicek`;
+        body.appendChild(tr);
+      }
+      $("auditSummary").textContent = `Progres Evaluasi: ${passed} Pas · ${revise} Perlu Revisi · ${SHOWCASE_CHARACTERS.length - passed - revise} Belum Dicek`;
 
-    body.querySelectorAll("[data-load]").forEach((b) => {
-      b.onclick = () => selectCharacter(b.dataset.load);
-    });
-    body.querySelectorAll("[data-st]").forEach((sel) => {
-      sel.onchange = () => {
-        const id = sel.dataset.st;
-        evalStore[id] = { ...(evalStore[id] || {}), status: sel.value };
-        saveEval();
-        renderCharStrip();
-        renderAuditTable();
+      body.querySelectorAll("[data-load]").forEach((b) => {
+        b.onclick = () => selectCharacter(b.dataset.load);
+      });
+      body.querySelectorAll("[data-st]").forEach((sel) => {
+        sel.onchange = () => {
+          const id = sel.dataset.st;
+          evalStore[id] = { ...(evalStore[id] || {}), status: sel.value };
+          saveEval();
+          renderCharStrip();
+          renderAuditTable();
+        };
+      });
+      body.querySelectorAll("[data-note]").forEach((inp) => {
+        inp.oninput = () => {
+          const id = inp.dataset.note;
+          evalStore[id] = { ...(evalStore[id] || {}), note: inp.value };
+          saveEval();
+        };
+      });
+    }
+
+    $("btnCopyReport").onclick = async () => {
+      const lines = [
+        "# Laporan Evaluasi 12 Karakter Puppet Studio",
+        "",
+        "| Karakter | Skala | Rig | Status | Catatan |",
+        "| --- | ---: | --- | --- | --- |",
+      ];
+      for (const c of SHOWCASE_CHARACTERS) {
+        const s = evalStore[c.id] || { status: "pending", note: "" };
+        const stLbl = s.status === "pass" ? "✅ Pas" : s.status === "revise" ? "🛠️ Revisi" : "⏳ Belum";
+        lines.push(`| ${c.name} | ${c.scale.toFixed(2)} | ${c.bones} tulang (${c.capabilities.actions71 ? "71+5 aksi, 20 morph mulut" : "manusia v2"}) | ${stLbl} | ${s.note || "-"} |`);
+      }
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        $("btnCopyReport").textContent = "✅ Tersalin!";
+        setTimeout(() => ($("btnCopyReport").textContent = "📋 Salin Laporan MD"), 1600);
+      } catch {
+        prompt("Salin laporan Markdown:", lines.join("\n"));
+      }
+    };
+
+    // ---- Stage Toolbar & Tabs ----
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-body").forEach((p) => p.classList.toggle("active", p.id === `tab-${tab}`));
       };
     });
-    body.querySelectorAll("[data-note]").forEach((inp) => {
-      inp.oninput = () => {
-        const id = inp.dataset.note;
-        evalStore[id] = { ...(evalStore[id] || {}), note: inp.value };
-        saveEval();
-      };
-    });
-  }
 
-  $("btnCopyReport").onclick = async () => {
-    const lines = [
-      "# Laporan Evaluasi 12 Karakter Puppet Studio",
-      "",
-      "| Karakter | Skala | Rig | Status | Catatan |",
-      "| --- | ---: | --- | --- | --- |",
-    ];
-    for (const c of SHOWCASE_CHARACTERS) {
-      const s = evalStore[c.id] || { status: "pending", note: "" };
-      const stLbl = s.status === "pass" ? "✅ Pas" : s.status === "revise" ? "🛠️ Revisi" : "⏳ Belum";
-      lines.push(`| ${c.name} | ${c.scale.toFixed(2)} | ${c.bones} tulang (${c.capabilities.actions71 ? "71+5 aksi, 20 morph mulut" : "manusia v2"}) | ${stLbl} | ${s.note || "-"} |`);
-    }
-    try {
-      await navigator.clipboard.writeText(lines.join("\n"));
-      $("btnCopyReport").textContent = "✅ Tersalin!";
-      setTimeout(() => ($("btnCopyReport").textContent = "📋 Salin Laporan MD"), 1600);
-    } catch {
-      prompt("Salin laporan Markdown:", lines.join("\n"));
-    }
-  };
-
-  // ---- Stage Toolbar & Tabs ----
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.onclick = () => {
-      const tab = btn.dataset.tab;
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      document.querySelectorAll(".tab-body").forEach((p) => p.classList.toggle("active", p.id === `tab-${tab}`));
+    $("btnPlay").onclick = () => {
+      const st = stage.getState();
+      const next = extremeState ? !extremeState.autoPlay : blueyState ? !blueyState.autoPlay : !st.playing;
+      if (extremeState) {
+        extremeState.autoPlay = next;
+        extremeState.lastTs = performance.now();
+      } else if (blueyState) {
+        blueyState.autoPlay = next;
+        blueyState.lastTs = performance.now();
+      } else {
+        stage.setPlaying(next);
+      }
+      $("btnPlay").textContent = next ? "⏸ Pause" : "▶ Play";
     };
-  });
 
-  $("btnPlay").onclick = () => {
-    const st = stage.getState();
-    const next = extremeState ? !extremeState.autoPlay : blueyState ? !blueyState.autoPlay : !st.playing;
-    if (extremeState) {
-      extremeState.autoPlay = next;
-      extremeState.lastTs = performance.now();
-    } else if (blueyState) {
-      blueyState.autoPlay = next;
-      blueyState.lastTs = performance.now();
-    } else {
-      stage.setPlaying(next);
-    }
-    $("btnPlay").textContent = next ? "⏸ Pause" : "▶ Play";
-  };
-
-  $("scrubber").oninput = () => {
-    const st = stage.getState();
-    const t = (Number($("scrubber").value) / 100) * st.duration;
-    if (extremeState) {
-      extremeState.autoPlay = false;
-      extremeState.u01 = Number($("scrubber").value) / 100;
-      applyExtremeAt(extremeState.mood, extremeState.u01);
-    } else if (blueyState) {
-      blueyState.autoPlay = false;
-      blueyState.u01 = Number($("scrubber").value) / 100;
-      applyBlueyAt(blueyState.id, blueyState.u01);
-    } else {
-      stage.setPlaying(false);
-      $("btnPlay").textContent = "▶ Play";
-      stage.setTime(t);
-    }
-  };
-
-  $("selSpeed").onchange = () => stage.setSpeed(Number($("selSpeed").value));
-  $("rngYaw").oninput = () => {
-    autoSpin = false;
-    $("btnSpin").classList.remove("active");
-    spinDeg = Number($("rngYaw").value);
-    stage.setOrbitYaw(spinDeg);
-  };
-  $("btnSpin").onclick = () => {
-    autoSpin = !autoSpin;
-    $("btnSpin").classList.toggle("active", autoSpin);
-  };
-
-  // --- Spin + zoom preview: drag mouse/sentuh memutar, roda/pinch zoom ---
-  let viewPitchDeg = 0;
-  let viewZoom = 1.0;
-  const clampView = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  function applyView() {
-    spinDeg = ((spinDeg + 180) % 360 + 360) % 360 - 180;
-    viewPitchDeg = clampView(viewPitchDeg, -25, 35);
-    viewZoom = clampView(viewZoom, 0.55, 3.0);
-    $("rngYaw").value = String(Math.round(spinDeg));
-    stage.setOrbitYaw(spinDeg);
-    stage.setOrbitPitch(viewPitchDeg);
-    stage.setViewZoom(viewZoom);
-  }
-  function resetView() {
-    autoSpin = false;
-    $("btnSpin").classList.remove("active");
-    spinDeg = 0; viewPitchDeg = 0; viewZoom = 1.0;
-    $("rngYaw").value = "0";
-    stage.resetView();
-  }
-  $("btnZoomIn").onclick = () => { viewZoom *= 1.25; applyView(); };
-  $("btnZoomOut").onclick = () => { viewZoom /= 1.25; applyView(); };
-  $("btnResetView").onclick = resetView;
-  canvas.addEventListener("dblclick", resetView);
-
-  const activePointers = new Map();
-  let lastDrag = null;
-  let lastPinchDist = 0;
-  canvas.addEventListener("pointerdown", (e) => {
-    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    lastDrag = { x: e.clientX, y: e.clientY };
-    if (activePointers.size === 2) {
-      const [a, b] = [...activePointers.values()];
-      lastPinchDist = Math.hypot(a.x - b.x, a.y - b.y);
-    }
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener("pointermove", (e) => {
-    if (!activePointers.has(e.pointerId)) return;
-    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (activePointers.size === 2) {
-      const [a, b] = [...activePointers.values()];
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (lastPinchDist > 0 && d > 0) { viewZoom *= d / lastPinchDist; applyView(); }
-      lastPinchDist = d;
-      lastDrag = { x: e.clientX, y: e.clientY };
-      return;
-    }
-    if (!lastDrag) return;
-    const dx = e.clientX - lastDrag.x;
-    const dy = e.clientY - lastDrag.y;
-    if (dx === 0 && dy === 0) return;
-    lastDrag = { x: e.clientX, y: e.clientY };
-    autoSpin = false;
-    $("btnSpin").classList.remove("active");
-    spinDeg += dx * 0.45;
-    viewPitchDeg += dy * 0.25;
-    applyView();
-  });
-  const endPointer = (e) => {
-    activePointers.delete(e.pointerId);
-    lastPinchDist = 0;
-    lastDrag = null;
-  };
-  canvas.addEventListener("pointerup", endPointer);
-  canvas.addEventListener("pointercancel", endPointer);
-  canvas.addEventListener("wheel", (e) => {
-    e.preventDefault();
-    viewZoom *= Math.exp(-e.deltaY * 0.0015);
-    applyView();
-  }, { passive: false });
-  $("selBg").onchange = () => stage.setBackground($("selBg").value);
-  $("chkOnTwos").onchange = () => stage.setNprConfig({ steppedFps: $("chkOnTwos").checked ? 12 : 0 });
-  $("rngOutline").oninput = () => stage.setOutlineWidth(Number($("rngOutline").value));
-  document.querySelectorAll("[data-cam]").forEach((btn) => {
-    btn.onclick = () => {
-      document.querySelectorAll("[data-cam]").forEach((b) => b.classList.toggle("active", b === btn));
-      stage.setCameraPreset(btn.dataset.cam);
+    $("scrubber").oninput = () => {
+      const st = stage.getState();
+      const t = (Number($("scrubber").value) / 100) * st.duration;
+      if (extremeState) {
+        extremeState.autoPlay = false;
+        extremeState.u01 = Number($("scrubber").value) / 100;
+        applyExtremeAt(extremeState.mood, extremeState.u01);
+      } else if (blueyState) {
+        blueyState.autoPlay = false;
+        blueyState.u01 = Number($("scrubber").value) / 100;
+        applyBlueyAt(blueyState.id, blueyState.u01);
+      } else {
+        stage.setPlaying(false);
+        $("btnPlay").textContent = "▶ Play";
+        stage.setTime(t);
+      }
     };
-  });
 
-  // Lightbox
-  function openLightbox(url) {
-    $("lightboxImg").src = url;
-    $("lightbox").classList.add("show");
-  }
-  $("btnCloseLb").onclick = () => $("lightbox").classList.remove("show");
-  $("lightbox").onclick = (e) => { if (e.target === $("lightbox")) $("lightbox").classList.remove("show"); };
-  window.addEventListener("keydown", (e) => { if (e.key === "Escape") $("lightbox").classList.remove("show"); });
-  document.querySelectorAll("[data-zoom]").forEach((el) => {
-    el.onclick = () => openLightbox(el.dataset.zoom);
-  });
+    $("selSpeed").onchange = () => stage.setSpeed(Number($("selSpeed").value));
+    $("rngYaw").oninput = () => {
+      autoSpin = false;
+      $("btnSpin").classList.remove("active");
+      spinDeg = Number($("rngYaw").value);
+      stage.setOrbitYaw(spinDeg);
+    };
+    $("btnSpin").onclick = () => {
+      autoSpin = !autoSpin;
+      $("btnSpin").classList.toggle("active", autoSpin);
+    };
 
-  stage.onFrame((frame, timeSec) => {
-    if (blueyState) return;
-    const st = stage.getState();
-    const totalF = extremeState ? 54 : Math.max(1, Math.round(st.duration * st.fps));
-    $("timeLabel").textContent = `F${String(Math.round(frame)).padStart(3, "0")} / ${String(totalF).padStart(3, "0")} · ${timeSec.toFixed(2)}s`;
-    if (st.duration > 0 && !extremeState) {
-      $("scrubber").value = String((timeSec / st.duration) * 100);
-    }
-  });
-
-  // Main live loop for turntable, live speech lip-sync, 3-phase extreme animations, and Bluey showcase
-  function liveLoop(ts) {
-    requestAnimationFrame(liveLoop);
-
-    if (autoSpin) {
-      spinDeg = ((spinDeg + 0.7) + 180) % 360 - 180;
+    // --- Spin + zoom preview: drag mouse/sentuh memutar, roda/pinch zoom ---
+    let viewPitchDeg = 0;
+    let viewZoom = 1.0;
+    const clampView = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    function applyView() {
+      spinDeg = ((spinDeg + 180) % 360 + 360) % 360 - 180;
+      viewPitchDeg = clampView(viewPitchDeg, -25, 35);
+      viewZoom = clampView(viewZoom, 0.55, 3.0);
       $("rngYaw").value = String(Math.round(spinDeg));
       stage.setOrbitYaw(spinDeg);
+      stage.setOrbitPitch(viewPitchDeg);
+      stage.setViewZoom(viewZoom);
     }
-
-    if (extremeState && extremeState.autoPlay) {
-      const dt = Math.max(0, Math.min(0.08, (ts - extremeState.lastTs) / 1000)) * Number($("selSpeed").value);
-      extremeState.lastTs = ts;
-      extremeState.u01 = (extremeState.u01 + dt / 2.25) % 1.0;
-      applyExtremeAt(extremeState.mood, extremeState.u01);
-      $("scrubber").value = String(extremeState.u01 * 100);
+    function resetView() {
+      autoSpin = false;
+      $("btnSpin").classList.remove("active");
+      spinDeg = 0; viewPitchDeg = 0; viewZoom = 1.0;
+      $("rngYaw").value = "0";
+      stage.resetView();
     }
+    $("btnZoomIn").onclick = () => { viewZoom *= 1.25; applyView(); };
+    $("btnZoomOut").onclick = () => { viewZoom /= 1.25; applyView(); };
+    $("btnResetView").onclick = resetView;
+    canvas.addEventListener("dblclick", resetView);
 
-    if (blueyState && blueyState.autoPlay) {
-      const dt = Math.max(0, Math.min(0.08, (ts - blueyState.lastTs) / 1000)) * Number($("selSpeed").value);
-      blueyState.lastTs = ts;
-      blueyState.u01 = (blueyState.u01 + dt / 3.6) % 1.0;
-      applyBlueyAt(blueyState.id, blueyState.u01);
-    }
-
-    if (speechState) {
-      const elapsed = speechState.audioEl
-        ? speechState.audioEl.currentTime
-        : (ts - speechState.startTs) / 1000;
-      const sp = sampleIndonesianSpeech(speechState.text, elapsed);
-      let weights = { ...sp.weights };
-      if (speechState.envelope) {
-        const amp = sampleSpeechLevel(speechState.envelope, elapsed);
-        for (const k of Object.keys(weights)) weights[k] *= amp;
-        if (amp < 0.08) weights = { Smile: 0.14 };
+    const activePointers = new Map();
+    let lastDrag = null;
+    let lastPinchDist = 0;
+    canvas.addEventListener("pointerdown", (e) => {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      lastDrag = { x: e.clientX, y: e.clientY };
+      if (activePointers.size === 2) {
+        const [a, b] = [...activePointers.values()];
+        lastPinchDist = Math.hypot(a.x - b.x, a.y - b.y);
       }
-      // Layer subtle mood eyelids while speaking
-      const moodFace = { eyeLookX: 0, eyeLookY: 0, eyesClosed: false, blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9, squntL: 0, squntR: 0 };
-      if (speechState.mood === "laugh") { moodFace.squntL = moodFace.squntR = 0.65; }
-      if (speechState.mood === "angry") { moodFace.blinkTopL = moodFace.blinkTopR = 0.58; moodFace.squntL = moodFace.squntR = 0.35; }
-      if (speechState.mood === "cry") { moodFace.blinkTopL = moodFace.blinkTopR = 0.45; moodFace.squntL = moodFace.squntR = 0.50; moodFace.eyeLookY = -0.03; }
-      if (speechState.mood === "shy") { moodFace.eyeLookX = -0.04; moodFace.squntL = moodFace.squntR = 0.45; }
-      // Keep closed consonants and pauses distinct from the open neutral smile.
-      const openSum = Object.values(weights).reduce((a, b) => a + b, 0);
-      moodFace.mouthA = Math.min(1, openSum);
-      if (activeChar.rigType === "naoki_human") {
-        weights.Smile = Math.max(0, 1 - openSum);
-        moodFace.mood = speechState.mood;
-        moodFace.intensity = .55;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2) {
+        const [a, b] = [...activePointers.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (lastPinchDist > 0 && d > 0) { viewZoom *= d / lastPinchDist; applyView(); }
+        lastPinchDist = d;
+        lastDrag = { x: e.clientX, y: e.clientY };
+        return;
       }
-      stage.setManualFace(moodFace);
-      stage.setDirectMouth(weights);
+      if (!lastDrag) return;
+      const dx = e.clientX - lastDrag.x;
+      const dy = e.clientY - lastDrag.y;
+      if (dx === 0 && dy === 0) return;
+      lastDrag = { x: e.clientX, y: e.clientY };
+      autoSpin = false;
+      $("btnSpin").classList.remove("active");
+      spinDeg += dx * 0.45;
+      viewPitchDeg += dy * 0.25;
+      applyView();
+    });
+    const endPointer = (e) => {
+      activePointers.delete(e.pointerId);
+      lastPinchDist = 0;
+      lastDrag = null;
+    };
+    canvas.addEventListener("pointerup", endPointer);
+    canvas.addEventListener("pointercancel", endPointer);
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      viewZoom *= Math.exp(-e.deltaY * 0.0015);
+      applyView();
+    }, { passive: false });
+    $("selBg").onchange = () => stage.setBackground($("selBg").value);
+    $("chkOnTwos").onchange = () => stage.setNprConfig({ steppedFps: $("chkOnTwos").checked ? 12 : 0 });
+    $("rngOutline").oninput = () => stage.setOutlineWidth(Number($("rngOutline").value));
+    document.querySelectorAll("[data-cam]").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-cam]").forEach((b) => b.classList.toggle("active", b === btn));
+        stage.setCameraPreset(btn.dataset.cam);
+      };
+    });
 
-      const done = speechState.audioEl
-        ? speechState.audioEl.ended
-        : !sp.active;
-      if (done) stopSpeech();
+    // Lightbox
+    function openLightbox(url) {
+      $("lightboxImg").src = url;
+      $("lightbox").classList.add("show");
     }
-  }
+    $("btnCloseLb").onclick = () => $("lightbox").classList.remove("show");
+    $("lightbox").onclick = (e) => { if (e.target === $("lightbox")) $("lightbox").classList.remove("show"); };
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") $("lightbox").classList.remove("show"); });
+    document.querySelectorAll("[data-zoom]").forEach((el) => {
+      el.onclick = () => openLightbox(el.dataset.zoom);
+    });
 
-  // ---- Init ----
-  async function init() {
-    renderEyeSliders();
-    renderCharStrip();
-    const requestedScene = new URLSearchParams(location.search).get("scene");
-    selectScene(requestedScene);
-    if (requestedScene === activeSceneId) {
-      document.querySelector('.tab-btn[data-tab="scenes"]').click();
+    stage.onFrame((frame, timeSec) => {
+      if (blueyState) return;
+      const st = stage.getState();
+      const totalF = extremeState ? 54 : Math.max(1, Math.round(st.duration * st.fps));
+      $("timeLabel").textContent = `F${String(Math.round(frame)).padStart(3, "0")} / ${String(totalF).padStart(3, "0")} · ${timeSec.toFixed(2)}s`;
+      if (st.duration > 0 && !extremeState) {
+        $("scrubber").value = String((timeSec / st.duration) * 100);
+      }
+    });
+
+    // Main live loop for turntable, live speech lip-sync, 3-phase extreme animations, and Bluey showcase
+    function liveLoop(ts) {
+      requestAnimationFrame(liveLoop);
+
+      if (autoSpin) {
+        spinDeg = ((spinDeg + 0.7) + 180) % 360 - 180;
+        $("rngYaw").value = String(Math.round(spinDeg));
+        stage.setOrbitYaw(spinDeg);
+      }
+
+      if (extremeState && extremeState.autoPlay) {
+        const dt = Math.max(0, Math.min(0.08, (ts - extremeState.lastTs) / 1000)) * Number($("selSpeed").value);
+        extremeState.lastTs = ts;
+        extremeState.u01 = (extremeState.u01 + dt / 2.25) % 1.0;
+        applyExtremeAt(extremeState.mood, extremeState.u01);
+        $("scrubber").value = String(extremeState.u01 * 100);
+      }
+
+      if (blueyState && blueyState.autoPlay) {
+        const dt = Math.max(0, Math.min(0.08, (ts - blueyState.lastTs) / 1000)) * Number($("selSpeed").value);
+        blueyState.lastTs = ts;
+        blueyState.u01 = (blueyState.u01 + dt / 3.6) % 1.0;
+        applyBlueyAt(blueyState.id, blueyState.u01);
+      }
+
+      if (speechState) {
+        const elapsed = speechState.audioEl
+          ? speechState.audioEl.currentTime
+          : (ts - speechState.startTs) / 1000;
+        const sp = sampleIndonesianSpeech(speechState.text, elapsed);
+        let weights = { ...sp.weights };
+        if (speechState.envelope) {
+          const amp = sampleSpeechLevel(speechState.envelope, elapsed);
+          for (const k of Object.keys(weights)) weights[k] *= amp;
+          if (amp < 0.08) weights = { Smile: 0.14 };
+        }
+        // Layer subtle mood eyelids while speaking
+        const moodFace = { eyeLookX: 0, eyeLookY: 0, eyesClosed: false, blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9, squntL: 0, squntR: 0 };
+        if (speechState.mood === "laugh") { moodFace.squntL = moodFace.squntR = 0.65; }
+        if (speechState.mood === "angry") { moodFace.blinkTopL = moodFace.blinkTopR = 0.58; moodFace.squntL = moodFace.squntR = 0.35; }
+        if (speechState.mood === "cry") { moodFace.blinkTopL = moodFace.blinkTopR = 0.45; moodFace.squntL = moodFace.squntR = 0.50; moodFace.eyeLookY = -0.03; }
+        if (speechState.mood === "shy") { moodFace.eyeLookX = -0.04; moodFace.squntL = moodFace.squntR = 0.45; }
+        // Keep closed consonants and pauses distinct from the open neutral smile.
+        const openSum = Object.values(weights).reduce((a, b) => a + b, 0);
+        moodFace.mouthA = Math.min(1, openSum);
+        if (activeChar.rigType === "naoki_human") {
+          weights.Smile = Math.max(0, 1 - openSum);
+          moodFace.mood = speechState.mood;
+          moodFace.intensity = .55;
+        }
+        stage.setManualFace(moodFace);
+        stage.setDirectMouth(weights);
+
+        const done = speechState.audioEl
+          ? speechState.audioEl.ended
+          : !sp.active;
+        if (done) stopSpeech();
+      }
     }
-    renderAuditTable();
 
-    $("loadingMask").classList.add("show");
-    $("loadingMask").textContent = "Memuat daftar gerakan terfilter & Showcase Bluey…";
-    const [manifest, evalJson, naokiEvalJson] = await Promise.all([
-      fetch("/shared/animations/showcase_all_manifest.json", { cache: "no-cache" }).then((r) => r.json()),
-      fetch("/shared/animations/evaluasi_pilihan.json", { cache: "no-cache" })
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null),
-      fetch("/shared/animations/naoki_evaluasi_pilihan.json", { cache: "no-cache" })
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null),
-    ]);
-    animManifest = manifest;
-    evalSelection = evalJson;
-    naokiEvalSelection = naokiEvalJson;
-    refreshMotionListForChar(activeChar, remesh);
-    renderClipList();
+    // ---- Init ----
+    async function init() {
+      renderEyeSliders();
+      renderCharStrip();
+      const requestedScene = new URLSearchParams(location.search).get("scene");
+      selectScene(requestedScene);
+      if (requestedScene === activeSceneId) {
+        document.querySelector('.tab-btn[data-tab="scenes"]').click();
+      }
+      renderAuditTable();
 
-    const runPreview = new URLSearchParams(location.search).get("preview") === "naoki-run";
-    if (runPreview) activeClipName = "AN_Popo_run_front_read";
-    await selectCharacter(runPreview || new URLSearchParams(location.search).has("naoki") ? "naoki" : "popo");
-    if (runPreview) {
-      $("hudPhase").textContent = "Naoki - Lari tampak depan";
+      $("loadingMask").classList.add("show");
+      $("loadingMask").textContent = "Memuat daftar gerakan terfilter & Showcase Bluey…";
+      const [manifest, evalJson, naokiEvalJson] = await Promise.all([
+        fetch("/project/showcase/animations/showcase_all_manifest.json", { cache: "no-cache" }).then((r) => r.json()),
+        fetch("/project/showcase/animations/evaluasi_pilihan.json", { cache: "no-cache" })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+        fetch("/project/showcase/animations/naoki_evaluasi_pilihan.json", { cache: "no-cache" })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+      ]);
+      animManifest = manifest;
+      evalSelection = evalJson;
+      naokiEvalSelection = naokiEvalJson;
+      refreshMotionListForChar(activeChar, naokiVariant !== "lama");
       renderClipList();
-    }
-    stage.resize();
-    stage.start();
-    window.addEventListener("resize", () => stage.resize());
-    if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
-      new ResizeObserver(() => stage.resize()).observe(canvas.parentElement);
-    }
-    requestAnimationFrame(liveLoop);
-  }
 
-  init().catch((err) => {
-    console.error(err);
-    $("loadingMask").classList.add("show");
-    $("loadingMask").textContent = `Gagal memuat showcase: ${err.message}`;
-  });
-</script>
+      const runPreview = new URLSearchParams(location.search).get("preview") === "naoki-run";
+      if (runPreview) {
+        activeClipName = "AN_Popo_run_front_read";
+        naokiVariant = "baru"; // preview lari memakai rig Naoki 31 tulang
+      }
+      await selectCharacter(runPreview || new URLSearchParams(location.search).has("naoki") ? "naoki" : "popo");
+      if (runPreview) {
+        $("hudPhase").textContent = "Naoki - Lari tampak depan";
+        renderClipList();
+      }
+      stage.resize();
+      stage.start();
+      window.addEventListener("resize", () => stage.resize());
+      if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+        new ResizeObserver(() => stage.resize()).observe(canvas.parentElement);
+      }
+      requestAnimationFrame(liveLoop);
+    }
+
+    init().catch((err) => {
+      console.error(err);
+      $("loadingMask").classList.add("show");
+      $("loadingMask").textContent = `Gagal memuat showcase: ${err.message}`;
+    });
+  </script>
 </body>
+
 </html>

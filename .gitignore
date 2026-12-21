@@ -19,3 +19,6 @@ blender/exports/actorcore-uji/
 
 # Motion mentah ActorCore (lisensi Reallusion, jangan commit)
 blender/library/motion-library/actorcore/source/
+
+# File Blender > 100 MB (melebihi batas GitHub, simpan lokal)
+project/cat_purkour/cat_purkour.blend

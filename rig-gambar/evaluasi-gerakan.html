@@ -55,6 +55,7 @@ aside header h1{font-size:17px;margin:0 0 6px}
 .marks .b-drop.on{background:var(--drop);color:#40100d;border-color:var(--drop)}
 #empty{color:var(--muted);padding:20px}
 #loading{position:fixed;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(16,17,21,.94);z-index:9}
+#loading[hidden]{display:none}
 .spinner{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:560px){body{grid-template-columns:1fr;grid-template-rows:minmax(280px,42%) 1fr}aside{border-right:0;border-bottom:1px solid var(--line)}}
@@ -119,8 +120,18 @@ const $ = (id) => document.getElementById(id);
 
 // ---------- karakter ----------
 const CHARACTERS = {
-  popo: { name: 'Popo', glb: '/shared/characters/popo/popo_showcase.glb?v=154', store: 'evaluasi_gerakan_v1' },
-  naoki: { name: 'Naoki', glb: '/shared/characters/naoki/naoki_remesh.glb', store: 'evaluasi_gerakan_v1_naoki' },
+  popo: {
+    name: 'Popo',
+    glb: '/project/showcase/characters/popo/popo_showcase.glb',
+    animGlb: '/project/showcase/animations/halo_showcase_anims.glb',
+    store: 'evaluasi_gerakan_v1',
+  },
+  naoki: {
+    name: 'Naoki',
+    glb: '/project/showcase/characters/naoki/naoki_remesh.glb',
+    animGlb: '/project/showcase/animations/naoki_showcase_anims.glb',
+    store: 'evaluasi_gerakan_v1_naoki',
+  },
 };
 let currentChar = 'popo';
 const loadedChars = new Map(); // id -> { model, anims: Map }
@@ -230,10 +241,14 @@ async function loadCharacter(id, loader) {
     return cached.size;
   }
   const cfg = CHARACTERS[id];
-  const gltf = await new Promise((res, rej) => loader.load(
-    cfg.glb, res,
-    (ev) => { if (ev.total) $('loadingText').textContent = `Memuat model ${cfg.name}… ${Math.round(ev.loaded / ev.total * 100)}%`; },
+  const loadGlb = (url, label) => new Promise((res, rej) => loader.load(
+    url, res,
+    (ev) => { if (ev.total) $('loadingText').textContent = `Memuat ${label}… ${Math.round(ev.loaded / ev.total * 100)}%`; },
     rej));
+  const [gltf, animGltf] = await Promise.all([
+    loadGlb(cfg.glb, `model ${cfg.name}`),
+    cfg.animGlb ? loadGlb(cfg.animGlb, `animasi ${cfg.name}`) : Promise.resolve(null),
+  ]);
   if (model && model.parent === scene) scene.remove(model);
   model = gltf.scene;
   const box = new THREE.Box3().setFromObject(model);
@@ -248,6 +263,7 @@ async function loadCharacter(id, loader) {
   updateCamera();
   const anims = new Map();
   for (const a of gltf.animations || []) anims.set(a.name, a);
+  for (const a of animGltf?.animations || []) anims.set(a.name, a);
   scene.add(model);
   loadedChars.set(id, { model, anims, size });
   animMap = anims;
@@ -358,8 +374,8 @@ function packChips() {
   const LABELS = {
     all: 'Semua', 'studi-gerak': 'Studi', 'gerak-fisik': 'Fisik', 'gerak-kucing': 'Kucing',
     'gerak-lari': 'Lari/Lompat', 'gerak-benda': 'Benda', 'gerak-interaksi': 'Interaksi',
-    'gerak-akting': 'Akting', 'ekspresi-ekstrem': 'Ekstrem', mixamo: 'Mixamo',
-    katalog200: 'Katalog 200', mesh2motion: 'Mesh2Motion', 'kucing-cc0': 'Kucing CC0',
+    'gerak-akting': 'Akting', 'ekspresi-ekstrem': 'Ekstrem', mixamo: 'Mixamo', meshy: 'Meshy AI',
+    actorcore: 'ActorCore', dance: 'Dance', katalog200: 'Katalog 200', mesh2motion: 'Mesh2Motion', 'kucing-cc0': 'Kucing CC0',
     rubah: 'Rubah', monster: 'Monster',
   };
   const box = $('packFilters');
@@ -432,7 +448,7 @@ $('search').oninput = () => renderGrid();
 for (const b of document.querySelectorAll('[data-char]')) b.onclick = () => switchCharacter(b.dataset.char);
 
 // ---------- boot ----------
-const manifest = await fetch('/shared/animations/showcase_all_manifest.json').then(r => r.json());
+const manifest = await fetch('/project/showcase/animations/showcase_all_manifest.json').then(r => r.json());
 clips = (manifest.haloClips || []).map(c => ({ ...c }));
 await init3d();
 updateCounters();

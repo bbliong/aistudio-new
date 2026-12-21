@@ -72,8 +72,8 @@
     <div class="controls" id="controls">
       <label>Meta</label>
       <select id="selMeta">
-        <option value="/shared/characters/naoki/naoki_2d_flat_meta.json">R10 — v2 Flat 2D</option>
-        <option value="/shared/characters/naoki/naoki_2d_meta.json">SEBELUM — v2 live sekarang</option>
+        <option value="/project/showcase/characters/naoki/naoki_2d_flat_meta.json">R10 — v2 Flat 2D</option>
+        <option value="/project/poc_bingo/characters/naoki/naoki_2d_meta.json">SEBELUM — v2 live sekarang</option>
       </select>
       <label>Klip</label>
       <select id="selClip"></select>
@@ -99,7 +99,7 @@
   </main>
 
   <script type="module">
-    import { createThree2DStage } from "./engine/three_2d_stage.js?v=flat1";
+    import { createThree2DStage } from "./engine/three_2d_stage.js?v=flat4";
     import { evaluateExtremeWebState, sampleIndonesianSpeech } from "./engine/showcase_catalog.js?v=flat1";
 
     const $ = (id) => document.getElementById(id);
@@ -124,8 +124,8 @@
     const stage = createThree2DStage($("stage"), { batchFrames: true });
     stage.setPlaying(false);
     stage.start();
-    const FLAT = "/shared/characters/naoki/naoki_2d_flat_meta.json";
-    const LIVE = "/shared/characters/naoki/naoki_2d_meta.json";
+    const FLAT = "/project/showcase/characters/naoki/naoki_2d_flat_meta.json";
+    const LIVE = "/project/poc_bingo/characters/naoki/naoki_2d_meta.json";
     const baseline = postMode ? "/__r3.json" : LIVE;
     let meta = null;
     let exState = null;
@@ -439,7 +439,7 @@
     $("btnSheet").onclick = buildSheet;
 
     // ---- Init ---------------------------------------------------------------
-    const manifest = await (await fetch("/shared/animations/halo_clips_manifest.json")).json();
+    const manifest = await (await fetch("/project/showcase/animations/halo_clips_manifest.json")).json();
     const names = ["default", ...manifest.catalog.map((c) => c.action), ...manifest.extreme.map((c) => c.action)];
     $("selClip").innerHTML = names.map((n) => `<option value="${n}">${n}</option>`).join("");
     const metaUrl = params.get("meta") || FLAT;

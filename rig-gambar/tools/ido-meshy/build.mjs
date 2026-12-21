@@ -134,7 +134,7 @@ function model(feet) {
       }
     };
   }
-  return { bake, save: () => output.save(`shared/characters/${charId}/${charId}_meshy_${feet}.glb`) };
+  return { bake, save: () => output.save(`project/showcase/characters/${charId}/${charId}_meshy_${feet}.glb`) };
 }
 
 const models = feetList.map((f) => model(f));

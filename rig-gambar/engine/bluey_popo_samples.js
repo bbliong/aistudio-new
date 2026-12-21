@@ -2405,28 +2405,28 @@ export const BLUEY_POPO_SAMPLES = Object.freeze([
       Buka: 0.65,
     },
     bones: {
-      Hips: [14, -14, 0],
+      Hips: [22, -14, 0],
       Spine: [10, 0, 0],
       Chest: [8, 0, 0],
-      Head: [-24, 18, -4],
+      Head: [-26, 18, -4],
       "Ear.L": [-6, 0, -4],
       "Ear.R": [-6, 0, 4],
       "UpperArm.L": [-56, 12, 16],
       "Forearm.L": [-28, 0, 14],
       "UpperArm.R": [-46, -12, -18],
       "Forearm.R": [-44, 0, -18],
-      "Thigh.L": [-58, 0, -6],
-      "Shin.L": [66, 0, 0],
-      "Thigh.R": [-58, 0, 6],
-      "Shin.R": [66, 0, 0],
+      "Thigh.L": [-72, 0, -6],
+      "Shin.L": [82, 0, 0],
+      "Thigh.R": [-72, 0, 6],
+      "Shin.R": [82, 0, 0],
     },
   },
   {
     id: "four_legs_creep",
     title: "Merangkak Mengendap Empat Kaki (Cemas)",
     category: "Takut",
-    refImage: "/references/bluey-reference/expressions/pins/pin_1087549010078446912.jpg",
-    refLabel: "Pinterest #1087549010078446912 · Takut / Merangkak Mengendap",
+    refImage: "/references/bluey-reference/expressions/pins/pin_601300987774909140.jpg",
+    refLabel: "Pinterest #601300987774909140 · Takut / Merangkak Mengendap",
     expr: "mata terbuka siaga melirik ke arah bahaya, alis agak turun tegang, gigi menggigit cemas",
     gesture: "merangkak rendah dengan keempat kaki di lantai mengendap maju hati-hati",
     moment: "saat mengendap-endap menyusuri lantai tanpa ingin terdengar oleh siapa pun",
@@ -2472,8 +2472,8 @@ export const BLUEY_POPO_SAMPLES = Object.freeze([
     id: "groovy_dance_point",
     title: "Joget Asyik Tunjuk Langit (Mata Terpejam Bahagia)",
     category: "Gembira",
-    refImage: "/references/bluey-reference/expressions/pins/pin_1093108140826264660.jpg",
-    refLabel: "Pinterest #1093108140826264660 · Gembira / Joget Disko",
+    refImage: "/references/bluey-reference/expressions/pins/pin_813673857696025820.jpg",
+    refLabel: "Pinterest #813673857696025820 · Gembira / Joget Disko",
     expr: "kelopak mata melengkung tertutup damai penuh senyum, alis rileks gembira, senyum manis lebar",
     gesture: "bergoyang asyik dengan tangan kanan menunjuk tinggi ke atas dan tangan kiri mengayun bebas",
     moment: "saat menari mengikuti alunan musik favorit dengan penuh rasa gembira",
@@ -2587,10 +2587,10 @@ export const BLUEY_POPO_SAMPLES = Object.freeze([
     bones: {
       Chest: [6, 0, 0],
       Head: [4, 8, 0],
-      "Ear.L": [68, 0, 32],
-      "EarTip.L": [24, 0, 0],
-      "Ear.R": [68, 0, -32],
-      "EarTip.R": [24, 0, 0],
+      "Ear.L": [-38, 0, -92],
+      "EarTip.L": [-20, 0, -25],
+      "Ear.R": [-38, 0, 92],
+      "EarTip.R": [-20, 0, 25],
       "UpperArm.L": [-44, 0, -66],
       "Forearm.L": [-34, 0, -68],
       "UpperArm.R": [-44, 0, 66],
@@ -2643,49 +2643,49 @@ export const BLUEY_POPO_SAMPLES = Object.freeze([
     },
   },
   {
-    id: "puddle_step_smile",
-    title: "Melangkah Ceria Menguji Air (Senyum Manis)",
-    category: "Tersenyum",
-    refImage: "/references/bluey-reference/expressions/pins/pin_223702306483961743.jpg",
-    refLabel: "Pinterest #223702306483961743 · Tersenyum / Main Hujan",
-    expr: "mata menatap ramah ke bawah, alis santai ceria, senyum hangat lembut penuh rasa ingin tahu",
-    gesture: "kedua tangan terbuka merentang menjaga imbangan sambil menjulurkan satu kaki menyentuh lantai",
-    moment: "saat menginjak genangan air hujan perlahan dengan rasa senang",
-    defaultCamera: "full",
+    id: "diamond_squint_scowl",
+    title: "Menyipit Tajam Mengintimidasi (Tatap Curiga)",
+    category: "Marah",
+    refImage: "/references/bluey-reference/expressions/pins/pin_700098704603920971.jpg",
+    refLabel: "Pinterest #700098704603920971 · Marah / Menyipit Tajam",
+    expr: "kedua kelopak menyipit membentuk sudut mata lancip penuh kecurigaan, alis menukik, mulut cemberut",
+    gesture: "kepala sedikit miring memfokuskan pandangan tajam lurus ke depan",
+    moment: "saat menatap tajam curiga seolah sedang menginterogasi langsung",
+    defaultCamera: "closeup",
     face: {
-      eyeLookX: -0.06,
-      eyeLookY: -0.16,
-      blinkTopL: 0.96,
-      blinkTopR: 0.96,
-      blinkBotL: 0.86,
-      blinkBotR: 0.86,
-      browHappy: 0.45,
-      browHappyL: 0.45,
-      browHappyR: 0.45,
+      eyeLookX: -0.04,
+      eyeLookY: 0.0,
+      blinkTopL: 0.44,
+      blinkTopR: 0.44,
+      blinkBotL: 0.36,
+      blinkBotR: 0.36,
+      squntL: 0.65,
+      squntR: 0.65,
+      lidTilt: 0.10,
+      pupilScale: 0.92,
+      browMad: 0.72,
+      browMadL: 0.72,
+      browMadR: 0.72,
     },
     mouth: {
-      Smile: 0.84,
+      Frown: 0.72,
+      "Mouth MBP": 0.45,
+      Smile: 0.0,
     },
     hand: {
-      Buka: 0.82,
+      Kepal: 0.45,
     },
     bones: {
-      Chest: [4, 6, 4],
-      Head: [12, -8, -4],
-      "UpperArm.L": [-8, 0, -32],
-      "Forearm.L": [-10, 0, -8],
-      "UpperArm.R": [-8, 0, 32],
-      "Forearm.R": [-10, 0, 8],
-      "Thigh.R": [-42, 0, 8],
-      "Shin.R": [14, 0, 0],
+      Chest: [2, -6, 0],
+      Head: [4, 8, -4],
     },
   },
   {
     id: "spit_shock_recoil",
     title: "Tersedak Kaget & Bibir Monyong (Hampir Nyembur!)",
     category: "Kaget",
-    refImage: "/references/bluey-reference/expressions/pins/pin_640496378284112189.jpg",
-    refLabel: "Pinterest #640496378284112189 · Kaget / Nyembur Air",
+    refImage: "/references/bluey-reference/expressions/pins/pin_223702306483961743.jpg",
+    refLabel: "Pinterest #223702306483961743 · Kaget / Nyembur Air",
     expr: "mata membelalak besar melihat ke bawah kaget, pupil mengecil, bibir mencucu rapat terkejut",
     gesture: "badan membungkuk kaget sambil melempar kedua lengan terbuka lebar ke belakang",
     moment: "saat mendadak tertawa atau kaget ketika mulut penuh minum hingga hampir nyembur",
@@ -2727,8 +2727,8 @@ export const BLUEY_POPO_SAMPLES = Object.freeze([
     id: "proud_eager_fists",
     title: "Berdiri Bangga & Kepalan Antusias (Siap Main!)",
     category: "Tersenyum",
-    refImage: "/references/bluey-reference/expressions/pins/pin_1138003399601839106.jpg",
-    refLabel: "Pinterest #1138003399601839106 · Tersenyum / Antusias Siap",
+    refImage: "/references/bluey-reference/expressions/pins/pin_974325700639404693.jpg",
+    refLabel: "Pinterest #974325700639404693 · Tersenyum / Antusias Siap",
     expr: "mata terbuka cerah berbinar, alis terangkat penuh semangat, senyum manis polos penuh antusias",
     gesture: "berdiri tegap dengan kedua tangan mengepal mungil sejajar di depan perut",
     moment: "saat bersemangat mendengar ajakan bermain dan sudah siap sedia beraksi",
@@ -2765,8 +2765,8 @@ export const BLUEY_POPO_SAMPLES = Object.freeze([
     id: "welcome_open_hug",
     title: "Menyambut Ramah & Buka Tangan (Ayo Peluk!)",
     category: "Tersenyum",
-    refImage: "/references/bluey-reference/expressions/pins/pin_998180704919515195.jpg",
-    refLabel: "Pinterest #998180704919515195 · Tersenyum / Menyambut Pelukan",
+    refImage: "/references/bluey-reference/expressions/pins/pin_1138003399601839106.jpg",
+    refLabel: "Pinterest #1138003399601839106 · Tersenyum / Menyambut Pelukan",
     expr: "tatapan hangat lembut, alis terangkat ramah, senyum tulus terbuka penuh kasih",
     gesture: "kedua lengan terbuka menyamping mengundang pelukan hangat dengan jari terbuka",
     moment: "saat menyambut sahabat yang baru datang atau mengajak berbaikan",
@@ -2843,8 +2843,8 @@ export const BLUEY_POPO_SAMPLES = Object.freeze([
     id: "cheeky_smirk_crouch",
     title: "Rebahan Nyengir Iseng ke Atas (Santai Di Sofa)",
     category: "Menyeringai",
-    refImage: "/references/bluey-reference/expressions/pins/pin_1083819466600263355.jpg",
-    refLabel: "Pinterest #1083819466600263355 · Menyeringai / Nyengir Rebahan",
+    refImage: "/references/bluey-reference/expressions/pins/pin_781656079110189021.jpg",
+    refLabel: "Pinterest #781656079110189021 · Menyeringai / Nyengir Rebahan",
     expr: "mata melirik ke atas penuh akal jahil, kelopak bawah agak naik, nyengir lebar penuh tawa",
     gesture: "menyandar santai ke belakang dengan lutut renggang dan kedua tangan memegangi perut",
     moment: "saat bersandar di sofa setelah mengerjai teman lalu tertawa kecil melihat ke atas",
@@ -2871,13 +2871,13 @@ export const BLUEY_POPO_SAMPLES = Object.freeze([
       Buka: 0.65,
     },
     bones: {
-      Spine: [-12, 8, -4],
-      Chest: [-14, 6, -4],
-      Head: [-8, -12, 8],
-      "UpperArm.L": [-32, 16, 26],
-      "Forearm.L": [-66, 0, 48],
-      "UpperArm.R": [-32, -16, -26],
-      "Forearm.R": [-66, 0, -48],
+      Spine: [-8, 8, -4],
+      Chest: [-10, 6, -4],
+      Head: [-4, -12, 8],
+      "UpperArm.L": [-30, 14, 18],
+      "Forearm.L": [-56, 0, 38],
+      "UpperArm.R": [-30, -14, -18],
+      "Forearm.R": [-56, 0, -38],
       "Thigh.L": [-18, 0, -10],
       "Thigh.R": [-18, 0, 10],
     },
@@ -2886,8 +2886,8 @@ export const BLUEY_POPO_SAMPLES = Object.freeze([
     id: "eye_roll_exhausted",
     title: "Putar Bola Mata Lelah & Pasrah (Huh!)",
     category: "Bosan",
-    refImage: "/references/bluey-reference/expressions/pins/pin_781656079110189021.jpg",
-    refLabel: "Pinterest #781656079110189021 · Bosan / Putar Mata Pasrah",
+    refImage: "/references/bluey-reference/expressions/pins/pin_1123014857099538002.jpg",
+    refLabel: "Pinterest #1123014857099538002 · Bosan / Putar Mata Pasrah",
     expr: "kelopak atas berat dengan bola mata mendongak putar mata lelah ke atas, bibir cemberut pasrah",
     gesture: "berdiri tegak kaku dengan kedua lengan tergantung lemas pasrah di samping badan",
     moment: "saat menghela napas pasrah melihat kelakuan konyol atau aturan yang bertele-tele",
@@ -2923,8 +2923,8 @@ export const BLUEY_POPO_SAMPLES = Object.freeze([
     id: "guilty_look_away",
     title: "Buang Muka Merasa Bersalah (Takut Ketahuan)",
     category: "Khawatir",
-    refImage: "/references/bluey-reference/expressions/pins/pin_700098704603920971.jpg",
-    refLabel: "Pinterest #700098704603920971 · Khawatir / Merasa Bersalah",
+    refImage: "/references/bluey-reference/expressions/pins/pin_900790362951810766.jpg",
+    refLabel: "Pinterest #900790362951810766 · Khawatir / Merasa Bersalah",
     expr: "alis berkerut sedih merasa bersalah, pandangan melirik tajam menghindar ke sudut bawah, bibir turun",
     gesture: "duduk sedikit membungkuk menoleh samping menjauhi tatapan dengan lengan terkatup di depan",
     moment: "saat tidak sengaja merusak kartu permainan dan takut menghadapi reaksi temannya",
@@ -3002,6 +3002,502 @@ export const BLUEY_POPO_SAMPLES = Object.freeze([
       "Forearm.R": [-68, 0, -46],
       "Thigh.L": [-28, 0, -8],
       "Thigh.R": [-28, 0, 8],
+    },
+  },
+  {
+    id: "hands_under_eyes_worried",
+    title: "Pegang Pipi Bawah Mata Cemas (Deg-degan!)",
+    category: "Khawatir",
+    refImage: "/references/bluey-reference/expressions/bluey_worried.png",
+    refLabel: "Kurasi Root · bluey_worried.png · Khawatir / Tegang Cemas",
+    expr: "mata terbuka lebar tegang menatap depan, alis cemas naik, mulut kecil cemberut khawatir",
+    gesture: "kedua telapak menempel rapat tepat di bawah mata menahan rasa gugup",
+    moment: "saat menyaksikan hal menegangkan dan menahan napas karena cemas",
+    defaultCamera: "closeup",
+    face: {
+      eyeLookX: -0.04,
+      eyeLookY: 0.02,
+      blinkTopL: 1.0,
+      blinkTopR: 1.0,
+      blinkBotL: 0.90,
+      blinkBotR: 0.90,
+      pupilScale: 1.06,
+      browSad: 0.72,
+      browSadL: 0.72,
+      browSadR: 0.72,
+    },
+    mouth: {
+      "Mouth MBP": 0.42,
+      Frown: 0.56,
+      Smile: 0.0,
+    },
+    hand: {
+      Genggam: 0.45,
+      Buka: 0.45,
+    },
+    bones: {
+      Chest: [4, 0, 0],
+      Head: [4, 6, 0],
+      "Ear.L": [4, 0, 6],
+      "Ear.R": [4, 0, -6],
+      "UpperArm.L": [-54, 14, 24],
+      "Forearm.L": [-76, -10, 32],
+      "UpperArm.R": [-54, -14, -24],
+      "Forearm.R": [-76, 10, -32],
+    },
+  },
+  {
+    id: "cry_shut_curl",
+    title: "Menangis Terpejam Erat Memeluk Lutut",
+    category: "Menangis",
+    refImage: "/references/bluey-reference/expressions/bluey_crying_render.png",
+    refLabel: "Kurasi Root · bluey_crying_render.png · Menangis / Terpejam Sesenggukan",
+    expr: "kelopak mata terpejam rapat ke bawah basah air mata, alis menukik sedih, bibir bergetar sedih",
+    gesture: "badan membungkuk merunduk sambil memeluk lutut erat dan menangis terisak",
+    moment: "saat benar-benar sedih dan memejamkan mata rapat sambil menangis diam-diam",
+    defaultCamera: "full",
+    face: {
+      eyesClosed: 0,
+      blinkTopL: 0.06,
+      blinkTopR: 0.06,
+      blinkBotL: 0.08,
+      blinkBotR: 0.08,
+      watery: 1.0,
+      browSad: 1.0,
+      browSadL: 1.0,
+      browSadR: 1.0,
+    },
+    mouth: {
+      "Mouth MBP": 0.30,
+      Frown: 0.86,
+      Quiver: 0.38,
+      Smile: 0.0,
+    },
+    hand: {
+      Genggam: 0.88,
+    },
+    bones: {
+      Hips: [10, -10, 0],
+      Spine: [12, 0, 0],
+      Chest: [16, 0, 0],
+      Head: [16, 10, 4],
+      "Ear.L": [18, 0, 14],
+      "Ear.R": [18, 0, -14],
+      "UpperArm.L": [-58, 22, 38],
+      "Forearm.L": [-74, -14, 52],
+      "UpperArm.R": [-58, -22, -38],
+      "Forearm.R": [-74, 14, -52],
+      "Thigh.L": [-28, 0, 0],
+      "Shin.L": [32, 0, 0],
+      "Thigh.R": [-28, 0, 0],
+      "Shin.R": [32, 0, 0],
+    },
+  },
+  {
+    id: "scream_fists_chest",
+    title: "Berteriak Kaget & Kepalan Di Dada (Gawat!)",
+    category: "Kaget",
+    refImage: "/references/bluey-reference/expressions/bluey_scream.jpg",
+    refLabel: "Kurasi Root · bluey_scream.jpg · Kaget / Teriak Panik",
+    expr: "mata terbuka kaget pupil mengecil, alis terangkat tegang, mulut terbuka lebar berteriak kaget",
+    gesture: "kedua kepalan ditarik rapat di atas dada sambil berseru panik",
+    moment: "saat berteriak panik melihat kejadian mendadak di depan mata",
+    defaultCamera: "medium",
+    face: {
+      eyeLookX: -0.06,
+      eyeLookY: 0.04,
+      blinkTopL: 1.0,
+      blinkTopR: 1.0,
+      blinkBotL: 0.92,
+      blinkBotR: 0.92,
+      pupilScale: 0.86,
+      browSad: 0.65,
+      browSadL: 0.65,
+      browSadR: 0.65,
+      browHappy: 0.35,
+      browHappyL: 0.35,
+      browHappyR: 0.35,
+    },
+    mouth: {
+      "Jaw Open": 0.86,
+      "Mouth A": 0.74,
+      Frown: 0.28,
+      Smile: 0.0,
+    },
+    hand: {
+      Kepal: 0.90,
+    },
+    bones: {
+      Chest: [-4, 4, 0],
+      Head: [-8, -6, 0],
+      "Ear.L": [-8, 0, -10],
+      "Ear.R": [-8, 0, 10],
+      "UpperArm.L": [-48, 18, 20],
+      "Forearm.L": [-76, 0, 32],
+      "UpperArm.R": [-48, -18, -20],
+      "Forearm.R": [-76, 0, -32],
+    },
+  },
+  {
+    id: "sit_floor_v_happy",
+    title: "Duduk Santai Kaki Terbuka & Tangan Menumpu (Ceria)",
+    category: "Tersenyum",
+    refImage: "/references/bluey-reference/expressions/bluey_sitting_render.png",
+    refLabel: "Kurasi Root · bluey_sitting_render.png · Tersenyum / Duduk Santai",
+    expr: "mata terbuka ramah berbinar ke depan, alis santai ceria, senyum hangat lebar",
+    gesture: "duduk santai di lantai dengan kedua kaki terentang huruf V dan kedua tangan bertumpu di samping",
+    moment: "saat duduk santai di karpet ruang tamu mendengarkan cerita dengan penuh senyum",
+    defaultCamera: "full",
+    face: {
+      eyeLookX: 0.0,
+      eyeLookY: 0.02,
+      blinkTopL: 1.0,
+      blinkTopR: 1.0,
+      blinkBotL: 0.84,
+      blinkBotR: 0.84,
+      pupilScale: 1.10,
+      browHappy: 0.55,
+      browHappyL: 0.55,
+      browHappyR: 0.55,
+    },
+    mouth: {
+      Smile: 0.88,
+    },
+    hand: {
+      Buka: 0.78,
+    },
+    bones: {
+      Hips: [10, 0, 0],
+      Spine: [-4, 0, 0],
+      Chest: [-4, 0, 0],
+      Head: [2, 4, 0],
+      "UpperArm.L": [8, 0, -34],
+      "Forearm.L": [-12, 0, -10],
+      "UpperArm.R": [8, 0, 34],
+      "Forearm.R": [-12, 0, 10],
+      "Thigh.L": [-62, 0, -24],
+      "Shin.L": [14, 0, 0],
+      "Thigh.R": [-62, 0, 24],
+      "Shin.R": [14, 0, 0],
+    },
+  },
+  {
+    id: "lie_awake_sulking",
+    title: "Tengkurap Terjaga & Melirik Bosan (Mager!)",
+    category: "Bosan",
+    refImage: "/references/bluey-reference/expressions/bluey_tired_render.png",
+    refLabel: "Kurasi Root · bluey_tired_render.png · Bosan / Tengkurap Malas",
+    expr: "kelopak atas turun berat setengah menutup mata, tatapan melirik lesu ke samping, bibir cemberut",
+    gesture: "tengkurap datar di lantai dengan kedua lengan dilipat di bawah dagu tanpa semangat bergerak",
+    moment: "saat malas bangun atau bosan menunggu hingga rebahan datar di karpet sambil melirik kesal",
+    defaultCamera: "full",
+    face: {
+      eyeLookX: 0.20,
+      eyeLookY: -0.02,
+      blinkTopL: 0.44,
+      blinkTopR: 0.44,
+      blinkBotL: 0.88,
+      blinkBotR: 0.88,
+      lidTilt: 0.0,
+      browMad: 0.24,
+      browMadL: 0.24,
+      browMadR: 0.24,
+    },
+    mouth: {
+      Frown: 0.70,
+      "Mouth MBP": 0.42,
+      Smile: 0.0,
+    },
+    hand: {
+      Buka: 0.60,
+    },
+    bones: {
+      Root: [76, 18, -8],
+      Hips: [8, 12, 0],
+      Spine: [6, 0, 0],
+      Chest: [4, 0, 0],
+      Head: [-54, 24, 6],
+      "Ear.L": [10, 0, 8],
+      "Ear.R": [10, 0, -8],
+      "UpperArm.L": [-78, 10, 18],
+      "Forearm.L": [-34, 0, 36],
+      "UpperArm.R": [-78, -10, -18],
+      "Forearm.R": [-34, 0, -36],
+    },
+  },
+  {
+    id: "sparkling_starry_fists",
+    title: "Mata Berbinar Penuh Bintang & Kepalan Gemas",
+    category: "Gembira",
+    refImage: "/references/bluey-reference/expressions/pins/pin_1093108140826264660.jpg",
+    refLabel: "Pinterest #1093108140826264660 · Gembira / Berbinar Bintang",
+    expr: "mata membesar dipenuhi kilau bintang antusias, alis naik cerah, senyum manis penuh semangat",
+    gesture: "berdiri tegap menggenggam kedua kepalan mungil bergetar antusias di depan dada",
+    moment: "saat melihat hadiah impian atau ide permainan super seru yang langsung bikin berbinar",
+    defaultCamera: "full",
+    face: {
+      eyeLookX: -0.04,
+      eyeLookY: 0.04,
+      blinkTopL: 1.0,
+      blinkTopR: 1.0,
+      blinkBotL: 0.84,
+      blinkBotR: 0.84,
+      pupilScale: 1.38,
+      sparkle: 1.0,
+      browHappy: 0.86,
+      browHappyL: 0.86,
+      browHappyR: 0.86,
+    },
+    mouth: {
+      Smile: 0.88,
+      Laugh: 0.24,
+    },
+    hand: {
+      Kepal: 0.88,
+    },
+    bones: {
+      Chest: [-4, 0, 0],
+      Head: [-4, 6, 0],
+      "UpperArm.L": [-36, 14, -18],
+      "Forearm.L": [-70, 0, 26],
+      "UpperArm.R": [-36, -14, 18],
+      "Forearm.R": [-70, 0, -26],
+    },
+  },
+  {
+    id: "shy_open_paws_bingo",
+    title: "Senyum Pemalu & Buka Telapak Samping (Halo!)",
+    category: "Tersenyum",
+    refImage: "/references/bluey-reference/expressions/pins/pin_944489353098446380.jpg",
+    refLabel: "Pinterest #944489353098446380 · Tersenyum / Ramah Pemalu",
+    expr: "mata bulat polos ramah, alis terangkat lembut, senyum manis sederhana yang tulus",
+    gesture: "berdiri sopan dengan kedua siku menekuk dan kedua telapak terbuka ke luar di samping",
+    moment: "saat menyapa teman baru dengan sikap ramah sekaligus agak pemalu",
+    defaultCamera: "full",
+    face: {
+      eyeLookX: -0.06,
+      eyeLookY: 0.02,
+      blinkTopL: 1.0,
+      blinkTopR: 1.0,
+      blinkBotL: 0.86,
+      blinkBotR: 0.86,
+      pupilScale: 1.12,
+      browHappy: 0.62,
+      browHappyL: 0.62,
+      browHappyR: 0.62,
+    },
+    mouth: {
+      Smile: 0.74,
+    },
+    hand: {
+      Buka: 0.90,
+    },
+    bones: {
+      Chest: [2, -6, 0],
+      Head: [2, 8, -3],
+      "UpperArm.L": [-22, 8, -46],
+      "Forearm.L": [-54, 0, -24],
+      "UpperArm.R": [-22, -8, 46],
+      "Forearm.R": [-54, 0, 24],
+    },
+  },
+  {
+    id: "chair_worried_gasp",
+    title: "Tegang Mendongak Khawatir & Kepal Tangan Di Dada",
+    category: "Takut",
+    refImage: "/references/bluey-reference/expressions/pins/pin_918241811503012110.jpg",
+    refLabel: "Pinterest #918241811503012110 · Takut / Cemas Mendongak",
+    expr: "mata menatap panik ke atas samping, alis naik memelas cemas, mulut sedikit terbuka tegang",
+    gesture: "duduk condong menghindari ancaman sambil menggenggam erat kedua tangan di depan leher",
+    moment: "saat ketakutan melihat sesuatu yang tinggi atau menunggu kabar menegangkan",
+    defaultCamera: "full",
+    face: {
+      eyeLookX: -0.18,
+      eyeLookY: 0.16,
+      blinkTopL: 1.0,
+      blinkTopR: 1.0,
+      blinkBotL: 0.88,
+      blinkBotR: 0.88,
+      pupilScale: 1.06,
+      browSad: 0.86,
+      browSadL: 0.86,
+      browSadR: 0.86,
+    },
+    mouth: {
+      "Jaw Open": 0.36,
+      "Mouth I": 0.45,
+      Frown: 0.56,
+      Smile: 0.0,
+    },
+    hand: {
+      Genggam: 0.92,
+    },
+    bones: {
+      Spine: [8, -14, -6],
+      Chest: [8, -10, -4],
+      Head: [-14, 22, 8],
+      "Ear.L": [6, 0, 8],
+      "Ear.R": [6, 0, -8],
+      "UpperArm.L": [-50, 18, 28],
+      "Forearm.L": [-72, -14, 42],
+      "UpperArm.R": [-50, -18, -28],
+      "Forearm.R": [-72, 14, -42],
+      "Thigh.L": [-32, 0, -6],
+      "Shin.L": [38, 0, 0],
+      "Thigh.R": [-32, 0, 6],
+      "Shin.R": [38, 0, 0],
+    },
+  },
+  {
+    id: "puffed_cheeks_chew",
+    title: "Mulut Penuh Mengunyah Nikmat (Hmm Nyam!)",
+    category: "Lain-lain",
+    refImage: "/references/bluey-reference/expressions/pins/pin_1073756736184574125.jpg",
+    refLabel: "Pinterest #1073756736184574125 · Lain-lain / Mengunyah Pipi Penuh",
+    expr: "mata santai melirik ke bawah piring, alis terangkat puas, mulut menggembung mengatup penuh makanan",
+    gesture: "tangan kanan diangkat sedikit ke depan seperti memegang garpu saat asyik mengunyah",
+    moment: "saat menikmati sarapan roti panggang dengan mulut penuh dan pipi mengembung",
+    defaultCamera: "medium",
+    face: {
+      eyeLookX: 0.14,
+      eyeLookY: -0.06,
+      blinkTopL: 0.94,
+      blinkTopR: 0.94,
+      blinkBotL: 0.84,
+      blinkBotR: 0.84,
+      browHappy: 0.48,
+      browHappyL: 0.48,
+      browHappyR: 0.48,
+    },
+    mouth: {
+      "Mouth MBP": 0.82,
+      "Mouth U": 0.48,
+      Smile: 0.18,
+    },
+    hand: {
+      Genggam: 0.85,
+    },
+    bones: {
+      Chest: [2, 8, 0],
+      Head: [4, -10, -3],
+      "UpperArm.R": [-44, 0, 12],
+      "Forearm.R": [-66, 0, -14],
+    },
+  },
+  {
+    id: "chill_smug_lean",
+    title: "Menyandar Santai & Nyengir Tenang (Asyik Nih)",
+    category: "Smug / Cheeky",
+    refImage: "/references/bluey-reference/expressions/pins/pin_1001628773368133618.jpg",
+    refLabel: "Pinterest #1001628773368133618 · Smug / Menyandar Santai",
+    expr: "kelopak atas turun santai separuh mata, tatapan melirik tenang ke samping, senyum tipis puas",
+    gesture: "bahu menyandar miring santai dengan siku kanan bertumpu rileks di samping badan",
+    moment: "saat bersantai menikmati hidangan atau mengamati situasi dengan penuh percaya diri",
+    defaultCamera: "medium",
+    face: {
+      eyeLookX: 0.22,
+      eyeLookY: 0.0,
+      blinkTopL: 0.50,
+      blinkTopR: 0.50,
+      blinkBotL: 0.88,
+      blinkBotR: 0.88,
+      lidTilt: 0.12,
+      browHappyL: 0.45,
+      browHappyR: 0.22,
+    },
+    mouth: {
+      Smile: 0.76,
+      "Smirk.L": 0.48,
+    },
+    hand: {
+      Buka: 0.55,
+    },
+    bones: {
+      Chest: [-4, 14, -8],
+      Head: [2, -16, 4],
+      "UpperArm.R": [-12, -10, 68],
+      "Forearm.R": [-42, 0, -48],
+      "UpperArm.L": [6, 0, -14],
+    },
+  },
+  {
+    id: "slumped_fist_chin",
+    title: "Murung Tangan Di Dagu & Mata Berat (Sedih Terdiam)",
+    category: "Sedih",
+    refImage: "/references/bluey-reference/expressions/pins/pin_696369161162794527.jpg",
+    refLabel: "Pinterest #696369161162794527 · Sedih / Murung Tangan Di Dagu",
+    expr: "kelopak mata turun berat melihat lesu ke bawah, alis sedih, sudut bibir turun murung",
+    gesture: "kepala menunduk murung dengan satu kepalan terangkat menyentuh dagu dan tangan lain lemas",
+    moment: "saat merasa kecewa atau kesepian hingga duduk terdiam sambil memegang dagu",
+    defaultCamera: "medium",
+    face: {
+      eyeLookX: 0.08,
+      eyeLookY: -0.16,
+      blinkTopL: 0.38,
+      blinkTopR: 0.38,
+      blinkBotL: 0.78,
+      blinkBotR: 0.78,
+      browSad: 0.72,
+      browSadL: 0.72,
+      browSadR: 0.72,
+    },
+    mouth: {
+      Frown: 0.76,
+      "Mouth MBP": 0.32,
+      Smile: 0.0,
+    },
+    hand: {
+      Genggam: 0.65,
+      Buka: 0.35,
+    },
+    bones: {
+      Spine: [8, 0, 0],
+      Chest: [12, 0, 0],
+      Head: [14, 10, -4],
+      "Ear.L": [12, 0, 12],
+      "Ear.R": [12, 0, -12],
+      "UpperArm.L": [-54, 16, 26],
+      "Forearm.L": [-78, 0, 28],
+      "UpperArm.R": [-18, 0, -14],
+      "Forearm.R": [-24, 0, -10],
+    },
+  },
+  {
+    id: "cozy_slumber_teeth",
+    title: "Tidur Pulas Tersenyum Nyaman (Selimut Hangat)",
+    category: "Mengantuk",
+    refImage: "/references/bluey-reference/expressions/pins/pin_998039967406671840.jpg",
+    refLabel: "Pinterest #998039967406671840 · Mengantuk / Tidur Nyaman",
+    expr: "kedua kelopak melengkung terpejam pulas, alis tenang rileks, senyum tidur hangat meringis tipis",
+    gesture: "kepala miring nyaman ke samping dengan kedua tangan terlipat hangat di depan dada",
+    moment: "saat terlelap nyenyak di balik selimut hangat sambil bermimpi indah",
+    defaultCamera: "medium",
+    face: {
+      eyesClosed: 1,
+      blinkTopL: 0.08,
+      blinkTopR: 0.08,
+      browHappy: 0.25,
+      browHappyL: 0.25,
+      browHappyR: 0.25,
+    },
+    mouth: {
+      Smile: 0.48,
+      "Mouth I": 0.36,
+      Grin: 0.24,
+    },
+    hand: {
+      Buka: 0.35,
+      Genggam: 0.45,
+    },
+    bones: {
+      Chest: [6, 8, -4],
+      Head: [14, -14, 12],
+      "Ear.L": [4, 0, 6],
+      "Ear.R": [6, 0, -8],
+      "UpperArm.L": [-42, 16, 28],
+      "Forearm.L": [-66, 0, 44],
+      "UpperArm.R": [-42, -16, -28],
+      "Forearm.R": [-66, 0, -44],
     },
   },
 ]);
@@ -3252,7 +3748,7 @@ const SCENE_ACTING_SPECS = {
   tiptoe_sneak: { tail: "tuck_alert", mode: "sneak_tiptoe", speed: 1.0 },
   ear_tug_scared: { tail: "tuck_alert", mode: "ear_tug_tremble", speed: 1.15 },
   grit_furious_glare: { tail: "angry_flick", mode: "grit_stalk", speed: 1.05 },
-  puddle_step_smile: { tail: "happy_wag", mode: "puddle_dip", speed: 0.95 },
+  diamond_squint_scowl: { tail: "angry_flick", mode: "squint_glare", speed: 0.9 },
   spit_shock_recoil: { tail: "tuck_alert", mode: "spit_recoil", speed: 1.15 },
   proud_eager_fists: { tail: "fast_wag", mode: "proud_cheer_bob", speed: 1.05 },
   welcome_open_hug: { tail: "happy_wag", mode: "welcome_hug_sway", speed: 0.95 },
@@ -3261,6 +3757,18 @@ const SCENE_ACTING_SPECS = {
   eye_roll_exhausted: { tail: "droop_sigh", mode: "tired_slump", speed: 0.8 },
   guilty_look_away: { tail: "droop_sigh", mode: "guilty_fidget", speed: 0.9 },
   laugh_reclined_relax: { tail: "fast_wag", mode: "recline_laugh", speed: 1.1 },
+  hands_under_eyes_worried: { tail: "tuck_alert", mode: "cheeks_tremble", speed: 1.0 },
+  cry_shut_curl: { tail: "droop_sigh", mode: "cry_shut_sob", speed: 0.85 },
+  scream_fists_chest: { tail: "tuck_alert", mode: "startle_panic", speed: 1.2 },
+  sit_floor_v_happy: { tail: "happy_wag", mode: "floor_sit_bob", speed: 1.0 },
+  lie_awake_sulking: { tail: "droop_sigh", mode: "sulking_breathe", speed: 0.75 },
+  sparkling_starry_fists: { tail: "fast_wag", mode: "sparkle_cheer", speed: 1.1 },
+  shy_open_paws_bingo: { tail: "happy_wag", mode: "welcome_hug_sway", speed: 0.95 },
+  chair_worried_gasp: { tail: "tuck_alert", mode: "chair_gasp", speed: 1.05 },
+  puffed_cheeks_chew: { tail: "happy_wag", mode: "chew_munch", speed: 1.0 },
+  chill_smug_lean: { tail: "shy_sway", mode: "smug_lean", speed: 0.85 },
+  slumped_fist_chin: { tail: "droop_sigh", mode: "slump_fist_sigh", speed: 0.8 },
+  cozy_slumber_teeth: { tail: "droop_sigh", mode: "cozy_dream_breath", speed: 0.7 },
 };
 
 /**
@@ -3675,14 +4183,6 @@ export function evaluateBlueyPopoScene(id, phase01, durationSec = 3.6, options =
     addBoneDelta(res.bones, "UpperArm.L", -puff * 4.0 * p, 0, 0);
     addBoneDelta(res.bones, "UpperArm.R", -puff * 4.0 * p, 0, 0);
     res.mouth.Snarl = clamp01((res.mouth.Snarl || 0) * (0.80 + 0.20 * puff));
-  } else if (spec.mode === "puddle_dip") {
-    const dip = 0.5 + 0.5 * Math.sin(tau * 1.35);
-    const sw = Math.sin(tau * 0.7);
-    addBoneDelta(res.bones, "Head", 2.0 * s + dip * 3.0 * p, sw * 3.5 * p, sw * 2.5 * p);
-    addBoneDelta(res.bones, "Thigh.R", -dip * 7.5 * p, 0, 0);
-    addBoneDelta(res.bones, "Shin.R", dip * 5.0 * p, 0, 0);
-    addBoneDelta(res.bones, "UpperArm.L", 0, 0, -sw * 6.0 * p);
-    addBoneDelta(res.bones, "UpperArm.R", 0, 0, sw * 6.0 * p);
   } else if (spec.mode === "spit_recoil") {
     const burst = Math.sin(Math.PI * clamp01((env.phase01 - 0.14) / 0.45));
     const jit = Math.sin(tau * 3.5);
@@ -3723,6 +4223,70 @@ export function evaluateBlueyPopoScene(id, phase01, durationSec = 3.6, options =
     addBoneDelta(res.bones, "Head", -chuck * 4.5 * p, Math.sin(tau * 1.3) * 3.5 * p, Math.cos(tau * 2.2) * 3.0 * p);
     res.mouth["Jaw Open"] = clamp01((res.mouth["Jaw Open"] || 0) + (chuck - 0.45) * 0.22 * p);
     res.mouth.Laugh = clamp01((res.mouth.Laugh || 0) + (chuck - 0.4) * 0.16 * p);
+  } else if (spec.mode === "cheeks_tremble") {
+    const trem = Math.sin(tau * 3.6);
+    const sway = Math.sin(tau * 0.9);
+    addBoneDelta(res.bones, "Head", 2.5 * s + trem * 1.1 * p, sway * 3.2 * p, trem * 1.6 * p);
+    addBoneDelta(res.bones, "Forearm.L", trem * 2.5 * p, 0, 0);
+    addBoneDelta(res.bones, "Forearm.R", trem * 2.5 * p, 0, 0);
+    res.face.eyeLookX = Math.max(-0.36, Math.min(0.36, res.face.eyeLookX + sway * 0.06 * p));
+  } else if (spec.mode === "cry_shut_sob") {
+    const sob = Math.abs(Math.sin(tau * 1.05));
+    addBoneDelta(res.bones, "Chest", sob * 3.5 * p, 0, 0);
+    addBoneDelta(res.bones, "Head", 3.0 * s + sob * 3.5 * p, Math.sin(tau * 2.1) * 1.6 * p, Math.sin(tau * 1.05) * 2.5 * p);
+    res.mouth.Quiver = clamp01((res.mouth.Quiver || 0) + sob * 0.28 * p);
+    res.face.watery = Math.max(res.face.watery || 0, 0.85 * p);
+  } else if (spec.mode === "floor_sit_bob") {
+    const sw = Math.sin(tau * 0.95);
+    const bob = Math.abs(Math.sin(tau * 1.9));
+    addBoneDelta(res.bones, "Chest", bob * 2.0 * p, sw * 2.5 * p, sw * 2.2 * p);
+    addBoneDelta(res.bones, "Head", 2.0 * s - bob * 1.8 * p, -sw * 3.5 * p, sw * 2.5 * p);
+    addBoneDelta(res.bones, "Thigh.L", 0, 0, -sw * 3.5 * p);
+    addBoneDelta(res.bones, "Thigh.R", 0, 0, sw * 3.5 * p);
+  } else if (spec.mode === "sulking_breathe") {
+    const br = Math.sin(tau * 0.55);
+    const glance = Math.sin(tau * 0.7);
+    addBoneDelta(res.bones, "Chest", br * 2.4 * p, 0, 0);
+    addBoneDelta(res.bones, "Head", br * 1.6 * p, glance * 2.2 * p, 0);
+    res.face.eyeLookX = Math.max(-0.36, Math.min(0.36, res.face.eyeLookX + glance * 0.08 * p));
+  } else if (spec.mode === "sparkle_cheer") {
+    const bob = Math.abs(Math.sin(tau * 2.4));
+    const shimmer = 0.5 + 0.5 * Math.sin(tau * 2.0);
+    addBoneDelta(res.bones, "Chest", -2.5 * s + bob * 2.2 * p, 0, Math.sin(tau * 1.2) * 2.0 * p);
+    addBoneDelta(res.bones, "Head", -2.5 * s - bob * 1.8 * p, Math.sin(tau * 0.8) * 2.5 * p, 0);
+    addBoneDelta(res.bones, "Forearm.L", -bob * 4.5 * p, 0, 0);
+    addBoneDelta(res.bones, "Forearm.R", -bob * 4.5 * p, 0, 0);
+    res.face.sparkle = clamp01((res.face.sparkle || 0) * (0.85 + 0.15 * shimmer));
+    res.face.pupilScale = Math.max(0.55, Math.min(1.65, res.face.pupilScale + 0.05 * shimmer * p));
+  } else if (spec.mode === "chair_gasp") {
+    const trem = Math.sin(tau * 2.8);
+    const sw = Math.sin(tau * 0.9);
+    addBoneDelta(res.bones, "Chest", 2.5 * s + trem * 1.4 * p, sw * 2.5 * p, 0);
+    addBoneDelta(res.bones, "Head", -2.5 * s + trem * 1.8 * p, -sw * 3.0 * p, trem * 1.8 * p);
+    addBoneDelta(res.bones, "Forearm.L", trem * 2.5 * p, 0, 0);
+    addBoneDelta(res.bones, "Forearm.R", trem * 2.5 * p, 0, 0);
+  } else if (spec.mode === "chew_munch") {
+    const chew = 0.5 + 0.5 * Math.sin(tau * 2.6);
+    addBoneDelta(res.bones, "Head", chew * 2.6 * p, Math.sin(tau * 0.7) * 2.5 * p, Math.sin(tau * 1.3) * 1.8 * p);
+    addBoneDelta(res.bones, "Forearm.R", -chew * 3.5 * p, 0, 0);
+    res.mouth["Mouth MBP"] = clamp01((res.mouth["Mouth MBP"] || 0) * (0.72 + 0.28 * chew));
+    res.mouth["Mouth U"] = clamp01((res.mouth["Mouth U"] || 0) * (0.75 + 0.25 * (1 - chew)));
+  } else if (spec.mode === "smug_lean") {
+    const sway = Math.sin(tau * 0.65);
+    addBoneDelta(res.bones, "Chest", breath * 1.5, sway * 2.5 * p, sway * 2.0 * p);
+    addBoneDelta(res.bones, "Head", breath * 1.2, -sway * 3.0 * p, sway * 2.0 * p);
+    res.face.eyeLookX = Math.max(-0.36, Math.min(0.36, res.face.eyeLookX + sway * 0.05 * p));
+  } else if (spec.mode === "slump_fist_sigh") {
+    const sigh = Math.sin(tau * 0.55);
+    addBoneDelta(res.bones, "Chest", 3.0 * s + sigh * 2.8 * p, 0, 0);
+    addBoneDelta(res.bones, "Head", 3.5 * s + sigh * 2.4 * p, Math.sin(tau * 0.4) * 2.0 * p, 0);
+    addBoneDelta(res.bones, "Forearm.L", sigh * 2.5 * p, 0, 0);
+  } else if (spec.mode === "cozy_dream_breath") {
+    const br = Math.sin(tau * 0.48);
+    addBoneDelta(res.bones, "Chest", br * 2.4 * p, 0, 0);
+    addBoneDelta(res.bones, "Head", br * 1.8 * p, Math.cos(tau * 0.35) * 1.8 * p, br * 1.5 * p);
+    addBoneDelta(res.bones, "Ear.L", br * 1.8 * p, 0, br * 1.5 * p);
+    addBoneDelta(res.bones, "Ear.R", br * 1.8 * p, 0, -br * 1.5 * p);
   } else {
     // smug_banter / proud_puff / angry_huff / bored_huff / shy_fidget / shrug_fidget
     const sw = Math.sin(tau * 0.85);

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { read, skeleton } from "./glb.mjs";
 
 const json = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
-const manifest = (id) => json("shared/animations/" + id + "_manifest.json");
+const manifest = (id) => json("project/showcase/animations/" + id + "_manifest.json");
 const title = (id) => id.replace(/[-_]/g, " ").replace(/^./, (c) => c.toUpperCase());
 
 // Each yield owns one sampled skeleton. Do not merge by display name:
@@ -47,9 +47,11 @@ export function* library() {
     ["ido", "AN_Ido_Expressive_Baked"],
     ["naoki", "AN_Naoki_Expressive_192f"],
   ]) {
-    const file = id === "ido" ? "ido/ido_2d.glb" : "naoki/naoki_final.glb";
+    const file = id === "ido"
+      ? "project/poc_bingo/animations/ido_2d_anims.glb"
+      : "shared/archive/characters/naoki/naoki_final.glb";
     yield* named(
-      "shared/characters/" + file,
+      file,
       "Dance 192f",
       [{ action: only, title: title(id) + " · Dance 192f" }],
       { only },
@@ -57,9 +59,9 @@ export function* library() {
   }
   yield* pack(manifest("actorcore").naoki, "ActorCore");
   for (const [person, record] of Object.entries(k200)) {
-    const faces = json("shared/animations/katalog200_" + person + "_face.json").clips;
+    const faces = json("project/showcase/animations/katalog200_" + person + "_face.json").clips;
     for (const letter of record.categories) {
-      const file = "shared/animations/katalog200_" + person + "_" + letter.toLowerCase() + ".glb";
+      const file = "project/showcase/animations/katalog200_" + person + "_" + letter.toLowerCase() + ".glb";
       yield* named(file, "K200 · " + letter + " · " + title(person), record.clips, { faces });
     }
   }

@@ -34,7 +34,7 @@
     loader.setDRACOLoader(dracoLoader);
 
     const dump = {};
-    loader.load("/shared/characters/naoki/naoki_2d.glb", async (gltf) => {
+    loader.load("/project/poc_bingo/characters/naoki/naoki_2d.glb", async (gltf) => {
       try {
         gltf.scene.updateMatrixWorld(true);
         const norm = (s) => s.replace(/\s+/g, "_").replace(/[.\[\]:\/]/g, "");

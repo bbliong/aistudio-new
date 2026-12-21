@@ -7,7 +7,7 @@ import { motionSceneSvg } from "../engine/motion_svg.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const ANIM = path.join(REPO_ROOT, "shared", "animations");
+const ANIM = path.join(REPO_ROOT, "project/showcase", "animations");
 
 function glbAnimations(file) {
   const buf = fs.readFileSync(file);

@@ -31,7 +31,7 @@ const args = process.argv.slice(2);
 const glbIdx = args.indexOf("--glb");
 const charIdx = args.indexOf("--char");
 const charArg = charIdx >= 0 ? args[charIdx + 1] : "ido";
-const glbRel = glbIdx >= 0 ? args[glbIdx + 1] : `shared/characters/${charArg}/${charArg}_meshy_4.glb`;
+const glbRel = glbIdx >= 0 ? args[glbIdx + 1] : `project/showcase/characters/${charArg}/${charArg}_meshy_4.glb`;
 const asset = read(glbRel);
 const rig = skeleton(asset);
 const scale = Math.max(0.25, Math.abs(rig.bones.Head.origin.y) / 0.637);

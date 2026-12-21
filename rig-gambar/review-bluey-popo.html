@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23f97316'/></svg>" />
-  <title>Review 68 Ekspresi Bluey → Popo (3D-to-2D)</title>
+  <title>Review 80 Ekspresi Bluey → Popo (3D-to-2D)</title>
   <style>
     :root {
       --bg: #fdf6ec;
@@ -377,11 +377,11 @@
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-title">Review 68 Ekspresi Bluey → Popo (3D-to-2D)</div>
-      <div class="brand-sub">Perbandingan side-by-side 68 referensi unik Bluey lintas seluruh kategori emosi &amp; gestur pada rig 54-tulang + alis + shader mata + morph mulut Popo</div>
+      <div class="brand-title">Review 80 Ekspresi Bluey → Popo (3D-to-2D)</div>
+      <div class="brand-sub">Perbandingan side-by-side 80 referensi unik Bluey lintas seluruh kategori emosi &amp; gestur pada rig 54-tulang + alis + shader mata + morph mulut Popo</div>
     </div>
     <div class="nav-links">
-      <span id="reviewSummary" class="review-summary">0/68 Sesuai</span>
+      <span id="reviewSummary" class="review-summary">0/80 Sesuai</span>
       <a href="/references/bluey-reference/expressions/index.html" target="_blank">Katalog Bluey ↗</a>
       <a href="/showcase-karakter.html">Showcase Karakter ↗</a>
     </div>
@@ -536,14 +536,14 @@
 </div>
 
 <script type="module">
-  import { createThree2DStage } from "./engine/three_2d_stage.js?v=bluey28";
+  import { createThree2DStage } from "./engine/three_2d_stage.js?v=bluey32";
   import {
     BLUEY_POPO_SAMPLES,
     evaluateBlueyPopoSample,
     evaluateBlueyPopoScene,
     evaluateBlueyPopoTransition,
     getBlueyPopoSample,
-  } from "./engine/bluey_popo_samples.js?v=bluey28";
+  } from "./engine/bluey_popo_samples.js?v=bluey33";
 
   const $ = (id) => document.getElementById(id);
   const STORAGE_KEY = "halo_bluey_popo_review_v1";
@@ -917,7 +917,7 @@
 
   async function init() {
     selectSample(BLUEY_POPO_SAMPLES[0].id, false);
-    await stage.loadCharacter("/shared/characters/popo/popo_showcase_meta.json");
+    await stage.loadCharacter("/project/showcase/characters/popo/popo_showcase_meta.json");
     await stage.setBackground($("selBg").value);
     stage.setOutlineWidth(Number($("rngOutline").value));
     stage.setNprConfig({ cameraLensMm: 150, steppedFps: 0 });

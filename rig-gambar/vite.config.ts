@@ -5,7 +5,7 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 const REPO_ROOT = path.resolve(__dirname, '..');
-const SIBLING_MOUNTS = ['shared', 'references', 'blender'] as const;
+const SIBLING_MOUNTS = ['shared', 'references', 'blender', 'project'] as const;
 const MIME_BY_EXT: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -71,7 +71,7 @@ export default defineConfig(() => {
               fs.cpSync(srcPath, destPath, {recursive: true, force: true});
             }
           }
-          const siblingDirs = ['shared', 'references/characters', 'references/backgrounds'];
+          const siblingDirs = ['shared', 'project', 'references/characters', 'references/backgrounds'];
           for (const rel of siblingDirs) {
             const srcPath = path.resolve(REPO_ROOT, rel);
             const destPath = path.resolve(distDir, rel);

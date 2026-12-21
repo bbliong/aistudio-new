@@ -1,0 +1,7 @@
+node_modules/
+.chrome-profile/
+.chrome-profile-*/
+downloads/
+logs/
+screenshots/
+state/

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preload" as="fetch" crossorigin href="/shared/animations/katalog200_manifest.json" />
+  <link rel="preload" as="fetch" crossorigin href="/project/showcase/animations/katalog200_manifest.json" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23f59e0b'/></svg>" />
   <title>Katalog 200 — Preview Gerakan &amp; Ekspresi</title>
   <style>
@@ -159,8 +159,8 @@
 
   const $ = (id) => document.getElementById(id);
   const CHARS = {
-    popo: { name: "Popo", sub: "Kucing · A/C/D", metaUrl: "/shared/characters/popo/popo_showcase_meta.json" },
-    naoki: { name: "Naoki", sub: "Bayi · B/D", metaUrl: "/shared/characters/naoki/naoki_2d_flat_meta.json" },
+    popo: { name: "Popo", sub: "Kucing · A/C/D", metaUrl: "/project/showcase/characters/popo/popo_showcase_meta.json" },
+    naoki: { name: "Naoki", sub: "Bayi · B/D", metaUrl: "/project/showcase/characters/naoki/naoki_2d_flat_meta.json" },
   };
   const CAT_LABEL = { A: "A · Kucing (50)", B: "B · Bayi (50)",
     C: "C · Kartun Anak (50)", D: "D · Ekspresi (50)" };
@@ -168,7 +168,7 @@
   let stage = null, stagePromise = null, stageReadyFor = "";
   function ensureStage() {
     if (!stagePromise) {
-      stagePromise = import("./engine/three_2d_stage.js?v=original7").then((m) => {
+      stagePromise = import("./engine/three_2d_stage.js?v=original10").then((m) => {
         stage = m.createThree2DStage($("stageCanvas"), { batchFrames: true });
         stage.onFrame(onStageFrame);
         stage.resize(); stage.start();
@@ -367,9 +367,9 @@
         manifest.characters[charId].glbByCategory[cat])];
       if (!faceTracks[charId]) {
         jobs.push(
-          fetch(`/shared/animations/katalog200_${charId}_face.json`).then((r) => r.json())
+          fetch(`/project/showcase/animations/katalog200_${charId}_face.json`).then((r) => r.json())
             .then((j) => { faceTracks[charId] = j; }),
-          fetch(`/shared/animations/katalog200_${charId}_hands.json`).then((r) => r.json())
+          fetch(`/project/showcase/animations/katalog200_${charId}_hands.json`).then((r) => r.json())
             .then((j) => { handTracks[charId] = j; }));
       }
       await Promise.all(jobs);
@@ -388,7 +388,7 @@
     try {
       await ensureStage();
       await Promise.all([
-        stage.loadCharacter(CHARS[charId].metaUrl),
+        stage.loadCharacter(CHARS[charId].metaUrl, { skipAnimationLibrary: true }),
         ensureCategoryLoaded(charId, cat),
       ]);
       if (seq !== selectSeq) return;
@@ -453,7 +453,7 @@
 
   (async () => {
     try {
-      manifest = await fetch("/shared/animations/katalog200_manifest.json")
+      manifest = await fetch("/project/showcase/animations/katalog200_manifest.json")
         .then((r) => r.json());
       const cat = params.get("kategori");
       if (manifest.characters[activeChar].categories.includes(cat)) activeCat = cat;

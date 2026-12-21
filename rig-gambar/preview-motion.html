@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preload" as="fetch" crossorigin href="/shared/animations/mesh2motion_manifest.json" />
+  <link rel="preload" as="fetch" crossorigin href="/project/showcase/animations/mesh2motion_manifest.json" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23f59e0b'/></svg>" />
   <title>Preview Motion — Naoki &amp; Popo</title>
   <style>
@@ -141,11 +141,11 @@
   const $ = (id) => document.getElementById(id);
   const CHARS = {
     naoki: { name: "Naoki", sub: "Bayi · motion human",
-             metaUrl: "/shared/characters/naoki/naoki_2d_flat_meta.json" },
+             metaUrl: "/project/showcase/characters/naoki/naoki_2d_flat_meta.json" },
     "naoki-mixamo": { name: "Naoki · Mixamo", sub: "Bayi · motion Mixamo",
-             metaUrl: "/shared/characters/naoki/naoki_2d_flat_meta.json" },
+             metaUrl: "/project/showcase/characters/naoki/naoki_2d_flat_meta.json" },
     popo: { name: "Popo", sub: "Kucing · motion fox",
-            metaUrl: "/shared/characters/popo/popo_showcase_meta.json" },
+            metaUrl: "/project/showcase/characters/popo/popo_showcase_meta.json" },
   };
   const LABEL = {
     "idle-a":"Diam santai","idle-talking":"Bicara sambil berdiri","idle-listening":"Mendengarkan",
@@ -200,7 +200,7 @@
   let stage = null, stagePromise = null, stageReadyFor = "";
   function ensureStage() {
     if (!stagePromise) {
-      stagePromise = import("./engine/three_2d_stage.js?v=original7").then((m) => {
+      stagePromise = import("./engine/three_2d_stage.js?v=original10").then((m) => {
         stage = m.createThree2DStage($("stageCanvas"), { batchFrames: true });
         stage.resize(); stage.start();
         window.addEventListener("resize", () => stage.resize());
@@ -289,7 +289,7 @@
     try {
       await ensureStage();
       await Promise.all([
-        stage.loadCharacter(CHARS[charId].metaUrl),
+        stage.loadCharacter(CHARS[charId].metaUrl, { skipAnimationLibrary: true }),
         ...(charId === "naoki-mixamo"
           ? [stage.loadAnimationLibrary(versionedGlb(mixManifest.naoki))]
           : [stage.loadAnimationLibrary(versionedGlb(manifest[charId]))]),
@@ -332,9 +332,9 @@
   (async () => {
     try {
       [manifest, acManifest, mixManifest] = await Promise.all([
-        fetch("/shared/animations/mesh2motion_manifest.json", { cache: "no-cache" }).then((r) => r.json()),
-        fetch("/shared/animations/actorcore_manifest.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).catch(() => null),
-        fetch("/shared/animations/mixamo_manifest.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).catch(() => null),
+        fetch("/project/showcase/animations/mesh2motion_manifest.json", { cache: "no-cache" }).then((r) => r.json()),
+        fetch("/project/showcase/animations/actorcore_manifest.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).catch(() => null),
+        fetch("/project/showcase/animations/mixamo_manifest.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).catch(() => null),
       ]);
       const total = Object.keys(CHARS).reduce((n, id) => n + clipsOf(id).length, 0);
       $("totalPill").textContent = `${total} klip terpasang`;

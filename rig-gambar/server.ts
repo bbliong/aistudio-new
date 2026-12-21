@@ -185,7 +185,7 @@ async function startServer(): Promise<void> {
   });
 
   const repoRoot = path.resolve(__dirname, "..");
-  for (const mount of ["shared", "references", "blender"]) {
+  for (const mount of ["shared", "references", "blender", "project"]) {
     app.use(`/${mount}`, express.static(path.join(repoRoot, mount)));
   }
 

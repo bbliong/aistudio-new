@@ -13,7 +13,7 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 test("manifest preview-motion membawa glbHash yang cocok dengan isi GLB", () => {
   for (const name of ["mesh2motion_manifest.json", "actorcore_manifest.json", "mixamo_manifest.json"]) {
     const manifest = JSON.parse(fs.readFileSync(
-      path.join(REPO_ROOT, "shared/animations", name), "utf8"));
+      path.join(REPO_ROOT, "project/showcase/animations", name), "utf8"));
     for (const [char, entry] of Object.entries(manifest)) {
       const glbPath = path.join(REPO_ROOT, entry.glb.replace(/^\/+/, ""));
       const hash = crypto.createHash("sha256")

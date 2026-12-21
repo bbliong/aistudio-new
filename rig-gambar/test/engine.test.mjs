@@ -2463,16 +2463,16 @@ test("three_2d_stage.js pure helpers and Bingo 3D-to-2D PoC assets validate clea
   assert.equal(resolveHaloMeshRole("MataR_2", "SM_MataR").role, "eye");
   assert.equal(resolveHaloMeshRole("Alis.L").role, "overlay");
 
-  const popoMeta = readJson("shared/characters/popo/popo_2d_meta.json");
+  const popoMeta = readJson("project/poc_bingo/characters/popo/popo_2d_meta.json");
   assert.equal(popoMeta.id, "popo_2d");
   assert.equal(popoMeta.frameCount, 192);
   assert.equal(popoMeta.eyeShader, "popo_expressive");
   assert.equal(popoMeta.smileLidKeys.length, 192);
   assert.equal(popoMeta.blinkCoverKeys.length, 192);
-  assert.ok(fs.existsSync(resolveAsset("shared/characters/popo/popo_2d.glb")));
+  assert.ok(fs.existsSync(resolveAsset("project/poc_bingo/characters/popo/popo_2d.glb")));
 
   for (const catId of ["bambang", "belang", "bobol", "cupi", "ido", "ireng", "pobi", "pobo", "poncat", "pontu"]) {
-    const cm = readJson(`shared/characters/${catId}/${catId}_2d_meta.json`);
+    const cm = readJson(`project/poc_bingo/characters/${catId}/${catId}_2d_meta.json`);
     assert.equal(cm.id, `${catId}_2d`);
     assert.equal(cm.rigType, "halo_cat");
     assert.equal(cm.eyeShader, "halo_expressive");
@@ -2481,16 +2481,16 @@ test("three_2d_stage.js pure helpers and Bingo 3D-to-2D PoC assets validate clea
     assert.equal(cm.blinkCoverKeys?.length, 192, `${catId} has blinkCoverKeys`);
     assert.equal(cm.eyelidColors?.L?.length, 3, `${catId} has L eyelid fur color`);
     assert.equal(cm.eyelidColors?.R?.length, 3, `${catId} has R eyelid fur color`);
-    assert.ok(fs.existsSync(resolveAsset(`shared/characters/${catId}/${catId}_2d.glb`)), `${catId}_2d.glb exists`);
+    assert.ok(fs.existsSync(resolveAsset(`project/poc_bingo/characters/${catId}/${catId}_2d.glb`)), `${catId}_2d.glb exists`);
   }
 
-  const naokiMeta = readJson("shared/characters/naoki/naoki_2d_meta.json");
+  const naokiMeta = readJson("project/poc_bingo/characters/naoki/naoki_2d_meta.json");
   assert.equal(naokiMeta.id, "naoki_2d");
   assert.equal(naokiMeta.frameCount, 192);
   assert.equal(naokiMeta.eyeShader, "halo_expressive");
   assert.equal(naokiMeta.smileLidKeys?.length, 192);
   assert.equal(naokiMeta.outlineColor?.length, 3);
-  assert.ok(fs.existsSync(resolveAsset("shared/characters/naoki/naoki_2d.glb")));
+  assert.ok(fs.existsSync(resolveAsset("project/poc_bingo/characters/naoki/naoki_2d.glb")));
   assert.equal(resolveHaloMeshRole("Naoki • jaket").outlineId, 0.2);
   assert.equal(resolveHaloMeshRole("Naoki • kepala dan telinga").outlineId, 0.3);
   assert.equal(resolveHaloMeshRole("Naoki • tangan").outlineId, 0.54);

@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0;background:#222;overflow:hidden}canvas{display:block;width:100vw;height:auto}header{color:#fff;font:13px monospace;padding:3px 8px}</style>
+<header><span id="info"></span></header>
+<canvas width="1280" height="520"></canvas>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
+
+const params = new URLSearchParams(location.search);
+const clipName = params.get("clip") || "AN_Mixamo_YmcaDance";
+const mode = params.get("mode") || "clean"; // clean | strip
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+function cleanWeights(mesh) {
+  const geo = mesh.geometry;
+  const pos = geo.attributes.position, si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight;
+  const names = mesh.skeleton.bones.map(b => b.name.replace(/\./g, ""));
+  const n = pos.count;
+  const out = new Float32Array(sw.array);
+  let touchedArm = 0, touchedTail = 0, stripped = 0;
+  for (let i = 0; i < n; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const ax = Math.abs(x), side = x >= 0 ? "L" : "R";
+    // tail region: root zone y<=0.33 & z<=-0.08, tail body y<=0.47 & z<=-0.245
+    const inTail = (y <= 0.33 && z <= -0.08) || (y <= 0.47 && z <= -0.245);
+    // arm multiplier
+    let mArm = 1;
+    if (y < 0.58) {
+      const mx = smooth(0.288, 0.312, ax);
+      const my = smooth(0.53, 0.58, y);
+      mArm = mx + (1 - mx) * my;
+    }
+    let sum = 0, hadArm = false, hadTail = false;
+    for (let k = 0; k < 4; k++) {
+      const w = sw.getComponent(i, k); if (!w) continue;
+      const nm = names[si.getComponent(i, k)];
+      let f = 1;
+      if (/^Tail/.test(nm)) { hadTail = true; if (!inTail) f = 0; }
+      else if (nm === "UpperArm" + side || nm === "Forearm" + side || nm === "Hand" + side) { hadArm = true; f = mArm; }
+      const nw = w * f;
+      out[4 * i + k] = nw; sum += nw;
+    }
+    if (hadArm && mArm < 1) touchedArm++;
+    if (hadTail && !inTail) touchedTail++;
+    if (Math.abs(sum - 1) > 1e-5) { stripped++; if (sum < 1e-8) console.warn("zero sum", i); }
+    if (sum > 0) for (let k = 0; k < 4; k++) out[4 * i + k] /= sum;
+  }
+  geo.setAttribute("skinWeight", new T.BufferAttribute(out, 4));
+  console.log("cleaned", mesh.name, { touchedArm, touchedTail, stripped });
+}
+
+let glb = await new GLTFLoader().loadAsync("/project/showcase/characters/ido/ido_meshy_2.glb?v=" + Date.now());
+let clip = glb.animations.find(a => a.name === clipName);
+if (!clip) clip = glb.animations.find(a => a.name === "Ido_Menoleh");
+document.getElementById("info").textContent = clip.name + " (" + clip.duration.toFixed(2) + "s)";
+
+const renderer = new T.WebGLRenderer({ canvas: document.querySelector("canvas"), antialias: true });
+renderer.setSize(1280, 520, false);
+const scene = new T.Scene();
+scene.background = new T.Color(0xffedc5);
+scene.add(new T.HemisphereLight(0xffffff, 0xffe3cc, 2.2));
+const sun = new T.DirectionalLight(0xfff2df, 1.4); sun.position.set(-2, 5, 3); scene.add(sun);
+
+const left = SkeletonUtils.clone(glb.scene);
+const right = SkeletonUtils.clone(glb.scene);
+right.traverse(o => { if (o.isSkinnedMesh && o.name.endsWith("Body")) cleanWeights(o); });
+const setups = [left, right].map((sc, i) => {
+  sc.position.x = i === 0 ? -0.54 : 0.54;
+  sc.rotation.y = 0.42;
+  scene.add(sc);
+  return { sc, mixer: new T.AnimationMixer(sc), action: null };
+});
+for (const s of setups) { s.action = s.mixer.clipAction(clip); s.action.play(); }
+
+const cam = new T.OrthographicCamera(-1.24, 1.24, 0.82, -0.92, 0.1, 20);
+cam.position.set(0, 0.66, 6); cam.lookAt(0, 0.66, 0);
+window.setT = (t) => { const tt = Math.min(t, clip.duration - 1e-4); for (const s of setups) s.mixer.setTime(tt); renderer.render(scene, cam); return tt; };
+window.numClips = glb.animations.length;
+window.clipNames = glb.animations.map(a => a.name);
+window.setT(Number(params.get("t") || 0));
+document.title = "ready";
+</script>

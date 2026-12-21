@@ -69,5 +69,5 @@ Hard-refresh halaman showcase (`Ctrl+Shift+R`) — angka tab "Gerakan (n)" dan c
 
 - Poster kartu dibuat progresif (beberapa detik awal masih gelap, lalu terisi sendiri); klik kartu memprioritaskan posternya
 - Screenshot halaman tidak menangkap canvas WebGL (keterbatasan capture, bukan bug) — di layar preview selalu tampil
-- **Naoki tidak terpengaruh**: `naoki_animations_all.fbx` (326 klip) memakai skeleton manusia yang berbeda; klip monster/rubah belum di-retarget ke Naoki
+- **Naoki memakai pipeline sendiri** (`naoki_evaluasi_pilihan.json`): `naoki_showcase_anims.glb` kini memuat **786 animasi** (648 klip Meshy AI hasil `rig-gambar/tools/retarget_meshy_bulk.mjs` + 137 skeletal lama + 1 morph mulut); `naoki_animations_all.fbx` masih berisi 329 klip lama. Retarget 648 klip Meshy AI memakai batch `rig-gambar/tools/meshy-auto/` → `retarget_meshy_bulk.mjs` → `build_showcase_manifest.mjs`; klip monster/rubah belum di-retarget ke Naoki.
 - Halaman evaluasi hanya membaca manifest — klip yang sudah dibuang tidak muncul lagi kecuali `evaluasi_pilihan.json` dipulihkan dan langkah 1–4 dijalankan ulang

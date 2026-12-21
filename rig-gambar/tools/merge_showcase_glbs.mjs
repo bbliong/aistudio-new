@@ -1,8 +1,7 @@
 /**
- * Merge skeletal animations from one or more animation-only GLBs into a target
- * showcase character GLB (`*_showcase.glb` or `naoki_remesh.glb`), matching
- * joints strictly via `skins[0].joints` so partner skeletons or duplicate node
- * names never collide.
+ * Merge skeletal animations from one or more animation-only GLBs into the
+ * separated shared animation-only libraries (`halo_showcase_anims.glb` and
+ * `naoki_showcase_anims.glb`), keeping character model GLBs animation-free.
  *
  * Usage:
  *   node rig-gambar/tools/merge_showcase_glbs.mjs --halo-src scratch/halo_276_clips.glb
@@ -130,27 +129,23 @@ function main() {
 
   const haloSrc = arg("--halo-src");
   if (haloSrc) {
-    const cats = arg("--cats", "all") === "all"
-      ? ALL_HALO_CATS
-      : arg("--cats").split(",").map((s) => s.trim().toLowerCase());
-    for (const cid of cats) {
-      const target = path.join("shared/characters", cid, `${cid}_showcase.glb`);
-      const res = mergeAnimationsIntoTarget(target, [{ file: haloSrc }], { replace: true });
-      console.log(`[merge-halo] ${cid.padEnd(8)} -> ${res.total} anims (${res.sizeMb.toFixed(2)} MB)`);
-    }
+    const target = "project/showcase/animations/halo_showcase_anims.glb";
+    const res = mergeAnimationsIntoTarget(target, [{ file: haloSrc }], { replace: true });
+    console.log(`[merge-halo] ${target} -> ${res.total} anims (${res.sizeMb.toFixed(2)} MB)`);
   }
 
   if (args.includes("--naoki")) {
-    const target = "shared/characters/naoki/naoki_remesh.glb";
+    const target = "project/showcase/animations/naoki_showcase_anims.glb";
     const sources = [
-      { file: "shared/animations/katalog200_naoki_b.glb" },
-      { file: "shared/animations/katalog200_naoki_d.glb" },
-      { file: "shared/animations/mesh2motion_naoki.glb" },
-      { file: "shared/animations/mixamo_naoki.glb" },
-      { file: "shared/animations/actorcore_naoki.glb" },
+      { file: "project/showcase/animations/katalog200_naoki_b.glb" },
+      { file: "project/showcase/animations/katalog200_naoki_d.glb" },
+      { file: "project/showcase/animations/mesh2motion_naoki.glb" },
+      { file: "project/showcase/animations/mixamo_naoki.glb" },
+      { file: "project/showcase/animations/actorcore_naoki.glb" },
+      { file: "shared/archive/animations/meshy_naoki.glb" },
     ];
     const res = mergeAnimationsIntoTarget(target, sources, { replace: false });
-    console.log(`[merge-naoki] naoki_remesh.glb -> ${res.total} anims (+${res.added} added, ${res.sizeMb.toFixed(2)} MB)`);
+    console.log(`[merge-naoki] ${target} -> ${res.total} anims (+${res.added} added, ${res.sizeMb.toFixed(2)} MB)`);
   }
 }
 

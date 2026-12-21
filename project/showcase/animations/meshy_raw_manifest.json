@@ -1,0 +1,5667 @@
+{
+ "version": 1,
+ "modelGlb": "/project/showcase/characters/naoki/naoki_meshy_raw.glb",
+ "animsGlb": "/project/showcase/animations/naoki_meshy_raw_anims.glb",
+ "modelHash": "81323334342d",
+ "animsHash": "f2024bb02715",
+ "source": "Meshy AI",
+ "license": "Meshy Pro + Mixamo + CC0 mesh2motion (lihat manifest showcase)",
+ "rig": {
+  "root": "SmartRigArmature",
+  "joints": 34,
+  "bonePrefix": "mixamorig:",
+  "retargeted": false
+ },
+ "defaultClip": "MESHY_Idle",
+ "fps": 30,
+ "clipCount": 688,
+ "packCounts": {
+  "meshy": 648,
+  "mixamo": 30,
+  "monster": 10
+ },
+ "retargetedPacks": [
+  {
+   "pack": "mixamo",
+   "count": 30,
+   "library": "/project/showcase/animations/naoki_showcase_anims.glb",
+   "clips": [
+    "AN_Mixamo_AnnoyedHeadShake",
+    "AN_Mixamo_BlowAKiss",
+    "AN_Mixamo_Boxing10",
+    "AN_Mixamo_CatwalkWalking",
+    "AN_Mixamo_Cheering2",
+    "AN_Mixamo_ChickenDance",
+    "AN_Mixamo_Clapping",
+    "AN_Mixamo_FastRun",
+    "AN_Mixamo_GangnamStyle",
+    "AN_Mixamo_HipHopDancing10",
+    "AN_Mixamo_Idle16",
+    "AN_Mixamo_JazzDancing3",
+    "AN_Mixamo_Jogging",
+    "AN_Mixamo_JumpingJacks",
+    "AN_Mixamo_Kicking6",
+    "AN_Mixamo_MacarenaDance",
+    "AN_Mixamo_Moonwalk",
+    "AN_Mixamo_PointingGesture",
+    "AN_Mixamo_RumbaDancing",
+    "AN_Mixamo_SalsaDancing10",
+    "AN_Mixamo_Salute",
+    "AN_Mixamo_Shrugging",
+    "AN_Mixamo_SillyDancing",
+    "AN_Mixamo_SillyDancing2",
+    "AN_Mixamo_VictoryIdle2",
+    "AN_Mixamo_Walk",
+    "AN_Mixamo_Walking13",
+    "AN_Mixamo_Waving2",
+    "AN_Mixamo_YmcaDance",
+    "AN_Mixamo_ZombieRun"
+   ]
+  },
+  {
+   "pack": "monster",
+   "count": 10,
+   "library": "/project/showcase/animations/halo_showcase_anims.glb",
+   "clips": [
+    "AN_Popo_kaiju_walk",
+    "AN_Popo_kaiju_roar",
+    "AN_Popo_kaiju_attack",
+    "AN_Popo_kaiju_tail_attack",
+    "AN_Popo_kaiju_idle",
+    "AN_Popo_dragon_walk",
+    "AN_Popo_dragon_roar",
+    "AN_Popo_dragon_fire_breath",
+    "AN_Popo_dragon_attack",
+    "AN_Popo_dragon_idle"
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "action": "MESHY_Sit_Thumbs_Up_Right",
+   "raw": "Sit_Thumbs_Up_Right",
+   "label": "Angkat Jempol Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 116,
+   "durationSec": 3.833
+  },
+  {
+   "action": "MESHY_Rifle_Aim_Turn_Right",
+   "raw": "Rifle_Aim_Turn_Right",
+   "label": "Arah Senapan ke Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 55,
+   "durationSec": 1.8
+  },
+  {
+   "action": "MESHY_kettlebell_swing",
+   "raw": "kettlebell_swing",
+   "label": "Ayunan Kettlebell (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 176,
+   "durationSec": 5.833
+  },
+  {
+   "action": "MESHY_Reaping_Swing",
+   "raw": "Reaping_Swing",
+   "label": "Ayunan Menuai (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 178,
+   "durationSec": 5.9
+  },
+  {
+   "action": "MESHY_Heavy_Hammer_Swing",
+   "raw": "Heavy_Hammer_Swing",
+   "label": "Ayunan Palu Berat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 56,
+   "durationSec": 1.833
+  },
+  {
+   "action": "MESHY_Indoor_Swing",
+   "raw": "Indoor_Swing",
+   "label": "Ayunan dalam ruangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 241,
+   "durationSec": 8
+  },
+  {
+   "action": "MESHY_Lie_Back_Leg_Swing",
+   "raw": "Lie_Back_Leg_Swing",
+   "label": "Ayunkan Kaki Saat Berbaring (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 74,
+   "durationSec": 2.433
+  },
+  {
+   "action": "MESHY_Swing_on_Rope_to_Ground",
+   "raw": "Swing_on_Rope_to_Ground",
+   "label": "Ayunkan di Tali ke Tanah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 131,
+   "durationSec": 4.333
+  },
+  {
+   "action": "MESHY_Backflip",
+   "raw": "Backflip",
+   "label": "Backflip (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 65,
+   "durationSec": 2.133
+  },
+  {
+   "action": "MESHY_Backflip_inplace",
+   "raw": "Backflip_inplace",
+   "label": "Backflip (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 65,
+   "durationSec": 2.133
+  },
+  {
+   "action": "MESHY_Backflip_and_Hooks",
+   "raw": "Backflip_and_Hooks",
+   "label": "Backflip dan Kait (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 176,
+   "durationSec": 5.833
+  },
+  {
+   "action": "MESHY_Backflip_and_Rise",
+   "raw": "Backflip_and_Rise",
+   "label": "Backflip dan bangkit (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_Wall_Flip",
+   "raw": "Wall_Flip",
+   "label": "Balik Dinding (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Arise",
+   "raw": "Arise",
+   "label": "Bangkit (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "frames": 56,
+   "durationSec": 1.833
+  },
+  {
+   "action": "MESHY_Wake_Up_and_Look_Up",
+   "raw": "Wake_Up_and_Look_Up",
+   "label": "Bangun dan Lihat ke Atas (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 106,
+   "durationSec": 3.5
+  },
+  {
+   "action": "MESHY_Cough_While_Sleeping",
+   "raw": "Cough_While_Sleeping",
+   "label": "Batuk Saat Tidur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 51,
+   "durationSec": 1.667
+  },
+  {
+   "action": "MESHY_SideLying_Reach_Help",
+   "raw": "SideLying_Reach_Help",
+   "label": "Berbaring Miring Meraih Bantuan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 441,
+   "durationSec": 14.667
+  },
+  {
+   "action": "MESHY_Lie_on_Chair_Sunbathe_and_Sleep",
+   "raw": "Lie_on_Chair_Sunbathe_and_Sleep",
+   "label": "Berbaring di kursi, berjemur dan tidur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 346,
+   "durationSec": 11.5
+  },
+  {
+   "action": "MESHY_Lie_Down_Hands_Spread",
+   "raw": "Lie_Down_Hands_Spread",
+   "label": "Berbaringlah, Tangan Terbuka (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 112,
+   "durationSec": 3.7
+  },
+  {
+   "action": "MESHY_Stand_Up1",
+   "raw": "Stand_Up1",
+   "label": "Berdiri 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 249,
+   "durationSec": 8.267
+  },
+  {
+   "action": "MESHY_Stand_Up10",
+   "raw": "Stand_Up10",
+   "label": "Berdiri 10 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 231,
+   "durationSec": 7.667
+  },
+  {
+   "action": "MESHY_Stand_Up2",
+   "raw": "Stand_Up2",
+   "label": "Berdiri 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 93,
+   "durationSec": 3.067
+  },
+  {
+   "action": "MESHY_Stand_Up3",
+   "raw": "Stand_Up3",
+   "label": "Berdiri 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 182,
+   "durationSec": 6.033
+  },
+  {
+   "action": "MESHY_Stand_Up4",
+   "raw": "Stand_Up4",
+   "label": "Berdiri 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 51,
+   "durationSec": 1.667
+  },
+  {
+   "action": "MESHY_Stand_Up5",
+   "raw": "Stand_Up5",
+   "label": "Berdiri 5 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 342,
+   "durationSec": 11.367
+  },
+  {
+   "action": "MESHY_Stand_Up6",
+   "raw": "Stand_Up6",
+   "label": "Berdiri 6 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 201,
+   "durationSec": 6.667
+  },
+  {
+   "action": "MESHY_Stand_Up7",
+   "raw": "Stand_Up7",
+   "label": "Berdiri 7 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 82,
+   "durationSec": 2.7
+  },
+  {
+   "action": "MESHY_Stand_Up8",
+   "raw": "Stand_Up8",
+   "label": "Berdiri 8 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b02_015-028.glb",
+   "frames": 71,
+   "durationSec": 2.333
+  },
+  {
+   "action": "MESHY_Stand_Up9",
+   "raw": "Stand_Up9",
+   "label": "Berdiri 9 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 74,
+   "durationSec": 2.433
+  },
+  {
+   "action": "MESHY_Happy_Sway_Standing",
+   "raw": "Happy_Sway_Standing",
+   "label": "Berdiri Bahagia Mengayun (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 301,
+   "durationSec": 10
+  },
+  {
+   "action": "MESHY_Stand_Talking_Angry",
+   "raw": "Stand_Talking_Angry",
+   "label": "Berdiri Berbicara Marah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 625,
+   "durationSec": 20.8
+  },
+  {
+   "action": "MESHY_Stand_Wave_and_Sit_Down",
+   "raw": "Stand_Wave_and_Sit_Down",
+   "label": "Berdiri Melambai dan Duduk (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 105,
+   "durationSec": 3.467
+  },
+  {
+   "action": "MESHY_Stand_Dodge",
+   "raw": "Stand_Dodge",
+   "label": "Berdiri Menghindar (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 43,
+   "durationSec": 1.4
+  },
+  {
+   "action": "MESHY_Stand_Dodge_1",
+   "raw": "Stand_Dodge_1",
+   "label": "Berdiri Menghindar 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Stand_Dodge_2",
+   "raw": "Stand_Dodge_2",
+   "label": "Berdiri Menghindar 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 69,
+   "durationSec": 2.267
+  },
+  {
+   "action": "MESHY_Stand_Dodge_3",
+   "raw": "Stand_Dodge_3",
+   "label": "Berdiri Menghindar 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 131,
+   "durationSec": 4.333
+  },
+  {
+   "action": "MESHY_Stand_and_Chat",
+   "raw": "Stand_and_Chat",
+   "label": "Berdiri dan Berbicara (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 156,
+   "durationSec": 5.167
+  },
+  {
+   "action": "MESHY_Stand_and_Drink",
+   "raw": "Stand_and_Drink",
+   "label": "Berdiri dan Minum (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 267,
+   "durationSec": 8.867
+  },
+  {
+   "action": "MESHY_Stand_on_Pole_and_Balance",
+   "raw": "Stand_on_Pole_and_Balance",
+   "label": "Berdiri di tiang dan seimbang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 56,
+   "durationSec": 1.833
+  },
+  {
+   "action": "MESHY_Stand_To_Side_Lying",
+   "raw": "Stand_To_Side_Lying",
+   "label": "Berdiri ke Samping Berbaring (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 291,
+   "durationSec": 9.667
+  },
+  {
+   "action": "MESHY_Stand_Cheer_and_Sit_Down",
+   "raw": "Stand_Cheer_and_Sit_Down",
+   "label": "Berdiri, Sorak, dan Duduk (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 105,
+   "durationSec": 3.467
+  },
+  {
+   "action": "MESHY_Stand_Clap_and_Sit_Down",
+   "raw": "Stand_Clap_and_Sit_Down",
+   "label": "Berdiri, tepuk tangan, dan duduk. (Meshy AI)",
+   "sourceFile": "naoki_meshy_b03_029-042.glb",
+   "frames": 126,
+   "durationSec": 4.167
+  },
+  {
+   "action": "MESHY_Swim_Forward",
+   "raw": "Swim_Forward",
+   "label": "Berenang ke Depan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 136,
+   "durationSec": 4.5
+  },
+  {
+   "action": "MESHY_swimming_to_edge",
+   "raw": "swimming_to_edge",
+   "label": "Berenang ke Pinggir (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 151,
+   "durationSec": 5
+  },
+  {
+   "action": "MESHY_Cheer_with_Both_Hands_Up",
+   "raw": "Cheer_with_Both_Hands_Up",
+   "label": "Berikan Sorakan dengan Kedua Tangan Diangkat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 57,
+   "durationSec": 1.867
+  },
+  {
+   "action": "MESHY_Cheer_with_Both_Hands",
+   "raw": "Cheer_with_Both_Hands",
+   "label": "Berikan semangat dengan kedua tangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 89,
+   "durationSec": 2.933
+  },
+  {
+   "action": "MESHY_Walking",
+   "raw": "Walking",
+   "label": "Berjalan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "builtin": true,
+   "frames": 32,
+   "durationSec": 1.033
+  },
+  {
+   "action": "MESHY_walking_2",
+   "raw": "walking_2",
+   "label": "Berjalan 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_walking_2_inplace",
+   "raw": "walking_2_inplace",
+   "label": "Berjalan 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Walk_Turn_Right_Idle_Style",
+   "raw": "Walk_Turn_Right_Idle_Style",
+   "label": "Berjalan Belok Kanan (Gaya Diam) (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 35,
+   "durationSec": 1.133
+  },
+  {
+   "action": "MESHY_Walk_Turn_Left",
+   "raw": "Walk_Turn_Left",
+   "label": "Berjalan Belok Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Walk_Turn_Left_with_Weapon",
+   "raw": "Walk_Turn_Left_with_Weapon",
+   "label": "Berjalan Belok Kiri dengan Senjata (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 67,
+   "durationSec": 2.2
+  },
+  {
+   "action": "MESHY_Walk_Fight_Back",
+   "raw": "Walk_Fight_Back",
+   "label": "Berjalan Bertarung Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 52,
+   "durationSec": 1.7
+  },
+  {
+   "action": "MESHY_Monster_Walk",
+   "raw": "Monster_Walk",
+   "label": "Berjalan Frankenstein (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 124,
+   "durationSec": 4.1
+  },
+  {
+   "action": "MESHY_Funky_Walk",
+   "raw": "Funky_Walk",
+   "label": "Berjalan Funky (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 57,
+   "durationSec": 1.867
+  },
+  {
+   "action": "MESHY_Elderly_Shaky_Walk",
+   "raw": "Elderly_Shaky_Walk",
+   "label": "Berjalan Goyah pada Orang Tua (Meshy AI)",
+   "sourceFile": "naoki_meshy_b04_043-056.glb",
+   "frames": 86,
+   "durationSec": 2.833
+  },
+  {
+   "action": "MESHY_Elderly_Shaky_Walk_inplace",
+   "raw": "Elderly_Shaky_Walk_inplace",
+   "label": "Berjalan Goyah pada Orang Tua (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 86,
+   "durationSec": 2.833
+  },
+  {
+   "action": "MESHY_Sneaky_Walk",
+   "raw": "Sneaky_Walk",
+   "label": "Berjalan Licik (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 86,
+   "durationSec": 2.833
+  },
+  {
+   "action": "MESHY_Sneaky_Walk_inplace",
+   "raw": "Sneaky_Walk_inplace",
+   "label": "Berjalan Licik (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 86,
+   "durationSec": 2.833
+  },
+  {
+   "action": "MESHY_Walk_Forward_While_Shooting",
+   "raw": "Walk_Forward_While_Shooting",
+   "label": "Berjalan Maju Sambil Menembak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 99,
+   "durationSec": 3.267
+  },
+  {
+   "action": "MESHY_Walk_Forward_with_Bow_Aimed",
+   "raw": "Walk_Forward_with_Bow_Aimed",
+   "label": "Berjalan Maju dengan Busur Ditujukan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 37,
+   "durationSec": 1.2
+  },
+  {
+   "action": "MESHY_Cautious_Crouch_Walk_Forward",
+   "raw": "Cautious_Crouch_Walk_Forward",
+   "label": "Berjalan Merendah dengan Hati-hati ke Depan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 35,
+   "durationSec": 1.133
+  },
+  {
+   "action": "MESHY_Cautious_Crouch_Walk_Forward_inplace",
+   "raw": "Cautious_Crouch_Walk_Forward_inplace",
+   "label": "Berjalan Merendah dengan Hati-hati ke Depan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 35,
+   "durationSec": 1.133
+  },
+  {
+   "action": "MESHY_Cautious_Crouch_Walk_Right_inplace",
+   "raw": "Cautious_Crouch_Walk_Right_inplace",
+   "label": "Berjalan Merendah dengan Hati-hati ke Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Cautious_Crouch_Walk_Left",
+   "raw": "Cautious_Crouch_Walk_Left",
+   "label": "Berjalan Merendah dengan Hati-hati ke Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Cautious_Crouch_Walk_Left_inplace",
+   "raw": "Cautious_Crouch_Walk_Left_inplace",
+   "label": "Berjalan Merendah dengan Hati-hati ke Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Crouch_Walk_with_Torch",
+   "raw": "Crouch_Walk_with_Torch",
+   "label": "Berjalan Merunduk dengan Obor (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 34,
+   "durationSec": 1.1
+  },
+  {
+   "action": "MESHY_Crouch_Walk_Left_with_Torch",
+   "raw": "Crouch_Walk_Left_with_Torch",
+   "label": "Berjalan Merunduk ke Kiri dengan Obor (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 35,
+   "durationSec": 1.133
+  },
+  {
+   "action": "MESHY_Crouch_Walk_Left_with_Torch_inplace",
+   "raw": "Crouch_Walk_Left_with_Torch_inplace",
+   "label": "Berjalan Merunduk ke Kiri dengan Obor (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 35,
+   "durationSec": 1.133
+  },
+  {
+   "action": "MESHY_Walk_Backward",
+   "raw": "Walk_Backward",
+   "label": "Berjalan Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b05_057-070.glb",
+   "frames": 27,
+   "durationSec": 0.867
+  },
+  {
+   "action": "MESHY_Walk_Backward_inplace",
+   "raw": "Walk_Backward_inplace",
+   "label": "Berjalan Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 27,
+   "durationSec": 0.867
+  },
+  {
+   "action": "MESHY_Walk_Backward_While_Shooting",
+   "raw": "Walk_Backward_While_Shooting",
+   "label": "Berjalan Mundur Sambil Menembak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Walk_Backward_While_Shooting_inplace",
+   "raw": "Walk_Backward_While_Shooting_inplace",
+   "label": "Berjalan Mundur Sambil Menembak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Bow",
+   "raw": "Walk_Backward_with_Bow",
+   "label": "Berjalan Mundur dengan Busur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Bow_inplace",
+   "raw": "Walk_Backward_with_Bow_inplace",
+   "label": "Berjalan Mundur dengan Busur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Bow_1",
+   "raw": "Walk_Backward_with_Bow_1",
+   "label": "Berjalan Mundur dengan Busur 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Bow_1_inplace",
+   "raw": "Walk_Backward_with_Bow_1_inplace",
+   "label": "Berjalan Mundur dengan Busur 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Bow_Aimed",
+   "raw": "Walk_Backward_with_Bow_Aimed",
+   "label": "Berjalan Mundur dengan Busur Ditujukan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Grenade",
+   "raw": "Walk_Backward_with_Grenade",
+   "label": "Berjalan Mundur dengan Granat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 37,
+   "durationSec": 1.2
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Grenade_inplace",
+   "raw": "Walk_Backward_with_Grenade_inplace",
+   "label": "Berjalan Mundur dengan Granat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 37,
+   "durationSec": 1.2
+  },
+  {
+   "action": "MESHY_Cautious_Crouch_Walk_Backward",
+   "raw": "Cautious_Crouch_Walk_Backward",
+   "label": "Berjalan Mundur dengan Hati-hati (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Cautious_Crouch_Walk_Backward_inplace",
+   "raw": "Cautious_Crouch_Walk_Backward_inplace",
+   "label": "Berjalan Mundur dengan Hati-hati (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Sword",
+   "raw": "Walk_Backward_with_Sword",
+   "label": "Berjalan Mundur dengan Pedang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 41,
+   "durationSec": 1.333
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Sword_inplace",
+   "raw": "Walk_Backward_with_Sword_inplace",
+   "label": "Berjalan Mundur dengan Pedang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b06_071-084.glb",
+   "frames": 41,
+   "durationSec": 1.333
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Sword_Shield",
+   "raw": "Walk_Backward_with_Sword_Shield",
+   "label": "Berjalan Mundur dengan Pedang & Perisai (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Gun",
+   "raw": "Walk_Backward_with_Gun",
+   "label": "Berjalan Mundur dengan Senjata (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 31,
+   "durationSec": 1
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Gun_inplace",
+   "raw": "Walk_Backward_with_Gun_inplace",
+   "label": "Berjalan Mundur dengan Senjata (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 31,
+   "durationSec": 1
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Gun_1",
+   "raw": "Walk_Backward_with_Gun_1",
+   "label": "Berjalan Mundur dengan Senjata 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 31,
+   "durationSec": 1
+  },
+  {
+   "action": "MESHY_Walk_Backward_with_Gun_1_inplace",
+   "raw": "Walk_Backward_with_Gun_1_inplace",
+   "label": "Berjalan Mundur dengan Senjata 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 31,
+   "durationSec": 1
+  },
+  {
+   "action": "MESHY_Slow_Orc_Walk",
+   "raw": "Slow_Orc_Walk",
+   "label": "Berjalan Ork Lambat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 166,
+   "durationSec": 5.5
+  },
+  {
+   "action": "MESHY_penguin_walk",
+   "raw": "penguin_walk",
+   "label": "Berjalan Penguin (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Limping_Walk",
+   "raw": "Limping_Walk",
+   "label": "Berjalan Pincang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 106,
+   "durationSec": 3.5
+  },
+  {
+   "action": "MESHY_Limping_Walk_inplace",
+   "raw": "Limping_Walk_inplace",
+   "label": "Berjalan Pincang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 106,
+   "durationSec": 3.5
+  },
+  {
+   "action": "MESHY_Limping_Walk_1",
+   "raw": "Limping_Walk_1",
+   "label": "Berjalan Pincang 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Limping_Walk_1_inplace",
+   "raw": "Limping_Walk_1_inplace",
+   "label": "Berjalan Pincang 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 122,
+   "durationSec": 4.033
+  },
+  {
+   "action": "MESHY_Limping_Walk_2",
+   "raw": "Limping_Walk_2",
+   "label": "Berjalan Pincang 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 74,
+   "durationSec": 2.433
+  },
+  {
+   "action": "MESHY_Limping_Walk_2_inplace",
+   "raw": "Limping_Walk_2_inplace",
+   "label": "Berjalan Pincang 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 74,
+   "durationSec": 2.433
+  },
+  {
+   "action": "MESHY_Limping_Walk_3",
+   "raw": "Limping_Walk_3",
+   "label": "Berjalan Pincang 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b07_085-098.glb",
+   "frames": 87,
+   "durationSec": 2.867
+  },
+  {
+   "action": "MESHY_Limping_Walk_3_inplace",
+   "raw": "Limping_Walk_3_inplace",
+   "label": "Berjalan Pincang 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 87,
+   "durationSec": 2.867
+  },
+  {
+   "action": "MESHY_Injured_Walk",
+   "raw": "Injured_Walk",
+   "label": "Berjalan Terluka (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 261,
+   "durationSec": 8.667
+  },
+  {
+   "action": "MESHY_Walk_with_Walker_Support",
+   "raw": "Walk_with_Walker_Support",
+   "label": "Berjalan dengan Dukungan Alat Bantu Jalan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Walk_with_Walker_Support_inplace",
+   "raw": "Walk_with_Walker_Support_inplace",
+   "label": "Berjalan dengan Dukungan Alat Bantu Jalan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Excited_Walk_M",
+   "raw": "Excited_Walk_M",
+   "label": "Berjalan dengan Penuh Semangat Laki-laki (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 321,
+   "durationSec": 10.667
+  },
+  {
+   "action": "MESHY_Excited_Walk_F",
+   "raw": "Excited_Walk_F",
+   "label": "Berjalan dengan Penuh Semangat Perempuan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 293,
+   "durationSec": 9.733
+  },
+  {
+   "action": "MESHY_Walking_with_Phone",
+   "raw": "Walking_with_Phone",
+   "label": "Berjalan dengan Telepon (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 76,
+   "durationSec": 2.5
+  },
+  {
+   "action": "MESHY_Groovy_Walk",
+   "raw": "Groovy_Walk",
+   "label": "Berjalan dengan gaya Groovy (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 150,
+   "durationSec": 4.967
+  },
+  {
+   "action": "MESHY_Walk_with_Umbrella",
+   "raw": "Walk_with_Umbrella",
+   "label": "Berjalan dengan payung (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 41,
+   "durationSec": 1.333
+  },
+  {
+   "action": "MESHY_Walk_with_Umbrella_inplace",
+   "raw": "Walk_with_Umbrella_inplace",
+   "label": "Berjalan dengan payung (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 41,
+   "durationSec": 1.333
+  },
+  {
+   "action": "MESHY_Tightrope_Walk",
+   "raw": "Tightrope_Walk",
+   "label": "Berjalan di atas Tali-Tali (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 156,
+   "durationSec": 5.167
+  },
+  {
+   "action": "MESHY_Tightrope_Walk_inplace",
+   "raw": "Tightrope_Walk_inplace",
+   "label": "Berjalan di atas Tali-Tali (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 156,
+   "durationSec": 5.167
+  },
+  {
+   "action": "MESHY_Walk_to_Sit",
+   "raw": "Walk_to_Sit",
+   "label": "Berjalan ke Duduk (Meshy AI)",
+   "sourceFile": "naoki_meshy_b08_099-112.glb",
+   "frames": 251,
+   "durationSec": 8.333
+  },
+  {
+   "action": "MESHY_Walk_Left_with_Gun",
+   "raw": "Walk_Left_with_Gun",
+   "label": "Berjalan ke Kiri dengan Senjata (Meshy AI)",
+   "sourceFile": "naoki_meshy_repair_528-0.glb",
+   "frames": 37,
+   "durationSec": 1.2
+  },
+  {
+   "action": "MESHY_Walk_Left_with_Gun_inplace",
+   "raw": "Walk_Left_with_Gun_inplace",
+   "label": "Berjalan ke Kiri dengan Senjata (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 37,
+   "durationSec": 1.2
+  },
+  {
+   "action": "MESHY_Thoughtful_Walk",
+   "raw": "Thoughtful_Walk",
+   "label": "Berjalan sambil Merenung (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 142,
+   "durationSec": 4.7
+  },
+  {
+   "action": "MESHY_Texting_Walk",
+   "raw": "Texting_Walk",
+   "label": "Berjalan sambil mengirim pesan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Stumble_Walk",
+   "raw": "Stumble_Walk",
+   "label": "Berjalan tersandung (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 78,
+   "durationSec": 2.567
+  },
+  {
+   "action": "MESHY_Stumble_Walk_inplace",
+   "raw": "Stumble_Walk_inplace",
+   "label": "Berjalan tersandung (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 78,
+   "durationSec": 2.567
+  },
+  {
+   "action": "MESHY_Walk_Fight_Forward",
+   "raw": "Walk_Fight_Forward",
+   "label": "Berjalan, Bertarung, Maju (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 52,
+   "durationSec": 1.7
+  },
+  {
+   "action": "MESHY_Walk_Slowly_and_Look_Around",
+   "raw": "Walk_Slowly_and_Look_Around",
+   "label": "Berjalanlah perlahan dan lihat sekelilingmu (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 715,
+   "durationSec": 23.8
+  },
+  {
+   "action": "MESHY_Crouch_Walk_Right_with_Torch",
+   "raw": "Crouch_Walk_Right_with_Torch",
+   "label": "Berjongkok Berjalan ke Kanan dengan Obor (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 35,
+   "durationSec": 1.133
+  },
+  {
+   "action": "MESHY_Crouch_Walk_Right_with_Torch_inplace",
+   "raw": "Crouch_Walk_Right_with_Torch_inplace",
+   "label": "Berjongkok Berjalan ke Kanan dengan Obor (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 35,
+   "durationSec": 1.133
+  },
+  {
+   "action": "MESHY_Crouch_Walk_Left_with_Gun",
+   "raw": "Crouch_Walk_Left_with_Gun",
+   "label": "Berjongkok Berjalan ke Kiri dengan Senjata (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Crouch_Walk_Left_with_Gun_inplace",
+   "raw": "Crouch_Walk_Left_with_Gun_inplace",
+   "label": "Berjongkok Berjalan ke Kiri dengan Senjata (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Running",
+   "raw": "Running",
+   "label": "Berlari (Meshy AI)",
+   "sourceFile": "naoki_meshy_b01_001-014.glb",
+   "builtin": true,
+   "frames": 20,
+   "durationSec": 0.633
+  },
+  {
+   "action": "MESHY_Run_02",
+   "raw": "Run_02",
+   "label": "Berlari 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 22,
+   "durationSec": 0.7
+  },
+  {
+   "action": "MESHY_Run_03",
+   "raw": "Run_03",
+   "label": "Berlari 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b09_113-126.glb",
+   "frames": 25,
+   "durationSec": 0.8
+  },
+  {
+   "action": "MESHY_RunFast",
+   "raw": "RunFast",
+   "label": "Berlari Cepat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 15,
+   "durationSec": 0.467
+  },
+  {
+   "action": "MESHY_run_fast_10",
+   "raw": "run_fast_10",
+   "label": "Berlari Cepat 10 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 25,
+   "durationSec": 0.8
+  },
+  {
+   "action": "MESHY_run_fast_10_inplace",
+   "raw": "run_fast_10_inplace",
+   "label": "Berlari Cepat 10 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 25,
+   "durationSec": 0.8
+  },
+  {
+   "action": "MESHY_Run_and_Leap",
+   "raw": "Run_and_Leap",
+   "label": "Berlari dan Loncat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_Run_and_Jump",
+   "raw": "Run_and_Jump",
+   "label": "Berlari dan Loncat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 71,
+   "durationSec": 2.333
+  },
+  {
+   "action": "MESHY_Run_and_Leap_inplace",
+   "raw": "Run_and_Leap_inplace",
+   "label": "Berlari dan Loncat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_Run_and_Shoot",
+   "raw": "Run_and_Shoot",
+   "label": "Berlari dan Menembak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 21,
+   "durationSec": 0.667
+  },
+  {
+   "action": "MESHY_Run_Jump_and_Roll",
+   "raw": "Run_Jump_and_Roll",
+   "label": "Berlari, Loncat, dan Berguling (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 104,
+   "durationSec": 3.433
+  },
+  {
+   "action": "MESHY_Kneel_on_One_Knee_and_Stand",
+   "raw": "Kneel_on_One_Knee_and_Stand",
+   "label": "Berlutut dengan satu lutut dan berdiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 77,
+   "durationSec": 2.533
+  },
+  {
+   "action": "MESHY_Indoor_Play",
+   "raw": "Indoor_Play",
+   "label": "Bermain di dalam ruangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 195,
+   "durationSec": 6.467
+  },
+  {
+   "action": "MESHY_Long_Breathe_and_Look_Around",
+   "raw": "Long_Breathe_and_Look_Around",
+   "label": "Bernapas Panjang dan Melihat Sekeliling (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 339,
+   "durationSec": 11.267
+  },
+  {
+   "action": "MESHY_Short_Breathe_and_Look_Around",
+   "raw": "Short_Breathe_and_Look_Around",
+   "label": "Bernapas Singkat dan Lihat Sekeliling (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 236,
+   "durationSec": 7.833
+  },
+  {
+   "action": "MESHY_Rightward_Spin",
+   "raw": "Rightward_Spin",
+   "label": "Berputar Turun dan Bangun (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 241,
+   "durationSec": 8
+  },
+  {
+   "action": "MESHY_Toss_and_Turn",
+   "raw": "Toss_and_Turn",
+   "label": "Berputar dan Berguling (Meshy AI)",
+   "sourceFile": "naoki_meshy_b10_127-140.glb",
+   "frames": 530,
+   "durationSec": 17.633
+  },
+  {
+   "action": "MESHY_Cheer_with_Both_Hands_1",
+   "raw": "Cheer_with_Both_Hands_1",
+   "label": "Bersemangat dengan Kedua Tangan 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 66,
+   "durationSec": 2.167
+  },
+  {
+   "action": "MESHY_Combat_Idle_Turn_Left",
+   "raw": "Combat_Idle_Turn_Left",
+   "label": "Bertarung Diam Berbelok ke Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Shouting_Angrily",
+   "raw": "Shouting_Angrily",
+   "label": "Berteriak dengan marah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 216,
+   "durationSec": 7.167
+  },
+  {
+   "action": "MESHY_Talk_with_Left_Hand_Raised",
+   "raw": "Talk_with_Left_Hand_Raised",
+   "label": "Bicara dengan Tangan Kiri Diangkat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 140,
+   "durationSec": 4.633
+  },
+  {
+   "action": "MESHY_Talk_with_Right_Hand_Open",
+   "raw": "Talk_with_Right_Hand_Open",
+   "label": "Bicaralah dengan Tangan Kanan Terbuka (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 113,
+   "durationSec": 3.733
+  },
+  {
+   "action": "MESHY_Talk_with_Left_Hand_on_Hip",
+   "raw": "Talk_with_Left_Hand_on_Hip",
+   "label": "Bicaralah dengan Tangan Kiri di Pinggul (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 156,
+   "durationSec": 5.167
+  },
+  {
+   "action": "MESHY_Talk_with_Hands_Open",
+   "raw": "Talk_with_Hands_Open",
+   "label": "Bicaralah dengan Tangan Terbuka (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 120,
+   "durationSec": 3.967
+  },
+  {
+   "action": "MESHY_Talk_Passionately",
+   "raw": "Talk_Passionately",
+   "label": "Bicaralah dengan penuh gairah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 309,
+   "durationSec": 10.267
+  },
+  {
+   "action": "MESHY_Archery_Aim_with_Lateral_Scan",
+   "raw": "Archery_Aim_with_Lateral_Scan",
+   "label": "Bidikan Memanah dengan Pemindaian Lateral (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 151,
+   "durationSec": 5
+  },
+  {
+   "action": "MESHY_Block1",
+   "raw": "Block1",
+   "label": "Blok1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 105,
+   "durationSec": 3.467
+  },
+  {
+   "action": "MESHY_Block10",
+   "raw": "Block10",
+   "label": "Blok10 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 17,
+   "durationSec": 0.533
+  },
+  {
+   "action": "MESHY_Block2",
+   "raw": "Block2",
+   "label": "Blok2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 49,
+   "durationSec": 1.6
+  },
+  {
+   "action": "MESHY_Block3",
+   "raw": "Block3",
+   "label": "Blok3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Block4",
+   "raw": "Block4",
+   "label": "Blok4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b11_141-154.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Block5",
+   "raw": "Block5",
+   "label": "Blok5 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 76,
+   "durationSec": 2.5
+  },
+  {
+   "action": "MESHY_Block6",
+   "raw": "Block6",
+   "label": "Blok6 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 51,
+   "durationSec": 1.667
+  },
+  {
+   "action": "MESHY_Block8",
+   "raw": "Block8",
+   "label": "Blok8 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 50,
+   "durationSec": 1.633
+  },
+  {
+   "action": "MESHY_Block9",
+   "raw": "Block9",
+   "label": "Blok9 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 85,
+   "durationSec": 2.8
+  },
+  {
+   "action": "MESHY_Breakdance_1990",
+   "raw": "Breakdance_1990",
+   "label": "Breakdance 1990 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 16,
+   "durationSec": 0.5
+  },
+  {
+   "action": "MESHY_open_door_1",
+   "raw": "open_door_1",
+   "label": "Buka Pintu 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 157,
+   "durationSec": 5.2
+  },
+  {
+   "action": "MESHY_open_door_2",
+   "raw": "open_door_2",
+   "label": "Buka Pintu 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 291,
+   "durationSec": 9.667
+  },
+  {
+   "action": "MESHY_open_door_3",
+   "raw": "open_door_3",
+   "label": "Buka Pintu 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 326,
+   "durationSec": 10.833
+  },
+  {
+   "action": "MESHY_open_door_4",
+   "raw": "open_door_4",
+   "label": "Buka Pintu 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 243,
+   "durationSec": 8.067
+  },
+  {
+   "action": "MESHY_Draw_and_Shoot_from_Back",
+   "raw": "Draw_and_Shoot_from_Back",
+   "label": "Cabut dan Tembak dari Belakang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 236,
+   "durationSec": 7.833
+  },
+  {
+   "action": "MESHY_Draw_and_Shoot_from_Back_1",
+   "raw": "Draw_and_Shoot_from_Back_1",
+   "label": "Cabut dan Tembak dari Belakang 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 236,
+   "durationSec": 7.833
+  },
+  {
+   "action": "MESHY_Draw_and_Shoot_from_Back_2",
+   "raw": "Draw_and_Shoot_from_Back_2",
+   "label": "Cabut dan Tembak dari Belakang 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 151,
+   "durationSec": 5
+  },
+  {
+   "action": "MESHY_Draw_and_Shoot_Left",
+   "raw": "Draw_and_Shoot_Left",
+   "label": "Cabut dan Tembak ke Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 161,
+   "durationSec": 5.333
+  },
+  {
+   "action": "MESHY_Lean_Forward_Sprint",
+   "raw": "Lean_Forward_Sprint",
+   "label": "Condong ke Depan Lari Cepat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b12_155-168.glb",
+   "frames": 18,
+   "durationSec": 0.567
+  },
+  {
+   "action": "MESHY_Lean_Forward_Sprint_inplace",
+   "raw": "Lean_Forward_Sprint_inplace",
+   "label": "Condong ke Depan Lari Cepat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 18,
+   "durationSec": 0.567
+  },
+  {
+   "action": "MESHY_bicycle_crunch",
+   "raw": "bicycle_crunch",
+   "label": "Crunch Sepeda (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 35,
+   "durationSec": 1.133
+  },
+  {
+   "action": "MESHY_bicep_curl",
+   "raw": "bicep_curl",
+   "label": "Curl Bicep (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 177,
+   "durationSec": 5.867
+  },
+  {
+   "action": "MESHY_Depressed_Full_Turn_Left",
+   "raw": "Depressed_Full_Turn_Left",
+   "label": "Depresi Putaran Penuh ke Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 265,
+   "durationSec": 8.8
+  },
+  {
+   "action": "MESHY_Bass_Beats",
+   "raw": "Bass_Beats",
+   "label": "Detak Bass (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 186,
+   "durationSec": 6.167
+  },
+  {
+   "action": "MESHY_Idle",
+   "raw": "Idle",
+   "label": "Diam (Meshy AI)",
+   "sourceFile": "naoki_meshy_repair_528-0.glb",
+   "frames": 121,
+   "durationSec": 4
+  },
+  {
+   "action": "MESHY_Idle_02",
+   "raw": "Idle_02",
+   "label": "Diam 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 57,
+   "durationSec": 1.867
+  },
+  {
+   "action": "MESHY_Idle_10",
+   "raw": "Idle_10",
+   "label": "Diam 10 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Idle_11",
+   "raw": "Idle_11",
+   "label": "Diam 11 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 57,
+   "durationSec": 1.867
+  },
+  {
+   "action": "MESHY_Idle_12",
+   "raw": "Idle_12",
+   "label": "Diam 12 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 181,
+   "durationSec": 6
+  },
+  {
+   "action": "MESHY_Idle_13",
+   "raw": "Idle_13",
+   "label": "Diam 13 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 342,
+   "durationSec": 11.367
+  },
+  {
+   "action": "MESHY_Idle_14",
+   "raw": "Idle_14",
+   "label": "Diam 14 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 226,
+   "durationSec": 7.5
+  },
+  {
+   "action": "MESHY_Idle_15",
+   "raw": "Idle_15",
+   "label": "Diam 15 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 211,
+   "durationSec": 7
+  },
+  {
+   "action": "MESHY_Idle_03",
+   "raw": "Idle_03",
+   "label": "Diam 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b13_169-182.glb",
+   "frames": 129,
+   "durationSec": 4.267
+  },
+  {
+   "action": "MESHY_Idle_3",
+   "raw": "Idle_3",
+   "label": "Diam 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 300,
+   "durationSec": 9.967
+  },
+  {
+   "action": "MESHY_Idle_4",
+   "raw": "Idle_4",
+   "label": "Diam 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 420,
+   "durationSec": 13.967
+  },
+  {
+   "action": "MESHY_Idle_5",
+   "raw": "Idle_5",
+   "label": "Diam 5 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 56,
+   "durationSec": 1.833
+  },
+  {
+   "action": "MESHY_Idle_6",
+   "raw": "Idle_6",
+   "label": "Diam 6 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 222,
+   "durationSec": 7.367
+  },
+  {
+   "action": "MESHY_Idle_7",
+   "raw": "Idle_7",
+   "label": "Diam 7 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 263,
+   "durationSec": 8.733
+  },
+  {
+   "action": "MESHY_Idle_8",
+   "raw": "Idle_8",
+   "label": "Diam 8 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 241,
+   "durationSec": 8
+  },
+  {
+   "action": "MESHY_Idle_9",
+   "raw": "Idle_9",
+   "label": "Diam 9 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_idle_to_push_up",
+   "raw": "idle_to_push_up",
+   "label": "Diam menjadi Push Up (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 78,
+   "durationSec": 2.567
+  },
+  {
+   "action": "MESHY_Discuss_While_Moving",
+   "raw": "Discuss_While_Moving",
+   "label": "Diskusikan Sambil Bergerak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 241,
+   "durationSec": 8
+  },
+  {
+   "action": "MESHY_Shot_and_Fall_Backward",
+   "raw": "Shot_and_Fall_Backward",
+   "label": "Ditembak dan Jatuh Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 106,
+   "durationSec": 3.5
+  },
+  {
+   "action": "MESHY_Shot_and_Slow_Fall_Backward",
+   "raw": "Shot_and_Slow_Fall_Backward",
+   "label": "Ditembak dan Jatuh Mundur secara Perlahan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 133,
+   "durationSec": 4.4
+  },
+  {
+   "action": "MESHY_Shot_and_Fall_Forward",
+   "raw": "Shot_and_Fall_Forward",
+   "label": "Ditembak dan Jatuh ke Depan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 66,
+   "durationSec": 2.167
+  },
+  {
+   "action": "MESHY_Shot_and_Blown_Back",
+   "raw": "Shot_and_Blown_Back",
+   "label": "Ditembak dan Terpental ke Belakang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_Shot_in_the_Back_and_Fall",
+   "raw": "Shot_in_the_Back_and_Fall",
+   "label": "Ditembak di Punggung dan Jatuh (Meshy AI)",
+   "sourceFile": "naoki_meshy_b14_183-196.glb",
+   "frames": 141,
+   "durationSec": 4.667
+  },
+  {
+   "action": "MESHY_Wall_Push_Jump_and_Flip",
+   "raw": "Wall_Push_Jump_and_Flip",
+   "label": "Dorong Dinding Loncat dan Balik (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Shield_Push_Left",
+   "raw": "Shield_Push_Left",
+   "label": "Dorong Perisai ke Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 72,
+   "durationSec": 2.367
+  },
+  {
+   "action": "MESHY_Push_and_Walk_Forward",
+   "raw": "Push_and_Walk_Forward",
+   "label": "Dorong dan Berjalan ke Depan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 241,
+   "durationSec": 8
+  },
+  {
+   "action": "MESHY_Push_Forward_and_Stop",
+   "raw": "Push_Forward_and_Stop",
+   "label": "Dorong ke Depan dan Berhenti (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 78,
+   "durationSec": 2.567
+  },
+  {
+   "action": "MESHY_Sit_Lie_Bed",
+   "raw": "Sit_Lie_Bed",
+   "label": "Duduk Berbaring Tidur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 230,
+   "durationSec": 7.633
+  },
+  {
+   "action": "MESHY_Sit_Cheer_with_Left_Hand",
+   "raw": "Sit_Cheer_with_Left_Hand",
+   "label": "Duduk Bersorak dengan Tangan Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_Sit_Shout_Hands_on_Mouth",
+   "raw": "Sit_Shout_Hands_on_Mouth",
+   "label": "Duduk Berteriak Tangan di Mulut (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Sit_Finger_Wag_No",
+   "raw": "Sit_Finger_Wag_No",
+   "label": "Duduk Jari Menggeleng Tidak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 120,
+   "durationSec": 3.967
+  },
+  {
+   "action": "MESHY_Sit_Dodge",
+   "raw": "Sit_Dodge",
+   "label": "Duduk Menghindar (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 267,
+   "durationSec": 8.867
+  },
+  {
+   "action": "MESHY_Sitting_Answering_Questions",
+   "raw": "Sitting_Answering_Questions",
+   "label": "Duduk Menjawab Pertanyaan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 291,
+   "durationSec": 9.667
+  },
+  {
+   "action": "MESHY_Sitting_Clap",
+   "raw": "Sitting_Clap",
+   "label": "Duduk Tepuk (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 101,
+   "durationSec": 3.333
+  },
+  {
+   "action": "MESHY_Sit_Cross_Legged",
+   "raw": "Sit_Cross_Legged",
+   "label": "Duduk bersila (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 287,
+   "durationSec": 9.533
+  },
+  {
+   "action": "MESHY_Sit_Cross_Legged_on_Floor",
+   "raw": "Sit_Cross_Legged_on_Floor",
+   "label": "Duduk bersila di lantai (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 76,
+   "durationSec": 2.5
+  },
+  {
+   "action": "MESHY_Sit_and_Drink",
+   "raw": "Sit_and_Drink",
+   "label": "Duduk dan Minum (Meshy AI)",
+   "sourceFile": "naoki_meshy_b15_197-210.glb",
+   "frames": 336,
+   "durationSec": 11.167
+  },
+  {
+   "action": "MESHY_Sit_and_Doze_Off",
+   "raw": "Sit_and_Doze_Off",
+   "label": "Duduk dan Tidur-tiduran (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 520,
+   "durationSec": 17.3
+  },
+  {
+   "action": "MESHY_Sit_on_Chair_Arms_Crossed",
+   "raw": "Sit_on_Chair_Arms_Crossed",
+   "label": "Duduk di kursi dengan tangan bersilang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 72,
+   "durationSec": 2.367
+  },
+  {
+   "action": "MESHY_Wall_Support_to_Step_Down",
+   "raw": "Wall_Support_to_Step_Down",
+   "label": "Dukungan Dinding untuk Turun Langkah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 27,
+   "durationSec": 0.867
+  },
+  {
+   "action": "MESHY_Wall_Support_Jump_to_Ground",
+   "raw": "Wall_Support_Jump_to_Ground",
+   "label": "Dukungan Dinding, Loncat ke Tanah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 51,
+   "durationSec": 1.667
+  },
+  {
+   "action": "MESHY_Frustrated_Turn_Right",
+   "raw": "Frustrated_Turn_Right",
+   "label": "Frustrasi Belok Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 37,
+   "durationSec": 1.2
+  },
+  {
+   "action": "MESHY_Gangnam_Groove",
+   "raw": "Gangnam_Groove",
+   "label": "Gangnam Groove (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 305,
+   "durationSec": 10.133
+  },
+  {
+   "action": "MESHY_Bar_Hang_Idle",
+   "raw": "Bar_Hang_Idle",
+   "label": "Gantung Bar Diam (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 141,
+   "durationSec": 4.667
+  },
+  {
+   "action": "MESHY_Slow_Bar_Hang_Right",
+   "raw": "Slow_Bar_Hang_Right",
+   "label": "Gantung Bar Lambat Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 42,
+   "durationSec": 1.367
+  },
+  {
+   "action": "MESHY_Slow_Bar_Hang_Left",
+   "raw": "Slow_Bar_Hang_Left",
+   "label": "Gantung Bar Lambat Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 42,
+   "durationSec": 1.367
+  },
+  {
+   "action": "MESHY_Rope_Hang_Backflip_to_Crouch",
+   "raw": "Rope_Hang_Backflip_to_Crouch",
+   "label": "Gantung Tali Backflip ke Jongkok (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 57,
+   "durationSec": 1.867
+  },
+  {
+   "action": "MESHY_Hang_and_Push_with_Foot",
+   "raw": "Hang_and_Push_with_Foot",
+   "label": "Gantung dan Dorong dengan Kaki (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 35,
+   "durationSec": 1.133
+  },
+  {
+   "action": "MESHY_Hang_and_Climb_Rght",
+   "raw": "Hang_and_Climb_Rght",
+   "label": "Gantung dan Panjat Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 63,
+   "durationSec": 2.067
+  },
+  {
+   "action": "MESHY_Hang_and_Climb_Left",
+   "raw": "Hang_and_Climb_Left",
+   "label": "Gantung dan Panjat ke Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 63,
+   "durationSec": 2.067
+  },
+  {
+   "action": "MESHY_Checkout_Gesture",
+   "raw": "Checkout_Gesture",
+   "label": "Gerakan Checkout (Meshy AI)",
+   "sourceFile": "naoki_meshy_b16_211-224.glb",
+   "frames": 195,
+   "durationSec": 6.467
+  },
+  {
+   "action": "MESHY_Big_Heart_Gesture",
+   "raw": "Big_Heart_Gesture",
+   "label": "Gerakan Hati Besar (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 186,
+   "durationSec": 6.167
+  },
+  {
+   "action": "MESHY_Neck_Slashing_Gesture",
+   "raw": "Neck_Slashing_Gesture",
+   "label": "Gerakan Memotong Leher (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 127,
+   "durationSec": 4.2
+  },
+  {
+   "action": "MESHY_Listening_Gesture",
+   "raw": "Listening_Gesture",
+   "label": "Gerakan Mendengarkan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 281,
+   "durationSec": 9.333
+  },
+  {
+   "action": "MESHY_Call_Gesture",
+   "raw": "Call_Gesture",
+   "label": "Gerakan Panggilan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 226,
+   "durationSec": 7.5
+  },
+  {
+   "action": "MESHY_Phone_Call_Gesture",
+   "raw": "Phone_Call_Gesture",
+   "label": "Gerakan Panggilan Telepon (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 302,
+   "durationSec": 10.033
+  },
+  {
+   "action": "MESHY_Gesture_with_Hand_on_Gun",
+   "raw": "Gesture_with_Hand_on_Gun",
+   "label": "Gerakan dengan Tangan di Pistol (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 186,
+   "durationSec": 6.167
+  },
+  {
+   "action": "MESHY_slide_light",
+   "raw": "slide_light",
+   "label": "Geser Ringan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_slide_right",
+   "raw": "slide_right",
+   "label": "Geser ke kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 53,
+   "durationSec": 1.733
+  },
+  {
+   "action": "MESHY_Hand_on_Hip_Gesture",
+   "raw": "Hand_on_Hip_Gesture",
+   "label": "Gestur Tangan di Pinggul (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 151,
+   "durationSec": 5
+  },
+  {
+   "action": "MESHY_Scheming_Hand_Rub",
+   "raw": "Scheming_Hand_Rub",
+   "label": "Gosok Tangan Siasat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 100,
+   "durationSec": 3.3
+  },
+  {
+   "action": "MESHY_Forward_Roll_and_Fire",
+   "raw": "Forward_Roll_and_Fire",
+   "label": "Guling Depan dan Tembak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 101,
+   "durationSec": 3.333
+  },
+  {
+   "action": "MESHY_Roll_Dodge",
+   "raw": "Roll_Dodge",
+   "label": "Guling Menghindar (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 56,
+   "durationSec": 1.833
+  },
+  {
+   "action": "MESHY_Roll_Dodge_1",
+   "raw": "Roll_Dodge_1",
+   "label": "Guling Menghindar 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Roll_Dodge_2",
+   "raw": "Roll_Dodge_2",
+   "label": "Guling Menghindar 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b17_225-238.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Roll_Dodge_3",
+   "raw": "Roll_Dodge_3",
+   "label": "Guling Menghindar 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 50,
+   "durationSec": 1.633
+  },
+  {
+   "action": "MESHY_Roll_Dodge_4",
+   "raw": "Roll_Dodge_4",
+   "label": "Guling Menghindar 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 95,
+   "durationSec": 3.133
+  },
+  {
+   "action": "MESHY_Roll_Behind_Cover",
+   "raw": "Roll_Behind_Cover",
+   "label": "Guling di Balik Perlindungan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 106,
+   "durationSec": 3.5
+  },
+  {
+   "action": "MESHY_Hello_Run",
+   "raw": "Hello_Run",
+   "label": "Halo Lari (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 74,
+   "durationSec": 2.433
+  },
+  {
+   "action": "MESHY_One_Arm_Handstand",
+   "raw": "One_Arm_Handstand",
+   "label": "Handstand satu lengan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 116,
+   "durationSec": 3.833
+  },
+  {
+   "action": "MESHY_Angry_Stomp",
+   "raw": "Angry_Stomp",
+   "label": "Hentakan Marah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 241,
+   "durationSec": 8
+  },
+  {
+   "action": "MESHY_Angry_Ground_Stomp",
+   "raw": "Angry_Ground_Stomp",
+   "label": "Hentakan Marah ke Tanah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 42,
+   "durationSec": 1.367
+  },
+  {
+   "action": "MESHY_Angry_Ground_Stomp_1",
+   "raw": "Angry_Ground_Stomp_1",
+   "label": "Hentakan Marah ke Tanah 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 42,
+   "durationSec": 1.367
+  },
+  {
+   "action": "MESHY_Angry_Ground_Stomp_2",
+   "raw": "Angry_Ground_Stomp_2",
+   "label": "Hentakan Marah ke Tanah 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 55,
+   "durationSec": 1.8
+  },
+  {
+   "action": "MESHY_Right_Hand_Sword_Slash",
+   "raw": "Right_Hand_Sword_Slash",
+   "label": "Iris Pedang Tangan Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Walk_Turn_Right",
+   "raw": "Walk_Turn_Right",
+   "label": "Jalan Belok Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 66,
+   "durationSec": 2.167
+  },
+  {
+   "action": "MESHY_Walk_Turn_Right_Female",
+   "raw": "Walk_Turn_Right_Female",
+   "label": "Jalan Belok Kanan (perempuan) (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Quick_Walk",
+   "raw": "Quick_Walk",
+   "label": "Jalan Cepat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 91,
+   "durationSec": 3
+  },
+  {
+   "action": "MESHY_Red_Carpet_Walk",
+   "raw": "Red_Carpet_Walk",
+   "label": "Jalan Karpet Merah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b18_239-252.glb",
+   "frames": 180,
+   "durationSec": 5.967
+  },
+  {
+   "action": "MESHY_Slow_Walk_Reload",
+   "raw": "Slow_Walk_Reload",
+   "label": "Jalan Lambat Reload (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 124,
+   "durationSec": 4.1
+  },
+  {
+   "action": "MESHY_Slow_Walk_Reload_inplace",
+   "raw": "Slow_Walk_Reload_inplace",
+   "label": "Jalan Lambat Reload (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 124,
+   "durationSec": 4.1
+  },
+  {
+   "action": "MESHY_Handbag_Walk",
+   "raw": "Handbag_Walk",
+   "label": "Jalan dengan Tas Tangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Stage_Walk",
+   "raw": "Stage_Walk",
+   "label": "Jalan di Panggung (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 201,
+   "durationSec": 6.667
+  },
+  {
+   "action": "MESHY_Confident_Walk",
+   "raw": "Confident_Walk",
+   "label": "Jalan keren (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 173,
+   "durationSec": 5.733
+  },
+  {
+   "action": "MESHY_Spear_Walk",
+   "raw": "Spear_Walk",
+   "label": "Jalan tombak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 34,
+   "durationSec": 1.1
+  },
+  {
+   "action": "MESHY_Casual_Walk",
+   "raw": "Casual_Walk",
+   "label": "Jalan-jalan santai (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 126,
+   "durationSec": 4.167
+  },
+  {
+   "action": "MESHY_Dont_You_Dare",
+   "raw": "Dont_You_Dare",
+   "label": "Jangan Kau Berani (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 181,
+   "durationSec": 6
+  },
+  {
+   "action": "MESHY_Finger_Wag_No",
+   "raw": "Finger_Wag_No",
+   "label": "Jari Menggeleng Tidak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 151,
+   "durationSec": 5
+  },
+  {
+   "action": "MESHY_Fall_Down",
+   "raw": "Fall_Down",
+   "label": "Jatuh (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 141,
+   "durationSec": 4.667
+  },
+  {
+   "action": "MESHY_Fall1",
+   "raw": "Fall1",
+   "label": "Jatuh 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 136,
+   "durationSec": 4.5
+  },
+  {
+   "action": "MESHY_Fall2",
+   "raw": "Fall2",
+   "label": "Jatuh 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 21,
+   "durationSec": 0.667
+  },
+  {
+   "action": "MESHY_Fall3",
+   "raw": "Fall3",
+   "label": "Jatuh 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 40,
+   "durationSec": 1.3
+  },
+  {
+   "action": "MESHY_Fall4",
+   "raw": "Fall4",
+   "label": "Jatuh 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b19_253-266.glb",
+   "frames": 122,
+   "durationSec": 4.033
+  },
+  {
+   "action": "MESHY_Fall_from_Bar",
+   "raw": "Fall_from_Bar",
+   "label": "Jatuh dari Bar (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 41,
+   "durationSec": 1.333
+  },
+  {
+   "action": "MESHY_falling_down",
+   "raw": "falling_down",
+   "label": "Jatuh ke Bawah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 69,
+   "durationSec": 2.267
+  },
+  {
+   "action": "MESHY_Magic_Genie",
+   "raw": "Magic_Genie",
+   "label": "Jin Ajaib (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 181,
+   "durationSec": 6
+  },
+  {
+   "action": "MESHY_CrouchLookAroundBow",
+   "raw": "CrouchLookAroundBow",
+   "label": "Jongkok Melihat Sekeliling lalu Membungkuk (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 176,
+   "durationSec": 5.833
+  },
+  {
+   "action": "MESHY_Crouch_Pull_and_Throw",
+   "raw": "Crouch_Pull_and_Throw",
+   "label": "Jongkok, Menarik, dan Melempar (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 175,
+   "durationSec": 5.8
+  },
+  {
+   "action": "MESHY_Crouch_Charge_and_Throw",
+   "raw": "Crouch_Charge_and_Throw",
+   "label": "Jongkok, Menyerang, dan Melempar (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 231,
+   "durationSec": 7.667
+  },
+  {
+   "action": "MESHY_Right_Upper_Hook_from_Guard",
+   "raw": "Right_Upper_Hook_from_Guard",
+   "label": "Kait Atas Kanan dari Posisi Bertahan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 53,
+   "durationSec": 1.733
+  },
+  {
+   "action": "MESHY_Left_Short_Hook_from_Guard",
+   "raw": "Left_Short_Hook_from_Guard",
+   "label": "Kait Kiri Pendek dari Posisi Bertahan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 40,
+   "durationSec": 1.3
+  },
+  {
+   "action": "MESHY_Left_Hook_from_Guard",
+   "raw": "Left_Hook_from_Guard",
+   "label": "Kait Kiri dari Posisi Bertahan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 31,
+   "durationSec": 1
+  },
+  {
+   "action": "MESHY_Axe_Breathe_and_Look_Around",
+   "raw": "Axe_Breathe_and_Look_Around",
+   "label": "Kapak Bernapas dan Lihat Sekeliling (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 339,
+   "durationSec": 11.267
+  },
+  {
+   "action": "MESHY_victory",
+   "raw": "victory",
+   "label": "Kemenangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 257,
+   "durationSec": 8.533
+  },
+  {
+   "action": "MESHY_Victory_Fist_Pump",
+   "raw": "Victory_Fist_Pump",
+   "label": "Kemenangan Tinju Tangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Skill_01",
+   "raw": "Skill_01",
+   "label": "Keterampilan 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 33,
+   "durationSec": 1.067
+  },
+  {
+   "action": "MESHY_Skill_02",
+   "raw": "Skill_02",
+   "label": "Keterampilan 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b20_267-280.glb",
+   "frames": 40,
+   "durationSec": 1.3
+  },
+  {
+   "action": "MESHY_Skill_03",
+   "raw": "Skill_03",
+   "label": "Keterampilan 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 50,
+   "durationSec": 1.633
+  },
+  {
+   "action": "MESHY_Punch_Combo",
+   "raw": "Punch_Combo",
+   "label": "Kombinasi Pukulan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 75,
+   "durationSec": 2.467
+  },
+  {
+   "action": "MESHY_Punch_Combo_1",
+   "raw": "Punch_Combo_1",
+   "label": "Kombinasi Pukulan 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 67,
+   "durationSec": 2.2
+  },
+  {
+   "action": "MESHY_Punch_Combo_2",
+   "raw": "Punch_Combo_2",
+   "label": "Kombinasi Pukulan 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 151,
+   "durationSec": 5
+  },
+  {
+   "action": "MESHY_Punch_Combo_3",
+   "raw": "Punch_Combo_3",
+   "label": "Kombinasi Pukulan 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 99,
+   "durationSec": 3.267
+  },
+  {
+   "action": "MESHY_Punch_Combo_4",
+   "raw": "Punch_Combo_4",
+   "label": "Kombinasi Pukulan 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 115,
+   "durationSec": 3.8
+  },
+  {
+   "action": "MESHY_Punch_Combo_5",
+   "raw": "Punch_Combo_5",
+   "label": "Kombinasi Pukulan 5 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 116,
+   "durationSec": 3.833
+  },
+  {
+   "action": "MESHY_Weapon_Combo",
+   "raw": "Weapon_Combo",
+   "label": "Kombinasi Senjata (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Weapon_Combo_1",
+   "raw": "Weapon_Combo_1",
+   "label": "Kombinasi Senjata 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 106,
+   "durationSec": 3.5
+  },
+  {
+   "action": "MESHY_Weapon_Combo_2",
+   "raw": "Weapon_Combo_2",
+   "label": "Kombinasi Senjata 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 136,
+   "durationSec": 4.5
+  },
+  {
+   "action": "MESHY_Counterstrike",
+   "raw": "Counterstrike",
+   "label": "Kontra serangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 196,
+   "durationSec": 6.5
+  },
+  {
+   "action": "MESHY_Boxing_Guard_Prep_Straight_Punch",
+   "raw": "Boxing_Guard_Prep_Straight_Punch",
+   "label": "Kuda-kuda Tinju, Persiapan Pukulan Lurus (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 120,
+   "durationSec": 3.967
+  },
+  {
+   "action": "MESHY_Boxing_Guard_Right_Straight_Kick",
+   "raw": "Boxing_Guard_Right_Straight_Kick",
+   "label": "Kuda-kuda Tinju, Tendangan Lurus Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 42,
+   "durationSec": 1.367
+  },
+  {
+   "action": "MESHY_Boxing_Guard_Step_Knee_Strike",
+   "raw": "Boxing_Guard_Step_Knee_Strike",
+   "label": "Kuda-kuda Tinju, Tendangan Lutut Langkah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b21_281-294.glb",
+   "frames": 76,
+   "durationSec": 2.5
+  },
+  {
+   "action": "MESHY_Collect_Object",
+   "raw": "Collect_Object",
+   "label": "Kumpulkan Objek (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 181,
+   "durationSec": 6
+  },
+  {
+   "action": "MESHY_Chair_Sit_Idle_F",
+   "raw": "Chair_Sit_Idle_F",
+   "label": "Kursi Duduk Diam Perempuan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 341,
+   "durationSec": 11.333
+  },
+  {
+   "action": "MESHY_Chair_Sit_Idle_M",
+   "raw": "Chair_Sit_Idle_M",
+   "label": "Kursi Duduk Diam Pria (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 321,
+   "durationSec": 10.667
+  },
+  {
+   "action": "MESHY_Big_Wave_Hello",
+   "raw": "Big_Wave_Hello",
+   "label": "Lambaian Besar Halo (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 161,
+   "durationSec": 5.333
+  },
+  {
+   "action": "MESHY_Proud_Strut",
+   "raw": "Proud_Strut",
+   "label": "Langkah Bangga (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 136,
+   "durationSec": 4.5
+  },
+  {
+   "action": "MESHY_Large_step_then_high_kick",
+   "raw": "Large_step_then_high_kick",
+   "label": "Langkah Besar, Kemudian Tendangan Tinggi (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Quick_Step_and_Spin_Dodge",
+   "raw": "Quick_Step_and_Spin_Dodge",
+   "label": "Langkah Cepat dan Elak Putaran (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Idle_Step_Turn_Left",
+   "raw": "Idle_Step_Turn_Left",
+   "label": "Langkah Diam Belok Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 31,
+   "durationSec": 1
+  },
+  {
+   "action": "MESHY_Flirty_Strut",
+   "raw": "Flirty_Strut",
+   "label": "Langkah Flirty (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 97,
+   "durationSec": 3.2
+  },
+  {
+   "action": "MESHY_Flirty_Strut_inplace",
+   "raw": "Flirty_Strut_inplace",
+   "label": "Langkah Flirty (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 97,
+   "durationSec": 3.2
+  },
+  {
+   "action": "MESHY_Step_Right_for_Exercise",
+   "raw": "Step_Right_for_Exercise",
+   "label": "Langkah Kanan untuk Berolahraga (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 76,
+   "durationSec": 2.5
+  },
+  {
+   "action": "MESHY_Step_Step_Turn_Kick",
+   "raw": "Step_Step_Turn_Kick",
+   "label": "Langkah Langkah Putar Tendang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Skip_Forward",
+   "raw": "Skip_Forward",
+   "label": "Langkah Maju (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 86,
+   "durationSec": 2.833
+  },
+  {
+   "action": "MESHY_Step_Forward_and_Push",
+   "raw": "Step_Forward_and_Push",
+   "label": "Langkah Maju dan Dorong (Meshy AI)",
+   "sourceFile": "naoki_meshy_b22_295-308.glb",
+   "frames": 142,
+   "durationSec": 4.7
+  },
+  {
+   "action": "MESHY_Confident_Strut",
+   "raw": "Confident_Strut",
+   "label": "Langkah Percaya diri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_Step_Hip_Hop_Dance",
+   "raw": "Step_Hip_Hop_Dance",
+   "label": "Langkah Tarian Hip Hop (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 78,
+   "durationSec": 2.567
+  },
+  {
+   "action": "MESHY_Stylish_Walk",
+   "raw": "Stylish_Walk",
+   "label": "Langkah bergaya (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 106,
+   "durationSec": 3.5
+  },
+  {
+   "action": "MESHY_Stylish_Walk_inplace",
+   "raw": "Stylish_Walk_inplace",
+   "label": "Langkah bergaya (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 106,
+   "durationSec": 3.5
+  },
+  {
+   "action": "MESHY_Step_to_Sit_Transition",
+   "raw": "Step_to_Sit_Transition",
+   "label": "Langkah untuk Transisi Duduk (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 171,
+   "durationSec": 5.667
+  },
+  {
+   "action": "MESHY_Unsteady_Walk",
+   "raw": "Unsteady_Walk",
+   "label": "Langkah yang tidak mantap (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 90,
+   "durationSec": 2.967
+  },
+  {
+   "action": "MESHY_Dozing_Elderly",
+   "raw": "Dozing_Elderly",
+   "label": "Lansia yang sedang mengantuk (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 326,
+   "durationSec": 10.833
+  },
+  {
+   "action": "MESHY_Run_Turn_Right",
+   "raw": "Run_Turn_Right",
+   "label": "Lari Belok Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 49,
+   "durationSec": 1.6
+  },
+  {
+   "action": "MESHY_Run_Turn_Left",
+   "raw": "Run_Turn_Left",
+   "label": "Lari Belok Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 49,
+   "durationSec": 1.6
+  },
+  {
+   "action": "MESHY_Run_Sharp_Turn_Right",
+   "raw": "Run_Sharp_Turn_Right",
+   "label": "Lari Belok Tajam ke Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_run_fast_2",
+   "raw": "run_fast_2",
+   "label": "Lari Cepat 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 17,
+   "durationSec": 0.533
+  },
+  {
+   "action": "MESHY_run_fast_2_inplace",
+   "raw": "run_fast_2_inplace",
+   "label": "Lari Cepat 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 17,
+   "durationSec": 0.533
+  },
+  {
+   "action": "MESHY_run_fast_3",
+   "raw": "run_fast_3",
+   "label": "Lari Cepat 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 23,
+   "durationSec": 0.733
+  },
+  {
+   "action": "MESHY_run_fast_3_inplace",
+   "raw": "run_fast_3_inplace",
+   "label": "Lari Cepat 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b23_309-322.glb",
+   "frames": 23,
+   "durationSec": 0.733
+  },
+  {
+   "action": "MESHY_run_fast_4",
+   "raw": "run_fast_4",
+   "label": "Lari Cepat 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 21,
+   "durationSec": 0.667
+  },
+  {
+   "action": "MESHY_run_fast_4_inplace",
+   "raw": "run_fast_4_inplace",
+   "label": "Lari Cepat 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 21,
+   "durationSec": 0.667
+  },
+  {
+   "action": "MESHY_run_fast_5",
+   "raw": "run_fast_5",
+   "label": "Lari Cepat 5 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 56,
+   "durationSec": 1.833
+  },
+  {
+   "action": "MESHY_run_fast_5_inplace",
+   "raw": "run_fast_5_inplace",
+   "label": "Lari Cepat 5 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 56,
+   "durationSec": 1.833
+  },
+  {
+   "action": "MESHY_run_fast_6",
+   "raw": "run_fast_6",
+   "label": "Lari Cepat 6 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 26,
+   "durationSec": 0.833
+  },
+  {
+   "action": "MESHY_run_fast_6_inplace",
+   "raw": "run_fast_6_inplace",
+   "label": "Lari Cepat 6 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 26,
+   "durationSec": 0.833
+  },
+  {
+   "action": "MESHY_run_fast_7",
+   "raw": "run_fast_7",
+   "label": "Lari Cepat 7 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 27,
+   "durationSec": 0.867
+  },
+  {
+   "action": "MESHY_run_fast_7_inplace",
+   "raw": "run_fast_7_inplace",
+   "label": "Lari Cepat 7 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 27,
+   "durationSec": 0.867
+  },
+  {
+   "action": "MESHY_run_fast_8",
+   "raw": "run_fast_8",
+   "label": "Lari Cepat 8 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 22,
+   "durationSec": 0.7
+  },
+  {
+   "action": "MESHY_run_fast_8_inplace",
+   "raw": "run_fast_8_inplace",
+   "label": "Lari Cepat 8 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 22,
+   "durationSec": 0.7
+  },
+  {
+   "action": "MESHY_run_fast_9",
+   "raw": "run_fast_9",
+   "label": "Lari Cepat 9 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 20,
+   "durationSec": 0.633
+  },
+  {
+   "action": "MESHY_run_fast_9_inplace",
+   "raw": "run_fast_9_inplace",
+   "label": "Lari Cepat 9 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 20,
+   "durationSec": 0.633
+  },
+  {
+   "action": "MESHY_diagonal_wall_run",
+   "raw": "diagonal_wall_run",
+   "label": "Lari Diagonal di Dinding (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_BackLeft_run_inplace",
+   "raw": "BackLeft_run_inplace",
+   "label": "Lari Kiri Belakang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b24_323-336.glb",
+   "frames": 25,
+   "durationSec": 0.8
+  },
+  {
+   "action": "MESHY_Clapping_Run",
+   "raw": "Clapping_Run",
+   "label": "Lari Tepuk (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 411,
+   "durationSec": 13.667
+  },
+  {
+   "action": "MESHY_Burpee_Exercise",
+   "raw": "Burpee_Exercise",
+   "label": "Latihan Burpee (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 96,
+   "durationSec": 3.167
+  },
+  {
+   "action": "MESHY_Boxing_Practice",
+   "raw": "Boxing_Practice",
+   "label": "Latihan Tinju (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 206,
+   "durationSec": 6.833
+  },
+  {
+   "action": "MESHY_Boxing_Practice_inplace",
+   "raw": "Boxing_Practice_inplace",
+   "label": "Latihan Tinju (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 206,
+   "durationSec": 6.833
+  },
+  {
+   "action": "MESHY_baseball_pitching",
+   "raw": "baseball_pitching",
+   "label": "Lemparan bisbol (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 120,
+   "durationSec": 3.967
+  },
+  {
+   "action": "MESHY_Over_Shoulder_Throw",
+   "raw": "Over_Shoulder_Throw",
+   "label": "Lemparan dari Belakang Bahu (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 130,
+   "durationSec": 4.3
+  },
+  {
+   "action": "MESHY_Relax_arms_then_strike_battle_pose",
+   "raw": "Relax_arms_then_strike_battle_pose",
+   "label": "Lepaskan Lengan, Kemudian Ambil Posisi Pertempuran (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 121,
+   "durationSec": 4
+  },
+  {
+   "action": "MESHY_Sit_Hands_on_Head_Lean_Back",
+   "raw": "Sit_Hands_on_Head_Lean_Back",
+   "label": "Letakkan Tangan di Kepala Miringkan Badan Ke Belakang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 145,
+   "durationSec": 4.8
+  },
+  {
+   "action": "MESHY_Look_Around_Dumbfounded",
+   "raw": "Look_Around_Dumbfounded",
+   "label": "Lihat Sekeliling dengan Bingung (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 191,
+   "durationSec": 6.333
+  },
+  {
+   "action": "MESHY_circle_crunch",
+   "raw": "circle_crunch",
+   "label": "Lingkaran Crunch (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 71,
+   "durationSec": 2.333
+  },
+  {
+   "action": "MESHY_Backflip_Jump",
+   "raw": "Backflip_Jump",
+   "label": "Lompat Backflip (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 124,
+   "durationSec": 4.1
+  },
+  {
+   "action": "MESHY_happy_jump_m",
+   "raw": "happy_jump_m",
+   "label": "Lompat Bahagia Pria (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 296,
+   "durationSec": 9.833
+  },
+  {
+   "action": "MESHY_Happy_jump_f",
+   "raw": "Happy_jump_f",
+   "label": "Lompat Bahagia Wanita (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 296,
+   "durationSec": 9.833
+  },
+  {
+   "action": "MESHY_Regular_Jump",
+   "raw": "Regular_Jump",
+   "label": "Lompat Biasa (Meshy AI)",
+   "sourceFile": "naoki_meshy_b25_337-350.glb",
+   "frames": 57,
+   "durationSec": 1.867
+  },
+  {
+   "action": "MESHY_jumping_jacks",
+   "raw": "jumping_jacks",
+   "label": "Lompat Jack (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 34,
+   "durationSec": 1.1
+  },
+  {
+   "action": "MESHY_Jump_Run",
+   "raw": "Jump_Run",
+   "label": "Lompat Lari (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 62,
+   "durationSec": 2.033
+  },
+  {
+   "action": "MESHY_Jump_Run_inplace",
+   "raw": "Jump_Run_inplace",
+   "label": "Lompat Lari (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 62,
+   "durationSec": 2.033
+  },
+  {
+   "action": "MESHY_Quad_Jump_Up",
+   "raw": "Quad_Jump_Up",
+   "label": "Lompat Merangkak ke Atas (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 51,
+   "durationSec": 1.667
+  },
+  {
+   "action": "MESHY_Quad_Jump_Left",
+   "raw": "Quad_Jump_Left",
+   "label": "Lompat Merangkak ke Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_jump_push_up",
+   "raw": "jump_push_up",
+   "label": "Lompat Push Up (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Jump_and_Hang_on_Bar",
+   "raw": "Jump_and_Hang_on_Bar",
+   "label": "Lompat dan Gantung di Bar (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 52,
+   "durationSec": 1.7
+  },
+  {
+   "action": "MESHY_Jump_and_Grab_Wall",
+   "raw": "Jump_and_Grab_Wall",
+   "label": "Lompat dan Pegang Dinding (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Jumping_Head_Scissor_Takedown",
+   "raw": "Jumping_Head_Scissor_Takedown",
+   "label": "Lompatan Head Scissor Takedown (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_360_Power_Spin_Jump",
+   "raw": "_360_Power_Spin_Jump",
+   "label": "Lompatan Putaran 360 Power (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 92,
+   "durationSec": 3.033
+  },
+  {
+   "action": "MESHY_Jump_Rope",
+   "raw": "Jump_Rope",
+   "label": "Loncat Tali (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 257,
+   "durationSec": 8.533
+  },
+  {
+   "action": "MESHY_Jump_Down_from_Wall",
+   "raw": "Jump_Down_from_Wall",
+   "label": "Loncat turun dari dinding (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 39,
+   "durationSec": 1.267
+  },
+  {
+   "action": "MESHY_Jump_to_Catch_and_Fall",
+   "raw": "Jump_to_Catch_and_Fall",
+   "label": "Loncat untuk Menangkap dan Jatuh (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 126,
+   "durationSec": 4.167
+  },
+  {
+   "action": "MESHY_Leap_of_Faith",
+   "raw": "Leap_of_Faith",
+   "label": "Loncatan Kepercayaan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b26_351-364.glb",
+   "frames": 162,
+   "durationSec": 5.367
+  },
+  {
+   "action": "MESHY_Side_jumps_in_horse_stance",
+   "raw": "Side_jumps_in_horse_stance",
+   "label": "Loncatan Samping dalam Sikap Kuda. (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 221,
+   "durationSec": 7.333
+  },
+  {
+   "action": "MESHY_Crystal_Beads",
+   "raw": "Crystal_Beads",
+   "label": "Manik Kristal (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 186,
+   "durationSec": 6.167
+  },
+  {
+   "action": "MESHY_Angry_To_Tantrum_Sit",
+   "raw": "Angry_To_Tantrum_Sit",
+   "label": "Marah menjadi duduk tantrum (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 256,
+   "durationSec": 8.5
+  },
+  {
+   "action": "MESHY_Dead",
+   "raw": "Dead",
+   "label": "Mati (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 90,
+   "durationSec": 2.967
+  },
+  {
+   "action": "MESHY_dying_backwards",
+   "raw": "dying_backwards",
+   "label": "Mati Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 67,
+   "durationSec": 2.2
+  },
+  {
+   "action": "MESHY_Wave_for_Help",
+   "raw": "Wave_for_Help",
+   "label": "Melambai Minta Tolong (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 152,
+   "durationSec": 5.033
+  },
+  {
+   "action": "MESHY_Wave_for_Help_1",
+   "raw": "Wave_for_Help_1",
+   "label": "Melambai Minta Tolong 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 17,
+   "durationSec": 0.533
+  },
+  {
+   "action": "MESHY_Wave_for_Help_2",
+   "raw": "Wave_for_Help_2",
+   "label": "Melambai Minta Tolong 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Wave_for_Help_3",
+   "raw": "Wave_for_Help_3",
+   "label": "Melambai Minta Tolong 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 96,
+   "durationSec": 3.167
+  },
+  {
+   "action": "MESHY_Wave_for_Help_4",
+   "raw": "Wave_for_Help_4",
+   "label": "Melambai Minta Tolong 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 142,
+   "durationSec": 4.7
+  },
+  {
+   "action": "MESHY_Charged_Spell_Cast",
+   "raw": "Charged_Spell_Cast",
+   "label": "Melemparkan Mantra Terisi (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_Charged_Spell_Cast_1",
+   "raw": "Charged_Spell_Cast_1",
+   "label": "Melemparkan Mantra Terisi 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 130,
+   "durationSec": 4.3
+  },
+  {
+   "action": "MESHY_Look_Back_and_Sit",
+   "raw": "Look_Back_and_Sit",
+   "label": "Melihat ke Belakang dan Duduk (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 69,
+   "durationSec": 2.267
+  },
+  {
+   "action": "MESHY_Back_Jump",
+   "raw": "Back_Jump",
+   "label": "Melompat Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b27_365-378.glb",
+   "frames": 29,
+   "durationSec": 0.933
+  },
+  {
+   "action": "MESHY_Back_Jump_inplace",
+   "raw": "Back_Jump_inplace",
+   "label": "Melompat Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 29,
+   "durationSec": 0.933
+  },
+  {
+   "action": "MESHY_Jump_and_Slam_Back_Down",
+   "raw": "Jump_and_Slam_Back_Down",
+   "label": "Melompat dan Menghantam Kembali Ke Bawah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 83,
+   "durationSec": 2.733
+  },
+  {
+   "action": "MESHY_Unicycle_Jump_Dismount",
+   "raw": "Unicycle_Jump_Dismount",
+   "label": "Melompat dari sepeda satu roda (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 85,
+   "durationSec": 2.8
+  },
+  {
+   "action": "MESHY_Hop_with_Arms_Raised",
+   "raw": "Hop_with_Arms_Raised",
+   "label": "Melompat dengan Tangan Terangkat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 71,
+   "durationSec": 2.333
+  },
+  {
+   "action": "MESHY_Jump_with_Arms_Open",
+   "raw": "Jump_with_Arms_Open",
+   "label": "Melompat dengan Tangan Terbuka (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Jump_with_Arms_and_Legs_Open",
+   "raw": "Jump_with_Arms_and_Legs_Open",
+   "label": "Melompat dengan Tangan dan Kaki Terbuka (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 76,
+   "durationSec": 2.5
+  },
+  {
+   "action": "MESHY_Jumping_Down",
+   "raw": "Jumping_Down",
+   "label": "Melompat ke Bawah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 99,
+   "durationSec": 3.267
+  },
+  {
+   "action": "MESHY_Leap_Right_and_Catch",
+   "raw": "Leap_Right_and_Catch",
+   "label": "Melompat ke kanan dan menangkap (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_Jump_Over_Obstacle",
+   "raw": "Jump_Over_Obstacle",
+   "label": "Melompati Rintangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Jump_Over_Obstacle_inplace",
+   "raw": "Jump_Over_Obstacle_inplace",
+   "label": "Melompati Rintangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Jump_Over_Obstacle_1",
+   "raw": "Jump_Over_Obstacle_1",
+   "label": "Melompati Rintangan 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Jump_Over_Obstacle_1_inplace",
+   "raw": "Jump_Over_Obstacle_1_inplace",
+   "label": "Melompati Rintangan 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Jump_Over_Obstacle_2",
+   "raw": "Jump_Over_Obstacle_2",
+   "label": "Melompati Rintangan 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 27,
+   "durationSec": 0.867
+  },
+  {
+   "action": "MESHY_Jump_Over_Obstacle_2_inplace",
+   "raw": "Jump_Over_Obstacle_2_inplace",
+   "label": "Melompati Rintangan 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b28_379-392.glb",
+   "frames": 27,
+   "durationSec": 0.867
+  },
+  {
+   "action": "MESHY_sliding_rool",
+   "raw": "sliding_rool",
+   "label": "Meluncur dan Berguling (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 83,
+   "durationSec": 2.733
+  },
+  {
+   "action": "MESHY_climbing_up_wall",
+   "raw": "climbing_up_wall",
+   "label": "Memanjat Dinding (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Quad_Climb_Right",
+   "raw": "Quad_Climb_Right",
+   "label": "Memanjat Merangkak ke Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 51,
+   "durationSec": 1.667
+  },
+  {
+   "action": "MESHY_Climb_Up_Rope",
+   "raw": "Climb_Up_Rope",
+   "label": "Memanjat Tali (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 78,
+   "durationSec": 2.567
+  },
+  {
+   "action": "MESHY_Climb_Stairs",
+   "raw": "Climb_Stairs",
+   "label": "Memanjat Tangga (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 89,
+   "durationSec": 2.933
+  },
+  {
+   "action": "MESHY_climbing_down_wall",
+   "raw": "climbing_down_wall",
+   "label": "Memanjat Turun Dinding (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Carry_Heavy_Object_Walk",
+   "raw": "Carry_Heavy_Object_Walk",
+   "label": "Membawa Benda Berat Jalan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 196,
+   "durationSec": 6.5
+  },
+  {
+   "action": "MESHY_Carry_Heavy_Object_Walk_inplace",
+   "raw": "Carry_Heavy_Object_Walk_inplace",
+   "label": "Membawa Benda Berat Jalan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 196,
+   "durationSec": 6.5
+  },
+  {
+   "action": "MESHY_Carry_Water_Bucket_Walk",
+   "raw": "Carry_Water_Bucket_Walk",
+   "label": "Membawa Ember Air Berjalan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 279,
+   "durationSec": 9.267
+  },
+  {
+   "action": "MESHY_Carry_Water_Bucket_Walk_inplace",
+   "raw": "Carry_Water_Bucket_Walk_inplace",
+   "label": "Membawa Ember Air Berjalan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 279,
+   "durationSec": 9.267
+  },
+  {
+   "action": "MESHY_Carry_Heavy_Cannon_Forward",
+   "raw": "Carry_Heavy_Cannon_Forward",
+   "label": "Membawa Meriam Berat Maju (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 29,
+   "durationSec": 0.933
+  },
+  {
+   "action": "MESHY_Formal_Bow",
+   "raw": "Formal_Bow",
+   "label": "Membungkuk Formal (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 231,
+   "durationSec": 7.667
+  },
+  {
+   "action": "MESHY_Gentlemans_Bow",
+   "raw": "Gentlemans_Bow",
+   "label": "Membungkuk ala Pria Terhormat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 219,
+   "durationSec": 7.267
+  },
+  {
+   "action": "MESHY_Ladder_Climb_Loop",
+   "raw": "Ladder_Climb_Loop",
+   "label": "Menaiki Tangga Berulang-ulang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b29_393-406.glb",
+   "frames": 49,
+   "durationSec": 1.6
+  },
+  {
+   "action": "MESHY_Grab_Wall_Midair_Idle",
+   "raw": "Grab_Wall_Midair_Idle",
+   "label": "Menangkap Dinding di Udara Tengah Diam (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_FunnyDancing_01",
+   "raw": "FunnyDancing_01",
+   "label": "Menari Lucu 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 233,
+   "durationSec": 7.733
+  },
+  {
+   "action": "MESHY_FunnyDancing_02",
+   "raw": "FunnyDancing_02",
+   "label": "Menari Lucu 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 226,
+   "durationSec": 7.5
+  },
+  {
+   "action": "MESHY_All_Night_Dance",
+   "raw": "All_Night_Dance",
+   "label": "Menari Sepanjang Malam (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 246,
+   "durationSec": 8.167
+  },
+  {
+   "action": "MESHY_Catching_Breath",
+   "raw": "Catching_Breath",
+   "label": "Menarik Nafas (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 211,
+   "durationSec": 7
+  },
+  {
+   "action": "MESHY_Climb_Right_with_Both_Limbs",
+   "raw": "Climb_Right_with_Both_Limbs",
+   "label": "Mendaki ke Kanan dengan Kedua Anggota Tubuh (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Climb_Right_with_Both_Limbs_inplace",
+   "raw": "Climb_Right_with_Both_Limbs_inplace",
+   "label": "Mendaki ke Kanan dengan Kedua Anggota Tubuh (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Cowboy_Quick_Draw_Shooting",
+   "raw": "Cowboy_Quick_Draw_Shooting",
+   "label": "Menembak Cepat Cowboy (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 220,
+   "durationSec": 7.3
+  },
+  {
+   "action": "MESHY_Kick_a_Soccer_Ball",
+   "raw": "Kick_a_Soccer_Ball",
+   "label": "Menendang Bola Sepak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 50,
+   "durationSec": 1.633
+  },
+  {
+   "action": "MESHY_Shrug",
+   "raw": "Shrug",
+   "label": "Mengangkat bahu (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Wave_One_Hand",
+   "raw": "Wave_One_Hand",
+   "label": "Mengayun Satu Tangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 124,
+   "durationSec": 4.1
+  },
+  {
+   "action": "MESHY_Confused_Scratch",
+   "raw": "Confused_Scratch",
+   "label": "Menggaruk dengan Bingung (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 346,
+   "durationSec": 11.5
+  },
+  {
+   "action": "MESHY_Dodge_and_Counter",
+   "raw": "Dodge_and_Counter",
+   "label": "Menghindar dan Melawan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 281,
+   "durationSec": 9.333
+  },
+  {
+   "action": "MESHY_Knock_Down",
+   "raw": "Knock_Down",
+   "label": "Menjatuhkan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b30_407-420.glb",
+   "frames": 76,
+   "durationSec": 2.5
+  },
+  {
+   "action": "MESHY_Knock_Down_1",
+   "raw": "Knock_Down_1",
+   "label": "Menjatuhkan 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 99,
+   "durationSec": 3.267
+  },
+  {
+   "action": "MESHY_Lower_Weapon_Look_Raise",
+   "raw": "Lower_Weapon_Look_Raise",
+   "label": "Menurunkan Senjata, Melihat, Menaikkan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 156,
+   "durationSec": 5.167
+  },
+  {
+   "action": "MESHY_Dive_Down_and_Land",
+   "raw": "Dive_Down_and_Land",
+   "label": "Menyelam dan Mendarat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 49,
+   "durationSec": 1.6
+  },
+  {
+   "action": "MESHY_Dive_Down_and_Land_1",
+   "raw": "Dive_Down_and_Land_1",
+   "label": "Menyelam dan Mendarat 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 12,
+   "durationSec": 0.367
+  },
+  {
+   "action": "MESHY_Dive_Down_and_Land_2",
+   "raw": "Dive_Down_and_Land_2",
+   "label": "Menyelam dan Mendarat 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 93,
+   "durationSec": 3.067
+  },
+  {
+   "action": "MESHY_Crawl_Backward",
+   "raw": "Crawl_Backward",
+   "label": "Merangkak Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 30,
+   "durationSec": 0.967
+  },
+  {
+   "action": "MESHY_Crawl_Backward_inplace",
+   "raw": "Crawl_Backward_inplace",
+   "label": "Merangkak Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 30,
+   "durationSec": 0.967
+  },
+  {
+   "action": "MESHY_Crawl_and_Look_Back",
+   "raw": "Crawl_and_Look_Back",
+   "label": "Merangkak dan Melihat Kembali (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 208,
+   "durationSec": 6.9
+  },
+  {
+   "action": "MESHY_Groan_Holding_Stomach_in_Sleep",
+   "raw": "Groan_Holding_Stomach_in_Sleep",
+   "label": "Merintih Sambil Memegang Perut Saat Tidur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 66,
+   "durationSec": 2.167
+  },
+  {
+   "action": "MESHY_Forward_Reload_Subtle",
+   "raw": "Forward_Reload_Subtle",
+   "label": "Muat Ulang Maju (halus) (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Prone_Reload",
+   "raw": "Prone_Reload",
+   "label": "Muat Ulang Telungkup (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 193,
+   "durationSec": 6.4
+  },
+  {
+   "action": "MESHY_Ladder_Mount_Start",
+   "raw": "Ladder_Mount_Start",
+   "label": "Mulai Menaiki Tangga (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Mummy_Stagger",
+   "raw": "Mummy_Stagger",
+   "label": "Mumi Terhuyung (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 146,
+   "durationSec": 4.833
+  },
+  {
+   "action": "MESHY_Step_Back",
+   "raw": "Step_Back",
+   "label": "Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b31_421-434.glb",
+   "frames": 27,
+   "durationSec": 0.867
+  },
+  {
+   "action": "MESHY_Fast_Ladder_Climb",
+   "raw": "Fast_Ladder_Climb",
+   "label": "Naik Tangga Cepat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 23,
+   "durationSec": 0.733
+  },
+  {
+   "action": "MESHY_Fast_Stair_Climb",
+   "raw": "Fast_Stair_Climb",
+   "label": "Naik Tangga Cepat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 23,
+   "durationSec": 0.733
+  },
+  {
+   "action": "MESHY_Slow_Ladder_Climb",
+   "raw": "Slow_Ladder_Climb",
+   "label": "Naik Tangga Lambat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 91,
+   "durationSec": 3
+  },
+  {
+   "action": "MESHY_Climb_Left_with_Both_Limbs",
+   "raw": "Climb_Left_with_Both_Limbs",
+   "label": "Naik ke Kiri dengan Kedua Anggota Tubuh (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Climb_Left_with_Both_Limbs_inplace",
+   "raw": "Climb_Left_with_Both_Limbs_inplace",
+   "label": "Naik ke Kiri dengan Kedua Anggota Tubuh (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_OMG_Groove",
+   "raw": "OMG_Groove",
+   "label": "OMG Groove (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 406,
+   "durationSec": 13.5
+  },
+  {
+   "action": "MESHY_Idle_Torch_Turn_Left",
+   "raw": "Idle_Torch_Turn_Left",
+   "label": "Obor Diam Belok Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 40,
+   "durationSec": 1.3
+  },
+  {
+   "action": "MESHY_Torch_Look_Around",
+   "raw": "Torch_Look_Around",
+   "label": "Obor Lihat Sekeliling (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 281,
+   "durationSec": 9.333
+  },
+  {
+   "action": "MESHY_Parkour_Vault",
+   "raw": "Parkour_Vault",
+   "label": "Parkour Vault (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_Parkour_Vault_1",
+   "raw": "Parkour_Vault_1",
+   "label": "Parkour Vault 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Parkour_Vault_2",
+   "raw": "Parkour_Vault_2",
+   "label": "Parkour Vault 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Parkour_Vault_3",
+   "raw": "Parkour_Vault_3",
+   "label": "Parkour Vault 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 71,
+   "durationSec": 2.333
+  },
+  {
+   "action": "MESHY_Parkour_Vault_with_Roll",
+   "raw": "Parkour_Vault_with_Roll",
+   "label": "Parkour Vault dengan Guling (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 63,
+   "durationSec": 2.067
+  },
+  {
+   "action": "MESHY_Parkour_Vault_with_Roll_inplace",
+   "raw": "Parkour_Vault_with_Roll_inplace",
+   "label": "Parkour Vault dengan Guling (Meshy AI)",
+   "sourceFile": "naoki_meshy_b32_435-448.glb",
+   "frames": 63,
+   "durationSec": 2.067
+  },
+  {
+   "action": "MESHY_Two_Handed_Parry",
+   "raw": "Two_Handed_Parry",
+   "label": "Parry Dua Tangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 41,
+   "durationSec": 1.333
+  },
+  {
+   "action": "MESHY_Sword_Parry",
+   "raw": "Sword_Parry",
+   "label": "Parry Pedang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 56,
+   "durationSec": 1.833
+  },
+  {
+   "action": "MESHY_Sword_Parry_Backward",
+   "raw": "Sword_Parry_Backward",
+   "label": "Parry Pedang Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 41,
+   "durationSec": 1.333
+  },
+  {
+   "action": "MESHY_Sword_Parry_Backward_3",
+   "raw": "Sword_Parry_Backward_3",
+   "label": "Parry Pedang Mundur 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 26,
+   "durationSec": 0.833
+  },
+  {
+   "action": "MESHY_Sword_Parry_Backward_4",
+   "raw": "Sword_Parry_Backward_4",
+   "label": "Parry Pedang Mundur 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 23,
+   "durationSec": 0.733
+  },
+  {
+   "action": "MESHY_Sword_Parry_Backward_5",
+   "raw": "Sword_Parry_Backward_5",
+   "label": "Parry Pedang Mundur 5 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 91,
+   "durationSec": 3
+  },
+  {
+   "action": "MESHY_Sword_Parry_Backward_1",
+   "raw": "Sword_Parry_Backward_1",
+   "label": "Pedang Parry Mundur 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 42,
+   "durationSec": 1.367
+  },
+  {
+   "action": "MESHY_Sword_Parry_Backward_2",
+   "raw": "Sword_Parry_Backward_2",
+   "label": "Pedang Parry Mundur 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 17,
+   "durationSec": 0.533
+  },
+  {
+   "action": "MESHY_Sword_Judgment",
+   "raw": "Sword_Judgment",
+   "label": "Pedang Penghakiman (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 131,
+   "durationSec": 4.333
+  },
+  {
+   "action": "MESHY_Sword_and_Shield_Alert_Turn_Right",
+   "raw": "Sword_and_Shield_Alert_Turn_Right",
+   "label": "Pedang dan Perisai Waspada Belok Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 101,
+   "durationSec": 3.333
+  },
+  {
+   "action": "MESHY_Sword_and_Shield_Alert_Turn_Left",
+   "raw": "Sword_and_Shield_Alert_Turn_Left",
+   "label": "Pedang dan Perisai Waspada Belok Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 41,
+   "durationSec": 1.333
+  },
+  {
+   "action": "MESHY_Gun_Hold_Left_Turn",
+   "raw": "Gun_Hold_Left_Turn",
+   "label": "Pegang Senjata Belok Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Grip_and_Throw_Down",
+   "raw": "Grip_and_Throw_Down",
+   "label": "Pegang dan Lempar ke Bawah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 141,
+   "durationSec": 4.667
+  },
+  {
+   "action": "MESHY_Grab_Bar_and_Swing_Forward",
+   "raw": "Grab_Bar_and_Swing_Forward",
+   "label": "Pegangan dan Ayunan Maju (Meshy AI)",
+   "sourceFile": "naoki_meshy_b33_449-462.glb",
+   "frames": 75,
+   "durationSec": 2.467
+  },
+  {
+   "action": "MESHY_Boxing_Warmup",
+   "raw": "Boxing_Warmup",
+   "label": "Pemanasan Tinju (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 191,
+   "durationSec": 6.333
+  },
+  {
+   "action": "MESHY_Mirror_Viewing",
+   "raw": "Mirror_Viewing",
+   "label": "Pemandangan Cermin (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 221,
+   "durationSec": 7.333
+  },
+  {
+   "action": "MESHY_Walking_Scan_with_Sudden_Look_Back",
+   "raw": "Walking_Scan_with_Sudden_Look_Back",
+   "label": "Pemeriksaan Berjalan dengan Pandangan Tiba-tiba ke Belakang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 202,
+   "durationSec": 6.7
+  },
+  {
+   "action": "MESHY_Headache_Relief",
+   "raw": "Headache_Relief",
+   "label": "Penghilang Sakit Kepala (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 146,
+   "durationSec": 4.833
+  },
+  {
+   "action": "MESHY_mage_soell_cast",
+   "raw": "mage_soell_cast",
+   "label": "Penyihir Merapal Mantra (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 69,
+   "durationSec": 2.267
+  },
+  {
+   "action": "MESHY_mage_soell_cast_1",
+   "raw": "mage_soell_cast_1",
+   "label": "Penyihir Merapal Mantra 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 106,
+   "durationSec": 3.5
+  },
+  {
+   "action": "MESHY_mage_soell_cast_2",
+   "raw": "mage_soell_cast_2",
+   "label": "Penyihir Merapal Mantra 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 91,
+   "durationSec": 3
+  },
+  {
+   "action": "MESHY_mage_soell_cast_3",
+   "raw": "mage_soell_cast_3",
+   "label": "Penyihir Merapal Mantra 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 101,
+   "durationSec": 3.333
+  },
+  {
+   "action": "MESHY_mage_soell_cast_4",
+   "raw": "mage_soell_cast_4",
+   "label": "Penyihir Merapal Mantra 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 67,
+   "durationSec": 2.2
+  },
+  {
+   "action": "MESHY_mage_soell_cast_5",
+   "raw": "mage_soell_cast_5",
+   "label": "Penyihir Merapal Mantra 5 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 342,
+   "durationSec": 11.367
+  },
+  {
+   "action": "MESHY_mage_soell_cast_6",
+   "raw": "mage_soell_cast_6",
+   "label": "Penyihir Merapal Mantra 6 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 70,
+   "durationSec": 2.3
+  },
+  {
+   "action": "MESHY_mage_soell_cast_7",
+   "raw": "mage_soell_cast_7",
+   "label": "Penyihir Merapal Mantra 7 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_mage_soell_cast_8",
+   "raw": "mage_soell_cast_8",
+   "label": "Penyihir Merapal Mantra 8 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 41,
+   "durationSec": 1.333
+  },
+  {
+   "action": "MESHY_Phone_Conversation",
+   "raw": "Phone_Conversation",
+   "label": "Percakapan Telepon (Meshy AI)",
+   "sourceFile": "naoki_meshy_b34_463-476.glb",
+   "frames": 146,
+   "durationSec": 4.833
+  },
+  {
+   "action": "MESHY_Climb_Attempt_and_Fall",
+   "raw": "Climb_Attempt_and_Fall",
+   "label": "Percobaan Mendaki dan Jatuh (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 45,
+   "durationSec": 1.467
+  },
+  {
+   "action": "MESHY_Female_Stand_Pick_Fruit_Basket",
+   "raw": "Female_Stand_Pick_Fruit_Basket",
+   "label": "Perempuan Berdiri Mengambil Keranjang Buah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 186,
+   "durationSec": 6.167
+  },
+  {
+   "action": "MESHY_Walking_Woman",
+   "raw": "Walking_Woman",
+   "label": "Perempuan Berjalan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 30,
+   "durationSec": 0.967
+  },
+  {
+   "action": "MESHY_Female_Walk_Pick_Put_In_Pocket",
+   "raw": "Female_Walk_Pick_Put_In_Pocket",
+   "label": "Perempuan Berjalan Mengambil Menaruh di Saku (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 286,
+   "durationSec": 9.5
+  },
+  {
+   "action": "MESHY_Female_Run_Forward_Pick_Up_Right",
+   "raw": "Female_Run_Forward_Pick_Up_Right",
+   "label": "Perempuan Berlari Maju Mengambil Kanan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 37,
+   "durationSec": 1.2
+  },
+  {
+   "action": "MESHY_Female_Bow_Charge_Left_Hand",
+   "raw": "Female_Bow_Charge_Left_Hand",
+   "label": "Perempuan Busur Mengisi Tangan Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 16,
+   "durationSec": 0.5
+  },
+  {
+   "action": "MESHY_Female_Bow_Charge_Left_Hand_inplace",
+   "raw": "Female_Bow_Charge_Left_Hand_inplace",
+   "label": "Perempuan Busur Mengisi Tangan Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 16,
+   "durationSec": 0.5
+  },
+  {
+   "action": "MESHY_Female_Crouch_Pick_Fruit_Basket_Stand",
+   "raw": "Female_Crouch_Pick_Fruit_Basket_Stand",
+   "label": "Perempuan Jongkok Mengambil Keranjang Buah Berdiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 214,
+   "durationSec": 7.1
+  },
+  {
+   "action": "MESHY_Female_Crouch_Pick_Throw_Forward",
+   "raw": "Female_Crouch_Pick_Throw_Forward",
+   "label": "Perempuan Jongkok Mengambil Lempar ke Depan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 147,
+   "durationSec": 4.867
+  },
+  {
+   "action": "MESHY_Female_Crouch_Pick_Up_Place_Side",
+   "raw": "Female_Crouch_Pick_Up_Place_Side",
+   "label": "Perempuan Jongkok Mengambil dan Meletakkan ke Samping (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 287,
+   "durationSec": 9.533
+  },
+  {
+   "action": "MESHY_Female_Crouch_Pick_Gun_Point_Forward",
+   "raw": "Female_Crouch_Pick_Gun_Point_Forward",
+   "label": "Perempuan Membungkuk Mengambil Senjata Menunjuk ke Depan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 74,
+   "durationSec": 2.433
+  },
+  {
+   "action": "MESHY_Female_Bend_Over_Pick_Up_Inspect",
+   "raw": "Female_Bend_Over_Pick_Up_Inspect",
+   "label": "Perempuan Membungkuk Mengambil dan Memeriksa (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 116,
+   "durationSec": 3.833
+  },
+  {
+   "action": "MESHY_Combat_Stance",
+   "raw": "Combat_Stance",
+   "label": "Pertempuran Diam (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 51,
+   "durationSec": 1.667
+  },
+  {
+   "action": "MESHY_Fast_Lightning",
+   "raw": "Fast_Lightning",
+   "label": "Petir Cepat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b35_477-490.glb",
+   "frames": 326,
+   "durationSec": 10.833
+  },
+  {
+   "action": "MESHY_open_door",
+   "raw": "open_door",
+   "label": "Pintu Terbuka (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 157,
+   "durationSec": 5.2
+  },
+  {
+   "action": "MESHY_Pod_Baby_Groove",
+   "raw": "Pod_Baby_Groove",
+   "label": "Pod Baby Groove (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 401,
+   "durationSec": 13.333
+  },
+  {
+   "action": "MESHY_Punch_Pose",
+   "raw": "Punch_Pose",
+   "label": "Posisi Pukulan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 130,
+   "durationSec": 4.3
+  },
+  {
+   "action": "MESHY_Charged_Axe_Chop",
+   "raw": "Charged_Axe_Chop",
+   "label": "Potongan Kapak Terisi (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 231,
+   "durationSec": 7.667
+  },
+  {
+   "action": "MESHY_Male_Run_Forward_Pick_Up_Left",
+   "raw": "Male_Run_Forward_Pick_Up_Left",
+   "label": "Pria Berlari Maju Mengambil Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Male_Bend_Over_Pick_Up",
+   "raw": "Male_Bend_Over_Pick_Up",
+   "label": "Pria Membungkuk Mengambil (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 216,
+   "durationSec": 7.167
+  },
+  {
+   "action": "MESHY_Punch_Forward_with_Both_Fists",
+   "raw": "Punch_Forward_with_Both_Fists",
+   "label": "Pukul Maju dengan Kedua Tinju (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 105,
+   "durationSec": 3.467
+  },
+  {
+   "action": "MESHY_golf_drive",
+   "raw": "golf_drive",
+   "label": "Pukulan Golf (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 93,
+   "durationSec": 3.067
+  },
+  {
+   "action": "MESHY_Right_Jab_from_Guard",
+   "raw": "Right_Jab_from_Guard",
+   "label": "Pukulan Jab Kanan dari Posisi Bertahan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Left_Jab_from_Guard",
+   "raw": "Left_Jab_from_Guard",
+   "label": "Pukulan Jab Kiri dari Posisi Bertahan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 53,
+   "durationSec": 1.733
+  },
+  {
+   "action": "MESHY_Kung_Fu_Punch",
+   "raw": "Kung_Fu_Punch",
+   "label": "Pukulan Kung Fu (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 220,
+   "durationSec": 7.3
+  },
+  {
+   "action": "MESHY_Jumping_Punch",
+   "raw": "Jumping_Punch",
+   "label": "Pukulan Loncat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_Charged_Ground_Slam",
+   "raw": "Charged_Ground_Slam",
+   "label": "Pukulan Tanah Terisi (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 91,
+   "durationSec": 3
+  },
+  {
+   "action": "MESHY_push_up",
+   "raw": "push_up",
+   "label": "Push Up (Meshy AI)",
+   "sourceFile": "naoki_meshy_b36_491-504.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_push_up_to_idle",
+   "raw": "push_up_to_idle",
+   "label": "Push Up menjadi Diam (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 93,
+   "durationSec": 3.067
+  },
+  {
+   "action": "MESHY_Idle_Turn_Right",
+   "raw": "Idle_Turn_Right",
+   "label": "Putar ke Kanan saat Diam (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 34,
+   "durationSec": 1.1
+  },
+  {
+   "action": "MESHY_Idle_Turn_Left",
+   "raw": "Idle_Turn_Left",
+   "label": "Putar ke Kiri saat Diam (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 29,
+   "durationSec": 0.933
+  },
+  {
+   "action": "MESHY_Arm_Circle_Shuffle",
+   "raw": "Arm_Circle_Shuffle",
+   "label": "Putaran Lengan Shuffle (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 291,
+   "durationSec": 9.667
+  },
+  {
+   "action": "MESHY_Double_Blade_Spin",
+   "raw": "Double_Blade_Spin",
+   "label": "Putaran Pisau Ganda (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 171,
+   "durationSec": 5.667
+  },
+  {
+   "action": "MESHY_Electrocution_Reaction",
+   "raw": "Electrocution_Reaction",
+   "label": "Reaksi Elektrokusi (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 141,
+   "durationSec": 4.667
+  },
+  {
+   "action": "MESHY_Hit_Reaction",
+   "raw": "Hit_Reaction",
+   "label": "Reaksi Pukulan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 50,
+   "durationSec": 1.633
+  },
+  {
+   "action": "MESHY_Hit_Reaction_1",
+   "raw": "Hit_Reaction_1",
+   "label": "Reaksi Pukulan 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 37,
+   "durationSec": 1.2
+  },
+  {
+   "action": "MESHY_Face_Punch_Reaction",
+   "raw": "Face_Punch_Reaction",
+   "label": "Reaksi Pukulan Wajah (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 86,
+   "durationSec": 2.833
+  },
+  {
+   "action": "MESHY_Face_Punch_Reaction_1",
+   "raw": "Face_Punch_Reaction_1",
+   "label": "Reaksi Pukulan Wajah 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 136,
+   "durationSec": 4.5
+  },
+  {
+   "action": "MESHY_Face_Punch_Reaction_2",
+   "raw": "Face_Punch_Reaction_2",
+   "label": "Reaksi Pukulan Wajah 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 169,
+   "durationSec": 5.6
+  },
+  {
+   "action": "MESHY_Hit_Reaction_with_Bow",
+   "raw": "Hit_Reaction_with_Bow",
+   "label": "Reaksi Pukulan dengan Busur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Hit_Reaction_to_Waist",
+   "raw": "Hit_Reaction_to_Waist",
+   "label": "Reaksi Pukulan ke Pinggang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 50,
+   "durationSec": 1.633
+  },
+  {
+   "action": "MESHY_Slap_Reaction",
+   "raw": "Slap_Reaction",
+   "label": "Reaksi Tamparan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b37_505-518.glb",
+   "frames": 146,
+   "durationSec": 4.833
+  },
+  {
+   "action": "MESHY_Gunshot_Reaction",
+   "raw": "Gunshot_Reaction",
+   "label": "Reaksi Tembakan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 91,
+   "durationSec": 3
+  },
+  {
+   "action": "MESHY_Standing_Reload",
+   "raw": "Standing_Reload",
+   "label": "Reload Berdiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 100,
+   "durationSec": 3.3
+  },
+  {
+   "action": "MESHY_Kneeling_Reload",
+   "raw": "Kneeling_Reload",
+   "label": "Reload Berlutut (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 207,
+   "durationSec": 6.867
+  },
+  {
+   "action": "MESHY_Running_Reload",
+   "raw": "Running_Reload",
+   "label": "Reload Sambil Berlari (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Running_Reload_inplace",
+   "raw": "Running_Reload_inplace",
+   "label": "Reload Sambil Berlari (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Swim_Idle",
+   "raw": "Swim_Idle",
+   "label": "Renang diam (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 91,
+   "durationSec": 3
+  },
+  {
+   "action": "MESHY_Ground_Flip_and_Sweep_Up",
+   "raw": "Ground_Flip_and_Sweep_Up",
+   "label": "Salto di Tanah dan Sapu ke Atas (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 121,
+   "durationSec": 4
+  },
+  {
+   "action": "MESHY_Leg_Sweep",
+   "raw": "Leg_Sweep",
+   "label": "Sapuan Kaki (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 75,
+   "durationSec": 2.467
+  },
+  {
+   "action": "MESHY_Ladder_Climb_Finish",
+   "raw": "Ladder_Climb_Finish",
+   "label": "Selesai Mendaki Tangga (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 121,
+   "durationSec": 4
+  },
+  {
+   "action": "MESHY_sliding_stumble",
+   "raw": "sliding_stumble",
+   "label": "Seluncur Tersandung (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 342,
+   "durationSec": 11.367
+  },
+  {
+   "action": "MESHY_Motivational_Cheer",
+   "raw": "Motivational_Cheer",
+   "label": "Semangat Sorak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 271,
+   "durationSec": 9
+  },
+  {
+   "action": "MESHY_Rifle_Turn_Left",
+   "raw": "Rifle_Turn_Left",
+   "label": "Senapan Berbelok ke Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Touch_and_Run",
+   "raw": "Touch_and_Run",
+   "label": "Sentuh dan Lari (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 96,
+   "durationSec": 3.167
+  },
+  {
+   "action": "MESHY_Attack",
+   "raw": "Attack",
+   "label": "Serangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b38_519-532.glb",
+   "frames": 85,
+   "durationSec": 2.8
+  },
+  {
+   "action": "MESHY_Double_Combo_Attack",
+   "raw": "Double_Combo_Attack",
+   "label": "Serangan Kombinasi Ganda (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 86,
+   "durationSec": 2.833
+  },
+  {
+   "action": "MESHY_Triple_Combo_Attack",
+   "raw": "Triple_Combo_Attack",
+   "label": "Serangan Kombinasi Tiga (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 131,
+   "durationSec": 4.333
+  },
+  {
+   "action": "MESHY_Basic_Jump",
+   "raw": "Basic_Jump",
+   "label": "Serangan Loncat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 177,
+   "durationSec": 5.867
+  },
+  {
+   "action": "MESHY_Male_Head_Down_Charge",
+   "raw": "Male_Head_Down_Charge",
+   "label": "Serangan Menunduk Pria (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 16,
+   "durationSec": 0.5
+  },
+  {
+   "action": "MESHY_Female_Head_Down_Charge",
+   "raw": "Female_Head_Down_Charge",
+   "label": "Serangan Menunduk Wanita (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 16,
+   "durationSec": 0.5
+  },
+  {
+   "action": "MESHY_Axe_Spin_Attack",
+   "raw": "Axe_Spin_Attack",
+   "label": "Serangan Putaran Kapak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 76,
+   "durationSec": 2.5
+  },
+  {
+   "action": "MESHY_Standard_Forward_Charge",
+   "raw": "Standard_Forward_Charge",
+   "label": "Serbuan Maju Standar (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 20,
+   "durationSec": 0.633
+  },
+  {
+   "action": "MESHY_Standard_Forward_Charge_inplace",
+   "raw": "Standard_Forward_Charge_inplace",
+   "label": "Serbuan Maju Standar (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 20,
+   "durationSec": 0.633
+  },
+  {
+   "action": "MESHY_Rifle_Charge",
+   "raw": "Rifle_Charge",
+   "label": "Serbuan Senapan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 16,
+   "durationSec": 0.5
+  },
+  {
+   "action": "MESHY_Rifle_Charge_inplace",
+   "raw": "Rifle_Charge_inplace",
+   "label": "Serbuan Senapan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 16,
+   "durationSec": 0.5
+  },
+  {
+   "action": "MESHY_Half_Squat_with_Thumb_Up",
+   "raw": "Half_Squat_with_Thumb_Up",
+   "label": "Setengah Squat dengan Jempol Naik (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 112,
+   "durationSec": 3.7
+  },
+  {
+   "action": "MESHY_Agree_Gesture",
+   "raw": "Agree_Gesture",
+   "label": "Setuju Gesti (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 391,
+   "durationSec": 13
+  },
+  {
+   "action": "MESHY_Squat_Stance",
+   "raw": "Squat_Stance",
+   "label": "Sikap Jongkok (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 143,
+   "durationSec": 4.733
+  },
+  {
+   "action": "MESHY_Axe_Stance",
+   "raw": "Axe_Stance",
+   "label": "Sikap Kapak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b39_533-546.glb",
+   "frames": 184,
+   "durationSec": 6.1
+  },
+  {
+   "action": "MESHY_Female_Throwing_Stance_Charge",
+   "raw": "Female_Throwing_Stance_Charge",
+   "label": "Sikap Melempar Wanita Mengisi (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 17,
+   "durationSec": 0.533
+  },
+  {
+   "action": "MESHY_Female_Throwing_Stance_Charge_inplace",
+   "raw": "Female_Throwing_Stance_Charge_inplace",
+   "label": "Sikap Melempar Wanita Mengisi (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 17,
+   "durationSec": 0.533
+  },
+  {
+   "action": "MESHY_Personalized_Gesture",
+   "raw": "Personalized_Gesture",
+   "label": "Sikap yang Dipersonalisasi (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Elbow_Strike",
+   "raw": "Elbow_Strike",
+   "label": "Sikut (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 75,
+   "durationSec": 2.467
+  },
+  {
+   "action": "MESHY_Side_Shot",
+   "raw": "Side_Shot",
+   "label": "Sisi Tembakan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 121,
+   "durationSec": 4
+  },
+  {
+   "action": "MESHY_situps",
+   "raw": "situps",
+   "label": "Sit-up (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 69,
+   "durationSec": 2.267
+  },
+  {
+   "action": "MESHY_Victory_Cheer",
+   "raw": "Victory_Cheer",
+   "label": "Sorak Kemenangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 281,
+   "durationSec": 9.333
+  },
+  {
+   "action": "MESHY_Sprint_and_Sudden_Stop",
+   "raw": "Sprint_and_Sudden_Stop",
+   "label": "Sprint dan Berhenti Mendadak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 61,
+   "durationSec": 2
+  },
+  {
+   "action": "MESHY_Sprint_Roll_and_Flip",
+   "raw": "Sprint_Roll_and_Flip",
+   "label": "Sprint, Berguling, dan Balik (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 83,
+   "durationSec": 2.733
+  },
+  {
+   "action": "MESHY_air_squat",
+   "raw": "air_squat",
+   "label": "Squat udara (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 57,
+   "durationSec": 1.867
+  },
+  {
+   "action": "MESHY_Head_Hold_in_Pain",
+   "raw": "Head_Hold_in_Pain",
+   "label": "Tahan Kepala dalam Nyeri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 112,
+   "durationSec": 3.7
+  },
+  {
+   "action": "MESHY_Rope_Hang_Idle",
+   "raw": "Rope_Hang_Idle",
+   "label": "Tali Gantung Diam (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 78,
+   "durationSec": 2.567
+  },
+  {
+   "action": "MESHY_Jazz_Hands",
+   "raw": "Jazz_Hands",
+   "label": "Tangan Jazz (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 83,
+   "durationSec": 2.733
+  },
+  {
+   "action": "MESHY_Jazz_Hands_inplace",
+   "raw": "Jazz_Hands_inplace",
+   "label": "Tangan Jazz (Meshy AI)",
+   "sourceFile": "naoki_meshy_b40_547-560.glb",
+   "frames": 83,
+   "durationSec": 2.733
+  },
+  {
+   "action": "MESHY_Left_Hand_Bitten_Step_Back",
+   "raw": "Left_Hand_Bitten_Step_Back",
+   "label": "Tangan Kiri Tergigit, Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 122,
+   "durationSec": 4.033
+  },
+  {
+   "action": "MESHY_Chest_Pound_Taunt",
+   "raw": "Chest_Pound_Taunt",
+   "label": "Tantangan Pukulan Dada (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 146,
+   "durationSec": 4.833
+  },
+  {
+   "action": "MESHY_Hip_Hop_Dance_4",
+   "raw": "Hip_Hop_Dance_4",
+   "label": "Tari Hip Hop 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 147,
+   "durationSec": 4.867
+  },
+  {
+   "action": "MESHY_jazz_danc",
+   "raw": "jazz_danc",
+   "label": "Tari Jazz (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 83,
+   "durationSec": 2.733
+  },
+  {
+   "action": "MESHY_Pop_Dance_LSA2",
+   "raw": "Pop_Dance_LSA2",
+   "label": "Tari Pop LSA2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 332,
+   "durationSec": 11.033
+  },
+  {
+   "action": "MESHY_Boom_Dance",
+   "raw": "Boom_Dance",
+   "label": "Tarian Boom (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 215,
+   "durationSec": 7.133
+  },
+  {
+   "action": "MESHY_Bubble_Dance",
+   "raw": "Bubble_Dance",
+   "label": "Tarian Gelembung (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 242,
+   "durationSec": 8.033
+  },
+  {
+   "action": "MESHY_Joyful_Dance_with_Hand_Sway",
+   "raw": "Joyful_Dance_with_Hand_Sway",
+   "label": "Tarian Gembira dengan Ayunan Tangan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 197,
+   "durationSec": 6.533
+  },
+  {
+   "action": "MESHY_Hip_Hop_Dance",
+   "raw": "Hip_Hop_Dance",
+   "label": "Tarian Hip Hop (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 101,
+   "durationSec": 3.333
+  },
+  {
+   "action": "MESHY_Hip_Hop_Dance_1",
+   "raw": "Hip_Hop_Dance_1",
+   "label": "Tarian Hip Hop 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 101,
+   "durationSec": 3.333
+  },
+  {
+   "action": "MESHY_Hip_Hop_Dance_2",
+   "raw": "Hip_Hop_Dance_2",
+   "label": "Tarian Hip Hop 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 184,
+   "durationSec": 6.1
+  },
+  {
+   "action": "MESHY_Hip_Hop_Dance_3",
+   "raw": "Hip_Hop_Dance_3",
+   "label": "Tarian Hip Hop 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 142,
+   "durationSec": 4.7
+  },
+  {
+   "action": "MESHY_Cardio_Dance",
+   "raw": "Cardio_Dance",
+   "label": "Tarian Kardio (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 130,
+   "durationSec": 4.3
+  },
+  {
+   "action": "MESHY_FunnyDancing_03",
+   "raw": "FunnyDancing_03",
+   "label": "Tarian Lucu 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b41_561-574.glb",
+   "frames": 241,
+   "durationSec": 8
+  },
+  {
+   "action": "MESHY_Cherish_Pop_Dance",
+   "raw": "Cherish_Pop_Dance",
+   "label": "Tarian Pop Cherish (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 471,
+   "durationSec": 15.667
+  },
+  {
+   "action": "MESHY_Denim_Pop_Dance",
+   "raw": "Denim_Pop_Dance",
+   "label": "Tarian Pop Denim (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 481,
+   "durationSec": 16
+  },
+  {
+   "action": "MESHY_Love_You_Pop_Dance",
+   "raw": "Love_You_Pop_Dance",
+   "label": "Tarian Pop Love You (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 301,
+   "durationSec": 10
+  },
+  {
+   "action": "MESHY_Superlove_Pop_Dance",
+   "raw": "Superlove_Pop_Dance",
+   "label": "Tarian Pop Superlove (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 256,
+   "durationSec": 8.5
+  },
+  {
+   "action": "MESHY_Not_Your_Mom",
+   "raw": "Not_Your_Mom",
+   "label": "Tarian Ritmis (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 211,
+   "durationSec": 7
+  },
+  {
+   "action": "MESHY_Shake_It_Off_Dance",
+   "raw": "Shake_It_Off_Dance",
+   "label": "Tarian Shake It Off (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 489,
+   "durationSec": 16.267
+  },
+  {
+   "action": "MESHY_ymca_dance",
+   "raw": "ymca_dance",
+   "label": "Tarian YMCA (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 136,
+   "durationSec": 4.5
+  },
+  {
+   "action": "MESHY_Pull_Radish",
+   "raw": "Pull_Radish",
+   "label": "Tarik Lobak (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 142,
+   "durationSec": 4.7
+  },
+  {
+   "action": "MESHY_Sumo_High_Pull",
+   "raw": "Sumo_High_Pull",
+   "label": "Tarik Tinggi Sumo (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 78,
+   "durationSec": 2.567
+  },
+  {
+   "action": "MESHY_Left_Slash",
+   "raw": "Left_Slash",
+   "label": "Tebasan Kiri (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 96,
+   "durationSec": 3.167
+  },
+  {
+   "action": "MESHY_Charged_Upward_Slash",
+   "raw": "Charged_Upward_Slash",
+   "label": "Tebasan Naik Terisi (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 96,
+   "durationSec": 3.167
+  },
+  {
+   "action": "MESHY_Charged_Slash",
+   "raw": "Charged_Slash",
+   "label": "Tebasan Terisi (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 67,
+   "durationSec": 2.2
+  },
+  {
+   "action": "MESHY_Prone_Reach_Help",
+   "raw": "Prone_Reach_Help",
+   "label": "Telungkup Meraih Bantuan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 553,
+   "durationSec": 18.4
+  },
+  {
+   "action": "MESHY_Archery_Shot_1",
+   "raw": "Archery_Shot_1",
+   "label": "Tembakan Memanah 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b42_575-588.glb",
+   "frames": 31,
+   "durationSec": 1
+  },
+  {
+   "action": "MESHY_Archery_Shot_2",
+   "raw": "Archery_Shot_2",
+   "label": "Tembakan Memanah 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 113,
+   "durationSec": 3.733
+  },
+  {
+   "action": "MESHY_Archery_Shot",
+   "raw": "Archery_Shot",
+   "label": "Tembakan Panahan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 151,
+   "durationSec": 5
+  },
+  {
+   "action": "MESHY_Archery_Shot_3",
+   "raw": "Archery_Shot_3",
+   "label": "Tembakan Panahan 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 21,
+   "durationSec": 0.667
+  },
+  {
+   "action": "MESHY_Double_kick_forward",
+   "raw": "Double_kick_forward",
+   "label": "Tendangan Ganda ke Depan. (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 78,
+   "durationSec": 2.567
+  },
+  {
+   "action": "MESHY_Lunge_Roundhouse_Kick",
+   "raw": "Lunge_Roundhouse_Kick",
+   "label": "Tendangan Lunge Roundhouse (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 91,
+   "durationSec": 3
+  },
+  {
+   "action": "MESHY_Lunge_Roundhouse_Kick_inplace",
+   "raw": "Lunge_Roundhouse_Kick_inplace",
+   "label": "Tendangan Lunge Roundhouse (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 91,
+   "durationSec": 3
+  },
+  {
+   "action": "MESHY_Lunge_Spin_Kick",
+   "raw": "Lunge_Spin_Kick",
+   "label": "Tendangan Putar Lunge (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 50,
+   "durationSec": 1.633
+  },
+  {
+   "action": "MESHY_Roundhouse_Kick",
+   "raw": "Roundhouse_Kick",
+   "label": "Tendangan Putaran (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "MESHY_Sweep_Kick",
+   "raw": "Sweep_Kick",
+   "label": "Tendangan Sapu (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 122,
+   "durationSec": 4.033
+  },
+  {
+   "action": "MESHY_Sweeping_Kick",
+   "raw": "Sweeping_Kick",
+   "label": "Tendangan Sapu (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 71,
+   "durationSec": 2.333
+  },
+  {
+   "action": "MESHY_Backflip_Sweep_Kick",
+   "raw": "Backflip_Sweep_Kick",
+   "label": "Tendangan Sapu Backflip (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 146,
+   "durationSec": 4.833
+  },
+  {
+   "action": "MESHY_Backflip_Sweep_Kick_inplace",
+   "raw": "Backflip_Sweep_Kick_inplace",
+   "label": "Tendangan Sapu Backflip (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 146,
+   "durationSec": 4.833
+  },
+  {
+   "action": "MESHY_Simple_Kick",
+   "raw": "Simple_Kick",
+   "label": "Tendangan Sederhana (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 71,
+   "durationSec": 2.333
+  },
+  {
+   "action": "MESHY_Spartan_Kick",
+   "raw": "Spartan_Kick",
+   "label": "Tendangan Spartan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b43_589-602.glb",
+   "frames": 43,
+   "durationSec": 1.4
+  },
+  {
+   "action": "MESHY_Rising_Flying_Kick",
+   "raw": "Rising_Flying_Kick",
+   "label": "Tendangan Terbang Melayang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_High_Kick",
+   "raw": "High_Kick",
+   "label": "Tendangan Tinggi (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 62,
+   "durationSec": 2.033
+  },
+  {
+   "action": "MESHY_Step_in_High_Kick",
+   "raw": "Step_in_High_Kick",
+   "label": "Tendangan Tinggi Step-in (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 40,
+   "durationSec": 1.3
+  },
+  {
+   "action": "MESHY_Flying_Fist_Kick",
+   "raw": "Flying_Fist_Kick",
+   "label": "Tendangan Tinju Terbang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 141,
+   "durationSec": 4.667
+  },
+  {
+   "action": "MESHY_Upside_Down_Rope_Hang",
+   "raw": "Upside_Down_Rope_Hang",
+   "label": "Terbalikkan Gantungan Tali (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 72,
+   "durationSec": 2.367
+  },
+  {
+   "action": "MESHY_Handstand_Flip",
+   "raw": "Handstand_Flip",
+   "label": "Terbalikkan Handstand (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 100,
+   "durationSec": 3.3
+  },
+  {
+   "action": "MESHY_Upside_Down_Rope_Hang_1",
+   "raw": "Upside_Down_Rope_Hang_1",
+   "label": "Terbalikkan Tali Gantung 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 83,
+   "durationSec": 2.733
+  },
+  {
+   "action": "MESHY_Upside_Down_Rope_Hang_2",
+   "raw": "Upside_Down_Rope_Hang_2",
+   "label": "Terbalikkan Tali Gantung 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 47,
+   "durationSec": 1.533
+  },
+  {
+   "action": "MESHY_Strangled_and_Fall_Forward",
+   "raw": "Strangled_and_Fall_Forward",
+   "label": "Tercekik dan Jatuh ke Depan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 281,
+   "durationSec": 9.333
+  },
+  {
+   "action": "MESHY_Sword_Shout",
+   "raw": "Sword_Shout",
+   "label": "Teriakan Pedang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 186,
+   "durationSec": 6.167
+  },
+  {
+   "action": "MESHY_Zombie_Scream",
+   "raw": "Zombie_Scream",
+   "label": "Teriakan Zombie (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 85,
+   "durationSec": 2.8
+  },
+  {
+   "action": "MESHY_Electrocuted_Fall",
+   "raw": "Electrocuted_Fall",
+   "label": "Terjatuh Tersetrum (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 191,
+   "durationSec": 6.333
+  },
+  {
+   "action": "MESHY_BeHit_FlyUp",
+   "raw": "BeHit_FlyUp",
+   "label": "Terkena Terbang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_BeHit_FlyUp_inplace",
+   "raw": "BeHit_FlyUp_inplace",
+   "label": "Terkena Terbang (Meshy AI)",
+   "sourceFile": "naoki_meshy_b44_603-616.glb",
+   "frames": 46,
+   "durationSec": 1.5
+  },
+  {
+   "action": "MESHY_Injured_Walk_Backward",
+   "raw": "Injured_Walk_Backward",
+   "label": "Terluka Berjalan Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 50,
+   "durationSec": 1.633
+  },
+  {
+   "action": "MESHY_Injured_Walk_Backward_inplace",
+   "raw": "Injured_Walk_Backward_inplace",
+   "label": "Terluka Berjalan Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 50,
+   "durationSec": 1.633
+  },
+  {
+   "action": "MESHY_Hit_in_Back_While_Running",
+   "raw": "Hit_in_Back_While_Running",
+   "label": "Tertabrak di Punggung Saat Berlari (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 76,
+   "durationSec": 2.5
+  },
+  {
+   "action": "MESHY_Fall_Dead_from_Abdominal_Injury",
+   "raw": "Fall_Dead_from_Abdominal_Injury",
+   "label": "Tewas karena Cedera Perut (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 106,
+   "durationSec": 3.5
+  },
+  {
+   "action": "MESHY_Thomas_Flair_to_Jump_Up",
+   "raw": "Thomas_Flair_to_Jump_Up",
+   "label": "Thomas Flair untuk Melompat Ke Atas (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 76,
+   "durationSec": 2.5
+  },
+  {
+   "action": "MESHY_sleep",
+   "raw": "sleep",
+   "label": "Tidur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 172,
+   "durationSec": 5.7
+  },
+  {
+   "action": "MESHY_Sleep_Normally",
+   "raw": "Sleep_Normally",
+   "label": "Tidur Normal (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 52,
+   "durationSec": 1.7
+  },
+  {
+   "action": "MESHY_Sleep_on_Desk",
+   "raw": "Sleep_on_Desk",
+   "label": "Tidur di Meja (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 716,
+   "durationSec": 23.833
+  },
+  {
+   "action": "MESHY_Seated_Fist_Pump",
+   "raw": "Seated_Fist_Pump",
+   "label": "Tinju Kekuatan Duduk (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 99,
+   "durationSec": 3.267
+  },
+  {
+   "action": "MESHY_Sit_to_Stand_Transition_M",
+   "raw": "Sit_to_Stand_Transition_M",
+   "label": "Transisi Duduk ke Berdiri Pria (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 186,
+   "durationSec": 6.167
+  },
+  {
+   "action": "MESHY_Sit_to_Stand_Transition_F",
+   "raw": "Sit_to_Stand_Transition_F",
+   "label": "Transisi Duduk ke Berdiri Wanita (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 142,
+   "durationSec": 4.7
+  },
+  {
+   "action": "MESHY_Sit_to_standTransition_Female_2",
+   "raw": "Sit_to_standTransition_Female_2",
+   "label": "Transisi Duduk ke Berdiri Wanita 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 69,
+   "durationSec": 2.267
+  },
+  {
+   "action": "MESHY_Stand_to_Sit_Transition_M",
+   "raw": "Stand_to_Sit_Transition_M",
+   "label": "Transisi dari Berdiri ke Duduk Pria (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 143,
+   "durationSec": 4.733
+  },
+  {
+   "action": "MESHY_Run_to_Walk_Transition",
+   "raw": "Run_to_Walk_Transition",
+   "label": "Transisi dari Berlari ke Berjalan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b45_617-630.glb",
+   "frames": 69,
+   "durationSec": 2.267
+  },
+  {
+   "action": "MESHY_Run_to_Walk_Transition_inplace",
+   "raw": "Run_to_Walk_Transition_inplace",
+   "label": "Transisi dari Berlari ke Berjalan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 69,
+   "durationSec": 2.267
+  },
+  {
+   "action": "MESHY_Show_Both_Arm_Muscles",
+   "raw": "Show_Both_Arm_Muscles",
+   "label": "Tunjukkan Kedua Otot Lengan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 57,
+   "durationSec": 1.867
+  },
+  {
+   "action": "MESHY_Thrust_Slash",
+   "raw": "Thrust_Slash",
+   "label": "Tusukan Potong (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 91,
+   "durationSec": 3
+  },
+  {
+   "action": "MESHY_Climb_Attempt_and_Fall_3",
+   "raw": "Climb_Attempt_and_Fall_3",
+   "label": "Upaya Mendaki dan Jatuh 3 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 129,
+   "durationSec": 4.267
+  },
+  {
+   "action": "MESHY_Climb_Attempt_and_Fall_5",
+   "raw": "Climb_Attempt_and_Fall_5",
+   "label": "Upaya Mendaki dan Jatuh 5 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 36,
+   "durationSec": 1.167
+  },
+  {
+   "action": "MESHY_Climb_Attempt_and_Fall_1",
+   "raw": "Climb_Attempt_and_Fall_1",
+   "label": "Upaya Pendakian dan Jatuh 1 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 25,
+   "durationSec": 0.8
+  },
+  {
+   "action": "MESHY_Climb_Attempt_and_Fall_2",
+   "raw": "Climb_Attempt_and_Fall_2",
+   "label": "Upaya Pendakian dan Jatuh 2 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 25,
+   "durationSec": 0.8
+  },
+  {
+   "action": "MESHY_Climb_Attempt_and_Fall_4",
+   "raw": "Climb_Attempt_and_Fall_4",
+   "label": "Upaya Pendakian dan Jatuh 4 (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 18,
+   "durationSec": 0.567
+  },
+  {
+   "action": "MESHY_Right_Uppercut_from_Guard",
+   "raw": "Right_Uppercut_from_Guard",
+   "label": "Uppercut Kanan dari Posisi Bertahan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 31,
+   "durationSec": 1
+  },
+  {
+   "action": "MESHY_Left_Uppercut_from_Guard",
+   "raw": "Left_Uppercut_from_Guard",
+   "label": "Uppercut Kiri dari Posisi Bertahan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 41,
+   "durationSec": 1.333
+  },
+  {
+   "action": "MESHY_Unarmed_Vault",
+   "raw": "Unarmed_Vault",
+   "label": "Vault Tanpa Senjata (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 26,
+   "durationSec": 0.833
+  },
+  {
+   "action": "MESHY_Vault_and_Land",
+   "raw": "Vault_and_Land",
+   "label": "Vault dan Mendarat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 92,
+   "durationSec": 3.033
+  },
+  {
+   "action": "MESHY_Vault_with_Rifle",
+   "raw": "Vault_with_Rifle",
+   "label": "Vault dengan Senapan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 25,
+   "durationSec": 0.8
+  },
+  {
+   "action": "MESHY_Alert",
+   "raw": "Alert",
+   "label": "Waspada (Meshy AI)",
+   "sourceFile": "naoki_meshy_b46_631-644.glb",
+   "frames": 121,
+   "durationSec": 4
+  },
+  {
+   "action": "MESHY_Alert_Quick_Turn_Right",
+   "raw": "Alert_Quick_Turn_Right",
+   "label": "Waspada Belok Kanan Cepat (Meshy AI)",
+   "sourceFile": "naoki_meshy_b47_645-648.glb",
+   "frames": 85,
+   "durationSec": 2.8
+  },
+  {
+   "action": "MESHY_You_Groove",
+   "raw": "You_Groove",
+   "label": "You Groove (Meshy AI)",
+   "sourceFile": "naoki_meshy_b47_645-648.glb",
+   "frames": 406,
+   "durationSec": 13.5
+  },
+  {
+   "action": "MESHY_Crouch_and_Push_Forward",
+   "raw": "Crouch_and_Push_Forward",
+   "label": "jongkok dan Dorong ke Depan (Meshy AI)",
+   "sourceFile": "naoki_meshy_b47_645-648.glb",
+   "frames": 111,
+   "durationSec": 3.667
+  },
+  {
+   "action": "MESHY_Crouch_and_Step_Back",
+   "raw": "Crouch_and_Step_Back",
+   "label": "jongkok dan Mundur (Meshy AI)",
+   "sourceFile": "naoki_meshy_b47_645-648.glb",
+   "frames": 81,
+   "durationSec": 2.667
+  },
+  {
+   "action": "AN_Mixamo_AnnoyedHeadShake",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Annoyed Head Shake",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 63,
+   "durationSec": 2.583
+  },
+  {
+   "action": "AN_Mixamo_BlowAKiss",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Blow a Kiss",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 111,
+   "durationSec": 4.583
+  },
+  {
+   "action": "AN_Mixamo_Boxing10",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Boxing Hook",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 49,
+   "durationSec": 2
+  },
+  {
+   "action": "AN_Mixamo_CatwalkWalking",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Catwalk",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 29,
+   "durationSec": 1.167
+  },
+  {
+   "action": "AN_Mixamo_Cheering2",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Cheering",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 47,
+   "durationSec": 1.917
+  },
+  {
+   "action": "AN_Mixamo_ChickenDance",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Chicken Dance",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 115,
+   "durationSec": 4.75
+  },
+  {
+   "action": "AN_Mixamo_Clapping",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Clapping",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 29,
+   "durationSec": 1.167
+  },
+  {
+   "action": "AN_Mixamo_FastRun",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Fast Run",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 14,
+   "durationSec": 0.542
+  },
+  {
+   "action": "AN_Mixamo_GangnamStyle",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Gangnam Style",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 298,
+   "durationSec": 12.375
+  },
+  {
+   "action": "AN_Mixamo_HipHopDancing10",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Running Man",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 115,
+   "durationSec": 4.75
+  },
+  {
+   "action": "AN_Mixamo_Idle16",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Standing Idle",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 48,
+   "durationSec": 1.958
+  },
+  {
+   "action": "AN_Mixamo_JazzDancing3",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Jazz — Square Dancing",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 50,
+   "durationSec": 2.042
+  },
+  {
+   "action": "AN_Mixamo_Jogging",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Jogging",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 63,
+   "durationSec": 2.583
+  },
+  {
+   "action": "AN_Mixamo_JumpingJacks",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Jumping Jacks",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 27,
+   "durationSec": 1.083
+  },
+  {
+   "action": "AN_Mixamo_Kicking6",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Roundhouse Kick",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 37,
+   "durationSec": 1.5
+  },
+  {
+   "action": "AN_Mixamo_MacarenaDance",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Macarena",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 199,
+   "durationSec": 8.25
+  },
+  {
+   "action": "AN_Mixamo_Moonwalk",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Moonwalk",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 26,
+   "durationSec": 1.042
+  },
+  {
+   "action": "AN_Mixamo_PointingGesture",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Pointing Gesture",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 48,
+   "durationSec": 1.958
+  },
+  {
+   "action": "AN_Mixamo_RumbaDancing",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Rumba",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 58,
+   "durationSec": 2.375
+  },
+  {
+   "action": "AN_Mixamo_SalsaDancing10",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Salsa — Side to Side",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 55,
+   "durationSec": 2.25
+  },
+  {
+   "action": "AN_Mixamo_Salute",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Salute",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 69,
+   "durationSec": 2.833
+  },
+  {
+   "action": "AN_Mixamo_Shrugging",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Shrug",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 49,
+   "durationSec": 2
+  },
+  {
+   "action": "AN_Mixamo_SillyDancing",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Cabbage Patch",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 93,
+   "durationSec": 3.833
+  },
+  {
+   "action": "AN_Mixamo_SillyDancing2",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "The Twist",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 131,
+   "durationSec": 5.417
+  },
+  {
+   "action": "AN_Mixamo_VictoryIdle2",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Victory Idle",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 41,
+   "durationSec": 1.667
+  },
+  {
+   "action": "AN_Mixamo_Walk",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Walk",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 25,
+   "durationSec": 1
+  },
+  {
+   "action": "AN_Mixamo_Walking13",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Swagger Walk",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 26,
+   "durationSec": 1.042
+  },
+  {
+   "action": "AN_Mixamo_Waving2",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Waving (Two Hands)",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 77,
+   "durationSec": 3.167
+  },
+  {
+   "action": "AN_Mixamo_YmcaDance",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "YMCA",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 109,
+   "durationSec": 4.5
+  },
+  {
+   "action": "AN_Mixamo_ZombieRun",
+   "raw": null,
+   "pack": "mixamo",
+   "label": "Zombie Run",
+   "sourceFile": "project/showcase/animations/naoki_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 20,
+   "durationSec": 0.792
+  },
+  {
+   "action": "AN_Popo_kaiju_walk",
+   "raw": null,
+   "pack": "monster",
+   "label": "Jalan monster (kaiju)",
+   "sourceFile": "project/showcase/animations/halo_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 38,
+   "durationSec": 3.125
+  },
+  {
+   "action": "AN_Popo_kaiju_roar",
+   "raw": null,
+   "pack": "monster",
+   "label": "Mengaum raksasa",
+   "sourceFile": "project/showcase/animations/halo_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 73,
+   "durationSec": 6.042
+  },
+  {
+   "action": "AN_Popo_kaiju_attack",
+   "raw": null,
+   "pack": "monster",
+   "label": "Serang monster",
+   "sourceFile": "project/showcase/animations/halo_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 13,
+   "durationSec": 1.042
+  },
+  {
+   "action": "AN_Popo_kaiju_tail_attack",
+   "raw": null,
+   "pack": "monster",
+   "label": "Serang dengan ekor",
+   "sourceFile": "project/showcase/animations/halo_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 34,
+   "durationSec": 2.792
+  },
+  {
+   "action": "AN_Popo_kaiju_idle",
+   "raw": null,
+   "pack": "monster",
+   "label": "Idle monster",
+   "sourceFile": "project/showcase/animations/halo_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 29,
+   "durationSec": 2.375
+  },
+  {
+   "action": "AN_Popo_dragon_walk",
+   "raw": null,
+   "pack": "monster",
+   "label": "Jalan naga",
+   "sourceFile": "project/showcase/animations/halo_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 16,
+   "durationSec": 1.292
+  },
+  {
+   "action": "AN_Popo_dragon_roar",
+   "raw": null,
+   "pack": "monster",
+   "label": "Auman naga",
+   "sourceFile": "project/showcase/animations/halo_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 54,
+   "durationSec": 4.458
+  },
+  {
+   "action": "AN_Popo_dragon_fire_breath",
+   "raw": null,
+   "pack": "monster",
+   "label": "Hembus api",
+   "sourceFile": "project/showcase/animations/halo_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 38,
+   "durationSec": 3.125
+  },
+  {
+   "action": "AN_Popo_dragon_attack",
+   "raw": null,
+   "pack": "monster",
+   "label": "Serang naga",
+   "sourceFile": "project/showcase/animations/halo_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 20,
+   "durationSec": 1.625
+  },
+  {
+   "action": "AN_Popo_dragon_idle",
+   "raw": null,
+   "pack": "monster",
+   "label": "Idle naga",
+   "sourceFile": "project/showcase/animations/halo_showcase_anims.glb",
+   "retargeted": true,
+   "frames": 24,
+   "durationSec": 1.958
+  }
+ ]
+}

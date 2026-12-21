@@ -1,4 +1,4 @@
-import { fitNaokiDance } from "./naoki_dance.js";
+import { fitNaokiDance, clearNaokiArms } from "./naoki_dance.js?v=5";
 import { attachNaokiActing, poseMeshyArms, softenRaisedWrists, alignNaokiFeet, fitSleeveCaps } from "./naoki_meshy.js?v=original7";
 import { installNaokiHands, contactPose } from "./naoki_hands.js?v=7";
 import { FINGER_NAMES, fingerCurlDegrees, fingerPreset, pawPointAmount, resolveFingerState, samplePawTrack } from "./finger_rig.js?v=3";
@@ -659,7 +659,7 @@ function createEyeMaterial(eyeMap, eyeLookUniform, drawRim = true) {
   return mat;
 }
 
-function createHaloExpressiveEyeMaterial(
+export function createHaloExpressiveEyeMaterial(
   eyeMap,
   eyeLookUniform,
   smileLidUniform,
@@ -803,7 +803,7 @@ function createHaloExpressiveEyeMaterial(
   return mat;
 }
 
-function createHaloExpressiveRimMaterial(
+export function createHaloExpressiveRimMaterial(
   origMat,
   smileLidUniform,
   topCloseUniform,
@@ -1107,6 +1107,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   let mixer = null;
   let actions = [];
   let defaultClips = [];
+  let rigLibraryClips = new Map();
+  const animLibraryCache = new Map();
   const externalClips = new Map();
   let pawTracks = null;
   let activeClipName = null;
@@ -1208,16 +1210,16 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     }
   }
 
-  function loadCharacter(metaUrl = "/references/characters/bingo/bingo_2d_meta.json") {
+  function loadCharacter(metaUrl = "/references/characters/bingo/bingo_2d_meta.json", options = {}) {
     // Klik karakter saat muatan sebelumnya belum selesai tidak boleh
     // menjalankan dua load bersamaan: pivot akan memuat dua model.
-    const run = () => loadCharacterInner(metaUrl);
+    const run = () => loadCharacterInner(metaUrl, options);
     const pending = loadChain.then(run, run);
     loadChain = pending.catch(() => {});
     return pending;
   }
 
-  async function loadCharacterInner(metaUrl) {
+  async function loadCharacterInner(metaUrl, options = {}) {
     meta = typeof metaUrl === "string" ? await (await fetch(metaUrl)).json() : metaUrl;
     mouthControl = null;
     popoRig = null;
@@ -1263,13 +1265,14 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     directMouthOverride = handPoseOverride = manualFace = null;
     if (catalogProp) catalogProp.visible = false;
     defaultClips = [];
+    rigLibraryClips = new Map();
     activeClipName = null;
     meshyBody = null;
 
     const human = meta?.rigType === "naoki_human";
     const isHaloCat = meta?.rigType === "halo_cat";
     if (isHaloCat && !meta?.pawBaked && !meta.id?.startsWith("naoki") && !haloPaw) {
-      haloPaw = await (await fetch("/shared/characters/halo-paw.json")).json();
+      haloPaw = await (await fetch("/project/showcase/characters/halo-paw.json")).json();
     }
     const [outlineTex, fallbackBodyTex, fallbackEyeTex] = await Promise.all([
       meta.outlineTexture ? texLoader.loadAsync(meta.outlineTexture) : Promise.resolve(null),
@@ -1316,7 +1319,12 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     root.traverse((obj) => {
       // Badan Meshy, donor tangan, dan partner Ido ada di GLB yang sama;
       // mereka disiapkan terpisah di bawah, jangan diproses sebagai mesh basis.
-      if (obj.name === "NaokiMeshyBody" || /^DonorTangan/.test(obj.name)) return;
+      // GLB Meshy bersih (naoki_remesh_meshy.glb) hanya punya satu skinned mesh,
+      // jadi skeleton badannya dipakai sebagai rig acuan.
+      if (obj.name === "NaokiMeshyBody" || /^DonorTangan/.test(obj.name)) {
+        if (obj.isSkinnedMesh && obj.skeleton && !capturedSkeleton) capturedSkeleton = obj.skeleton;
+        return;
+      }
       for (let p = obj; p; p = p.parent) if (p.name === "NaokiPartnerIdo") return;
       if (obj.isBone && obj.name === "Root") {
         rootBone = obj;
@@ -1479,33 +1487,36 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       if (indices.includes(-1)) throw new Error("Rig Meshy Naoki tidak cocok");
       body.bind(new THREE.Skeleton(indices.map(i => capturedSkeleton.bones[i]),
         indices.map(i => capturedSkeleton.boneInverses[i])), new THREE.Matrix4());
-      if (meta.glb.includes("naoki_remesh")) {
+      if (meta.originalMeshy || meta.glb.includes("naoki_remesh")) {
         body.userData.originalMeshy = true;
-        const key = new THREE.DirectionalLight(0xfff5e9, 1.25);
-        key.position.set(-3, 5, 5);
-        root.add(key, new THREE.HemisphereLight(0xfffcf5, 0xffe2cf, 2.45));
-        body.material.normalScale.set(.55, .55);
-        body.material.onBeforeCompile = shader => {
-          // Grade the original atlas in display space. Use the unlit hue so
-          // the jacket and trim keep their palette as the rig turns.
+        // Soft "Meshy preview" studio: cahaya studio lembut (key/fill/rim + hemisphere),
+        // normal map diredam, dan kurva warna mempertahankan kecerahan asli baseColor
+        // sambil menjaga shading 3D lembut di pipeline 2D.
+        const key = new THREE.DirectionalLight(0xffffff, 0.72);
+        key.position.set(2.0, 4.2, 5.2);
+        const fill = new THREE.DirectionalLight(0xf6f8ff, 0.58);
+        fill.position.set(-3.5, 2.2, 3.2);
+        const rim = new THREE.DirectionalLight(0xfff4ea, 0.25);
+        rim.position.set(-1.5, 3.0, -4.0);
+        root.add(key, fill, rim, new THREE.HemisphereLight(0xffffff, 0xf7f1ec, 2.1));
+        body.material.normalScale.set(0.45, 0.45);
+        body.material.onBeforeCompile = (shader) => {
+          // Renderer uses LinearSRGBColorSpace for unlit 2D shaders; encode lit PBR to display sRGB.
+          // Padukan baseColor asli (diffuseColor) dengan lit PBR lembut agar kulit/popok tetap cerah
+          // sesuai tekstur asli tanpa mengabukan rambut atau menghilangkan volume 3D.
           shader.fragmentShader = shader.fragmentShader.replace(
-            "#include <colorspace_fragment>", `
-              vec3 paint = sRGBTransferOETF(diffuseColor).rgb;
-              vec3 lit = sRGBTransferOETF(gl_FragColor).rgb;
-              float blue = smoothstep(.08,.30,paint.b-paint.r);
-              float gold = smoothstep(.22,.44,paint.g-paint.b);
-              float peach = smoothstep(.12,.29,paint.r-paint.g)
-                * smoothstep(.38,.62,paint.g) * (1.0-gold);
-              float dark = 1.0-smoothstep(.10,.32,max(paint.r,max(paint.g,paint.b)));
-              vec3 pastel = paint + dark*vec3(.135,.092,.082);
-              pastel = mix(pastel,vec3(.45,.72,.84),.78*blue);
-              pastel = mix(pastel,vec3(1.0,.87,.56),.72*gold);
-              pastel = mix(pastel,vec3(1.0,.785,.66),.48*peach);
-              float shade = 1.0-smoothstep(.16,.38,dot(normal,normalize(vec3(-.45,.72,.62))));
-              pastel *= mix(vec3(1.),vec3(.94,.90,.89),shade);
-              gl_FragColor.rgb = mix(pastel,lit,.31);
-            `);
+            "#include <colorspace_fragment>",
+            `
+              vec3 baseCol = max(diffuseColor.rgb, vec3(0.0));
+              vec3 litCol = max(gl_FragColor.rgb, vec3(0.0));
+              vec3 c = mix(baseCol, litCol, 0.38);
+              vec3 hi = max(c - vec3(0.85), vec3(0.0));
+              c = min(c, vec3(0.85)) + hi / (vec3(1.0) + 1.4 * hi);
+              gl_FragColor.rgb = sRGBTransferOETF(vec4(clamp(c, 0.0, 1.0), 1.0)).rgb;
+            `,
+          );
         };
+        body.material.needsUpdate = true;
       } else {
         // Meshy islands have very narrow gutters. Coarser mip levels bleed
         // unrelated fabric and hair colours into the cheek and forehead.
@@ -1567,11 +1578,15 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         };
         boneMap.set(b.name, entry);
         boneMap.set(b.name.replace(/\./g, ""), entry);
-        if (b.name === "Hips") {
+        if (b.name === "Hips" || b.name === "mixamorig:Hips") {
           hipsRestPos.copy(pos);
         }
       }
     }
+
+    // Rig RAW Mixamo (naoki_meshy_raw.glb) tidak punya tulang "Hips"/"Root";
+    // pakai mixamorig:Hips sebagai acuan bayangan kontak di lantai.
+    hipsBone = hipsBone || (boneMap.get("mixamorig:Hips")?.bone || null);
 
     if (meshyBody) {
       const register = (mesh,id) => {
@@ -1601,24 +1616,27 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       const star=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.13,bevelSize:.058,bevelThickness:.055}),
         new THREE.MeshBasicMaterial({color:new THREE.Color(1,.77,.25)}));
       register(star,.67);
+      // Partner Ido tidak ada di GLB Meshy bersih (naoki_remesh_meshy.glb).
       const partner=partnerAsset.scene.getObjectByName("NaokiPartnerIdo");
-      partner.traverse(part=>{
-        if (!part.isMesh) return;
-        part.layers.enableAll();
-        const orig=part.material;
-        const role=resolveHaloMeshRole(part.name,part.parent.name).role;
-        const overlay=role==="overlay";
-        part.material=role==="eye" && orig.map && !/Tepi mata/.test(orig.name)
-          ? createEyeMaterial(orig.map,{value:new THREE.Vector2()},false)
-          : createHaloUnlitMaterial(orig,{doubleSide:overlay,polygonOffset:overlay});
-        if (overlay) nonMaskObjects.push(part);
-        else {
-          maskMats.set(part,createOutlineMaskMaterial(outlineTex,.68,meta.outlineColor));
-          beautyMats.set(part,part.material);
-        }
-      });
-      partner.removeFromParent();
-      meshyBody.props={ball,star,partner};
+      if (partner) {
+        partner.traverse(part=>{
+          if (!part.isMesh) return;
+          part.layers.enableAll();
+          const orig=part.material;
+          const role=resolveHaloMeshRole(part.name,part.parent.name).role;
+          const overlay=role==="overlay";
+          part.material=role==="eye" && orig.map && !/Tepi mata/.test(orig.name)
+            ? createEyeMaterial(orig.map,{value:new THREE.Vector2()},false)
+            : createHaloUnlitMaterial(orig,{doubleSide:overlay,polygonOffset:overlay});
+          if (overlay) nonMaskObjects.push(part);
+          else {
+            maskMats.set(part,createOutlineMaskMaterial(outlineTex,.68,meta.outlineColor));
+            beautyMats.set(part,part.material);
+          }
+        });
+        partner.removeFromParent();
+      }
+      meshyBody.props={ball,star,partner:partner||null};
     }
     // Popo's expressive rig requires the complete ear set. Other Halo packs
     // may share Head/Brow bones while intentionally omitting Popo's ear bones.
@@ -1666,6 +1684,21 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     }
     mixer = new THREE.AnimationMixer(root);
     defaultClips = gltf.animations || [];
+    const autoLibUrl = !options.skipAnimationLibrary
+      ? (meta?.animationLibrary || (defaultClips.length === 0
+          ? (meta?.id === "naoki_2d_flat" || meta?.glb?.includes("naoki_remesh")
+              ? "/project/showcase/animations/naoki_showcase_anims.glb"
+              : (isHaloCat && !meta?.id?.startsWith("naoki")
+                  ? "/project/showcase/animations/halo_showcase_anims.glb"
+                  : null))
+          : null))
+      : null;
+    if (autoLibUrl) {
+      rigLibraryClips = await fetchClipLibraryCached(autoLibUrl);
+      if (defaultClips.length === 0 && meta?.animationMode === "all_default") {
+        defaultClips = Array.from(rigLibraryClips.values());
+      }
+    }
     // Human tracks have the catalog names but a different bind pose and neck.
     if (human) {
       if (!playClip(meta.defaultClip)) throw new Error("Missing human default clip");
@@ -1689,6 +1722,8 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         return act;
       });
       activeClipName = clips[0]?.name || "default";
+    } else if (meta?.defaultClip && playClip(meta.defaultClip)) {
+      return meta;
     } else {
       duration = meta?.duration || 2.25;
       actions = [];
@@ -2264,10 +2299,12 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       }
       characterRoot.add(prop);
     }
-    const fitDance = meshyBody?.userData.originalMeshy && /^AN_Mixamo_(GangnamStyle|MacarenaDance)$/.test(activeClipName);
+    const fitDance = meshyBody?.userData.originalMeshy && boneMap.has("UpperArmL") && /^AN_Mixamo_(GangnamStyle|MacarenaDance)$/.test(activeClipName);
+    const selfRiggedMeshy = /^MESHY_(Rifle_Aim_Turn_Right|Sit_Thumbs_Up_Right|kettlebell_swing)$/.test(activeClipName ?? "");
     const restoreArms = fitDance ? fitNaokiDance(boneMap) : halo ? poseMeshyArms(
       boneMap, activeClipName ?? "", time / duration, manualFace?.intensity, !meshyBody,contact) : null;
-    const restoreWrists = halo ? softenRaisedWrists(boneMap) : null;
+    const restoreClearance = meshyBody?.userData.originalMeshy && !contact && !selfRiggedMeshy ? clearNaokiArms(boneMap) : null;
+    const restoreWrists = halo && !selfRiggedMeshy ? softenRaisedWrists(boneMap) : null;
     meshyBody?.updateHands?.(activeClipName ?? "",time/duration,time,
       handPoseOverride ?? (reachTarget ? {Genggam:.78} : null));
     const savedVis = nonMaskObjects.map((o) => o.visible);
@@ -2301,6 +2338,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     shadowMat.opacity = baseShadow;
     if (prop) characterRoot.remove(prop);
     restoreWrists?.();
+    restoreClearance?.();
     restoreArms?.();
     // 3. Final Screen-Space 2D Composite + Uniform Outline Pass
     renderer.setRenderTarget(null);
@@ -2446,7 +2484,13 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     if (!url) return;
     let tex = bgTexCache.get(url);
     if (!tex) {
-      tex = await texLoader.loadAsync(url);
+      try {
+        tex = await texLoader.loadAsync(url);
+      } catch {
+        tex = await texLoader.loadAsync(url).catch((e) => {
+          throw new Error(e?.message || `Gagal memuat latar: ${url}`);
+        });
+      }
       tex.colorSpace = THREE.NoColorSpace; // keep sRGB bytes directly for composite shader
       bgTexCache.set(url, tex);
     }
@@ -2493,19 +2537,56 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     renderer.dispose();
   }
 
-  async function loadAnimationLibrary(glbUrl = "/shared/animations/halo_clips_all.glb") {
-    const loader = new GLTFLoader();
-    const [gltf, hands] = await Promise.all([
-      loader.loadAsync(glbUrl),
-      glbUrl === "/shared/animations/halo_clips_all.glb"
-        ? fetch("/shared/animations/halo_hands.json").then(r => r.ok ? r.json() : null)
+  function fetchClipLibraryCached(glbUrl) {
+    if (!animLibraryCache.has(glbUrl)) {
+      const loader = new GLTFLoader();
+      const promise = loader.loadAsync(glbUrl).then((gltf) => {
+        const map = new Map();
+        for (const clip of gltf.animations || []) {
+          map.set(clip.name, clip);
+        }
+        return map;
+      }).catch((err) => {
+        animLibraryCache.delete(glbUrl);
+        throw err;
+      });
+      animLibraryCache.set(glbUrl, promise);
+    }
+    return animLibraryCache.get(glbUrl);
+  }
+
+  async function loadAnimationLibrary(glbUrl = "/project/showcase/animations/halo_clips_all.glb") {
+    const [clipMap, hands] = await Promise.all([
+      fetchClipLibraryCached(glbUrl),
+      glbUrl === "/project/showcase/animations/halo_clips_all.glb"
+        ? fetch("/project/showcase/animations/halo_hands.json").then(r => r.ok ? r.json() : null)
         : null,
     ]);
     pawTracks = hands;
-    for (const clip of gltf.animations || []) {
-      externalClips.set(clip.name, clip);
+    for (const [name, clip] of clipMap.entries()) {
+      externalClips.set(name, clip);
     }
     return Array.from(externalClips.keys());
+  }
+
+  // Shared-library clips can carry tracks for nodes a simplified model lacks
+  // (e.g. the mouth morph in naoki_remesh_meshy.glb). Drop unbound tracks so
+  // the clip plays cleanly without THREE.PropertyBinding warnings.
+  function clipWithBoundTracks(clip) {
+    if (!characterRoot || !clip?.tracks?.length) return clip;
+    const missing = clip.tracks.some((t) => {
+      const name = THREE.PropertyBinding.parseTrackName(t.name).nodeName;
+      return name && !THREE.PropertyBinding.findNode(characterRoot, name);
+    });
+    if (!missing) return clip;
+    const tracks = clip.tracks.filter((t) => {
+      const name = THREE.PropertyBinding.parseTrackName(t.name).nodeName;
+      return !name || Boolean(THREE.PropertyBinding.findNode(characterRoot, name));
+    });
+    if (!tracks.length) return clip;
+    const bound = clip.clone();
+    bound.tracks = tracks;
+    return bound;
   }
 
   function playClip(clipName, { resetTime = true } = {}) {
@@ -2539,13 +2620,14 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       return true;
     }
 
-    // Prefer a same-named clip bundled in this character's own GLB over the
-    // shared library (retargeted Naoki clips differ from the Popo originals).
-    const clip = meta.rigType === "naoki_human"
-      ? defaultClips.find((c) => c.name === clipName)
-      : defaultClips.find((c) => c.name === clipName) || externalClips.get(clipName);
+    // Prefer a same-named clip bundled in this character's own GLB over
+    // explicitly loaded libraries (`externalClips`) or the character's
+    // separated animation library (`rigLibraryClips`).
+    const clip = defaultClips.find((c) => c.name === clipName)
+      || externalClips.get(clipName)
+      || rigLibraryClips.get(clipName);
     if (!clip) return false;
-    const act = mixer.clipAction(clip);
+    const act = mixer.clipAction(clipWithBoundTracks(clip));
     act.reset().play();
     actions = [act];
     activeClipName = clip.name;
@@ -2674,7 +2756,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         ["L", "R"].map((side) => `Finger${n}${seg}.${side}`)))
         .filter((n) => boneMap.has(n.replace(".", ""))),
       activeClipName,
-      externalClipCount: externalClips.size,
+      externalClipCount: externalClips.size || rigLibraryClips.size,
       hasPopoRig: Boolean(popoRig),
     };
   }

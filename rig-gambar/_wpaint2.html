@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0;background:#111;display:grid;grid-template-columns:repeat(2,1fr);gap:2px}canvas{width:100%;height:50vh;display:block}</style>
+<canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+const glb = await new GLTFLoader().loadAsync("/_rest2.glb?v=" + Date.now());
+const pal = {
+  Head: [0.9, 0.2, 0.2], Chest: [0.15, 0.7, 0.15], Hips: [0.25, 0.35, 0.95],
+  UpperArmL: [0.0, 1.0, 1.0], ForearmL: [0.0, 0.75, 1.0], HandL: [0.0, 0.45, 0.9],
+  UpperArmR: [0.0, 1.0, 1.0], ForearmR: [0.0, 0.75, 1.0], HandR: [0.0, 0.45, 0.9],
+  Tail1: [1.0, 1.0, 0.1], Tail2: [1.0, 0.65, 0.05], Tail3: [1.0, 0.1, 1.0],
+  EarL: [0.9, 0.5, 0.7], EarR: [0.9, 0.5, 0.7],
+  ThighL: [0.55,0.55,0.55], ShinL: [0.55,0.55,0.55], FootL: [0.55,0.55,0.55],
+  ThighR: [0.4,0.4,0.4], ShinR: [0.4,0.4,0.4], FootR: [0.4,0.4,0.4],
+};
+let mesh;
+glb.scene.traverse(o => { if (o.isSkinnedMesh && o.name.endsWith("Body")) mesh = o; });
+const n = mesh.geometry.attributes.position.count;
+const colors = new Float32Array(n * 3);
+const si = mesh.geometry.attributes.skinIndex, sw = mesh.geometry.attributes.skinWeight;
+for (let i = 0; i < n; i++) {
+  let r = 0, g = 0, b = 0, ws = 0;
+  for (let k = 0; k < 4; k++) {
+    const w = sw.getComponent(i, k); if (!w) continue;
+    const c = pal[mesh.skeleton.bones[si.getComponent(i, k)].name] || [1, 1, 1];
+    r += w * c[0]; g += w * c[1]; b += w * c[2]; ws += w;
+  }
+  colors[3*i] = r / ws; colors[3*i+1] = g / ws; colors[3*i+2] = b / ws;
+}
+mesh.geometry.setAttribute("color", new T.BufferAttribute(colors, 3));
+mesh.material = new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide });
+// [eyeX, eyeY, eyeZ, tx, ty, tz, fov]
+const views = [
+  [2.3, 0.50, 0.20, 0.22, 0.50, 0.13, 24],   // left flank straight side
+  [1.9, 1.0, 1.8, 0.23, 0.50, 0.13, 26],    // front-left 3/4
+  [1.9, 0.75, -1.8, 0.23, 0.50, 0.11, 26],  // back-left 3/4
+  [-2.3, 0.50, 0.20, -0.22, 0.50, 0.13, 24],// right flank straight side
+];
+const meshes = document.querySelectorAll("canvas");
+meshes.forEach((cv, i) => {
+  const r = new T.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(2); r.setSize(cv.clientWidth, cv.clientHeight, false); r.setClearColor(0x111111);
+  const scene = new T.Scene(); const m2 = mesh.clone(); scene.add(m2);
+  const [ex, ey, ez, tx, ty, tz, fov] = views[i];
+  const cam = new T.PerspectiveCamera(fov, cv.clientWidth / cv.clientHeight, 0.01, 20);
+  cam.position.set(ex, ey, ez); cam.lookAt(tx, ty, tz);
+  r.render(scene, cam);
+});
+document.title = "done";
+</script>

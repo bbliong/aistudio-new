@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naoki Meshy Raw — Review GLB Unduhan</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #111827;
+      --panel-2: #0e1522;
+      --border: #223049;
+      --text: #e6edf8;
+      --muted: #93a3b8;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --good: #34d399;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, select, input {
+      font: inherit;
+      color: var(--text);
+    }
+    button, select {
+      background: #1a2437;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: border-color .12s ease, background .12s ease, color .12s ease;
+    }
+    button:hover, select:hover { border-color: #41618f; }
+    button:disabled { opacity: .45; cursor: default; }
+    button.active { border-color: var(--accent); color: var(--accent); background: #12253a; }
+    button.primary { background: #0f3a55; border-color: #1d6f9e; color: #dff5ff; font-weight: 600; }
+    button.primary:hover { border-color: var(--accent); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      background: #10283b;
+      color: #7dd3fc;
+      border: 1px solid #1c4a68;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill.soft { background: #182033; color: #a5b4cc; border-color: #2a3a57; }
+    .pill.warn { background: #3a2a0d; color: #fcd34d; border-color: #6b4e12; }
+
+    header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    header .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    header .brand b { font-size: 14.5px; letter-spacing: .01em; }
+    header .spacer { flex: 1; }
+    header .head-link {
+      font-size: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      background: #162032;
+      white-space: nowrap;
+    }
+    header .head-link:hover { border-color: var(--accent); text-decoration: none; }
+
+    main {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 332px minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px 14px 14px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      min-width: 0;
+    }
+    .sidebar {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    #selBatch { width: 100%; font-size: 12.5px; padding: 7px 8px; }
+    .file-facts { margin-top: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .file-facts .fname { color: #cfe3f8; font-size: 11.5px; overflow-wrap: anywhere; }
+    .file-warn {
+      margin-top: 6px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      background: #2d220b;
+      border: 1px solid #5b4512;
+      color: #fcd34d;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .clips-panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+    .clips-head { display: flex; flex-direction: column; gap: 6px; }
+    .clips-head .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .clips-head .lbl { margin: 0; }
+    .count { color: var(--accent); font-weight: 600; text-transform: none; letter-spacing: 0; }
+    #clipSearch {
+      width: 100%;
+      background: #0d1420;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    #clipSearch:focus { border-color: var(--accent); }
+    .clip-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 3px;
+      scrollbar-width: thin;
+      scrollbar-color: #2c3e5d transparent;
+    }
+    .clip-item {
+      width: 100%;
+      text-align: left;
+      background: #0f1624;
+      border: 1px solid #1d2940;
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .clip-item:hover { border-color: #3a5a86; background: #121c2e; }
+    .clip-item.active { border-color: var(--accent); background: #10283b; }
+    .clip-item .ci-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .clip-item .ci-name { font-size: 12px; font-weight: 600; color: #e8f1fd; overflow-wrap: anywhere; }
+    .clip-item.active .ci-name { color: #c9f0ff; }
+    .clip-item .ci-dur { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+    .clip-item .ci-sub { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); }
+    .clip-item .ci-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ci-tag {
+      flex: 0 0 auto;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #fcd34d;
+      background: #33260d;
+      border: 1px solid #5e4713;
+      border-radius: 999px;
+      padding: 1px 5px;
+    }
+    .clip-empty { padding: 14px 8px; color: var(--muted); font-size: 12px; text-align: center; }
+    .clip-suggest { display: flex; flex-direction: column; gap: 6px; padding: 6px 2px; }
+    .clip-suggest .sg-title { font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.45; }
+    .suggest-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: #0f1624;
+      border: 1px solid #1d2940;
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .suggest-item:hover { border-color: var(--accent); background: #121c2e; }
+    .suggest-item b { font-size: 11.5px; color: #dbeafe; font-weight: 600; overflow-wrap: anywhere; }
+    .suggest-item span { font-size: 10.5px; color: var(--muted); }
+
+    .stage-col {
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stage-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 260px;
+      background: #0c111a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    #stage {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      outline: none;
+    }
+    #stage.grabbing { cursor: grabbing; }
+    .overlay {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, .65);
+    }
+    .overlay.tl { top: 10px; left: 12px; max-width: 62%; }
+    .overlay.tr { top: 10px; right: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; max-width: 46%; }
+    #activeClipName { font-size: 15px; font-weight: 700; color: #f2f8ff; overflow-wrap: anywhere; }
+    #activeClipLabel { font-size: 11.5px; color: #b9c8dc; margin-top: 2px; overflow-wrap: anywhere; }
+    .hint {
+      position: absolute;
+      left: 12px;
+      bottom: 8px;
+      z-index: 2;
+      pointer-events: none;
+      font-size: 10.5px;
+      color: #8194ae;
+      background: rgba(9, 13, 21, .62);
+      border: 1px solid rgba(43, 62, 93, .55);
+      border-radius: 999px;
+      padding: 3px 9px;
+      backdrop-filter: blur(4px);
+    }
+    .loading {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(8, 12, 19, .82);
+      backdrop-filter: blur(2px);
+      padding: 20px;
+      text-align: center;
+    }
+    .loading.show { display: flex; }
+    .loading .bar {
+      width: min(320px, 72%);
+      height: 6px;
+      border-radius: 999px;
+      background: #1b2940;
+      overflow: hidden;
+    }
+    .loading .bar i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #7dd3fc);
+      transition: width .12s linear;
+    }
+    .loading .bar.indet i { width: 38%; animation: indet 1.1s ease-in-out infinite alternate; }
+    @keyframes indet { from { transform: translateX(-10%); } to { transform: translateX(190%); } }
+    #loadingText { font-size: 12.5px; color: #cfe0f5; max-width: 560px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+    .loading.error #loadingText { color: #fecaca; }
+    .loading.error .bar { display: none; }
+
+    .transport, .stage-tools {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 9px;
+    }
+    .transport #btnPlay { min-width: 92px; }
+    .transport .scrub-wrap { flex: 1 1 160px; min-width: 110px; display: flex; }
+    #scrubber {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    #timeLabel { font-size: 11.5px; color: #b8c7db; white-space: nowrap; min-width: 128px; text-align: right; }
+    #selSpeed { padding: 5px 7px; font-size: 12px; }
+    #btnLoop { white-space: nowrap; }
+    .stage-tools .lbl { margin: 0; }
+    .stage-tools .sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
+    .stage-tools .grow { flex: 1 1 auto; }
+    .stage-tools a.link-btn {
+      font-size: 11.5px;
+      color: #cfe3f8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      background: #162032;
+      white-space: nowrap;
+    }
+    .stage-tools a.link-btn:hover { border-color: var(--accent); text-decoration: none; }
+
+    .details { flex: 0 0 auto; padding: 0 11px; max-height: 190px; overflow-y: auto; scrollbar-width: thin; }
+    .details summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+      color: #a8c4e2;
+      padding: 8px 0;
+      user-select: none;
+    }
+    .details[open] summary { border-bottom: 1px solid #1c2940; margin-bottom: 8px; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 6px 8px;
+      padding-bottom: 8px;
+    }
+    .fact {
+      background: var(--panel-2);
+      border: 1px solid #1b2840;
+      border-radius: 8px;
+      padding: 5px 8px;
+      min-width: 0;
+    }
+    .fact .k {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+      margin-bottom: 1px;
+    }
+    .fact .v { display: block; font-size: 11.5px; line-height: 1.4; overflow-wrap: anywhere; }
+    .info-note {
+      margin: 0 0 9px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .info-note strong { color: #cfe0f5; }
+    .info-note.warn { color: #fcd34d; }
+
+    @media (max-width: 900px) {
+      body { overflow: auto; height: auto; min-height: 100%; }
+      main { grid-template-columns: 1fr; padding: 10px; }
+      .sidebar { order: 2; }
+      .stage-col { order: 1; }
+      .stage-wrap { flex: none; height: min(64vh, 520px); }
+      .clips-panel { max-height: 320px; }
+      .details { max-height: none; }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/three.module.js",
+      "three/examples/jsm/": "/vendor/three/examples/jsm/",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <b>🎬 Naoki Meshy Raw — Review GLB Unduhan</b>
+      <span class="pill" id="indexPill">memuat indeks…</span>
+      <span class="pill soft">belum di-retarget · rig Mixamo 34 tulang</span>
+    </div>
+    <span class="spacer"></span>
+    <a class="head-link" href="/showcase-karakter.html?naoki=meshy">← Showcase Naoki</a>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <section class="panel">
+        <label class="lbl" for="selBatch">File GLB unduhan Meshy</label>
+        <select id="selBatch" title="Pilih file batch hasil unduhan"></select>
+        <div class="file-facts" id="fileFacts">Memuat indeks…</div>
+      </section>
+      <section class="panel clips-panel">
+        <div class="clips-head">
+          <div class="row">
+            <span class="lbl">Animasi di dalam GLB</span>
+            <span class="count" id="clipCount">—</span>
+          </div>
+          <input id="clipSearch" type="search" placeholder="Cari klip (mis. Backflip, Idle, Walk…)" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="clip-list" id="clipList" role="listbox" aria-label="Daftar animasi di GLB"></div>
+      </section>
+    </aside>
+
+    <section class="stage-col">
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="stage"></canvas>
+        <div class="overlay tl">
+          <div id="activeClipName">—</div>
+          <div id="activeClipLabel"></div>
+        </div>
+        <div class="overlay tr">
+          <span class="pill">RAW GLB</span>
+          <span class="pill soft" id="boneBadge">— tulang</span>
+          <span class="pill soft" id="clipBadge">— klip</span>
+        </div>
+        <div class="loading show" id="loading">
+          <div class="bar indet" id="loadBarWrap"><i id="loadBar"></i></div>
+          <div id="loadingText">Memuat indeks…</div>
+        </div>
+        <div class="hint">Seret untuk memutar · Scroll untuk zoom · Klik dua kali / R untuk reset</div>
+      </div>
+
+      <div class="transport">
+        <button id="btnPrev" title="Klip sebelumnya ([)">⏮</button>
+        <button id="btnPlay" class="primary" title="Putar / jeda (Spasi)">⏸ Pause</button>
+        <button id="btnNext" title="Klip berikutnya (])">⏭</button>
+        <div class="scrub-wrap">
+          <input type="range" id="scrubber" min="0" max="1000" step="1" value="0" aria-label="Waktu animasi" />
+        </div>
+        <span class="mono" id="timeLabel">0.00s / 0.00s · F001</span>
+        <select id="selSpeed" title="Kecepatan animasi">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+        <button id="btnLoop" class="active" title="Ulangi klip terus-menerus">🔁 Loop</button>
+      </div>
+
+      <div class="stage-tools">
+        <span class="lbl">Kamera</span>
+        <button data-view="front" title="Tampak depan">Depan</button>
+        <button data-view="side" title="Tampak samping">Samping</button>
+        <button data-view="back" title="Tampak belakang">Belakang</button>
+        <button data-view="three" title="Tampak 3/4">3/4</button>
+        <button id="btnResetView" title="Reset kamera (R)">⌂ Reset</button>
+        <span class="sep"></span>
+        <button id="btnAuto" title="Putar model otomatis">⟳ Auto-putar</button>
+        <span class="grow"></span>
+        <a id="linkGlb" class="link-btn" download>⬇ Unduh GLB ini</a>
+        <a id="linkRaw" class="link-btn" target="_blank" rel="noopener">↗ Buka file mentah</a>
+      </div>
+
+      <details class="panel details" id="infoPanel" open>
+        <summary>ℹ️ Info file & catatan perbandingan</summary>
+        <div class="info-grid" id="infoGrid"></div>
+        <p class="info-note" id="infoWarn" hidden></p>
+        <p class="info-note" id="infoNote">
+          Halaman ini memutar <strong>file GLB mentah hasil unduhan Meshy</strong> langsung dari
+          <span class="mono">rig-gambar/tools/meshy-auto/downloads/</span> (lokal, gitignored). Rig memakai
+          tulang Mixamo <span class="mono">mixamorig:*</span> dan animasi menempel di file yang sama — belum
+          di-retarget ke rig Naoki 31 tulang. Untuk versi showcase yang sudah di-retarget, buka
+          <a href="/showcase-karakter.html?naoki=meshy">Showcase Naoki (Meshy)</a>.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+    const INDEX_URL = "/project/showcase/animations/meshy_downloads_index.json";
+    const FPS = 30;
+
+    const $ = (id) => document.getElementById(id);
+    const canvas = $("stage");
+
+    // ---- Renderer & scene ---------------------------------------------------
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    } catch (err) {
+      showFatal(`WebGL tidak tersedia: ${err?.message || err}`);
+      throw err;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0c111a);
+    scene.fog = new THREE.Fog(0x0c111a, 11, 26);
+
+    const camera = new THREE.PerspectiveCamera(30, 16 / 9, 0.05, 80);
+    const view = {
+      theta: 0, phi: 1.28, dist: 5.0,
+      wantTheta: 0, wantPhi: 1.28, wantDist: 5.0,
+      look: new THREE.Vector3(0, 0.95, 0),
+      baseDist: 5.0,
+    };
+
+    // Neutral studio lighting, mengikuti look "originalMeshy" di showcase.
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3040, 1.15));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
+    keyLight.position.set(2.5, 4.5, 5.5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -2.6;
+    keyLight.shadow.camera.right = 2.6;
+    keyLight.shadow.camera.top = 3.4;
+    keyLight.shadow.camera.bottom = -0.6;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 16;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.02;
+    scene.add(keyLight);
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.85);
+    fillLight.position.set(-3.5, 2.2, 3.0);
+    scene.add(fillLight);
+    const rimLight = new THREE.DirectionalLight(0xbcd4ff, 1.1);
+    rimLight.position.set(-1.8, 3.2, -4.5);
+    scene.add(rimLight);
+
+    // Lantai & grid tipis sebagai acuan ruang / root motion.
+    const ground = new THREE.Mesh(
+      new THREE.CircleGeometry(6.5, 72),
+      new THREE.MeshStandardMaterial({ color: 0x0f1622, roughness: 0.96, metalness: 0 }),
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.003;
+    ground.receiveShadow = true;
+    scene.add(ground);
+    const grid = new THREE.GridHelper(6, 24, 0x38527a, 0x1c2940);
+    grid.position.y = 0.001;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.45;
+    grid.material.depthWrite = false;
+    scene.add(grid);
+
+    // ---- State --------------------------------------------------------------
+    const loader = new GLTFLoader();
+    let index = null;
+    let currentEntry = null;
+    let loadToken = 0;
+    let gltfRoot = null;
+    let mixer = null;
+    let activeAction = null;
+    let activeClip = null;
+    let activeClipInfo = null;
+    let clips = [];
+    let playing = false;
+    let loopOn = true;
+    let speed = 1;
+    let autoRotate = false;
+    let clipFilter = "";
+
+    // ---- Small helpers ------------------------------------------------------
+    function formatBytes(n) {
+      if (!Number.isFinite(n)) return "—";
+      if (n >= 1048576) return `${(n / 1048576).toFixed(2)} MB`;
+      if (n >= 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${n} B`;
+    }
+    function fmtSec(s) {
+      return `${(Number(s) || 0).toFixed(2)}s`;
+    }
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function setLoading(show, text = "", { error = false, progress = null } = {}) {
+      const box = $("loading");
+      box.classList.toggle("show", show);
+      box.classList.toggle("error", Boolean(error));
+      if (text) $("loadingText").textContent = text;
+      const barWrap = $("loadBarWrap");
+      if (show && !error) {
+        if (progress === null) {
+          barWrap.classList.add("indet");
+          $("loadBar").style.width = "38%";
+        } else {
+          barWrap.classList.remove("indet");
+          $("loadBar").style.width = `${Math.round(Math.max(0, Math.min(1, progress)) * 100)}%`;
+        }
+      }
+    }
+    function showFatal(message) {
+      $("loading").classList.add("show", "error");
+      $("loadingText").textContent = message;
+    }
+
+    // ---- URL sync -----------------------------------------------------------
+    function updateUrl() {
+      if (!currentEntry) return;
+      const u = new URL(location.href);
+      u.searchParams.delete("batch");
+      u.searchParams.set("file", currentEntry.file);
+      if (activeClip) u.searchParams.set("clip", activeClip.name);
+      else u.searchParams.delete("clip");
+      history.replaceState(null, "", u);
+    }
+
+    // ---- Batch selector & sidebar ------------------------------------------
+    function populateBatches() {
+      const sel = $("selBatch");
+      sel.textContent = "";
+      for (const entry of index.files) {
+        const opt = document.createElement("option");
+        opt.value = entry.file;
+        opt.textContent = `${entry.label} · ${entry.clips.length} klip${entry.isRepair ? " · perbaikan" : ""}`;
+        opt.title = `${entry.file} · ${formatBytes(entry.sizeBytes)} · ${entry.isRepair ? "file perbaikan" : `batch ${entry.batch}`}`;
+        sel.appendChild(opt);
+      }
+      $("indexPill").textContent = `${index.files.length} file · ${index.totalClipEntries} entri klip · ${index.uniqueClipCount} klip unik`;
+    }
+
+    function renderFileFacts(entry) {
+      const box = $("fileFacts");
+      box.textContent = "";
+      box.appendChild(el("div", "fname mono", entry.file));
+      const summary = el(
+        "div",
+        "",
+        `${formatBytes(entry.sizeBytes)} · 1 skinned mesh · ${entry.meta.bones} tulang · ${entry.clips.length} animasi`
+      );
+      box.appendChild(summary);
+      if (entry.missingFromPlan?.length) {
+        const warn = el(
+          "div",
+          "file-warn",
+          `GLB batch ini tidak berisi: ${entry.missingFromPlan.join(", ")}. Klip tersebut ada di file perbaikan (naoki_meshy_repair_528-0.glb).`
+        );
+        box.appendChild(warn);
+      }
+      $("boneBadge").textContent = `${entry.meta.bones} tulang`;
+      $("clipBadge").textContent = `${entry.clips.length} klip`;
+    }
+
+    function filteredClips() {
+      const q = clipFilter.trim().toLowerCase();
+      if (!q) return clips;
+      return clips.filter((clip) => {
+        const info = currentEntry?.clips.find((c) => c.name === clip.name);
+        return clip.name.toLowerCase().includes(q)
+          || (info?.label || "").toLowerCase().includes(q)
+          || (info?.action || "").toLowerCase().includes(q);
+      });
+    }
+
+    function renderClips() {
+      const list = $("clipList");
+      list.textContent = "";
+      const shown = filteredClips();
+      $("clipCount").textContent = clipFilter.trim()
+        ? `${shown.length} / ${clips.length} klip`
+        : `${clips.length} klip`;
+      if (!clips.length) {
+        list.appendChild(el("div", "clip-empty", "File ini tidak berisi animasi."));
+        return;
+      }
+      if (!shown.length) {
+        const q = clipFilter.trim();
+        const needle = q.toLowerCase();
+        const matches = [];
+        for (const entry of index?.files || []) {
+          if (entry.file === currentEntry?.file) continue;
+          let best = null;
+          let bestScore = 9;
+          for (const c of entry.clips) {
+            const n = c.name.toLowerCase();
+            const score = n === needle ? 0
+              : n.startsWith(needle) ? 1
+                : n.includes(needle) ? 2
+                  : (c.action || "").toLowerCase().includes(needle) ? 3
+                    : (c.label || "").toLowerCase().includes(needle) ? 4
+                      : 9;
+            if (score < bestScore) {
+              bestScore = score;
+              best = c;
+              if (score === 0) break;
+            }
+          }
+          if (best) matches.push({ entry, clip: best, score: bestScore });
+        }
+        matches.sort((a, b) => a.score - b.score || (a.entry.batch || 99) - (b.entry.batch || 99));
+        const wrap = el("div", "clip-suggest");
+        wrap.appendChild(el("div", "sg-title", matches.length
+          ? `Tidak ada di file ini. Ditemukan di ${matches.length} file lain:`
+          : `Tidak ada klip yang cocok dengan “${q}” di semua file.`));
+        for (const { entry, clip } of matches.slice(0, 8)) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "suggest-item";
+          btn.dataset.file = entry.file;
+          btn.dataset.clip = clip.name;
+          btn.appendChild(el("b", "", clip.name));
+          btn.appendChild(el("span", "", `${entry.label}${entry.isRepair ? " (perbaikan)" : ""} · ${clip.label || "klip mentah Meshy"}`));
+          wrap.appendChild(btn);
+        }
+        if (matches.length > 8) wrap.appendChild(el("div", "sg-title", `+${matches.length - 8} file lain…`));
+        list.appendChild(wrap);
+        return;
+      }
+      for (const clip of shown) {
+        const info = currentEntry?.clips.find((c) => c.name === clip.name);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "clip-item";
+        btn.dataset.name = clip.name;
+        btn.setAttribute("role", "option");
+        btn.title = `${clip.name} · ${fmtSec(clip.duration)}${info?.label ? ` · ${info.label}` : ""}`;
+
+        const top = el("span", "ci-top");
+        top.appendChild(el("span", "ci-name", clip.name));
+        top.appendChild(el("span", "ci-dur mono", fmtSec(clip.duration)));
+        btn.appendChild(top);
+
+        const sub = el("span", "ci-sub");
+        sub.appendChild(el("span", "ci-label", info?.label || "Klip mentah Meshy"));
+        if (info?.builtin) sub.appendChild(el("span", "ci-tag", "bawaan"));
+        btn.appendChild(sub);
+        list.appendChild(btn);
+      }
+      syncActiveCard(false);
+    }
+
+    function syncActiveCard(scroll = true) {
+      for (const item of $("clipList").querySelectorAll(".clip-item")) {
+        const on = item.dataset.name === activeClip?.name;
+        item.classList.toggle("active", on);
+        item.setAttribute("aria-selected", on ? "true" : "false");
+        if (on && scroll) item.scrollIntoView({ block: "nearest" });
+      }
+    }
+
+    function renderInfo(entry, gltf, skinned) {
+      const box = $("infoGrid");
+      box.textContent = "";
+      let meshCount = 0, vertexCount = 0, triCount = 0;
+      const matNames = new Set();
+      gltf.scene.updateMatrixWorld(true);
+      gltf.scene.traverse((obj) => {
+        if (!obj.isMesh) return;
+        meshCount += 1;
+        const pos = obj.geometry?.attributes?.position;
+        if (pos) vertexCount += pos.count;
+        const idx = obj.geometry?.index;
+        triCount += idx ? Math.floor(idx.count / 3) : Math.floor((pos?.count || 0) / 3);
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) {
+          if (!m) continue;
+          matNames.add(m.name || "(tanpa nama)");
+        }
+      });
+      const bones = skinned?.skeleton?.bones || [];
+      const boneName = bones[0]?.name || "—";
+      const bonePrefix = /^mixamorig/i.test(boneName) ? "mixamorig:*" : boneName;
+      const clipChannels = clips[0]?.tracks?.length ? clips[0].tracks.length : (entry.clips[0]?.channels || 0);
+      const facts = [
+        ["File", entry.file, true],
+        ["Batch", `${entry.label}${entry.isRepair ? " (perbaikan)" : ""}`],
+        ["Ukuran", formatBytes(entry.sizeBytes)],
+        ["Generator", entry.meta.generator || "—"],
+        ["Rig di GLB", `${bones.length || entry.meta.bones} tulang ${bonePrefix} (raw Mixamo, belum di-retarget)`],
+        ["Mesh", `${meshCount} mesh · ${vertexCount.toLocaleString("id-ID")} vertex · ${triCount.toLocaleString("id-ID")} segitiga`],
+        ["Material", `${matNames.size} material (${[...matNames].join(", ")}) · ${entry.meta.images} tekstur PNG`],
+        ["Animasi", `${clips.length} klip · ±${clipChannels} track per klip · 30 fps asumsi tampilan`],
+      ];
+      for (const [k, v, mono] of facts) {
+        const card = el("div", "fact");
+        card.appendChild(el("span", "k", k));
+        card.appendChild(el("span", `v${mono ? " mono" : ""}`, v));
+        box.appendChild(card);
+      }
+      const warn = $("infoWarn");
+      if (entry.missingFromPlan?.length) {
+        warn.hidden = false;
+        warn.textContent = `Catatan batch: ${entry.missingFromPlan.join(", ")} tidak ikut di file ini; tersedia di Perbaikan #528.`;
+      } else {
+        warn.hidden = true;
+        warn.textContent = "";
+      }
+    }
+
+    // ---- GLB lifecycle ------------------------------------------------------
+    function disposeMaterial(mat) {
+      if (!mat) return;
+      for (const key of ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap", "alphaMap", "bumpMap", "displacementMap", "lightMap"]) {
+        mat[key]?.dispose?.();
+      }
+      mat.dispose?.();
+    }
+    function disposeScene(root) {
+      if (!root) return;
+      root.traverse((obj) => {
+        if (!obj.isMesh) return;
+        obj.geometry?.dispose?.();
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach(disposeMaterial);
+      });
+    }
+    function clearCurrentModel() {
+      if (mixer) {
+        mixer.stopAllAction();
+        mixer.removeEventListener("finished", onActionFinished);
+        mixer = null;
+      }
+      if (gltfRoot) {
+        gltfRoot.removeFromParent();
+        disposeScene(gltfRoot);
+        gltfRoot = null;
+      }
+      activeAction = null;
+      activeClip = null;
+      activeClipInfo = null;
+      clips = [];
+    }
+
+    function fitViewToRoot(root) {
+      root.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(root);
+      if (box.isEmpty()) return;
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const height = Math.max(0.5, size.y);
+      const width = Math.max(0.35, size.x, size.z);
+      const vfov = THREE.MathUtils.degToRad(camera.fov);
+      const aspect = Math.max(0.5, camera.aspect || 16 / 9);
+      const distH = (height * 0.5) / Math.tan(vfov / 2) * 1.42;
+      const distW = (width * 0.5) / (Math.tan(vfov / 2) * aspect) * 1.6;
+      const dist = Number.isFinite(Math.max(distH, distW)) ? Math.max(distH, distW, 2.0) : 5.0;
+      view.look.copy(center);
+      view.baseDist = dist;
+      view.wantDist = dist;
+      if (!Number.isFinite(view.dist) || view.dist <= 0) view.dist = dist;
+    }
+
+    function initialClipName(preferred) {
+      if (preferred && clips.some((c) => c.name === preferred)) return preferred;
+      if (clips.some((c) => c.name === "Walking")) return "Walking";
+      return clips[0]?.name || null;
+    }
+
+    async function loadBatch(entry, { initialClip = null, resetCamera = false } = {}) {
+      const token = ++loadToken;
+      const prevClip = initialClip || activeClip?.name || null;
+      currentEntry = entry;
+      renderFileFacts(entry);
+      const url = `${index.baseUrl}/${encodeURIComponent(entry.file)}`;
+      $("linkGlb").href = url;
+      $("linkGlb").download = entry.file;
+      $("linkRaw").href = url;
+      const totalLabel = formatBytes(entry.sizeBytes);
+      setLoading(true, `Memuat ${entry.file} (${totalLabel})…`, { progress: null });
+
+      let gltf;
+      try {
+        gltf = await new Promise((resolve, reject) => {
+          loader.load(url, resolve, (ev) => {
+            if (token !== loadToken) return;
+            if (ev?.lengthComputable && ev.total > 0) {
+              const pct = Math.round((ev.loaded / ev.total) * 100);
+              setLoading(true, `Memuat ${entry.file} — ${pct}% (${formatBytes(ev.loaded)} / ${formatBytes(ev.total)})…`, { progress: ev.loaded / ev.total });
+            } else if (ev?.loaded) {
+              setLoading(true, `Memuat ${entry.file} — ${formatBytes(ev.loaded)}…`, { progress: null });
+            }
+          }, reject);
+        });
+      } catch (err) {
+        if (token !== loadToken) return;
+        const hint = `Pastikan file ada di rig-gambar/tools/meshy-auto/downloads/ dan server dijalankan dari folder rig-gambar (mis. node tools/serve.mjs --port 4175).`;
+        setLoading(true, `Gagal memuat ${entry.file}: ${err?.message || err}\n${hint}`, { error: true });
+        return;
+      }
+      if (token !== loadToken) {
+        disposeScene(gltf.scene);
+        return;
+      }
+
+      clearCurrentModel();
+      const root = gltf.scene;
+      let skinned = null;
+      root.traverse((obj) => {
+        if (!obj.isMesh) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        obj.frustumCulled = false;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const mat of mats) {
+          if (!mat) continue;
+          mat.side = THREE.DoubleSide;
+          if (mat.normalScale) mat.normalScale.set(0.85, 0.85);
+          mat.needsUpdate = true;
+        }
+        if (obj.isSkinnedMesh && obj.skeleton && !skinned) skinned = obj;
+      });
+      gltfRoot = root;
+      scene.add(root);
+      clips = [...(gltf.animations || [])];
+      mixer = new THREE.AnimationMixer(root);
+      mixer.addEventListener("finished", onActionFinished);
+
+      fitViewToRoot(root);
+      if (resetCamera) resetView();
+
+      renderClips();
+      renderInfo(entry, gltf, skinned);
+
+      const want = initialClipName(prevClip);
+      if (want) {
+        playClip(want, { autoplay: true, pushUrl: true });
+      } else {
+        $("activeClipName").textContent = "(tidak ada animasi)";
+        $("activeClipLabel").textContent = "";
+        $("clipBadge").textContent = "0 klip";
+        updateTransport();
+      }
+      setLoading(false);
+    }
+
+    // ---- Clips & transport --------------------------------------------------
+    function findClipInfo(name) {
+      return currentEntry?.clips.find((c) => c.name === name) || null;
+    }
+    function syncClipOverlay() {
+      if (!activeClip) {
+        $("activeClipName").textContent = "—";
+        $("activeClipLabel").textContent = "";
+        return;
+      }
+      $("activeClipName").textContent = activeClip.name;
+      const parts = [];
+      if (activeClipInfo?.label) parts.push(activeClipInfo.label);
+      if (activeClipInfo?.builtin) parts.push("bawaan Meshy");
+      parts.push(fmtSec(activeClip.duration));
+      parts.push(`${activeClip.tracks.length} track`);
+      $("activeClipLabel").textContent = parts.join(" · ");
+    }
+    function syncPlayButton() {
+      const btn = $("btnPlay");
+      btn.textContent = playing ? "⏸ Pause" : "▶ Play";
+    }
+    function updateTransport() {
+      syncPlayButton();
+      $("btnLoop").classList.toggle("active", loopOn);
+      $("btnLoop").textContent = loopOn ? "🔁 Loop" : "➡ Sekali";
+    }
+    function syncTime(t = activeAction?.time || 0) {
+      const dur = activeClip?.duration || 0;
+      const clamped = Math.max(0, Math.min(dur, t));
+      const ratio = dur > 0 ? clamped / dur : 0;
+      $("scrubber").value = String(Math.round(ratio * 1000));
+      const frame = dur > 0 ? Math.min(Math.round(dur * FPS), Math.floor(clamped * FPS) + 1) : 0;
+      const totalFrames = Math.round(dur * FPS);
+      $("timeLabel").textContent = `${clamped.toFixed(2)}s / ${dur.toFixed(2)}s · F${String(frame).padStart(3, "0")}/${String(totalFrames).padStart(3, "0")}`;
+    }
+
+    function applyLoopToAction() {
+      if (!activeAction) return;
+      const dur = activeAction.getClip().duration;
+      const wasFinished = !playing && activeAction.time >= dur - 1e-3;
+      activeAction.setLoop(loopOn ? THREE.LoopRepeat : THREE.LoopOnce, loopOn ? Infinity : 1);
+      activeAction.clampWhenFinished = !loopOn;
+      if (!wasFinished) {
+        activeAction.enabled = true;
+        activeAction.paused = false;
+      }
+    }
+
+    function playClip(name, { autoplay = true, pushUrl = true } = {}) {
+      if (!mixer) return false;
+      const clip = THREE.AnimationClip.findByName(clips, name) || clips.find((c) => c.name === name);
+      if (!clip) return false;
+      if (activeAction) activeAction.stop();
+      const action = mixer.clipAction(clip);
+      action.reset();
+      action.enabled = true;
+      action.paused = false;
+      action.setEffectiveWeight(1);
+      action.setLoop(loopOn ? THREE.LoopRepeat : THREE.LoopOnce, loopOn ? Infinity : 1);
+      action.clampWhenFinished = !loopOn;
+      action.play();
+      activeAction = action;
+      activeClip = clip;
+      activeClipInfo = findClipInfo(clip.name);
+      playing = Boolean(autoplay);
+      mixer.timeScale = speed;
+      mixer.update(0);
+      syncClipOverlay();
+      updateTransport();
+      syncTime(0);
+      syncActiveCard(true);
+      if (pushUrl) updateUrl();
+      return true;
+    }
+
+    function seekTo(time) {
+      if (!activeAction) return;
+      const dur = activeAction.getClip().duration;
+      const t = Math.max(0, Math.min(Math.max(0, dur - 1e-4), Number(time) || 0));
+      activeAction.enabled = true;
+      activeAction.paused = false;
+      activeAction.time = t;
+      mixer.update(0);
+      syncTime(t);
+    }
+
+    function togglePlay() {
+      if (!activeAction) return;
+      if (playing) {
+        playing = false;
+      } else {
+        const dur = activeAction.getClip().duration;
+        if (!loopOn && activeAction.time >= dur - 1e-3) seekTo(0);
+        activeAction.enabled = true;
+        activeAction.paused = false;
+        playing = true;
+      }
+      syncPlayButton();
+    }
+
+    function stepClip(dir) {
+      const pool = filteredClips().length ? filteredClips() : clips;
+      if (!pool.length) return;
+      let idx = pool.findIndex((c) => c.name === activeClip?.name);
+      idx = (idx + dir + pool.length) % pool.length;
+      playClip(pool[idx].name, { autoplay: true });
+    }
+
+    function onActionFinished(ev) {
+      if (ev.action !== activeAction) return;
+      playing = false;
+      syncPlayButton();
+      syncTime(activeAction.time);
+    }
+
+    // ---- Camera controls ----------------------------------------------------
+    function setViewAngle(theta, { phi = 1.28, dist = view.baseDist } = {}) {
+      const twoPi = Math.PI * 2;
+      view.wantTheta = theta + Math.round((view.wantTheta - theta) / twoPi) * twoPi;
+      view.wantPhi = phi;
+      view.wantDist = dist;
+    }
+    function resetView() {
+      setViewAngle(0);
+    }
+
+    let dragging = false;
+    let lastX = 0, lastY = 0;
+    canvas.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.classList.add("grabbing");
+      try { canvas.setPointerCapture(e.pointerId); } catch {}
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      view.wantTheta -= dx * 0.0085;
+      view.wantPhi = THREE.MathUtils.clamp(view.wantPhi - dy * 0.006, 0.22, Math.PI * 0.86);
+    });
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      canvas.classList.remove("grabbing");
+      try { canvas.releasePointerCapture(e.pointerId); } catch {}
+    };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const factor = Math.exp((e.deltaY || 0) * 0.0011);
+      view.wantDist = THREE.MathUtils.clamp(view.wantDist * factor, 1.3, 18);
+    }, { passive: false });
+    canvas.addEventListener("dblclick", resetView);
+
+    // ---- UI events ----------------------------------------------------------
+    function bindUI() {
+      $("selBatch").addEventListener("change", async () => {
+        const entry = index.files.find((f) => f.file === $("selBatch").value);
+        if (!entry) return;
+        clipFilter = "";
+        $("clipSearch").value = "";
+        await loadBatch(entry, { initialClip: activeClip?.name || null });
+      });
+      $("clipList").addEventListener("click", async (e) => {
+        const sug = e.target.closest(".suggest-item");
+        if (sug) {
+          const entry = index.files.find((f) => f.file === sug.dataset.file);
+          if (!entry) return;
+          clipFilter = "";
+          $("clipSearch").value = "";
+          $("selBatch").value = entry.file;
+          await loadBatch(entry, { initialClip: sug.dataset.clip });
+          return;
+        }
+        const item = e.target.closest(".clip-item");
+        if (!item) return;
+        playClip(item.dataset.name, { autoplay: true });
+      });
+      $("clipSearch").addEventListener("input", () => {
+        clipFilter = $("clipSearch").value || "";
+        renderClips();
+      });
+      $("clipSearch").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const target = $("clipList").querySelector(".clip-item") || $("clipList").querySelector(".suggest-item");
+          if (target) {
+            e.preventDefault();
+            target.click();
+          }
+        } else if (e.key === "Escape") {
+          $("clipSearch").value = "";
+          clipFilter = "";
+          renderClips();
+        }
+      });
+      $("btnPlay").addEventListener("click", togglePlay);
+      $("btnPrev").addEventListener("click", () => stepClip(-1));
+      $("btnNext").addEventListener("click", () => stepClip(1));
+      $("scrubber").addEventListener("input", () => {
+        if (!activeAction || !activeClip) return;
+        seekTo((Number($("scrubber").value) / 1000) * activeClip.duration);
+      });
+      $("selSpeed").addEventListener("change", () => {
+        speed = Number($("selSpeed").value) || 1;
+        if (mixer) mixer.timeScale = speed;
+      });
+      $("btnLoop").addEventListener("click", () => {
+        loopOn = !loopOn;
+        applyLoopToAction();
+        updateTransport();
+        if (loopOn && !playing && activeAction) togglePlay();
+      });
+      $("btnAuto").addEventListener("click", () => {
+        autoRotate = !autoRotate;
+        $("btnAuto").classList.toggle("active", autoRotate);
+      });
+      $("btnResetView").addEventListener("click", resetView);
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.view;
+          if (mode === "front") setViewAngle(0);
+          else if (mode === "side") setViewAngle(Math.PI / 2);
+          else if (mode === "back") setViewAngle(Math.PI);
+          else if (mode === "three") setViewAngle(Math.PI * 0.22);
+        });
+      });
+
+      window.addEventListener("keydown", (e) => {
+        const t = e.target;
+        const tag = (t?.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "select" || tag === "textarea") return;
+        if (e.code === "Space") {
+          if (tag === "button") return;
+          e.preventDefault();
+          togglePlay();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          seekTo((activeAction?.time || 0) - 1 / FPS);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          seekTo((activeAction?.time || 0) + 1 / FPS);
+        } else if (e.key === "[") {
+          stepClip(-1);
+        } else if (e.key === "]") {
+          stepClip(1);
+        } else if (e.key === "r" || e.key === "R") {
+          resetView();
+        } else if (e.key === "l" || e.key === "L") {
+          $("btnLoop").click();
+        }
+      });
+      window.addEventListener("resize", resize);
+    }
+
+    // ---- Resize & render loop ----------------------------------------------
+    function resize() {
+      const wrap = $("stageWrap");
+      const w = Math.max(2, wrap.clientWidth || 640);
+      const h = Math.max(2, wrap.clientHeight || 360);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+
+    function updateCamera(dt) {
+      if (autoRotate && !dragging) view.wantTheta += dt * 0.55;
+      const k = 1 - Math.exp(-dt * 11);
+      view.theta += (view.wantTheta - view.theta) * k;
+      view.phi += (view.wantPhi - view.phi) * k;
+      view.dist += (view.wantDist - view.dist) * k;
+      const sp = Math.sin(view.phi);
+      const cp = Math.cos(view.phi);
+      camera.position.set(
+        view.look.x + view.dist * sp * Math.sin(view.theta),
+        view.look.y + view.dist * cp,
+        view.look.z + view.dist * sp * Math.cos(view.theta),
+      );
+      camera.lookAt(view.look);
+    }
+
+    let lastTs = performance.now();
+    function frame(ts) {
+      requestAnimationFrame(frame);
+      const dt = Math.min(0.1, Math.max(0, (ts - lastTs) / 1000));
+      lastTs = ts;
+      if (mixer && playing && activeAction) {
+        mixer.update(dt);
+        syncTime(activeAction.time);
+      }
+      updateCamera(dt);
+      renderer.render(scene, camera);
+    }
+
+    // ---- Boot ---------------------------------------------------------------
+    async function init() {
+      resize();
+      let ro = null;
+      if (typeof ResizeObserver !== "undefined") {
+        ro = new ResizeObserver(() => resize());
+        ro.observe($("stageWrap"));
+      }
+      try {
+        const res = await fetch(INDEX_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        index = await res.json();
+      } catch (err) {
+        showFatal(`Gagal memuat indeks ${INDEX_URL}: ${err?.message || err}. Jalankan server dari folder rig-gambar (mis. node tools/serve.mjs --port 4175).`);
+        return;
+      }
+      if (!index?.files?.length) {
+        showFatal("Indeks file Meshy kosong.");
+        return;
+      }
+      populateBatches();
+      bindUI();
+      const params = new URLSearchParams(location.search);
+      let entry = null;
+      const fileParam = params.get("file");
+      const batchParam = params.get("batch");
+      if (fileParam) entry = index.files.find((f) => f.file === fileParam) || null;
+      if (!entry && batchParam) entry = index.files.find((f) => String(f.batch) === String(batchParam)) || null;
+      if (!entry) entry = index.files.find((f) => f.file === index.defaultFile) || index.files[0];
+      $("selBatch").value = entry.file;
+      requestAnimationFrame(frame);
+      await loadBatch(entry, { initialClip: params.get("clip"), resetCamera: true });
+    }
+
+    init();
+  </script>
+</body>
+</html>

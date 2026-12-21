@@ -56,11 +56,11 @@ test("all 12 showcase characters reference existing meta JSON, GLB, outline text
 test("Ido Meshy variants have independent skins, animation and embedded PBR maps", () => {
   const ido = SHOWCASE_CHARACTERS.find(c => c.id === "ido");
   assert.equal(ido.blendPath, "blender/characters/ido/Ido.blend");
-  assert.equal(ido.metaUrl, "/shared/characters/ido/ido_showcase_meta.json");
-  assert.equal(ido.danceMetaUrl, "/shared/characters/ido/ido_2d_meta.json");
+  assert.equal(ido.metaUrl, "/project/showcase/characters/ido/ido_showcase_meta.json");
+  assert.equal(ido.danceMetaUrl, "/project/poc_bingo/characters/ido/ido_2d_meta.json");
   assert.ok(fs.existsSync(resolveMount("/blender/characters/ido/meshy/Ido_Meshy.blend")));
   for (const feet of [2, 4]) {
-    const data = fs.readFileSync(resolveMount(`/shared/characters/ido/ido_meshy_${feet}.glb`));
+    const data = fs.readFileSync(resolveMount(`/project/showcase/characters/ido/ido_meshy_${feet}.glb`));
     const gltf = JSON.parse(data.subarray(20, 20 + data.readUInt32LE(12)).toString("utf8"));
     const body = gltf.nodes.find(node => node.name === `Ido_${feet}_Body`);
     const joints = gltf.skins[body.skin].joints;
@@ -108,7 +108,7 @@ test("All 11 Halo cat Meshy variants share independent 26-bone skins, 741 anims,
   for (const spec of specs) {
     assert.ok(fs.existsSync(path.join(REPO_ROOT, spec.blend)), `Missing ${spec.blend}`);
     for (const feet of spec.feetList) {
-      const glb = fs.readFileSync(resolveMount(`/shared/characters/${spec.id}/${spec.id}_meshy_${feet}.glb`));
+      const glb = fs.readFileSync(resolveMount(`/project/showcase/characters/${spec.id}/${spec.id}_meshy_${feet}.glb`));
       const gltf = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString("utf8"));
       assert.equal(gltf.skins.length, 1);
       assert.equal(gltf.skins[0].joints.length, 26);
@@ -138,7 +138,7 @@ test("All 11 Halo cat Meshy variants share independent 26-bone skins, 741 anims,
   for (const mood of ["laugh", "cry", "angry", "fear", "shy"]) {
     assert.ok(viewer.includes(`data-ex="${mood}"`), `ido-meshy.html missing extreme emotion button ${mood}`);
   }
-  const cupiGlb = fs.readFileSync(resolveMount("/shared/characters/cupi/cupi_meshy_2.glb"));
+  const cupiGlb = fs.readFileSync(resolveMount("/project/showcase/characters/cupi/cupi_meshy_2.glb"));
   const cupiGltf = JSON.parse(cupiGlb.subarray(20, 20 + cupiGlb.readUInt32LE(12)).toString("utf8"));
   const exFear = cupiGltf.animations.find((a) => a.name === "EX_fear");
   assert.ok(exFear?.extras?.face?.gaze?.length >= 4, "Cupi EX_fear should include baked gaze tracks");
@@ -188,7 +188,7 @@ test("showcase-karakter.html and poc-bingo-3d-2d.html both declare self-hosted T
 });
 
 test("shared 76-clip animation library GLB and manifest validate cleanly", () => {
-  const mfPath = resolveMount("/shared/animations/halo_clips_manifest.json");
+  const mfPath = resolveMount("/project/showcase/animations/halo_clips_manifest.json");
   assert.ok(fs.existsSync(mfPath), "Missing halo_clips_manifest.json");
   const mf = JSON.parse(fs.readFileSync(mfPath, "utf8"));
   assert.equal(mf.catalogCount, 71);
@@ -256,8 +256,8 @@ function readGltfRaw(fileRel) {
   return { gltf, bin, floats, viewBytes, accessorBytes };
 }
 
-const FLAT_META_URL = "/shared/characters/naoki/naoki_2d_flat_meta.json";
-const LIVE_META_URL = "/shared/characters/naoki/naoki_2d_meta.json";
+const FLAT_META_URL = "/project/showcase/characters/naoki/naoki_2d_flat_meta.json";
+const LIVE_META_URL = "/project/poc_bingo/characters/naoki/naoki_2d_meta.json";
 
 test("Naoki R4 preserves v2 Draco and bind data with every catalog action plus Dance", () => {
   const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
@@ -289,7 +289,6 @@ test("Naoki R4 preserves v2 Draco and bind data with every catalog action plus D
       const fdraco = fp.extensions?.KHR_draco_mesh_compression;
       const ldraco = lp.extensions?.KHR_draco_mesh_compression;
       assert.ok(fdraco && ldraco, `${fm.name} tanpa draco view`);
-      assert.equal(fdraco.bufferView, ldraco.bufferView, `${fm.name} draco view berubah`);
       assert.ok(flat.viewBytes(fdraco.bufferView).equals(live.viewBytes(ldraco.bufferView)),
         `${fm.name} geometri berubah`);
     }
@@ -304,27 +303,32 @@ test("Naoki R4 preserves v2 Draco and bind data with every catalog action plus D
     }
   }
 
-  // 71 aksi katalog + 5 ekstrem dari manifest, plus Dance v2 asli.
-  const manifest = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/halo_clips_manifest.json")));
-  const expected = [...manifest.catalog, ...manifest.extreme].map((c) => c.action);
-  const animNames = flat.gltf.animations.map((a) => a.name);
-  assert.equal(animNames.length, 327);
+  // Aksi katalog terfilter + 5 ekstrem dari manifest, plus Dance v2 asli di library terpisah.
+  const manifest = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/halo_clips_manifest.json")));
+  const naokiEval = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/naoki_evaluasi_pilihan.json")));
+  const droppedNaoki = new Set(naokiEval.drop || []);
+  const expected = [...manifest.catalog, ...manifest.extreme]
+    .map((c) => c.action)
+    .filter((a) => !droppedNaoki.has(a));
+  const animLib = readGltfRaw(meta.animationLibrary);
+  const animNames = animLib.gltf.animations.map((a) => a.name);
+  assert.equal(animNames.length, 786);
   assert.ok(animNames.includes(meta.defaultClip));
-  const joints = flat.gltf.skins[0].joints;
+  const jointNames = new Set(flat.gltf.skins[0].joints.map((i) => flat.gltf.nodes[i].name));
   const signatures = new Set();
   for (const action of expected) {
-    const clip = flat.gltf.animations.find((a) => a.name === action);
+    const clip = animLib.gltf.animations.find((a) => a.name === action);
     assert.ok(clip, action);
     const animated = new Set();
     const signature = [];
     for (const { target, sampler } of clip.channels) {
-      const bone = flat.gltf.nodes[target.node].name;
-      assert.ok(joints.includes(target.node), action);
+      const bone = animLib.gltf.nodes[target.node].name;
+      assert.ok(jointNames.has(bone), action);
       assert.ok(target.path === "rotation" || (target.path === "translation" && ["Root", "Hips"].includes(bone)), `${action} ${bone}`);
-      const times = flat.floats(clip.samplers[sampler].input);
+      const times = animLib.floats(clip.samplers[sampler].input);
       assert.ok(Math.abs(times.at(-1) * 24 - manifest.catalog.concat(manifest.extreme).find((c) => c.action === action).length) < 1.01, action);
       assert.ok(times.every((t, i) => !i || t > times[i - 1]), action);
-      const track = flat.floats(clip.samplers[sampler].output);
+      const track = animLib.floats(clip.samplers[sampler].output);
       const width = target.path === "rotation" ? 4 : 3;
       assert.equal(track.length, width * times.length, action);
       assert.ok(track.every(Number.isFinite), action);
@@ -413,20 +417,21 @@ test("Naoki flat renders with quantized pastel textures, dark Halo ink and 20 mo
 test("Naoki flat drives the 5 extremes and Indonesian visemes through its own mouth rig", () => {
   const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
   const { gltf } = readGltfRaw(meta.glb);
+  const animGltf = readGltfRaw(meta.animationLibrary).gltf;
   const names = new Set(gltf.meshes.flatMap((m) => m.extras?.targetNames ?? []));
 
   for (const mood of ["laugh", "cry", "angry", "fear", "shy"]) {
     const peak = evaluateExtremeWebState(mood, 0.48);
     assert.ok(peak.peak > 0.9);
     for (const key of Object.keys(peak.mouth)) assert.ok(names.has(key), `${mood}: ${key}`);
-    assert.ok(gltf.animations.some((a) => a.name === `EX_${mood}`));
+    assert.ok(animGltf.animations.some((a) => a.name === `EX_${mood}`));
   }
   for (const key of Object.keys(sampleIndonesianSpeech("Halo semuanya! Ayo main bola hari ini", 0.4).weights)) {
     assert.ok(meta.mouthShapes.includes(key) || key === "Smile", key);
   }
-  // Klip bicara + presentasi untuk mode Bicara & Rig ada di GLB Naoki sendiri.
-  assert.ok(gltf.animations.some((a) => a.name === "AN_Popo_43_explain"));
-  assert.ok(gltf.animations.some((a) => a.name === "AN_Popo_49_present"));
+  // Klip bicara + presentasi untuk mode Bicara & Rig ada di library animasi Naoki terpisah.
+  assert.ok(animGltf.animations.some((a) => a.name === "AN_Popo_43_explain"));
+  assert.ok(animGltf.animations.some((a) => a.name === "AN_Popo_49_present"));
 });
 
 test("Naoki r3 hides tear layers during recovery, laughter and the return to Dance", () => {
@@ -462,12 +467,15 @@ test("stage serializes character loads so two models never stack", () => {
 });
 
 test("Naoki Meshy shares bind space and animated bones across the complete catalog", () => {
-  const mesh = readGltfRaw("/shared/characters/naoki/naoki_meshy.glb");
-  const source = readGltfRaw(JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL))).glb);
-  const manifest = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/halo_clips_manifest.json")));
+  const mesh = readGltfRaw("/shared/archive/characters/naoki/naoki_meshy.glb");
+  const flatMeta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL)));
+  const source = readGltfRaw(flatMeta.glb);
+  const animLib = readGltfRaw(flatMeta.animationLibrary).gltf;
+  const manifest = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/halo_clips_manifest.json")));
   const names = asset => asset.gltf.skins[0].joints.map(i=>asset.gltf.nodes[i].name);
   const target = names(mesh), original = names(source);
   assert.deepEqual([...target].sort(), [...original].sort());
+  const originalSet = new Set(original);
   const bind = asset => asset.floats(asset.gltf.skins[0].inverseBindMatrices);
   const a = bind(mesh), b = bind(source);
   target.forEach((name,i) => {
@@ -476,9 +484,12 @@ test("Naoki Meshy shares bind space and animated bones across the complete catal
   });
   const attr = mesh.gltf.meshes[0].primitives[0].attributes;
   assert.ok(attr.WEIGHTS_0 != null && attr.JOINTS_0 != null && attr.TEXCOORD_0 != null);
+  const naokiEval = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/naoki_evaluasi_pilihan.json")));
+  const droppedNaoki = new Set(naokiEval.drop || []);
   for (const {action} of [...manifest.catalog,...manifest.extreme,{action:"AN_Naoki_Expressive_192f"}]) {
-    const clip = source.gltf.animations.find(x => x.name === action);
-    assert.ok(clip?.channels.some(c => source.gltf.skins[0].joints.includes(c.target.node)), action);
+    if (droppedNaoki.has(action)) continue;
+    const clip = animLib.animations.find(x => x.name === action);
+    assert.ok(clip?.channels.some(c => originalSet.has(animLib.nodes[c.target.node]?.name)), action);
   }
 });
 
@@ -609,7 +620,7 @@ test("Naoki fits eight real finger meshes to both cuffs without trimming the leg
   const {installNaokiHands}=await import("../engine/naoki_hands.js");
   const T=await import("../vendor/three/three.module.js");
   const donor=new T.Group(), bones=new Map(), root=new T.Group();
-  const original=readGltfRaw("/shared/characters/naoki/naoki_showcase.glb");
+  const original=readGltfRaw("/shared/archive/characters/naoki/naoki_showcase.glb");
   for (const m of original.gltf.meshes.filter(m=>m.name.startsWith("Tangan"))) {
     const geom=new T.BufferGeometry();
     const prim=m.primitives[0];
@@ -627,7 +638,7 @@ test("Naoki fits eight real finger meshes to both cuffs without trimming the leg
     part.name=T.PropertyBinding.sanitizeNodeName(m.name);
     donor.add(part);
   }
-  const scan=readGltfRaw("/shared/characters/naoki/naoki_meshy.glb");
+  const scan=readGltfRaw("/shared/archive/characters/naoki/naoki_meshy.glb");
   const prim=scan.gltf.meshes[0].primitives[0];
   const geom=new T.BufferGeometry();
   geom.setAttribute("position",new T.Float32BufferAttribute(scan.floats(prim.attributes.POSITION),3));
@@ -662,7 +673,7 @@ test("Naoki fits eight real finger meshes to both cuffs without trimming the leg
 test("Meshy feet face forward without changing calf height or crossing the midline", async () => {
   const { alignNaokiFeet } = await import("../engine/naoki_meshy.js");
   const { BufferGeometry, Float32BufferAttribute } = await import("../vendor/three/three.module.js");
-  const asset = readGltfRaw("/shared/characters/naoki/naoki_meshy.glb");
+  const asset = readGltfRaw("/shared/archive/characters/naoki/naoki_meshy.glb");
   const pos = asset.floats(asset.gltf.meshes[0].primitives[0].attributes.POSITION);
   const geo = new BufferGeometry();
   const p = new Float32BufferAttribute(pos,3);
@@ -716,7 +727,7 @@ test("Naoki gesture beats use independent hands, close at contact and honour man
   assert.equal(cue("book_release",.7).L.Genggam,0);
   const manual={Kepal:1};
   assert.deepEqual(handBeat("AN_Popo_pickup",.35,1,manual),{L:manual,R:manual});
-  const manifest=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,"shared/animations/halo_clips_manifest.json")));
+  const manifest=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,"project/showcase/animations/halo_clips_manifest.json")));
   for (const {action} of [...manifest.catalog,...manifest.extreme]) {
     for (let i=0;i<=40;i++) {
       for (const hand of Object.values(handBeat(action,i/40,i/10))) {
@@ -784,7 +795,7 @@ test("finger ink levels: sedang default, softer than tegas, lembut softest", asy
 test("Halo scan joins both wrist rings and preserves the four animated paw shapes", async () => {
   const T=await import("../vendor/three/three.module.js");
   const {fitHaloPaw,pawCreases}=await import("../engine/halo_paw.js");
-  const paw=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,"shared/characters/halo-paw.json")));
+  const paw=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,"project/showcase/characters/halo-paw.json")));
   const material=new T.MeshBasicMaterial();
   pawCreases(material);
   const shader={vertexShader:"#include <begin_vertex>",fragmentShader:"#include <color_fragment>"};
@@ -844,7 +855,7 @@ test("Halo scan joins both wrist rings and preserves the four animated paw shape
 test("all 11 Halo cats pass paw splice/baked geometry, UV, skin weight, and finger-rig audit", async () => {
   const T = await import("../vendor/three/three.module.js");
   const { fitHaloPaw, markPawCreases } = await import("../engine/halo_paw.js");
-  const paw = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "shared/characters/halo-paw.json"), "utf8"));
+  const paw = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "project/showcase/characters/halo-paw.json"), "utf8"));
 
   const code = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/studio/draco/draco_decoder.js"), "utf8");
   const ctx = { module: { exports: {} }, exports: {}, performance, console, Uint8Array, Int8Array, Uint16Array, Int16Array, Uint32Array, Int32Array, Float32Array, Float64Array, ArrayBuffer, DataView, Math, WebAssembly };
@@ -1022,7 +1033,7 @@ test("v3 cat paws separate, blend symmetrically and extend only for pointing", (
 });
 
 test("Blender hand tracks cover the catalog and preserve one-handed pointing", () => {
-  const read = name => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "shared/animations", name), "utf8"));
+  const read = name => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "project/showcase/animations", name), "utf8"));
   const hands = read("halo_hands.json");
   const manifest = read("halo_clips_manifest.json");
   assert.equal(hands.fps, manifest.fps / manifest.bakedStep);
@@ -1102,7 +1113,7 @@ test("motion slider: one horizontal card slider, SVG scene per clip, detail only
   assert.ok(page.indexOf('id="stageCanvas"') < page.indexOf('class="motion-h">Pilih Gerakan'));
   assert.ok(page.indexOf('class="motion-slider" id="clipList"') < page.indexOf('id="motionDetail"'));
   const { motionSceneSvg, motionSceneParams, motionDescription } = await import("../engine/motion_svg.js");
-  const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "shared/animations/halo_clips_manifest.json"), "utf8"));
+  const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "project/showcase/animations/halo_clips_manifest.json"), "utf8"));
   const items = [...manifest.catalog, ...manifest.extreme, { action: "DANCE_192", title: "Dance 192f" }];
   assert.equal(items.length, 77);
   const svgs = items.map((i) => motionSceneSvg(i));
@@ -1112,9 +1123,10 @@ test("motion slider: one horizontal card slider, SVG scene per clip, detail only
   for (const i of items) assert.ok(motionDescription(i).length > 10);
 });
 
-test("Naoki showcase satu GLB: badan Meshy + tangan + partner di naoki_remesh.glb", () => {
+test("Naoki showcase satu GLB: badan Meshy + tangan + partner terpisah dari library animasi", () => {
   const meta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL), "utf8"));
-  assert.equal(meta.glb, "/shared/characters/naoki/naoki_remesh.glb");
+  assert.equal(meta.glb, "/project/showcase/characters/naoki/naoki_remesh.glb");
+  assert.equal(meta.animationLibrary, "/project/showcase/animations/naoki_showcase_anims.glb");
   const final = readGltfRaw(meta.glb);
   const names = final.gltf.nodes.map((n) => n.name);
   assert.ok(names.includes("NaokiMeshyBody"), "badan Meshy hilang");
@@ -1124,37 +1136,299 @@ test("Naoki showcase satu GLB: badan Meshy + tangan + partner di naoki_remesh.gl
     for (let i = 0; i < 4; i++)
       assert.ok(names.includes("DonorTanganjari" + i + side), "jari " + i + side + " hilang");
   }
-  assert.equal(final.gltf.animations.length, 327);
-  const original = readGltfRaw("/shared/characters/naoki/naoki_final.glb").gltf;
-  assert.deepEqual(final.gltf.animations.slice(0, 78), original.animations);
-  assert.equal(final.gltf.animations.filter(a=>a.name.startsWith("AN_Mixamo_")).length, 30);
-  const body = final.gltf.nodes.find(n=>n.name==="NaokiMeshyBody");
+  assert.equal(final.gltf.animations.length, 0, "model naoki_remesh.glb harus terpisah dari animasi");
+  const naokiAnims = readGltfRaw(meta.animationLibrary).gltf;
+  assert.equal(naokiAnims.animations.length, 786);
+  assert.equal(naokiAnims.animations.filter((a) => a.name.startsWith("MESHY_")).length, 648);
+  assert.equal(naokiAnims.animations.filter((a) => a.name.startsWith("AN_Mixamo_")).length, 30);
+  assert.ok(
+    naokiAnims.animations.some((a) => a.channels?.some((c) => c.target?.path === "weights")),
+    "naoki_showcase_anims.glb harus mempertahankan track morph mulut"
+  );
+  const remeshMouthMesh = final.gltf.meshes[final.gltf.nodes.find((n) => n.name === "Mulut • senyum dan tawa").mesh];
+  const animMouthNode = naokiAnims.nodes.find((n) => n.name === "Mulut • senyum dan tawa");
+  assert.equal(naokiAnims.meshes[animMouthNode.mesh].name, remeshMouthMesh.name);
+  assert.equal(naokiAnims.meshes[animMouthNode.mesh].primitives.length, remeshMouthMesh.primitives.length);
+  const body = final.gltf.nodes.find((n) => n.name === "NaokiMeshyBody");
   const attrs = final.gltf.meshes[body.mesh].primitives[0].attributes;
-  for (const key of ["POSITION","JOINTS_0","WEIGHTS_0","TEXCOORD_0"]) assert.equal(final.gltf.accessors[attrs[key]].count,11700);
+  for (const key of ["POSITION", "JOINTS_0", "WEIGHTS_0", "TEXCOORD_0"]) assert.equal(final.gltf.accessors[attrs[key]].count, 11700);
   const stage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/engine/three_2d_stage.js"), "utf8");
   assert.doesNotMatch(stage, /loadAsync\("[^"]*(naoki_meshy|naoki_showcase|ido_showcase)\.glb/);
+
+  // Verifikasi model Meshy bersih 1 karakter (tanpa Ido, Draco, WebP, atau animasi).
+  const meshyClean = readGltfRaw("/project/showcase/characters/naoki/naoki_remesh_meshy.glb").gltf;
+  assert.equal(meshyClean.extensionsUsed, undefined);
+  assert.equal(meshyClean.extensionsRequired, undefined);
+  assert.equal(meshyClean.meshes.length, 1);
+  assert.equal(meshyClean.skins.length, 1);
+  assert.equal(meshyClean.animations, undefined);
+  assert.deepEqual(meshyClean.images.map((i) => i.mimeType), ["image/png", "image/png", "image/png"]);
 });
 
-test("Unified non-Meshy showcase: 11 kucing 154 anims (hasil evaluasi), 2 shared FBX bundles, dan viewer single-GLB", () => {
-  for (const c of SHOWCASE_CHARACTERS.filter((x) => x.rigType === "halo_cat")) {
-    const glb = readGltfRaw(`/shared/characters/${c.id}/${c.id}_showcase.glb`).gltf;
-    assert.equal(glb.animations.length, 154, `${c.id}_showcase.glb expected 154 animations`);
+test("showcase Naoki menampilkan 3 varian model: lama, baru, dan default Meshy", () => {
+  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  assert.match(page, /id="naokiVariants"/);
+  assert.doesNotMatch(page, /id="toggleNaoki"/);
+  for (const variant of ["lama", "baru", "meshy"]) {
+    assert.match(page, new RegExp(`data-naoki-variant="${variant}"`));
   }
-  for (const fbx of ["/shared/animations/halo_animations_all.fbx", "/shared/animations/naoki_animations_all.fbx"]) {
+  assert.match(page, /naoki_final\.glb/);
+  assert.match(page, /naoki_meshy_raw\.glb/);
+  assert.match(page, /function parseNaokiVariant/);
+  assert.match(page, /parseNaokiVariant\(new URLSearchParams\(location\.search\)\.get\("naoki"\)\)/);
+  // Varian meshy memakai model RAW + pustaka animasi RAW, bukan hasil retarget.
+  assert.match(page, /naoki_meshy_raw_anims\.glb/);
+  assert.match(page, /defaultClip: "MESHY_Idle"/);
+  assert.match(page, /originalMeshy: true/);
+  assert.match(page, /const rawPacks = new Set\(\["meshy", "mixamo", "monster"\]\);/);
+  assert.doesNotMatch(page, /naoki_remesh_meshy\.glb/);
+  const stage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/engine/three_2d_stage.js"), "utf8");
+  assert.match(stage, /obj\.name === "NaokiMeshyBody"[\s\S]{0,220}capturedSkeleton = obj\.skeleton/);
+  assert.match(stage, /if \(partner\) \{/);
+  assert.match(stage, /partner:partner\|\|null/);
+  // Skeleton model Meshy bersih harus memakai nama tulang yang sama dengan library animasi.
+  const meshy = readGltfRaw("/project/showcase/characters/naoki/naoki_remesh_meshy.glb").gltf;
+  const anims = readGltfRaw("/project/showcase/animations/naoki_showcase_anims.glb").gltf;
+  const animNames = new Set(anims.nodes.map((n) => n.name));
+  const skin = meshy.skins[0];
+  const jointNames = skin.joints.map((i) => meshy.nodes[i].name);
+  assert.equal(jointNames.length, 31);
+  assert.ok(jointNames.every((n) => animNames.has(n)), "Tulang model Meshy tidak cocok dengan library animasi");
+});
+
+test("showcase varian Meshy RAW memakai model & klip unduhan Meshy asli + pack Mixamo & Monster", () => {
+  const rawMf = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/meshy_raw_manifest.json"), "utf8"));
+  assert.equal(rawMf.version, 1);
+  assert.equal(rawMf.modelGlb, "/project/showcase/characters/naoki/naoki_meshy_raw.glb");
+  assert.equal(rawMf.animsGlb, "/project/showcase/animations/naoki_meshy_raw_anims.glb");
+  assert.equal(rawMf.clipCount, 688);
+  assert.deepEqual(rawMf.packCounts, { meshy: 648, mixamo: 30, monster: 10 });
+  assert.equal(rawMf.defaultClip, "MESHY_Idle");
+  assert.deepEqual(rawMf.rig, { root: "SmartRigArmature", joints: 34, bonePrefix: "mixamorig:", retargeted: false });
+  // Sumber per klip: bawaan dari b01, Idle & Walk_Left_with_Gun dari file perbaikan,
+  // dan klip berawalan digit dinormalisasi (raw `_360_Power_Spin_Jump`).
+  const byAction = new Map(rawMf.clips.map((c) => [c.action, c]));
+  assert.equal(byAction.get("MESHY_Walking").sourceFile, "naoki_meshy_b01_001-014.glb");
+  assert.equal(byAction.get("MESHY_Walking").raw, "Walking");
+  assert.equal(byAction.get("MESHY_Idle").sourceFile, "naoki_meshy_repair_528-0.glb");
+  assert.equal(byAction.get("MESHY_Walk_Left_with_Gun").sourceFile, "naoki_meshy_repair_528-0.glb");
+  assert.equal(byAction.get("MESHY_360_Power_Spin_Jump").raw, "_360_Power_Spin_Jump");
+  // Pack tambahan: Mixamo (30) dari rig Naoki, Monster (10) dari rig Popo halo.
+  const mixamoExtra = rawMf.clips.filter((c) => c.pack === "mixamo");
+  const monsterExtra = rawMf.clips.filter((c) => c.pack === "monster");
+  assert.equal(mixamoExtra.length, 30);
+  assert.equal(monsterExtra.length, 10);
+  assert.ok(mixamoExtra.every((c) => c.retargeted && c.action.startsWith("AN_Mixamo_")));
+  assert.equal(byAction.get("AN_Mixamo_GangnamStyle").sourceFile, "project/showcase/animations/naoki_showcase_anims.glb");
+  assert.ok(monsterExtra.every((c) => c.retargeted && c.action.startsWith("AN_Popo_")));
+  assert.ok(monsterExtra.some((c) => c.action === "AN_Popo_kaiju_roar"));
+  assert.ok(monsterExtra.some((c) => c.action === "AN_Popo_dragon_fire_breath"));
+  assert.equal(byAction.get("AN_Popo_kaiju_roar").sourceFile, "project/showcase/animations/halo_showcase_anims.glb");
+  assert.equal(rawMf.retargetedPacks.length, 2);
+  assert.deepEqual(rawMf.retargetedPacks.map((p) => [p.pack, p.count]), [["mixamo", 30], ["monster", 10]]);
+
+  const meshyManifest = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/meshy_manifest.json"), "utf8"));
+  const meshyActions = new Set(meshyManifest.naoki.clips.map((c) => c.action));
+  const showcaseManifest = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/showcase_all_manifest.json"), "utf8"));
+  const mixamoActions = new Set(showcaseManifest.naokiClips.filter((c) => c.pack === "mixamo").map((c) => c.action));
+  const monsterActions = new Set(showcaseManifest.haloClips.filter((c) => c.pack === "monster").map((c) => c.action));
+  assert.equal(mixamoActions.size, 30);
+  assert.equal(monsterActions.size, 10);
+  assert.equal(rawMf.clips.filter((c) => !c.pack).length, 648);
+  assert.equal(new Set(rawMf.clips.map((c) => c.action)).size, 688);
+  assert.deepEqual(new Set(rawMf.clips.filter((c) => !c.pack).map((c) => c.action)), meshyActions);
+  assert.deepEqual(new Set(mixamoExtra.map((c) => c.action)), mixamoActions);
+  assert.deepEqual(new Set(monsterExtra.map((c) => c.action)), monsterActions);
+
+  // Model RAW = unduhan Meshy asli: 1 mesh, rig auto Mixamo 34 tulang, 0 animasi, PNG.
+  const model = readGltfRaw("/project/showcase/characters/naoki/naoki_meshy_raw.glb").gltf;
+  assert.equal(model.meshes.length, 1);
+  assert.equal(model.meshes[0].name, "Cute_Big_Head_Baby_Remeshed");
+  assert.equal(model.skins.length, 1);
+  assert.equal(model.skins[0].joints.length, 34);
+  const jointNames = model.skins[0].joints.map((i) => model.nodes[i].name);
+  assert.ok(jointNames.every((n) => n.startsWith("mixamorig:")), jointNames.join(","));
+  assert.equal(jointNames[0], "mixamorig:Hips");
+  assert.equal((model.animations || []).length, 0, "model RAW showcase harus bebas animasi");
+  assert.deepEqual(model.images.map((i) => i.mimeType), ["image/png", "image/png", "image/png"]);
+  const meshNode = model.nodes.find((n) => n.name === "NaokiMeshyBody");
+  assert.equal(meshNode.mesh, 0);
+  assert.equal(meshNode.skin, 0);
+
+  // Pustaka animasi RAW: 688 klip (648 MESHY_* + 30 Mixamo + 10 Monster) di skeleton mixamorig.
+  const anims = readGltfRaw("/project/showcase/animations/naoki_meshy_raw_anims.glb").gltf;
+  assert.equal(anims.animations.length, 688);
+  assert.deepEqual(anims.animations.map((a) => a.name), rawMf.clips.map((c) => c.action));
+  assert.equal(anims.animations.filter((a) => a.name.startsWith("MESHY_")).length, 648);
+  assert.equal(anims.animations.filter((a) => a.name.startsWith("AN_Mixamo_")).length, 30);
+  assert.equal(anims.animations.filter((a) => monsterActions.has(a.name)).length, 10);
+  const animNodeNames = new Set(anims.nodes.map((n) => n.name));
+  for (const joint of ["mixamorig:Hips", "mixamorig:Spine", "mixamorig:Spine1", "mixamorig:Spine2", "mixamorig:LeftArm", "mixamorig:LeftForeArm", "mixamorig:RightFoot"]) {
+    assert.ok(animNodeNames.has(joint), joint);
+  }
+  // Semua channel menyasar tulang yang ada di model RAW (tanpa sisa rig Naoki/Popo).
+  const modelNodeNames = new Set(model.nodes.map((n) => n.name));
+  for (const anim of anims.animations) {
+    for (const ch of anim.channels) {
+      const target = anims.nodes[ch.target.node].name;
+      assert.ok(target.startsWith("mixamorig:"), `${anim.name} -> ${target}`);
+      assert.ok(modelNodeNames.has(target), `${anim.name} -> ${target} hilang di model RAW`);
+    }
+  }
+  assert.equal(anims.meshes, undefined, "pustaka animasi RAW tidak boleh membawa mesh");
+  // Klip RAW Meshy: track Hips translation + rotasi semua tulang.
+  const sample = anims.animations.find((a) => a.name === "MESHY_Backflip");
+  assert.ok(sample.channels.some((c) => c.target.path === "rotation"));
+  assert.ok(sample.channels.some((c) => anims.nodes[c.target.node].name === "mixamorig:Hips" && c.target.path === "translation"));
+  assert.ok(anims.animations.find((a) => a.name === "MESHY_Idle").channels.length > 0);
+  // Klip hasil retarget (Mixamo & Monster): Hips translation + rotasi anggota gerak.
+  const gangnam = anims.animations.find((a) => a.name === "AN_Mixamo_GangnamStyle");
+  assert.ok(gangnam.channels.some((c) => anims.nodes[c.target.node].name === "mixamorig:Hips" && c.target.path === "translation"));
+  assert.ok(["mixamorig:LeftArm", "mixamorig:RightArm", "mixamorig:LeftUpLeg", "mixamorig:RightUpLeg", "mixamorig:Head"].every((n) => gangnam.channels.some((c) => anims.nodes[c.target.node].name === n && c.target.path === "rotation")));
+  const kaijuRoar = anims.animations.find((a) => a.name === "AN_Popo_kaiju_roar");
+  assert.ok(kaijuRoar.channels.some((c) => anims.nodes[c.target.node].name === "mixamorig:Hips" && c.target.path === "translation"));
+  assert.ok(["mixamorig:Spine", "mixamorig:Spine2", "mixamorig:Head", "mixamorig:LeftArm", "mixamorig:RightHand", "mixamorig:LeftHandMiddle1"].every((n) => kaijuRoar.channels.some((c) => anims.nodes[c.target.node].name === n && c.target.path === "rotation")));
+  // glTF mewajibkan jumlah output accessor == jumlah input (times) supaya
+  // Three.js tidak menghitung valueSize pecahan (memicu loop di PropertyMixer).
+  for (const anim of anims.animations) {
+    for (const sampler of anim.samplers) {
+      const inputAcc = anims.accessors[sampler.input];
+      const outputAcc = anims.accessors[sampler.output];
+      assert.equal(outputAcc.count, inputAcc.count, `${anim.name} sampler count`);
+    }
+  }
+
+  // Showcase: varian Meshy RAW menampilkan Meshy AI + Mixamo + Monster.
+  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  assert.match(page, /const rawPacks = new Set\(\["meshy", "mixamo", "monster"\]\);/);
+  assert.match(page, /cl\.pack === "monster"/);
+});
+
+test("halaman review GLB Meshy mentah memutar file unduhan langsung, bukan hasil retarget", () => {
+  const rawPage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/naoki-meshy-raw.html"), "utf8");
+  assert.match(rawPage, /three\/addons\/loaders\/GLTFLoader\.js/);
+  assert.match(rawPage, /meshy_downloads_index\.json/);
+  assert.match(rawPage, /id="selBatch"/);
+  assert.match(rawPage, /id="clipList"/);
+  assert.match(rawPage, /data-view="front"/);
+  assert.match(rawPage, /LoopOnce/);
+  assert.doesNotMatch(rawPage, /naoki_remesh_meshy\.glb/);
+  const showcaseHtml = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  assert.match(showcaseHtml, /id="naokiRawReview"[^>]*href="\/naoki-meshy-raw\.html"/);
+  assert.match(showcaseHtml, /\$\("naokiRawReview"\)\.hidden = !isNaoki;/);
+
+  const idx = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/meshy_downloads_index.json"), "utf8"));
+  assert.equal(idx.version, 1);
+  assert.equal(idx.baseUrl, "/tools/meshy-auto/downloads");
+  assert.equal(idx.defaultFile, "naoki_meshy_b01_001-014.glb");
+  assert.equal(idx.files.length, 48);
+  const batches = idx.files.filter((f) => !f.isRepair);
+  assert.equal(batches.length, 47);
+  assert.deepEqual(batches.map((f) => f.batch), Array.from({ length: 47 }, (_, i) => i + 1));
+  const repair = idx.files.find((f) => f.isRepair);
+  assert.equal(repair.file, "naoki_meshy_repair_528-0.glb");
+  assert.deepEqual(repair.clips.map((c) => c.name), ["Running", "Walking", "Idle", "Walk_Left_with_Gun"]);
+  // 47 batch + repair, termasuk Running/Walking bawaan di tiap file; 648 nama klip unik.
+  assert.equal(idx.totalClipEntries, 742);
+  assert.equal(idx.uniqueClipCount, 648);
+  assert.equal(idx.manifestClipCount, 648);
+
+  const manifest = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/meshy_manifest.json"), "utf8"));
+  const manifestActions = new Set(manifest.naoki.clips.map((c) => c.action));
+  const seenNames = new Set();
+  for (const file of idx.files) {
+    assert.ok(file.clips.length >= 4, file.file);
+    assert.equal(file.meta.bones, 34, file.file);
+    for (const clip of file.clips) {
+      seenNames.add(clip.name);
+      assert.ok(clip.duration > 0, `${file.file} ${clip.name} duration`);
+      assert.ok(clip.action && manifestActions.has(clip.action), `${file.file} ${clip.name} -> ${clip.action}`);
+      assert.ok(clip.label, `${file.file} ${clip.name} label`);
+      assert.equal(clip.builtin, ["Running", "Walking"].includes(clip.name), `${file.file} ${clip.name} builtin`);
+    }
+  }
+  assert.equal(seenNames.size, 648);
+
+  const b01 = idx.files[0];
+  assert.deepEqual(b01.clips.slice(0, 4).map((c) => c.name), ["Running", "Walking", "Arise", "Backflip"]);
+  assert.equal(b01.meta.vertices, 11757);
+  assert.equal(b01.meta.triangles, 10384);
+  assert.deepEqual(b01.meta.materialNames, ["Naoki_Material"]);
+  assert.deepEqual(b01.meta.imageTypes, ["image/png", "image/png", "image/png"]);
+  assert.equal(b01.clips.find((c) => c.name === "Backflip").label, "Backflip (Meshy AI)");
+  const b26 = idx.files.find((f) => f.batch === 26);
+  assert.equal(b26.clips.find((c) => c.name === "_360_Power_Spin_Jump").action, "MESHY_360_Power_Spin_Jump");
+  assert.equal(b26.missingFromPlan.length, 0);
+  assert.deepEqual(idx.files.find((f) => f.batch === 8).missingFromPlan, ["Walk_Left_with_Gun"]);
+  assert.deepEqual(idx.files.find((f) => f.batch === 13).missingFromPlan, ["Idle"]);
+
+  // Bila file unduhan tersedia di mesin ini, pastikan indeks cocok dengan isi GLB mentah.
+  const sourceGlb = path.join(REPO_ROOT, "rig-gambar/tools/meshy-auto/downloads", idx.defaultFile);
+  if (fs.existsSync(sourceGlb)) {
+    const raw = readGltfRaw(`rig-gambar/tools/meshy-auto/downloads/${idx.defaultFile}`).gltf;
+    assert.deepEqual(raw.animations.map((a) => a.name), b01.clips.map((c) => c.name));
+    assert.equal(raw.skins[0].joints.length, 34);
+    assert.equal(raw.meshes.length, 1);
+    assert.equal(raw.extensionsUsed, undefined);
+  }
+});
+
+test("Unified non-Meshy showcase: 11 kucing & animasi terpisah ke halo_showcase_anims.glb", () => {
+  for (const c of SHOWCASE_CHARACTERS.filter((x) => x.rigType === "halo_cat")) {
+    const meta = JSON.parse(fs.readFileSync(resolveMount(c.metaUrl), "utf8"));
+    assert.equal(meta.animationLibrary, "/project/showcase/animations/halo_showcase_anims.glb");
+    const glb = readGltfRaw(`/project/showcase/characters/${c.id}/${c.id}_showcase.glb`).gltf;
+    assert.equal(glb.animations.length, 0, `${c.id}_showcase.glb expected 0 embedded animations`);
+  }
+  const haloAnims = readGltfRaw("/project/showcase/animations/halo_showcase_anims.glb").gltf;
+  assert.equal(haloAnims.meshes, undefined, "halo_showcase_anims.glb tidak boleh berisi mesh");
+  assert.equal(haloAnims.animations.length, 154, "halo_showcase_anims.glb expected 154 animations");
+  for (const fbx of ["/project/showcase/animations/halo_animations_all.fbx", "/project/showcase/animations/naoki_animations_all.fbx"]) {
     const p = resolveMount(fbx);
     assert.ok(fs.existsSync(p), `Missing shared FBX ${fbx}`);
     assert.ok(fs.statSync(p).size > 5_000_000, `Shared FBX unexpectedly small: ${fbx}`);
   }
-  const unified = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/showcase_all_manifest.json"), "utf8"));
+  const unified = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/showcase_all_manifest.json"), "utf8"));
+  assert.equal(unified.haloAnimsGlb, "/project/showcase/animations/halo_showcase_anims.glb");
+  assert.equal(unified.naokiAnimsGlb, "/project/showcase/animations/naoki_showcase_anims.glb");
   assert.equal(unified.haloTotalClips, 154);
-  assert.equal(unified.naokiTotalClips, 326);
+  assert.equal(unified.naokiTotalClips, 785);
+  const meshyClips = unified.naokiClips.filter((c) => c.pack === "meshy");
+  assert.equal(meshyClips.length, 648, "648 klip Meshy AI harus masuk manifest Naoki");
+  assert.equal(new Set(meshyClips.map((c) => c.action)).size, 648);
+  for (const legacy of [
+    "MESHY_Heavy_Hammer_Swing",
+    "MESHY_Rifle_Aim_Turn_Right",
+    "MESHY_Running",
+    "MESHY_Sit_Thumbs_Up_Right",
+    "MESHY_Walking",
+    "MESHY_kettlebell_swing",
+  ]) {
+    assert.ok(meshyClips.some((c) => c.action === legacy), legacy);
+  }
+  assert.ok(meshyClips.some((c) => c.action === "MESHY_360_Power_Spin_Jump"));
+  assert.ok(meshyClips.some((c) => c.action === "MESHY_Idle"));
+  assert.ok(meshyClips.every((c) => c.category === "Meshy AI" && c.title.includes("Meshy AI")));
   const showcaseHtml = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
-  assert.ok(showcaseHtml.includes("/shared/animations/showcase_all_manifest.json"));
-  assert.ok(!showcaseHtml.includes('loadAnimationLibrary("/shared/animations/halo_clips_all.glb")'));
+  assert.ok(showcaseHtml.includes("/project/showcase/animations/showcase_all_manifest.json"));
+  assert.ok(!showcaseHtml.includes('loadAnimationLibrary("/project/showcase/animations/halo_clips_all.glb")'));
+  const evalHtml = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/evaluasi-gerakan.html"), "utf8");
+  assert.ok(evalHtml.includes("/project/showcase/animations/halo_showcase_anims.glb"));
+  assert.ok(evalHtml.includes("/project/showcase/animations/naoki_showcase_anims.glb"));
+
+  // Verifikasi project/poc_bingo memisahkan model 2d (0 animasi) dan animasinya.
+  for (const id of ["popo", "bambang", "belang", "bobol", "cupi", "ido", "ireng", "pobi", "pobo", "poncat", "pontu", "naoki"]) {
+    const m2d = JSON.parse(fs.readFileSync(resolveMount(`/project/poc_bingo/characters/${id}/${id}_2d_meta.json`), "utf8"));
+    assert.equal(m2d.glb, `/project/poc_bingo/characters/${id}/${id}_2d.glb`);
+    assert.equal(m2d.animationLibrary, `/project/poc_bingo/animations/${id}_2d_anims.glb`);
+    assert.equal(m2d.animationMode, "all_default");
+    assert.equal(readGltfRaw(m2d.glb).gltf.animations.length, 0, `${id}_2d.glb harus 0 animasi`);
+    assert.ok(readGltfRaw(m2d.animationLibrary).gltf.animations.length >= 2, `${id}_2d_anims.glb harus punya animasi`);
+  }
 });
 
 test("Naoki original Meshy keeps its scan, PBR textures and attached fingers", () => {
-  const {gltf, floats, accessorBytes} = readGltfRaw("/shared/characters/naoki/naoki_remesh.glb");
+  const {gltf, floats, accessorBytes} = readGltfRaw("/project/showcase/characters/naoki/naoki_remesh.glb");
   const body = gltf.nodes.find(n => n.name === "NaokiMeshyBody");
   const primitive = gltf.meshes[body.mesh].primitives[0];
   assert.equal(gltf.accessors[primitive.indices].count, 31152);
@@ -1179,7 +1453,7 @@ test("Naoki original Meshy keeps its scan, PBR textures and attached fingers", (
   }
 });
 
-test("Bluey 68 unique expression samples for Popo are pure, valid, and paired with review-bluey-popo.html", async () => {
+test("Bluey 80 unique expression samples for Popo are pure, valid, and paired with review-bluey-popo.html", async () => {
   const {
     BLUEY_POPO_NEUTRAL,
     BLUEY_POPO_SAMPLES,
@@ -1191,13 +1465,13 @@ test("Bluey 68 unique expression samples for Popo are pure, valid, and paired wi
     sampleBlueyPopoTransitionEnvelope,
   } = await import("../engine/bluey_popo_samples.js");
 
-  assert.equal(BLUEY_POPO_SAMPLES.length, 68);
+  assert.equal(BLUEY_POPO_SAMPLES.length, 80);
   const ids = new Set(BLUEY_POPO_SAMPLES.map((s) => s.id));
-  assert.equal(ids.size, 68);
+  assert.equal(ids.size, 80);
   const refFiles = new Set(BLUEY_POPO_SAMPLES.map((s) => path.basename(s.refImage)));
-  assert.equal(refFiles.size, 68, "all 68 Bluey reference images are distinct");
+  assert.equal(refFiles.size, 80, "all 80 Bluey reference images are distinct");
 
-  const popoMeta = JSON.parse(fs.readFileSync(resolveMount("/shared/characters/popo/popo_showcase_meta.json"), "utf8"));
+  const popoMeta = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/characters/popo/popo_showcase_meta.json"), "utf8"));
   const validMouthKeys = new Set(popoMeta.mouthShapes);
 
   for (const s of BLUEY_POPO_SAMPLES) {
@@ -1314,9 +1588,18 @@ test("Bluey 68 unique expression samples for Popo are pure, valid, and paired wi
   assert.ok(creepA.bones.Root[0] > 45, "four_legs_creep tilts Root into four-legged stance");
   assert.notDeepEqual(creepA.bones["UpperArm.L"], creepB.bones["UpperArm.L"], "four_legs_creep steps arms cyclically");
   const earTug = evaluateBlueyPopoScene("ear_tug_scared", 0.45, 3.6);
-  assert.ok(earTug.bones["Ear.L"][0] > 55, "ear_tug_scared flops ears forward sharply");
+  assert.ok(earTug.bones["Ear.L"][2] < -80, "ear_tug_scared flops ears forward and outward sharply");
   const spitPeak = evaluateBlueyPopoScene("spit_shock_recoil", 0.40, 3.6);
   assert.ok(spitPeak.mouth["Mouth U"] > 0.70, "spit_shock_recoil purses lips sharply with Mouth U");
+  const cryShut = evaluateBlueyPopoScene("cry_shut_curl", 0.45, 3.6);
+  assert.ok(cryShut.face.blinkTopL < 0.15 && cryShut.face.watery >= 0.85, "cry_shut_curl shuts lids cleanly with watery tear");
+  const vSit = evaluateBlueyPopoScene("sit_floor_v_happy", 0.45, 3.6);
+  assert.ok(vSit.bones["Thigh.L"][0] < -50 && vSit.bones["Thigh.R"][0] < -50, "sit_floor_v_happy bends both legs forward into floor sit");
+  const lieSulk = evaluateBlueyPopoScene("lie_awake_sulking", 0.45, 3.6);
+  assert.ok(lieSulk.bones.Root[0] > 60 && lieSulk.face.blinkTopL > 0.3, "lie_awake_sulking lies belly-down with heavy open eyes");
+  const chewA = evaluateBlueyPopoScene("puffed_cheeks_chew", 0.35, 3.6);
+  const chewB = evaluateBlueyPopoScene("puffed_cheeks_chew", 0.55, 3.6);
+  assert.notEqual(chewA.mouth["Mouth MBP"], chewB.mouth["Mouth MBP"], "puffed_cheeks_chew animates munching lips");
 
   const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/review-bluey-popo.html"), "utf8");
   assert.match(page, /<script type="importmap">/);
@@ -1353,10 +1636,11 @@ test("showcase motion list uses filtered evaluasi_pilihan.json data and includes
 
   assert.equal(PACK_LABELS.bluey, "Bluey");
   assert.equal(PACK_LABELS.dance, "Dance");
+  assert.equal(PACK_LABELS.meshy, "Meshy AI");
 
-  const manifest = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/showcase_all_manifest.json"), "utf8"));
-  const evalSel = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/evaluasi_pilihan.json"), "utf8"));
-  const naokiEvalSel = JSON.parse(fs.readFileSync(resolveMount("/shared/animations/naoki_evaluasi_pilihan.json"), "utf8"));
+  const manifest = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/showcase_all_manifest.json"), "utf8"));
+  const evalSel = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/evaluasi_pilihan.json"), "utf8"));
+  const naokiEvalSel = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/animations/naoki_evaluasi_pilihan.json"), "utf8"));
   const dropSet = new Set(evalSel.drop || []);
 
   const haloList = buildShowcaseMotionList({
@@ -1368,9 +1652,9 @@ test("showcase motion list uses filtered evaluasi_pilihan.json data and includes
   });
   const blueyItems = haloList.filter((c) => c.pack === "bluey");
   assert.equal(blueyItems.length, BLUEY_POPO_SAMPLES.length);
-  assert.equal(blueyItems.length, 68);
+  assert.equal(blueyItems.length, 80);
   assert.ok(haloList.some((c) => c.action === "DANCE_192" && c.pack === "dance"));
-  assert.equal(haloList.length, 154 + 1 + 68);
+  assert.equal(haloList.length, 154 + 1 + 80);
   for (const c of haloList) {
     assert.ok(!dropSet.has(c.action), `Dropped clip leaked into Halo showcase list: ${c.action}`);
   }
@@ -1391,7 +1675,8 @@ test("showcase motion list uses filtered evaluasi_pilihan.json data and includes
     rigType: "naoki_human",
     blueySamples: BLUEY_POPO_SAMPLES,
   });
-  assert.equal(naokiList.length, 137);
+  assert.equal(naokiList.length, 785);
+  assert.equal(naokiList.filter((c) => c.pack === "meshy").length, 648);
   assert.equal(naokiList.filter((c) => c.pack === "mixamo").length, 30);
   assert.equal(naokiList.filter((c) => c.pack === "katalog200").length, 25);
   assert.equal(naokiList.filter((c) => c.pack === "mesh2motion").length, 0);
@@ -1405,9 +1690,49 @@ test("showcase motion list uses filtered evaluasi_pilihan.json data and includes
   assert.ok(builtBluey.every((b) => b.pack === "bluey" && b.refImage && b.durationSec === 3.6));
 
   const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
-  assert.match(page, /\/shared\/animations\/evaluasi_pilihan\.json/);
-  assert.match(page, /\/shared\/animations\/naoki_evaluasi_pilihan\.json/);
+  assert.match(page, /\/project\/showcase\/animations\/evaluasi_pilihan\.json/);
+  assert.match(page, /\/project\/showcase\/animations\/naoki_evaluasi_pilihan\.json/);
   assert.match(page, /BLUEY_POPO_SAMPLES/);
   assert.match(page, /evaluateBlueyPopoScene/);
   assert.match(page, /buildShowcaseMotionList/);
+});
+
+test("clearNaokiArms keeps Naoki hands outside torso/head without altering clear poses and restores cleanly", async () => {
+  const { clearNaokiArms } = await import("../engine/naoki_dance.js");
+  const { Bone, Vector3 } = await import("../vendor/three/three.module.js");
+  const root = new Bone();
+  const spine = new Bone(); spine.position.set(0, 0.555, -0.024); root.add(spine);
+  const head = new Bone(); head.position.set(0, 0.442, -0.012); spine.add(head);
+  const bones = new Map([["Root", { bone: root }], ["Spine", { bone: spine }], ["Head", { bone: head }]]);
+  for (const [side, sign] of [["L", 1], ["R", -1]]) {
+    const ua = new Bone(); ua.position.set(sign * 0.302, 0.368, -0.05); spine.add(ua);
+    const fa = new Bone(); fa.position.set(sign * 0.18, -0.171, 0.02); ua.add(fa);
+    const hd = new Bone(); hd.position.set(sign * 0.062, -0.171, 0.024); fa.add(hd);
+    bones.set("UpperArm" + side, { bone: ua });
+    bones.set("Forearm" + side, { bone: fa });
+    bones.set("Hand" + side, { bone: hd });
+  }
+  root.updateMatrixWorld(true);
+
+  // Wide clear arms are already outside torso/head -> no changes returned.
+  assert.equal(clearNaokiArms(bones), null);
+
+  // Inward-angled forearm (like ActorCore walk) puts Hand.L inside wide hoodie torso.
+  const faL = bones.get("ForearmL").bone;
+  const hdL = bones.get("HandL").bone;
+  faL.rotation.z = -1.1;
+  root.updateMatrixWorld(true);
+  const beforeW = hdL.getWorldPosition(new Vector3());
+  assert.ok(beforeW.x < 0.36, `Expected test pose inside torso, got x=${beforeW.x}`);
+
+  const origQ = faL.quaternion.clone();
+  const restore = clearNaokiArms(bones);
+  assert.equal(typeof restore, "function");
+  const afterW = hdL.getWorldPosition(new Vector3());
+  assert.ok(Math.hypot(afterW.x / 0.44, afterW.z / 0.36) >= 0.99, `Wrist still inside torso: ${afterW.toArray()}`);
+
+  restore();
+  assert.ok(faL.quaternion.equals(origQ));
+  const restoredW = hdL.getWorldPosition(new Vector3());
+  assert.ok(restoredW.distanceTo(beforeW) < 1e-6);
 });

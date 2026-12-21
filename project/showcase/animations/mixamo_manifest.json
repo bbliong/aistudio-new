@@ -1,0 +1,323 @@
+{
+ "naoki": {
+  "glb": "/project/showcase/animations/mixamo_naoki.glb",
+  "glbHash": "4e06bb2b3dec",
+  "source": "Mixamo",
+  "fps": 24,
+  "clips": [
+   {
+    "action": "MIX_Angry",
+    "clip": "mix-angry",
+    "label": "Marah",
+    "frames": 461,
+    "durationSec": 19.208,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Blow_A_Kiss",
+    "clip": "mix-blow-a-kiss",
+    "label": "Tiup cium",
+    "frames": 111,
+    "durationSec": 4.625,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Bored",
+    "clip": "mix-bored",
+    "label": "Bosan",
+    "frames": 257,
+    "durationSec": 10.708,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Cheering",
+    "clip": "mix-cheering",
+    "label": "Bersorak",
+    "frames": 71,
+    "durationSec": 2.958,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Chicken_Dance",
+    "clip": "mix-chicken-dance",
+    "label": "Dance ayam",
+    "frames": 115,
+    "durationSec": 4.792,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Clapping",
+    "clip": "mix-clapping",
+    "label": "Tepuk tangan",
+    "frames": 29,
+    "durationSec": 1.208,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Crawling",
+    "clip": "mix-crawling",
+    "label": "Merangkak",
+    "frames": 44,
+    "durationSec": 1.833,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Crying",
+    "clip": "mix-crying",
+    "label": "Menangis",
+    "frames": 151,
+    "durationSec": 6.292,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Drinking",
+    "clip": "mix-drinking",
+    "label": "Minum",
+    "frames": 214,
+    "durationSec": 8.917,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Excited",
+    "clip": "mix-excited",
+    "label": "Kegirangan",
+    "frames": 159,
+    "durationSec": 6.625,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Falling_Down",
+    "clip": "mix-falling-down",
+    "label": "Jatuh",
+    "frames": 55,
+    "durationSec": 2.292,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Getting_Up",
+    "clip": "mix-getting-up",
+    "label": "Bangun berdiri",
+    "frames": 201,
+    "durationSec": 8.375,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Goalkeeper_Catch",
+    "clip": "mix-goalkeeper-catch",
+    "label": "Menangkap bola",
+    "frames": 31,
+    "durationSec": 1.292,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Happy_Idle",
+    "clip": "mix-happy-idle",
+    "label": "Diam ceria",
+    "frames": 49,
+    "durationSec": 2.042,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Happy_Walk",
+    "clip": "mix-happy-walk",
+    "label": "Jalan ceria",
+    "frames": 27,
+    "durationSec": 1.125,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Head_Nod_Yes",
+    "clip": "mix-head-nod-yes",
+    "label": "Mengangguk ya",
+    "frames": 63,
+    "durationSec": 2.625,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Hip_Hop_Dancing",
+    "clip": "mix-hip-hop-dancing",
+    "label": "Dance hip hop",
+    "frames": 153,
+    "durationSec": 6.375,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Jumping",
+    "clip": "mix-jumping",
+    "label": "Melompat",
+    "frames": 47,
+    "durationSec": 1.958,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Kicking",
+    "clip": "mix-kicking",
+    "label": "Menendang",
+    "frames": 53,
+    "durationSec": 2.208,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Laughing",
+    "clip": "mix-laughing",
+    "label": "Tertawa",
+    "frames": 235,
+    "durationSec": 9.792,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Looking_Around",
+    "clip": "mix-looking-around",
+    "label": "Melihat sekeliling",
+    "frames": 153,
+    "durationSec": 6.375,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Pointing",
+    "clip": "mix-pointing",
+    "label": "Menunjuk",
+    "frames": 67,
+    "durationSec": 2.792,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Running",
+    "clip": "mix-running",
+    "label": "Berlari",
+    "frames": 18,
+    "durationSec": 0.75,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Sad_Idle",
+    "clip": "mix-sad-idle",
+    "label": "Diam sedih",
+    "frames": 68,
+    "durationSec": 2.833,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Sad_Walk",
+    "clip": "mix-sad-walk",
+    "label": "Jalan sedih",
+    "frames": 36,
+    "durationSec": 1.5,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Shaking_Head_No",
+    "clip": "mix-shaking-head-no",
+    "label": "Menggeleng tidak",
+    "frames": 44,
+    "durationSec": 1.833,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Shrugging",
+    "clip": "mix-shrugging",
+    "label": "Mengangkat bahu",
+    "frames": 49,
+    "durationSec": 2.042,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Silly_Dancing",
+    "clip": "mix-silly-dancing",
+    "label": "Dance lucu",
+    "frames": 131,
+    "durationSec": 5.458,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Sitting",
+    "clip": "mix-sitting",
+    "label": "Duduk",
+    "frames": 107,
+    "durationSec": 4.458,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Sitting_Clap",
+    "clip": "mix-sitting-clap",
+    "label": "Duduk tepuk tangan",
+    "frames": 101,
+    "durationSec": 4.208,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Sitting_Idle",
+    "clip": "mix-sitting-idle",
+    "label": "Duduk santai",
+    "frames": 104,
+    "durationSec": 4.333,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Sitting_Laughing",
+    "clip": "mix-sitting-laughing",
+    "label": "Duduk tertawa",
+    "frames": 201,
+    "durationSec": 8.375,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Sneaking_Forward",
+    "clip": "mix-sneaking-forward",
+    "label": "Mengendap",
+    "frames": 41,
+    "durationSec": 1.708,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Standing_Idle",
+    "clip": "mix-standing-idle",
+    "label": "Diam berdiri",
+    "frames": 145,
+    "durationSec": 6.042,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Standing_Up",
+    "clip": "mix-standing-up",
+    "label": "Berdiri dari duduk",
+    "frames": 147,
+    "durationSec": 6.125,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Talking",
+    "clip": "mix-talking",
+    "label": "Bicara",
+    "frames": 247,
+    "durationSec": 10.292,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Throwing",
+    "clip": "mix-throwing",
+    "label": "Melempar",
+    "frames": 135,
+    "durationSec": 5.625,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Walking",
+    "clip": "mix-walking",
+    "label": "Berjalan",
+    "frames": 26,
+    "durationSec": 1.083,
+    "source": "Mixamo"
+   },
+   {
+    "action": "MIX_Waving",
+    "clip": "mix-waving",
+    "label": "Melambai",
+    "frames": 14,
+    "durationSec": 0.583,
+    "source": "Mixamo"
+   }
+  ],
+  "failed": []
+ }
+}

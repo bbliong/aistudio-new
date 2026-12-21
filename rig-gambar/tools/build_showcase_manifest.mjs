@@ -1,8 +1,8 @@
 /**
- * Build `shared/animations/showcase_all_manifest.json` for `showcase-karakter.html`
- * covering all animations embedded directly inside each character's 1 unified GLB:
- *   - 11 Halo cats (`*_showcase.glb`): 276 clips (Halo 71 + Ekstrem 5 + Mixamo 30 + Katalog200 150 + M2M 20)
- *   - Naoki (`naoki_remesh.glb`): 327 clips (Halo retargets 71 + Ekstrem 5 + Dance/Mouth 2 + Mixamo 30+39 + K200 100 + M2M 70 + ActorCore 10)
+ * Build `project/showcase/animations/showcase_all_manifest.json` for `showcase-karakter.html`
+ * covering all animations stored in separated shared animation-only GLBs:
+ *   - 11 Halo cats (`halo_showcase_anims.glb`): 154 kept clips (filtered by `evaluasi_pilihan.json`)
+ *   - Naoki (`naoki_showcase_anims.glb`): 330 clips (329 skeletal + 1 morph track)
  */
 
 import fs from "node:fs";
@@ -30,19 +30,22 @@ function animDurations(glbPath) {
   return map;
 }
 
-const haloMf = json("shared/animations/halo_clips_manifest.json");
+const haloMf = json("project/showcase/animations/halo_clips_manifest.json");
 const popoMixGallery = json("blender/characters/popo/mixamo/gallery.json").clips;
-const k200Mf = json("shared/animations/katalog200_manifest.json").characters;
-const m2mMf = json("shared/animations/mesh2motion_manifest.json");
-const mixNaokiMf = json("shared/animations/mixamo_manifest.json").naoki;
-const acNaokiMf = json("shared/animations/actorcore_manifest.json").naoki;
+const k200Mf = json("project/showcase/animations/katalog200_manifest.json").characters;
+const m2mMf = json("project/showcase/animations/mesh2motion_manifest.json");
+const mixNaokiMf = json("project/showcase/animations/mixamo_manifest.json").naoki;
+const acNaokiMf = json("project/showcase/animations/actorcore_manifest.json").naoki;
+const meshyNaokiMf = json("project/showcase/animations/meshy_manifest.json").naoki;
 // Hasil evaluasi gerakan (evaluasi-gerakan.html): klip dalam daftar `drop`
 // dibuang dari pustaka Halo — FBX kanonik hanya memuat klip `keep`.
-const evalSel = json("shared/animations/evaluasi_pilihan.json");
+const evalSel = json("project/showcase/animations/evaluasi_pilihan.json");
 const droppedHalo = new Set(evalSel.drop || []);
+const naokiEvalSel = json("project/showcase/animations/naoki_evaluasi_pilihan.json");
+const droppedNaoki = new Set(naokiEvalSel.drop || []);
 
-const popoDurs = animDurations("shared/characters/popo/popo_showcase.glb");
-const naokiDurs = animDurations("shared/characters/naoki/naoki_remesh.glb");
+const popoDurs = animDurations("project/showcase/animations/halo_showcase_anims.glb");
+const naokiDurs = animDurations("project/showcase/animations/naoki_showcase_anims.glb");
 
 const haloClips = [];
 let idx = 1;
@@ -171,18 +174,29 @@ for (const name of naokiDurs.keys()) {
     naokiClips.push({ index: nIdx++, action: name, title: ac.label || ac.title || titleFromId(name), pack: "actorcore", category: "ActorCore", length: Math.max(2, Math.round(dur * 24)), durationSec: dur, soloClean: true, rigFilter: "naoki_human" });
     continue;
   }
+  const ms = meshyNaokiMf.clips.find((c) => c.action === name);
+  if (ms) {
+    naokiClips.push({ index: nIdx++, action: name, title: ms.label || ms.title || titleFromId(name), pack: "meshy", category: "Meshy AI", length: ms.frames || Math.max(2, Math.round(dur * 24)), durationSec: dur, soloClean: true, rigFilter: "naoki_human" });
+    continue;
+  }
   naokiClips.push({ index: nIdx++, action: name, title: titleFromId(name), pack: "other", length: Math.max(2, Math.round(dur * 24)), durationSec: dur, soloClean: true, rigFilter: "naoki_human" });
 }
 
+// Filter Naoki clips menggunakan `naoki_evaluasi_pilihan.json`, lalu index ulang.
+const keptNaoki = naokiClips.filter((c) => !droppedNaoki.has(c.action));
+keptNaoki.forEach((c, i) => { c.index = i + 1; });
+
 const out = {
-  version: 1,
-  haloFbx: "/shared/animations/halo_animations_all.fbx",
-  naokiFbx: "/shared/animations/naoki_animations_all.fbx",
+  version: 2,
+  haloAnimsGlb: "/project/showcase/animations/halo_showcase_anims.glb",
+  naokiAnimsGlb: "/project/showcase/animations/naoki_showcase_anims.glb",
+  haloFbx: "/project/showcase/animations/halo_animations_all.fbx",
+  naokiFbx: "/project/showcase/animations/naoki_animations_all.fbx",
   haloTotalClips: keptHalo.length,
-  naokiTotalClips: naokiClips.length,
+  naokiTotalClips: keptNaoki.length,
   haloClips: keptHalo,
-  naokiClips,
+  naokiClips: keptNaoki,
 };
 
-fs.writeFileSync("shared/animations/showcase_all_manifest.json", JSON.stringify(out, null, 2) + "\n", "utf8");
-console.log(`Built showcase_all_manifest.json: halo=${haloClips.length} clips, naoki=${naokiClips.length} skeletal clips`);
+fs.writeFileSync("project/showcase/animations/showcase_all_manifest.json", JSON.stringify(out, null, 2) + "\n", "utf8");
+console.log(`Built showcase_all_manifest.json: halo=${keptHalo.length} clips, naoki=${keptNaoki.length} skeletal clips`);
