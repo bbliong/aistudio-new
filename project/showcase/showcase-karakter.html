@@ -2440,22 +2440,6 @@
     function startBlueySample(blueyId, autoPlay = true) {
       stopSpeech();
       stopExtreme(true);
-      const idx = BLUEY_POPO_SAMPLES.findIndex((s) => s.id === blueyId);
-      const clipName = idx >= 0 ? `BLUEY_${String(idx + 1).padStart(2, "0")}_${blueyId}` : "";
-      const sample = idx >= 0 ? BLUEY_POPO_SAMPLES[idx] : null;
-      if (clipName && stage.playClip(clipName)) {
-        blueyState = null;
-        stage.setManualBones(null);
-        stage.setManualFace(null);
-        stage.setDirectMouth(null);
-        stage.setHandPose(null);
-        stage.setPlaying(autoPlay);
-        if (!autoPlay) stage.setTime((sample?.durationSec || 2.0) * 0.5);
-        $("btnPlay").textContent = autoPlay ? "⏸ Pause" : "▶ Play";
-        $("hudPhase").className = "hud-phase";
-        $("hudPhase").textContent = `🐾 Bluey (FBX) · ${sample?.title || blueyId}`;
-        return;
-      }
       blueyState = { id: blueyId, u01: autoPlay ? 0 : 0.45, autoPlay, lastTs: performance.now() };
       stage.playClip("rest");
       stage.setPlaying(false);
@@ -2476,17 +2460,38 @@
       }
     }
 
-    // Populate face-layer selector (80 Bluey face-only expressions + 2D mouth)
+    // Populate face-layer selector (80 Bluey expressions layered onto any body motion via JS evaluator + 3D mouth morphs)
+    let activeLayerFaceId = null;
+    let lastLayerU = -1;
+    function applyFaceLayerNow(u01) {
+      if (!activeLayerFaceId || activeChar?.rigType !== "halo_cat") return;
+      const sample = BLUEY_POPO_SAMPLES.find((s) => s.id === activeLayerFaceId);
+      const dur = Number(sample?.durationSec) || 3.6;
+      const ev = evaluateBlueyPopoScene(activeLayerFaceId, u01, dur, { feel: false });
+      stage.setManualFace(ev.face);
+      stage.setDirectMouth(ev.mouth);
+    }
     const selFaceLayer = $("selFaceLayer");
     if (selFaceLayer) {
       BLUEY_POPO_SAMPLES.forEach((s, i) => {
         const opt = document.createElement("option");
-        opt.value = `FACE_${String(i + 1).padStart(2, "0")}_${s.id}`;
+        opt.value = s.id;
         opt.textContent = `${String(i + 1).padStart(2, "0")}. ${s.title}`;
         selFaceLayer.appendChild(opt);
       });
       selFaceLayer.onchange = () => {
-        stage.setFaceLayerClip(selFaceLayer.value || null);
+        activeLayerFaceId = selFaceLayer.value || null;
+        lastLayerU = -1;
+        stage.setFaceLayerClip(null);
+        if (!activeLayerFaceId) {
+          stage.setManualFace(null);
+          stage.setDirectMouth(null);
+        } else {
+          const st = stage.getState();
+          const dur = Number(BLUEY_POPO_SAMPLES.find((s) => s.id === activeLayerFaceId)?.durationSec) || 3.6;
+          const u01 = st.playing ? ((st.currentTime % dur) / dur) : 0.55;
+          applyFaceLayerNow(u01);
+        }
       };
     }
 
@@ -2820,6 +2825,14 @@
         blueyState.lastTs = ts;
         blueyState.u01 = (blueyState.u01 + dt / 3.6) % 1.0;
         applyBlueyAt(blueyState.id, blueyState.u01);
+      } else if (activeLayerFaceId && !extremeState && !speechState && activeChar?.rigType === "halo_cat") {
+        const st = stage.getState();
+        const dur = Number(BLUEY_POPO_SAMPLES.find((s) => s.id === activeLayerFaceId)?.durationSec) || 3.6;
+        const u01 = st.playing ? ((st.currentTime % dur) / dur) : 0.55;
+        if (Math.abs(u01 - lastLayerU) > 0.002) {
+          lastLayerU = u01;
+          applyFaceLayerNow(u01);
+        }
       }
 
       if (speechState) {
