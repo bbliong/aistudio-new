@@ -2,6 +2,12 @@
  * Pure DOM-free frame evaluator for Stage 8 full production episode (naoki-imajinasi-v2.json).
  * Stateless & seek-deterministic: evaluating frame N after any sequence of seeks produces
  * bit-identical camera, atmosphere, prop, and 12-cast layered actor states.
+ *
+ * v2.1 improvements:
+ * - Fixed applyPersonalityOverlay argument order (previously wiped controls to {}).
+ * - Added clipSegments with smooth crossfades + deterministic loop wrapping so walk/run/idle
+ *   clips never freeze after 1 cycle.
+ * - Added expressive dialog jaw/brow accents with strict bilabial M/B/P priority.
  */
 import { applyPersonalityOverlay, getEyeLeadSec } from "../../showcase/engine/production/personality.js";
 import { evaluateStanceTransition } from "../../showcase/engine/production/stance-transition.js";
@@ -115,6 +121,71 @@ function resolveGazeWorld(gazeSpec, localT, actorId, actorPositions, camPos, cas
   return [camPos[0], 0.85, camPos[2]];
 }
 
+function wrapClipTime(rawTime, durationSec, loop = true) {
+  if (!Number.isFinite(rawTime)) return 0;
+  const t = Math.max(0, rawTime);
+  if (!durationSec || durationSec <= 0.05) return t;
+  if (!loop) return Math.min(durationSec, t);
+  // Keep strictly inside [0, durationSec - 1e-4] for clean seamless looping
+  return t % durationSec;
+}
+
+function resolveClipState(spec, localT) {
+  if (!Array.isArray(spec.clipSegments) || !spec.clipSegments.length) {
+    const rate = spec.clipRate ?? 1.0;
+    const offset = spec.clipOffset ?? 0.0;
+    const loop = spec.clipLoop !== false;
+    const raw = (localT + offset) * rate;
+    return {
+      clip: spec.clip,
+      clipTime: wrapClipTime(raw, spec.clipDuration ?? 0, loop),
+      clipLoop: loop,
+      blendClip: null,
+      blendTime: 0,
+      blendWeight: 0,
+      planted: spec.planted !== false,
+    };
+  }
+
+  const segs = spec.clipSegments;
+  let idx = segs.length - 1;
+  for (let i = 0; i < segs.length; i++) {
+    if (localT >= segs[i].start && localT < segs[i].end) {
+      idx = i;
+      break;
+    }
+  }
+  const seg = segs[idx];
+  const segLocal = Math.max(0, localT - seg.start);
+  const segRate = seg.clipRate ?? 1.0;
+  const segOffset = seg.clipOffset ?? 0.0;
+  const segLoop = seg.loop !== false;
+  const clipTime = wrapClipTime((segLocal + segOffset) * segRate, seg.clipDuration ?? 0, segLoop);
+
+  let blendClip = null;
+  let blendTime = 0;
+  let blendWeight = 0;
+  const xf = seg.crossfadeSec ?? 0.22;
+  if (idx > 0 && xf > 0 && localT - seg.start < xf) {
+    const prev = segs[idx - 1];
+    const u = smootherstep((localT - seg.start) / xf);
+    blendClip = prev.clip;
+    const prevLocal = Math.max(0, localT - prev.start);
+    blendTime = wrapClipTime((prevLocal + (prev.clipOffset ?? 0)) * (prev.clipRate ?? 1.0), prev.clipDuration ?? 0, prev.loop !== false);
+    blendWeight = 1 - u;
+  }
+
+  return {
+    clip: seg.clip,
+    clipTime,
+    clipLoop: segLoop,
+    blendClip,
+    blendTime,
+    blendWeight,
+    planted: seg.planted !== undefined ? seg.planted : (spec.planted !== false),
+  };
+}
+
 export function evaluateEpisodeV2Frame(scene, frameNumber, { mode = "acting", personalities = {} } = {}) {
   const frame = clamp(Math.round(frameNumber), 1, scene.frameCount);
   const time = Number(((frame - 1) / scene.fps).toFixed(4));
@@ -150,20 +221,22 @@ export function evaluateEpisodeV2Frame(scene, frameNumber, { mode = "acting", pe
   const actors = {};
   for (const [id, spec] of Object.entries(cut.actors)) {
     const pers = personalities[id] ?? null;
-    const delay = pers?.reactionDelaySec ?? 0;
+    const family = scene.cast[id]?.family ?? "halo_cat";
+    const delay = pers?.timing?.reactionDelaySec ?? pers?.reactionDelaySec ?? 0;
     // Personality-staggered reaction time (keeps choreography responsive while breaking robotic unison)
-    const reactT = Math.max(0, localT - Math.min(0.28, delay * 0.35));
+    const reactT = Math.max(0, localT - Math.min(0.24, delay * 0.30));
     const eyeLead = getEyeLeadSec(pers);
 
-    const pos = actorPositions[id];
+    const pos = [...actorPositions[id]];
     const yaw = sampleTrack(spec.yaw, localT, 0);
-    const clipTime = Math.max(0, (localT + (spec.clipOffset ?? 0)) * (spec.clipRate ?? 1.0));
+    const clipState = resolveClipState(spec, localT);
 
     // Quadruped stance transition (e.g., Popo S18-S19 chase!)
     let rotations = sampleRotations(spec.rotations, reactT);
     let quadrupedAlpha = 0;
-    let blendClip = null;
-    let blendWeight = 0;
+    let blendClip = clipState.blendClip;
+    let blendTime = clipState.blendTime;
+    let blendWeight = clipState.blendWeight;
     if (spec.quadruped) {
       quadrupedAlpha = clamp(sampleTrack(spec.quadruped, localT, 0), 0, 1);
       if (quadrupedAlpha > 0.001) {
@@ -172,15 +245,16 @@ export function evaluateEpisodeV2Frame(scene, frameNumber, { mode = "acting", pe
           toStance: "quadruped",
           progress: quadrupedAlpha,
           bipedalClip: "AN_Popo_run_chase",
-          quadrupedClip: spec.clip,
-          bipedalTime: clipTime,
-          quadrupedTime: clipTime,
+          quadrupedClip: clipState.clip,
+          bipedalTime: clipState.clipTime,
+          quadrupedTime: clipState.clipTime,
         });
         pos[1] += st.hipDipMeters;
         const headPrev = rotations.Head ?? [0, 0, 0];
         rotations.Head = [headPrev[0] + st.headCounterPitch, headPrev[1], headPrev[2]];
         if (st.quadWeight < 0.99) {
           blendClip = "AN_Popo_run_chase";
+          blendTime = clipState.clipTime;
           blendWeight = 1 - st.quadWeight;
         }
       }
@@ -196,25 +270,66 @@ export function evaluateEpisodeV2Frame(scene, frameNumber, { mode = "acting", pe
       ? { earL: 0, earR: 0, tailYaw: 0, tailPitch: 0 }
       : sampleObjTrack(spec.secondary, reactT, ["earL", "earR", "tailYaw", "tailPitch"]);
 
-    // Synchronized lip-sync for active speaker (or group shout "all") with MBP priority over smiles/laughs
+    // Synchronized lip-sync for active speaker (or group shout "all") with jaw/brow accents + MBP priority
     const isSpeaking = mode !== "blocking" && (cut.speaker === id || (cut.speaker === "all" && id !== "bobol" && id !== "ido"));
     const dialog = isSpeaking ? sampleDialogViseme(cut.dialog, localT) : null;
-    if (dialog?.MBP > 0.2) {
-      if (controls["mouth.laugh"]) controls["mouth.laugh"] = 0;
-      if (controls["mouth.open"]) controls["mouth.open"] = 0;
+    if (dialog) {
+      if (dialog.MBP > 0.2) {
+        const keep = clamp(1 - dialog.MBP, 0, 1);
+        for (const k of ["mouth.laugh", "mouth.open", "mouth.grin", "face.Grin", "mouth.stretch", "mouth.tongueOut", "face.Jaw.Mid"]) {
+          if (k in controls) controls[k] = Number((controls[k] * keep).toFixed(3));
+        }
+      } else {
+        // Bluey-style lively jaw + subtle brow accent on stressed open vowels
+        const w = clamp(dialog.weight ?? 0.7, 0, 1);
+        const isWideVowel = dialog.viseme === "A" || dialog.viseme === "O" || dialog.viseme === "E";
+        if (family === "halo_cat") {
+          if (isWideVowel) {
+            controls["face.Jaw.Mid"] = Math.max(controls["face.Jaw.Mid"] ?? 0, Number((w * 0.52).toFixed(3)));
+            controls["mouth.open"] = Math.max(controls["mouth.open"] ?? 0, Number((w * 0.36).toFixed(3)));
+          }
+          // Subtle expressive brow lift on vocal peaks (without overwriting sad inner-brow acting)
+          if ((controls["mouth.frown"] ?? 0) < 0.4) {
+            controls["face.BrowOuterUp.L"] = clamp((controls["face.BrowOuterUp.L"] ?? 0) + w * 0.14);
+            controls["face.BrowOuterUp.R"] = clamp((controls["face.BrowOuterUp.R"] ?? 0) + w * 0.14);
+          }
+        } else if (family === "naoki_human") {
+          if (isWideVowel) {
+            controls["mouth.open"] = Math.max(controls["mouth.open"] ?? 0, Number((w * 0.42).toFixed(3)));
+          }
+          if ((controls["face.BrowSad.L"] ?? 0) < 0.4) {
+            controls["face.BrowLift.L"] = clamp((controls["face.BrowLift.L"] ?? 0) + w * 0.14);
+            controls["face.BrowLift.R"] = clamp((controls["face.BrowLift.R"] ?? 0) + w * 0.14);
+          }
+        }
+      }
     }
 
     // Personality overlay (natural deterministic blinks, subtle ear/tail life, gentle breathing)
+    // NOTE: applyPersonalityOverlay signature is (personality, timeSec, { controls, secondary })!
     if (mode !== "blocking" && pers) {
-      const overlaid = applyPersonalityOverlay(
-        { controls, secondary, rotations },
-        pers,
-        time,
-        { suppressBlink: (controls["face.blink.L"] ?? 0) > 0.5 || id === "bobol" }
-      );
-      controls = overlaid.controls ?? controls;
-      secondary = overlaid.secondary ?? secondary;
-      rotations = overlaid.rotations ?? rotations;
+      const suppressBlink = (controls["face.blink.L"] ?? 0) > 0.5 || id === "bobol";
+      const prevBlinkL = controls["face.blink.L"] ?? 0;
+      const prevBlinkR = controls["face.blink.R"] ?? 0;
+      const overlaid = applyPersonalityOverlay(pers, time, { controls, secondary });
+      if (overlaid.controls) {
+        controls = overlaid.controls;
+        if (suppressBlink) {
+          if (prevBlinkL > 0) controls["face.blink.L"] = prevBlinkL;
+          else delete controls["face.blink.L"];
+          if (prevBlinkR > 0) controls["face.blink.R"] = prevBlinkR;
+          else delete controls["face.blink.R"];
+        }
+      }
+      if (overlaid.secondary) {
+        secondary = overlaid.secondary;
+      }
+    }
+
+    // Clean out tiny zero weights for compact deterministic state
+    const cleanControls = {};
+    for (const [k, v] of Object.entries(controls)) {
+      if (Number.isFinite(v) && v > 1e-4) cleanControls[k] = Number(clamp(v, 0, 1).toFixed(4));
     }
 
     // Optional 2-link analytical Arm-IK reach window for S27 crown handoff
@@ -232,18 +347,20 @@ export function evaluateEpisodeV2Frame(scene, frameNumber, { mode = "acting", pe
       visible: true,
       pos,
       yaw,
-      clip: spec.clip,
-      clipTime: Number(clipTime.toFixed(4)),
+      clip: clipState.clip,
+      clipTime: Number(clipState.clipTime.toFixed(4)),
+      clipLoop: clipState.clipLoop,
       blendClip,
+      blendTime: Number(blendTime.toFixed(4)),
       blendWeight: Number(blendWeight.toFixed(4)),
       quadrupedAlpha: Number(quadrupedAlpha.toFixed(3)),
       gaze: { target: gazeWorld },
-      controls,
+      controls: cleanControls,
       secondary,
       rotations,
       dialog,
       handReachCrown,
-      planted: spec.planted !== false,
+      planted: clipState.planted,
     };
   }
 

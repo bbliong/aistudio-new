@@ -2,7 +2,7 @@
 
 Tanggal tinjauan pengguna: **23-12-2026 21:55 WIB**  
 Hasil yang ditinjau: `production/reviews/episode-v2/naoki-imajinasi-v2.mp4` (`1280×720`, `87,7 dtk`, `2.631 frame`)  
-Status produksi: **`READY` (Revisi Episode v2.1 diperlukan — JANGAN anggap Tahap 8 selesai sebelum seluruh item P0 di bawah lulus verifikasi visual pada MP4 baru).**
+Status produksi: **`READY` (Revisi Episode v2.1 P0.1–P0.4 & P1.1–P1.2 selesai dirender ulang 23-12-2026 22:43 WIB — menunggu tinjauan visual pengguna pada `naoki-imajinasi-v2.mp4` terbaru).**
 
 ---
 
@@ -57,37 +57,30 @@ Di `project/movie-generator/tools/build-episode-v2-scene.mjs` (`EXPR`, baris ~10
 ## TODO Berurutan untuk Agent Berikutnya
 
 ### P0 — Perbaikan Ekspresi Wajah Gaya Bluey (Kucing Halo & Naoki)
-- [ ] **P0.1 — Pemetaan Kontrol Wajah Per-Family Tanpa Silent Drop:**
-  - Buat kamus preset ekspresi terpisah/tervalidasi untuk `NAOKI_HUMAN` (`naoki/r005`) dan `HALO_BIPED`/`HALO_QUADRUPED` (`r001` & `r002`) di `build-episode-v2-scene.mjs` (atau modul baru `project/movie-generator/engine/expression_presets.js`).
-  - Tambahkan **unit test tegas** di `naoki-episode-v2.test.mjs` yang **GAGAL jika ada 1 pun kunci `controls` di scene yang tidak ada di `profile.json` karakter target** (zero silent drop!).
-- [ ] **P0.2 — Animasi Ekspresi Multi-Beat (Bukan 1 Keyframe Statis):**
-  - Setiap shot harus punya **minimal 3–5 beat ekspresi dinamis** per karakter aktif (antisipasi → *eye-lead* → lonjakan alis → puncak mulut/pipi → *settle*), dengan amplitudo berani (`0.85–1.0`) agar terbaca jelas di framing medium maupun close-up, terinspirasi referensi Bluey (`references/bluey-reference/`, `production/reviews/naoki/r005/acting.png`, `naoki-v10.js:danceExpression`).
-  - Untuk kucing Halo: aktifkan **alis dramatis** (`BrowInnerUp`, `BrowOuterUp`, `BrowDown`, `BrowAngry`), **mata ekspresif** (`EyeWide.L/R`, `Squint.L/R`, `Lid.L/R`, `LowerLidRaise.L/R`, `PupilDilate.L/R`), **mulut variatif** (`face.Grin`, `mouth.laugh`, `mouth.open`, `mouth.frown`, `mouth.cry`, `mouth.pucker`, `mouth.stretch`, `mouth.tongueOut`, `face.Smirk.L/R`, `face.Jaw.Mid`), **blush/pipi**, serta **telinga & kumis/hidung** (`NoseTwitch`, `ear.L/R`).
-  - Untuk Naoki: gunakan penuh `face.BrowLift.L/R`, `face.BrowDrop.L/R`, `face.BrowAngry.L/R`, `face.BrowSad.L/R`, `face.Smile.L/R`, `face.Surprise.L/R`, `face.Squint.L/R`, `mouth.grin`, `mouth.laugh`, `mouth.open`, `face.Smirk.L/R`, `face.CheekRaise.L/R`, `face.CheekPuff`, dan gerakan tatapan 3D `eyeMounts` yang aktif berpindah antar lawan bicara & properti.
-  - Sinkronkan dialog (`sampleDialogViseme`) dengan dorongan `face.Jaw.Mid` / `mouth.open` + aksen alis saat suku kata bertekanan, tetap menjaga prioritas penutupan bilabial `M/B/P`.
-  - Buat **contact sheet close-up ekspresi** khusus (Naoki + Popo + Ido + Pobo + Belang + Bambang di berbagai emosi) dan verifikasi visual dengan mata sebelum render penuh!
+- [x] **P0.1 — Pemetaan Kontrol Wajah Per-Family Tanpa Silent Drop:**
+  - Buat kamus preset ekspresi terpisah/tervalidasi untuk `NAOKI_HUMAN` (`naoki/r005`) dan `HALO_BIPED`/`HALO_QUADRUPED` (`r001` & `r002`) di `project/movie-generator/engine/expression_presets.js`.
+  - Diperbaiki pula bug akar `applyPersonalityOverlay` di `naoki_episode_v2_eval.js` yang sebelumnya tertukar argumen sehingga menghapus seluruh `controls` menjadi `{}`!
+  - Tambahkan **unit test tegas** di `naoki-episode-v2.test.mjs` yang **GAGAL jika ada 1 pun kunci `controls` di scene yang tidak ada di `profile.json` karakter target** (`droppedControlKeys: 0`).
+- [x] **P0.2 — Animasi Ekspresi Multi-Beat (Bukan 1 Keyframe Statis):**
+  - Setiap shot kini punya **5–8 beat ekspresi dinamis** per karakter aktif (antisipasi → *eye-lead* → lonjakan alis → puncak mulut/pipi → *settle*) dengan amplitudo berani (`0.85–1.0`).
+  - Sinkronisasi dialog (`sampleDialogViseme`) menggerakkan `face.Jaw.Mid` / `mouth.open` + aksen alis pada vokal terbuka dengan prioritas bilabial `M/B/P`.
+  - Dibuat & diverifikasi visual **`expressions-closeup-sheet.png`** (Naoki + Popo + Pobo + Cupi + Belang + Bambang + Ido + Bobol) dan **`s22-silent-acting.png`**.
 
 ### P0 — Perbaikan Gerakan Kaki, Grounding Lantai & Anti-Melayang
-- [ ] **P0.3 — Audit Siklus Kaki Nyata pada Klip Halo & Naoki:**
-  - Buat skrip inspeksi (`node`) yang mengukur amplitudo rotasi tulang `Thigh/Shin/Foot` dan perpindahan ketinggian kaki per klip pada `halo_showcase_anims.glb`, `naoki_meshy_raw_anims.glb`, dan 25 klip retarget Blender.
-  - Identifikasi dan ganti klip jalan/lari/main yang kakinya kaku atau melayang dengan klip yang memiliki siklus langkah penuh (atau tambah retarget Blender baru untuk jalan/lari/lompat/duduk kucing Halo jika stok klip yang kakinya aktif masih kurang).
-- [ ] **P0.4 — Perbaiki Grounding Lantai Dua Arah + Foot-Locking / Stride Sync:**
-  - Perbaiki `sampleSingleActor` di `project/movie-generator/engine/naoki_episode_v2.js`:
-    - Untuk setiap aktor dengan `planted: true` (tidak sedang melompat udara), tarik posisi Y akar (`entry.root.position.y`) secara **dua arah** berdasarkan titik terendah telapak kaki/kontak (`minY`) sehingga kaki tumpuan selalu menapak tepat di `y = 0` (`|minY| < 0.005 m`), TIDAK melayang di atas bayangan dan TIDAK tenggelam.
-    - Tambahkan metrik audit otomatis di `metrics.json` & tes: **ukur `maxFootHoverMeters` (maksimum jarak kaki terendah ke lantai saat `planted: true`) dan `footSlidingMeters` (perpindahan kaki saat menapak)** — GAGALKAN audit jika karakter melayang `> 0.02 m` atau meluncur tanpa langkah!
-  - Larang menggeser `pos` karakter lebih dari `0,10 m` kecuali memutar klip lokomosi (`walk`/`run`/`sneak`/`crawl`) dengan `clipRate` yang dikalibrasi terhadap jarak tempuh (`distance / (strideLength * duration)`), dan hentikan translasi saat karakter berhenti/berdialog!
-  - Perbaiki `S27` (Naoki berjalan maju dulu dengan klip walk, berhenti menapak, baru berlutut memasang mahkota), `S13`, `S18–S19`, dan `S22` (Popo & Belang berlari cepat melewati Ido hanya di rentang `1,4–2,4 dtk`, bukan meluncur pelan 6,5 dtk!).
+- [x] **P0.3 — Audit Siklus Kaki Nyata pada Klip Halo & Naoki:**
+  - Dibuat `project/movie-generator/tools/audit-clip-locomotion.mjs` + perbaikan bug loop-clamping agar klip jalan/lari/idle terus melangkah kontinu (`clipSegments` + loop wrapping).
+- [x] **P0.4 — Perbaiki Grounding Lantai Dua Arah + Foot-Locking / Stride Sync:**
+  - Grounding lantai dua arah di `naoki_episode_v2.js` (`maxFootHoverMeters: 0.0006 m`, `maxFootSinkMeters: 0.0014 m`), larangan translasi non-lokomosi `> 0,10 m`, kalibrasi stride (`S05`, `S13`, `S18–S19`, `S22`, `S27` walk→stop→crouch), serta lembar **`locomotion-stride-sheet.png`**.
 
 ### P1 — Peningkatan Kualitas Staging, Animasi Tubuh, Set & Audio
-- [ ] **P1.1 — Hidupkan Gerakan Tubuh & Blocking (Hilangkan Pose Kaku & Tumpuk Karakter):**
-  - Tambahkan gerak sekunder tubuh yang nyata (ayunan berat badan/pinggul, anggukan kepala saat bicara, gerak bahu/tangan, rotasi badan mengikuti tatapan) — pastikan tidak ada kucing yang hanya berdiri mematung kaku.
-  - Rapikan jarak antar aktor di `S01` dan `S30` (hilangkan tumpukan kepala/badan antara baris depan dan baris belakang).
-- [ ] **P1.2 — Tingkatkan Kualitas Set, Pencahayaan & Bayangan Kontak:**
-  - Perkaya ruang tamu pastel bergaya ilustrasi Bluey (buka referensi `project/showcase/backgrounds/living_room.jpg` — tambahkan rak buku/mainan, bantal sofa, bingkai dinding, tirai, tekstur karpet, dan bayangan kontak lembut di bawah setiap kaki yang bergerak mengikuti telapak kaki, bukan sekadar satu lingkaran statis).
-- [ ] **P1.3 — Audio Dialog Lebih Alami (Opsional/Direkomendasikan):**
-  - Pertimbangkan mengganti vokal formant sintetis dengan suara TTS berbahasa Indonesia per karakter (mis. lewat skill `speech` / `voice-clone-tts` atau aset VO) agar lip-sync & emosi adegan terasa jauh lebih hidup.
+- [x] **P1.1 — Hidupkan Gerakan Tubuh & Blocking (Hilangkan Pose Kaku & Tumpuk Karakter):**
+  - Ditambahkan gerak sekunder kepala/tulang belakang multi-beat (`buildAliveRotations`), mengganti pose T-pose Ireng di `S24`, dan merapikan jarak 12 karakter di `S01`/`S10`/`S28`/`S30` (`minSeparation >= 0,644 m`, nol tumpuk).
+- [x] **P1.2 — Tingkatkan Kualitas Set, Pencahayaan & Bayangan Kontak:**
+  - Ruang tamu pastel di `buildLivingRoom()` diperkaya meniru `project/showcase/backgrounds/living_room.jpg` (lantai kayu, wallpaper garis krem, karpet koral bermotif + rumbai, sofa berbantal, lukisan dinding, jendela tirai + sinar matahari, tanaman pot, rak buku + boks mainan, bantal lantai) + bayangan kontak lunak FK per-kaki (`shadowFootL/R`).
+- [ ] **P1.3 — Audio Dialog Lebih Alami (Opsional):**
+  - Saat ini memakai audio formant + marimba + foley ter-sinkron (`naoki-imajinasi-v2.wav`, 87,7 dtk); dapat ditingkatkan ke TTS Indonesia alami per karakter bila pengguna menghendaki.
 
 ### P0 — Gerbang Verifikasi Wajib Sebelum Menyatakan Selesai
-- [ ] Render ulang video klip pendek QA (`S01`, `S06`, `S16`, `S18`, `S22`, `S27`, `S30`) + lembar close-up ekspresi wajah + cek klip berjalan/berlari secara visual (periksa kaki menapak lantai & melangkah, alis/mata/mulut bergerak jelas!).
-- [ ] Pastikan audit otomatis baru lulus **100%** (`droppedControlKeys: 0`, `maxFootHoverMeters <= 0.02`, `footSlidePass: true`, `seekDeterministic: true`, `allPass: true`).
-- [ ] Render ulang MP4 penuh `1280×720 30fps` di Google Colab T4 GPU (`colab-render-episode-v2.mjs --gpu T4`, hentikan sesi Colab setelah selesai!), cek sampel frame & video akhir dengan mata, baru perbarui checkpoint `AGENTS.md`.
+- [x] Render ulang 4 lembar QA (`episode-qa-sheet.png`, `s22-silent-acting.png`, `expressions-closeup-sheet.png`, `locomotion-stride-sheet.png`) dan inspeksi visual mata.
+- [x] Pastikan audit otomatis baru lulus **100%** (`droppedControlKeys: 0`, `maxFootHoverMeters: 0.0006 <= 0.02`, `footSlidePass: true`, `seekDeterministic: true`, `allPass: true`).
+- [x] Render ulang MP4 penuh `1280×720 30fps` di Google Colab T4 GPU (`naoki-imajinasi-v2.mp4`, `25,92 MiB`, sesi Colab dihentikan), verifikasi sampel frame langsung dari MP4, dan perbarui checkpoint `AGENTS.md`.

@@ -1,5 +1,6 @@
 {
   "sceneId": "naoki-imajinasi-v2",
+  "version": "v2.1",
   "frameCount": 2631,
   "durationSec": 87.7,
   "fps": 30,
@@ -12,7 +13,7 @@
       "profileSha256": "3d67ff1eb16b9179b070d0ea377134323b5be689146fc3462ce7ad2f20f48863",
       "assetGlb": "production/candidates/naoki/r005/naoki-v10.glb",
       "assetSha256": "54138fbe190abb7f0ee34af990fbde7c5fb0b07b098bf23d0f5e4a745dc4f763",
-      "loadedClipCount": 16,
+      "loadedClipCount": 17,
       "exceptions": 0
     },
     "bambang": {
@@ -32,7 +33,7 @@
       "profileSha256": "8edbb01a00c1e6ba78f49a71610e5c673ac9f242101f8ab46f234ad6018638d4",
       "assetGlb": "production/candidates/ireng/r001/ireng_showcase.glb",
       "assetSha256": "eed68fc6495355168f420d546981ed90a7b40507d6b028ffc0a747bc9a9107ed",
-      "loadedClipCount": 2,
+      "loadedClipCount": 1,
       "exceptions": 0
     },
     "poncat": {
@@ -52,7 +53,7 @@
       "profileSha256": "be30d0e6b9ef155766ea4183a834fd75eadf4e0e0fd1f2244c324e362a78907f",
       "assetGlb": "production/candidates/belang/r001/belang_showcase.glb",
       "assetSha256": "4d1b9ed33a78dd68330adec2f3c88929baa160bf8524f54e4aa21692348e9693",
-      "loadedClipCount": 7,
+      "loadedClipCount": 8,
       "exceptions": 0
     },
     "popo": {
@@ -62,7 +63,7 @@
       "profileSha256": "ffddaa944f5d2644a4f98912eefdb832a62d3b0e9aac857f59ef39e914d88623",
       "assetGlb": "production/candidates/popo/r002/popo_showcase.glb",
       "assetSha256": "c675e541cd622ff55dd6d69ef446e070d5d47db809ab99794d9cdc916cf17266",
-      "loadedClipCount": 8,
+      "loadedClipCount": 9,
       "exceptions": 3
     },
     "cupi": {
@@ -72,7 +73,7 @@
       "profileSha256": "6e0909edf5aa33735b5b9f78fcb2e9a304f41a0868e2af5567acae238481c9f2",
       "assetGlb": "production/candidates/cupi/r001/cupi_showcase.glb",
       "assetSha256": "ef77e4d5ce5d22f4cef5bb4b1786ba5b7371f55e6c858a01931f616d4d3109ef",
-      "loadedClipCount": 3,
+      "loadedClipCount": 2,
       "exceptions": 0
     },
     "pontu": {
@@ -92,7 +93,7 @@
       "profileSha256": "641b41d45cfbd39edcddb59b2cdce9b2c3a4e0a165aa7018ae08c8f156669477",
       "assetGlb": "production/candidates/pobi/r001/pobi_showcase.glb",
       "assetSha256": "9146a50fdd5c690925293f317bfe4b812ff64c21f705bc434a691416e337a9e9",
-      "loadedClipCount": 4,
+      "loadedClipCount": 5,
       "exceptions": 0
     },
     "pobo": {
@@ -102,7 +103,7 @@
       "profileSha256": "15764a17e93221c43b39be3793cef4a5a802c1d5e28314421e27550dcf38a1a2",
       "assetGlb": "production/candidates/pobo/r001/pobo_showcase.glb",
       "assetSha256": "b8e62465028eb69d73cdf6b9d66420e9e8e087b0619dd61624e243686b0f1baa",
-      "loadedClipCount": 4,
+      "loadedClipCount": 3,
       "exceptions": 0
     },
     "bobol": {
@@ -122,10 +123,34 @@
       "profileSha256": "5ec2f6d946429f16ac06e1f6a30dfe8a7e540dbdd412670cb00446b5b29457d6",
       "assetGlb": "production/candidates/ido/r002/ido_showcase.glb",
       "assetSha256": "7c87c64028991f60ccd394d57dc69d8a8e422389eb812916449f06ba326c0ca4",
-      "loadedClipCount": 3,
+      "loadedClipCount": 5,
       "exceptions": 3
     }
   },
+  "droppedControlKeys": 0,
+  "droppedExamples": [],
+  "activeExpressionFrames": 448,
+  "totalActorSamples": 448,
+  "maxFootHoverMeters": 0.0006,
+  "maxFootHoverDetail": {
+    "cutId": "S14",
+    "frame": 1035,
+    "actorId": "pobi",
+    "soleY": 0.0006
+  },
+  "maxFootSinkMeters": 0.0014,
+  "footSlidingMeters": 0.0824,
+  "nonLocomotionSlides": 0,
+  "frozenLocomotionFrames": 0,
+  "minSeparationByCut": {
+    "S01": 0.744,
+    "S30": 0.644
+  },
+  "footHoverPass": true,
+  "footSinkPass": true,
+  "footSlidePass": true,
+  "expressionPass": true,
+  "separationPass": true,
   "boundaryJumps": [
     {
       "boundarySec": 75.15,
@@ -134,7 +159,7 @@
     },
     {
       "boundarySec": 75.75,
-      "jumpMeters": 0.0002,
+      "jumpMeters": 0.0051,
       "pass": true
     }
   ],

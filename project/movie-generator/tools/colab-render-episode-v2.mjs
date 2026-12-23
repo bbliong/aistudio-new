@@ -31,6 +31,7 @@ const scene = JSON.parse(readFileSync(resolve("project/movie-generator/scenes/th
 // 2. Pack self-contained runtime bundle for all 12 accepted_asset cast members
 const bundleSet = new Set([
   "project/movie-generator/naoki-episode-v2.html",
+  "project/movie-generator/engine/expression_presets.js",
   "project/movie-generator/engine/naoki_episode_v2.js",
   "project/movie-generator/engine/naoki_episode_v2_eval.js",
   "project/movie-generator/scenes/three/naoki-imajinasi-v2.json",

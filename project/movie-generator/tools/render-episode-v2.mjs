@@ -160,14 +160,25 @@ try {
   if (!skipQa) {
     const metrics = await evalJs("window.__EPISODE_V2__.runAudit()");
     fs.writeFileSync(path.join(outDir, "metrics.json"), JSON.stringify(metrics, null, 2) + "\n");
-    console.log("AUDIT:", JSON.stringify({ castLoaded: metrics.castLoaded, seekDeterministic: metrics.seekDeterministic, boundaryJumps: metrics.boundaryJumps, allPass: metrics.allPass }));
+    console.log("AUDIT:", JSON.stringify({
+      castLoaded: metrics.castLoaded,
+      droppedControlKeys: metrics.droppedControlKeys,
+      maxFootHoverMeters: metrics.maxFootHoverMeters,
+      maxFootSinkMeters: metrics.maxFootSinkMeters,
+      footSlidePass: metrics.footSlidePass,
+      minSeparationByCut: metrics.minSeparationByCut,
+      seekDeterministic: metrics.seekDeterministic,
+      boundaryJumps: metrics.boundaryJumps,
+      allPass: metrics.allPass,
+    }));
 
-    // 2. Render 12-frame Episode Overview Contact Sheet (4x3 grid) + S22 6-frame Silent Acting Sheet (3x2 grid)
-    async function buildSheet(frames, cols, title, outFile, mode = "acting") {
-      const rows = Math.ceil(frames.length / cols);
+    // 2. Render 12-frame Episode Overview Contact Sheet (4x3 grid), S22 Silent Acting Sheet (3x2),
+    //    P0.2 Close-Up Expressions Sheet (4x2), and P0.4 Locomotion Stride Sheet (4x2)
+    async function buildSheet(items, cols, title, outFile, mode = "acting") {
+      const rows = Math.ceil(items.length / cols);
       const cellW = 426, cellH = 240;
       const dataUrl = await evalJs(`(async () => {
-        const frames = ${JSON.stringify(frames)};
+        const items = ${JSON.stringify(items)};
         const cols = ${cols}, rows = ${rows}, cellW = ${cellW}, cellH = ${cellH}, headerH = 40;
         const out = document.createElement("canvas");
         out.width = cols * cellW;
@@ -179,9 +190,13 @@ try {
         ctx.font = "700 18px system-ui, sans-serif";
         ctx.fillText(${JSON.stringify(title)}, 14, 26);
         const src = document.querySelector("#stage");
-        for (let i = 0; i < frames.length; i++) {
-          const f = frames[i];
-          const res = window.__EPISODE_V2__.setFrame(f, ${JSON.stringify(mode)});
+        for (let i = 0; i < items.length; i++) {
+          const it = typeof items[i] === "number" ? { frame: items[i] } : items[i];
+          let res = window.__EPISODE_V2__.setFrame(it.frame, ${JSON.stringify(mode)});
+          if (it.closeupActor) {
+            const cam = window.__EPISODE_V2__.getActorHeadCamera(it.closeupActor, it.closeupOpts || {});
+            if (cam) res = window.__EPISODE_V2__.setFrame(it.frame, ${JSON.stringify(mode)}, { cameraOverride: cam });
+          }
           const col = i % cols, row = Math.floor(i / cols);
           const x = col * cellW, y = headerH + row * cellH;
           ctx.drawImage(src, x, y, cellW, cellH);
@@ -192,7 +207,8 @@ try {
           ctx.fillRect(x + 6, y + 6, cellW - 12, 24);
           ctx.fillStyle = "#fff7ea";
           ctx.font = "600 12px system-ui, sans-serif";
-          ctx.fillText(res.state.cutLabel + " · f" + f + " (" + res.state.time.toFixed(1) + "s)", x + 12, y + 22);
+          const label = it.label || (res.state.cutLabel + " · f" + it.frame + " (" + res.state.time.toFixed(1) + "s)");
+          ctx.fillText(label, x + 12, y + 22);
         }
         return out.toDataURL("image/png");
       })()`);
@@ -200,11 +216,47 @@ try {
       console.log("WROTE", path.join("production/reviews/episode-v2", outFile));
     }
 
-    await buildSheet(scene.qaFrames, 4, "Imajinasi Naoki · Stage 8 Full Episode QA (12 Cast · Naoki r005 · 87.7s)", "episode-qa-sheet.png", "acting");
+    const cutAt = (id, dt) => {
+      const c = scene.cuts.find((x) => x.id === id);
+      return Math.round((c.start + dt) * scene.fps) + 1;
+    };
 
-    const s22 = scene.cuts.find((c) => c.id === "S22");
-    const s22Frames = [0.2, 1.2, 2.5, 3.6, 4.8, 5.9].map((dt) => Math.round((s22.start + dt) * scene.fps) + 1);
-    await buildSheet(s22Frames, 3, "S22 Silent Acting Progression · Ido Left Behind (6.5s · No Dialogue Readability)", "s22-silent-acting.png", "acting");
+    await buildSheet(scene.qaFrames, 4, "Imajinasi Naoki v2.1 · Stage 8 Full Episode QA (12 Cast · Naoki r005 · 87.7s)", "episode-qa-sheet.png", "acting");
+
+    const s22Frames = [0.2, 1.2, 2.5, 3.6, 4.8, 5.9].map((dt) => cutAt("S22", dt));
+    await buildSheet(s22Frames, 3, "S22 Silent Acting Progression v2.1 · Ido Left Behind (6.5s · Multi-Beat Face)", "s22-silent-acting.png", "acting");
+
+    const exprItems = [
+      { frame: cutAt("S01", 1.2), closeupActor: "naoki", closeupOpts: { dist: 1.15, yBias: 0.12, sideOffset: 0.08 }, label: "Naoki · S01 Joyful / Excited" },
+      { frame: cutAt("S04", 1.0), closeupActor: "naoki", closeupOpts: { dist: 1.15, yBias: 0.12, sideOffset: 0.08 }, label: "Naoki · S04 Cheeky Smirk" },
+      { frame: cutAt("S18", 0.9), closeupActor: "naoki", closeupOpts: { dist: 1.15, yBias: 0.12, sideOffset: 0.08 }, label: "Naoki · S18 Surprised Chase" },
+      { frame: cutAt("S23", 2.2), closeupActor: "naoki", closeupOpts: { dist: 1.15, yBias: 0.12, sideOffset: 0.08 }, label: "Naoki · S23 Concerned / Sad" },
+      { frame: cutAt("S04", 0.7), closeupActor: "popo", closeupOpts: { dist: 1.05, yBias: 0.10, sideOffset: 0.06 }, label: "Popo · S04 Playful Tongue / Cheeky" },
+      { frame: cutAt("S06", 1.1), closeupActor: "pobo", closeupOpts: { dist: 1.05, yBias: 0.10, sideOffset: 0.06 }, label: "Pobo · S06 Excited Laugh" },
+      { frame: cutAt("S08", 0.7), closeupActor: "cupi", closeupOpts: { dist: 1.05, yBias: 0.10, sideOffset: 0.06 }, label: "Cupi · S08 Curious Brow" },
+      { frame: cutAt("S14", 0.8), closeupActor: "belang", closeupOpts: { dist: 1.05, yBias: 0.10, sideOffset: 0.06 }, label: "Belang · S14 Proud / Smug" },
+      { frame: cutAt("S07", 1.2), closeupActor: "bambang", closeupOpts: { dist: 1.20, yBias: 0.12, sideOffset: 0.08 }, label: "Bambang · S07 Calm / Warm" },
+      { frame: cutAt("S22", 4.5), closeupActor: "ido", closeupOpts: { dist: 0.92, yBias: 0.06, sideOffset: 0.05 }, label: "Ido · S22 Holding Back Tears" },
+      { frame: cutAt("S27", 3.5), closeupActor: "ido", closeupOpts: { dist: 0.60, yBias: 0.08, sideOffset: 0.24 }, label: "Ido · S27 Shy Smile + Crown" },
+      { frame: cutAt("S06", 1.2), closeupActor: "bobol", closeupOpts: { dist: 0.82, yBias: 0.04, sideOffset: 0.04 }, label: "Bobol · S06 Sleepy Heavy Lids" },
+    ];
+    await buildSheet(exprItems, 4, "P0.2 Close-Up Facial Expressions QA · Bluey-Style Multi-Beat Acting (Naoki + Halo)", "expressions-closeup-sheet.png", "acting");
+
+    const locoItems = [
+      { frame: cutAt("S05", 0.4), label: "S05 Belang Catwalk Stride A (0.4s)" },
+      { frame: cutAt("S05", 1.4), label: "S05 Belang Catwalk Stride B (1.4s)" },
+      { frame: cutAt("S13", 0.5), label: "S13 Naoki Royal Walk A (0.5s)" },
+      { frame: cutAt("S13", 1.5), label: "S13 Naoki Royal Walk B (1.5s)" },
+      { frame: cutAt("S18", 0.8), label: "S18 Chase Loop A (0.8s)" },
+      { frame: cutAt("S18", 1.8), label: "S18 Chase Loop B (1.8s)" },
+      { frame: cutAt("S27", 0.6), label: "S27 Naoki Walk Approach (0.6s)" },
+      { frame: cutAt("S27", 2.5), label: "S27 Naoki Planted Crouch Handoff (2.5s)" },
+    ];
+    await buildSheet(locoItems, 4, "P0.4 Locomotion & Grounding QA · Planted Feet + Continuous Stride Loops", "locomotion-stride-sheet.png", "acting");
+
+    if (!metrics.allPass) {
+      throw new Error("Episode v2.1 automated audit FAILED! Inspect production/reviews/episode-v2/metrics.json");
+    }
   }
 
   // 3. Optional full 2,631-frame (or sharded start..end) MP4 + synchronized audio render
