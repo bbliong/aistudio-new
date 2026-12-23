@@ -14,6 +14,12 @@ export const assetAliases = {
 
 export function assetPath(rel) {
   // Local pilot viewer only. Never publish the candidate directory in dist.
+  const current = /^project\/showcase\/pilot-profiles\/r002\/(naoki|ido|popo)\.(json|glb)$/.exec(rel);
+  if (current) {
+    const id = current[1];
+    const model = id === "naoki" ? "naoki-senyum-ke-jahil-3d.glb" : id + "_showcase.glb";
+    return "production/candidates/" + id + "/r002/" + (current[2] === "json" ? "profile.json" : model);
+  }
   const pilot = /^project\/showcase\/pilot-profiles\/(naoki|ido|popo)\.json$/.exec(rel);
   if (pilot) return `production/candidates/${pilot[1]}/r001/profile.json`;
   if (rel === "project/showcase/pilot-profiles/naoki.glb")

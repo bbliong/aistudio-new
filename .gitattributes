@@ -1,0 +1,4 @@
+# Preserve the bytes sealed by each READY.json across Windows checkouts.
+production/candidates/**/profile.json text eol=lf
+production/candidates/**/clips.json text eol=lf
+production/candidates/**/presets.json text eol=lf

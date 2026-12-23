@@ -1,0 +1,365 @@
+{
+  "sceneId": "naoki-crown-pilot",
+  "mode": "acting",
+  "frameCount": 540,
+  "fps": 30,
+  "loadedAssets": {
+    "naoki": {
+      "characterId": "naoki",
+      "variant": "jahil",
+      "revision": "r004",
+      "decision": "draft",
+      "profileSha256": null,
+      "assetGlb": "production/candidates/naoki/r004/naoki-v10.glb",
+      "assetSha256": "69740a7eee0aa1624e58599b02130253d0dc451c93fa98bdeef21e90fd2a9ebd",
+      "clipCount": 0
+    },
+    "ido": {
+      "characterId": "ido",
+      "variant": "halo_showcase",
+      "revision": "r002",
+      "decision": "accepted_asset",
+      "profileSha256": "5ec2f6d946429f16ac06e1f6a30dfe8a7e540dbdd412670cb00446b5b29457d6",
+      "assetGlb": "production/candidates/ido/r002/ido_showcase.glb",
+      "assetSha256": "7c87c64028991f60ccd394d57dc69d8a8e422389eb812916449f06ba326c0ca4",
+      "clipCount": 30
+    },
+    "popo": {
+      "characterId": "popo",
+      "variant": "halo_showcase",
+      "revision": "r002",
+      "decision": "accepted_asset",
+      "profileSha256": "ffddaa944f5d2644a4f98912eefdb832a62d3b0e9aac857f59ef39e914d88623",
+      "assetGlb": "production/candidates/popo/r002/popo_showcase.glb",
+      "assetSha256": "c675e541cd622ff55dd6d69ef446e070d5d47db809ab99794d9cdc916cf17266",
+      "clipCount": 30
+    }
+  },
+  "personalitiesLoaded": 12,
+  "motionLibraryClips": 962,
+  "worstFootHorizPctH": 0.68,
+  "worstFootHorizDetail": {
+    "frame": 540,
+    "cutId": "P6",
+    "actorId": "ido",
+    "joint": "Foot.R",
+    "driftMeters": 0.006528384130030617,
+    "pctH": 0.680040013544856
+  },
+  "worstFootVertPctH": 0,
+  "worstFootVertDetail": {
+    "frame": 534,
+    "cutId": "P6",
+    "actorId": "popo",
+    "joint": "Foot.R",
+    "driftMeters": 6.8037125516839936e-9,
+    "pctH": 6.942563828248973e-7
+  },
+  "worstHandToCrownPctH": 0.7522,
+  "worstHandToCrownDetail": {
+    "frame": 395,
+    "time": 13.1333,
+    "residualMeters": 0.01143,
+    "pctH": 0.7522,
+    "reached": false
+  },
+  "worstCrownStepPctH": 5.2376,
+  "worstCrownStepDetail": {
+    "frame": 397,
+    "distMeters": 0.07961166769490699,
+    "pctH": 5.237609716770197,
+    "owner": "naoki:crown_hold_L"
+  },
+  "boundaryJumps": [
+    {
+      "boundarySec": 13,
+      "jumpMeters": 8.981469812401725e-11,
+      "pctH": 5.908861718685346e-9,
+      "pass": true
+    },
+    {
+      "boundarySec": 13.4,
+      "jumpMeters": 7.341022241599895e-11,
+      "pctH": 4.829619895789405e-9,
+      "pass": true
+    }
+  ],
+  "handoffTrace": [
+    {
+      "frame": 390,
+      "time": 12.9667,
+      "mode": "socket",
+      "owner": "naoki:crown_hold_L",
+      "position": [
+        -0.9758,
+        0.622,
+        0.7346
+      ],
+      "handWorld": null,
+      "handResidualMeters": null
+    },
+    {
+      "frame": 391,
+      "time": 13,
+      "mode": "handoff",
+      "owner": "naoki:crown_hold_L",
+      "position": [
+        -0.976,
+        0.6225,
+        0.7348
+      ],
+      "handWorld": [
+        -1.0022,
+        0.6763,
+        0.6775
+      ],
+      "handResidualMeters": 0
+    },
+    {
+      "frame": 392,
+      "time": 13.0333,
+      "mode": "handoff",
+      "owner": "naoki:crown_hold_L",
+      "position": [
+        -0.9783,
+        0.6247,
+        0.734
+      ],
+      "handWorld": [
+        -1.0015,
+        0.6762,
+        0.6781
+      ],
+      "handResidualMeters": 0
+    },
+    {
+      "frame": 393,
+      "time": 13.0667,
+      "mode": "handoff",
+      "owner": "naoki:crown_hold_L",
+      "position": [
+        -0.9912,
+        0.6355,
+        0.7287
+      ],
+      "handWorld": [
+        -0.9962,
+        0.6743,
+        0.6809
+      ],
+      "handResidualMeters": 0
+    },
+    {
+      "frame": 394,
+      "time": 13.1,
+      "mode": "handoff",
+      "owner": "naoki:crown_hold_L",
+      "position": [
+        -1.0199,
+        0.6589,
+        0.7166
+      ],
+      "handWorld": [
+        -0.9882,
+        0.6716,
+        0.6809
+      ],
+      "handResidualMeters": 0.00513
+    },
+    {
+      "frame": 395,
+      "time": 13.1333,
+      "mode": "handoff",
+      "owner": "naoki:crown_hold_L",
+      "position": [
+        -1.0647,
+        0.694,
+        0.6978
+      ],
+      "handWorld": [
+        -0.9832,
+        0.6734,
+        0.6794
+      ],
+      "handResidualMeters": 0.01143
+    },
+    {
+      "frame": 396,
+      "time": 13.1667,
+      "mode": "handoff",
+      "owner": "naoki:crown_hold_L",
+      "position": [
+        -1.1222,
+        0.7348,
+        0.6736
+      ],
+      "handWorld": [
+        -0.9881,
+        0.6853,
+        0.6797
+      ],
+      "handResidualMeters": 0.01095
+    },
+    {
+      "frame": 397,
+      "time": 13.2,
+      "mode": "handoff",
+      "owner": "naoki:crown_hold_L",
+      "position": [
+        -1.1867,
+        0.7728,
+        0.6465
+      ],
+      "handWorld": [
+        -1.0099,
+        0.7097,
+        0.6812
+      ],
+      "handResidualMeters": 0.00099
+    },
+    {
+      "frame": 398,
+      "time": 13.2333,
+      "mode": "handoff",
+      "owner": "ido:crown_head",
+      "position": [
+        -1.2511,
+        0.8017,
+        0.6195
+      ],
+      "handWorld": [
+        -1.054,
+        0.7389,
+        0.6658
+      ],
+      "handResidualMeters": 0
+    },
+    {
+      "frame": 399,
+      "time": 13.2667,
+      "mode": "handoff",
+      "owner": "ido:crown_head",
+      "position": [
+        -1.3086,
+        0.8206,
+        0.5953
+      ],
+      "handWorld": [
+        -1.1101,
+        0.7667,
+        0.6442
+      ],
+      "handResidualMeters": 0
+    },
+    {
+      "frame": 400,
+      "time": 13.3,
+      "mode": "handoff",
+      "owner": "ido:crown_head",
+      "position": [
+        -1.3534,
+        0.8322,
+        0.5764
+      ],
+      "handWorld": [
+        -1.1647,
+        0.7891,
+        0.6228
+      ],
+      "handResidualMeters": 0
+    },
+    {
+      "frame": 401,
+      "time": 13.3333,
+      "mode": "handoff",
+      "owner": "ido:crown_head",
+      "position": [
+        -1.3825,
+        0.839,
+        0.564
+      ],
+      "handWorld": [
+        -1.205,
+        0.8043,
+        0.6066
+      ],
+      "handResidualMeters": 0
+    },
+    {
+      "frame": 402,
+      "time": 13.3667,
+      "mode": "handoff",
+      "owner": "ido:crown_head",
+      "position": [
+        -1.396,
+        0.8424,
+        0.5579
+      ],
+      "handWorld": [
+        -1.2225,
+        0.8095,
+        0.596
+      ],
+      "handResidualMeters": 0.00398
+    },
+    {
+      "frame": 403,
+      "time": 13.4,
+      "mode": "socket",
+      "owner": "ido:crown_head",
+      "position": [
+        -1.3993,
+        0.8436,
+        0.5558
+      ],
+      "handWorld": [
+        -1.2256,
+        0.8103,
+        0.5925
+      ],
+      "handResidualMeters": 0.00599
+    },
+    {
+      "frame": 404,
+      "time": 13.4333,
+      "mode": "socket",
+      "owner": "ido:crown_head",
+      "position": [
+        -1.4009,
+        0.8447,
+        0.5542
+      ],
+      "handWorld": [
+        -1.2266,
+        0.8109,
+        0.5905
+      ],
+      "handResidualMeters": 0.00675
+    },
+    {
+      "frame": 405,
+      "time": 13.4667,
+      "mode": "socket",
+      "owner": "ido:crown_head",
+      "position": [
+        -1.4028,
+        0.8459,
+        0.5522
+      ],
+      "handWorld": [
+        -1.228,
+        0.8114,
+        0.5877
+      ],
+      "handResidualMeters": 0.00802
+    }
+  ],
+  "seekDeterministic": true,
+  "contractChecks": {
+    "footHorizPass": true,
+    "footVertPass": true,
+    "handContactPass": true,
+    "crownBoundaryPass": true,
+    "seekDeterministicPass": true
+  }
+}

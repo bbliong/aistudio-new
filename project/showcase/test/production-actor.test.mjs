@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Bone, Group, Quaternion, Vector3 } from "three";
 import { prepareActor } from "../engine/production/actor.js";
+import { loadCuratedClips } from "../engine/production/clip-index.js";
+import { danceExpression, gazeRotation, v10Controls } from "../engine/production/naoki-v10.js";
+import { expressionStudy } from "../engine/production/naoki-expression.js";
 import { indexedClips } from "../engine/production/indexed-clips.js";
 import { loadGlb } from "../tools/production/glb.mjs";
 import { localFile, readJson, selectedCharacters, sha256 } from "../tools/production/workspace.mjs";
@@ -28,6 +31,60 @@ function poseFixture({doc,bin}) {
     return {count:a.count,array:new Float32Array(bin.buffer,start,a.count*({SCALAR:1,VEC3:3,VEC4:4}[a.type]))};
   }}};
 }
+
+const v10=readJson("production/candidates/naoki/r004/profile.json");
+test("Naoki v10 uses rigid eye rotations with the GLB default centered and separate smile beats",()=>{
+  const {doc}=loadGlb({path:v10.asset.glb,sha256:v10.asset.sha256});
+  for(const mount of v10.eyeMounts){
+    assert.deepEqual(gazeRotation(mount,0,0).toArray(),doc.nodes[mount.node].rotation);
+    const poses=new Set();
+    for(const x of [-1,0,1])for(const y of [-1,0,1]){
+      const rotation=gazeRotation(mount,x,y);
+      assert.ok(Math.abs(rotation.length()-1)<1e-7);
+      poses.add(rotation.toArray().join());
+    }
+    assert.equal(poses.size,9);
+  }
+  const study=expressionStudy([],true);
+  const at=t=>v10Controls(study.frame(t/8).controls);
+  for(let i=0;i<=240;i++){
+    const values=at(i/30);
+    for(const [role,w] of Object.entries(values)){
+      assert.ok(v10.controls[role] && w>=0 && w<=1,role+" at "+i);
+    }
+    if(i/30<1.96 || i/30>2.83)assert.equal(values["face.Surprise.L"],0);
+  }
+  assert.ok(at(3.45)["mouth.smile"]>.7 && at(3.45)["face.Smirk.L"]===0);
+  assert.ok(at(4.26)["face.Smirk.L"]>.95 && at(4.26)["mouth.smile"]<.3);
+  assert.ok(at(6)["mouth.laugh"]>.7);
+  assert.equal(at(7.69)["face.blink.R"],1);
+  assert.deepEqual(at(8),at(0));
+});
+
+test("Naoki v10 library retargets 688 distinct motions onto the new skeleton",async()=>{
+  const index=readJson(v10.clipIndex);
+  const clips=await loadCuratedClips(null,v10,index,(_,path,sha256)=>poseFixture(loadGlb({path,sha256})),{includeUnreviewed:true});
+  assert.equal(new Set(clips.map(c=>c.name)).size,688);
+  assert.ok(clips.audits.every(a=>a.ok));
+  const names=new Set(Object.values(v10.joints).map(([j])=>j.node));
+  for(const name of ["AN_Mixamo_GangnamStyle","AN_Mixamo_MacarenaDance"]){
+    const clip=clips.find(c=>c.name===name);
+    assert.ok(clip.adaptArms);
+    const face=t=>danceExpression(t,clip.duration);
+    assert.deepEqual(face(0),face(1));
+    assert.equal(face(.31).controls["face.blink.L"],1);
+    assert.ok(face(.64).controls["mouth.laugh"]>.7);
+  }
+  const still=[];
+  for(const clip of clips){
+    assert.ok(clip.tracks.length && clip.tracks.every(t=>names.has(t.node)));
+    const samples=[.1,.5,.9].map(t=>clip.tracks.flatMap(({source})=>
+      Array.from(source.createInterpolant().evaluate(clip.duration*t))));
+    assert.ok(samples.flat().every(Number.isFinite));
+    if(!samples.slice(1).some(s=>s.some((v,i)=>Math.abs(v-samples[0][i])>1e-5)))still.push(clip.name);
+  }
+  assert.deepEqual(still,[]);
+});
 
 for(const {id} of selectedCharacters([])){
   test(id+" profile validates as release candidate, matches READY manifest, and every head follows the same delta independently",async()=>{

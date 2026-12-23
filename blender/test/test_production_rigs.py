@@ -8,12 +8,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import bpy
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_production_rigs():
+    import bpy
     cast = [
         ("naoki", "r002"),
         ("ido", "r002"),

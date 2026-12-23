@@ -1,4 +1,5 @@
 import { Euler, Matrix4, Quaternion, Vector3 } from "three";
+import { gazeRotation, v10Controls } from "./naoki-v10.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { adaptMixamoDanceArms } from "./arm-clearance.js";
 import { solveTwoLinkArmReach } from "./arm-reach.js";
@@ -25,7 +26,7 @@ const OPEN_MOUTH_ROLES = [
   "mouth.I", "mouth.U", "mouth.L", "mouth.TD", "mouth.FV", "mouth.SZ", "face.Jaw.Mid",
 ];
 
-function jahilControls(values) {
+export function jahilControls(values, nativeFace=false, surpriseWeight=0) {
   const out = { ...values };
   for (const side of ["L", "R"]) {
     const name = "face.blink." + side;
@@ -36,8 +37,17 @@ function jahilControls(values) {
     out["face.BlinkBot." + side] = w;
   }
   const active = pattern => Object.entries(out).some(([k, v]) => pattern.test(k) && v > 1e-4);
-  if (active(/^face\.(blink|HalfLidTop|BlinkBot|Look|Lid|LowerLid|Eye|Pupil)/)) out["face.EyeActive"] = 1;
-  if (active(/^(mouth\.(?!baseSmile)|face\.Smirk)/)) out["face.MouthActive"] = 1;
+  if (nativeFace) {
+    // The r002 clips key the replacement eyeballs directly. Suppress those
+    // tracks after sampling, retaining lids and the original textured eyes.
+    out["face.EyeActive"] = 0;
+    out["face.EyeWide"] = out["face.EyeWide"] ?? surpriseWeight;
+    for (const role of ["PupilShrink","PupilDilate","EyeSparkle"]) out["face."+role]=0;
+    if (active(/^mouth\.(?!baseSmile|smile)/)) out["face.MouthActive"] = 1;
+  } else {
+    if (active(/^face\.(blink|HalfLidTop|BlinkBot|Look|Lid|LowerLid|Eye|Pupil)/)) out["face.EyeActive"] = 1;
+    if (active(/^(mouth\.(?!baseSmile)|face\.Smirk)/)) out["face.MouthActive"] = 1;
+  }
   return out;
 }
 
@@ -108,6 +118,7 @@ function instance(gltf, profile, clips) {
   const gazeRest = (joints.get("Gaze") ?? []).map(o => o.position.clone());
   const nodeNames = gltf.parser.json.nodes.map(n => n.name ?? "");
   const multi = profile.family === "mixamo_multi";
+  const nativeFace = profile.controls["face.LookLeft"]?.[0]?.target==="GazeLeft";
   const stages = multi ? profile.skins.map(s => nodes.get(s.stageNode)) : [];
   const overlay = multi ? meshes(profile.controls["face.EyeActive"]?.[0].node) : [];
   if (stages.some(x => !x)) fail("missing transition rig");
@@ -169,7 +180,9 @@ function instance(gltf, profile, clips) {
     cx = clamp(cx, -1, 1);
     cy = clamp(cy, -1, 1);
 
-    if (controls.has("face.LookLeft") || controls.has("face.LookRight")) {
+    if (profile.eyeMounts) {
+      for (const mount of profile.eyeMounts) nodes.get(mount.node).quaternion.copy(gazeRotation(mount,cx,cy));
+    } else if (controls.has("face.LookLeft") || controls.has("face.LookRight")) {
       // Character-local +X is character-left -> LookLeft; -X is character-right -> LookRight
       if (controls.has("face.LookLeft")) mergedControls["face.LookLeft"] = Math.max(mergedControls["face.LookLeft"] ?? 0, clamp(cx));
       if (controls.has("face.LookRight")) mergedControls["face.LookRight"] = Math.max(mergedControls["face.LookRight"] ?? 0, clamp(-cx));
@@ -200,7 +213,7 @@ function instance(gltf, profile, clips) {
       const directRole = key.startsWith("mouth.") ? key : "mouth." + clean;
       if (controls.has(directRole)) {
         mergedControls[directRole] = Math.max(mergedControls[directRole] ?? 0, w);
-      } else if (multi && Object.hasOwn(NAOKI_VISEME_MAP, clean)) {
+      } else if ((multi || profile.eyeMounts) && Object.hasOwn(NAOKI_VISEME_MAP, clean)) {
         for (const [mappedRole, scale] of Object.entries(NAOKI_VISEME_MAP[clean])) {
           if (controls.has(mappedRole)) {
             mergedControls[mappedRole] = Math.max(mergedControls[mappedRole] ?? 0, clamp(w * scale));
@@ -328,7 +341,10 @@ function instance(gltf, profile, clips) {
     const mergedControls = { ...values };
     const gazeState = gaze != null ? resolveGaze(gaze, mergedControls, warnings) : null;
     if (dialog != null) mergeDialogControls(dialog, mergedControls, warnings);
-    const finalControls = multi ? jahilControls(mergedControls) : mergedControls;
+    const surpriseWeight = nativeFace && clips[clip]?.name==="Naoki_Surprised"
+      ? Math.max(0,...overlay.map(m=>m.morphTargetInfluences[m.morphTargetDictionary.EyeActive])) : 0;
+    const finalControls = multi ? jahilControls(mergedControls,nativeFace,surpriseWeight)
+      : profile.eyeMounts ? v10Controls(mergedControls) : mergedControls;
     for (const [role, value] of Object.entries(finalControls)) {
       applyControl(role, value);
     }
@@ -404,7 +420,7 @@ function instance(gltf, profile, clips) {
 }
 
 export async function prepareActor(gltf, profile, extra = []) {
-  if (profile.contractVersion !== "1.0" || !["halo_cat", "mixamo_multi"].includes(profile.family))
+  if (profile.contractVersion !== "1.0" || !["halo_cat", "mixamo_multi", "naoki_human"].includes(profile.family))
     throw new Error("Unsupported pilot profile");
   const clips = await indexedClips(gltf.parser);
   for (const clip of extra) clips.push({ ...clip, index: clips.length });

@@ -146,9 +146,11 @@ const castRuntime = {};
 const loadedAssets = {};
 
 for (const [id, spec] of Object.entries(sceneData.cast)) {
-  const profile = await fetchJson("/" + spec.profile);
-  const clipIndex = await fetchJson("/" + spec.clips);
-  const actorDef = await loadActor(loader, profile, { clipIndex, includeUnreviewed: true });
+  const draft = id === "naoki" && qs.has("r004");
+  const profile = await fetchJson(draft ? "/production/candidates/naoki/r004/profile.json" : "/" + spec.profile);
+  // Naoki's pilot performance uses keyed joints and facial controls only.
+  const clipIndex = draft ? null : await fetchJson("/" + spec.clips);
+  const actorDef = await loadActor(loader, profile, { draft, clipIndex, includeUnreviewed: true });
   const inst = actorDef.create();
 
   const root = new T.Group();
@@ -175,8 +177,8 @@ for (const [id, spec] of Object.entries(sceneData.cast)) {
     characterId: profile.characterId,
     variant: profile.variant,
     revision: profile.revision,
-    decision: registry.candidates?.[id]?.decision ?? "unknown",
-    profileSha256: registry.candidates?.[id]?.profileSha256 ?? null,
+    decision: draft ? "draft" : registry.candidates?.[id]?.decision ?? "unknown",
+    profileSha256: draft ? null : registry.candidates?.[id]?.profileSha256 ?? null,
     assetGlb: profile.asset.glb,
     assetSha256: profile.asset.sha256,
     clipCount: actorDef.clips.length,
@@ -219,7 +221,8 @@ function sampleSingleActor(entry, pose) {
 
   const validControls = {};
   for (const [k, v] of Object.entries(pose.controls ?? {})) {
-    if (Object.hasOwn(entry.profile.controls, k)) validControls[k] = v;
+    if (Object.hasOwn(entry.profile.controls, k) ||
+        (entry.profile.eyeMounts && ["face.LidHappy","face.LidSad","face.EyeWide","face.LowerLidRaise","mouth.frown"].includes(k))) validControls[k] = v;
   }
 
   entry.inst.sample({

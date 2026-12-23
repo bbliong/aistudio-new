@@ -164,7 +164,7 @@ def measure_deformation(meshes, rest_edges, active_vgroup_names):
         "minEdgeCompressionRatio": round(min_compress, 3),
         "severeStretchEdges": severe_stretch_edges,
         "pinchEdges": pinch_edges,
-        "healthy": p99 <= 2.35 and p01 >= 0.25,
+        "healthy": bool(ratios) and p99 <= 2.35 and p01 >= 0.25,
     }
 
 
@@ -414,6 +414,39 @@ def clean_naoki_arm_weight_bleed(obj, arm):
     return cleaned_verts
 
 
+def measure_fk(arm, meshes, poses):
+    # Evaluate rest and stress in the same FK space. Restore IK even if a bone is missing.
+    saved = [(c, c.mute) for b in arm.pose.bones for c in b.constraints if c.type == "IK"]
+    result = {}
+    try:
+        for constraint, _ in saved:
+            constraint.mute = True
+        reset_pose(arm)
+        rest = collect_rest_edge_lengths(meshes)
+        for name, rotations, groups in poses:
+            reset_pose(arm)
+            for bone, degrees in rotations:
+                set_bone_euler(arm, bone, degrees)
+            bpy.context.view_layer.update()
+            evaluated = arm.evaluated_get(bpy.context.evaluated_depsgraph_get())
+            errors = {}
+            for bone, degrees in rotations:
+                b = evaluated.pose.bones[bone]
+                local = evaluated.convert_space(pose_bone=b, matrix=b.matrix, from_space='POSE', to_space='LOCAL')
+                target = Euler(tuple(map(math.radians, degrees)), 'XYZ').to_quaternion()
+                dot = abs(local.to_quaternion().dot(target))
+                errors[bone] = round(math.degrees(2 * math.acos(min(1, dot))), 3)
+            row = measure_deformation(meshes, rest, groups)
+            row["rotationErrorDeg"] = errors
+            row["healthy"] = row["healthy"] and max(errors.values()) < 0.2
+            result[name] = row
+        return result
+    finally:
+        for constraint, mute in saved:
+            constraint.mute = mute
+        reset_pose(arm)
+
+
 def run_character(cid: str, revision: str = "r002"):
     cap = cid.capitalize()
     src = ROOT / f"production/candidates/{cid}/{revision}/{cap}.blend"
@@ -425,18 +458,8 @@ def run_character(cid: str, revision: str = "r002"):
     if not arm or not meshes:
         raise RuntimeError(f"Missing armature or body meshes in {src}")
 
-    reset_pose(arm)
-    rest_edges = collect_rest_edge_lengths(meshes)
     poses = stress_poses(cid, bones)
-
-    before = {}
-    for pname, rot_list, vgroups in poses:
-        reset_pose(arm)
-        for bname, degs in rot_list:
-            set_bone_euler(arm, bname, degs)
-        bpy.context.view_layer.update()
-        before[pname] = measure_deformation(meshes, rest_edges, vgroups)
-    reset_pose(arm)
+    before = measure_fk(arm, meshes, poses)
 
     # Smoothly attenuate Naoki sleeve/torso bleed strictly within hoodie zone (Z=[0.48..0.92])
     weights_cleaned = 0
@@ -464,14 +487,7 @@ def run_character(cid: str, revision: str = "r002"):
     rig_controls = add_animator_rig_controls(cid, arm, bones)
 
     # Re-evaluate all stress poses with corrective shape keys active (in Blender with drivers evaluated)
-    after = {}
-    for pname, rot_list, vgroups in poses:
-        reset_pose(arm)
-        for bname, degs in rot_list:
-            set_bone_euler(arm, bname, degs)
-        bpy.context.view_layer.update()
-        after[pname] = measure_deformation(meshes, rest_edges, vgroups)
-    reset_pose(arm)
+    after = measure_fk(arm, meshes, poses)
 
     out_rig.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out_rig), compress=True)

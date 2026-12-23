@@ -395,6 +395,7 @@ def main():
     cli.add_argument("--id", required=True)
     cli.add_argument("--source", type=Path, required=True)
     cli.add_argument("--output", type=Path, required=True)
+    cli.add_argument("--native-gaze", action="store_true", help="Use the original painted eyes on Naoki r002")
     args = cli.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
 
     cid = args.id.strip().lower()
@@ -410,7 +411,13 @@ def main():
 
     bpy.ops.wm.open_mainfile(filepath=str(src), load_ui=False, use_scripts=False)
 
-    if cid == "naoki":
+    if args.native_gaze:
+        if cid != "naoki" or out_blend.exists() or out_glb.exists():
+            cli.error("Choose an empty Naoki revision directory")
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from naoki_native_face import build
+        build(bpy.data.objects["Naoki_Senyum"], add_key)
+    elif cid == "naoki":
         upgrade_naoki()
     else:
         upgrade_halo(cid)

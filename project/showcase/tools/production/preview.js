@@ -1,7 +1,9 @@
 import * as T from "three";
+import { beats, expressionStudy } from "../../engine/production/naoki-expression.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { loadActor } from "../../engine/production/actor.js";
+import { danceExpression } from "../../engine/production/naoki-v10.js";
 
 const $=s=>document.querySelector(s);
 const canvas=$("canvas"), status=$("#result"), time=$("#time"), menu=$("#action");
@@ -32,12 +34,20 @@ function pose(t, controls, angle) {
   return {controls:Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,w*v])),rotations:{Head:head}};
 }
 function options(actor, family) {
-  const embedded=actor.clips.map(({name,duration,index})=>({name,duration,frame:t=>({clip:index,time:t*duration})}));
+  const single=family==="naoki_human";
+  const embedded=actor.clips.map(({name,duration,index,adaptArms})=>({name,duration,frame:t=>({
+    clip:index,time:t*duration,...(single && adaptArms ? danceExpression(t,duration) : {}),
+  })}));
   const ears=family==="halo_cat"?{"ear.L":.22,"ear.R":-.14}:{};
   const paws=family==="halo_cat"?{"paw.Buka.L":.85,"paw.Tunjuk.R":.9}:{};
-  return [...embedded,
+  const directions=[[0,0],[-1,0],[-1,1],[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[0,0]];
+  const gaze={name:"Tatapan · 8 arah",duration:9,frame:t=>{
+    const i=Math.min(8,Math.floor(t*9)),w=T.MathUtils.smootherstep(t*9-i,.1,.44);
+    return {gaze:directions[i].map((v,k)=>T.MathUtils.lerp(v,directions[i+1][k],w))};
+  }};
+  return [...(single?[expressionStudy(actor.clips,true),gaze]:[]),...embedded, ...(family==="mixamo_multi"?[expressionStudy(actor.clips)]:[]),
     {name:"Senyum dan menoleh",duration:2,frame:t=>pose(t,{"mouth.smile":.9,...ears,...paws},-.14)},
-    {name:"Ragu",duration:2.4,frame:t=>pose(t,{"mouth.frown":.95,...ears},.14)},
+    {name:"Ragu",duration:2.4,frame:t=>pose(t,single?{"face.BrowSad.L":.95,"face.BrowInnerUp.R":.6}:{"mouth.frown":.95,...ears},.14)},
     {name:"Kedip",duration:1.4,frame:t=>pose(t,{"face.blink.L":1,"face.blink.R":1},0)},
     {name:"Tertawa",duration:2,frame:t=>pose(t,{"mouth.laugh":1,...ears},-.1)}];
 }
@@ -46,6 +56,8 @@ function draw(){
   const action=actions[menu.selectedIndex];
   const t=Number(time.value)/1000;
   pair[1].sample(action.frame(t));
+  $(".labels span:last-child").textContent=action.beats
+    ? beats.filter(([start])=>start<=t*action.duration).at(-1)[1] : "Ekspresi uji";
   $("output").textContent=(t*action.duration).toFixed(2)+" dtk";
   renderer.render(scene,camera);
 }
@@ -99,9 +111,12 @@ async function load(id){
   document.querySelectorAll("[data-id]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));
   try {
     if (!cache.has(id)){
-      const p=await (await fetch("/project/showcase/pilot-profiles/"+id+".json")).json();
-      const actor=await loadActor(loader,p,{draft:true,dances:id==="naoki",haloClips:id!=="naoki",
-        previewUrl:p.asset.glb.startsWith("production/") ? "project/showcase/pilot-profiles/"+id+".glb" : undefined});
+      const revision=new URLSearchParams(location.search).get("revision")==="r003"?"r003":"r004";
+      const path=id==="naoki"?"production/candidates/naoki/"+revision+"/profile":"project/showcase/pilot-profiles/r002/"+id;
+      const p=await (await fetch("/"+path+".json")).json();
+      const clipIndex=p.family==="naoki_human"?await (await fetch("/"+p.clipIndex)).json():null;
+      const actor=await loadActor(loader,p,{draft:true,clipIndex,includeUnreviewed:true,dances:id==="naoki",haloClips:id!=="naoki",
+        previewUrl:id==="naoki"?p.asset.glb:path+".glb"});
       const items=options(actor,p.family);
       cache.set(id,{items,p,actors:verify(actor,items)});
     }
@@ -111,6 +126,15 @@ async function load(id){
     actions=entry.items;
     menu.replaceChildren(...actions.map(a=>new Option(a.name)));
     time.value=500;
+    if(id==="naoki"){
+      const wanted=new Map([["#mata","Tatapan · 8 arah"],["#gangnam","AN_Mixamo_GangnamStyle"],
+        ["#macarena","AN_Mixamo_MacarenaDance"],["#ekspresi","Naoki · 9 tahap ekspresi"]]);
+      const index=actions.findIndex(a=>a.name===wanted.get(location.hash));
+      if(index>=0 || entry.p.eyeMounts){
+        menu.selectedIndex=Math.max(0,index);
+        time.value=0;
+      }
+    }
     groups.forEach((group,i)=>{
       group.clear();
       pair[i].reset();
