@@ -2,6 +2,7 @@
 import {createRequire} from 'node:module'
 import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {resolve,sep} from 'node:path'
+import {assetPath} from '../../showcase/tools/asset-paths.mjs'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{
@@ -9,7 +10,7 @@ const p=await browser.newPage()
 p.on('pageerror',e=>console.log(e.message))
 p.on('console',m=>console.log(m.text().slice(0,240)))
 await p.route('**/*',async route=>{
- const path=resolve('.'+new URL(route.request().url()).pathname)
+ const path=resolve(assetPath(new URL(route.request().url()).pathname.slice(1)))
  if(!path.startsWith(resolve('.')+sep))return route.abort()
  if(!existsSync(path))return route.fulfill({status:404,body:'Missing asset'})
  return route.fulfill({path})

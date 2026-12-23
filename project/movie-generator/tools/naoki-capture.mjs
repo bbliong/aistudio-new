@@ -14,7 +14,8 @@ import {extname, resolve, sep} from 'node:path';
 
 const rangeArg = process.argv.find((a) => /^\d+-\d+$/.test(a));
 const full = process.argv.includes('full') || !!rangeArg;
-const outDir = resolve(process.env.TEMP || '/tmp', 'naoki-imajinasi');
+const episode = process.argv.includes('episode');
+const outDir = resolve(process.env.TEMP || '/tmp', episode ? 'naoki-episode-90' : 'naoki-imajinasi');
 mkdirSync(outDir, {recursive: true});
 const mime = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png',
@@ -27,6 +28,7 @@ const server = createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (req.method === 'POST' && url.pathname.startsWith('/frame/')) {
     const n = url.pathname.split('/')[2];
+    if (!/^\d+$/.test(n)) {res.writeHead(400);res.end();return}
     const chunks = [];
     req.on('data', (c) => chunks.push(c));
     req.on('end', () => {
@@ -51,9 +53,9 @@ const chrome = process.env.CHROME || 'google-chrome';
 const page = `http://127.0.0.1:${port}/project/movie-generator/naoki-imajinasi.html?capture${rangeArg ? '=' + rangeArg : full ? '=full' : ''}`;
 console.log('capture', page, '->', outDir);
 const proc = spawn(chrome, [
-  '--headless=new', '--no-sandbox', '--disable-gpu', '--enable-unsafe-swiftshader',
-  '--window-size=1280,800', `--user-data-dir=${outDir}/chrome-profile-${rangeArg || 'qa'}`, page,
-], {stdio: ['ignore', 'pipe', 'pipe']});
+  '--headless=new', '--use-angle=d3d11', '--enable-unsafe-swiftshader',
+  '--window-size=1280,800', `--user-data-dir=${outDir}/chrome-profile-${port}`, page,
+].concat(episode ? ['--enable-logging=stderr'] : []).map(arg => episode && arg===page ? page+'&episode' : arg), {windowsHide:true,stdio: ['ignore', 'pipe', 'pipe']});
 proc.stderr.on('data', (d) => { const s = String(d); if (/error|failed/i.test(s)) process.stderr.write(s.slice(0, 300)); });
 const timeout = setTimeout(() => { console.error('TIMEOUT, frame diterima:', received); proc.kill('SIGKILL'); server.close(); process.exit(2); },
   full ? 30 * 60 * 1000 : 5 * 60 * 1000);

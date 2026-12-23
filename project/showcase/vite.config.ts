@@ -3,9 +3,10 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {assetAliases, assetPath} from './tools/asset-paths.mjs';
 
 const REPO_ROOT = path.resolve(__dirname, '../..');
-const SIBLING_MOUNTS = ['shared', 'references', 'blender', 'project'] as const;
+const SIBLING_MOUNTS = ['references', 'blender', 'project'] as const;
 const MIME_BY_EXT: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -30,21 +31,23 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Serves sibling repo mounts (/shared, /references, /blender) during dev
-      // so workflow rig-gambar (2D Canvas & preview Three.js) reads shared assets without duplicating files.
+      // Keep exported asset URLs consistent with the static preview server.
       {
         name: 'serve-repo-sibling-mounts',
         configureServer(server) {
           server.middlewares.use((req, res, next) => {
             const rawUrl = decodeURIComponent((req.url || '/').split('?')[0]);
+            if (rawUrl === '/') req.url = '/showcase-karakter.html' + (req.url || '/').slice(1);
             const rel = rawUrl.replace(/^\/+/, '');
             const mount = SIBLING_MOUNTS.find((m) => rel === m || rel.startsWith(`${m}/`));
             if (!mount) {
               next();
               return;
             }
-            const target = path.resolve(REPO_ROOT, rel);
-            if (!target.startsWith(path.join(REPO_ROOT, mount)) || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
+            const source = assetPath(rel);
+            const target = path.resolve(REPO_ROOT, source);
+            const root = path.join(REPO_ROOT, source === rel ? mount : source.split('/')[0]);
+            if (!target.startsWith(root + path.sep) || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
               next();
               return;
             }
@@ -54,7 +57,7 @@ export default defineConfig(() => {
           });
         },
       },
-      // Copies unbundled studio/shared/reference assets into dist/ for production builds.
+      // Copy unbundled showcase and reference assets for production builds.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -63,7 +66,7 @@ export default defineConfig(() => {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          const localDirs = ['src/assets', 'scenes', 'engine', 'studio'];
+          const localDirs = ['engine', 'studio', 'vendor'];
           for (const rel of localDirs) {
             const srcPath = path.resolve(__dirname, rel);
             const destPath = path.resolve(distDir, rel);
@@ -82,6 +85,9 @@ export default defineConfig(() => {
                 filter: (p) => !/(?:^|[\\/])(node_modules|dist)(?:[\\/]|$)|\.(blend1?|mp4)$/i.test(p),
               });
             }
+          }
+          for (const [url, source] of Object.entries(assetAliases)) {
+            fs.cpSync(path.join(REPO_ROOT, source), path.join(distDir, url), {recursive: true});
           }
           const blenderCharsSrc = path.resolve(REPO_ROOT, 'blender/characters');
           const blenderCharsDest = path.resolve(distDir, 'blender/characters');

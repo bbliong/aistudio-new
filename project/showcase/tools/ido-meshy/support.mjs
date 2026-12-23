@@ -2,6 +2,7 @@
 // supporting the body. Run `node rig-gambar/tools/ido-meshy/support.mjs`
 // from the repository root after rebuilding the GLBs.
 import { read, skeleton } from "./glb.mjs";
+import { assetPath } from "../asset-paths.mjs";
 
 const pick = [
   // Locomotion retargeted from human sources — the risky cases.
@@ -32,7 +33,7 @@ const glbIdx = args.indexOf("--glb");
 const charIdx = args.indexOf("--char");
 const charArg = charIdx >= 0 ? args[charIdx + 1] : "ido";
 const glbRel = glbIdx >= 0 ? args[glbIdx + 1] : `project/showcase/characters/${charArg}/${charArg}_meshy_4.glb`;
-const asset = read(glbRel);
+const asset = read(assetPath(glbRel));
 const rig = skeleton(asset);
 const scale = Math.max(0.25, Math.abs(rig.bones.Head.origin.y) / 0.637);
 const rows = [];

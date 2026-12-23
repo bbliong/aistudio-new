@@ -1,0 +1,41 @@
+{
+  "contractVersion": "1.0",
+  "characterId": "REPLACE",
+  "variant": "REPLACE",
+  "revision": "r001",
+  "state": "draft",
+  "family": "custom",
+  "baselineSha256": null,
+  "source": {
+    "blend": null,
+    "sha256": null,
+    "blenderVersion": null,
+    "buildCommand": null
+  },
+  "asset": {
+    "glb": null,
+    "sha256": null,
+    "metersPerUnit": null,
+    "forward": null,
+    "up": null,
+    "restHeight": null,
+    "restPose": null
+  },
+  "skins": [],
+  "visibility": [],
+  "joints": {},
+  "controls": {},
+  "capabilities": {},
+  "attachments": {},
+  "contacts": [],
+  "libraries": [],
+  "clipIndex": null,
+  "presets": null,
+  "exceptions": [],
+  "evidence": {
+    "turnaround": null,
+    "deformation": null,
+    "acting": null,
+    "metrics": null
+  }
+}

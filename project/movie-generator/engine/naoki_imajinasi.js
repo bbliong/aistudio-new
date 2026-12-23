@@ -9,6 +9,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 
 const cfg = await (await fetch(new URL('../scenes/three/naoki-imajinasi.json', import.meta.url))).json();
+const episode = new URLSearchParams(location.search).has('episode');
+if(episode) Object.assign(cfg,{width:960,height:540,duration:90,fps:30,frameCount:2700,qaFrames:Array.from({length:30},(_,i)=>i*90+46)});
 const wrap = document.getElementById('wrap');
 const captionEl = document.getElementById('caption');
 const titleEl = document.getElementById('title');
@@ -542,7 +544,8 @@ function drawFrame(n) {
   titleEl.textContent = t < 3.0 ? 'Imajinasi Naoki' : '';
   renderer.render(scene, camera);
 }
-window.drawFrame = drawFrame;
+const render = episode ? await (await import('./naoki_episode.js')).direct({scene,camera,renderer,naoki,cats,naokiGltf,animLib,faceLib,playOnly,doorPivot,bowl,pillows,rug,inkTime,fgPlant}) : drawFrame;
+window.drawFrame = render;
 window.parkourCapture = {frameCount: cfg.frameCount, fps: cfg.fps, qaFrames: cfg.qaFrames};
 
 const params = new URLSearchParams(location.search);
@@ -553,8 +556,8 @@ if (params.has('capture')) {
     : capVal === 'full' ? Array.from({length: cfg.frameCount}, (_, i) => i + 1) : cfg.qaFrames;
   (async () => {
     for (const n of frames) {
-      drawFrame(n);
-      const blob = await new Promise((r) => renderer.domElement.toBlob(r, 'image/jpeg', 0.93));
+      const canvas = render(n) || renderer.domElement;
+      const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.93));
       await fetch(`/frame/${n}`, {method: 'POST', body: blob});
     }
     await fetch('/done', {method: 'POST'});
@@ -564,7 +567,7 @@ if (params.has('capture')) {
   const start = performance.now();
   const loop = () => {
     const t = ((performance.now() - start) / 1000) % cfg.duration;
-    drawFrame(Math.floor(t * cfg.fps) + 1);
+    render(Math.floor(t * cfg.fps) + 1);
     requestAnimationFrame(loop);
   };
   loop();

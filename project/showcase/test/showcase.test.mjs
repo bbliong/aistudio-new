@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { inflateSync } from "node:zlib";
+import { assetPath } from "../tools/asset-paths.mjs";
 import { flatNaokiExpression } from "../engine/naoki_face.js";
 import { FINGER_PRESETS, fingerCurlDegrees, fingerPreset, pawPointAmount, resolveFingerState, samplePawTrack } from "../engine/finger_rig.js";
 
@@ -17,11 +18,12 @@ import {
 } from "../engine/showcase_catalog.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, "..", "..");
+const SHOWCASE_ROOT = path.resolve(__dirname, "..");
+const REPO_ROOT = path.resolve(SHOWCASE_ROOT, "../..");
 
 function resolveMount(urlPath) {
   const rel = urlPath.replace(/^\/+/, "");
-  return path.join(REPO_ROOT, rel);
+  return path.join(REPO_ROOT, assetPath(rel));
 }
 
 test("all 12 showcase characters reference existing meta JSON, GLB, outline textures, and master .blend", () => {
@@ -128,7 +130,7 @@ test("All 11 Halo cat Meshy variants share independent 26-bone skins, 741 anims,
       assert.ok(gltf.images.some((img) => img.name === `${spec.cap}_${feet}_Halo` && Number.isInteger(img.bufferView)));
     }
   }
-  const viewer = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/ido-meshy.html"), "utf8");
+  const viewer = fs.readFileSync(path.join(REPO_ROOT, "archive/rig-gambar-legacy/ido-meshy.html"), "utf8");
   for (const cid of ["popo", "cupi", "bambang", "belang", "bobol", "ido", "ireng", "pobi", "pobo", "poncat", "pontu"]) {
     assert.ok(viewer.includes(`data-char="${cid}"`), `ido-meshy.html missing switcher for ${cid}`);
   }
@@ -142,7 +144,7 @@ test("All 11 Halo cat Meshy variants share independent 26-bone skins, 741 anims,
   const cupiGltf = JSON.parse(cupiGlb.subarray(20, 20 + cupiGlb.readUInt32LE(12)).toString("utf8"));
   const exFear = cupiGltf.animations.find((a) => a.name === "EX_fear");
   assert.ok(exFear?.extras?.face?.gaze?.length >= 4, "Cupi EX_fear should include baked gaze tracks");
-  const showcaseHtml = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  const showcaseHtml = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/showcase-karakter.html"), "utf8");
   assert.ok(showcaseHtml.includes('/ido-meshy.html?char=${c.id}'));
 });
 
@@ -180,10 +182,21 @@ test("Cupi showcase binds blue to Mata.R (screen left) and white to Mata.L", () 
 });
 
 test("showcase-karakter.html and poc-bingo-3d-2d.html both declare self-hosted Three.js import maps", () => {
-  for (const rel of ["rig-gambar/showcase-karakter.html", "rig-gambar/poc-bingo-3d-2d.html"]) {
+  for (const rel of ["project/showcase/showcase-karakter.html", "archive/rig-gambar-legacy/poc-bingo-3d-2d.html"]) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.ok(html.includes('type="importmap"'), `${rel} missing importmap`);
     assert.ok(html.includes('"/vendor/three/three.module.js"'), `${rel} missing vendor three mapping`);
+  }
+});
+
+test("legacy animation and character URLs map only to their exported assets", () => {
+  assert.equal(assetPath("project/showcase/animations/halo_clips_all.glb"),
+    "blender/library/motion-library/showcase-sources/halo_clips_all.glb");
+  assert.equal(assetPath("project/poc_bingo/characters/poncat/poncat_2d_meta.json"),
+    "archive/poc_bingo/characters/poncat/poncat_2d_meta.json");
+  for (const rel of ["project/showcase/characters/poncat/poncat_showcase.glb",
+    "project/poc_bingo/characters/../private.json", "project/poc_bingo/README.md"]) {
+    assert.equal(assetPath(rel), rel);
   }
 });
 
@@ -459,15 +472,15 @@ test("Naoki r3 hides tear layers during recovery, laughter and the return to Dan
 });
 
 test("stage serializes character loads so two models never stack", () => {
-  const stage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/engine/three_2d_stage.js"), "utf8");
-  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  const stage = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/engine/three_2d_stage.js"), "utf8");
+  const page = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/showcase-karakter.html"), "utf8");
   assert.match(stage, /loadChain\.then\(run, run\)/);
   assert.match(stage, /for \(const oldRoot of characterRoots\) pivot\.remove\(oldRoot\)/);
   assert.match(page, /if \(seq !== selectSeq\) return/);
 });
 
 test("Naoki Meshy shares bind space and animated bones across the complete catalog", () => {
-  const mesh = readGltfRaw("/shared/archive/characters/naoki/naoki_meshy.glb");
+  const mesh = readGltfRaw("/archive/shared-legacy/archive/characters/naoki/naoki_meshy.glb");
   const flatMeta = JSON.parse(fs.readFileSync(resolveMount(FLAT_META_URL)));
   const source = readGltfRaw(flatMeta.glb);
   const animLib = readGltfRaw(flatMeta.animationLibrary).gltf;
@@ -620,7 +633,7 @@ test("Naoki fits eight real finger meshes to both cuffs without trimming the leg
   const {installNaokiHands}=await import("../engine/naoki_hands.js");
   const T=await import("../vendor/three/three.module.js");
   const donor=new T.Group(), bones=new Map(), root=new T.Group();
-  const original=readGltfRaw("/shared/archive/characters/naoki/naoki_showcase.glb");
+  const original=readGltfRaw("/archive/shared-legacy/archive/characters/naoki/naoki_showcase.glb");
   for (const m of original.gltf.meshes.filter(m=>m.name.startsWith("Tangan"))) {
     const geom=new T.BufferGeometry();
     const prim=m.primitives[0];
@@ -638,7 +651,7 @@ test("Naoki fits eight real finger meshes to both cuffs without trimming the leg
     part.name=T.PropertyBinding.sanitizeNodeName(m.name);
     donor.add(part);
   }
-  const scan=readGltfRaw("/shared/archive/characters/naoki/naoki_meshy.glb");
+  const scan=readGltfRaw("/archive/shared-legacy/archive/characters/naoki/naoki_meshy.glb");
   const prim=scan.gltf.meshes[0].primitives[0];
   const geom=new T.BufferGeometry();
   geom.setAttribute("position",new T.Float32BufferAttribute(scan.floats(prim.attributes.POSITION),3));
@@ -673,7 +686,7 @@ test("Naoki fits eight real finger meshes to both cuffs without trimming the leg
 test("Meshy feet face forward without changing calf height or crossing the midline", async () => {
   const { alignNaokiFeet } = await import("../engine/naoki_meshy.js");
   const { BufferGeometry, Float32BufferAttribute } = await import("../vendor/three/three.module.js");
-  const asset = readGltfRaw("/shared/archive/characters/naoki/naoki_meshy.glb");
+  const asset = readGltfRaw("/archive/shared-legacy/archive/characters/naoki/naoki_meshy.glb");
   const pos = asset.floats(asset.gltf.meshes[0].primitives[0].attributes.POSITION);
   const geo = new BufferGeometry();
   const p = new Float32BufferAttribute(pos,3);
@@ -695,8 +708,8 @@ test("Meshy feet face forward without changing calf height or crossing the midli
 });
 
 test("showcase stage supports mouse/touch spin, wheel/pinch zoom and reset view", () => {
-  const html = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
-  const stage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/engine/three_2d_stage.js"), "utf8");
+  const html = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/showcase-karakter.html"), "utf8");
+  const stage = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/engine/three_2d_stage.js"), "utf8");
   // Stage API: pitch terbatas, zoom terbatas, reset.
   assert.match(stage, /function setOrbitPitch/);
   assert.match(stage, /clampView\(Number\(deg\) \|\| 0, -25, 35\)/);
@@ -808,7 +821,7 @@ test("Halo scan joins both wrist rings and preserves the four animated paw shape
   assert.match(shader.vertexShader,/vPawLocal/);
   assert.match(shader.fragmentShader,/pawLat \+ 0\.098/);
   assert.match(shader.fragmentShader,/pawLat - 0\.088/);
-  const stage=fs.readFileSync(path.join(REPO_ROOT,"rig-gambar/engine/three_2d_stage.js"),"utf8");
+  const stage=fs.readFileSync(path.join(REPO_ROOT,"project/showcase/engine/three_2d_stage.js"),"utf8");
   assert.match(stage,/meshyAsset \? 3/);
   for (const sign of [1,-1]) {
     const g=new T.BufferGeometry();
@@ -857,12 +870,12 @@ test("all 11 Halo cats pass paw splice/baked geometry, UV, skin weight, and fing
   const { fitHaloPaw, markPawCreases } = await import("../engine/halo_paw.js");
   const paw = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "project/showcase/characters/halo-paw.json"), "utf8"));
 
-  const code = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/studio/draco/draco_decoder.js"), "utf8");
+  const code = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/studio/draco/draco_decoder.js"), "utf8");
   const ctx = { module: { exports: {} }, exports: {}, performance, console, Uint8Array, Int8Array, Uint16Array, Int16Array, Uint32Array, Int32Array, Float32Array, Float64Array, ArrayBuffer, DataView, Math, WebAssembly };
   ctx.exports = ctx.module.exports;
   vm.runInNewContext(code, ctx);
   const DracoDecoderModule = ctx.DracoDecoderModule || ctx.module.exports;
-  const wasmBinary = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/studio/draco/draco_decoder.wasm"));
+  const wasmBinary = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/studio/draco/draco_decoder.wasm"));
   const draco = await new Promise((resolve) => {
     DracoDecoderModule({ wasmBinary, onModuleLoaded: resolve }).then?.(resolve);
   });
@@ -1099,7 +1112,7 @@ test("tangan rig jari menempel pergelangan: bbox GLB tumpang tindih lengan (regr
 });
 
 test("motion slider: one horizontal card slider, SVG scene per clip, detail only for selected", async () => {
-  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  const page = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/showcase-karakter.html"), "utf8");
   assert.match(page, /class="motion-slider" id="clipList"/);
   assert.match(page, /id="motionDetail"/);
   assert.match(page, /id="motionPrev"/);
@@ -1108,7 +1121,7 @@ test("motion slider: one horizontal card slider, SVG scene per clip, detail only
   assert.match(page, /brand-title">Showcase Karakter</);
   assert.match(page, /class="motion-h">Pilih Gerakan</);
   assert.match(page, /Geser untuk melihat gerakan lain/);
-  assert.match(page, /--bg:#fdf6ec/);
+  assert.match(page, /--bg:\s*#fdf6ec\s*;/);
   assert.match(page, /class="stage-tools"/);
   assert.ok(page.indexOf('id="stageCanvas"') < page.indexOf('class="motion-h">Pilih Gerakan'));
   assert.ok(page.indexOf('class="motion-slider" id="clipList"') < page.indexOf('id="motionDetail"'));
@@ -1152,7 +1165,7 @@ test("Naoki showcase satu GLB: badan Meshy + tangan + partner terpisah dari libr
   const body = final.gltf.nodes.find((n) => n.name === "NaokiMeshyBody");
   const attrs = final.gltf.meshes[body.mesh].primitives[0].attributes;
   for (const key of ["POSITION", "JOINTS_0", "WEIGHTS_0", "TEXCOORD_0"]) assert.equal(final.gltf.accessors[attrs[key]].count, 11700);
-  const stage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/engine/three_2d_stage.js"), "utf8");
+  const stage = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/engine/three_2d_stage.js"), "utf8");
   assert.doesNotMatch(stage, /loadAsync\("[^"]*(naoki_meshy|naoki_showcase|ido_showcase)\.glb/);
 
   // Verifikasi model Meshy bersih 1 karakter (tanpa Ido, Draco, WebP, atau animasi).
@@ -1166,7 +1179,7 @@ test("Naoki showcase satu GLB: badan Meshy + tangan + partner terpisah dari libr
 });
 
 test("showcase Naoki menampilkan 3 varian model: lama, baru, dan default Meshy", () => {
-  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  const page = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/showcase-karakter.html"), "utf8");
   assert.match(page, /id="naokiVariants"/);
   assert.doesNotMatch(page, /id="toggleNaoki"/);
   for (const variant of ["lama", "baru", "meshy"]) {
@@ -1182,7 +1195,7 @@ test("showcase Naoki menampilkan 3 varian model: lama, baru, dan default Meshy",
   assert.match(page, /originalMeshy: true/);
   assert.match(page, /const rawPacks = new Set\(\["meshy", "mixamo", "monster"\]\);/);
   assert.doesNotMatch(page, /naoki_remesh_meshy\.glb/);
-  const stage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/engine/three_2d_stage.js"), "utf8");
+  const stage = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/engine/three_2d_stage.js"), "utf8");
   assert.match(stage, /obj\.name === "NaokiMeshyBody"[\s\S]{0,220}capturedSkeleton = obj\.skeleton/);
   assert.match(stage, /if \(partner\) \{/);
   assert.match(stage, /partner:partner\|\|null/);
@@ -1299,13 +1312,13 @@ test("showcase varian Meshy RAW memakai model & klip unduhan Meshy asli + pack M
   }
 
   // Showcase: varian Meshy RAW menampilkan Meshy AI + Mixamo + Monster.
-  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  const page = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/showcase-karakter.html"), "utf8");
   assert.match(page, /const rawPacks = new Set\(\["meshy", "mixamo", "monster"\]\);/);
   assert.match(page, /cl\.pack === "monster"/);
 });
 
 test("halaman review GLB Meshy mentah memutar file unduhan langsung, bukan hasil retarget", () => {
-  const rawPage = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/naoki-meshy-raw.html"), "utf8");
+  const rawPage = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/naoki-meshy-raw.html"), "utf8");
   assert.match(rawPage, /three\/addons\/loaders\/GLTFLoader\.js/);
   assert.match(rawPage, /meshy_downloads_index\.json/);
   assert.match(rawPage, /id="selBatch"/);
@@ -1313,7 +1326,7 @@ test("halaman review GLB Meshy mentah memutar file unduhan langsung, bukan hasil
   assert.match(rawPage, /data-view="front"/);
   assert.match(rawPage, /LoopOnce/);
   assert.doesNotMatch(rawPage, /naoki_remesh_meshy\.glb/);
-  const showcaseHtml = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  const showcaseHtml = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/showcase-karakter.html"), "utf8");
   assert.match(showcaseHtml, /id="naokiRawReview"[^>]*href="\/naoki-meshy-raw\.html"/);
   assert.match(showcaseHtml, /\$\("naokiRawReview"\)\.hidden = !isNaoki;/);
 
@@ -1363,9 +1376,9 @@ test("halaman review GLB Meshy mentah memutar file unduhan langsung, bukan hasil
   assert.deepEqual(idx.files.find((f) => f.batch === 13).missingFromPlan, ["Idle"]);
 
   // Bila file unduhan tersedia di mesin ini, pastikan indeks cocok dengan isi GLB mentah.
-  const sourceGlb = path.join(REPO_ROOT, "rig-gambar/tools/meshy-auto/downloads", idx.defaultFile);
+  const sourceGlb = path.join(REPO_ROOT, "project/showcase/tools/meshy-auto/downloads", idx.defaultFile);
   if (fs.existsSync(sourceGlb)) {
-    const raw = readGltfRaw(`rig-gambar/tools/meshy-auto/downloads/${idx.defaultFile}`).gltf;
+    const raw = readGltfRaw(`project/showcase/tools/meshy-auto/downloads/${idx.defaultFile}`).gltf;
     assert.deepEqual(raw.animations.map((a) => a.name), b01.clips.map((c) => c.name));
     assert.equal(raw.skins[0].joints.length, 34);
     assert.equal(raw.meshes.length, 1);
@@ -1409,10 +1422,10 @@ test("Unified non-Meshy showcase: 11 kucing & animasi terpisah ke halo_showcase_
   assert.ok(meshyClips.some((c) => c.action === "MESHY_360_Power_Spin_Jump"));
   assert.ok(meshyClips.some((c) => c.action === "MESHY_Idle"));
   assert.ok(meshyClips.every((c) => c.category === "Meshy AI" && c.title.includes("Meshy AI")));
-  const showcaseHtml = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  const showcaseHtml = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/showcase-karakter.html"), "utf8");
   assert.ok(showcaseHtml.includes("/project/showcase/animations/showcase_all_manifest.json"));
   assert.ok(!showcaseHtml.includes('loadAnimationLibrary("/project/showcase/animations/halo_clips_all.glb")'));
-  const evalHtml = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/evaluasi-gerakan.html"), "utf8");
+  const evalHtml = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/evaluasi-gerakan.html"), "utf8");
   assert.ok(evalHtml.includes("/project/showcase/animations/halo_showcase_anims.glb"));
   assert.ok(evalHtml.includes("/project/showcase/animations/naoki_showcase_anims.glb"));
 
@@ -1465,11 +1478,11 @@ test("Bluey 80 unique expression samples for Popo are pure, valid, and paired wi
     sampleBlueyPopoTransitionEnvelope,
   } = await import("../engine/bluey_popo_samples.js");
 
-  assert.equal(BLUEY_POPO_SAMPLES.length, 80);
+  assert.equal(BLUEY_POPO_SAMPLES.length, 115);
   const ids = new Set(BLUEY_POPO_SAMPLES.map((s) => s.id));
-  assert.equal(ids.size, 80);
+  assert.equal(ids.size, 115);
   const refFiles = new Set(BLUEY_POPO_SAMPLES.map((s) => path.basename(s.refImage)));
-  assert.equal(refFiles.size, 80, "all 80 Bluey reference images are distinct");
+  assert.equal(refFiles.size, 115, "all 115 Bluey reference images are distinct");
 
   const popoMeta = JSON.parse(fs.readFileSync(resolveMount("/project/showcase/characters/popo/popo_showcase_meta.json"), "utf8"));
   const validMouthKeys = new Set(popoMeta.mouthShapes);
@@ -1601,7 +1614,7 @@ test("Bluey 80 unique expression samples for Popo are pure, valid, and paired wi
   const chewB = evaluateBlueyPopoScene("puffed_cheeks_chew", 0.55, 3.6);
   assert.notEqual(chewA.mouth["Mouth MBP"], chewB.mouth["Mouth MBP"], "puffed_cheeks_chew animates munching lips");
 
-  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/review-bluey-popo.html"), "utf8");
+  const page = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/review-bluey-popo.html"), "utf8");
   assert.match(page, /<script type="importmap">/);
   assert.match(page, /three_2d_stage\.js/);
   assert.match(page, /bluey_popo_samples\.js/);
@@ -1615,7 +1628,7 @@ test("Bluey 80 unique expression samples for Popo are pure, valid, and paired wi
 });
 
 test("showcase character strip supports arrows, visible scrollbar, wheel, and drag scrolling", () => {
-  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  const page = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/showcase-karakter.html"), "utf8");
   assert.match(page, /class="char-strip-wrap"/);
   assert.match(page, /id="charPrev"/);
   assert.match(page, /id="charNext"/);
@@ -1652,9 +1665,9 @@ test("showcase motion list uses filtered evaluasi_pilihan.json data and includes
   });
   const blueyItems = haloList.filter((c) => c.pack === "bluey");
   assert.equal(blueyItems.length, BLUEY_POPO_SAMPLES.length);
-  assert.equal(blueyItems.length, 80);
+  assert.equal(blueyItems.length, 115);
   assert.ok(haloList.some((c) => c.action === "DANCE_192" && c.pack === "dance"));
-  assert.equal(haloList.length, 154 + 1 + 80);
+  assert.equal(haloList.length, 154 + 1 + 115);
   for (const c of haloList) {
     assert.ok(!dropSet.has(c.action), `Dropped clip leaked into Halo showcase list: ${c.action}`);
   }
@@ -1689,7 +1702,7 @@ test("showcase motion list uses filtered evaluasi_pilihan.json data and includes
   assert.equal(builtBluey[0].action, `BLUEY_${BLUEY_POPO_SAMPLES[0].id}`);
   assert.ok(builtBluey.every((b) => b.pack === "bluey" && b.refImage && b.durationSec === 3.6));
 
-  const page = fs.readFileSync(path.join(REPO_ROOT, "rig-gambar/showcase-karakter.html"), "utf8");
+  const page = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/showcase-karakter.html"), "utf8");
   assert.match(page, /\/project\/showcase\/animations\/evaluasi_pilihan\.json/);
   assert.match(page, /\/project\/showcase\/animations\/naoki_evaluasi_pilihan\.json/);
   assert.match(page, /BLUEY_POPO_SAMPLES/);
@@ -1735,4 +1748,44 @@ test("clearNaokiArms keeps Naoki hands outside torso/head without altering clear
   assert.ok(faL.quaternion.equals(origQ));
   const restoredW = hdL.getWorldPosition(new Vector3());
   assert.ok(restoredW.distanceTo(beforeW) < 1e-6);
+});
+
+test("evaluateNaokiJahilPerformance warps tongue-out timing snappy and animates Mixamo acting bones seamlessly", async () => {
+  const { evaluateNaokiJahilPerformance } = await import("../engine/naoki_jahil.js");
+  const start = evaluateNaokiJahilPerformance(0, 4.5);
+  const antic = evaluateNaokiJahilPerformance(0.75, 4.5);
+  const snapStart = evaluateNaokiJahilPerformance(0.90, 4.5);
+  const snapEnd = evaluateNaokiJahilPerformance(1.40, 4.5);
+  const peak = evaluateNaokiJahilPerformance(2.1, 4.5);
+  const end = evaluateNaokiJahilPerformance(4.5, 4.5);
+
+  assert.equal(start.clipTime, 0);
+  assert.ok(snapStart.clipTime <= 1.05);
+  assert.ok(snapEnd.clipTime >= 2.83, "Tongue pops out within ~0.50s instead of 1.83s crawl");
+  assert.ok(antic.bones["mixamorig:Head"][0] > 0, "Anticipation nods slightly down before pop");
+  assert.ok(peak.bones["mixamorig:Head"][0] < 0 && Math.abs(peak.bones["mixamorig:Head"][2]) > 12, "Peak tilts head playfully");
+  assert.ok(Math.abs(peak.bones["mixamorig:RightForeArm"][2]) > 50, "Peak raises forearms playfully");
+  assert.equal(end.clipTime, 0, "Seamless pull-back to smile at end of loop");
+  for (let i = 0; i < 3; i++) {
+    assert.ok(Math.abs(start.bones["mixamorig:Head"][i] - end.bones["mixamorig:Head"][i]) < 1e-6);
+  }
+  assert.ok(fs.existsSync(path.join(REPO_ROOT, "project/showcase/characters/naoki/naoki-senyum-ke-jahil-3d.glb")));
+  assert.ok(fs.existsSync(path.join(REPO_ROOT, "project/showcase/characters/naoki/naoki-senyum-ke-jahil-3d.fbx")));
+});
+
+test("14 Naoki expressions cover angry, sad, cry, fear, surprise, tongue, and rest cleanly", async () => {
+  const { NAOKI_EXPRESSIONS, evaluateNaokiExpressionScene } = await import("../engine/naoki_expressions.js");
+  assert.equal(NAOKI_EXPRESSIONS.length, 14);
+  for (const id of ["angry", "sad", "cry", "fear", "surprised", "laugh", "starstruck", "shy", "cheeky_tongue", "skeptical", "confused", "sleepy", "dizzy", "pout_sulk"]) {
+    const setup = evaluateNaokiExpressionScene(id, 0.05);
+    const peak = evaluateNaokiExpressionScene(id, 0.48);
+    const recover = evaluateNaokiExpressionScene(id, 0.98);
+    assert.ok(peak.envelope.peak > 0.95, `${id} peak`);
+    assert.ok(setup.envelope.peak < 0.15 && recover.envelope.peak < 0.15, `${id} settle`);
+    assert.ok(Object.keys(peak.bonesHalo).length > 0 && Object.keys(peak.bonesMixamo).length > 0, `${id} bones`);
+    assert.ok(Number.isFinite(peak.face.browTilt) && Number.isFinite(peak.face.tongue));
+  }
+  const page = fs.readFileSync(path.join(REPO_ROOT, "project/showcase/showcase-karakter.html"), "utf8");
+  assert.match(page, /id="naokiExprCard"/);
+  assert.match(page, /evaluateNaokiExpressionScene/);
 });

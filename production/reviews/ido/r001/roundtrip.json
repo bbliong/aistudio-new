@@ -1,0 +1,92 @@
+{
+  "sourceSha256": "a4ccfcc7314bd0e9f8d0ab0b5ce39f872d189fd1f407a4ce4efad3a151e334de",
+  "assetSha256": "28456ac139b690a4ffcba7b992591371f14991d9038de420556c6523b8ace182",
+  "blender": "5.3.1",
+  "source": {
+    "bones": [
+      54
+    ],
+    "meshes": 31,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "Buka",
+      "Frown",
+      "Genggam",
+      "Grin",
+      "Jaw Mid",
+      "Jaw Open",
+      "Kepal",
+      "Laugh",
+      "Lid.L",
+      "Lid.R",
+      "Mouth A",
+      "Mouth E",
+      "Mouth FV",
+      "Mouth I",
+      "Mouth L",
+      "Mouth MBP",
+      "Mouth O",
+      "Mouth SZ",
+      "Mouth TD",
+      "Mouth U",
+      "Quiver",
+      "Smile",
+      "Smirk.L",
+      "Smirk.R",
+      "Snarl",
+      "Squint.L",
+      "Squint.R",
+      "Tunjuk"
+    ],
+    "actions": [],
+    "externalImages": []
+  },
+  "import": {
+    "bones": [
+      54
+    ],
+    "meshes": 32,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "Buka",
+      "Frown",
+      "Genggam",
+      "Grin",
+      "Jaw Mid",
+      "Jaw Open",
+      "Kepal",
+      "Laugh",
+      "Lid.L",
+      "Lid.R",
+      "Mouth A",
+      "Mouth E",
+      "Mouth FV",
+      "Mouth I",
+      "Mouth L",
+      "Mouth MBP",
+      "Mouth O",
+      "Mouth SZ",
+      "Mouth TD",
+      "Mouth U",
+      "Quiver",
+      "Smile",
+      "Smirk.L",
+      "Smirk.R",
+      "Snarl",
+      "Squint.L",
+      "Squint.R",
+      "Tunjuk"
+    ],
+    "actions": [],
+    "externalImages": []
+  },
+  "clips": [],
+  "checks": {
+    "bones": true,
+    "morphs": true,
+    "images": true,
+    "clips": true
+  }
+}

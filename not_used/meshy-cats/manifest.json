@@ -1,0 +1,128 @@
+[
+  {
+    "source": "project/showcase/characters/bambang/bambang_meshy_2.glb",
+    "archived": "not_used/meshy-cats/bambang/bambang_meshy_2.glb",
+    "bytes": 19831416,
+    "sha256": "a1f4ef1085abc25cb378d9c5980e6f8e7f373ca9616eb71cc3776d7682a55f88"
+  },
+  {
+    "source": "project/showcase/characters/belang/belang_meshy_2.glb",
+    "archived": "not_used/meshy-cats/belang/belang_meshy_2.glb",
+    "bytes": 30780100,
+    "sha256": "31a759a55ed098108f772c1e31a2ad96e53fc7446cafc2d76a09f5b2e481d4df"
+  },
+  {
+    "source": "project/showcase/characters/belang/belang_meshy_4.glb",
+    "archived": "not_used/meshy-cats/belang/belang_meshy_4.glb",
+    "bytes": 29432080,
+    "sha256": "a8a2a561ca9e8eefe64f5d27bdccd636efc3ccde8d00fe04e19b83e723190dde"
+  },
+  {
+    "source": "project/showcase/characters/bobol/bobol_meshy_2.glb",
+    "archived": "not_used/meshy-cats/bobol/bobol_meshy_2.glb",
+    "bytes": 30422740,
+    "sha256": "bb35da40435acad3d3a52f1945b90fdf869d276b7f5cf6ef2d943219721ecb05"
+  },
+  {
+    "source": "project/showcase/characters/bobol/bobol_meshy_4.glb",
+    "archived": "not_used/meshy-cats/bobol/bobol_meshy_4.glb",
+    "bytes": 29113128,
+    "sha256": "0529cd61f0d936a3622fb95bceb4020e770359b5bfc4f96f99feaf5fb032626e"
+  },
+  {
+    "source": "project/showcase/characters/cupi/cupi_meshy_2.glb",
+    "archived": "not_used/meshy-cats/cupi/cupi_meshy_2.glb",
+    "bytes": 29100332,
+    "sha256": "06e66ec27dd44effe05145332c2570d90f273559c58905779f9caa87cf9c27b5"
+  },
+  {
+    "source": "project/showcase/characters/cupi/cupi_meshy_4.glb",
+    "archived": "not_used/meshy-cats/cupi/cupi_meshy_4.glb",
+    "bytes": 27742972,
+    "sha256": "4405a3a37d085319a0ccf541f17bb20457b27485880a1e02fc4af75ea8eeaa99"
+  },
+  {
+    "source": "project/showcase/characters/ido/ido_meshy_2.glb",
+    "archived": "not_used/meshy-cats/ido/ido_meshy_2.glb",
+    "bytes": 29538436,
+    "sha256": "6d97e2dbe9024ded786a40d029321134c99308c6c8be63247358e4b01413694b"
+  },
+  {
+    "source": "project/showcase/characters/ido/ido_meshy_4.glb",
+    "archived": "not_used/meshy-cats/ido/ido_meshy_4.glb",
+    "bytes": 28371864,
+    "sha256": "040946c68cc0b57d45123bf82e5fb8aa1c3fcb610b209f5df66a7e6c2b714f51"
+  },
+  {
+    "source": "project/showcase/characters/ireng/ireng_meshy_2.glb",
+    "archived": "not_used/meshy-cats/ireng/ireng_meshy_2.glb",
+    "bytes": 29429484,
+    "sha256": "026c2be999e902d2dd816d4fd2d0c34030b3a7ad64962ab869a52845b80656c3"
+  },
+  {
+    "source": "project/showcase/characters/ireng/ireng_meshy_4.glb",
+    "archived": "not_used/meshy-cats/ireng/ireng_meshy_4.glb",
+    "bytes": 27956864,
+    "sha256": "61ca107c15f404ff083d76838f1536b1f13054722b8413a55033a38c81244087"
+  },
+  {
+    "source": "project/showcase/characters/pobi/pobi_meshy_2.glb",
+    "archived": "not_used/meshy-cats/pobi/pobi_meshy_2.glb",
+    "bytes": 29344304,
+    "sha256": "f66c7e68fa0d78f2cbe09a880f46639144703821bd441480d5154dafe4b65d1b"
+  },
+  {
+    "source": "project/showcase/characters/pobi/pobi_meshy_4.glb",
+    "archived": "not_used/meshy-cats/pobi/pobi_meshy_4.glb",
+    "bytes": 27969724,
+    "sha256": "384651e2c28fc2c0cfa632be617c3c715b5a62e2cff030e84dcea9eaa82b3b30"
+  },
+  {
+    "source": "project/showcase/characters/pobo/pobo_meshy_2.glb",
+    "archived": "not_used/meshy-cats/pobo/pobo_meshy_2.glb",
+    "bytes": 29180172,
+    "sha256": "c6d54aaff527a65e57d735efc8af7aef2eec3bcff91d3381a8515fe98b412085"
+  },
+  {
+    "source": "project/showcase/characters/pobo/pobo_meshy_4.glb",
+    "archived": "not_used/meshy-cats/pobo/pobo_meshy_4.glb",
+    "bytes": 27925964,
+    "sha256": "a560da9f9f578df23962e7927971dc5afc7e728ba8f53f8e670916cb286108de"
+  },
+  {
+    "source": "project/showcase/characters/poncat/poncat_meshy_2.glb",
+    "archived": "not_used/meshy-cats/poncat/poncat_meshy_2.glb",
+    "bytes": 29747740,
+    "sha256": "0f38fb1d261471b862d0fe024f20958672862188f94cc0c802479c1967715942"
+  },
+  {
+    "source": "project/showcase/characters/poncat/poncat_meshy_4.glb",
+    "archived": "not_used/meshy-cats/poncat/poncat_meshy_4.glb",
+    "bytes": 28383204,
+    "sha256": "0b8d0321a8608add0cf16235c5ddb34de0d5e3a79664c252eeb69c3cd927508f"
+  },
+  {
+    "source": "project/showcase/characters/pontu/pontu_meshy_2.glb",
+    "archived": "not_used/meshy-cats/pontu/pontu_meshy_2.glb",
+    "bytes": 29944056,
+    "sha256": "9773e42ea12417328bc62b7eacec6415b0896c1d922ff278d1e4d838ebdf9b1e"
+  },
+  {
+    "source": "project/showcase/characters/pontu/pontu_meshy_4.glb",
+    "archived": "not_used/meshy-cats/pontu/pontu_meshy_4.glb",
+    "bytes": 28529984,
+    "sha256": "04e830cb6c3197f5a1e711a90378e307889dccb19ea936a4e7d9a274c73cf790"
+  },
+  {
+    "source": "project/showcase/characters/popo/popo_meshy_2.glb",
+    "archived": "not_used/meshy-cats/popo/popo_meshy_2.glb",
+    "bytes": 29163936,
+    "sha256": "927387dc1e9251dcd558c8adcff24b307e194c492ae34498045b043b05dafe02"
+  },
+  {
+    "source": "project/showcase/characters/popo/popo_meshy_4.glb",
+    "archived": "not_used/meshy-cats/popo/popo_meshy_4.glb",
+    "bytes": 27792712,
+    "sha256": "535c2ea07af1670425a90962a7948551627007df3190fb244260a59b1cde78ca"
+  }
+]

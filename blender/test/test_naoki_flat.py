@@ -22,8 +22,9 @@ from tools.naoki_showcase.flatten_v2 import (  # noqa: E402
     read_glb,
 )
 
-SHARED = Path(__file__).resolve().parents[2] / "shared"
-NAOKI = SHARED / "characters/naoki"
+REPO = Path(__file__).resolve().parents[2]
+SHOWCASE = REPO / "project/showcase"
+NAOKI = REPO / "archive/poc_bingo/characters/naoki"
 
 
 def png_pixels(doc, data, image_index):
@@ -83,11 +84,11 @@ def png_pixels(doc, data, image_index):
 class NaokiFlat(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.doc, cls.data = read_glb(SHARED / "archive/characters/naoki/naoki_2d_flat.glb")
+        cls.doc, cls.data = read_glb(REPO / "archive/shared-legacy/archive/characters/naoki/naoki_2d_flat.glb")
         cls.src, cls.sdata = read_glb(NAOKI / "naoki_2d.glb")
-        cls.meta = json.loads((NAOKI / "naoki_2d_flat_meta.json").read_text())
-        cls.live_meta = json.loads((NAOKI / "naoki_2d_meta.json").read_text())
-        cls.manifest = json.loads((SHARED / "animations/halo_clips_manifest.json").read_text())
+        cls.meta = json.loads((SHOWCASE / "characters/naoki/naoki_2d_flat_meta.json").read_text(encoding="utf-8"))
+        cls.live_meta = json.loads((NAOKI / "naoki_2d_meta.json").read_text(encoding="utf-8"))
+        cls.manifest = json.loads((SHOWCASE / "animations/halo_clips_manifest.json").read_text(encoding="utf-8"))
 
     def test_meta_flat_2d(self):
         self.assertEqual(self.meta["outlineColor"], [0.20, 0.09, 0.05])  # r10 tinta lebih tegas
@@ -103,7 +104,7 @@ class NaokiFlat(unittest.TestCase):
         # kelopak senada kulit r7 #F9D7B8 (ruang sRGB seperti meta live)
         self.assertEqual([round(c, 3) for c in self.meta["eyelidColors"]["L"]], [0.977, 0.843, 0.722])
         self.assertEqual([round(c, 3) for c in self.meta["eyelidColors"]["R"]], [0.977, 0.843, 0.722])
-        self.assertIn("Hoodie User", self.meta["title"])
+        self.assertEqual(self.meta["title"], "Naoki · Satu GLB Meshy (71 Aksi + 5 Ekstrem)")
 
     def test_glb_buffer_covers_all_views(self):
         length = self.doc["buffers"][0]["byteLength"]
@@ -408,7 +409,8 @@ class NaokiFlat(unittest.TestCase):
 
     def test_dance_tetap_dari_v2(self):
         dance = next(a for a in self.doc["animations"] if a["name"] == "AN_Naoki_Expressive_192f")
-        src_dance = next(a for a in self.src["animations"] if a["name"] == "AN_Naoki_Expressive_192f")
+        library, _ = read_glb(REPO / "archive/poc_bingo/animations/naoki_2d_anims.glb")
+        src_dance = next(a for a in library["animations"] if a["name"] == "AN_Naoki_Expressive_192f")
         self.assertEqual(len(dance["channels"]), len(src_dance["channels"]) + 1, "kanal weights mulut harus melekat")
         weights = [c for c in dance["channels"] if c["target"]["path"] == "weights"]
         self.assertEqual(len(weights), 1)

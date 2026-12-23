@@ -5,7 +5,7 @@ pada segitiga permukaan atau ditambatkan ke Chest) sehingga ikut 76 klip + Dance
 bufferView geometri v2. Decal diproyeksikan dengan sinar ke permukaan v2 hasil
 dekode Draco (`draco_dump.cjs`, butuh `node`), jadi pas mengikuti pipi/dada/popok.
 
-Nama mesh mengikuti `resolveHaloMeshRole` (rig-gambar/engine/three_2d_stage.js):
+Nama mesh mengikuti `resolveHaloMeshRole` (project/showcase/engine/three_2d_stage.js):
 - `Naoki • tudung` -> bagian berkontur (id 0.65) agar tepi tudung bergaris tegas.
 - `Blush.*`, `Air mata*.*`, `Resleting*`, `Perekat popok biru*.*` -> overlay datar.
 """
@@ -54,7 +54,7 @@ def load_geometry(src_glb):
             check=True,
             stdout=subprocess.DEVNULL,
         )
-        return json.loads(out.read_text())["meshes"]
+        return json.loads(out.read_text(encoding="utf-8"))["meshes"]
 
 
 class Surface:

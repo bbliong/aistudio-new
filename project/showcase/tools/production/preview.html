@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uji rig • Imajinasi Naoki</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#20334b;font:15px system-ui}main{max-width:1080px;margin:auto;padding:3vh 20px}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font:700 clamp(21px,3.4vw,32px) system-ui;letter-spacing:-.04em;margin:4px 0 14px}small{font-weight:750;letter-spacing:.14em;color:#486357}button,select{border:1px solid #bbc3be;border-radius:9px;background:#fffcf5;color:inherit;font:600 15px system-ui;padding:10px 15px;cursor:pointer}button[aria-pressed=true],#play{background:#204c46;border-color:#204c46;color:white}section{overflow:hidden;background:#e1e9e5;border-radius:16px;margin:12px 0 18px}canvas{display:block;width:100%;height:min(57vh,52vw)}.labels{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-weight:700;padding:13px 0;background:#d6e3de}input{accent-color:#204c46;min-width:80px;flex:1}output{font-variant-numeric:tabular-nums}p{color:#415767;margin:12px 0}#result{font-size:14px}select{max-width:100%}
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/examples/jsm/":"/vendor/three/examples/jsm/"}}</script>
+<main>
+<header><div><small>IMAJINASI NAOKI &nbsp; / &nbsp; UJI RIG</small><h1>Gerak dan ekspresi</h1></div>
+<nav aria-label="Karakter"><button data-id="naoki">Naoki</button><button data-id="ido">Ido</button><button data-id="popo">Popo</button></nav></header>
+<section><canvas></canvas><div class="labels"><span>Pose acuan</span><span>Ekspresi uji</span></div></section>
+<footer><select id="action" aria-label="Ekspresi"></select><button id="play">Putar</button><input id="time" aria-label="Waktu" type="range" min="0" max="1000" value="500"><output></output><button id="reset">Awal</button></footer>
+<p id="result" role="status">Memuat model…</p>
+</main>
+<script type="module" src="./preview.js"></script>
+</html>

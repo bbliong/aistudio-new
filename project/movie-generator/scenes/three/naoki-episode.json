@@ -1,0 +1,363 @@
+[
+ {
+  "start": 0,
+  "camera": "wide",
+  "cast": [
+   "naoki"
+  ],
+  "text": "Main, yuuuk!",
+  "face": 23,
+  "speaker": "naoki",
+  "action": "idle"
+ },
+ {
+  "start": 3,
+  "camera": "door",
+  "cast": [
+   "naoki"
+  ],
+  "text": "Sekarang main!",
+  "face": 30,
+  "speaker": "naoki",
+  "action": "idle"
+ },
+ {
+  "start": 6,
+  "camera": "pov",
+  "cast": [
+   "popo",
+   "cupi",
+   "pobi",
+   "belang",
+   "pobo",
+   "bobol"
+  ],
+  "text": "Aku dulu!  Aku dulu!",
+  "face": 36,
+  "speaker": "all",
+  "action": "49_present"
+ },
+ {
+  "start": 9,
+  "camera": "shoulder",
+  "cast": [
+   "naoki",
+   "popo"
+  ],
+  "text": "Petak umpet!",
+  "face": 65,
+  "speaker": "popo",
+  "action": "leap"
+ },
+ {
+  "start": 12,
+  "camera": "dutch",
+  "cast": [
+   "pobi",
+   "belang"
+  ],
+  "text": "Joget!   Fashion show!",
+  "face": 56,
+  "speaker": "pobi",
+  "action": "high_arm_sway"
+ },
+ {
+  "start": 15,
+  "camera": "bowl",
+  "cast": [
+   "pobo",
+   "bobol"
+  ],
+  "text": "Masak-masakan!",
+  "face": 77,
+  "speaker": "pobo",
+  "action": "table_hold_talk"
+ },
+ {
+  "start": 18,
+  "camera": "low",
+  "cast": [
+   "bambang"
+  ],
+  "text": "Tenang, gantian.",
+  "face": 27,
+  "speaker": "bambang",
+  "action": "43_explain"
+ },
+ {
+  "start": 21,
+  "camera": "high",
+  "cast": [
+   "cupi"
+  ],
+  "text": "Semuanya aja?",
+  "face": 63,
+  "speaker": "cupi",
+  "action": "palms_respond"
+ },
+ {
+  "start": 24,
+  "camera": "close",
+  "cast": [
+   "naoki"
+  ],
+  "text": "Main bareng!",
+  "face": 8,
+  "speaker": "naoki",
+  "action": "idle"
+ },
+ {
+  "start": 27,
+  "camera": "city",
+  "cast": [
+   "naoki"
+  ],
+  "text": "Kota mainan!",
+  "face": 33,
+  "speaker": "naoki",
+  "action": "spin_star"
+ },
+ {
+  "start": 30,
+  "camera": "track",
+  "cast": [
+   "pobi",
+   "naoki",
+   "pobo"
+  ],
+  "text": "Taytay joget! Pobo masak!",
+  "face": 20,
+  "speaker": "naoki",
+  "action": "06_sway"
+ },
+ {
+  "start": 33,
+  "camera": "soup",
+  "cast": [
+   "pobo",
+   "ido"
+  ],
+  "text": "Sup bantal siap!",
+  "face": 77,
+  "speaker": "pobo",
+  "action": "table_hold_talk"
+ },
+ {
+  "start": 36,
+  "camera": "jump",
+  "cast": [
+   "poncat",
+   "naoki",
+   "pontu"
+  ],
+  "text": "Lewat sini, Yang Mulia!",
+  "face": 64,
+  "speaker": "poncat",
+  "action": "49_present"
+ },
+ {
+  "start": 39,
+  "camera": "dutch",
+  "cast": [
+   "pobi",
+   "belang"
+  ],
+  "text": "Panggungku!",
+  "face": 2,
+  "speaker": "belang",
+  "action": "high_arm_sway"
+ },
+ {
+  "start": 42,
+  "camera": "king",
+  "cast": [
+   "bambang"
+  ],
+  "text": "Raja Bambang!",
+  "face": 16,
+  "speaker": "bambang",
+  "action": "43_explain"
+ },
+ {
+  "start": 45,
+  "camera": "tower",
+  "cast": [
+   "naoki"
+  ],
+  "text": "Mahkota bantal!",
+  "face": 45,
+  "speaker": "naoki",
+  "action": "25_glance"
+ },
+ {
+  "start": 48,
+  "camera": "wish",
+  "cast": [
+   "belang",
+   "pobo",
+   "popo",
+   "bobol"
+  ],
+  "text": "Mau mahkotanya!",
+  "face": 74,
+  "speaker": "popo",
+  "action": "plead_hands_cheek"
+ },
+ {
+  "start": 51,
+  "camera": "steal",
+  "cast": [
+   "naoki",
+   "popo"
+  ],
+  "text": "Hei, Popo!",
+  "face": 5,
+  "speaker": "naoki",
+  "action": "run_chase"
+ },
+ {
+  "start": 54,
+  "camera": "chase",
+  "cast": [
+   "popo",
+   "belang",
+   "pobi",
+   "pobo"
+  ],
+  "text": "Tangkap Popo!",
+  "face": 24,
+  "speaker": "all",
+  "action": "run_chase"
+ },
+ {
+  "start": 57,
+  "camera": "trade",
+  "cast": [
+   "popo",
+   "pobo"
+  ],
+  "text": "Tukar dengan sup?",
+  "face": 37,
+  "speaker": "popo",
+  "action": "palms_respond"
+ },
+ {
+  "start": 60,
+  "camera": "circle",
+  "cast": [
+   "pobo"
+  ],
+  "text": "Aku raja! Aku dulu!",
+  "face": 46,
+  "speaker": "all",
+  "action": "43_explain"
+ },
+ {
+  "start": 63,
+  "camera": "quiet",
+  "cast": [
+   "ido"
+  ],
+  "text": "…aku di sini saja.",
+  "face": 9,
+  "speaker": "ido",
+  "action": "wait_left_behind"
+ },
+ {
+  "start": 66,
+  "camera": "look",
+  "cast": [
+   "naoki",
+   "cupi",
+   "ido"
+  ],
+  "text": "Naoki, lihat Ido…",
+  "face": 69,
+  "speaker": "cupi",
+  "action": "redirect_invite_lr"
+ },
+ {
+  "start": 69,
+  "camera": "shoulder",
+  "cast": [
+   "naoki",
+   "ireng"
+  ],
+  "text": "Raja mengajak semua main.",
+  "face": 51,
+  "speaker": "ireng",
+  "action": "eye_level_talk"
+ },
+ {
+  "start": 72,
+  "camera": "close",
+  "cast": [
+   "naoki"
+  ],
+  "text": "Semua jadi raja!",
+  "face": 8,
+  "speaker": "naoki",
+  "action": "idle"
+ },
+ {
+  "start": 75,
+  "camera": "give",
+  "cast": [
+   "naoki",
+   "belang",
+   "pobo"
+  ],
+  "text": "Raja Belang! Raja Pobo!",
+  "face": 41,
+  "speaker": "naoki",
+  "action": "head_pat_receive"
+ },
+ {
+  "start": 78,
+  "camera": "give",
+  "cast": [
+   "naoki",
+   "ido"
+  ],
+  "text": "Ido raja pertama!",
+  "face": 72,
+  "speaker": "ido",
+  "action": "head_pat_receive"
+ },
+ {
+  "start": 81,
+  "camera": "party",
+  "cast": [
+   "naoki"
+  ],
+  "text": "Rameee!",
+  "face": 7,
+  "speaker": "all",
+  "action": "high_arm_sway"
+ },
+ {
+  "start": 84,
+  "camera": "fall",
+  "cast": [
+   "naoki",
+   "popo",
+   "belang",
+   "cupi"
+  ],
+  "text": "Hahaha! Jatuh!",
+  "face": 15,
+  "speaker": "all",
+  "action": "side_dodge"
+ },
+ {
+  "start": 87,
+  "camera": "photo",
+  "cast": [
+   "naoki"
+  ],
+  "text": "Foto dulu!",
+  "face": 22,
+  "speaker": "naoki",
+  "action": "06_sway"
+ }
+]

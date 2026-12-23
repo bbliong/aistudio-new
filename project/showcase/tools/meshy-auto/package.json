@@ -8,7 +8,10 @@
     "start": "node auto.mjs",
     "login": "node auto.mjs --login-only",
     "plan": "node auto.mjs --dry-run",
-    "index": "node build_downloads_index.mjs"
+    "index": "node build_downloads_index.mjs",
+    "town": "node download-town.mjs --limit 100",
+    "town:next": "node download-town.mjs --limit 100 --offset 100 --out downloads/town-batch02",
+    "town:previews": "node download-town-previews.mjs"
   },
   "dependencies": {
     "playwright-core": "^1.66.1"

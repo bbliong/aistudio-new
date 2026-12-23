@@ -4,6 +4,8 @@ import { read, skeleton, writer } from "./glb.mjs";
 import { library } from "./library.mjs";
 import { mapper, sampleFaceExtras } from "./pose.mjs";
 import { repairWeights } from "./weights.mjs";
+import { MESHY_CATS_ENABLED } from "../../engine/showcase_catalog.js";
+import { mkdirSync } from "node:fs";
 
 // Sample the lower envelope of each limb in bind space. Only the vertical
 // component of skinning is needed to place a pose on the ground.
@@ -52,6 +54,8 @@ function ground({ doc, array }, rig) {
 const args = process.argv.slice(2);
 const arg = (k, def) => (args.includes(k) ? args[args.indexOf(k) + 1] : def);
 const charId = (arg("--char", "ido") || "ido").toLowerCase();
+if (!/^[a-z0-9_-]+$/.test(charId)) throw new Error("Invalid character id");
+const outputDir = MESHY_CATS_ENABLED ? `project/showcase/characters/${charId}` : `blender/out/meshy-cats/${charId}`;
 const charCap = charId.charAt(0).toUpperCase() + charId.slice(1);
 const restDir = arg("--rest", args[0] && !args[0].startsWith("--") ? args[0] : "");
 const feetList = (arg("--feet", charId === "bambang" ? "2" : "2,4") || "2,4")
@@ -134,7 +138,7 @@ function model(feet) {
       }
     };
   }
-  return { bake, save: () => output.save(`project/showcase/characters/${charId}/${charId}_meshy_${feet}.glb`) };
+  return { bake, save: () => output.save(`${outputDir}/${charId}_meshy_${feet}.glb`) };
 }
 
 const models = feetList.map((f) => model(f));
@@ -155,5 +159,7 @@ for (const item of library()) {
   }
   count += times.length;
 }
+mkdirSync(outputDir, { recursive: true });
+console.log("Output:", outputDir);
 for (const m of models) m.save();
 console.log(names.size, "actions per rig,", count, "resampled poses");

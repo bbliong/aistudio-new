@@ -6,7 +6,7 @@ Seluruh file model 3D, metadata, dan library animasi yang dipakai halaman showca
 - **`characters/<id>/`**:
   - **11 Kucing Halo** (`popo`, `bambang`, `belang`, `bobol`, `cupi`, `ido`, `ireng`, `pobi`, `pobo`, `poncat`, `pontu`):
     - `<id>_showcase.glb` + `<id>_showcase_meta.json` — Model showcase utama (**`0` animasi**), otomatis memuat `halo_showcase_anims.glb`.
-    - `<id>_meshy_2.glb` / `<id>_meshy_4.glb` — Dipakai halaman perbandingan `ido-meshy.html`.
+    - Varian kucing Meshy 2/4 kaki [diarsipkan sementara](../../not_used/meshy-cats/README.md). Produksi memakai [Naoki Jahil dan 11 kucing Halo Showcase](../../docs/animation-production/README.md).
   - **Naoki (`naoki/`)**:
     - `naoki_remesh.glb` + `naoki_2d_flat_meta.json` — Model showcase utama (**`0` animasi**), otomatis memuat `naoki_showcase_anims.glb`.
     - `naoki_remesh_meshy.glb` - **File bersih khusus upload ke Meshy** (`1` karakter tunggal, `1` mesh, `1` rig `31` bone, tekstur PNG, tanpa `NaokiPartnerIdo`, tanpa Draco/WebP, `0` animasi).

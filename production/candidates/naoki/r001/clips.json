@@ -1,0 +1,452 @@
+{
+  "contractVersion": "1.0",
+  "characterId": "naoki",
+  "revision": "r001",
+  "clips": [
+    {
+      "id": "naoki_jahil_transition",
+      "library": "internal",
+      "sourceIndex": 0,
+      "sourceName": "Senyum ke Jahil Asli",
+      "duration": 4.5417,
+      "rig": "mixamo_multi",
+      "tracks": 727,
+      "mask": "full_stage_transition",
+      "rootMode": "staged_hips",
+      "loop": true,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 4.5417,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 2.25
+      },
+      "status": "approved",
+      "reason": "Verified 7-skin transition Senyum -> Jahil -> Senyum with internal Face3D reset"
+    },
+    {
+      "id": "naoki_angry",
+      "library": "internal",
+      "sourceIndex": 1,
+      "sourceName": "Naoki_Angry",
+      "duration": 3,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.5
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_pout",
+      "library": "internal",
+      "sourceIndex": 2,
+      "sourceName": "Naoki_Pout",
+      "duration": 3.2083,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3.2083,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.604
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_sad",
+      "library": "internal",
+      "sourceIndex": 3,
+      "sourceName": "Naoki_Sad",
+      "duration": 3.4167,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3.4167,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.708
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_cry",
+      "library": "internal",
+      "sourceIndex": 4,
+      "sourceName": "Naoki_Cry",
+      "duration": 3.5833,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3.5833,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.792
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_fear",
+      "library": "internal",
+      "sourceIndex": 5,
+      "sourceName": "Naoki_Fear",
+      "duration": 3.2083,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3.2083,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.604
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_surprised",
+      "library": "internal",
+      "sourceIndex": 6,
+      "sourceName": "Naoki_Surprised",
+      "duration": 2.7917,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 2.7917,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.396
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_laugh",
+      "library": "internal",
+      "sourceIndex": 7,
+      "sourceName": "Naoki_Laugh",
+      "duration": 3.4167,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3.4167,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.708
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_starstruck",
+      "library": "internal",
+      "sourceIndex": 8,
+      "sourceName": "Naoki_Starstruck",
+      "duration": 3.4167,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3.4167,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.708
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_shy",
+      "library": "internal",
+      "sourceIndex": 9,
+      "sourceName": "Naoki_Shy",
+      "duration": 3.2083,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3.2083,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.604
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_skeptical",
+      "library": "internal",
+      "sourceIndex": 10,
+      "sourceName": "Naoki_Skeptical",
+      "duration": 3,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.5
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_confused",
+      "library": "internal",
+      "sourceIndex": 11,
+      "sourceName": "Naoki_Confused",
+      "duration": 3.2083,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3.2083,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.604
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_sleepy",
+      "library": "internal",
+      "sourceIndex": 12,
+      "sourceName": "Naoki_Sleepy",
+      "duration": 3.5833,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3.5833,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.792
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "naoki_dizzy",
+      "library": "internal",
+      "sourceIndex": 13,
+      "sourceName": "Naoki_Dizzy",
+      "duration": 3.4167,
+      "rig": "mixamo_multi",
+      "tracks": 716,
+      "mask": "full_body_and_face3d",
+      "rootMode": "in_place",
+      "loop": false,
+      "contactWindows": [
+        {
+          "start": 0,
+          "end": 3.4167,
+          "contacts": [
+            "foot_L",
+            "foot_R",
+            "toe_L",
+            "toe_R"
+          ]
+        }
+      ],
+      "markers": {
+        "peak": 1.708
+      },
+      "status": "approved",
+      "reason": "Verified internal curated body + Face3D expression clip on SmartRigArmature"
+    },
+    {
+      "id": "gangnamstyle",
+      "library": "naoki_meshy_raw_anims",
+      "sourceIndex": 656,
+      "sourceName": "AN_Mixamo_GangnamStyle",
+      "duration": 12.375,
+      "rig": "mixamo_human_retargeted",
+      "tracks": 20,
+      "mask": "full_body_with_arm_clearance",
+      "rootMode": "in_place",
+      "loop": true,
+      "contactWindows": [],
+      "markers": {
+        "lassoPeak": 4.64,
+        "hipSway": 9.28
+      },
+      "retarget": "adaptMixamoDanceArms",
+      "status": "approved",
+      "reason": "Retargeted to all 7 skins with adaptMixamoDanceArms clearance for chibi head and wide hoodie"
+    },
+    {
+      "id": "macarenadance",
+      "library": "naoki_meshy_raw_anims",
+      "sourceIndex": 663,
+      "sourceName": "AN_Mixamo_MacarenaDance",
+      "duration": 8.25,
+      "rig": "mixamo_human_retargeted",
+      "tracks": 20,
+      "mask": "full_body_with_arm_clearance",
+      "rootMode": "in_place",
+      "loop": true,
+      "contactWindows": [],
+      "markers": {
+        "handsNearCheeks": 4.125
+      },
+      "retarget": "adaptMixamoDanceArms",
+      "status": "approved",
+      "reason": "Retargeted to all 7 skins with adaptMixamoDanceArms clearance for chibi head and wide hoodie"
+    }
+  ]
+}

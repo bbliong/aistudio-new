@@ -1,0 +1,675 @@
+{
+  "libraries": {
+    "halo_showcase_anims": {
+      "sha256": "de9d87e4a1a836c7b9e09facee18cb2868107eb017b6745c653eb84b1b28e3a2",
+      "bytes": 13261392,
+      "meshCount": 0,
+      "skinJointCounts": [],
+      "namedMorphCount": 0,
+      "animationCount": 154,
+      "channels": {
+        "body": 154,
+        "weights": 0,
+        "mixed": 0,
+        "static": 0
+      },
+      "names": [
+        "Hips",
+        "Spine",
+        "Chest",
+        "Head",
+        "Brow.L",
+        "Brow.R",
+        "Ear.L",
+        "EarTip.L",
+        "Ear.R",
+        "EarTip.R",
+        "Gaze",
+        "UpperArm.L",
+        "Forearm.L",
+        "Hand.L",
+        "UpperArm.R",
+        "Forearm.R",
+        "Hand.R",
+        "Tail.01",
+        "Tail.02",
+        "Tail.03",
+        "Tail.04",
+        "Thigh.L",
+        "Shin.L",
+        "Foot.L",
+        "Thigh.R",
+        "Shin.R",
+        "Foot.R",
+        "IK_Foot.L",
+        "IK_Foot.R",
+        "Shoulder.L",
+        "FingerIndex1.L",
+        "FingerIndex2.L",
+        "FingerMiddle1.L",
+        "FingerMiddle2.L",
+        "FingerPinky1.L",
+        "FingerPinky2.L",
+        "FingerThumb1.L",
+        "FingerThumb2.L",
+        "Shoulder.R",
+        "FingerIndex1.R",
+        "FingerIndex2.R",
+        "FingerMiddle1.R",
+        "FingerMiddle2.R",
+        "FingerPinky1.R",
+        "FingerPinky2.R",
+        "FingerThumb1.R",
+        "FingerThumb2.R",
+        "IK_Hand.L",
+        "IK_Hand.R",
+        "Pole_Knee.L",
+        "Pole_Knee.R",
+        "Root",
+        "Pole_Elbow.L",
+        "Pole_Elbow.R"
+      ],
+      "duplicateClipNames": {}
+    },
+    "halo_face_anims": {
+      "sha256": "8ac5087f2fb2aa6d5e79b0759d04a3b014ed490dd8b3c9c6cbc527cc1e5fff0d",
+      "bytes": 2480948,
+      "meshCount": 7,
+      "skinJointCounts": [
+        54
+      ],
+      "namedMorphCount": 20,
+      "animationCount": 81,
+      "channels": {
+        "body": 80,
+        "weights": 1,
+        "mixed": 0,
+        "static": 0
+      },
+      "names": [
+        "Brow.L",
+        "Brow.R",
+        "Ear.L",
+        "Ear.R",
+        "Gaze",
+        "EarTip.L",
+        "EarTip.R",
+        "SM_Rongga mulut"
+      ],
+      "duplicateClipNames": {}
+    },
+    "naoki_meshy_raw_anims": {
+      "sha256": "f2024bb027150c4b630125eb422754c8b2a1113e703befc0ed1ea2e5d234c70e",
+      "bytes": 50544328,
+      "meshCount": 0,
+      "skinJointCounts": [],
+      "namedMorphCount": 0,
+      "animationCount": 688,
+      "channels": {
+        "body": 688,
+        "weights": 0,
+        "mixed": 0,
+        "static": 0
+      },
+      "names": [
+        "mixamorig:Head",
+        "mixamorig:Neck",
+        "mixamorig:LeftHandMiddle3",
+        "mixamorig:LeftHandMiddle2",
+        "mixamorig:LeftHandMiddle1",
+        "mixamorig:LeftHandThumb3",
+        "mixamorig:LeftHandThumb2",
+        "mixamorig:LeftHandThumb1",
+        "mixamorig:LeftHand",
+        "mixamorig:LeftForeArm",
+        "mixamorig:LeftArm",
+        "mixamorig:LeftShoulder",
+        "mixamorig:RightHandMiddle3",
+        "mixamorig:RightHandMiddle2",
+        "mixamorig:RightHandMiddle1",
+        "mixamorig:RightHandThumb3",
+        "mixamorig:RightHandThumb2",
+        "mixamorig:RightHandThumb1",
+        "mixamorig:RightHand",
+        "mixamorig:RightForeArm",
+        "mixamorig:RightArm",
+        "mixamorig:RightShoulder",
+        "mixamorig:Spine1",
+        "mixamorig:Spine",
+        "mixamorig:LeftToeBase",
+        "mixamorig:LeftFoot",
+        "mixamorig:LeftLeg",
+        "mixamorig:LeftUpLeg",
+        "mixamorig:RightToeBase",
+        "mixamorig:RightFoot",
+        "mixamorig:RightLeg",
+        "mixamorig:RightUpLeg",
+        "mixamorig:Hips",
+        "mixamorig:Spine2"
+      ],
+      "duplicateClipNames": {}
+    }
+  },
+  "characters": [
+    {
+      "id": "popo",
+      "showcase": "/project/showcase/characters/popo/popo_showcase.glb",
+      "movie": "/project/showcase/characters/popo/popo_showcase.glb",
+      "sameAsset": true,
+      "bindings": [
+        {
+          "id": "halo_showcase_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        },
+        {
+          "id": "halo_face_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        }
+      ]
+    },
+    {
+      "id": "cupi",
+      "showcase": "/project/showcase/characters/cupi/cupi_showcase.glb",
+      "movie": "/project/showcase/characters/cupi/cupi_showcase.glb",
+      "sameAsset": true,
+      "bindings": [
+        {
+          "id": "halo_showcase_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        },
+        {
+          "id": "halo_face_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        }
+      ]
+    },
+    {
+      "id": "bambang",
+      "showcase": "/project/showcase/characters/bambang/bambang_showcase.glb",
+      "movie": "/project/showcase/characters/bambang/bambang_showcase.glb",
+      "sameAsset": true,
+      "bindings": [
+        {
+          "id": "halo_showcase_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        },
+        {
+          "id": "halo_face_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        }
+      ]
+    },
+    {
+      "id": "belang",
+      "showcase": "/project/showcase/characters/belang/belang_showcase.glb",
+      "movie": "/project/showcase/characters/belang/belang_showcase.glb",
+      "sameAsset": true,
+      "bindings": [
+        {
+          "id": "halo_showcase_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        },
+        {
+          "id": "halo_face_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        }
+      ]
+    },
+    {
+      "id": "bobol",
+      "showcase": "/project/showcase/characters/bobol/bobol_showcase.glb",
+      "movie": "/project/showcase/characters/bobol/bobol_showcase.glb",
+      "sameAsset": true,
+      "bindings": [
+        {
+          "id": "halo_showcase_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        },
+        {
+          "id": "halo_face_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        }
+      ]
+    },
+    {
+      "id": "ido",
+      "showcase": "/project/showcase/characters/ido/ido_showcase.glb",
+      "movie": "/project/showcase/characters/ido/ido_showcase.glb",
+      "sameAsset": true,
+      "bindings": [
+        {
+          "id": "halo_showcase_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        },
+        {
+          "id": "halo_face_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        }
+      ]
+    },
+    {
+      "id": "ireng",
+      "showcase": "/project/showcase/characters/ireng/ireng_showcase.glb",
+      "movie": "/project/showcase/characters/ireng/ireng_showcase.glb",
+      "sameAsset": true,
+      "bindings": [
+        {
+          "id": "halo_showcase_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        },
+        {
+          "id": "halo_face_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        }
+      ]
+    },
+    {
+      "id": "pobi",
+      "showcase": "/project/showcase/characters/pobi/pobi_showcase.glb",
+      "movie": "/project/showcase/characters/pobi/pobi_showcase.glb",
+      "sameAsset": true,
+      "bindings": [
+        {
+          "id": "halo_showcase_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        },
+        {
+          "id": "halo_face_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        }
+      ]
+    },
+    {
+      "id": "pobo",
+      "showcase": "/project/showcase/characters/pobo/pobo_showcase.glb",
+      "movie": "/project/showcase/characters/pobo/pobo_showcase.glb",
+      "sameAsset": true,
+      "bindings": [
+        {
+          "id": "halo_showcase_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        },
+        {
+          "id": "halo_face_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        }
+      ]
+    },
+    {
+      "id": "poncat",
+      "showcase": "/project/showcase/characters/poncat/poncat_showcase.glb",
+      "movie": "/project/showcase/characters/poncat/poncat_showcase.glb",
+      "sameAsset": true,
+      "bindings": [
+        {
+          "id": "halo_showcase_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        },
+        {
+          "id": "halo_face_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        }
+      ]
+    },
+    {
+      "id": "pontu",
+      "showcase": "/project/showcase/characters/pontu/pontu_showcase.glb",
+      "movie": "/project/showcase/characters/pontu/pontu_showcase.glb",
+      "sameAsset": true,
+      "bindings": [
+        {
+          "id": "halo_showcase_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        },
+        {
+          "id": "halo_face_anims",
+          "unresolved": {},
+          "ambiguous": {}
+        }
+      ]
+    },
+    {
+      "id": "naoki",
+      "showcase": "/project/showcase/characters/naoki/naoki-senyum-ke-jahil-3d.glb",
+      "movie": "/project/showcase/characters/naoki/naoki_final.glb",
+      "sameAsset": false,
+      "bindings": [
+        {
+          "id": "naoki_meshy_raw_anims",
+          "unresolved": {},
+          "ambiguous": {
+            "mixamorig:Head": [
+              18,
+              56,
+              94,
+              132,
+              170,
+              208,
+              245
+            ],
+            "mixamorig:Neck": [
+              19,
+              57,
+              95,
+              133,
+              171,
+              209,
+              246
+            ],
+            "mixamorig:LeftHandMiddle3": [
+              8,
+              46,
+              84,
+              122,
+              160,
+              198,
+              235
+            ],
+            "mixamorig:LeftHandMiddle2": [
+              9,
+              47,
+              85,
+              123,
+              161,
+              199,
+              236
+            ],
+            "mixamorig:LeftHandMiddle1": [
+              10,
+              48,
+              86,
+              124,
+              162,
+              200,
+              237
+            ],
+            "mixamorig:LeftHandThumb3": [
+              11,
+              49,
+              87,
+              125,
+              163,
+              201,
+              238
+            ],
+            "mixamorig:LeftHandThumb2": [
+              12,
+              50,
+              88,
+              126,
+              164,
+              202,
+              239
+            ],
+            "mixamorig:LeftHandThumb1": [
+              13,
+              51,
+              89,
+              127,
+              165,
+              203,
+              240
+            ],
+            "mixamorig:LeftHand": [
+              14,
+              52,
+              90,
+              128,
+              166,
+              204,
+              241
+            ],
+            "mixamorig:LeftForeArm": [
+              15,
+              53,
+              91,
+              129,
+              167,
+              205,
+              242
+            ],
+            "mixamorig:LeftArm": [
+              16,
+              54,
+              92,
+              130,
+              168,
+              206,
+              243
+            ],
+            "mixamorig:LeftShoulder": [
+              17,
+              55,
+              93,
+              131,
+              169,
+              207,
+              244
+            ],
+            "mixamorig:RightHandMiddle3": [
+              20,
+              58,
+              96,
+              134,
+              172,
+              210,
+              247
+            ],
+            "mixamorig:RightHandMiddle2": [
+              21,
+              59,
+              97,
+              135,
+              173,
+              211,
+              248
+            ],
+            "mixamorig:RightHandMiddle1": [
+              22,
+              60,
+              98,
+              136,
+              174,
+              212,
+              249
+            ],
+            "mixamorig:RightHandThumb3": [
+              23,
+              61,
+              99,
+              137,
+              175,
+              213,
+              250
+            ],
+            "mixamorig:RightHandThumb2": [
+              24,
+              62,
+              100,
+              138,
+              176,
+              214,
+              251
+            ],
+            "mixamorig:RightHandThumb1": [
+              25,
+              63,
+              101,
+              139,
+              177,
+              215,
+              252
+            ],
+            "mixamorig:RightHand": [
+              26,
+              64,
+              102,
+              140,
+              178,
+              216,
+              253
+            ],
+            "mixamorig:RightForeArm": [
+              27,
+              65,
+              103,
+              141,
+              179,
+              217,
+              254
+            ],
+            "mixamorig:RightArm": [
+              28,
+              66,
+              104,
+              142,
+              180,
+              218,
+              255
+            ],
+            "mixamorig:RightShoulder": [
+              29,
+              67,
+              105,
+              143,
+              181,
+              219,
+              256
+            ],
+            "mixamorig:Spine1": [
+              31,
+              69,
+              107,
+              145,
+              183,
+              221,
+              258
+            ],
+            "mixamorig:Spine": [
+              32,
+              70,
+              108,
+              146,
+              184,
+              222,
+              259
+            ],
+            "mixamorig:LeftToeBase": [
+              0,
+              38,
+              76,
+              114,
+              152,
+              190,
+              227
+            ],
+            "mixamorig:LeftFoot": [
+              1,
+              39,
+              77,
+              115,
+              153,
+              191,
+              228
+            ],
+            "mixamorig:LeftLeg": [
+              2,
+              40,
+              78,
+              116,
+              154,
+              192,
+              229
+            ],
+            "mixamorig:LeftUpLeg": [
+              3,
+              41,
+              79,
+              117,
+              155,
+              193,
+              230
+            ],
+            "mixamorig:RightToeBase": [
+              4,
+              42,
+              80,
+              118,
+              156,
+              194,
+              231
+            ],
+            "mixamorig:RightFoot": [
+              5,
+              43,
+              81,
+              119,
+              157,
+              195,
+              232
+            ],
+            "mixamorig:RightLeg": [
+              6,
+              44,
+              82,
+              120,
+              158,
+              196,
+              233
+            ],
+            "mixamorig:RightUpLeg": [
+              7,
+              45,
+              83,
+              121,
+              159,
+              197,
+              234
+            ],
+            "mixamorig:Hips": [
+              33,
+              71,
+              109,
+              147,
+              185,
+              223,
+              260
+            ],
+            "mixamorig:Spine2": [
+              30,
+              68,
+              106,
+              144,
+              182,
+              220,
+              257
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "movieFiltersMeshByOldName": true,
+  "note": "Exact node names only. A node match does not prove rig or morph compatibility. Body means any varying transform, including face bones."
+}

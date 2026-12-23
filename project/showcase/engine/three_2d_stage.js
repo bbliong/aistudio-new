@@ -5,6 +5,7 @@ import { FINGER_NAMES, fingerCurlDegrees, fingerPreset, pawPointAmount, resolveF
 import { FINGER_INK } from "./finger_ink.js";
 import { fitHaloPaw, markPawCreases, pawCreases } from "./halo_paw.js?v=5";
 import { flatNaokiExpression, naokiPerformance } from "./naoki_face.js";
+import { evaluateNaokiJahilPerformance } from "./naoki_jahil.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
@@ -1130,6 +1131,12 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   let rootBone = null;
   let hipsBone = null;
   let hipsRestPos = new THREE.Vector3(0, 0.72, 0);
+  const standaloneBones = new Map();
+  const standalonePrimaryBoneNames = new Map();
+  const standaloneRigInitialScales = new Map();
+  const standaloneMorphMeshes = [];
+  let embeddedStandaloneClipNames = new Set();
+  const standaloneFaceUpdaters = [];
   let bodyMesh = null;
   let browMesh = null;
   let lidsMesh = null;
@@ -1275,15 +1282,22 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     rigLibraryClips = new Map();
     activeClipName = null;
     meshyBody = null;
+    standaloneBones.clear();
+    standalonePrimaryBoneNames.clear();
+    standaloneRigInitialScales.clear();
+    standaloneMorphMeshes.length = 0;
+    embeddedStandaloneClipNames = new Set();
+    standaloneFaceUpdaters.length = 0;
 
     const human = meta?.rigType === "naoki_human";
     const isHaloCat = meta?.rigType === "halo_cat";
+    const isStandalonePbr = meta?.rigType === "naoki_standalone_pbr";
     if (isHaloCat && !meta?.pawBaked && !meta.id?.startsWith("naoki") && !haloPaw) {
       haloPaw = await (await fetch("/project/showcase/characters/halo-paw.json")).json();
     }
     const [outlineTex, fallbackBodyTex, fallbackEyeTex] = await Promise.all([
       meta.outlineTexture ? texLoader.loadAsync(meta.outlineTexture) : Promise.resolve(null),
-      ...(isHaloCat || human ? [] : [
+      ...(isHaloCat || human || isStandalonePbr ? [] : [
         texLoader.loadAsync("/references/characters/bingo/Body.png"),
         texLoader.loadAsync("/references/characters/bingo/Bingo_Eye.png"),
       ]),
@@ -1322,6 +1336,39 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     // finger sub-id ink (mode 3); with plain mode 1 that branch never fired
     // and her fingers merged into one lobe.
     compUniforms.uHaloInnerLines.value = human ? 2 : meshyAsset ? 3 : isHaloCat ? 1 : 0;
+    const addMeshyStudioLights = (targetRoot) => {
+      const key = new THREE.DirectionalLight(0xffffff, 0.72);
+      key.position.set(2.0, 4.2, 5.2);
+      const fill = new THREE.DirectionalLight(0xf6f8ff, 0.58);
+      fill.position.set(-3.5, 2.2, 3.2);
+      const rim = new THREE.DirectionalLight(0xfff4ea, 0.25);
+      rim.position.set(-1.5, 3.0, -4.0);
+      targetRoot.add(key, fill, rim, new THREE.HemisphereLight(0xffffff, 0xf7f1ec, 2.1));
+    };
+    const applyMeshyStudioPbr = (mat) => {
+      if (!mat) return mat;
+      if (mat.normalScale) mat.normalScale.set(0.45, 0.45);
+      mat.customProgramCacheKey = () => "naoki-meshy-studio-v1";
+      mat.onBeforeCompile = (shader) => {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          "#include <colorspace_fragment>",
+          `
+            vec3 baseCol = max(diffuseColor.rgb, vec3(0.0));
+            vec3 litCol = max(gl_FragColor.rgb, vec3(0.0));
+            vec3 c = mix(baseCol, litCol, 0.38);
+            vec3 hi = max(c - vec3(0.85), vec3(0.0));
+            c = min(c, vec3(0.85)) + hi / (vec3(1.0) + 1.4 * hi);
+            gl_FragColor.rgb = sRGBTransferOETF(vec4(clamp(c, 0.0, 1.0), 1.0)).rgb;
+          `,
+        );
+      };
+      mat.needsUpdate = true;
+      return mat;
+    };
+    if (isStandalonePbr) addMeshyStudioLights(root);
+    const patchedStandaloneMats = new Set();
+    const seenStandaloneSkeletons = new Set();
+    const seenStandaloneBones = new Set();
     let capturedSkeleton = null;
     root.traverse((obj) => {
       // Badan Meshy, donor tangan, dan partner Ido ada di GLB yang sama;
@@ -1339,6 +1386,9 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       if (obj.isBone && obj.name === "Hips") {
         hipsBone = obj;
       }
+      if (isStandalonePbr && (obj.scale.x < 0.01 || /Armature|Rig/i.test(obj.name))) {
+        standaloneRigInitialScales.set(obj, obj.scale.clone());
+      }
       if (!obj.isMesh) return;
       if (obj.isSkinnedMesh && obj.skeleton && !capturedSkeleton) {
         capturedSkeleton = obj.skeleton;
@@ -1349,6 +1399,52 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       // Shell kontur inverted-hull tangan (untuk render Blender) opaque di
       // Three dan menutupi tangan; outline showcase dari mask shader.
       if (/TanganKontur/i.test(obj.name)) { obj.visible = false; return; }
+
+      if (isStandalonePbr) {
+        obj.layers.enableAll();
+        const origMat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) {
+          if (!m || patchedStandaloneMats.has(m)) continue;
+          patchedStandaloneMats.add(m);
+          applyMeshyStudioPbr(m);
+        }
+        if (obj.morphTargetDictionary) {
+          standaloneMorphMeshes.push(obj);
+        }
+        let isPrimarySenyum = false;
+        for (let p = obj; p; p = p.parent) {
+          if (p.name === "Naoki_Senyum") { isPrimarySenyum = true; break; }
+        }
+        if (obj.isSkinnedMesh && obj.skeleton && !seenStandaloneSkeletons.has(obj.skeleton)) {
+          seenStandaloneSkeletons.add(obj.skeleton);
+          for (const b of obj.skeleton.bones) {
+            if (!b) continue;
+            const normKey = b.name.replace(/:/g, "").replace(/_\d+$/, "");
+            if (isPrimarySenyum) {
+              standalonePrimaryBoneNames.set(normKey, b.name);
+              if (normKey === "mixamorigHips") hipsBone = b;
+            }
+            if (seenStandaloneBones.has(b)) continue;
+            seenStandaloneBones.add(b);
+            let list = standaloneBones.get(normKey);
+            if (!list) {
+              list = [];
+              standaloneBones.set(normKey, list);
+            }
+            list.push({ bone: b, restPos: b.position.clone(), restQuat: b.quaternion.clone() });
+          }
+        }
+        if (/Naoki_Face3D/i.test(obj.name) || /Naoki_Face3D/i.test(origMat?.name || "")) {
+          nonMaskObjects.push(obj);
+        } else {
+          beautyMats.set(obj, origMat);
+          const mask = createOutlineMaskMaterial(outlineTex, 0.25, meta.outlineColor);
+          mask.side = origMat?.side ?? THREE.FrontSide;
+          maskMats.set(obj, mask);
+        }
+        return;
+      }
 
       if (isHaloCat || human) {
         const meshName = obj.name || name;
@@ -1499,31 +1595,13 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
         // Soft "Meshy preview" studio: cahaya studio lembut (key/fill/rim + hemisphere),
         // normal map diredam, dan kurva warna mempertahankan kecerahan asli baseColor
         // sambil menjaga shading 3D lembut di pipeline 2D.
-        const key = new THREE.DirectionalLight(0xffffff, 0.72);
-        key.position.set(2.0, 4.2, 5.2);
-        const fill = new THREE.DirectionalLight(0xf6f8ff, 0.58);
-        fill.position.set(-3.5, 2.2, 3.2);
-        const rim = new THREE.DirectionalLight(0xfff4ea, 0.25);
-        rim.position.set(-1.5, 3.0, -4.0);
-        root.add(key, fill, rim, new THREE.HemisphereLight(0xffffff, 0xf7f1ec, 2.1));
-        body.material.normalScale.set(0.45, 0.45);
-        body.material.onBeforeCompile = (shader) => {
-          // Renderer uses LinearSRGBColorSpace for unlit 2D shaders; encode lit PBR to display sRGB.
-          // Padukan baseColor asli (diffuseColor) dengan lit PBR lembut agar kulit/popok tetap cerah
-          // sesuai tekstur asli tanpa mengabukan rambut atau menghilangkan volume 3D.
-          shader.fragmentShader = shader.fragmentShader.replace(
-            "#include <colorspace_fragment>",
-            `
-              vec3 baseCol = max(diffuseColor.rgb, vec3(0.0));
-              vec3 litCol = max(gl_FragColor.rgb, vec3(0.0));
-              vec3 c = mix(baseCol, litCol, 0.38);
-              vec3 hi = max(c - vec3(0.85), vec3(0.0));
-              c = min(c, vec3(0.85)) + hi / (vec3(1.0) + 1.4 * hi);
-              gl_FragColor.rgb = sRGBTransferOETF(vec4(clamp(c, 0.0, 1.0), 1.0)).rgb;
-            `,
-          );
-        };
-        body.material.needsUpdate = true;
+        addMeshyStudioLights(root);
+        applyMeshyStudioPbr(body.material);
+        body.updateExpression = attachNaokiActing(body.material, {
+          pbrLinear: true,
+          keepOriginalScan: true,
+          restScale: meta.originalMeshy && !meta.glb.includes("naoki_remesh") ? 1 / 0.95 : 1.0,
+        });
       } else {
         // Meshy islands have very narrow gutters. Coarser mip levels bleed
         // unrelated fabric and hair colours into the cheek and forehead.
@@ -1691,6 +1769,9 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     }
     mixer = new THREE.AnimationMixer(root);
     defaultClips = gltf.animations || [];
+    if (isStandalonePbr) {
+      embeddedStandaloneClipNames = new Set(defaultClips.map((c) => c.name));
+    }
     const autoLibUrl = !options.skipAnimationLibrary
       ? (meta?.animationLibrary || (defaultClips.length === 0
           ? (meta?.id === "naoki_2d_flat" || meta?.glb?.includes("naoki_remesh")
@@ -1756,12 +1837,105 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       entry.bone.position.copy(entry.restPos);
       entry.bone.quaternion.copy(entry.restQuat);
     }
+    for (const [rigObj, s] of standaloneRigInitialScales.entries()) {
+      rigObj.scale.copy(s);
+    }
+    for (const entries of standaloneBones.values()) {
+      for (const entry of entries) {
+        entry.bone.position.copy(entry.restPos);
+        entry.bone.quaternion.copy(entry.restQuat);
+      }
+    }
   }
 
   function resetAllMorphs() {
-    for (const m of [bodyMesh, browMesh, lidsMesh]) {
+    for (const m of [bodyMesh, browMesh, lidsMesh, ...standaloneMorphMeshes]) {
       if (m && m.morphTargetInfluences) {
         m.morphTargetInfluences.fill(0);
+      }
+    }
+  }
+
+  function applyStandaloneMorphTargets(face, mouth) {
+    if (!standaloneMorphMeshes.length) return;
+    const clamp01 = (v) => Math.max(0, Math.min(1, v || 0));
+    const f = face || {};
+    const m = mouth || {};
+    const amt = (...keys) => Math.min(1, keys.reduce((s, k) => s + (m[k] || 0), 0));
+
+    const gx = (f.eyeLookX ?? 0) / 0.048;
+    const gy = (f.eyeLookY ?? 0) / 0.040;
+    const btl = f.eyesClosed ? 0 : (f.blinkTopL ?? 1);
+    const btr = f.eyesClosed ? 0 : (f.blinkTopR ?? 1);
+    const bbl = f.blinkBotL ?? 0.9;
+    const bbr = f.blinkBotR ?? 0.9;
+    const closedL = clamp01(1 - btl);
+    const closedR = clamp01(1 - btr);
+    const lowerL = clamp01(1 - bbl / 0.9);
+    const lowerR = clamp01(1 - bbr / 0.9);
+    const mood = f.mood || "neutral";
+    const inten = f.intensity ?? 1.0;
+
+    const mOpen = Math.min(1, amt("Jaw Open", "Mouth A", "Quiver") + 0.5 * amt("Mouth E", "Jaw Mid", "Mouth L") + 0.25 * amt("Mouth TD", "Mouth I"));
+    const mLaugh = amt("Laugh", "Tertawa");
+    const mO = Math.min(1, amt("Mouth O") + 0.75 * amt("Mouth U"));
+    const mSnarl = Math.min(1, amt("Snarl", "Grin") + (mood === "angry" ? 0.45 * inten : 0));
+    const mFrown = Math.min(1, amt("Frown") + (mood === "sad" || mood === "cry" ? 0.4 * inten : 0));
+    const mSmile = amt("Smile", "Smirk.L", "Smirk.R");
+
+    const anyEye = Math.abs(gx) > 0.02 || Math.abs(gy) > 0.02 || closedL > 0.04 || closedR > 0.04 ||
+      lowerL > 0.04 || lowerR > 0.04 || mood === "fear" || (f.sparkle ?? 0) > 0.02 ||
+      (f.squntL ?? 0) > 0.04 || (f.squntR ?? 0) > 0.04;
+    const anyMouth = Math.max(mOpen, mLaugh, mO, mSnarl, mFrown, mSmile) > 0.03;
+
+    const bLift = clamp01((f.browLift ?? 0) / 0.018);
+    const bDrop = clamp01(-(f.browLift ?? 0) / 0.014);
+    const bAngry = clamp01(-(f.browTilt ?? 0) / 0.028);
+    const bSad = clamp01((f.browTilt ?? 0) / 0.024);
+    const bAsym = (f.browAsym ?? 0) / 0.016;
+
+    const weights = {
+      EyeActive: anyEye ? 1 : 0,
+      LookLeft: clamp01(-gx),
+      LookRight: clamp01(gx),
+      LookUp: clamp01(gy),
+      LookDown: clamp01(-gy),
+      PupilShrink: mood === "fear" ? clamp01(inten) : 0,
+      EyeSparkle: clamp01(f.sparkle ?? 0),
+      BlinkTop_L: closedL > 0.45 ? clamp01((closedL - 0.45) / 0.55) : 0,
+      BlinkTop_R: closedR > 0.45 ? clamp01((closedR - 0.45) / 0.55) : 0,
+      HalfLidTop_L: closedL <= 0.45 ? clamp01(closedL / 0.45) : clamp01(1 - (closedL - 0.45) / 0.55),
+      HalfLidTop_R: closedR <= 0.45 ? clamp01(closedR / 0.45) : clamp01(1 - (closedR - 0.45) / 0.55),
+      BlinkBot_L: lowerL,
+      BlinkBot_R: lowerR,
+      LidAngry: mood === "angry" ? clamp01(inten) : 0,
+      LidSad: (mood === "sad" || mood === "cry") ? clamp01(inten) : 0,
+      LidHappy: (mood === "laugh" || mood === "shy") ? clamp01(inten * 0.85) : 0,
+      Tears: mood === "cry" ? clamp01(inten) : 0,
+      Blush: mood === "shy" ? clamp01(inten) : mood === "laugh" ? clamp01(inten * 0.5) : 0,
+      MouthActive: anyMouth ? 1 : 0,
+      MouthOpen: (mLaugh > 0.2 || mO > 0.2 || mSnarl > 0.2) ? 0 : mOpen,
+      MouthLaugh: mLaugh,
+      MouthO: mO,
+      MouthSnarl: mSnarl,
+      MouthFrown: mFrown * (1 - 0.5 * mOpen),
+      SmileSmall: (mOpen > 0.1 || mLaugh > 0.1 || mO > 0.1 || mSnarl > 0.1 || mFrown > 0.1) ? 0 : mSmile,
+      BrowLift_L: clamp01(bLift + Math.max(0, bAsym)),
+      BrowLift_R: clamp01(bLift + Math.max(0, -bAsym)),
+      BrowDrop_L: clamp01(bDrop + Math.max(0, -bAsym)),
+      BrowDrop_R: clamp01(bDrop + Math.max(0, bAsym)),
+      BrowAngry_L: bAngry,
+      BrowAngry_R: bAngry,
+      BrowSad_L: bSad,
+      BrowSad_R: bSad,
+    };
+
+    for (const mesh of standaloneMorphMeshes) {
+      const dict = mesh.morphTargetDictionary;
+      const inf = mesh.morphTargetInfluences;
+      if (!dict || !inf) continue;
+      for (const [k, v] of Object.entries(weights)) {
+        if (k in dict) inf[dict[k]] = v;
       }
     }
   }
@@ -2120,23 +2294,56 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       }
       prevManualBoneKeys = [];
     }
+    const hasBakedJahil = actions.some((a) => a.getClip()?.tracks?.some((t) => /mixamorig.*quaternion$/i.test(t.name)));
+    const isStandalone = meta?.rigType === "naoki_standalone_pbr" && standaloneBones.size > 0;
+    const isJahilPerf = isStandalone && activeClipName === "Senyum ke Jahil Asli" && !hasBakedJahil;
+    if (isStandalone) {
+      for (const entries of standaloneBones.values()) {
+        for (const entry of entries) {
+          entry.bone.position.copy(entry.restPos);
+          entry.bone.quaternion.copy(entry.restQuat);
+        }
+      }
+    }
     if (mixer && (actions.length > 0 || faceLayerAction)) {
+      const jahilPerf = isJahilPerf ? evaluateNaokiJahilPerformance(evalTime, duration) : null;
       for (const act of actions) {
-        act.time = evalTime;
+        act.time = jahilPerf ? jahilPerf.clipTime : evalTime;
       }
       if (faceLayerAction) {
         const fDur = Math.max(0.1, faceLayerAction.getClip()?.duration || 2.0);
         faceLayerAction.time = evalTime % fDur;
       }
       mixer.update(0);
+      if (jahilPerf) {
+        const hipEntries = standaloneBones.get("mixamorigHips");
+        if (hipEntries) {
+          const [hx, hy, hz] = jahilPerf.hipsOffset;
+          for (const entry of hipEntries) {
+            entry.bone.position.set(entry.restPos.x + hx, entry.restPos.y + hy, entry.restPos.z + hz);
+          }
+        }
+        for (const [bName, deg] of Object.entries(jahilPerf.bones)) {
+          const entries = standaloneBones.get(bName.replace(/:/g, "").replace(/_\d+$/, ""));
+          if (!entries) continue;
+          tmpEuler.set(
+            THREE.MathUtils.degToRad(deg[0] || 0),
+            THREE.MathUtils.degToRad(deg[1] || 0),
+            THREE.MathUtils.degToRad(deg[2] || 0),
+            "ZYX",
+          );
+          tmpQuat.setFromEuler(tmpEuler);
+          for (const entry of entries) {
+            entry.bone.quaternion.copy(entry.restQuat).multiply(tmpQuat);
+          }
+        }
+      }
     }
     applyFingerRig(evalTime);
     if (manualBonesOverride) {
       const nextKeys = [];
       for (const [bName, deg] of Object.entries(manualBonesOverride)) {
-        const entry = boneMap.get(bName) || boneMap.get(bName.replace(/\./g, ""));
-        if (!entry || !Array.isArray(deg) || deg.length < 3) continue;
-        nextKeys.push(bName);
+        if (!Array.isArray(deg) || deg.length < 3) continue;
         tmpEuler.set(
           THREE.MathUtils.degToRad(deg[0] || 0),
           THREE.MathUtils.degToRad(deg[1] || 0),
@@ -2144,7 +2351,18 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
           "ZYX",
         );
         tmpQuat.setFromEuler(tmpEuler);
-        entry.bone.quaternion.copy(entry.restQuat).multiply(tmpQuat);
+        const entry = boneMap.get(bName) || boneMap.get(bName.replace(/\./g, "")) || boneMap.get(bName.replace(/:/g, ""));
+        if (entry) {
+          nextKeys.push(bName);
+          entry.bone.quaternion.copy(entry.restQuat).multiply(tmpQuat);
+        } else if (isStandalone) {
+          const entries = standaloneBones.get(bName.replace(/:/g, "").replace(/_\d+$/, ""));
+          if (entries) {
+            for (const sEntry of entries) {
+              sEntry.bone.quaternion.copy(sEntry.restQuat).multiply(tmpQuat);
+            }
+          }
+        }
       }
       prevManualBoneKeys = nextKeys;
     }
@@ -2200,7 +2418,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       for (const m of [...haloKelopakL, ...haloKelopakR]) {
         m.visible = smileLidUniform.value < 0.25;
       }
-      if (!humanShapes.length && !isHaloCat && frame >= 80 && frame <= 105) {
+      if (!humanShapes.length && !isHaloCat && meta?.rigType !== "naoki_standalone_pbr" && frame >= 80 && frame <= 105) {
         setMorph(bodyMesh, "Mouth A", 0.72);
         setMorph(bodyMesh, "Mouth A2", 0.58);
         setMorph(bodyMesh, "MouthWide", 0.45);
@@ -2214,7 +2432,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
       popoRig.apply(pose);
       applyPopoEyes(pose);
     }
-    if (!humanShapes.length) applyMouth(frame, manualFace, pose);
+    if (!humanShapes.length && meta?.rigType !== "naoki_standalone_pbr") applyMouth(frame, manualFace, pose);
     let activeMouthWeights = null;
     if (!humanShapes.length && directMouthOverride) {
       activeMouthWeights = flatFace?.mouth ?? directMouthOverride;
@@ -2272,6 +2490,15 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     if (closedSmileMesh) closedSmileMesh.visible = isClosed;
 
     meshyBody?.updateExpression?.(activeClipName, evalTime / duration, evalTime, manualFace, directMouthOverride);
+    if (standaloneMorphMeshes.length > 0 && (manualFace || directMouthOverride) && !embeddedStandaloneClipNames.has(activeClipName)) {
+      applyStandaloneMorphTargets(manualFace, directMouthOverride);
+    } else if (standaloneFaceUpdaters.length) {
+      const isSculptedTongue = activeClipName === "Senyum ke Jahil Asli";
+      for (const fn of standaloneFaceUpdaters) {
+        if (isSculptedTongue) fn("rest", 0, 0, null, null);
+        else fn(activeClipName || "rest", evalTime / duration, evalTime, manualFace, directMouthOverride);
+      }
+    }
     if (humanShapes.length) {
       const pose = naokiPerformance(activeClipName, evalTime / duration, evalTime,
         manualFace, directMouthOverride, handPoseOverride);
@@ -2346,7 +2573,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     const selfRiggedMeshy = /^MESHY_(Rifle_Aim_Turn_Right|Sit_Thumbs_Up_Right|kettlebell_swing)$/.test(activeClipName ?? "");
     const restoreArms = fitDance ? fitNaokiDance(boneMap) : halo ? poseMeshyArms(
       boneMap, activeClipName ?? "", time / duration, manualFace?.intensity, !meshyBody,contact) : null;
-    const restoreClearance = meshyBody?.userData.originalMeshy && !contact && !selfRiggedMeshy ? clearNaokiArms(boneMap) : null;
+    const restoreClearance = meshyBody?.userData.originalMeshy && !contact && !selfRiggedMeshy && !manualBonesOverride ? clearNaokiArms(boneMap) : null;
     const restoreWrists = halo && !selfRiggedMeshy ? softenRaisedWrists(boneMap) : null;
     meshyBody?.updateHands?.(activeClipName ?? "",time/duration,time,
       handPoseOverride ?? (reachTarget ? {Genggam:.78} : null));
@@ -2617,6 +2844,26 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
   // the clip plays cleanly without THREE.PropertyBinding warnings.
   function clipWithBoundTracks(clip) {
     if (!characterRoot || !clip?.tracks?.length) return clip;
+    if (meta?.rigType === "naoki_standalone_pbr" && embeddedStandaloneClipNames.has(clip.name)) {
+      return clip;
+    }
+    if (meta?.rigType === "naoki_standalone_pbr" && standalonePrimaryBoneNames.size > 0 && clip.name !== "Senyum ke Jahil Asli") {
+      const remapped = [];
+      for (const t of clip.tracks) {
+        const parsed = THREE.PropertyBinding.parseTrackName(t.name);
+        const norm = (parsed.nodeName || "").replace(/:/g, "").replace(/_\d+$/, "");
+        const targetName = standalonePrimaryBoneNames.get(norm);
+        if (!targetName) continue;
+        const cloned = t.clone();
+        cloned.name = `${targetName}.${parsed.propertyName}`;
+        remapped.push(cloned);
+      }
+      if (remapped.length) {
+        const bound = clip.clone();
+        bound.tracks = remapped;
+        return bound;
+      }
+    }
     const missing = clip.tracks.some((t) => {
       const name = THREE.PropertyBinding.parseTrackName(t.name).nodeName;
       return name && !THREE.PropertyBinding.findNode(characterRoot, name);
@@ -2836,7 +3083,7 @@ export function createThree2DStage(canvas, { batchFrames = false } = {}) {
     return {
       characterId: meta?.characterId || meta?.id || "unknown",
       rigType: meta?.rigType || "bingo",
-      boneCount: uniqueBones.size,
+      boneCount: uniqueBones.size || standaloneBones.size,
       mouthMorphs,
       handMorphs,
       fingerRig: meta?.fingerRig,

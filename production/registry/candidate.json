@@ -1,0 +1,14 @@
+{
+  "contractVersion": "1.0",
+  "updatedAt": "2026-12-23T09:12:00+07:00",
+  "candidates": {
+    "naoki": {
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/naoki/r001/profile.json",
+      "profileSha256": "e9bfc377e00705e559af196977fb11b7e3ec1172e69bd86108acf87fb99e2e3d",
+      "ready": "production/candidates/naoki/r001/READY.json",
+      "review": "production/reviews/naoki/r001/report.json"
+    }
+  }
+}

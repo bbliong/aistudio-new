@@ -1,0 +1,18 @@
+{
+  "id": "naoki",
+  "revision": "r001",
+  "contractVersion": "1.0",
+  "baseSnapshot": "587723f",
+  "profileSha256": "e9bfc377e00705e559af196977fb11b7e3ec1172e69bd86108acf87fb99e2e3d",
+  "files": {
+    "Naoki.blend": "0518683f0fc8852b59a14dbc88e346f0f9cfc62db17ba9dc1a77844dd839dd08",
+    "clips.json": "d27e764fe7bd30757c9d8e016943839251ea5dfca4830a0d8edbc268cde0c5e5",
+    "evidence/acting.png": "d95697cb79774f2da5639353938854186c7842835466a6d36b6a9b0b35efff4d",
+    "evidence/deformation.png": "e418d93e7a2f1bd770bb41ba8b0e18b1cda394b82162ea506828e4197560d325",
+    "evidence/reimport.png": "74c8be3252b5d3b04fffcebe5028a743eba88d8c36f86f086e3e3723dd80619f",
+    "evidence/turnaround.png": "1358e67b19935941334c4688239ca294a04d1604b46de4dd28285fc20e1b3e80",
+    "naoki-senyum-ke-jahil-3d.glb": "9f3ddc5d3867b90b51a50065e168c0321a42a304e33a898a0efff31fec2b0763",
+    "presets.json": "2859a54311428599437b7771bd731fd4e8944c284d5f59f1b27b001f4993460b",
+    "profile.json": "e9bfc377e00705e559af196977fb11b7e3ec1172e69bd86108acf87fb99e2e3d"
+  }
+}

@@ -213,8 +213,10 @@ export const SHOWCASE_CHARACTERS = [
   },
 ];
 
+// Restore the files listed in not_used/meshy-cats/manifest.json before enabling.
+export const MESHY_CATS_ENABLED = false;
 export const SHOWCASE_V2_CHARACTERS = SHOWCASE_CHARACTERS
-  .filter((c) => c.rigType === "halo_cat")
+  .filter((c) => MESHY_CATS_ENABLED && c.rigType === "halo_cat")
   .map((c) => {
     const glb2Url = `/project/showcase/characters/${c.id}/${c.id}_meshy_2.glb`;
     const glb4Url = c.id === "bambang" ? null : `/project/showcase/characters/${c.id}/${c.id}_meshy_4.glb`;

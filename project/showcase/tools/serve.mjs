@@ -1,4 +1,5 @@
 import http from "node:http";
+import { assetPath } from "./asset-paths.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -6,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const STUDIO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_ROOT = path.resolve(STUDIO_ROOT, "../..");
-const SIBLING_MOUNTS = ["shared", "references", "blender", "project"];
+const SIBLING_MOUNTS = ["references", "blender", "project"];
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -14,6 +15,7 @@ const MIME_TYPES = {
   ".mjs": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".css": "text/css; charset=utf-8",
@@ -72,8 +74,10 @@ const server = http.createServer((req, res) => {
     : isPreviewMotion ? "preview-motion.html" : urlPath.replace(/^\/+/, "");
   const mount = SIBLING_MOUNTS.find((m) => rel === m || rel.startsWith(`${m}/`));
   const baseRoot = mount ? REPO_ROOT : STUDIO_ROOT;
-  let filePath = path.resolve(baseRoot, rel);
-  if (!filePath.startsWith(mount ? path.join(REPO_ROOT, mount) : STUDIO_ROOT)) {
+  const source = assetPath(rel);
+  let filePath = path.resolve(baseRoot, source);
+  const root = mount ? path.join(REPO_ROOT, source === rel ? mount : source.split("/")[0]) : STUDIO_ROOT;
+  if (!filePath.startsWith(root + path.sep)) {
     res.writeHead(403);
     res.end("Forbidden");
     return;

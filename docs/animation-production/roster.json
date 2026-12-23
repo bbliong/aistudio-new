@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "status": "baseline_unreviewed",
+  "characters": [
+    {
+      "id": "popo",
+      "displayName": "Popo",
+      "variant": "halo_showcase",
+      "wave": "pilot",
+      "gender": "Betina",
+      "catalogScale": 0.7,
+      "masterCandidate": "blender/characters/popo/Popo.blend",
+      "masterSha256": "295898d94424806972480ee7dea40f74a1cc2cd5bbd207b0278955370dc782ca",
+      "model": {
+        "path": "project/showcase/characters/popo/popo_showcase.glb",
+        "sha256": "273d8f4e86cb8f8af684922e80ebfb9b8bfc91aa445a471fc9365300b530ab09",
+        "bytes": 1035904,
+        "meshCount": 56,
+        "skinJointCounts": [
+          54
+        ],
+        "namedMorphCount": 30,
+        "animationCount": 0
+      },
+      "libraries": [
+        "halo_showcase_anims",
+        "halo_face_anims"
+      ]
+    },
+    {
+      "id": "cupi",
+      "displayName": "Cupi",
+      "variant": "halo_showcase",
+      "wave": "A",
+      "gender": "Betina",
+      "catalogScale": 0.96,
+      "masterCandidate": "blender/characters/cupi/Cupi.blend",
+      "masterSha256": "8311a992a115cac9e6ac39b5c67ea96aee0bf71b323747775bed8075765555a4",
+      "model": {
+        "path": "project/showcase/characters/cupi/cupi_showcase.glb",
+        "sha256": "f2eb9432a1d916ec86788213b891471de0b6a5bed418f12c1d584876e0f724b1",
+        "bytes": 1046740,
+        "meshCount": 50,
+        "skinJointCounts": [
+          54
+        ],
+        "namedMorphCount": 30,
+        "animationCount": 0
+      },
+      "libraries": [
+        "halo_showcase_anims",
+        "halo_face_anims"
+      ]
+    },
+    {
+      "id": "bambang",
+      "displayName": "Bambang",
+      "variant": "halo_showcase",
+      "wave": "B",
+      "gender": "Jantan",
+      "catalogScale": 1.18,
+      "masterCandidate": "blender/characters/bambang/Bambang.blend",
+      "masterSha256": "6b05190a328193cd7ba8beb1df80453072900a73c7ed2bfb4fae4e0132fec662",
+      "model": {
+        "path": "project/showcase/characters/bambang/bambang_showcase.glb",
+        "sha256": "3a3440e372b00749539ca5d30f9cf427288fee7cc80a3ef31704c495565c7a4d",
+        "bytes": 1058212,
+        "meshCount": 51,
+        "skinJointCounts": [
+          54
+        ],
+        "namedMorphCount": 30,
+        "animationCount": 0
+      },
+      "libraries": [
+        "halo_showcase_anims",
+        "halo_face_anims"
+      ]
+    },
+    {
+      "id": "belang",
+      "displayName": "Belang",
+      "variant": "halo_showcase",
+      "wave": "A",
+      "gender": "Betina",
+      "catalogScale": 0.98,
+      "masterCandidate": "blender/characters/belang/Belang.blend",
+      "masterSha256": "e60019315c2489436c2318e6297f0fcecfac61045c7038e55b35cf934e8bd83b",
+      "model": {
+        "path": "project/showcase/characters/belang/belang_showcase.glb",
+        "sha256": "2f5816888853b0141ba13aaab46f0f2d09040868647fef7dc41f11b7ca1e4a4f",
+        "bytes": 981980,
+        "meshCount": 47,
+        "skinJointCounts": [
+          54
+        ],
+        "namedMorphCount": 30,
+        "animationCount": 0
+      },
+      "libraries": [
+        "halo_showcase_anims",
+        "halo_face_anims"
+      ]
+    },
+    {
+      "id": "bobol",
+      "displayName": "Bobol",
+      "variant": "halo_showcase",
+      "wave": "B",
+      "gender": "Betina",
+      "catalogScale": 0.72,
+      "masterCandidate": "blender/characters/bobol/Bobol.blend",
+      "masterSha256": "743343a7c25986fd8a02d8b1065ff1206786886666b387b486968b1c95409081",
+      "model": {
+        "path": "project/showcase/characters/bobol/bobol_showcase.glb",
+        "sha256": "bb98ebc92b2339d53f40d818cca7b4c03cebf201be85af8f0f86f7b695594565",
+        "bytes": 996344,
+        "meshCount": 40,
+        "skinJointCounts": [
+          54
+        ],
+        "namedMorphCount": 30,
+        "animationCount": 0
+      },
+      "libraries": [
+        "halo_showcase_anims",
+        "halo_face_anims"
+      ]
+    },
+    {
+      "id": "ido",
+      "displayName": "Ido",
+      "variant": "halo_showcase",
+      "wave": "pilot",
+      "gender": "Betina",
+      "catalogScale": 0.7,
+      "masterCandidate": "blender/characters/ido/Ido.blend",
+      "masterSha256": "aafbf21f73c41d1d3a2e0651bfd42b6d1afa6642557e91cbe8d10bac10a27b89",
+      "model": {
+        "path": "project/showcase/characters/ido/ido_showcase.glb",
+        "sha256": "0e0d3162a52ae5a610e471a98d8e79dde53defcfc036c267423d52a89a2b74f1",
+        "bytes": 907640,
+        "meshCount": 31,
+        "skinJointCounts": [
+          54
+        ],
+        "namedMorphCount": 30,
+        "animationCount": 0
+      },
+      "libraries": [
+        "halo_showcase_anims",
+        "halo_face_anims"
+      ]
+    },
+    {
+      "id": "ireng",
+      "displayName": "Ireng",
+      "variant": "halo_showcase",
+      "wave": "A",
+      "gender": "Jantan",
+      "catalogScale": 1,
+      "masterCandidate": "blender/characters/ireng/Ireng.blend",
+      "masterSha256": "d1b7024fac9484d4a1860f7e48d0ecd51db2ab3dc29a683de72708d27de18a5f",
+      "model": {
+        "path": "project/showcase/characters/ireng/ireng_showcase.glb",
+        "sha256": "3e5c353699779a41ab0e42af74f088b9dd5313d988336d427a792a1644b75f34",
+        "bytes": 897476,
+        "meshCount": 31,
+        "skinJointCounts": [
+          54
+        ],
+        "namedMorphCount": 30,
+        "animationCount": 0
+      },
+      "libraries": [
+        "halo_showcase_anims",
+        "halo_face_anims"
+      ]
+    },
+    {
+      "id": "pobi",
+      "displayName": "Taytay",
+      "variant": "halo_showcase",
+      "wave": "C",
+      "gender": "Jantan",
+      "catalogScale": 0.7,
+      "masterCandidate": "blender/characters/pobi/Pobi.blend",
+      "masterSha256": "e39034c72f1d9a2b9f83fb45983b480c135c54d318460cffd37f8ff5d56e77c8",
+      "model": {
+        "path": "project/showcase/characters/pobi/pobi_showcase.glb",
+        "sha256": "16518048388017de937c7184b7a221e5fd4c4b4f538d34ad95ab15dade745940",
+        "bytes": 900252,
+        "meshCount": 28,
+        "skinJointCounts": [
+          54
+        ],
+        "namedMorphCount": 30,
+        "animationCount": 0
+      },
+      "libraries": [
+        "halo_showcase_anims",
+        "halo_face_anims"
+      ]
+    },
+    {
+      "id": "pobo",
+      "displayName": "Pobo",
+      "variant": "halo_showcase",
+      "wave": "C",
+      "gender": "Jantan",
+      "catalogScale": 0.7,
+      "masterCandidate": "blender/characters/pobo/Pobo.blend",
+      "masterSha256": "1cf6748fab3df11090d67e6db1415695ad3be8fa52d1bf9654fd477bbaf7167f",
+      "model": {
+        "path": "project/showcase/characters/pobo/pobo_showcase.glb",
+        "sha256": "15687a5fa408284e81c52fd491842fd8f7a5450955895d30e9ff1f0316fa66b3",
+        "bytes": 886960,
+        "meshCount": 28,
+        "skinJointCounts": [
+          54
+        ],
+        "namedMorphCount": 30,
+        "animationCount": 0
+      },
+      "libraries": [
+        "halo_showcase_anims",
+        "halo_face_anims"
+      ]
+    },
+    {
+      "id": "poncat",
+      "displayName": "Poncat",
+      "variant": "halo_showcase",
+      "wave": "B",
+      "gender": "Jantan",
+      "catalogScale": 0.7,
+      "masterCandidate": "blender/characters/poncat/Poncat.blend",
+      "masterSha256": "ef9f53b314aeb3348c1476649c0b4737ee3f24b840687e4041b2a3a380d187f9",
+      "model": {
+        "path": "project/showcase/characters/poncat/poncat_showcase.glb",
+        "sha256": "99cd0760868ff078477cc35fad9e5db1882e576acda4034dede494edc4ace52a",
+        "bytes": 954748,
+        "meshCount": 44,
+        "skinJointCounts": [
+          54
+        ],
+        "namedMorphCount": 30,
+        "animationCount": 0
+      },
+      "libraries": [
+        "halo_showcase_anims",
+        "halo_face_anims"
+      ]
+    },
+    {
+      "id": "pontu",
+      "displayName": "Pontu",
+      "variant": "halo_showcase",
+      "wave": "C",
+      "gender": "Betina",
+      "catalogScale": 0.7,
+      "masterCandidate": "blender/characters/pontu/Pontu.blend",
+      "masterSha256": "e726ac4dc9d8a45d87816313dfbcf1b4ab106b117abf96b3b2efadbd346bcb1a",
+      "model": {
+        "path": "project/showcase/characters/pontu/pontu_showcase.glb",
+        "sha256": "9327d15d080deeea725babbfc1f484232e78d98891a1cbef27caa64cf3beffff",
+        "bytes": 980960,
+        "meshCount": 50,
+        "skinJointCounts": [
+          54
+        ],
+        "namedMorphCount": 30,
+        "animationCount": 0
+      },
+      "libraries": [
+        "halo_showcase_anims",
+        "halo_face_anims"
+      ]
+    },
+    {
+      "id": "naoki",
+      "displayName": "Naoki",
+      "variant": "jahil",
+      "wave": "pilot",
+      "gender": "Anak",
+      "catalogScale": 0.68,
+      "masterCandidate": "blender/characters/naoki/Naoki.blend",
+      "masterSha256": "343bdf8702db940f89ef68e94fce3f4cc76fc8eac5d720e653dde5d4ca47c20a",
+      "model": {
+        "path": "project/showcase/characters/naoki/naoki-senyum-ke-jahil-3d.glb",
+        "sha256": "eb76e48956138cce70b8024f8064f59feb0279a4dec636a57bb199ce70c0caab",
+        "bytes": 11514156,
+        "meshCount": 8,
+        "skinJointCounts": [
+          34,
+          34,
+          34,
+          34,
+          34,
+          34,
+          34
+        ],
+        "namedMorphCount": 43,
+        "animationCount": 14
+      },
+      "libraries": [
+        "naoki_meshy_raw_anims"
+      ]
+    }
+  ],
+  "libraries": {
+    "halo_showcase_anims": {
+      "path": "project/showcase/animations/halo_showcase_anims.glb",
+      "sha256": "de9d87e4a1a836c7b9e09facee18cb2868107eb017b6745c653eb84b1b28e3a2",
+      "bytes": 13261392,
+      "meshCount": 0,
+      "skinJointCounts": [],
+      "namedMorphCount": 0,
+      "animationCount": 154
+    },
+    "halo_face_anims": {
+      "path": "project/showcase/animations/halo_face_anims.glb",
+      "sha256": "8ac5087f2fb2aa6d5e79b0759d04a3b014ed490dd8b3c9c6cbc527cc1e5fff0d",
+      "bytes": 2480948,
+      "meshCount": 7,
+      "skinJointCounts": [
+        54
+      ],
+      "namedMorphCount": 20,
+      "animationCount": 81
+    },
+    "naoki_meshy_raw_anims": {
+      "path": "project/showcase/animations/naoki_meshy_raw_anims.glb",
+      "sha256": "f2024bb027150c4b630125eb422754c8b2a1113e703befc0ed1ea2e5d234c70e",
+      "bytes": 50544328,
+      "meshCount": 0,
+      "skinJointCounts": [],
+      "namedMorphCount": 0,
+      "animationCount": 688
+    }
+  }
+}

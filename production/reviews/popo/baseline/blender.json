@@ -1,0 +1,2363 @@
+{
+  "blender": "5.3.1",
+  "id": "popo",
+  "master": {
+    "path": "blender/characters/popo/Popo.blend",
+    "sha256": "295898d94424806972480ee7dea40f74a1cc2cd5bbd207b0278955370dc782ca",
+    "scene": "Popo Master",
+    "frame": 1,
+    "actions": 305,
+    "units": 1.0,
+    "rigs": [
+      {
+        "name": "ARM_Popo",
+        "scale": [
+          0.699999988079071,
+          0.699999988079071,
+          0.699999988079071
+        ],
+        "bones": [
+          {
+            "name": "Root",
+            "parent": null,
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "Hips",
+            "parent": "Root",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Spine",
+            "parent": "Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Chest",
+            "parent": "Spine",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Head",
+            "parent": "Chest",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Gaze",
+            "parent": "Head",
+            "deform": false,
+            "constraints": [
+              "LIMIT_LOCATION"
+            ]
+          },
+          {
+            "name": "Ear.L",
+            "parent": "Head",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "EarTip.L",
+            "parent": "Ear.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Brow.L",
+            "parent": "Head",
+            "deform": false,
+            "constraints": [
+              "LIMIT_LOCATION"
+            ]
+          },
+          {
+            "name": "Ear.R",
+            "parent": "Head",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "EarTip.R",
+            "parent": "Ear.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Brow.R",
+            "parent": "Head",
+            "deform": false,
+            "constraints": [
+              "LIMIT_LOCATION"
+            ]
+          },
+          {
+            "name": "Shoulder.L",
+            "parent": "Chest",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "UpperArm.L",
+            "parent": "Shoulder.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Forearm.L",
+            "parent": "UpperArm.L",
+            "deform": true,
+            "constraints": [
+              "IK"
+            ]
+          },
+          {
+            "name": "Hand.L",
+            "parent": "Forearm.L",
+            "deform": true,
+            "constraints": [
+              "COPY_ROTATION"
+            ]
+          },
+          {
+            "name": "FingerThumb1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerThumb2.L",
+            "parent": "FingerThumb1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex2.L",
+            "parent": "FingerIndex1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle2.L",
+            "parent": "FingerMiddle1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky2.L",
+            "parent": "FingerPinky1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Shoulder.R",
+            "parent": "Chest",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "UpperArm.R",
+            "parent": "Shoulder.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Forearm.R",
+            "parent": "UpperArm.R",
+            "deform": true,
+            "constraints": [
+              "IK"
+            ]
+          },
+          {
+            "name": "Hand.R",
+            "parent": "Forearm.R",
+            "deform": true,
+            "constraints": [
+              "COPY_ROTATION"
+            ]
+          },
+          {
+            "name": "FingerThumb1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerThumb2.R",
+            "parent": "FingerThumb1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex2.R",
+            "parent": "FingerIndex1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle2.R",
+            "parent": "FingerMiddle1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky2.R",
+            "parent": "FingerPinky1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Tail.01",
+            "parent": "Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Tail.02",
+            "parent": "Tail.01",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Tail.03",
+            "parent": "Tail.02",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Tail.04",
+            "parent": "Tail.03",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Thigh.L",
+            "parent": "Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Shin.L",
+            "parent": "Thigh.L",
+            "deform": true,
+            "constraints": [
+              "IK"
+            ]
+          },
+          {
+            "name": "Foot.L",
+            "parent": "Shin.L",
+            "deform": true,
+            "constraints": [
+              "COPY_ROTATION"
+            ]
+          },
+          {
+            "name": "Thigh.R",
+            "parent": "Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Shin.R",
+            "parent": "Thigh.R",
+            "deform": true,
+            "constraints": [
+              "IK"
+            ]
+          },
+          {
+            "name": "Foot.R",
+            "parent": "Shin.R",
+            "deform": true,
+            "constraints": [
+              "COPY_ROTATION"
+            ]
+          },
+          {
+            "name": "IK_Hand.L",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Elbow.L",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "IK_Foot.L",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Knee.L",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "IK_Hand.R",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Elbow.R",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "IK_Foot.R",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Knee.R",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          }
+        ]
+      }
+    ],
+    "meshes": [
+      {
+        "name": "SM_Tangan.L",
+        "armature": "ARM_Popo",
+        "vertices": 7034,
+        "groups": 11,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_TanganKontur.L",
+        "armature": "ARM_Popo",
+        "vertices": 7034,
+        "groups": 11,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "DISPLACE"
+        ],
+        "materials": [
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_GarisTelapak.L",
+        "armature": "ARM_Popo",
+        "vertices": 200,
+        "groups": 1,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Garis telapak"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Tangan.R",
+        "armature": "ARM_Popo",
+        "vertices": 7034,
+        "groups": 11,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_TanganKontur.R",
+        "armature": "ARM_Popo",
+        "vertices": 7034,
+        "groups": 11,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "DISPLACE"
+        ],
+        "materials": [
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_GarisTelapak.R",
+        "armature": "ARM_Popo",
+        "vertices": 200,
+        "groups": 1,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Garis telapak"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Kepala",
+        "armature": "ARM_Popo",
+        "vertices": 1024,
+        "groups": 1,
+        "displayed": true,
+        "modifiers": [
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Telinga.L",
+        "armature": "ARM_Popo",
+        "vertices": 256,
+        "groups": 4,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Pipi 1.L",
+        "armature": "ARM_Popo",
+        "vertices": 140,
+        "groups": 1,
+        "displayed": true,
+        "modifiers": [
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Pipi 2.L",
+        "armature": "ARM_Popo",
+        "vertices": 140,
+        "groups": 1,
+        "displayed": true,
+        "modifiers": [
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Pipi 3.L",
+        "armature": "ARM_Popo",
+        "vertices": 140,
+        "groups": 1,
+        "displayed": true,
+        "modifiers": [
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Telinga.R",
+        "armature": "ARM_Popo",
+        "vertices": 256,
+        "groups": 4,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Pipi 1.R",
+        "armature": "ARM_Popo",
+        "vertices": 140,
+        "groups": 1,
+        "displayed": true,
+        "modifiers": [
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Pipi 2.R",
+        "armature": "ARM_Popo",
+        "vertices": 140,
+        "groups": 1,
+        "displayed": true,
+        "modifiers": [
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Pipi 3.R",
+        "armature": "ARM_Popo",
+        "vertices": 140,
+        "groups": 1,
+        "displayed": true,
+        "modifiers": [
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Mata.L",
+        "armature": "ARM_Popo",
+        "vertices": 720,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [
+          "SUBSURF"
+        ],
+        "materials": [
+          "Mata hitam putih.L",
+          "14 • Tepi mata.L"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.L",
+          "Lid.L",
+          "Blink.L"
+        ]
+      },
+      {
+        "name": "SM_Mata.R",
+        "armature": "ARM_Popo",
+        "vertices": 720,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [
+          "SUBSURF"
+        ],
+        "materials": [
+          "Mata hitam putih.R",
+          "14 • Tepi mata.R"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.R",
+          "Lid.R",
+          "Blink.R"
+        ]
+      },
+      {
+        "name": "SM_Hidung",
+        "armature": "ARM_Popo",
+        "vertices": 144,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "05 • Hidung",
+          "06 • Kontur hidung"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rongga mulut",
+        "armature": "ARM_Popo",
+        "vertices": 636,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Rongga Popo.001",
+          "Lidah Popo.001",
+          "Kontur mulut Popo",
+          "Gigi Popo",
+          "Lidah Highlight Popo"
+        ],
+        "shapes": [
+          "Basis",
+          "Jaw Mid",
+          "Jaw Open",
+          "Mouth A",
+          "Mouth I",
+          "Mouth U",
+          "Mouth E",
+          "Mouth O",
+          "Mouth MBP",
+          "Mouth FV",
+          "Mouth SZ",
+          "Mouth L",
+          "Mouth TD",
+          "Smile",
+          "Grin",
+          "Laugh",
+          "Frown",
+          "Quiver",
+          "Snarl",
+          "Smirk.L",
+          "Smirk.R"
+        ]
+      },
+      {
+        "name": "Blush.R",
+        "armature": "ARM_Popo",
+        "vertices": 193,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Pipi • merona"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Blush.L",
+        "armature": "ARM_Popo",
+        "vertices": 193,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Pipi • merona"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Lash 1.R",
+        "armature": "ARM_Popo",
+        "vertices": 18,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.R",
+          "Lid.R",
+          "Blink.R"
+        ]
+      },
+      {
+        "name": "Lash 2.R",
+        "armature": "ARM_Popo",
+        "vertices": 18,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.R",
+          "Lid.R",
+          "Blink.R"
+        ]
+      },
+      {
+        "name": "Lash 1.L",
+        "armature": "ARM_Popo",
+        "vertices": 18,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.L",
+          "Lid.L",
+          "Blink.L"
+        ]
+      },
+      {
+        "name": "Lash 2.L",
+        "armature": "ARM_Popo",
+        "vertices": 18,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.L",
+          "Lid.L",
+          "Blink.L"
+        ]
+      },
+      {
+        "name": "SM_Torso",
+        "armature": "ARM_Popo",
+        "vertices": 576,
+        "groups": 3,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai • inti",
+        "armature": "ARM_Popo",
+        "vertices": 96,
+        "groups": 3,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai • ujung",
+        "armature": "ARM_Popo",
+        "vertices": 96,
+        "groups": 3,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 1.R",
+        "armature": "ARM_Popo",
+        "vertices": 96,
+        "groups": 1,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 1.L",
+        "armature": "ARM_Popo",
+        "vertices": 96,
+        "groups": 1,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 2.R",
+        "armature": "ARM_Popo",
+        "vertices": 96,
+        "groups": 2,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 2.L",
+        "armature": "ARM_Popo",
+        "vertices": 96,
+        "groups": 2,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 3.R",
+        "armature": "ARM_Popo",
+        "vertices": 96,
+        "groups": 2,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 3.L",
+        "armature": "ARM_Popo",
+        "vertices": 96,
+        "groups": 2,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 4.R",
+        "armature": "ARM_Popo",
+        "vertices": 96,
+        "groups": 2,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 4.L",
+        "armature": "ARM_Popo",
+        "vertices": 96,
+        "groups": 2,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Lengan.L",
+        "armature": "ARM_Popo",
+        "vertices": 688,
+        "groups": 5,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": [
+          "Santai",
+          "Kepal",
+          "Buka",
+          "Tunjuk",
+          "Genggam"
+        ]
+      },
+      {
+        "name": "SM_Kaki.L",
+        "armature": "ARM_Popo",
+        "vertices": 512,
+        "groups": 5,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Lengan.R",
+        "armature": "ARM_Popo",
+        "vertices": 688,
+        "groups": 5,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": [
+          "Santai",
+          "Kepal",
+          "Buka",
+          "Tunjuk",
+          "Genggam"
+        ]
+      },
+      {
+        "name": "SM_Kaki.R",
+        "armature": "ARM_Popo",
+        "vertices": 512,
+        "groups": 5,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Lipatan bahu.L",
+        "armature": "ARM_Popo",
+        "vertices": 3744,
+        "groups": 3,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "11 • Jari"
+        ],
+        "shapes": [
+          "Basis",
+          "Lepas dari badan"
+        ]
+      },
+      {
+        "name": "Lipatan bahu.R",
+        "armature": "ARM_Popo",
+        "vertices": 3744,
+        "groups": 3,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "11 • Jari"
+        ],
+        "shapes": [
+          "Basis",
+          "Lepas dari badan"
+        ]
+      },
+      {
+        "name": "SM_Ekor • utama",
+        "armature": "ARM_Popo",
+        "vertices": 320,
+        "groups": 4,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Ekor • jambul",
+        "armature": "ARM_Popo",
+        "vertices": 192,
+        "groups": 4,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Ekor • lengkung",
+        "armature": "ARM_Popo",
+        "vertices": 192,
+        "groups": 3,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Ekor • bawah",
+        "armature": "ARM_Popo",
+        "vertices": 160,
+        "groups": 3,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "SOLIDIFY"
+        ],
+        "materials": [
+          "01 • Bulu | UV",
+          "02 • Kontur | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Bayangan • dasar",
+        "armature": null,
+        "vertices": 128,
+        "groups": 0,
+        "displayed": false,
+        "modifiers": [],
+        "materials": [
+          "Bayangan • dasar"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Bayangan • kaki",
+        "armature": null,
+        "vertices": 128,
+        "groups": 0,
+        "displayed": false,
+        "modifiers": [],
+        "materials": [
+          "Bayangan • kaki"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Kontak -1",
+        "armature": null,
+        "vertices": 128,
+        "groups": 0,
+        "displayed": false,
+        "modifiers": [],
+        "materials": [
+          "Kontak -1"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Kontak 1",
+        "armature": null,
+        "vertices": 128,
+        "groups": 0,
+        "displayed": false,
+        "modifiers": [],
+        "materials": [
+          "Kontak 1"
+        ],
+        "shapes": []
+      }
+    ],
+    "bounds": [
+      [
+        -0.552762508392334,
+        -0.9710652232170105,
+        0.36214858293533325
+      ],
+      [
+        0.8342719674110413,
+        0.4075411260128021,
+        2.5440821647644043
+      ]
+    ],
+    "height": 2.181933581829071
+  },
+  "glb": {
+    "path": "project/showcase/characters/popo/popo_showcase.glb",
+    "sha256": "273d8f4e86cb8f8af684922e80ebfb9b8bfc91aa445a471fc9365300b530ab09",
+    "scene": "Scene",
+    "frame": 1,
+    "actions": 0,
+    "units": 1.0,
+    "rigs": [
+      {
+        "name": "ARM_Popo",
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "bones": [
+          {
+            "name": "Root",
+            "parent": null,
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Hips",
+            "parent": "Root",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Spine",
+            "parent": "Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Chest",
+            "parent": "Spine",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Head",
+            "parent": "Chest",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Brow.L",
+            "parent": "Head",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Brow.R",
+            "parent": "Head",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Ear.L",
+            "parent": "Head",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "EarTip.L",
+            "parent": "Ear.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Ear.R",
+            "parent": "Head",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "EarTip.R",
+            "parent": "Ear.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Gaze",
+            "parent": "Head",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Shoulder.L",
+            "parent": "Chest",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "UpperArm.L",
+            "parent": "Shoulder.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Forearm.L",
+            "parent": "UpperArm.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Hand.L",
+            "parent": "Forearm.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex2.L",
+            "parent": "FingerIndex1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle2.L",
+            "parent": "FingerMiddle1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky2.L",
+            "parent": "FingerPinky1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerThumb1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerThumb2.L",
+            "parent": "FingerThumb1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Shoulder.R",
+            "parent": "Chest",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "UpperArm.R",
+            "parent": "Shoulder.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Forearm.R",
+            "parent": "UpperArm.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Hand.R",
+            "parent": "Forearm.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex2.R",
+            "parent": "FingerIndex1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle2.R",
+            "parent": "FingerMiddle1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky2.R",
+            "parent": "FingerPinky1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerThumb1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerThumb2.R",
+            "parent": "FingerThumb1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Tail.01",
+            "parent": "Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Tail.02",
+            "parent": "Tail.01",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Tail.03",
+            "parent": "Tail.02",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Tail.04",
+            "parent": "Tail.03",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Thigh.L",
+            "parent": "Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Shin.L",
+            "parent": "Thigh.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Foot.L",
+            "parent": "Shin.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Thigh.R",
+            "parent": "Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Shin.R",
+            "parent": "Thigh.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Foot.R",
+            "parent": "Shin.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "IK_Foot.L",
+            "parent": "Root",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "IK_Foot.R",
+            "parent": "Root",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "IK_Hand.L",
+            "parent": "Root",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "IK_Hand.R",
+            "parent": "Root",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Elbow.L",
+            "parent": "Root",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Elbow.R",
+            "parent": "Root",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Knee.L",
+            "parent": "Root",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Knee.R",
+            "parent": "Root",
+            "deform": true,
+            "constraints": []
+          }
+        ]
+      }
+    ],
+    "meshes": [
+      {
+        "name": "Alis.L",
+        "armature": "ARM_Popo",
+        "vertices": 947,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "09 • Alis"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Alis.R",
+        "armature": "ARM_Popo",
+        "vertices": 947,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "09 • Alis"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Bintik 1.L",
+        "armature": "ARM_Popo",
+        "vertices": 401,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "12 • Bintik"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Bintik 1.R",
+        "armature": "ARM_Popo",
+        "vertices": 401,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "12 • Bintik"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Bintik 2.L",
+        "armature": "ARM_Popo",
+        "vertices": 401,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "12 • Bintik"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Bintik 2.R",
+        "armature": "ARM_Popo",
+        "vertices": 401,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "12 • Bintik"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Bintik 3.L",
+        "armature": "ARM_Popo",
+        "vertices": 401,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "12 • Bintik"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Bintik 3.R",
+        "armature": "ARM_Popo",
+        "vertices": 401,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "12 • Bintik"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Blush.L",
+        "armature": "ARM_Popo",
+        "vertices": 705,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Pipi • merona"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Blush.R",
+        "armature": "ARM_Popo",
+        "vertices": 697,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Pipi • merona"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Kilau hidung",
+        "armature": "ARM_Popo",
+        "vertices": 583,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "13 • Kilau"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Lash 1.L",
+        "armature": "ARM_Popo",
+        "vertices": 32,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.L",
+          "Lid.L",
+          "Blink.L"
+        ]
+      },
+      {
+        "name": "Lash 1.R",
+        "armature": "ARM_Popo",
+        "vertices": 32,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.R",
+          "Lid.R",
+          "Blink.R"
+        ]
+      },
+      {
+        "name": "Lash 2.L",
+        "armature": "ARM_Popo",
+        "vertices": 32,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.L",
+          "Lid.L",
+          "Blink.L"
+        ]
+      },
+      {
+        "name": "Lash 2.R",
+        "armature": "ARM_Popo",
+        "vertices": 32,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.R",
+          "Lid.R",
+          "Blink.R"
+        ]
+      },
+      {
+        "name": "Mulut",
+        "armature": "ARM_Popo",
+        "vertices": 583,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Kontur mulut Popo"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Hidung",
+        "armature": "ARM_Popo",
+        "vertices": 637,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "05 • Hidung"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Kepala",
+        "armature": "ARM_Popo",
+        "vertices": 4257,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Mata.L",
+        "armature": "ARM_Popo",
+        "vertices": 768,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Mata hitam putih.L",
+          "14 • Tepi mata.L"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.L",
+          "Lid.L",
+          "Blink.L"
+        ]
+      },
+      {
+        "name": "SM_Mata.R",
+        "armature": "ARM_Popo",
+        "vertices": 768,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Mata hitam putih.R",
+          "14 • Tepi mata.R"
+        ],
+        "shapes": [
+          "Basis",
+          "Squint.R",
+          "Lid.R",
+          "Blink.R"
+        ]
+      },
+      {
+        "name": "SM_Pipi 1.L",
+        "armature": "ARM_Popo",
+        "vertices": 615,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Pipi 1.R",
+        "armature": "ARM_Popo",
+        "vertices": 615,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Pipi 2.L",
+        "armature": "ARM_Popo",
+        "vertices": 615,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Pipi 2.R",
+        "armature": "ARM_Popo",
+        "vertices": 615,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Pipi 3.L",
+        "armature": "ARM_Popo",
+        "vertices": 615,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Pipi 3.R",
+        "armature": "ARM_Popo",
+        "vertices": 615,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rongga mulut",
+        "armature": "ARM_Popo",
+        "vertices": 1346,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "Rongga Popo.001",
+          "Lidah Popo.001",
+          "Kontur mulut Popo",
+          "Gigi Popo",
+          "Lidah Highlight Popo"
+        ],
+        "shapes": [
+          "Basis",
+          "Jaw Mid",
+          "Jaw Open",
+          "Mouth A",
+          "Mouth I",
+          "Mouth U",
+          "Mouth E",
+          "Mouth O",
+          "Mouth MBP",
+          "Mouth FV",
+          "Mouth SZ",
+          "Mouth L",
+          "Mouth TD",
+          "Smile",
+          "Grin",
+          "Laugh",
+          "Frown",
+          "Quiver",
+          "Snarl",
+          "Smirk.L",
+          "Smirk.R"
+        ]
+      },
+      {
+        "name": "Jari kaki 1.L",
+        "armature": "ARM_Popo",
+        "vertices": 583,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "11 • Jari"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Jari kaki 2.L",
+        "armature": "ARM_Popo",
+        "vertices": 583,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "11 • Jari"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Jari kaki 1.R",
+        "armature": "ARM_Popo",
+        "vertices": 583,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "11 • Jari"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Jari kaki 2.R",
+        "armature": "ARM_Popo",
+        "vertices": 583,
+        "groups": 0,
+        "displayed": true,
+        "modifiers": [],
+        "materials": [
+          "11 • Jari"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_GarisTelapak.L",
+        "armature": "ARM_Popo",
+        "vertices": 200,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Garis telapak"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_GarisTelapak.R",
+        "armature": "ARM_Popo",
+        "vertices": 200,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Garis telapak"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Lengan.L",
+        "armature": "ARM_Popo",
+        "vertices": 762,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": [
+          "Basis",
+          "Kepal",
+          "Buka",
+          "Tunjuk",
+          "Genggam"
+        ]
+      },
+      {
+        "name": "SM_Lengan.R",
+        "armature": "ARM_Popo",
+        "vertices": 762,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": [
+          "Basis",
+          "Kepal",
+          "Buka",
+          "Tunjuk",
+          "Genggam"
+        ]
+      },
+      {
+        "name": "SM_Rumbai 1.L",
+        "armature": "ARM_Popo",
+        "vertices": 134,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 1.R",
+        "armature": "ARM_Popo",
+        "vertices": 134,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 2.L",
+        "armature": "ARM_Popo",
+        "vertices": 134,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 2.R",
+        "armature": "ARM_Popo",
+        "vertices": 134,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 3.L",
+        "armature": "ARM_Popo",
+        "vertices": 134,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 3.R",
+        "armature": "ARM_Popo",
+        "vertices": 134,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 4.L",
+        "armature": "ARM_Popo",
+        "vertices": 134,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai 4.R",
+        "armature": "ARM_Popo",
+        "vertices": 134,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai • inti",
+        "armature": "ARM_Popo",
+        "vertices": 134,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Rumbai • ujung",
+        "armature": "ARM_Popo",
+        "vertices": 134,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "07 • Dada"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Tangan.L",
+        "armature": "ARM_Popo",
+        "vertices": 7034,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Tangan.R",
+        "armature": "ARM_Popo",
+        "vertices": 7034,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Torso",
+        "armature": "ARM_Popo",
+        "vertices": 684,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Ekor • bawah",
+        "armature": "ARM_Popo",
+        "vertices": 229,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Ekor • jambul",
+        "armature": "ARM_Popo",
+        "vertices": 262,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Ekor • lengkung",
+        "armature": "ARM_Popo",
+        "vertices": 262,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Ekor • utama",
+        "armature": "ARM_Popo",
+        "vertices": 394,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Kaki.L",
+        "armature": "ARM_Popo",
+        "vertices": 592,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Kaki.R",
+        "armature": "ARM_Popo",
+        "vertices": 592,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Telinga.L",
+        "armature": "ARM_Popo",
+        "vertices": 344,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Telinga.R",
+        "armature": "ARM_Popo",
+        "vertices": 344,
+        "groups": 54,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "01 • Bulu | UV"
+        ],
+        "shapes": []
+      }
+    ],
+    "bounds": [
+      [
+        -1.2025997638702393,
+        -0.7677115201950073,
+        0.007499907165765762
+      ],
+      [
+        0.7538207769393921,
+        1.1905498504638672,
+        3.0950002670288086
+      ]
+    ],
+    "height": 3.087500359863043
+  }
+}

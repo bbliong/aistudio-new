@@ -184,16 +184,12 @@ async function startServer(): Promise<void> {
     }
   });
 
-  const repoRoot = path.resolve(__dirname, "..");
-  for (const mount of ["shared", "references", "blender", "project"]) {
-    app.use(`/${mount}`, express.static(path.join(repoRoot, mount)));
-  }
-
   if (process.env.NODE_ENV === "production") {
     const distDir = path.resolve(__dirname, "dist");
+    app.use("/blender/scenes", express.static(path.resolve(__dirname, "../../blender/scenes")));
     app.use(express.static(distDir));
     app.get("*", (_req: Request, res: Response) => {
-      res.sendFile(path.join(distDir, "index.html"));
+      res.sendFile(path.join(distDir, "showcase-karakter.html"));
     });
   } else {
     const { createServer: createViteServer } = await import("vite");

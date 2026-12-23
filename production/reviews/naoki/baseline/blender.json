@@ -1,0 +1,2508 @@
+{
+  "blender": "5.3.1",
+  "id": "naoki",
+  "master": {
+    "path": "blender/characters/naoki/Naoki.blend",
+    "sha256": "343bdf8702db940f89ef68e94fce3f4cc76fc8eac5d720e653dde5d4ca47c20a",
+    "scene": "Naoki • Halo",
+    "frame": 1,
+    "actions": 334,
+    "units": 1.0,
+    "rigs": [
+      {
+        "name": "ARM_Naoki",
+        "scale": [
+          0.6800000071525574,
+          0.6800000071525574,
+          0.6800000071525574
+        ],
+        "bones": [
+          {
+            "name": "Root",
+            "parent": null,
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "Hips",
+            "parent": "Root",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Spine",
+            "parent": "Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Chest",
+            "parent": "Spine",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Neck",
+            "parent": "Chest",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Head",
+            "parent": "Neck",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Gaze",
+            "parent": "Head",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "Brow.L",
+            "parent": "Head",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Brow.R",
+            "parent": "Head",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Shoulder.L",
+            "parent": "Chest",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "UpperArm.L",
+            "parent": "Shoulder.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Forearm.L",
+            "parent": "UpperArm.L",
+            "deform": true,
+            "constraints": [
+              "IK"
+            ]
+          },
+          {
+            "name": "Hand.L",
+            "parent": "Forearm.L",
+            "deform": true,
+            "constraints": [
+              "COPY_ROTATION"
+            ]
+          },
+          {
+            "name": "FingerThumb1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerThumb2.L",
+            "parent": "FingerThumb1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex2.L",
+            "parent": "FingerIndex1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle2.L",
+            "parent": "FingerMiddle1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky1.L",
+            "parent": "Hand.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky2.L",
+            "parent": "FingerPinky1.L",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Shoulder.R",
+            "parent": "Chest",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "UpperArm.R",
+            "parent": "Shoulder.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Forearm.R",
+            "parent": "UpperArm.R",
+            "deform": true,
+            "constraints": [
+              "IK"
+            ]
+          },
+          {
+            "name": "Hand.R",
+            "parent": "Forearm.R",
+            "deform": true,
+            "constraints": [
+              "COPY_ROTATION"
+            ]
+          },
+          {
+            "name": "FingerThumb1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerThumb2.R",
+            "parent": "FingerThumb1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerIndex2.R",
+            "parent": "FingerIndex1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerMiddle2.R",
+            "parent": "FingerMiddle1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky1.R",
+            "parent": "Hand.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "FingerPinky2.R",
+            "parent": "FingerPinky1.R",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Thigh.L",
+            "parent": "Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Shin.L",
+            "parent": "Thigh.L",
+            "deform": true,
+            "constraints": [
+              "IK"
+            ]
+          },
+          {
+            "name": "Foot.L",
+            "parent": "Shin.L",
+            "deform": true,
+            "constraints": [
+              "COPY_ROTATION"
+            ]
+          },
+          {
+            "name": "Thigh.R",
+            "parent": "Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "Shin.R",
+            "parent": "Thigh.R",
+            "deform": true,
+            "constraints": [
+              "IK"
+            ]
+          },
+          {
+            "name": "Foot.R",
+            "parent": "Shin.R",
+            "deform": true,
+            "constraints": [
+              "COPY_ROTATION"
+            ]
+          },
+          {
+            "name": "IK_Hand.L",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Elbow.L",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "IK_Foot.L",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Knee.L",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "IK_Hand.R",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Elbow.R",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "IK_Foot.R",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          },
+          {
+            "name": "Pole_Knee.R",
+            "parent": "Root",
+            "deform": false,
+            "constraints": []
+          }
+        ]
+      }
+    ],
+    "meshes": [
+      {
+        "name": "Naoki Meshy",
+        "armature": "ARM_Naoki",
+        "vertices": 443585,
+        "groups": 17,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Material_0"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Tangan.L",
+        "armature": "ARM_Naoki",
+        "vertices": 3660,
+        "groups": 10,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Aprikot"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_TanganKontur.L",
+        "armature": "ARM_Naoki",
+        "vertices": 3660,
+        "groups": 10,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "DISPLACE"
+        ],
+        "materials": [
+          "Kontur tangan"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_Tangan.R",
+        "armature": "ARM_Naoki",
+        "vertices": 3660,
+        "groups": 10,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Aprikot"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "SM_TanganKontur.R",
+        "armature": "ARM_Naoki",
+        "vertices": 3660,
+        "groups": 10,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF",
+          "DISPLACE"
+        ],
+        "materials": [
+          "Kontur tangan"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Lantai",
+        "armature": null,
+        "vertices": 4,
+        "groups": 0,
+        "displayed": false,
+        "modifiers": [],
+        "materials": [
+          "Mint"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Naoki • kepala dan telinga",
+        "armature": "ARM_Naoki",
+        "vertices": 660,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Aprikot",
+          "Telinga"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Naoki • rambut",
+        "armature": "ARM_Naoki",
+        "vertices": 613,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Rambut • arang"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Jambul 1",
+        "armature": "ARM_Naoki",
+        "vertices": 80,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Rambut • arang"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Jambul 2",
+        "armature": "ARM_Naoki",
+        "vertices": 80,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Rambut • arang"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Jambul 3",
+        "armature": "ARM_Naoki",
+        "vertices": 64,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Rambut • arang"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Naoki • tangan (lama)",
+        "armature": "ARM_Naoki",
+        "vertices": 478,
+        "groups": 2,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Aprikot"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Naoki • jaket",
+        "armature": "ARM_Naoki",
+        "vertices": 614,
+        "groups": 12,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Jaket • langit",
+          "Kerah • jeruk",
+          "Lengan • bis jeruk"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Naoki • leher",
+        "armature": "ARM_Naoki",
+        "vertices": 120,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Kulit • aprikot"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Naoki • pinggang",
+        "armature": "ARM_Naoki",
+        "vertices": 120,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Kulit • aprikot"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Naoki • kaki.L",
+        "armature": "ARM_Naoki",
+        "vertices": 1884,
+        "groups": 4,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Kulit • aprikot"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Naoki • kaki.R",
+        "armature": "ARM_Naoki",
+        "vertices": 1885,
+        "groups": 4,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Kulit • aprikot"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Naoki • popok",
+        "armature": "ARM_Naoki",
+        "vertices": 882,
+        "groups": 3,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Popok • katun"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Popok • karet pinggang",
+        "armature": "ARM_Naoki",
+        "vertices": 240,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Popok • pinggang"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Popok • perekat.L",
+        "armature": "ARM_Naoki",
+        "vertices": 208,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Popok • perekat"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Popok • perekat.R",
+        "armature": "ARM_Naoki",
+        "vertices": 208,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Popok • perekat"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Hidung",
+        "armature": "ARM_Naoki",
+        "vertices": 312,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Hidung"
+        ],
+        "shapes": []
+      },
+      {
+        "name": "Alis.L",
+        "armature": "ARM_Naoki",
+        "vertices": 272,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Alis"
+        ],
+        "shapes": [
+          "Basis",
+          "Tatapan tajam"
+        ]
+      },
+      {
+        "name": "Alis.R",
+        "armature": "ARM_Naoki",
+        "vertices": 272,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Alis"
+        ],
+        "shapes": [
+          "Basis",
+          "Tatapan tajam"
+        ]
+      },
+      {
+        "name": "Mata.L",
+        "armature": "ARM_Naoki",
+        "vertices": 960,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Mata • arah pandang",
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Kedip.L",
+          "Tatapan tajam"
+        ]
+      },
+      {
+        "name": "Kelopak.L",
+        "armature": "ARM_Naoki",
+        "vertices": 336,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Pejam.L"
+        ]
+      },
+      {
+        "name": "Mata.R",
+        "armature": "ARM_Naoki",
+        "vertices": 960,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Mata • arah pandang",
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Kedip.R",
+          "Tatapan tajam"
+        ]
+      },
+      {
+        "name": "Kelopak.R",
+        "armature": "ARM_Naoki",
+        "vertices": 336,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Bulu mata"
+        ],
+        "shapes": [
+          "Basis",
+          "Pejam.R"
+        ]
+      },
+      {
+        "name": "Mulut • senyum dan tawa",
+        "armature": "ARM_Naoki",
+        "vertices": 650,
+        "groups": 1,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE",
+          "SUBSURF"
+        ],
+        "materials": [
+          "Senyum",
+          "Lidah",
+          "Bibir"
+        ],
+        "shapes": [
+          "Basis",
+          "Tertawa",
+          "Tatapan tajam"
+        ]
+      }
+    ],
+    "bounds": [
+      [
+        -0.5582578182220459,
+        -0.42932796478271484,
+        -1.0464429323064905e-09
+      ],
+      [
+        0.5406497120857239,
+        0.5093279480934143,
+        2.0
+      ]
+    ],
+    "height": 2.000000001046443
+  },
+  "glb": {
+    "path": "project/showcase/characters/naoki/naoki-senyum-ke-jahil-3d.glb",
+    "sha256": "eb76e48956138cce70b8024f8064f59feb0279a4dec636a57bb199ce70c0caab",
+    "scene": "Scene",
+    "frame": 1,
+    "actions": 14,
+    "units": 1.0,
+    "rigs": [
+      {
+        "name": "Naoki_Transisi_1 Rig",
+        "scale": [
+          7.000000186963007e-05,
+          7.000000186963007e-05,
+          7.000000186963007e-05
+        ],
+        "bones": [
+          {
+            "name": "mixamorig:Hips",
+            "parent": null,
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftLeg",
+            "parent": "mixamorig:LeftUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftFoot",
+            "parent": "mixamorig:LeftLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftToeBase",
+            "parent": "mixamorig:LeftFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightLeg",
+            "parent": "mixamorig:RightUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightFoot",
+            "parent": "mixamorig:RightLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightToeBase",
+            "parent": "mixamorig:RightFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine1",
+            "parent": "mixamorig:Spine",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine2",
+            "parent": "mixamorig:Spine1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftArm",
+            "parent": "mixamorig:LeftShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftForeArm",
+            "parent": "mixamorig:LeftArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHand",
+            "parent": "mixamorig:LeftForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle2",
+            "parent": "mixamorig:LeftHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle3",
+            "parent": "mixamorig:LeftHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb2",
+            "parent": "mixamorig:LeftHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb3",
+            "parent": "mixamorig:LeftHandThumb2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Neck",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Head",
+            "parent": "mixamorig:Neck",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightArm",
+            "parent": "mixamorig:RightShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightForeArm",
+            "parent": "mixamorig:RightArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHand",
+            "parent": "mixamorig:RightForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle2",
+            "parent": "mixamorig:RightHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle3",
+            "parent": "mixamorig:RightHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb2",
+            "parent": "mixamorig:RightHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb3",
+            "parent": "mixamorig:RightHandThumb2",
+            "deform": true,
+            "constraints": []
+          }
+        ]
+      },
+      {
+        "name": "Naoki_Transisi_2 Rig",
+        "scale": [
+          7.000000186963007e-05,
+          7.000000186963007e-05,
+          7.000000186963007e-05
+        ],
+        "bones": [
+          {
+            "name": "mixamorig:Hips",
+            "parent": null,
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftLeg",
+            "parent": "mixamorig:LeftUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftFoot",
+            "parent": "mixamorig:LeftLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftToeBase",
+            "parent": "mixamorig:LeftFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightLeg",
+            "parent": "mixamorig:RightUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightFoot",
+            "parent": "mixamorig:RightLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightToeBase",
+            "parent": "mixamorig:RightFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine1",
+            "parent": "mixamorig:Spine",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine2",
+            "parent": "mixamorig:Spine1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftArm",
+            "parent": "mixamorig:LeftShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftForeArm",
+            "parent": "mixamorig:LeftArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHand",
+            "parent": "mixamorig:LeftForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle2",
+            "parent": "mixamorig:LeftHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle3",
+            "parent": "mixamorig:LeftHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb2",
+            "parent": "mixamorig:LeftHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb3",
+            "parent": "mixamorig:LeftHandThumb2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Neck",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Head",
+            "parent": "mixamorig:Neck",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightArm",
+            "parent": "mixamorig:RightShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightForeArm",
+            "parent": "mixamorig:RightArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHand",
+            "parent": "mixamorig:RightForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle2",
+            "parent": "mixamorig:RightHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle3",
+            "parent": "mixamorig:RightHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb2",
+            "parent": "mixamorig:RightHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb3",
+            "parent": "mixamorig:RightHandThumb2",
+            "deform": true,
+            "constraints": []
+          }
+        ]
+      },
+      {
+        "name": "Naoki_Transisi_3 Rig",
+        "scale": [
+          7.000000186963007e-05,
+          7.000000186963007e-05,
+          7.000000186963007e-05
+        ],
+        "bones": [
+          {
+            "name": "mixamorig:Hips",
+            "parent": null,
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftLeg",
+            "parent": "mixamorig:LeftUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftFoot",
+            "parent": "mixamorig:LeftLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftToeBase",
+            "parent": "mixamorig:LeftFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightLeg",
+            "parent": "mixamorig:RightUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightFoot",
+            "parent": "mixamorig:RightLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightToeBase",
+            "parent": "mixamorig:RightFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine1",
+            "parent": "mixamorig:Spine",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine2",
+            "parent": "mixamorig:Spine1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftArm",
+            "parent": "mixamorig:LeftShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftForeArm",
+            "parent": "mixamorig:LeftArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHand",
+            "parent": "mixamorig:LeftForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle2",
+            "parent": "mixamorig:LeftHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle3",
+            "parent": "mixamorig:LeftHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb2",
+            "parent": "mixamorig:LeftHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb3",
+            "parent": "mixamorig:LeftHandThumb2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Neck",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Head",
+            "parent": "mixamorig:Neck",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightArm",
+            "parent": "mixamorig:RightShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightForeArm",
+            "parent": "mixamorig:RightArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHand",
+            "parent": "mixamorig:RightForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle2",
+            "parent": "mixamorig:RightHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle3",
+            "parent": "mixamorig:RightHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb2",
+            "parent": "mixamorig:RightHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb3",
+            "parent": "mixamorig:RightHandThumb2",
+            "deform": true,
+            "constraints": []
+          }
+        ]
+      },
+      {
+        "name": "Naoki_Transisi_4 Rig",
+        "scale": [
+          7.000000186963007e-05,
+          7.000000186963007e-05,
+          7.000000186963007e-05
+        ],
+        "bones": [
+          {
+            "name": "mixamorig:Hips",
+            "parent": null,
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftLeg",
+            "parent": "mixamorig:LeftUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftFoot",
+            "parent": "mixamorig:LeftLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftToeBase",
+            "parent": "mixamorig:LeftFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightLeg",
+            "parent": "mixamorig:RightUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightFoot",
+            "parent": "mixamorig:RightLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightToeBase",
+            "parent": "mixamorig:RightFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine1",
+            "parent": "mixamorig:Spine",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine2",
+            "parent": "mixamorig:Spine1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftArm",
+            "parent": "mixamorig:LeftShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftForeArm",
+            "parent": "mixamorig:LeftArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHand",
+            "parent": "mixamorig:LeftForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle2",
+            "parent": "mixamorig:LeftHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle3",
+            "parent": "mixamorig:LeftHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb2",
+            "parent": "mixamorig:LeftHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb3",
+            "parent": "mixamorig:LeftHandThumb2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Neck",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Head",
+            "parent": "mixamorig:Neck",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightArm",
+            "parent": "mixamorig:RightShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightForeArm",
+            "parent": "mixamorig:RightArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHand",
+            "parent": "mixamorig:RightForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle2",
+            "parent": "mixamorig:RightHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle3",
+            "parent": "mixamorig:RightHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb2",
+            "parent": "mixamorig:RightHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb3",
+            "parent": "mixamorig:RightHandThumb2",
+            "deform": true,
+            "constraints": []
+          }
+        ]
+      },
+      {
+        "name": "Naoki_Transisi_5 Rig",
+        "scale": [
+          7.000000186963007e-05,
+          7.000000186963007e-05,
+          7.000000186963007e-05
+        ],
+        "bones": [
+          {
+            "name": "mixamorig:Hips",
+            "parent": null,
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftLeg",
+            "parent": "mixamorig:LeftUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftFoot",
+            "parent": "mixamorig:LeftLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftToeBase",
+            "parent": "mixamorig:LeftFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightLeg",
+            "parent": "mixamorig:RightUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightFoot",
+            "parent": "mixamorig:RightLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightToeBase",
+            "parent": "mixamorig:RightFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine1",
+            "parent": "mixamorig:Spine",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine2",
+            "parent": "mixamorig:Spine1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftArm",
+            "parent": "mixamorig:LeftShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftForeArm",
+            "parent": "mixamorig:LeftArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHand",
+            "parent": "mixamorig:LeftForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle2",
+            "parent": "mixamorig:LeftHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle3",
+            "parent": "mixamorig:LeftHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb2",
+            "parent": "mixamorig:LeftHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb3",
+            "parent": "mixamorig:LeftHandThumb2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Neck",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Head",
+            "parent": "mixamorig:Neck",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightArm",
+            "parent": "mixamorig:RightShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightForeArm",
+            "parent": "mixamorig:RightArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHand",
+            "parent": "mixamorig:RightForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle2",
+            "parent": "mixamorig:RightHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle3",
+            "parent": "mixamorig:RightHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb2",
+            "parent": "mixamorig:RightHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb3",
+            "parent": "mixamorig:RightHandThumb2",
+            "deform": true,
+            "constraints": []
+          }
+        ]
+      },
+      {
+        "name": "SmartRigArmature",
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "bones": [
+          {
+            "name": "mixamorig:Hips",
+            "parent": null,
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftLeg",
+            "parent": "mixamorig:LeftUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftFoot",
+            "parent": "mixamorig:LeftLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftToeBase",
+            "parent": "mixamorig:LeftFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightLeg",
+            "parent": "mixamorig:RightUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightFoot",
+            "parent": "mixamorig:RightLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightToeBase",
+            "parent": "mixamorig:RightFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine1",
+            "parent": "mixamorig:Spine",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine2",
+            "parent": "mixamorig:Spine1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftArm",
+            "parent": "mixamorig:LeftShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftForeArm",
+            "parent": "mixamorig:LeftArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHand",
+            "parent": "mixamorig:LeftForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle2",
+            "parent": "mixamorig:LeftHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle3",
+            "parent": "mixamorig:LeftHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb2",
+            "parent": "mixamorig:LeftHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb3",
+            "parent": "mixamorig:LeftHandThumb2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Neck",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Head",
+            "parent": "mixamorig:Neck",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightArm",
+            "parent": "mixamorig:RightShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightForeArm",
+            "parent": "mixamorig:RightArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHand",
+            "parent": "mixamorig:RightForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle2",
+            "parent": "mixamorig:RightHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle3",
+            "parent": "mixamorig:RightHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb2",
+            "parent": "mixamorig:RightHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb3",
+            "parent": "mixamorig:RightHandThumb2",
+            "deform": true,
+            "constraints": []
+          }
+        ]
+      },
+      {
+        "name": "SmartRigArmature.001",
+        "scale": [
+          7.000000186963007e-05,
+          7.000000186963007e-05,
+          7.000000186963007e-05
+        ],
+        "bones": [
+          {
+            "name": "mixamorig:Hips",
+            "parent": null,
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftLeg",
+            "parent": "mixamorig:LeftUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftFoot",
+            "parent": "mixamorig:LeftLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftToeBase",
+            "parent": "mixamorig:LeftFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightUpLeg",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightLeg",
+            "parent": "mixamorig:RightUpLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightFoot",
+            "parent": "mixamorig:RightLeg",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightToeBase",
+            "parent": "mixamorig:RightFoot",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine",
+            "parent": "mixamorig:Hips",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine1",
+            "parent": "mixamorig:Spine",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Spine2",
+            "parent": "mixamorig:Spine1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftArm",
+            "parent": "mixamorig:LeftShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftForeArm",
+            "parent": "mixamorig:LeftArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHand",
+            "parent": "mixamorig:LeftForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle2",
+            "parent": "mixamorig:LeftHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandMiddle3",
+            "parent": "mixamorig:LeftHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb1",
+            "parent": "mixamorig:LeftHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb2",
+            "parent": "mixamorig:LeftHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:LeftHandThumb3",
+            "parent": "mixamorig:LeftHandThumb2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Neck",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:Head",
+            "parent": "mixamorig:Neck",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightShoulder",
+            "parent": "mixamorig:Spine2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightArm",
+            "parent": "mixamorig:RightShoulder",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightForeArm",
+            "parent": "mixamorig:RightArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHand",
+            "parent": "mixamorig:RightForeArm",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle2",
+            "parent": "mixamorig:RightHandMiddle1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandMiddle3",
+            "parent": "mixamorig:RightHandMiddle2",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb1",
+            "parent": "mixamorig:RightHand",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb2",
+            "parent": "mixamorig:RightHandThumb1",
+            "deform": true,
+            "constraints": []
+          },
+          {
+            "name": "mixamorig:RightHandThumb3",
+            "parent": "mixamorig:RightHandThumb2",
+            "deform": true,
+            "constraints": []
+          }
+        ]
+      }
+    ],
+    "meshes": [
+      {
+        "name": "Naoki - transisi 1.001",
+        "armature": "Naoki_Transisi_1 Rig",
+        "vertices": 21077,
+        "groups": 34,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Naoki_Material",
+          "Naoki Skin - transition"
+        ],
+        "shapes": [
+          "Basis",
+          "Pose 0",
+          "Pose 1",
+          "Pose 2",
+          "Pose 3"
+        ]
+      },
+      {
+        "name": "Naoki - transisi 2.001",
+        "armature": "Naoki_Transisi_2 Rig",
+        "vertices": 21077,
+        "groups": 34,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Naoki_Material",
+          "Naoki Skin - transition"
+        ],
+        "shapes": [
+          "Basis",
+          "Pose 2",
+          "Pose 3",
+          "Pose 4"
+        ]
+      },
+      {
+        "name": "Naoki - transisi 3.001",
+        "armature": "Naoki_Transisi_3 Rig",
+        "vertices": 21077,
+        "groups": 34,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Naoki_Material",
+          "Naoki Skin - transition"
+        ],
+        "shapes": [
+          "Basis",
+          "Pose 3",
+          "Pose 4",
+          "Pose 5"
+        ]
+      },
+      {
+        "name": "Naoki - transisi 4.001",
+        "armature": "Naoki_Transisi_4 Rig",
+        "vertices": 21077,
+        "groups": 34,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Naoki_Material",
+          "Naoki Skin - transition"
+        ],
+        "shapes": [
+          "Basis",
+          "Pose 4",
+          "Pose 5",
+          "Pose 6",
+          "Pose 7"
+        ]
+      },
+      {
+        "name": "Naoki - transisi 5.001",
+        "armature": "Naoki_Transisi_5 Rig",
+        "vertices": 21077,
+        "groups": 34,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Naoki_Material",
+          "Naoki Skin - transition"
+        ],
+        "shapes": [
+          "Basis",
+          "Pose 6",
+          "Pose 7",
+          "Pose 8"
+        ]
+      },
+      {
+        "name": "Naoki_Face3D_Mesh",
+        "armature": "SmartRigArmature",
+        "vertices": 902,
+        "groups": 34,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Naoki_Face3D_Mat",
+          "Naoki_Face3D_BlushMat"
+        ],
+        "shapes": [
+          "Basis",
+          "EyeActive",
+          "LookLeft",
+          "LookRight",
+          "LookUp",
+          "LookDown",
+          "PupilShrink",
+          "EyeSparkle",
+          "BlinkTop_L",
+          "HalfLidTop_L",
+          "BlinkBot_L",
+          "BlinkTop_R",
+          "HalfLidTop_R",
+          "BlinkBot_R",
+          "LidAngry",
+          "LidSad",
+          "LidHappy",
+          "Tears",
+          "Blush",
+          "MouthActive",
+          "MouthOpen",
+          "MouthLaugh",
+          "MouthO",
+          "MouthSnarl",
+          "MouthFrown",
+          "SmileSmall"
+        ]
+      },
+      {
+        "name": "Cute_Big_Head_Baby_Remeshed",
+        "armature": "SmartRigArmature",
+        "vertices": 13213,
+        "groups": 34,
+        "displayed": true,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Naoki_Material",
+          "Naoki_LowerFace"
+        ],
+        "shapes": [
+          "Basis",
+          "Senyum",
+          "BrowLift_L",
+          "BrowDrop_L",
+          "BrowAngry_L",
+          "BrowSad_L",
+          "BrowLift_R",
+          "BrowDrop_R",
+          "BrowAngry_R",
+          "BrowSad_R"
+        ]
+      },
+      {
+        "name": "Naoki_Jahil_Asli",
+        "armature": "SmartRigArmature.001",
+        "vertices": 11798,
+        "groups": 34,
+        "displayed": false,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "materials": [
+          "Naoki_Material.001"
+        ],
+        "shapes": []
+      }
+    ],
+    "bounds": [
+      [
+        -0.48372751474380493,
+        -0.41228705644607544,
+        5.728839482799231e-07
+      ],
+      [
+        0.4837266504764557,
+        0.4146065413951874,
+        1.9000002145767212
+      ]
+    ],
+    "height": 1.899999641692773
+  }
+}

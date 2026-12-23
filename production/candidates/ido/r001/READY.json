@@ -1,0 +1,18 @@
+{
+  "id": "ido",
+  "revision": "r001",
+  "contractVersion": "1.0",
+  "baseSnapshot": "587723f",
+  "profileSha256": "6535ed122e1bbf7ed4168987b094e318667ee3644a7b2003c5bf1f5bd81bb608",
+  "files": {
+    "Ido.blend": "a4ccfcc7314bd0e9f8d0ab0b5ce39f872d189fd1f407a4ce4efad3a151e334de",
+    "clips.json": "2f07bd6ab99b894ed8ab226f46bd6b7051289a2d648c615c68753590d97d9403",
+    "evidence/acting.png": "dbec259d1ea95e9ce8fbe024fcb769bc323868784228b2396360e1bf8ef44f5f",
+    "evidence/deformation.png": "4dbfc0232886e357011fcf97c4fbfe8bd4de3568c3f309395fcc13d2ddfd8057",
+    "evidence/reimport.png": "7b00a10a7cdf5e6fbe5e76cfcaa13134bff1736d5ed9aa180852952a43366f6d",
+    "evidence/turnaround.png": "7f1fcdacd34a7cdfb8e9cc57979679ae6148e877904400b5929f8d343c5cc9ca",
+    "ido_showcase.glb": "28456ac139b690a4ffcba7b992591371f14991d9038de420556c6523b8ace182",
+    "presets.json": "46c3b4cbfe9cb3bd3c9d10f8075235783fc49183c7ed9940082f091e49277e4a",
+    "profile.json": "6535ed122e1bbf7ed4168987b094e318667ee3644a7b2003c5bf1f5bd81bb608"
+  }
+}

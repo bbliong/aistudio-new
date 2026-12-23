@@ -1,12 +1,12 @@
 // Dekode mesh Draco GLB -> JSON (posisi, indeks, JOINTS_0/WEIGHTS_0) untuk generator.
 //   node draco_dump.cjs <in.glb> <out.json>
-// Memakai decoder Draco milik studio (rig-gambar/studio/draco) tanpa dependensi npm.
+// Memakai decoder Draco milik studio (project/showcase/studio/draco) tanpa dependensi npm.
 const fs = require("fs");
 const path = require("path");
-const dir = path.resolve(__dirname, "../../../rig-gambar/studio/draco");
+const dir = path.resolve(__dirname, "../../../project/showcase/studio/draco");
 const file = path.join(dir, "draco_decoder.js");
 const mod = { exports: {} };
-// package.json rig-gambar bertipe module, jadi muat sebagai skrip klasik.
+// package.json project/showcase bertipe module, jadi muat sebagai skrip klasik.
 new Function("module", "exports", "__filename", "__dirname", "require", fs.readFileSync(file, "utf8"))(
   mod, mod.exports, file, dir, require,
 );

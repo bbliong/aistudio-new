@@ -1352,6 +1352,8 @@
               <button class="btn sm" data-naoki-variant="meshy"
                 title="Model RAW hasil unduhan Meshy (naoki_meshy_raw.glb, 34 tulang Mixamo)">Naoki Meshy
                 (default)</button>
+              <button class="btn sm" data-naoki-variant="jahil"
+                title="Model Base Naoki Jahil 3D (naoki-senyum-ke-jahil-3d.glb + 14 Ekspresi + 688 Klip)">Naoki Jahil 3D (Base)</button>
             </span>
           </div>
         </div>
@@ -1362,7 +1364,7 @@
         <nav class="tabs" id="tabBar">
           <button class="tab-btn active" data-tab="motions">🏃 Gerakan</button>
           <button class="tab-btn" data-tab="speech">🗣️ Bicara & Rig</button>
-          <button class="tab-btn" data-tab="extreme">🎭 Ekstrem (5)</button>
+          <button class="tab-btn" data-tab="extreme">🎭 Ekspresi (120)</button>
           <button class="tab-btn" data-tab="scenes">🎬 Scene & Video</button>
           <button class="tab-btn" data-tab="audit">✅ Evaluasi (12)</button>
         </nav>
@@ -1497,6 +1499,30 @@
             </div>
           </div>
 
+          <div class="card" id="naokiExprCard" hidden>
+            <div class="card-title">
+              <span>14 Ekspresi Naoki (Wajah + Gestur Badan 3D)</span>
+              <span class="mono" id="naokiExprCountTxt" style="font-size:11px;color:#78350f">14 ekspresi</span>
+            </div>
+            <div class="bar-row" style="margin-bottom:8px;gap:8px">
+              <input type="search" id="naokiExprSearch" class="search-box" placeholder="Cari ekspresi Naoki (mis. marah, sedih, takut, melet, kaget)..." style="flex:1" />
+            </div>
+            <div class="pack-pills" id="naokiExprCats" style="margin-bottom:10px"></div>
+            <div id="naokiExprGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;max-height:420px;overflow-y:auto;padding-right:4px"></div>
+          </div>
+
+          <div class="card" id="blueyExprCard">
+            <div class="card-title">
+              <span>115 Ekspresi Bluey (Klik untuk Putar + Mulut 3D)</span>
+              <span class="mono" id="blueyCountTxt" style="font-size:11px;color:#78350f">115 ekspresi</span>
+            </div>
+            <div class="bar-row" style="margin-bottom:8px;gap:8px">
+              <input type="search" id="blueySearch" class="search-box" placeholder="Cari ekspresi (mis. tertawa, malu, terkejut, marah)..." style="flex:1" />
+            </div>
+            <div class="pack-pills" id="blueyCats" style="margin-bottom:10px"></div>
+            <div id="blueyGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;max-height:420px;overflow-y:auto;padding-right:4px"></div>
+          </div>
+
           <div class="card">
             <div class="card-title">Perbandingan Render QA Blender (Klik untuk Zoom)</div>
             <div class="sheet-thumbs">
@@ -1614,6 +1640,7 @@
       buildShowcaseMotionList,
     } from "./engine/showcase_catalog.js?v=sketsa4";
     import { BLUEY_POPO_SAMPLES, evaluateBlueyPopoScene } from "./engine/bluey_popo_samples.js?v=bluey33";
+    import { NAOKI_EXPRESSIONS, evaluateNaokiExpressionScene } from "./engine/naoki_expressions.js?v=1";
 
     import { FINGER_LABELS, FINGER_NAMES, fingerPreset, resolveFingerState } from "./engine/finger_rig.js?v=3";
     import { motionSceneSvg, motionDescription } from "./engine/motion_svg.js?v=1";
@@ -1636,6 +1663,7 @@
     let speechState = null; // { text, mood, startTs, duration, audioEl?, envelope? }
     let extremeState = null; // { mood, u01, autoPlay, lastTs }
     let blueyState = null; // { id, u01, autoPlay, lastTs }
+    let naokiExprState = null; // { id, u01, autoPlay, lastTs, durationSec }
     let manualEyeState = { eyeLookX: 0, eyeLookY: 0, eyesClosed: false, blinkTopL: 1, blinkTopR: 1, blinkBotL: 0.9, blinkBotR: 0.9, squntL: 0, squntR: 0 };
     let manualMouthWeights = {};
     let useManualRig = false;
@@ -1749,9 +1777,24 @@
           originalMeshy: true,
         },
       },
+      jahil: {
+        glb: "/project/showcase/characters/naoki/naoki-senyum-ke-jahil-3d.glb",
+        fbx: "/project/showcase/characters/naoki/naoki-senyum-ke-jahil-3d.fbx",
+        standalone: true,
+        overrides: {
+          id: "naoki_senyum_jahil",
+          rigType: "naoki_standalone_pbr",
+          animationLibrary: "/project/showcase/animations/naoki_meshy_raw_anims.glb",
+          defaultClip: "Senyum ke Jahil Asli",
+          animationMode: "single",
+          fps: 24,
+          duration: 4.5,
+          outlineColor: [0.22, 0.12, 0.08],
+        },
+      },
     };
     function parseNaokiVariant(raw) {
-      return raw === "lama" || raw === "meshy" ? raw : "baru";
+      return raw === "lama" || raw === "baru" || raw === "meshy" ? raw : "jahil";
     }
     let v2LegMode = "4";
     $("v2LegVariants").onclick = (e) => {
@@ -1781,7 +1824,7 @@
         evalSelection,
         naokiEvalSelection,
         rigType: c.rigType === "naoki_human" && useNew ? "naoki_human" : "halo_cat",
-        blueySamples: BLUEY_POPO_SAMPLES,
+        blueySamples: [],
       });
       // Varian Meshy RAW (rig Mixamo 34 tulang): Meshy AI (648) + Mixamo (30) +
       // Monster (10) yang sudah di-retarget ke rig RAW di naoki_meshy_raw_anims.glb.
@@ -1793,6 +1836,22 @@
           (cl) => cl.pack === "monster" && !ownedActions.has(cl.action),
         );
         allClips = [...owned, ...monster];
+      }
+      if (c.id === "naoki" && naokiVariant === "jahil") {
+        const rawPacks = new Set(["meshy", "mixamo", "monster"]);
+        const owned = allClips.filter((cl) => rawPacks.has(cl.pack));
+        const ownedActions = new Set(owned.map((cl) => cl.action));
+        const monster = (animManifest.haloClips || []).filter(
+          (cl) => cl.pack === "monster" && !ownedActions.has(cl.action),
+        );
+        const jahilMain = {
+          action: "Senyum ke Jahil Asli",
+          title: "Senyum ke Melet Jahil (3D)",
+          pack: "studi",
+          length: 108,
+          durationSec: 4.5,
+        };
+        allClips = [jahilMain, ...owned, ...monster];
       }
       if (c.rigType === "halo_meshy_4") {
         allClips = stage.getClipNames().map((action) => ({
@@ -1827,8 +1886,9 @@
         stopSpeech();
         stopExtreme(true);
         stopBluey(true);
+        stopNaokiExpr(true);
         const faceRow = $("faceLayerRow");
-        if (faceRow) faceRow.style.display = c.rigType === "halo_cat" ? "" : "none";
+        if (faceRow) faceRow.style.display = (c.rigType === "halo_cat" || c.id === "naoki") ? "" : "none";
         const url = useDanceGlb ? c.danceMetaUrl : c.metaUrl;
         const useNew = c.id === "naoki" && naokiVariant !== "lama";
         const variant = c.id === "naoki" ? NAOKI_VARIANTS[naokiVariant] : null;
@@ -1857,7 +1917,9 @@
               outlineColor: "#5c4033",
             })
           : await stage.loadCharacter(
-              variantGlb ? { ...await (await fetch(url)).json(), glb: variantGlb, ...variantOverrides } : url
+              variant?.standalone
+                ? { glb: variantGlb, ...variantOverrides }
+                : (variantGlb ? { ...await (await fetch(url)).json(), glb: variantGlb, ...variantOverrides } : url)
             );
         if (seq !== selectSeq) return; // pilihan lebih baru sudah mengambil alih
         activeIsDanceGlb = Boolean(useDanceGlb);
@@ -1865,9 +1927,10 @@
         $("modelBlend").textContent = c.blendPath.split("/").pop();
         $("modelGlb").href = model.glb;
         $("modelGlb").textContent = model.glb.split("/").pop();
-        const fbxUrl = c.rigType === "naoki_human"
-          ? (animManifest?.naokiFbx || "/project/showcase/animations/naoki_animations_all.fbx")
-          : (animManifest?.haloFbx || "/project/showcase/animations/halo_animations_all.fbx");
+        const fbxUrl = variant?.fbx
+          || (c.rigType === "naoki_human"
+            ? (animManifest?.naokiFbx || "/project/showcase/animations/naoki_animations_all.fbx")
+            : (animManifest?.haloFbx || "/project/showcase/animations/halo_animations_all.fbx"));
         $("modelFbx").href = fbxUrl;
         $("modelFbx").textContent = fbxUrl.split("/").pop();
         refreshMotionListForChar(c, useNew);
@@ -1875,17 +1938,22 @@
         stage.setCatalogProp(null);
         const isNaoki = c.id === "naoki";
         $("naokiVariants").hidden = !isNaoki;
+        if ($("naokiExprCard")) $("naokiExprCard").hidden = !isNaoki;
+        if ($("blueyExprCard")) $("blueyExprCard").hidden = isNaoki;
+        const exTabBtn = document.querySelector('[data-tab="extreme"]');
+        if (exTabBtn) exTabBtn.textContent = `🎭 Ekspresi (${isNaoki ? 5 + NAOKI_EXPRESSIONS.length : 5 + BLUEY_POPO_SAMPLES.length})`;
+        populateFaceLayerOptions();
         $("naokiVariants").querySelectorAll("[data-naoki-variant]").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.naokiVariant === naokiVariant);
         });
-        $("idoMeshy").hidden = isNaoki;
+        $("idoMeshy").hidden = isNaoki || !SHOWCASE_V2_CHARACTERS.length;
         if (!isNaoki) {
           $("idoMeshy").href = `/ido-meshy.html?char=${c.id}`;
           $("idoMeshy").textContent = `Bandingkan ${c.name} Meshy ↗`;
         }
         $("naokiRawReview").hidden = !isNaoki;
-        // Dance 192f hidup di rig Naoki 31 tulang; varian Meshy RAW hanya punya pustaka MESHY_*.
-        $("btnDance192").hidden = isNaoki && naokiVariant === "meshy";
+        // Dance 192f hidup di rig Naoki 31 tulang; varian Meshy RAW & Senyum->Melet pakai klipnya sendiri.
+        $("btnDance192").hidden = isNaoki && (naokiVariant === "meshy" || naokiVariant === "jahil");
         await stage.setBackground($("selBg").value);
         if (seq !== selectSeq) return;
         if ($("rngOutline").dataset.original !== String(useNew)) {
@@ -1904,7 +1972,7 @@
 
         if (resumeBluey && allClips.some((cl) => cl.action === activeClipName)) {
           startBlueySample(activeClipName.slice("BLUEY_".length), true);
-        } else if (c.capabilities.actions71 && !useDanceGlb && !(isNaoki && naokiVariant === "meshy")) {
+        } else if (c.capabilities.actions71 && !useDanceGlb && !(isNaoki && (naokiVariant === "meshy" || naokiVariant === "jahil"))) {
           if (activeClipName.startsWith("EX_") || activeClipName.startsWith("BLUEY_")) {
             activeClipName = "AN_Popo_49_present";
           }
@@ -1932,7 +2000,7 @@
           .map((b) => `<span class="mini-badge${b.includes("Manusia") ? " warn" : ""}">${b}</span>`)
           .join("");
 
-        $("naokiMotionNote").style.display = (c.rigType === "halo_cat" || (isNaoki && naokiVariant === "meshy")) ? "none" : "flex";
+        $("naokiMotionNote").style.display = (c.rigType === "halo_cat" || (isNaoki && (naokiVariant === "meshy" || naokiVariant === "jahil"))) ? "none" : "flex";
         const autoHand = document.querySelector('[data-hand="Auto"]');
         autoHand.hidden = c.id !== "naoki" && currentFingerRig !== "v3-paw";
         autoHand.classList.toggle("active", !autoHand.hidden);
@@ -2007,6 +2075,7 @@
       stopSpeech();
       stopExtreme(true);
       stopBluey(true);
+      stopNaokiExpr(true);
       stage.setCatalogFace(null, null, null);
       stage.setCatalogProp(null);
       if (item.action === "DANCE_192") {
@@ -2293,6 +2362,7 @@
     function startIndonesianSpeech(text, mood) {
       stopExtreme(true);
       stopBluey(true);
+      stopNaokiExpr(true);
       stopSpeech();
       const clean = (text || "").trim();
       if (!clean) return;
@@ -2319,6 +2389,7 @@
     async function startWavSpeechTest() {
       stopExtreme(true);
       stopBluey(true);
+      stopNaokiExpr(true);
       stopSpeech();
       const wavUrl = "/blender/scenes/bicara/contoh.wav";
       const resp = await fetch(wavUrl);
@@ -2356,7 +2427,7 @@
       }
       speechState = null;
       $("speechBubble").classList.remove("show");
-      if (!extremeState && !blueyState) {
+      if (!extremeState && !blueyState && !naokiExprState) {
         stage.setDirectMouth(null);
         if (!useManualRig) stage.setManualFace(null);
         $("hudPhase").className = "hud-phase";
@@ -2379,8 +2450,11 @@
 
     function applyExtremeAt(mood, u01) {
       const st = evaluateExtremeWebState(mood, u01);
-      if (activeChar.capabilities.extreme5) {
+      if (activeChar.capabilities.extreme5 && naokiVariant !== "jahil" && naokiVariant !== "meshy") {
         stage.setTime(Math.min(u01 * (53 / 24), stage.getState().duration - .0001));
+      } else if (activeChar?.id === "naoki" && (naokiVariant === "jahil" || naokiVariant === "meshy")) {
+        const ev = evaluateNaokiExpressionScene(mood, u01);
+        stage.setManualBones(ev.bonesMixamo);
       }
       stage.setManualFace({ ...st.face, mood, intensity: st.peak + .4 * st.setup + .22 * st.recover });
       stage.setDirectMouth(st.mouth);
@@ -2397,12 +2471,18 @@
     function startExtreme(mood, autoPlay = true) {
       stopSpeech();
       stopBluey(true);
+      stopNaokiExpr(true);
       extremeState = { mood, u01: autoPlay ? 0 : 0.48, autoPlay, lastTs: performance.now() };
       document.querySelectorAll(".ex-btn").forEach((b) => b.classList.toggle("active", b.dataset.ex === mood));
       $("exDesc").textContent = activeChar.rigType === "naoki_human" && mood === "angry"
         ? "Marah. Dagu maju, alis menukik, mata menyipit, gigi terkatup dan tangan mengepal."
         : EX_DESCS[mood] || "";
-      if (activeChar.capabilities.extreme5) {
+      if (activeChar?.id === "naoki" && (naokiVariant === "jahil" || naokiVariant === "meshy")) {
+        const ev = evaluateNaokiExpressionScene(mood, extremeState.u01);
+        stage.playClip("rest");
+        stage.setPlaying(false);
+        stage.setManualBones(ev.bonesMixamo);
+      } else if (activeChar.capabilities.extreme5) {
         stage.playClip(`EX_${mood}`);
         stage.setPlaying(false); // driven cleanly by extreme loop so skeleton + eyelids + mouth stay 100% locked!
         activeClipName = `EX_${mood}`;
@@ -2414,6 +2494,7 @@
       extremeState = null;
       document.querySelectorAll(".ex-btn").forEach((b) => b.classList.remove("active"));
       if (resetVisuals) {
+        stage.setManualBones(null);
         stage.setManualFace(null);
         stage.setDirectMouth(null);
         stage.setHandPose(null);
@@ -2440,15 +2521,20 @@
     function startBlueySample(blueyId, autoPlay = true) {
       stopSpeech();
       stopExtreme(true);
+      stopNaokiExpr(true);
       blueyState = { id: blueyId, u01: autoPlay ? 0 : 0.45, autoPlay, lastTs: performance.now() };
       stage.playClip("rest");
       stage.setPlaying(false);
       applyBlueyAt(blueyId, blueyState.u01);
+      document.querySelectorAll("#blueyGrid .bluey-expr-card").forEach((el) => {
+        el.classList.toggle("active", el.dataset.bluey === blueyId);
+      });
     }
 
     function stopBluey(resetVisuals = true) {
       if (!blueyState) return;
       blueyState = null;
+      document.querySelectorAll("#blueyGrid .bluey-expr-card.active").forEach((el) => el.classList.remove("active"));
       if (resetVisuals) {
         stage.setManualBones(null);
         stage.setManualFace(null);
@@ -2460,11 +2546,234 @@
       }
     }
 
-    // Populate face-layer selector (80 Bluey expressions layered onto any body motion via JS evaluator + 3D mouth morphs)
+    const NAOKI_JAHIL_EMBEDDED_CLIPS = {
+      angry: "Naoki_Angry",
+      pout_sulk: "Naoki_Pout",
+      sad: "Naoki_Sad",
+      cry: "Naoki_Cry",
+      fear: "Naoki_Fear",
+      surprised: "Naoki_Surprised",
+      laugh: "Naoki_Laugh",
+      starstruck: "Naoki_Starstruck",
+      shy: "Naoki_Shy",
+      cheeky_tongue: "Senyum ke Jahil Asli",
+      skeptical: "Naoki_Skeptical",
+      confused: "Naoki_Confused",
+      sleepy: "Naoki_Sleepy",
+      dizzy: "Naoki_Dizzy",
+    };
+
+    function applyNaokiExprAt(id, u01) {
+      const ev = evaluateNaokiExpressionScene(id, u01);
+      const isEmbedded = activeChar?.id === "naoki" && naokiVariant === "jahil" && Boolean(NAOKI_JAHIL_EMBEDDED_CLIPS[id]);
+      let dur = ev.envelope.durationSec || 3.2;
+      let playingNow = Boolean(naokiExprState?.autoPlay);
+      if (isEmbedded) {
+        const st = stage.getState();
+        dur = st.duration || dur;
+        stage.setPlaying(false);
+        stage.setTime(u01 * dur);
+        playingNow = false;
+      } else {
+        stage.setManualFace(ev.face);
+        stage.setDirectMouth(ev.mouth);
+        stage.setHandPose(ev.hand);
+        stage.setManualBones((naokiVariant === "meshy" || naokiVariant === "jahil") ? ev.bonesMixamo : ev.bonesHalo);
+      }
+      $("btnPlay").textContent = playingNow ? "⏸ Pause" : "▶ Play";
+      $("scrubber").value = String(u01 * 100);
+      const totalF = Math.round(dur * 24);
+      const frame = Math.round(u01 * totalF) + 1;
+      $("timeLabel").textContent = `F${String(frame).padStart(3, "0")} / ${String(totalF).padStart(3, "0")} · ${(u01 * dur).toFixed(2)}s`;
+      $("hudPhase").className = `hud-phase ${ev.envelope.phaseKey}`;
+      $("hudPhase").textContent = isEmbedded && id === "cheeky_tongue"
+        ? `😜 Naoki · Senyum → Melet (3D Asli)`
+        : `${ev.sample.icon} Naoki · ${ev.sample.title} (${ev.envelope.phaseLabel})`;
+    }
+
+    async function startNaokiExpr(id, autoPlay = true) {
+      stopSpeech();
+      stopExtreme(true);
+      stopBluey(true);
+      const sample = NAOKI_EXPRESSIONS.find((s) => s.id === id) || NAOKI_EXPRESSIONS[0];
+      const embeddedName = (activeChar?.id === "naoki" && naokiVariant === "jahil") ? NAOKI_JAHIL_EMBEDDED_CLIPS[sample.id] : null;
+      if (embeddedName) {
+        stopNaokiExpr(true);
+        stage.playClip(embeddedName);
+        if (autoPlay) {
+          stage.setPlaying(true);
+          $("btnPlay").textContent = "⏸ Pause";
+        } else {
+          const dur = stage.getState().duration || sample.durationSec || 3.2;
+          stage.setPlaying(false);
+          stage.setTime(0.48 * dur);
+          $("btnPlay").textContent = "▶ Play";
+        }
+        $("hudPhase").className = "hud-phase puncak";
+        $("hudPhase").textContent = sample.id === "cheeky_tongue"
+          ? "😜 Naoki · Senyum → Melet (3D Asli)"
+          : `${sample.icon} Naoki · ${sample.title} (3D GLB)`;
+        naokiExprState = {
+          id: sample.id,
+          u01: autoPlay ? 0 : 0.48,
+          autoPlay: false, // embedded GLB clip drives itself when playing!
+          embedded: true,
+          lastTs: performance.now(),
+          durationSec: stage.getState().duration || sample.durationSec || 3.2,
+        };
+        document.querySelectorAll("#naokiExprGrid .naoki-expr-card").forEach((el) => {
+          el.classList.toggle("active", el.dataset.naokiExpr === sample.id);
+        });
+        return;
+      }
+      naokiExprState = {
+        id: sample.id,
+        u01: autoPlay ? 0 : 0.48,
+        autoPlay,
+        lastTs: performance.now(),
+        durationSec: sample.durationSec || 3.2,
+      };
+      stage.playClip("rest");
+      stage.setPlaying(false);
+      applyNaokiExprAt(sample.id, naokiExprState.u01);
+      document.querySelectorAll("#naokiExprGrid .naoki-expr-card").forEach((el) => {
+        el.classList.toggle("active", el.dataset.naokiExpr === sample.id);
+      });
+    }
+
+    function stopNaokiExpr(resetVisuals = true) {
+      if (!naokiExprState) return;
+      naokiExprState = null;
+      document.querySelectorAll("#naokiExprGrid .naoki-expr-card.active").forEach((el) => el.classList.remove("active"));
+      if (resetVisuals) {
+        stage.setManualBones(null);
+        stage.setManualFace(null);
+        stage.setDirectMouth(null);
+        stage.setHandPose(null);
+        resetFingerControls();
+        $("hudPhase").className = "hud-phase";
+        $("hudPhase").textContent = "Mode: Gerakan Live";
+      }
+    }
+
+    let activeNaokiExprCat = "all";
+    function renderNaokiExprGrid() {
+      const grid = $("naokiExprGrid");
+      const catsBox = $("naokiExprCats");
+      if (!grid || !catsBox) return;
+      const q = ($("naokiExprSearch")?.value || "").trim().toLowerCase();
+      if (!catsBox.children.length) {
+        const counts = new Map();
+        for (const s of NAOKI_EXPRESSIONS) counts.set(s.category, (counts.get(s.category) || 0) + 1);
+        const mkChip = (val, label) => {
+          const b = document.createElement("button");
+          b.className = "pack-pill" + (activeNaokiExprCat === val ? " active" : "");
+          b.textContent = label;
+          b.onclick = () => {
+            activeNaokiExprCat = val;
+            catsBox.querySelectorAll(".pack-pill").forEach((x) => x.classList.toggle("active", x === b));
+            renderNaokiExprGrid();
+          };
+          catsBox.appendChild(b);
+        };
+        mkChip("all", `Semua (${NAOKI_EXPRESSIONS.length})`);
+        for (const [cat, cnt] of counts.entries()) mkChip(cat, `${cat} (${cnt})`);
+      }
+      const list = NAOKI_EXPRESSIONS.filter((s) => {
+        if (activeNaokiExprCat !== "all" && s.category !== activeNaokiExprCat) return false;
+        if (q && !`${s.title} ${s.category} ${s.expr || ""} ${s.gesture || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if ($("naokiExprCountTxt")) $("naokiExprCountTxt").textContent = `${list.length} ekspresi`;
+      grid.innerHTML = "";
+      for (const s of list) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "m-card naoki-expr-card" + (naokiExprState?.id === s.id ? " active" : "");
+        card.dataset.naokiExpr = s.id;
+        card.style.cssText = "width:100%;min-width:0;text-align:left;padding:8px";
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+            <span style="font-size:22px;line-height:1">${s.icon}</span>
+            <div>
+              <div class="m-title" style="font-size:12.5px;line-height:1.2">${s.title}</div>
+              <div class="m-meta" style="font-size:10.5px;margin-top:1px">${s.category}</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.3">${s.expr}</div>
+        `;
+        card.onclick = () => startNaokiExpr(s.id, true);
+        grid.appendChild(card);
+      }
+    }
+    if ($("naokiExprSearch")) $("naokiExprSearch").oninput = renderNaokiExprGrid;
+    renderNaokiExprGrid();
+
+    // Populate 80 Bluey expression grid inside Tab Ekspresi
+    let activeBlueyCat = "all";
+    function renderBlueyGrid() {
+      const grid = $("blueyGrid");
+      const catsBox = $("blueyCats");
+      if (!grid || !catsBox) return;
+      const q = ($("blueySearch")?.value || "").trim().toLowerCase();
+      if (!catsBox.children.length) {
+        const counts = new Map();
+        for (const s of BLUEY_POPO_SAMPLES) counts.set(s.category, (counts.get(s.category) || 0) + 1);
+        const mkChip = (val, label) => {
+          const b = document.createElement("button");
+          b.className = "pack-pill" + (activeBlueyCat === val ? " active" : "");
+          b.textContent = label;
+          b.onclick = () => {
+            activeBlueyCat = val;
+            catsBox.querySelectorAll(".pack-pill").forEach((x) => x.classList.toggle("active", x === b));
+            renderBlueyGrid();
+          };
+          catsBox.appendChild(b);
+        };
+        mkChip("all", `Semua (${BLUEY_POPO_SAMPLES.length})`);
+        for (const [cat, cnt] of counts.entries()) mkChip(cat, `${cat} (${cnt})`);
+      }
+      const list = BLUEY_POPO_SAMPLES.filter((s) => {
+        if (activeBlueyCat !== "all" && s.category !== activeBlueyCat) return false;
+        if (q && !`${s.title} ${s.category} ${s.expr || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if ($("blueyCountTxt")) $("blueyCountTxt").textContent = `${list.length} ekspresi`;
+      grid.innerHTML = "";
+      for (const s of list) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "m-card bluey-expr-card" + (blueyState?.id === s.id ? " active" : "");
+        card.dataset.bluey = s.id;
+        card.style.cssText = "width:100%;min-width:0;text-align:left;padding:6px";
+        card.innerHTML = `
+          <div style="width:100%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff7ea;margin-bottom:6px">
+            <img src="${s.refImage}" alt="${s.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" />
+          </div>
+          <div class="m-title" style="font-size:12px;line-height:1.25">${s.title}</div>
+          <div class="m-meta" style="font-size:11px;margin-top:2px">${s.category}</div>
+        `;
+        card.onclick = () => startBlueySample(s.id, true);
+        grid.appendChild(card);
+      }
+    }
+    if ($("blueySearch")) $("blueySearch").oninput = renderBlueyGrid;
+    renderBlueyGrid();
+
+    // Populate face-layer selector (Bluey for Halo cats, Naoki expressions for Naoki)
     let activeLayerFaceId = null;
     let lastLayerU = -1;
     function applyFaceLayerNow(u01) {
-      if (!activeLayerFaceId || activeChar?.rigType !== "halo_cat") return;
+      if (!activeLayerFaceId) return;
+      if (activeChar?.id === "naoki") {
+        const sample = NAOKI_EXPRESSIONS.find((s) => s.id === activeLayerFaceId);
+        if (!sample) return;
+        const ev = evaluateNaokiExpressionScene(activeLayerFaceId, u01, sample.durationSec || 3.2);
+        stage.setManualFace(ev.face);
+        stage.setDirectMouth(ev.mouth);
+        return;
+      }
+      if (activeChar?.rigType !== "halo_cat") return;
       const sample = BLUEY_POPO_SAMPLES.find((s) => s.id === activeLayerFaceId);
       const dur = Number(sample?.durationSec) || 3.6;
       const ev = evaluateBlueyPopoScene(activeLayerFaceId, u01, dur, { feel: false });
@@ -2472,13 +2781,26 @@
       stage.setDirectMouth(ev.mouth);
     }
     const selFaceLayer = $("selFaceLayer");
-    if (selFaceLayer) {
-      BLUEY_POPO_SAMPLES.forEach((s, i) => {
+    function populateFaceLayerOptions() {
+      if (!selFaceLayer) return;
+      const list = activeChar?.id === "naoki" ? NAOKI_EXPRESSIONS : BLUEY_POPO_SAMPLES;
+      const prev = activeLayerFaceId;
+      selFaceLayer.innerHTML = `<option value="">Bawaan Gerakan (Tanpa Layer)</option>`;
+      list.forEach((s, i) => {
         const opt = document.createElement("option");
         opt.value = s.id;
-        opt.textContent = `${String(i + 1).padStart(2, "0")}. ${s.title}`;
+        opt.textContent = `${String(i + 1).padStart(2, "0")}. ${s.icon ? `${s.icon} ` : ""}${s.title}`;
         selFaceLayer.appendChild(opt);
       });
+      if (prev && list.some((s) => s.id === prev)) {
+        selFaceLayer.value = prev;
+      } else {
+        activeLayerFaceId = null;
+        selFaceLayer.value = "";
+      }
+    }
+    if (selFaceLayer) {
+      populateFaceLayerOptions();
       selFaceLayer.onchange = () => {
         activeLayerFaceId = selFaceLayer.value || null;
         lastLayerU = -1;
@@ -2488,8 +2810,12 @@
           stage.setDirectMouth(null);
         } else {
           const st = stage.getState();
-          const dur = Number(BLUEY_POPO_SAMPLES.find((s) => s.id === activeLayerFaceId)?.durationSec) || 3.6;
-          const u01 = st.playing ? ((st.currentTime % dur) / dur) : 0.55;
+          const list = activeChar?.id === "naoki" ? NAOKI_EXPRESSIONS : BLUEY_POPO_SAMPLES;
+          const dur = Number(list.find((s) => s.id === activeLayerFaceId)?.durationSec) || 3.2;
+          const layerClockSec = performance.now() / 1000;
+          const u01 = activeChar?.id === "naoki"
+            ? (st.playing ? (0.28 + ((layerClockSec % dur) / dur) * 0.44) : 0.50)
+            : (st.playing ? ((st.currentTime % dur) / dur) : 0.50);
           applyFaceLayerNow(u01);
         }
       };
@@ -2656,13 +2982,16 @@
 
     $("btnPlay").onclick = () => {
       const st = stage.getState();
-      const next = extremeState ? !extremeState.autoPlay : blueyState ? !blueyState.autoPlay : !st.playing;
+      const next = extremeState ? !extremeState.autoPlay : blueyState ? !blueyState.autoPlay : (naokiExprState && !naokiExprState.embedded) ? !naokiExprState.autoPlay : !st.playing;
       if (extremeState) {
         extremeState.autoPlay = next;
         extremeState.lastTs = performance.now();
       } else if (blueyState) {
         blueyState.autoPlay = next;
         blueyState.lastTs = performance.now();
+      } else if (naokiExprState && !naokiExprState.embedded) {
+        naokiExprState.autoPlay = next;
+        naokiExprState.lastTs = performance.now();
       } else {
         stage.setPlaying(next);
       }
@@ -2680,6 +3009,10 @@
         blueyState.autoPlay = false;
         blueyState.u01 = Number($("scrubber").value) / 100;
         applyBlueyAt(blueyState.id, blueyState.u01);
+      } else if (naokiExprState) {
+        naokiExprState.autoPlay = false;
+        naokiExprState.u01 = Number($("scrubber").value) / 100;
+        applyNaokiExprAt(naokiExprState.id, naokiExprState.u01);
       } else {
         stage.setPlaying(false);
         $("btnPlay").textContent = "▶ Play";
@@ -2793,7 +3126,7 @@
     });
 
     stage.onFrame((frame, timeSec) => {
-      if (blueyState) return;
+      if (blueyState || naokiExprState) return;
       const st = stage.getState();
       const totalF = extremeState ? 54 : Math.max(1, Math.round(st.duration * st.fps));
       $("timeLabel").textContent = `F${String(Math.round(frame)).padStart(3, "0")} / ${String(totalF).padStart(3, "0")} · ${timeSec.toFixed(2)}s`;
@@ -2825,10 +3158,18 @@
         blueyState.lastTs = ts;
         blueyState.u01 = (blueyState.u01 + dt / 3.6) % 1.0;
         applyBlueyAt(blueyState.id, blueyState.u01);
-      } else if (activeLayerFaceId && !extremeState && !speechState && activeChar?.rigType === "halo_cat") {
+      } else if (naokiExprState && naokiExprState.autoPlay) {
+        const dt = Math.max(0, Math.min(0.08, (ts - naokiExprState.lastTs) / 1000)) * Number($("selSpeed").value);
+        naokiExprState.lastTs = ts;
+        naokiExprState.u01 = (naokiExprState.u01 + dt / (naokiExprState.durationSec || 3.2)) % 1.0;
+        applyNaokiExprAt(naokiExprState.id, naokiExprState.u01);
+      } else if (activeLayerFaceId && !extremeState && !speechState && (activeChar?.rigType === "halo_cat" || activeChar?.id === "naoki")) {
         const st = stage.getState();
-        const dur = Number(BLUEY_POPO_SAMPLES.find((s) => s.id === activeLayerFaceId)?.durationSec) || 3.6;
-        const u01 = st.playing ? ((st.currentTime % dur) / dur) : 0.55;
+        const list = activeChar?.id === "naoki" ? NAOKI_EXPRESSIONS : BLUEY_POPO_SAMPLES;
+        const dur = Number(list.find((s) => s.id === activeLayerFaceId)?.durationSec) || 3.2;
+        const u01 = activeChar?.id === "naoki"
+          ? (st.playing ? (0.28 + (((ts / 1000) % dur) / dur) * 0.44) : 0.50)
+          : (st.playing ? ((st.currentTime % dur) / dur) : 0.50);
         if (Math.abs(u01 - lastLayerU) > 0.002) {
           lastLayerU = u01;
           applyFaceLayerNow(u01);

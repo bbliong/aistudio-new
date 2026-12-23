@@ -25,8 +25,8 @@ export function naokiPerformance(clip, progress, seconds, face, mouth, hand) {
       LookLeft: clamp(-x) * gaze, LookRight: clamp(x) * gaze,
       LookUp: clamp(y) * gaze, LookDown: clamp(-y) * gaze,
       Happy: mood === "laugh" ? amount : 0, Angry: mood === "angry" ? amount : 0,
-      Worry: ["cry", "fear", "shy"].includes(mood) ? amount : 0,
-      Tears: mood === "cry" ? amount : 0, Flush: mood === "shy" ? amount : 0,
+      Worry: ["cry", "sad", "fear", "shy"].includes(mood) ? amount : (face?.worry ?? 0),
+      Tears: mood === "cry" ? amount : mood === "sad" ? amount * 0.45 : 0, Flush: mood === "shy" ? amount : 0,
     };
   }
   let lips = mouth ?? {};

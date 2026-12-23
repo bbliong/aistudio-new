@@ -1,0 +1,47 @@
+{
+  "ticket": "G1",
+  "id": "naoki",
+  "revision": "r001",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T09:12:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/naoki/r001/READY.json",
+  "profileSha256": "e9bfc377e00705e559af196977fb11b7e3ec1172e69bd86108acf87fb99e2e3d",
+  "assetSha256": "9f3ddc5d3867b90b51a50065e168c0321a42a304e33a898a0efff31fec2b0763",
+  "sourceSha256": "0518683f0fc8852b59a14dbc88e346f0f9cfc62db17ba9dc1a77844dd839dd08",
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "blenderRoundtrip": true,
+    "chromeTwoInstanceSeekReset": true,
+    "danceArmClearance": true
+  },
+  "evidence": [
+    "frames/g1_jahil_peak.png",
+    "frames/g1_macarena_4125.png",
+    "frames/g1_gangnam_464.png",
+    "frames/g1_cry_peak.png",
+    "frames/g1_laugh_peak.png",
+    "roundtrip.json"
+  ],
+  "issues": [
+    {
+      "severity": "non_blocking",
+      "owner": "aset",
+      "scene": "dialogue",
+      "frames": [],
+      "expected": "Dedicated M/B/P bilabial lip-seal morph for dialog close-ups",
+      "observed": "mouth.MBP is marked missing in profile capabilities; closed neutral/smile lip pose serves as fallback until C3 dialogue layer",
+      "evidence": "frames/g1_laugh_peak.png"
+    },
+    {
+      "severity": "non_blocking",
+      "owner": "Blender",
+      "scene": "reimport_nla",
+      "frames": [],
+      "expected": "Switching NLA strips from Jahil transition directly to curated expressions resets stage armature scale automatically",
+      "observed": "Blender glTF exporter strips constant rest-value object scale channels; evaluate each NLA track from rest in Blender (Three.js actor.sample resets to rest automatically)",
+      "evidence": "roundtrip.json"
+    }
+  ]
+}

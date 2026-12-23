@@ -1,4 +1,4 @@
-﻿# Meshy Auto Batch Exporter (Playwright)
+# Meshy Auto Batch Exporter (Playwright)
 
 Otomasi Playwright untuk model **Naoki (`naoki_remesh_meshy`)** di Meshy Workspace → Animate:
 
@@ -176,3 +176,27 @@ bukan `naoki_remesh_meshy.glb`. Asetnya dibuat oleh `node rig-gambar/tools/build
 Di showcase, varian ini menampilkan filter **Semua (688) / Mixamo (30) / Meshy AI (648) / Monster (10)**
 dengan nama & label yang sama seperti di varian lain. Pack lain yang memakai rig Naoki 31 tulang (Katalog 200,
 ActorCore, gerak-*, Dance 192f) tetap hanya tersedia di varian `lama` dan `baru`.
+
+## 8) Download model komunitas dari pencarian ("town", dll.)
+
+`download-town.mjs` mengunduh model komunitas hasil pencarian Meshy (default `town`, `kind=model`)
+sebagai GLB ke `downloads/town/` (gitignored) + `downloads/town/manifest.json` (judul, pembuat,
+lisensi, jumlah segitiga, ukuran file, URL post). Memakai `.chrome-profile` yang sudah login;
+Chrome dibuka terlihat sebentar untuk sesi/Cloudflare, lalu ditutup otomatis.
+
+```powershell
+cd project\showcase\tools\meshy-auto
+node download-town.mjs --limit 100 --concurrency 3     # Top 100 urut relevansi
+node download-town.mjs --limit 20 --search town        # Top 20
+node download-town.mjs --limit 100 --list-only         # manifest saja, tanpa unduh
+```
+
+- Endpoint: `GET /meshyd-api/web/v1/community/posts/search?locale=id&search=<q>` (20/halaman,
+  `nextPageToken` → `pageNum=N&pageToken=...`) dan
+  `GET /meshyd-api/web/v2/tasks/<taskId>/asset-url?type=Showcase&format=glb&postId=<postId>`.
+- Format didukung: `glb`, `fbx`, `obj`, `usdz`, `stl`, `blend`, `3mf`, `dxf` (`--format`).
+- Idempoten/resume: file yang sudah ada & cocok ukuran di manifest dilewati; unduhan ditulis ke
+  `.part` lalu di-rename; 4× retry per file. Ringkasan ada di `downloads/town/manifest.json`
+  (`summary.done` / `summary.failed`).
+- Catatan: pencarian "town" punya 2.700+ hasil dengan rata-rata GLB ±115 MB (total ±300 GB),
+  jadi pakai `--limit` sesuai ruang disk.
