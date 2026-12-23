@@ -1,0 +1,18 @@
+{
+  "id": "ireng",
+  "revision": "r001",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "8edbb01a00c1e6ba78f49a71610e5c673ac9f242101f8ab46f234ad6018638d4",
+  "files": {
+    "Ireng.blend": "4c630778846084973ec1768c0226c077d64125e188652983f5947172226cf590",
+    "clips.json": "589ee69efb898129767de8960ab73016d54041fb28a6302687c01f1a947924a8",
+    "evidence/acting.png": "c8ebb47d878df1c03d7352944a240b97691d4cc32a7017a6abbd846ececc6eee",
+    "evidence/deformation.png": "fff36bbfcdf6b3abc1fb7e729f9ee5d8b21ace4195a04a5728b0f9638763dfe6",
+    "evidence/reimport.png": "ec497d94c87a4a379b1c58c7dc20dc85ad1438e08c03c9dd6497c57888d65fae",
+    "evidence/turnaround.png": "ec497d94c87a4a379b1c58c7dc20dc85ad1438e08c03c9dd6497c57888d65fae",
+    "ireng_showcase.glb": "eed68fc6495355168f420d546981ed90a7b40507d6b028ffc0a747bc9a9107ed",
+    "presets.json": "fe317d3fb65b5ecba1f7c592ae6a26dd349b5ed1db54c14cdc4ee8b471c16cbe",
+    "profile.json": "8edbb01a00c1e6ba78f49a71610e5c673ac9f242101f8ab46f234ad6018638d4"
+  }
+}

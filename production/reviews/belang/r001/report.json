@@ -1,0 +1,28 @@
+{
+  "ticket": "G1",
+  "id": "belang",
+  "revision": "r001",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T13:30:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/belang/r001/READY.json",
+  "profileSha256": "be30d0e6b9ef155766ea4183a834fd75eadf4e0e0fd1f2244c324e362a78907f",
+  "assetSha256": "4d1b9ed33a78dd68330adec2f3c88929baa160bf8524f54e4aa21692348e9693",
+  "sourceSha256": "5a8b5055334f881059ca5fdb15aa0dfc76e93d1da584e11278c06fa5735ee72b",
+  "controlCount": 57,
+  "blendSizeBytes": 1930630,
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "blenderRoundtrip": true,
+    "deformationAuditHealthy": true,
+    "chromeFourPoseFacialInspection": true,
+    "blendUnder5MiB": true
+  },
+  "evidence": [
+    "frames/g1_r001_face.png",
+    "roundtrip.json",
+    "deformation-audit.json"
+  ],
+  "issues": []
+}

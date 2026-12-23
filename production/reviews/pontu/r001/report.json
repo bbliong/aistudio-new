@@ -1,0 +1,28 @@
+{
+  "ticket": "G1",
+  "id": "pontu",
+  "revision": "r001",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T13:30:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/pontu/r001/READY.json",
+  "profileSha256": "41ebfb99997eb8f93b3aae243a1c5f28d497163930d0e52e0ca16dc34ab37173",
+  "assetSha256": "d8f6cc024ce7227ad96473aaaa97ad126b0b0d48a1805d75154e46876ee2ca02",
+  "sourceSha256": "9e5a49a3cde399cf0b8fd6cb0cd42a816083d99fc4fbaaea2745cb21236f476b",
+  "controlCount": 57,
+  "blendSizeBytes": 1901920,
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "blenderRoundtrip": true,
+    "deformationAuditHealthy": true,
+    "chromeFourPoseFacialInspection": true,
+    "blendUnder5MiB": true
+  },
+  "evidence": [
+    "frames/g1_r001_face.png",
+    "roundtrip.json",
+    "deformation-audit.json"
+  ],
+  "issues": []
+}

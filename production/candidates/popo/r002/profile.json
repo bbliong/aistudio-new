@@ -1,0 +1,2259 @@
+{
+  "contractVersion": "1.0",
+  "characterId": "popo",
+  "variant": "halo_showcase",
+  "revision": "r002",
+  "state": "candidate",
+  "family": "halo_cat",
+  "baselineSha256": "273d8f4e86cb8f8af684922e80ebfb9b8bfc91aa445a471fc9365300b530ab09",
+  "source": {
+    "blend": "production/candidates/popo/r002/Popo.blend",
+    "sha256": "5c864cb476ef82020d5bd0e3228dc1abd76c05b01eccbad32ccff5fcfc9e819b",
+    "blenderVersion": "5.3.0",
+    "buildCommand": "blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P blender/tools/production/upgrade_facial_rig.py -- --id popo --source production/candidates/popo/r001/Popo.blend --output production/candidates/popo/r002"
+  },
+  "asset": {
+    "glb": "production/candidates/popo/r002/popo_showcase.glb",
+    "sha256": "c675e541cd622ff55dd6d69ef446e070d5d47db809ab99794d9cdc916cf17266",
+    "metersPerUnit": 1,
+    "forward": "+Z",
+    "up": "+Y",
+    "restHeight": 3.087500359863043,
+    "restPose": "REST"
+  },
+  "skins": [
+    {
+      "index": 0,
+      "rootNode": 85,
+      "jointCount": 54,
+      "meshNodes": [
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        104,
+        105,
+        106,
+        107,
+        109,
+        110,
+        111,
+        112
+      ],
+      "driver": "primary",
+      "stageNode": 114
+    }
+  ],
+  "visibility": [
+    {
+      "node": 0,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 2,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 9,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 10,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 11,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 12,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 13,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 14,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 15,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 16,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 17,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 18,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 19,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 20,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 21,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 22,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 23,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 24,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 25,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 26,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 27,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 28,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 29,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 30,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 31,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 32,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 34,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 66,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 67,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 71,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 72,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 86,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 87,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 88,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 89,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 90,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 91,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 92,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 93,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 94,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 95,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 96,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 97,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 98,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 99,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 100,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 101,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 102,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 104,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 105,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 106,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 107,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 109,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 110,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 111,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    },
+    {
+      "node": 112,
+      "defaultVisible": true,
+      "owner": "actor",
+      "states": [
+        "primary"
+      ]
+    }
+  ],
+  "joints": {
+    "Root": [
+      {
+        "skin": 0,
+        "node": 85,
+        "sourceName": "Root"
+      }
+    ],
+    "Hips": [
+      {
+        "skin": 0,
+        "node": 76,
+        "sourceName": "Hips"
+      }
+    ],
+    "Spine": [
+      {
+        "skin": 0,
+        "node": 61,
+        "sourceName": "Spine"
+      }
+    ],
+    "Chest": [
+      {
+        "skin": 0,
+        "node": 60,
+        "sourceName": "Chest"
+      }
+    ],
+    "Head": [
+      {
+        "skin": 0,
+        "node": 35,
+        "sourceName": "Head"
+      }
+    ],
+    "Brow.L": [
+      {
+        "skin": 0,
+        "node": 1,
+        "sourceName": "Brow.L"
+      }
+    ],
+    "Brow.R": [
+      {
+        "skin": 0,
+        "node": 3,
+        "sourceName": "Brow.R"
+      }
+    ],
+    "Ear.L": [
+      {
+        "skin": 0,
+        "node": 5,
+        "sourceName": "Ear.L"
+      }
+    ],
+    "EarTip.L": [
+      {
+        "skin": 0,
+        "node": 4,
+        "sourceName": "EarTip.L"
+      }
+    ],
+    "Ear.R": [
+      {
+        "skin": 0,
+        "node": 7,
+        "sourceName": "Ear.R"
+      }
+    ],
+    "EarTip.R": [
+      {
+        "skin": 0,
+        "node": 6,
+        "sourceName": "EarTip.R"
+      }
+    ],
+    "Gaze": [
+      {
+        "skin": 0,
+        "node": 8,
+        "sourceName": "Gaze"
+      }
+    ],
+    "Shoulder.L": [
+      {
+        "skin": 0,
+        "node": 47,
+        "sourceName": "Shoulder.L"
+      }
+    ],
+    "UpperArm.L": [
+      {
+        "skin": 0,
+        "node": 46,
+        "sourceName": "UpperArm.L"
+      }
+    ],
+    "Forearm.L": [
+      {
+        "skin": 0,
+        "node": 45,
+        "sourceName": "Forearm.L"
+      }
+    ],
+    "Hand.L": [
+      {
+        "skin": 0,
+        "node": 44,
+        "sourceName": "Hand.L"
+      }
+    ],
+    "FingerIndex1.L": [
+      {
+        "skin": 0,
+        "node": 37,
+        "sourceName": "FingerIndex1.L"
+      }
+    ],
+    "FingerIndex2.L": [
+      {
+        "skin": 0,
+        "node": 36,
+        "sourceName": "FingerIndex2.L"
+      }
+    ],
+    "FingerMiddle1.L": [
+      {
+        "skin": 0,
+        "node": 39,
+        "sourceName": "FingerMiddle1.L"
+      }
+    ],
+    "FingerMiddle2.L": [
+      {
+        "skin": 0,
+        "node": 38,
+        "sourceName": "FingerMiddle2.L"
+      }
+    ],
+    "FingerPinky1.L": [
+      {
+        "skin": 0,
+        "node": 41,
+        "sourceName": "FingerPinky1.L"
+      }
+    ],
+    "FingerPinky2.L": [
+      {
+        "skin": 0,
+        "node": 40,
+        "sourceName": "FingerPinky2.L"
+      }
+    ],
+    "FingerThumb1.L": [
+      {
+        "skin": 0,
+        "node": 43,
+        "sourceName": "FingerThumb1.L"
+      }
+    ],
+    "FingerThumb2.L": [
+      {
+        "skin": 0,
+        "node": 42,
+        "sourceName": "FingerThumb2.L"
+      }
+    ],
+    "Shoulder.R": [
+      {
+        "skin": 0,
+        "node": 59,
+        "sourceName": "Shoulder.R"
+      }
+    ],
+    "UpperArm.R": [
+      {
+        "skin": 0,
+        "node": 58,
+        "sourceName": "UpperArm.R"
+      }
+    ],
+    "Forearm.R": [
+      {
+        "skin": 0,
+        "node": 57,
+        "sourceName": "Forearm.R"
+      }
+    ],
+    "Hand.R": [
+      {
+        "skin": 0,
+        "node": 56,
+        "sourceName": "Hand.R"
+      }
+    ],
+    "FingerIndex1.R": [
+      {
+        "skin": 0,
+        "node": 49,
+        "sourceName": "FingerIndex1.R"
+      }
+    ],
+    "FingerIndex2.R": [
+      {
+        "skin": 0,
+        "node": 48,
+        "sourceName": "FingerIndex2.R"
+      }
+    ],
+    "FingerMiddle1.R": [
+      {
+        "skin": 0,
+        "node": 51,
+        "sourceName": "FingerMiddle1.R"
+      }
+    ],
+    "FingerMiddle2.R": [
+      {
+        "skin": 0,
+        "node": 50,
+        "sourceName": "FingerMiddle2.R"
+      }
+    ],
+    "FingerPinky1.R": [
+      {
+        "skin": 0,
+        "node": 53,
+        "sourceName": "FingerPinky1.R"
+      }
+    ],
+    "FingerPinky2.R": [
+      {
+        "skin": 0,
+        "node": 52,
+        "sourceName": "FingerPinky2.R"
+      }
+    ],
+    "FingerThumb1.R": [
+      {
+        "skin": 0,
+        "node": 55,
+        "sourceName": "FingerThumb1.R"
+      }
+    ],
+    "FingerThumb2.R": [
+      {
+        "skin": 0,
+        "node": 54,
+        "sourceName": "FingerThumb2.R"
+      }
+    ],
+    "Tail.01": [
+      {
+        "skin": 0,
+        "node": 65,
+        "sourceName": "Tail.01"
+      }
+    ],
+    "Tail.02": [
+      {
+        "skin": 0,
+        "node": 64,
+        "sourceName": "Tail.02"
+      }
+    ],
+    "Tail.03": [
+      {
+        "skin": 0,
+        "node": 63,
+        "sourceName": "Tail.03"
+      }
+    ],
+    "Tail.04": [
+      {
+        "skin": 0,
+        "node": 62,
+        "sourceName": "Tail.04"
+      }
+    ],
+    "Thigh.L": [
+      {
+        "skin": 0,
+        "node": 70,
+        "sourceName": "Thigh.L"
+      }
+    ],
+    "Shin.L": [
+      {
+        "skin": 0,
+        "node": 69,
+        "sourceName": "Shin.L"
+      }
+    ],
+    "Foot.L": [
+      {
+        "skin": 0,
+        "node": 68,
+        "sourceName": "Foot.L"
+      }
+    ],
+    "Thigh.R": [
+      {
+        "skin": 0,
+        "node": 75,
+        "sourceName": "Thigh.R"
+      }
+    ],
+    "Shin.R": [
+      {
+        "skin": 0,
+        "node": 74,
+        "sourceName": "Shin.R"
+      }
+    ],
+    "Foot.R": [
+      {
+        "skin": 0,
+        "node": 73,
+        "sourceName": "Foot.R"
+      }
+    ],
+    "IK_Foot.L": [
+      {
+        "skin": 0,
+        "node": 77,
+        "sourceName": "IK_Foot.L"
+      }
+    ],
+    "IK_Foot.R": [
+      {
+        "skin": 0,
+        "node": 78,
+        "sourceName": "IK_Foot.R"
+      }
+    ],
+    "IK_Hand.L": [
+      {
+        "skin": 0,
+        "node": 79,
+        "sourceName": "IK_Hand.L"
+      }
+    ],
+    "IK_Hand.R": [
+      {
+        "skin": 0,
+        "node": 80,
+        "sourceName": "IK_Hand.R"
+      }
+    ],
+    "Pole_Elbow.L": [
+      {
+        "skin": 0,
+        "node": 81,
+        "sourceName": "Pole_Elbow.L"
+      }
+    ],
+    "Pole_Elbow.R": [
+      {
+        "skin": 0,
+        "node": 82,
+        "sourceName": "Pole_Elbow.R"
+      }
+    ],
+    "Pole_Knee.L": [
+      {
+        "skin": 0,
+        "node": 83,
+        "sourceName": "Pole_Knee.L"
+      }
+    ],
+    "Pole_Knee.R": [
+      {
+        "skin": 0,
+        "node": 84,
+        "sourceName": "Pole_Knee.R"
+      }
+    ]
+  },
+  "controls": {
+    "face.Squint.L": [
+      {
+        "kind": "morph",
+        "node": 18,
+        "target": "Squint.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 20,
+        "target": "Squint.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 25,
+        "target": "Squint.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Lid.L": [
+      {
+        "kind": "morph",
+        "node": 18,
+        "target": "Lid.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 20,
+        "target": "Lid.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 25,
+        "target": "Lid.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.blink.L": [
+      {
+        "kind": "morph",
+        "node": 18,
+        "target": "Blink.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 20,
+        "target": "Blink.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 25,
+        "target": "Blink.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Squint.R": [
+      {
+        "kind": "morph",
+        "node": 19,
+        "target": "Squint.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 21,
+        "target": "Squint.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 26,
+        "target": "Squint.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Lid.R": [
+      {
+        "kind": "morph",
+        "node": 19,
+        "target": "Lid.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 21,
+        "target": "Lid.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 26,
+        "target": "Lid.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.blink.R": [
+      {
+        "kind": "morph",
+        "node": 19,
+        "target": "Blink.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 21,
+        "target": "Blink.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 26,
+        "target": "Blink.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Jaw.Mid": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Jaw Mid",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.open": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Jaw Open",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.A": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth A",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.I": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth I",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.U": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth U",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.E": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth E",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.O": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth O",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.MBP": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth MBP",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.FV": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth FV",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.SZ": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth SZ",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.L": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.TD": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth TD",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.smile": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Smile",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Grin": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Grin",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.laugh": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Laugh",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.frown": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Frown",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Quiver": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Quiver",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.snarl": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Snarl",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Smirk.L": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Smirk.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Smirk.R": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Smirk.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "paw.Kepal.L": [
+      {
+        "kind": "morph",
+        "node": 88,
+        "target": "Kepal",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "paw.Buka.L": [
+      {
+        "kind": "morph",
+        "node": 88,
+        "target": "Buka",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "paw.Tunjuk.L": [
+      {
+        "kind": "morph",
+        "node": 88,
+        "target": "Tunjuk",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "paw.Genggam.L": [
+      {
+        "kind": "morph",
+        "node": 88,
+        "target": "Genggam",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "paw.Kepal.R": [
+      {
+        "kind": "morph",
+        "node": 89,
+        "target": "Kepal",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "paw.Buka.R": [
+      {
+        "kind": "morph",
+        "node": 89,
+        "target": "Buka",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "paw.Tunjuk.R": [
+      {
+        "kind": "morph",
+        "node": 89,
+        "target": "Tunjuk",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "paw.Genggam.R": [
+      {
+        "kind": "morph",
+        "node": 89,
+        "target": "Genggam",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "ear.L": [
+      {
+        "kind": "joint",
+        "joint": "Ear.L",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "rangeRad": [
+          -0.35,
+          0.35
+        ]
+      }
+    ],
+    "ear.R": [
+      {
+        "kind": "joint",
+        "joint": "Ear.R",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "rangeRad": [
+          -0.35,
+          0.35
+        ]
+      }
+    ],
+    "face.BrowInnerUp.L": [
+      {
+        "kind": "morph",
+        "node": 0,
+        "target": "BrowInnerUp.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowInnerUp.R": [
+      {
+        "kind": "morph",
+        "node": 2,
+        "target": "BrowInnerUp.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowOuterUp.L": [
+      {
+        "kind": "morph",
+        "node": 0,
+        "target": "BrowOuterUp.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowOuterUp.R": [
+      {
+        "kind": "morph",
+        "node": 2,
+        "target": "BrowOuterUp.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowDown.L": [
+      {
+        "kind": "morph",
+        "node": 0,
+        "target": "BrowDown.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowDown.R": [
+      {
+        "kind": "morph",
+        "node": 2,
+        "target": "BrowDown.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowAngry.L": [
+      {
+        "kind": "morph",
+        "node": 0,
+        "target": "BrowAngry.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowAngry.R": [
+      {
+        "kind": "morph",
+        "node": 2,
+        "target": "BrowAngry.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.EyeWide.L": [
+      {
+        "kind": "morph",
+        "node": 18,
+        "target": "EyeWide.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 20,
+        "target": "EyeWide.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 25,
+        "target": "EyeWide.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.EyeWide.R": [
+      {
+        "kind": "morph",
+        "node": 19,
+        "target": "EyeWide.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 21,
+        "target": "EyeWide.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 26,
+        "target": "EyeWide.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.LowerLidRaise.L": [
+      {
+        "kind": "morph",
+        "node": 25,
+        "target": "LowerLidRaise.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.LowerLidRaise.R": [
+      {
+        "kind": "morph",
+        "node": 26,
+        "target": "LowerLidRaise.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.PupilDilate.L": [
+      {
+        "kind": "morph",
+        "node": 25,
+        "target": "PupilDilate.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.PupilDilate.R": [
+      {
+        "kind": "morph",
+        "node": 26,
+        "target": "PupilDilate.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.CheekRaise.L": [
+      {
+        "kind": "morph",
+        "node": 15,
+        "target": "CheekRaise.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.CheekRaise.R": [
+      {
+        "kind": "morph",
+        "node": 16,
+        "target": "CheekRaise.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BlushPop.L": [
+      {
+        "kind": "morph",
+        "node": 15,
+        "target": "BlushPop.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BlushPop.R": [
+      {
+        "kind": "morph",
+        "node": 16,
+        "target": "BlushPop.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.CheekPuff.L": [
+      {
+        "kind": "morph",
+        "node": 24,
+        "target": "CheekPuff.L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.CheekPuff.R": [
+      {
+        "kind": "morph",
+        "node": 24,
+        "target": "CheekPuff.R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.NoseTwitch": [
+      {
+        "kind": "morph",
+        "node": 17,
+        "target": "NoseTwitch",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 23,
+        "target": "NoseTwitch",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.pucker": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth Pucker",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.stretch": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth Stretch",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.cry": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Mouth Cry",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.tongueOut": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Tongue Out",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ]
+  },
+  "capabilities": {
+    "face.Squint.L": {
+      "status": "native",
+      "reason": "GLB morph Squint.L",
+      "fallback": null
+    },
+    "face.Lid.L": {
+      "status": "native",
+      "reason": "GLB morph Lid.L",
+      "fallback": null
+    },
+    "face.blink.L": {
+      "status": "native",
+      "reason": "GLB morph Blink.L",
+      "fallback": null
+    },
+    "face.Squint.R": {
+      "status": "native",
+      "reason": "GLB morph Squint.R",
+      "fallback": null
+    },
+    "face.Lid.R": {
+      "status": "native",
+      "reason": "GLB morph Lid.R",
+      "fallback": null
+    },
+    "face.blink.R": {
+      "status": "native",
+      "reason": "GLB morph Blink.R",
+      "fallback": null
+    },
+    "face.Jaw.Mid": {
+      "status": "native",
+      "reason": "GLB morph Jaw Mid",
+      "fallback": null
+    },
+    "mouth.open": {
+      "status": "native",
+      "reason": "GLB morph Jaw Open",
+      "fallback": null
+    },
+    "mouth.A": {
+      "status": "native",
+      "reason": "GLB morph Mouth A",
+      "fallback": null
+    },
+    "mouth.I": {
+      "status": "native",
+      "reason": "GLB morph Mouth I",
+      "fallback": null
+    },
+    "mouth.U": {
+      "status": "native",
+      "reason": "GLB morph Mouth U",
+      "fallback": null
+    },
+    "mouth.E": {
+      "status": "native",
+      "reason": "GLB morph Mouth E",
+      "fallback": null
+    },
+    "mouth.O": {
+      "status": "native",
+      "reason": "GLB morph Mouth O",
+      "fallback": null
+    },
+    "mouth.MBP": {
+      "status": "native",
+      "reason": "GLB morph Mouth MBP",
+      "fallback": null
+    },
+    "mouth.FV": {
+      "status": "native",
+      "reason": "GLB morph Mouth FV",
+      "fallback": null
+    },
+    "mouth.SZ": {
+      "status": "native",
+      "reason": "GLB morph Mouth SZ",
+      "fallback": null
+    },
+    "mouth.L": {
+      "status": "native",
+      "reason": "GLB morph Mouth L",
+      "fallback": null
+    },
+    "mouth.TD": {
+      "status": "native",
+      "reason": "GLB morph Mouth TD",
+      "fallback": null
+    },
+    "mouth.smile": {
+      "status": "native",
+      "reason": "GLB morph Smile",
+      "fallback": null
+    },
+    "face.Grin": {
+      "status": "native",
+      "reason": "GLB morph Grin",
+      "fallback": null
+    },
+    "mouth.laugh": {
+      "status": "native",
+      "reason": "GLB morph Laugh",
+      "fallback": null
+    },
+    "mouth.frown": {
+      "status": "native",
+      "reason": "GLB morph Frown",
+      "fallback": null
+    },
+    "face.Quiver": {
+      "status": "native",
+      "reason": "GLB morph Quiver",
+      "fallback": null
+    },
+    "mouth.snarl": {
+      "status": "native",
+      "reason": "GLB morph Snarl",
+      "fallback": null
+    },
+    "face.Smirk.L": {
+      "status": "native",
+      "reason": "GLB morph Smirk.L",
+      "fallback": null
+    },
+    "face.Smirk.R": {
+      "status": "native",
+      "reason": "GLB morph Smirk.R",
+      "fallback": null
+    },
+    "paw.Kepal.L": {
+      "status": "native",
+      "reason": "GLB morph Kepal",
+      "fallback": null
+    },
+    "paw.Buka.L": {
+      "status": "native",
+      "reason": "GLB morph Buka",
+      "fallback": null
+    },
+    "paw.Tunjuk.L": {
+      "status": "native",
+      "reason": "GLB morph Tunjuk",
+      "fallback": null
+    },
+    "paw.Genggam.L": {
+      "status": "native",
+      "reason": "GLB morph Genggam",
+      "fallback": null
+    },
+    "paw.Kepal.R": {
+      "status": "native",
+      "reason": "GLB morph Kepal",
+      "fallback": null
+    },
+    "paw.Buka.R": {
+      "status": "native",
+      "reason": "GLB morph Buka",
+      "fallback": null
+    },
+    "paw.Tunjuk.R": {
+      "status": "native",
+      "reason": "GLB morph Tunjuk",
+      "fallback": null
+    },
+    "paw.Genggam.R": {
+      "status": "native",
+      "reason": "GLB morph Genggam",
+      "fallback": null
+    },
+    "ear.L": {
+      "status": "native",
+      "reason": "Ear.L",
+      "fallback": null
+    },
+    "ear.R": {
+      "status": "native",
+      "reason": "Ear.R",
+      "fallback": null
+    },
+    "face.BrowInnerUp.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowInnerUp.L)",
+      "fallback": null
+    },
+    "face.BrowInnerUp.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowInnerUp.R)",
+      "fallback": null
+    },
+    "face.BrowOuterUp.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowOuterUp.L)",
+      "fallback": null
+    },
+    "face.BrowOuterUp.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowOuterUp.R)",
+      "fallback": null
+    },
+    "face.BrowDown.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowDown.L)",
+      "fallback": null
+    },
+    "face.BrowDown.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowDown.R)",
+      "fallback": null
+    },
+    "face.BrowAngry.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowAngry.L)",
+      "fallback": null
+    },
+    "face.BrowAngry.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowAngry.R)",
+      "fallback": null
+    },
+    "face.EyeWide.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (EyeWide.L)",
+      "fallback": null
+    },
+    "face.EyeWide.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (EyeWide.R)",
+      "fallback": null
+    },
+    "face.LowerLidRaise.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (LowerLidRaise.L)",
+      "fallback": null
+    },
+    "face.LowerLidRaise.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (LowerLidRaise.R)",
+      "fallback": null
+    },
+    "face.PupilDilate.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (PupilDilate.L)",
+      "fallback": null
+    },
+    "face.PupilDilate.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (PupilDilate.R)",
+      "fallback": null
+    },
+    "face.CheekRaise.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (CheekRaise.L)",
+      "fallback": null
+    },
+    "face.CheekRaise.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (CheekRaise.R)",
+      "fallback": null
+    },
+    "face.BlushPop.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BlushPop.L)",
+      "fallback": null
+    },
+    "face.BlushPop.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BlushPop.R)",
+      "fallback": null
+    },
+    "face.CheekPuff.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (CheekPuff.L)",
+      "fallback": null
+    },
+    "face.CheekPuff.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (CheekPuff.R)",
+      "fallback": null
+    },
+    "face.NoseTwitch": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (NoseTwitch)",
+      "fallback": null
+    },
+    "mouth.pucker": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (Mouth Pucker)",
+      "fallback": null
+    },
+    "mouth.stretch": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (Mouth Stretch)",
+      "fallback": null
+    },
+    "mouth.cry": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (Mouth Cry)",
+      "fallback": null
+    },
+    "mouth.tongueOut": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (Tongue Out)",
+      "fallback": null
+    }
+  },
+  "attachments": {
+    "crown_head": {
+      "joint": "Head",
+      "offset": [
+        0,
+        1.01,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "hand_L": {
+      "joint": "Hand.L",
+      "offset": [
+        0.0025,
+        0.0781,
+        0.0053
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "hand_R": {
+      "joint": "Hand.R",
+      "offset": [
+        -0.0025,
+        0.0781,
+        0.0053
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "id": "foot_L",
+      "joint": "Foot.L",
+      "offset": [
+        0,
+        0,
+        -0.2025
+      ],
+      "radius": 0.08,
+      "space": "joint"
+    },
+    {
+      "id": "foot_R",
+      "joint": "Foot.R",
+      "offset": [
+        0,
+        0,
+        -0.2025
+      ],
+      "radius": 0.08,
+      "space": "joint"
+    },
+    {
+      "id": "palm_L",
+      "joint": "Hand.L",
+      "offset": [
+        0.0025,
+        0.0781,
+        0.0053
+      ],
+      "radius": 0.06,
+      "space": "joint"
+    },
+    {
+      "id": "palm_R",
+      "joint": "Hand.R",
+      "offset": [
+        -0.0025,
+        0.0781,
+        0.0053
+      ],
+      "radius": 0.06,
+      "space": "joint"
+    },
+    {
+      "id": "sit_hips",
+      "joint": "Hips",
+      "offset": [
+        0,
+        -0.195,
+        0
+      ],
+      "radius": 0.14,
+      "space": "joint"
+    }
+  ],
+  "libraries": [
+    {
+      "id": "halo_showcase_anims",
+      "path": "project/showcase/animations/halo_showcase_anims.glb",
+      "sha256": "de9d87e4a1a836c7b9e09facee18cb2868107eb017b6745c653eb84b1b28e3a2"
+    },
+    {
+      "id": "halo_face_anims",
+      "path": "project/showcase/animations/halo_face_anims.glb",
+      "sha256": "8ac5087f2fb2aa6d5e79b0759d04a3b014ed490dd8b3c9c6cbc527cc1e5fff0d"
+    }
+  ],
+  "clipIndex": "production/candidates/popo/r002/clips.json",
+  "presets": "production/candidates/popo/r002/presets.json",
+  "exceptions": [
+    {
+      "id": "master_scale_normalization",
+      "owner": "Blender",
+      "impact": "Master blender/characters/popo/Popo.blend uses 0.70 catalog scale on root empty whereas showcase GLB normalizes rest scale to 1.0 (height 3.088m including tall ears)",
+      "reason": "Shared halo_showcase_anims library expects unit-scale rest rig",
+      "workaround": "export_halo_candidate.py normalizes candidate Popo.blend and popo_showcase.glb to unit scale 1.0; apply catalogScale 0.70 once at stage level"
+    },
+    {
+      "id": "halo_face_library_mixed_tracks",
+      "owner": "Pemutar",
+      "impact": "80 of 81 clips in halo_face_anims contain body transform tracks alongside facial bones",
+      "reason": "Legacy Bluey face exports baked full armature transforms",
+      "workaround": "Layer facial morphs and ear/brow/gaze controls cleanly; mask body channels before stacking halo_face_anims over body clips in C3"
+    },
+    {
+      "id": "halo_quadruped_vs_biped_clips",
+      "owner": "Pemutar",
+      "impact": "Legacy AN_Popo_idle/walk/run/sit clips in halo_showcase_anims pitch Hips 42-83 deg for quadruped cat poses",
+      "reason": "halo_showcase_anims bundles both quadruped feline cycles and bipedal acting/Mixamo cycles",
+      "workaround": "Use approved bipedal clips from clips.json (AN_Popo_06_sway, AN_Popo_chair, AN_Mixamo_Walk, AN_Popo_run_chase, AN_Popo_leap, AN_Popo_back_to_side) for upright shots"
+    }
+  ],
+  "evidence": {
+    "turnaround": "production/candidates/popo/r002/evidence/turnaround.png",
+    "deformation": "production/candidates/popo/r002/evidence/deformation.png",
+    "acting": "production/candidates/popo/r002/evidence/acting.png",
+    "metrics": "production/reviews/popo/r002/roundtrip.json"
+  },
+  "requiredControls": [
+    "face.blink.L",
+    "face.blink.R",
+    "mouth.open",
+    "mouth.smile",
+    "ear.L",
+    "ear.R"
+  ]
+}

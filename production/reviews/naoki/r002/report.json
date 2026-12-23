@@ -1,0 +1,35 @@
+{
+  "ticket": "G1",
+  "id": "naoki",
+  "revision": "r002",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T12:18:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/naoki/r002/READY.json",
+  "profileSha256": "ca6091bb78c4a3bf3d2435ca57ae7d9e05e761c6655fcaec7c7457660e9f4136",
+  "assetSha256": "4c597fb0cc80a1826cdfd30508bded94f18b4b8f057f677538d86ba279a906a4",
+  "sourceSha256": "489853afa3708a226872977d407a6a151fe997b78a2a2dcab8c0916cbb011a5d",
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "blenderRoundtrip": true,
+    "chromeFourPoseFacialInspection": true,
+    "nativeMouthMBP": true,
+    "r001PreservedUntouched": true
+  },
+  "evidence": [
+    "frames/g1_r002_face.png",
+    "roundtrip.json"
+  ],
+  "issues": [
+    {
+      "severity": "non_blocking",
+      "owner": "Blender",
+      "scene": "reimport_nla",
+      "frames": [],
+      "expected": "Switching NLA strips directly in Blender resets constant rest-value stage scale automatically",
+      "observed": "Blender glTF exporter strips constant rest-value object scale channels; Three.js actor.sample resets to rest automatically (inherited from r001)",
+      "evidence": "roundtrip.json"
+    }
+  ]
+}

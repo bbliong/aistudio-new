@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Imajinasi Naoki · Pilot Mahkota 18 Detik (C4)</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #261d16; color: #f6efe3; font: 14px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 14px; gap: 10px; }
+    #wrap { position: relative; width: min(100%, 1180px); aspect-ratio: 16 / 9; background: #f5ead9; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,.45); }
+    canvas { width: 100%; height: 100%; display: block; }
+    #hud { position: absolute; top: 10px; left: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(34,25,18,.72); color: #fff6e6; font: 600 12px ui-monospace, monospace; pointer-events: none; }
+    #caption { position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%); max-width: 84%; padding: 6px 18px; border-radius: 999px; background: rgba(38,24,14,.80); color: #fff8eb; font-size: clamp(15px, 2.2vw, 28px); font-weight: 800; text-align: center; pointer-events: none; }
+    #caption:empty { display: none; }
+    #controls { width: min(100%, 1180px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #33271e; padding: 10px 14px; border-radius: 10px; }
+    button { border: 1px solid #6b5645; background: #443529; color: #fff7ea; border-radius: 8px; padding: 7px 12px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #5a4636; }
+    #playBtn { background: #2a6b5f; border-color: #2a6b5f; }
+    #frameSlider { flex: 1; min-width: 140px; accent-color: #f3b537; }
+    #status { width: min(100%, 1180px); font-size: 12px; color: #cbbca8; }
+    body.capture { padding: 0; background: #000; }
+    body.capture #controls, body.capture #status { display: none; }
+    body.capture #wrap { width: 100vw; height: 100vh; max-width: none; border-radius: 0; }
+    body.capture #hud { display: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/project/showcase/vendor/three/three.module.js",
+        "three/examples/jsm/": "/project/showcase/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="stage" width="1280" height="720"></canvas>
+    <div id="hud">Memuat pilot…</div>
+    <div id="caption"></div>
+  </div>
+  <div id="controls">
+    <button id="playBtn">Putar</button>
+    <button id="modeBtn">Mode: Berakting + Audio</button>
+    <input id="frameSlider" type="range" min="1" max="540" value="1">
+    <button data-cut="P1">P1</button>
+    <button data-cut="P2">P2</button>
+    <button data-cut="P3">P3</button>
+    <button data-cut="P4">P4</button>
+    <button data-cut="P5">P5</button>
+    <button data-cut="P6">P6</button>
+  </div>
+  <div id="status">Memuat profil kandidat G1…</div>
+  <audio id="pilotAudio" src="/project/movie-generator/scenes/audio/naoki-crown-pilot.wav" preload="auto"></audio>
+  <script>
+    if (new URLSearchParams(location.search).has("capture")) document.body.classList.add("capture");
+  </script>
+  <script type="module" src="./engine/naoki_crown_pilot.js"></script>
+</body>
+</html>

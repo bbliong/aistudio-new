@@ -1,0 +1,658 @@
+{
+  "contractVersion": "1.0",
+  "id": "naoki-crown-pilot",
+  "title": "Imajinasi Naoki — Pilot Mahkota 18 Detik",
+  "fps": 30,
+  "durationSec": 18.0,
+  "frameCount": 540,
+  "width": 1280,
+  "height": 720,
+  "audio": "project/movie-generator/scenes/audio/naoki-crown-pilot.wav",
+  "personalities": "production/registry/personalities.json",
+  "motionLibrary": "production/registry/motion-library.json",
+  "cast": {
+    "naoki": {
+      "profile": "production/candidates/naoki/r002/profile.json",
+      "clips": "production/candidates/naoki/r002/clips.json",
+      "stageHeight": 1.52
+    },
+    "ido": {
+      "profile": "production/candidates/ido/r002/profile.json",
+      "clips": "production/candidates/ido/r002/clips.json",
+      "stageHeight": 0.96
+    },
+    "popo": {
+      "profile": "production/candidates/popo/r002/profile.json",
+      "clips": "production/candidates/popo/r002/clips.json",
+      "stageHeight": 0.98
+    }
+  },
+  "props": {
+    "crown": {
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 13.0,
+          "mode": "socket",
+          "actorId": "naoki",
+          "socket": "crown_hold_L",
+          "offset": [-0.04, 0.02, 0.04],
+          "quaternionOffset": [0, 0, 0, 1]
+        },
+        {
+          "start": 13.0,
+          "end": 13.4,
+          "mode": "handoff",
+          "from": {
+            "actorId": "naoki",
+            "socket": "crown_hold_L",
+            "offset": [-0.04, 0.02, 0.04],
+            "quaternionOffset": [0, 0, 0, 1]
+          },
+          "to": {
+            "actorId": "ido",
+            "socket": "crown_head",
+            "offset": [0.0, -0.06, 0.0],
+            "quaternionOffset": [0, 0, 0, 1]
+          },
+          "arcHeight": 0.04
+        },
+        {
+          "start": 13.4,
+          "end": 18.0,
+          "mode": "socket",
+          "actorId": "ido",
+          "socket": "crown_head",
+          "offset": [0.0, -0.06, 0.0],
+          "quaternionOffset": [0, 0, 0, 1]
+        }
+      ]
+    }
+  },
+  "cuts": [
+    {
+      "id": "P1",
+      "label": "Ruang keluarga — Popo mendarat, Ido meringkuk di bantal kiri",
+      "start": 0.0,
+      "end": 2.4,
+      "qaFrames": [1, 36, 72],
+      "emotionalGoal": "Kontras antara sorak Popo/Naoki dan Ido yang tersisih di bantal kiri",
+      "camera": {
+        "fov": 34,
+        "blocking": { "position": [0.0, 1.32, 5.45], "lookAt": [0.0, 0.72, 0.2] },
+        "keyframes": [
+          { "t": 0.0, "position": [0.05, 1.32, 5.55], "lookAt": [0.0, 0.72, 0.2] },
+          { "t": 2.4, "position": [-0.08, 1.30, 5.35], "lookAt": [-0.15, 0.72, 0.22] }
+        ]
+      },
+      "actors": {
+        "popo": {
+          "clip": "AN_Popo_leap",
+          "blendClip": "REST",
+          "blendWindow": [1.35, 1.90],
+          "pos": [
+            { "t": 0.0, "v": [0.55, 0.0, 0.10] },
+            { "t": 0.9, "v": [0.25, 0.0, 0.16] },
+            { "t": 2.4, "v": [0.25, 0.0, 0.16] }
+          ],
+          "yaw": [
+            { "t": 0.0, "v": 0.25 },
+            { "t": 1.35, "v": 0.15 },
+            { "t": 1.90, "v": 0.48 },
+            { "t": 2.4, "v": 0.48 }
+          ],
+          "rotations": [
+            { "t": 0.0, "Head": [0.0, 0.0, 0.0] },
+            { "t": 1.90, "Head": [-0.04, 0.22, 0.0] },
+            { "t": 2.4, "Head": [-0.06, 0.28, 0.0] }
+          ],
+          "gaze": [
+            { "t": 0.0, "target": [1.55, 1.05, 0.25] },
+            { "t": 1.6, "target": [1.55, 1.05, 0.25] }
+          ],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.smile": 0.85, "face.LowerLidRaise.L": 0.45, "face.LowerLidRaise.R": 0.45, "face.CheekRaise.L": 0.55, "face.CheekRaise.R": 0.55, "ear.L": 0.14, "ear.R": 0.14 } },
+            { "t": 1.4, "v": { "mouth.laugh": 0.55, "mouth.smile": 0.6, "face.LowerLidRaise.L": 0.65, "face.LowerLidRaise.R": 0.65, "face.CheekRaise.L": 0.72, "face.CheekRaise.R": 0.72, "ear.L": 0.18, "ear.R": 0.12 } },
+            { "t": 2.4, "v": { "mouth.smile": 0.65, "face.LowerLidRaise.L": 0.40, "face.LowerLidRaise.R": 0.40, "ear.L": 0.10, "ear.R": 0.08 } }
+          ],
+          "plantedWindows": [[2.0, 2.4]]
+        },
+        "ido": {
+          "clip": null,
+          "pos": [
+            { "t": 0.0, "v": [-1.52, 0.09, 0.42] },
+            { "t": 2.4, "v": [-1.52, 0.09, 0.42] }
+          ],
+          "yaw": [
+            { "t": 0.0, "v": 0.48 },
+            { "t": 2.4, "v": 0.48 }
+          ],
+          "rotations": [
+            { "t": 0.0, "Spine": [0.22, 0.0, 0.0], "Head": [0.20, -0.10, 0.05] },
+            { "t": 0.75, "Spine": [0.16, 0.0, 0.0], "Head": [0.10, 0.12, 0.0] },
+            { "t": 1.5, "Spine": [0.25, 0.0, 0.0], "Head": [0.26, -0.12, 0.06] },
+            { "t": 2.4, "Spine": [0.25, 0.0, 0.0], "Head": [0.28, -0.12, 0.06] }
+          ],
+          "gaze": [
+            { "t": 0.0, "x": 0.2, "y": -0.5 },
+            { "t": 0.65, "target": [0.25, 0.75, 0.16] },
+            { "t": 1.35, "x": -0.15, "y": -0.65 },
+            { "t": 2.4, "x": -0.15, "y": -0.65 }
+          ],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.frown": 0.65, "mouth.cry": 0.25, "face.BrowInnerUp.L": 0.62, "face.BrowInnerUp.R": 0.62, "face.Lid.L": 0.25, "face.Lid.R": 0.25, "ear.L": -0.28, "ear.R": -0.28, "paw.Genggam.L": 0.7, "paw.Genggam.R": 0.7 } },
+            { "t": 0.72, "v": { "mouth.frown": 0.45, "mouth.cry": 0.12, "face.BrowInnerUp.L": 0.42, "face.BrowInnerUp.R": 0.42, "face.Lid.L": 0.08, "face.Lid.R": 0.08, "ear.L": 0.06, "ear.R": 0.02, "paw.Genggam.L": 0.65, "paw.Genggam.R": 0.65 } },
+            { "t": 1.45, "v": { "mouth.frown": 0.75, "mouth.cry": 0.38, "face.BrowInnerUp.L": 0.74, "face.BrowInnerUp.R": 0.74, "face.Lid.L": 0.32, "face.Lid.R": 0.32, "ear.L": -0.34, "ear.R": -0.34, "paw.Genggam.L": 0.82, "paw.Genggam.R": 0.82 } }
+          ],
+          "secondary": [
+            { "t": 0.0, "tailYaw": 0.45, "tailPitch": -0.18 },
+            { "t": 2.4, "tailYaw": 0.52, "tailPitch": -0.22 }
+          ],
+          "plantedWindows": [[0.0, 2.4]]
+        },
+        "naoki": {
+          "clip": null,
+          "pos": [
+            { "t": 0.0, "v": [1.55, 0.0, 0.25] },
+            { "t": 2.4, "v": [1.55, 0.0, 0.25] }
+          ],
+          "yaw": [
+            { "t": 0.0, "v": -0.65 },
+            { "t": 2.4, "v": -0.65 }
+          ],
+          "rotations": [
+            { "t": 0.0, "Spine": [-0.04, 0.0, 0.0], "UpperArm.R": [-0.45, 0.15, -0.25], "Forearm.R": [-0.45, 0.0, 0.0] },
+            { "t": 1.2, "Spine": [-0.08, 0.04, 0.0], "UpperArm.R": [-0.55, 0.18, -0.28], "Forearm.R": [-0.55, 0.0, 0.0] },
+            { "t": 2.4, "Spine": [-0.04, 0.0, 0.0], "UpperArm.R": [-0.45, 0.15, -0.25], "Forearm.R": [-0.45, 0.0, 0.0] }
+          ],
+          "gaze": [
+            { "t": 0.0, "target": [0.25, 0.75, 0.16] },
+            { "t": 2.4, "target": [0.25, 0.75, 0.16] }
+          ],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.laugh": 0.72, "face.LidHappy": 0.55, "face.LowerLidRaise": 0.50, "face.CheekRaise.L": 0.55, "face.CheekRaise.R": 0.55 } },
+            { "t": 2.4, "v": { "mouth.laugh": 0.72, "face.LidHappy": 0.55, "face.LowerLidRaise": 0.50, "face.CheekRaise.L": 0.55, "face.CheekRaise.R": 0.55 } }
+          ],
+          "plantedWindows": [[0.0, 2.4]]
+        }
+      },
+      "dialog": [],
+      "audioCues": [
+        { "t": 0.75, "kind": "popo_land", "gain": 0.55 },
+        { "t": 0.0, "kind": "room_settle", "duration": 2.2, "gain": 0.28 }
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "Dekat Ido — menarik bantal, melirik, lalu menunduk",
+      "start": 2.4,
+      "end": 5.2,
+      "qaFrames": [73, 105, 144, 156],
+      "emotionalGoal": "Ido merasa tersisih dan menahan diri tanpa menangis berlebihan",
+      "atmosphere": {
+        "focusDim": 0.38,
+        "fogNear": 2.8,
+        "fogFar": 8.2,
+        "vignette": 0.32
+      },
+      "camera": {
+        "fov": 30,
+        "blocking": { "position": [-1.02, 0.84, 2.30], "lookAt": [-1.58, 0.68, 0.35] },
+        "keyframes": [
+          { "t": 0.0, "position": [-1.00, 0.85, 2.34], "lookAt": [-1.58, 0.69, 0.35] },
+          { "t": 2.8, "position": [-1.06, 0.81, 2.18], "lookAt": [-1.62, 0.65, 0.35] }
+        ]
+      },
+      "actors": {
+        "popo": {
+          "clip": null,
+          "pos": [{ "t": 0.0, "v": [0.35, 0.0, 0.05] }],
+          "yaw": [{ "t": 0.0, "v": 0.65 }],
+          "controls": [{ "t": 0.0, "v": { "mouth.smile": 0.65 } }],
+          "plantedWindows": [[0.0, 2.8]]
+        },
+        "naoki": {
+          "clip": null,
+          "pos": [{ "t": 0.0, "v": [1.55, 0.0, 0.25] }],
+          "yaw": [{ "t": 0.0, "v": -0.68 }],
+          "rotations": [{ "t": 0.0, "UpperArm.R": [-0.45, 0.15, -0.25], "Forearm.R": [-0.45, 0.0, 0.0] }],
+          "controls": [{ "t": 0.0, "v": { "mouth.laugh": 0.65, "face.LidHappy": 0.45 } }],
+          "plantedWindows": [[0.0, 2.8]]
+        },
+        "ido": {
+          "clip": null,
+          "faceClip": "FACE_01_please_face",
+          "pos": [{ "t": 0.0, "v": [-1.52, 0.09, 0.42] }],
+          "yaw": [{ "t": 0.0, "v": 0.48 }],
+          "rotations": [
+            { "t": 0.0, "Spine": [0.22, 0.0, 0.0], "Head": [0.16, 0.04, 0.04], "UpperArm.L": [0.32, 0.0, -0.22], "UpperArm.R": [0.32, 0.0, 0.22] },
+            { "t": 0.45, "Spine": [0.20, 0.0, 0.0], "Head": [0.06, 0.30, 0.02], "UpperArm.L": [0.38, 0.0, -0.28], "UpperArm.R": [0.38, 0.0, 0.28] },
+            { "t": 0.95, "Spine": [0.30, 0.0, 0.0], "Head": [0.32, -0.10, 0.08], "UpperArm.L": [0.42, 0.0, -0.32], "UpperArm.R": [0.42, 0.0, 0.32] },
+            { "t": 2.8, "Spine": [0.32, 0.0, 0.0], "Head": [0.34, -0.12, 0.08], "UpperArm.L": [0.42, 0.0, -0.32], "UpperArm.R": [0.42, 0.0, 0.32] }
+          ],
+          "gaze": [
+            { "t": 0.0, "x": 0.65, "y": 0.15 },
+            { "t": 0.65, "x": 0.72, "y": 0.10 },
+            { "t": 0.85, "x": -0.25, "y": -0.78 },
+            { "t": 2.8, "x": -0.25, "y": -0.82 }
+          ],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.frown": 0.72, "mouth.cry": 0.42, "face.BrowInnerUp.L": 0.80, "face.BrowInnerUp.R": 0.80, "face.Lid.L": 0.28, "face.Lid.R": 0.28, "ear.L": -0.26, "ear.R": -0.28, "paw.Genggam.L": 0.85, "paw.Genggam.R": 0.85 } },
+            { "t": 0.85, "v": { "mouth.frown": 0.88, "mouth.cry": 0.58, "face.BrowInnerUp.L": 0.92, "face.BrowInnerUp.R": 0.92, "face.NoseTwitch": 0.30, "face.Lid.L": 0.42, "face.Lid.R": 0.42, "ear.L": -0.40, "ear.R": -0.38, "paw.Genggam.L": 0.95, "paw.Genggam.R": 0.95, "face.blink.L": 0.65, "face.blink.R": 0.65 } },
+            { "t": 1.15, "v": { "mouth.frown": 0.84, "mouth.cry": 0.52, "face.BrowInnerUp.L": 0.88, "face.BrowInnerUp.R": 0.88, "face.NoseTwitch": 0.15, "face.Lid.L": 0.38, "face.Lid.R": 0.38, "ear.L": -0.42, "ear.R": -0.42, "paw.Genggam.L": 0.92, "paw.Genggam.R": 0.92, "face.blink.L": 0.0, "face.blink.R": 0.0 } },
+            { "t": 2.8, "v": { "mouth.frown": 0.86, "mouth.cry": 0.55, "face.BrowInnerUp.L": 0.90, "face.BrowInnerUp.R": 0.90, "face.Lid.L": 0.40, "face.Lid.R": 0.40, "ear.L": -0.44, "ear.R": -0.44, "paw.Genggam.L": 0.92, "paw.Genggam.R": 0.92 } }
+          ],
+          "secondary": [
+            { "t": 0.0, "tailYaw": 0.55, "tailPitch": -0.20 },
+            { "t": 2.8, "tailYaw": 0.68, "tailPitch": -0.26 }
+          ],
+          "plantedWindows": [[0.0, 2.8]]
+        }
+      },
+      "dialog": [
+        {
+          "actorId": "ido",
+          "text": "...aku di sini saja.",
+          "startLocal": 0.95,
+          "endLocal": 2.35,
+          "visemes": [
+            { "t": 0.95, "v": "A", "w": 0.62 },
+            { "t": 1.15, "v": "U", "w": 0.55 },
+            { "t": 1.32, "v": "TD", "w": 0.45 },
+            { "t": 1.45, "v": "I", "w": 0.52 },
+            { "t": 1.62, "v": "SZ", "w": 0.42 },
+            { "t": 1.78, "v": "I", "w": 0.48 },
+            { "t": 1.98, "v": "A", "w": 0.56 },
+            { "t": 2.22, "v": "MBP", "w": 0.85 },
+            { "t": 2.35, "v": "REST", "w": 0.0 }
+          ]
+        }
+      ],
+      "audioCues": [
+        { "t": 0.65, "kind": "cushion_rustle", "gain": 0.35 }
+      ]
+    },
+    {
+      "id": "P3",
+      "label": "Naoki menyadari Ido — tawa terputus, tatap Ido lalu mahkota",
+      "start": 5.2,
+      "end": 7.4,
+      "qaFrames": [157, 175, 199, 222],
+      "emotionalGoal": "Naoki berhenti tertawa, mata mendahului kepala, berubah pikiran",
+      "camera": {
+        "fov": 30,
+        "blocking": { "position": [1.05, 1.14, 2.55], "lookAt": [1.42, 1.02, 0.25] },
+        "keyframes": [
+          { "t": 0.0, "position": [1.08, 1.15, 2.58], "lookAt": [1.44, 1.03, 0.25] },
+          { "t": 2.2, "position": [0.95, 1.12, 2.42], "lookAt": [1.35, 1.00, 0.25] }
+        ]
+      },
+      "actors": {
+        "ido": {
+          "clip": null,
+          "pos": [{ "t": 0.0, "v": [-1.52, 0.09, 0.42] }],
+          "yaw": [{ "t": 0.0, "v": 0.48 }],
+          "controls": [{ "t": 0.0, "v": { "mouth.frown": 0.85, "ear.L": -0.44, "ear.R": -0.44 } }],
+          "plantedWindows": [[0.0, 2.2]]
+        },
+        "popo": {
+          "clip": null,
+          "pos": [{ "t": 0.0, "v": [0.35, 0.0, 0.05] }],
+          "yaw": [
+            { "t": 0.0, "v": 0.65 },
+            { "t": 0.85, "v": 0.65 },
+            { "t": 1.75, "v": -0.35 }
+          ],
+          "gaze": [
+            { "t": 0.0, "target": [1.55, 1.05, 0.25] },
+            { "t": 1.05, "target": [-1.65, 0.68, 0.35] }
+          ],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.smile": 0.70, "ear.L": 0.12, "ear.R": 0.10 } },
+            { "t": 0.90, "v": { "mouth.smile": 0.15, "mouth.frown": 0.25, "face.BrowOuterUp.L": 0.55, "face.BrowDown.R": 0.30, "ear.L": -0.05, "ear.R": -0.10 } },
+            { "t": 2.2, "v": { "mouth.frown": 0.35, "face.BrowInnerUp.L": 0.48, "face.BrowInnerUp.R": 0.48, "ear.L": -0.12, "ear.R": -0.14 } }
+          ],
+          "plantedWindows": [[0.0, 0.85]]
+        },
+        "naoki": {
+          "clip": null,
+          "pos": [
+            { "t": 0.0, "v": [1.55, 0.0, 0.25] },
+            { "t": 1.55, "v": [1.55, 0.0, 0.25] },
+            { "t": 2.2, "v": [1.45, 0.0, 0.27] }
+          ],
+          "yaw": [
+            { "t": 0.0, "v": -0.58 },
+            { "t": 0.38, "v": -0.58 },
+            { "t": 1.05, "v": -0.95 },
+            { "t": 2.2, "v": -1.12 }
+          ],
+          "rotations": [
+            { "t": 0.0, "Head": [-0.04, 0.08, 0.0], "Spine": [0.0, 0.0, 0.0], "UpperArm.R": [-0.52, 0.12, -0.22], "Forearm.R": [-0.55, 0.0, 0.0] },
+            { "t": 0.36, "Head": [0.02, -0.06, 0.0], "Spine": [0.02, 0.0, 0.0], "UpperArm.R": [-0.56, 0.10, -0.18], "Forearm.R": [-0.58, 0.0, 0.0] },
+            { "t": 1.05, "Head": [0.24, 0.05, 0.04], "Spine": [0.06, 0.0, 0.0], "UpperArm.R": [-0.72, 0.18, -0.12], "Forearm.R": [-0.65, 0.0, 0.0] },
+            { "t": 1.65, "Head": [0.04, -0.18, 0.0], "Spine": [0.08, -0.06, 0.03], "UpperArm.R": [-0.68, 0.15, -0.14], "Forearm.R": [-0.55, 0.0, 0.0] },
+            { "t": 2.2, "Head": [0.04, -0.20, 0.0], "Spine": [0.08, -0.08, 0.04], "UpperArm.R": [-0.68, 0.15, -0.14], "Forearm.R": [-0.55, 0.0, 0.0] }
+          ],
+          "gaze": [
+            { "t": 0.0, "x": 0.0, "y": 0.0 },
+            { "t": 0.22, "x": -0.82, "y": -0.18 },
+            { "t": 0.95, "x": -0.20, "y": -0.85 },
+            { "t": 1.55, "target": [-1.65, 0.68, 0.35], "headWeight": 0.22, "chestWeight": 0.06 },
+            { "t": 2.2, "target": [-1.65, 0.68, 0.35], "headWeight": 0.22, "chestWeight": 0.06 }
+          ],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.laugh": 0.65, "face.LidHappy": 0.55, "face.LowerLidRaise": 0.45 } },
+            { "t": 0.42, "v": { "mouth.laugh": 0.0, "mouth.frown": 0.38, "face.EyeWide": 0.45, "face.PupilDilate": 0.40, "face.BrowInnerUp.L": 0.55, "face.BrowInnerUp.R": 0.55, "face.BrowSad.L": 0.45, "face.BrowSad.R": 0.45 } },
+            { "t": 1.15, "v": { "mouth.frown": 0.55, "face.BrowInnerUp.L": 0.72, "face.BrowInnerUp.R": 0.72, "face.BrowSad.L": 0.65, "face.BrowSad.R": 0.65, "face.LidSad": 0.35 } },
+            { "t": 2.2, "v": { "mouth.frown": 0.20, "mouth.smile": 0.18, "face.BrowInnerUp.L": 0.28, "face.BrowInnerUp.R": 0.28, "face.BrowSad.L": 0.25, "face.BrowSad.R": 0.25 } }
+          ],
+          "plantedWindows": [[0.0, 0.35]]
+        }
+      },
+      "dialog": [],
+      "audioCues": []
+    },
+    {
+      "id": "P4",
+      "label": "Naoki melangkah dua langkah dan berlutut sejajar Ido",
+      "start": 7.4,
+      "end": 10.6,
+      "qaFrames": [223, 254, 289, 318],
+      "emotionalGoal": "Naoki menurunkan tubuh sejajar Ido; Ido mengintip tanpa langsung tersenyum",
+      "camera": {
+        "fov": 33,
+        "blocking": { "position": [-0.35, 0.96, 3.35], "lookAt": [-0.90, 0.70, 0.34] },
+        "keyframes": [
+          { "t": 0.0, "position": [0.42, 1.12, 3.65], "lookAt": [0.15, 0.80, 0.28] },
+          { "t": 1.85, "position": [-0.55, 0.96, 3.05], "lookAt": [-1.05, 0.72, 0.34] },
+          { "t": 3.2, "position": [-0.88, 0.86, 2.72], "lookAt": [-1.15, 0.70, 0.34] }
+        ]
+      },
+      "actors": {
+        "popo": {
+          "clip": null,
+          "pos": [{ "t": 0.0, "v": [0.55, 0.0, 0.05] }],
+          "yaw": [{ "t": 0.0, "v": -0.55 }],
+          "gaze": [{ "t": 0.0, "target": [-1.1, 0.75, 0.34] }],
+          "controls": [{ "t": 0.0, "v": { "mouth.frown": 0.22, "ear.L": -0.05, "ear.R": -0.08 } }],
+          "plantedWindows": [[0.0, 3.2]]
+        },
+        "ido": {
+          "clip": null,
+          "pos": [{ "t": 0.0, "v": [-1.52, 0.09, 0.42] }],
+          "yaw": [{ "t": 0.0, "v": 0.56 }],
+          "rotations": [
+            { "t": 0.0, "Spine": [0.30, 0.0, 0.0], "Head": [0.32, -0.10, 0.08] },
+            { "t": 1.45, "Spine": [0.24, 0.0, 0.0], "Head": [0.20, 0.06, 0.04] },
+            { "t": 2.4, "Spine": [0.18, 0.0, 0.0], "Head": [0.10, 0.18, 0.02] },
+            { "t": 3.2, "Spine": [0.16, 0.0, 0.0], "Head": [0.08, 0.22, 0.0] }
+          ],
+          "gaze": [
+            { "t": 0.0, "x": -0.20, "y": -0.75 },
+            { "t": 1.5, "target": [-0.68, 0.78, 0.34], "headWeight": 0.20, "chestWeight": 0.05 },
+            { "t": 3.2, "target": [-0.68, 0.78, 0.34], "headWeight": 0.20, "chestWeight": 0.05 }
+          ],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.frown": 0.82, "face.Lid.L": 0.38, "face.Lid.R": 0.38, "ear.L": -0.40, "ear.R": -0.42 } },
+            { "t": 2.2, "v": { "mouth.frown": 0.48, "face.Lid.L": 0.16, "face.Lid.R": 0.16, "ear.L": -0.12, "ear.R": -0.20 } },
+            { "t": 3.2, "v": { "mouth.frown": 0.38, "face.Lid.L": 0.10, "face.Lid.R": 0.10, "ear.L": -0.05, "ear.R": -0.14 } }
+          ],
+          "plantedWindows": [[0.0, 3.2]]
+        },
+        "naoki": {
+          "clip": null,
+          "pos": [
+            { "t": 0.0, "v": [1.45, 0.0, 0.27] },
+            { "t": 0.9, "v": [0.22, 0.0, 0.28] },
+            { "t": 1.85, "v": [-1.04, 0.0, 0.24] },
+            { "t": 3.2, "v": [-1.04, 0.02, 0.24] }
+          ],
+          "yaw": [
+            { "t": 0.0, "v": -1.25 },
+            { "t": 1.85, "v": -1.16 },
+            { "t": 3.2, "v": -1.16 }
+          ],
+          "rotations": [
+            { "t": 0.0, "Spine": [0.06, 0.0, 0.0], "Thigh.L": [0.10, 0.0, 0.0], "Shin.L": [-0.10, 0.0, 0.0], "UpperArm.L": [-0.65, -0.10, 0.14], "Forearm.L": [-0.45, 0.0, 0.0] },
+            { "t": 1.85, "Spine": [0.08, 0.0, 0.0], "Thigh.L": [0.14, 0.0, 0.0], "Shin.L": [-0.14, 0.0, 0.0], "UpperArm.L": [-0.72, -0.10, 0.10], "Forearm.L": [-0.45, 0.0, 0.0] },
+            { "t": 3.2, "Spine": [0.14, 0.0, 0.0], "Thigh.L": [-0.12, 0.0, 0.0], "Shin.L": [0.15, 0.0, 0.0], "Thigh.R": [-0.10, 0.0, 0.0], "Shin.R": [0.12, 0.0, 0.0], "UpperArm.L": [-0.88, -0.10, 0.08], "Forearm.L": [-0.36, 0.0, 0.0] }
+          ],
+          "gaze": [
+            { "t": 0.0, "target": [-1.65, 0.68, 0.35], "headWeight": 0.22, "chestWeight": 0.06 },
+            { "t": 3.2, "target": [-1.65, 0.72, 0.35], "headWeight": 0.22, "chestWeight": 0.06 }
+          ],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.smile": 0.22, "face.BrowSad.L": 0.25, "face.BrowSad.R": 0.25 } },
+            { "t": 3.2, "v": { "mouth.smile": 0.45, "face.BrowSad.L": 0.12, "face.BrowSad.R": 0.12 } }
+          ],
+          "plantedWindows": []
+        }
+      },
+      "dialog": [],
+      "audioCues": [
+        { "t": 0.50, "kind": "footstep", "gain": 0.42 },
+        { "t": 1.30, "kind": "footstep", "gain": 0.40 },
+        { "t": 2.35, "kind": "kneel_stop", "gain": 0.32 }
+      ]
+    },
+    {
+      "id": "P5",
+      "label": "Two-shot — Naoki menawarkan mahkota, Ido mengangguk, pemasangan mahkota",
+      "start": 10.6,
+      "end": 14.4,
+      "qaFrames": [319, 356, 395, 396, 397, 398, 399, 432],
+      "emotionalGoal": "Keputusan halus Ido menerima mahkota; kontak mahkota tanpa lompatan di sekitar 13,2 detik",
+      "camera": {
+        "fov": 31,
+        "blocking": { "position": [-1.18, 0.90, 2.52], "lookAt": [-1.24, 0.76, 0.38] },
+        "keyframes": [
+          { "t": 0.0, "position": [-1.16, 0.91, 2.55], "lookAt": [-1.22, 0.76, 0.38] },
+          { "t": 2.6, "position": [-1.20, 0.89, 2.42], "lookAt": [-1.26, 0.79, 0.38] },
+          { "t": 3.8, "position": [-1.22, 0.89, 2.48], "lookAt": [-1.26, 0.78, 0.38] }
+        ]
+      },
+      "actors": {
+        "popo": {
+          "clip": null,
+          "pos": [{ "t": 0.0, "v": [0.65, 0.0, 0.10] }],
+          "yaw": [{ "t": 0.0, "v": -0.62 }],
+          "gaze": [{ "t": 0.0, "target": [-1.4, 0.82, 0.34] }],
+          "controls": [{ "t": 0.0, "v": { "mouth.smile": 0.35 } }],
+          "plantedWindows": [[0.0, 3.8]]
+        },
+        "naoki": {
+          "clip": null,
+          "pos": [{ "t": 0.0, "v": [-1.04, 0.02, 0.24] }],
+          "yaw": [{ "t": 0.0, "v": -1.16 }],
+          "rotations": [
+            { "t": 0.0, "Spine": [0.14, 0.0, 0.0], "Thigh.L": [-0.12, 0.0, 0.0], "Shin.L": [0.15, 0.0, 0.0], "Thigh.R": [-0.10, 0.0, 0.0], "Shin.R": [0.12, 0.0, 0.0], "UpperArm.L": [-0.88, -0.10, 0.08], "Forearm.L": [-0.36, 0.0, 0.0], "UpperArm.R": [-0.45, 0.08, -0.15], "Forearm.R": [-0.42, 0.0, 0.0] },
+            { "t": 1.6, "Spine": [0.18, 0.0, 0.0], "Thigh.L": [-0.12, 0.0, 0.0], "Shin.L": [0.15, 0.0, 0.0], "Thigh.R": [-0.10, 0.0, 0.0], "Shin.R": [0.12, 0.0, 0.0], "UpperArm.L": [-1.05, -0.06, 0.06], "Forearm.L": [-0.22, 0.0, 0.0], "UpperArm.R": [-0.52, 0.08, -0.14], "Forearm.R": [-0.40, 0.0, 0.0] },
+            { "t": 2.6, "Spine": [0.24, 0.0, 0.0], "Thigh.L": [-0.12, 0.0, 0.0], "Shin.L": [0.15, 0.0, 0.0], "Thigh.R": [-0.10, 0.0, 0.0], "Shin.R": [0.12, 0.0, 0.0], "UpperArm.L": [-1.18, -0.04, 0.04], "Forearm.L": [-0.14, 0.0, 0.0], "UpperArm.R": [-0.52, 0.08, -0.14], "Forearm.R": [-0.40, 0.0, 0.0] },
+            { "t": 3.8, "Spine": [0.06, 0.0, 0.0], "Thigh.L": [-0.12, 0.0, 0.0], "Shin.L": [0.15, 0.0, 0.0], "Thigh.R": [-0.10, 0.0, 0.0], "Shin.R": [0.12, 0.0, 0.0], "UpperArm.L": [-0.36, -0.08, 0.16], "Forearm.L": [-0.48, 0.0, 0.0], "UpperArm.R": [-0.38, 0.08, -0.18], "Forearm.R": [-0.50, 0.0, 0.0] }
+          ],
+          "handReachCrown": {
+            "side": "L",
+            "start": 2.38,
+            "holdStart": 2.40,
+            "holdEnd": 2.82,
+            "releaseEnd": 3.35,
+            "rimOffset": [0.17, -0.03, 0.04],
+            "shoulderAssist": 0.45
+          },
+          "gaze": [
+            { "t": 0.0, "target": [-1.52, 0.72, 0.42], "headWeight": 0.16, "chestWeight": 0.04 },
+            { "t": 2.6, "target": [-1.52, 0.84, 0.42], "headWeight": 0.16, "chestWeight": 0.04 },
+            { "t": 3.8, "target": [-1.52, 0.72, 0.42], "headWeight": 0.16, "chestWeight": 0.04 }
+          ],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.smile": 0.58, "face.LidHappy": 0.25, "face.LowerLidRaise": 0.45, "face.CheekRaise.L": 0.48, "face.CheekRaise.R": 0.48 } },
+            { "t": 2.6, "v": { "mouth.smile": 0.68, "face.LidHappy": 0.35, "face.LowerLidRaise": 0.58, "face.CheekRaise.L": 0.58, "face.CheekRaise.R": 0.58 } },
+            { "t": 3.8, "v": { "mouth.smile": 0.72, "face.LidHappy": 0.42, "face.LowerLidRaise": 0.62, "face.CheekRaise.L": 0.62, "face.CheekRaise.R": 0.62 } }
+          ],
+          "plantedWindows": [[0.0, 3.8]]
+        },
+        "ido": {
+          "clip": null,
+          "pos": [{ "t": 0.0, "v": [-1.52, 0.06, 0.42] }],
+          "yaw": [{ "t": 0.0, "v": 0.66 }],
+          "rotations": [
+            { "t": 0.0, "Spine": [0.16, 0.0, 0.0], "Head": [0.08, 0.20, 0.0] },
+            { "t": 1.45, "Spine": [0.14, 0.0, 0.0], "Head": [0.04, 0.18, 0.0] },
+            { "t": 1.85, "Spine": [0.22, 0.0, 0.0], "Head": [0.26, 0.18, 0.0] },
+            { "t": 2.6, "Spine": [0.24, 0.0, 0.0], "Head": [0.26, 0.18, 0.0] },
+            { "t": 3.8, "Spine": [0.08, 0.0, 0.0], "Head": [0.00, 0.16, 0.0] }
+          ],
+          "gaze": [
+            { "t": 0.0, "target": [-1.05, 0.88, 0.34], "headWeight": 0.16, "chestWeight": 0.04 },
+            { "t": 1.25, "target": [-0.68, 0.90, 0.34], "headWeight": 0.16, "chestWeight": 0.04 },
+            { "t": 2.6, "x": 0.0, "y": 0.72 },
+            { "t": 3.8, "x": 0.12, "y": 0.55 }
+          ],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.frown": 0.35, "face.BrowInnerUp.L": 0.38, "face.BrowInnerUp.R": 0.38, "ear.L": -0.06, "ear.R": -0.14 } },
+            { "t": 1.65, "v": { "mouth.frown": 0.12, "mouth.smile": 0.15, "face.EyeWide.L": 0.22, "face.EyeWide.R": 0.22, "face.BlushPop.L": 0.25, "face.BlushPop.R": 0.25, "ear.L": 0.04, "ear.R": -0.02 } },
+            { "t": 2.8, "v": { "mouth.smile": 0.32, "face.LowerLidRaise.L": 0.38, "face.LowerLidRaise.R": 0.38, "face.CheekRaise.L": 0.42, "face.CheekRaise.R": 0.42, "face.BlushPop.L": 0.40, "face.BlushPop.R": 0.40, "ear.L": 0.08, "ear.R": 0.04 } },
+            { "t": 3.8, "v": { "mouth.smile": 0.45, "face.LowerLidRaise.L": 0.48, "face.LowerLidRaise.R": 0.48, "face.CheekRaise.L": 0.52, "face.CheekRaise.R": 0.52, "face.BlushPop.L": 0.48, "face.BlushPop.R": 0.48, "ear.L": 0.12, "ear.R": 0.06 } }
+          ],
+          "plantedWindows": [[0.0, 3.8]]
+        }
+      },
+      "dialog": [
+        {
+          "actorId": "naoki",
+          "text": "Ido raja pertama!",
+          "startLocal": 0.25,
+          "endLocal": 1.45,
+          "visemes": [
+            { "t": 0.25, "v": "I", "w": 0.65 },
+            { "t": 0.40, "v": "O", "w": 0.75 },
+            { "t": 0.58, "v": "A", "w": 0.80 },
+            { "t": 0.76, "v": "A", "w": 0.75 },
+            { "t": 0.92, "v": "MBP", "w": 1.0 },
+            { "t": 1.05, "v": "E", "w": 0.72 },
+            { "t": 1.20, "v": "A", "w": 0.78 },
+            { "t": 1.32, "v": "MBP", "w": 1.0 },
+            { "t": 1.40, "v": "A", "w": 0.70 },
+            { "t": 1.45, "v": "REST", "w": 0.0 }
+          ]
+        }
+      ],
+      "audioCues": [
+        { "t": 2.60, "kind": "crown_place", "gain": 0.52 }
+      ]
+    },
+    {
+      "id": "P6",
+      "label": "Ido memeriksa mahkota, senyum tumbuh, Popo bersorak, Naoki lega",
+      "start": 14.4,
+      "end": 18.0,
+      "qaFrames": [433, 458, 488, 520, 540],
+      "emotionalGoal": "Ido percaya diri memakai mahkota (menempel saat menoleh); reaksi lega Naoki dan sorak Popo berjenjang",
+      "camera": {
+        "fov": 31,
+        "blocking": { "position": [-0.95, 0.96, 2.85], "lookAt": [-1.15, 0.82, 0.34] },
+        "keyframes": [
+          { "t": 0.0, "position": [-1.22, 0.90, 2.22], "lookAt": [-1.60, 0.84, 0.35] },
+          { "t": 1.5, "position": [-1.16, 0.92, 2.38], "lookAt": [-1.50, 0.84, 0.35] },
+          { "t": 3.6, "position": [-0.28, 1.18, 4.40], "lookAt": [-0.48, 0.82, 0.28] }
+        ]
+      },
+      "actors": {
+        "ido": {
+          "clip": null,
+          "pos": [{ "t": 0.0, "v": [-1.52, 0.09, 0.42] }],
+          "yaw": [
+            { "t": 0.0, "v": 0.58 },
+            { "t": 1.4, "v": 0.28 },
+            { "t": 3.6, "v": 0.36 }
+          ],
+          "rotations": [
+            { "t": 0.0, "Spine": [0.08, 0.0, 0.0], "Head": [0.02, 0.14, 0.0] },
+            { "t": 0.65, "Spine": [0.02, 0.0, 0.0], "Head": [-0.08, -0.22, 0.05] },
+            { "t": 1.35, "Spine": [-0.02, 0.0, 0.0], "Head": [-0.04, 0.24, -0.04] },
+            { "t": 2.4, "Spine": [-0.04, 0.0, 0.0], "Head": [-0.05, 0.10, 0.0] },
+            { "t": 3.6, "Spine": [-0.04, 0.0, 0.0], "Head": [-0.05, 0.08, 0.0] }
+          ],
+          "gaze": [
+            { "t": 0.0, "x": 0.0, "y": 0.65 },
+            { "t": 0.95, "target": [-0.62, 0.92, 0.34], "headWeight": 0.15, "chestWeight": 0.04 },
+            { "t": 3.6, "target": [-0.25, 0.92, 0.34], "headWeight": 0.15, "chestWeight": 0.04 }
+          ],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.smile": 0.38, "face.LowerLidRaise.L": 0.38, "face.LowerLidRaise.R": 0.38, "face.BlushPop.L": 0.40, "face.BlushPop.R": 0.40, "ear.L": 0.10, "ear.R": 0.04 } },
+            { "t": 0.45, "v": { "mouth.smile": 0.55, "face.PupilDilate.L": 0.35, "face.PupilDilate.R": 0.35, "face.LowerLidRaise.L": 0.52, "face.LowerLidRaise.R": 0.52, "face.CheekRaise.L": 0.55, "face.CheekRaise.R": 0.55, "ear.L": 0.24, "ear.R": 0.06 } },
+            { "t": 0.85, "v": { "mouth.smile": 0.88, "face.Grin": 0.42, "face.PupilDilate.L": 0.45, "face.PupilDilate.R": 0.45, "face.LowerLidRaise.L": 0.68, "face.LowerLidRaise.R": 0.68, "face.CheekRaise.L": 0.72, "face.CheekRaise.R": 0.72, "face.BlushPop.L": 0.62, "face.BlushPop.R": 0.62, "ear.L": 0.26, "ear.R": 0.24 } },
+            { "t": 2.2, "v": { "mouth.smile": 0.95, "face.Grin": 0.65, "face.PupilDilate.L": 0.48, "face.PupilDilate.R": 0.48, "face.LowerLidRaise.L": 0.75, "face.LowerLidRaise.R": 0.75, "face.CheekRaise.L": 0.78, "face.CheekRaise.R": 0.78, "face.BlushPop.L": 0.68, "face.BlushPop.R": 0.68, "ear.L": 0.28, "ear.R": 0.26, "paw.Buka.L": 0.75, "paw.Buka.R": 0.75 } },
+            { "t": 3.6, "v": { "mouth.smile": 0.92, "face.Grin": 0.60, "face.LowerLidRaise.L": 0.72, "face.LowerLidRaise.R": 0.72, "face.CheekRaise.L": 0.74, "face.CheekRaise.R": 0.74, "face.BlushPop.L": 0.62, "face.BlushPop.R": 0.62, "ear.L": 0.26, "ear.R": 0.25, "paw.Buka.L": 0.75, "paw.Buka.R": 0.75 } }
+          ],
+          "secondary": [
+            { "t": 0.0, "tailYaw": 0.25, "tailPitch": 0.0 },
+            { "t": 1.6, "tailYaw": -0.25, "tailPitch": 0.18 },
+            { "t": 3.6, "tailYaw": 0.20, "tailPitch": 0.22 }
+          ],
+          "plantedWindows": [[1.6, 3.6]]
+        },
+        "naoki": {
+          "clip": null,
+          "pos": [
+            { "t": 0.0, "v": [-0.92, -0.05, 0.36] },
+            { "t": 1.8, "v": [-0.82, 0.0, 0.36] },
+            { "t": 3.6, "v": [-0.82, 0.0, 0.36] }
+          ],
+          "yaw": [{ "t": 0.0, "v": -1.18 }],
+          "rotations": [
+            { "t": 0.0, "Spine": [0.06, 0.0, 0.0], "Thigh.L": [-0.20, 0.0, 0.0], "Shin.L": [0.26, 0.0, 0.0], "Thigh.R": [-0.14, 0.0, 0.0], "Shin.R": [0.20, 0.0, 0.0], "UpperArm.R": [-0.36, 0.08, -0.18], "Forearm.R": [-0.46, 0.0, 0.0] },
+            { "t": 1.8, "Spine": [0.02, 0.0, 0.0], "Thigh.L": [0.0, 0.0, 0.0], "Shin.L": [0.0, 0.0, 0.0], "Thigh.R": [0.0, 0.0, 0.0], "Shin.R": [0.0, 0.0, 0.0], "UpperArm.R": [-0.28, 0.06, -0.22], "Forearm.R": [-0.38, 0.0, 0.0] },
+            { "t": 3.6, "Spine": [0.0, 0.0, 0.0], "Thigh.L": [0.0, 0.0, 0.0], "Shin.L": [0.0, 0.0, 0.0], "Thigh.R": [0.0, 0.0, 0.0], "Shin.R": [0.0, 0.0, 0.0], "UpperArm.R": [-0.24, 0.06, -0.24], "Forearm.R": [-0.32, 0.0, 0.0] }
+          ],
+          "gaze": [{ "t": 0.0, "target": [-1.65, 0.84, 0.35], "headWeight": 0.20, "chestWeight": 0.05 }],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.smile": 0.52, "face.LidHappy": 0.25, "face.LowerLidRaise": 0.42, "face.CheekRaise.L": 0.45, "face.CheekRaise.R": 0.45 } },
+            { "t": 1.75, "v": { "mouth.smile": 0.72, "face.LidHappy": 0.62, "face.LowerLidRaise": 0.68, "face.CheekRaise.L": 0.65, "face.CheekRaise.R": 0.65, "face.Blush": 0.22 } },
+            { "t": 3.6, "v": { "mouth.smile": 0.72, "face.LidHappy": 0.65, "face.LowerLidRaise": 0.68, "face.CheekRaise.L": 0.65, "face.CheekRaise.R": 0.65, "face.Blush": 0.22 } }
+          ],
+          "plantedWindows": [[2.0, 3.6]]
+        },
+        "popo": {
+          "clip": "AN_Popo_06_sway",
+          "blendClip": "AN_Popo_49_present",
+          "blendWindow": [2.05, 2.55],
+          "pos": [
+            { "t": 0.0, "v": [0.75, 0.0, 0.14] },
+            { "t": 2.0, "v": [0.75, 0.0, 0.14] },
+            { "t": 2.8, "v": [0.62, 0.0, 0.22] },
+            { "t": 3.6, "v": [0.62, 0.0, 0.22] }
+          ],
+          "yaw": [{ "t": 0.0, "v": -0.68 }],
+          "gaze": [{ "t": 0.0, "target": [-1.65, 0.84, 0.35], "headWeight": 0.20, "chestWeight": 0.06 }],
+          "controls": [
+            { "t": 0.0, "v": { "mouth.smile": 0.42, "ear.L": 0.06, "ear.R": 0.06 } },
+            { "t": 2.15, "v": { "mouth.laugh": 0.85, "mouth.smile": 0.90, "face.EyeWide.L": 0.35, "face.EyeWide.R": 0.35, "face.CheekRaise.L": 0.80, "face.CheekRaise.R": 0.80, "face.BlushPop.L": 0.52, "face.BlushPop.R": 0.52, "ear.L": 0.28, "ear.R": 0.28, "paw.Buka.L": 0.9, "paw.Buka.R": 0.9 } },
+            { "t": 3.6, "v": { "mouth.laugh": 0.85, "mouth.smile": 0.90, "face.CheekRaise.L": 0.75, "face.CheekRaise.R": 0.75, "face.BlushPop.L": 0.48, "face.BlushPop.R": 0.48, "ear.L": 0.26, "ear.R": 0.26, "paw.Buka.L": 0.9, "paw.Buka.R": 0.9 } }
+          ],
+          "plantedWindows": [[2.9, 3.6]]
+        }
+      },
+      "dialog": [
+        {
+          "actorId": "ido",
+          "text": "Aku raja!",
+          "startLocal": 1.05,
+          "endLocal": 2.05,
+          "visemes": [
+            { "t": 1.05, "v": "A", "w": 0.82 },
+            { "t": 1.25, "v": "U", "w": 0.72 },
+            { "t": 1.48, "v": "A", "w": 0.88 },
+            { "t": 1.72, "v": "A", "w": 0.85 },
+            { "t": 1.98, "v": "MBP", "w": 0.55 },
+            { "t": 2.05, "v": "REST", "w": 0.0 }
+          ]
+        }
+      ],
+      "audioCues": [
+        { "t": 2.25, "kind": "popo_cheer", "gain": 0.58 }
+      ]
+    }
+  ]
+}

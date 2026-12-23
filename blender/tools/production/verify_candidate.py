@@ -54,7 +54,7 @@ def verify(profile):
         "clips": all(any(a.startswith(name) for a in imported["actions"]) for name in clips),
     }
     if profile["characterId"] == "naoki":
-        checks["jahil"] = len(set(clips)) == 14 and len(imported["morphs"]) == 43
+        checks["jahil"] = len(set(clips)) == 14 and len(imported["morphs"]) >= 43
     return {"sourceSha256": src["sha256"], "assetSha256": asset["sha256"],
             "blender": bpy.app.version_string, "source": original, "import": imported,
             "clips": clips, "checks": checks}

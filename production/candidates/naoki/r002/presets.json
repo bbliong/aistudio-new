@@ -1,0 +1,139 @@
+{
+  "contractVersion": "1.0",
+  "characterId": "naoki",
+  "revision": "r002",
+  "presets": {
+    "neutral": {
+      "controls": {}
+    },
+    "senyum": {
+      "controls": {
+        "mouth.baseSmile": 1
+      }
+    },
+    "happy": {
+      "controls": {
+        "mouth.smile": 0.9,
+        "face.Blush": 0.35
+      }
+    },
+    "worried": {
+      "controls": {
+        "face.BrowSad.L": 0.75,
+        "face.BrowSad.R": 0.75,
+        "mouth.frown": 0.55
+      }
+    },
+    "sad": {
+      "controls": {
+        "face.BrowSad.L": 0.95,
+        "face.BrowSad.R": 0.95,
+        "face.LidSad": 0.85,
+        "face.blink.L": 0.38,
+        "face.blink.R": 0.38,
+        "mouth.frown": 0.92
+      }
+    },
+    "cry": {
+      "controls": {
+        "face.BrowSad.L": 1,
+        "face.BrowSad.R": 1,
+        "face.Tears": 1,
+        "mouth.open": 0.78,
+        "mouth.frown": 0.85,
+        "face.blink.L": 1,
+        "face.blink.R": 1
+      }
+    },
+    "angry": {
+      "controls": {
+        "face.BrowAngry.L": 1,
+        "face.BrowAngry.R": 1,
+        "face.LidAngry": 1,
+        "face.blink.L": 0.56,
+        "face.blink.R": 0.56,
+        "mouth.snarl": 0.95
+      }
+    },
+    "fear": {
+      "controls": {
+        "face.PupilShrink": 1,
+        "face.BrowSad.L": 0.85,
+        "face.BrowSad.R": 0.85,
+        "face.BrowLift.L": 0.45,
+        "face.BrowLift.R": 0.45,
+        "mouth.O": 0.85,
+        "mouth.open": 0.35
+      }
+    },
+    "surprised": {
+      "controls": {
+        "face.LookUp": 0.34,
+        "face.PupilShrink": 0.55,
+        "face.BrowLift.L": 1,
+        "face.BrowLift.R": 1,
+        "mouth.O": 0.92,
+        "mouth.open": 0.4
+      }
+    },
+    "laugh": {
+      "controls": {
+        "face.blink.L": 1,
+        "face.blink.R": 1,
+        "face.BrowLift.L": 0.45,
+        "face.BrowLift.R": 0.45,
+        "face.Blush": 0.7,
+        "mouth.laugh": 1,
+        "mouth.open": 0.85
+      }
+    },
+    "starstruck": {
+      "controls": {
+        "face.LookUp": 0.36,
+        "face.EyeSparkle": 1,
+        "face.BrowLift.L": 0.85,
+        "face.BrowLift.R": 0.85,
+        "face.Blush": 0.75,
+        "mouth.laugh": 0.9,
+        "mouth.open": 0.65
+      }
+    },
+    "shy": {
+      "controls": {
+        "face.LookRight": 0.72,
+        "face.LookDown": 0.25,
+        "face.LidHappy": 0.45,
+        "face.BrowSad.L": 0.35,
+        "face.BrowSad.R": 0.35,
+        "face.Blush": 1,
+        "mouth.smile": 0.75
+      }
+    },
+    "skeptical": {
+      "controls": {
+        "face.LookRight": 0.7,
+        "face.LookUp": 0.22,
+        "face.BrowDrop.L": 0.75,
+        "face.BrowLift.R": 0.65,
+        "face.blink.L": 0.44,
+        "face.blink.R": 0.12,
+        "mouth.smile": 0.65
+      }
+    },
+    "confused": {
+      "controls": {
+        "face.LookLeft": 0.58,
+        "face.LookUp": 0.62,
+        "face.BrowLift.L": 0.75,
+        "face.BrowAngry.R": 0.35,
+        "mouth.O": 0.62
+      }
+    },
+    "blink": {
+      "controls": {
+        "face.blink.L": 1,
+        "face.blink.R": 1
+      }
+    }
+  }
+}

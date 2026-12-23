@@ -1,0 +1,53 @@
+{
+  "verifiedAt": "2026-12-23T13:05:00+07:00",
+  "criteria": [
+    "sitting",
+    "character_interaction"
+  ],
+  "idoSitting": {
+    "hipClearanceMeters": 0.1248,
+    "hipClearancePctH": 13,
+    "minFootY": 0.2618,
+    "floorPenetrationMeters": 0,
+    "floorPenetrationPctH": 0,
+    "checks": {
+      "hipNotSinking": true,
+      "hipNotFloating": true,
+      "feetAboveFloor": true
+    },
+    "pass": true
+  },
+  "popoSitting": {
+    "hipClearanceMeters": 0.1274,
+    "hipClearancePctH": 13,
+    "minFootY": 0.2683,
+    "floorPenetrationMeters": 0,
+    "floorPenetrationPctH": 0,
+    "checks": {
+      "hipNotSinking": true,
+      "hipNotFloating": true,
+      "feetAboveFloor": true
+    },
+    "pass": true
+  },
+  "naokiIdoComfortTouch": {
+    "handResults": [
+      {
+        "label": "naoki.Hand.R->ido.shoulder.L",
+        "gapMeters": 0,
+        "gapPctH": 0,
+        "pass": true
+      }
+    ],
+    "worstHandGapPctH": 0,
+    "torsoSeparationMeters": 0.3935,
+    "headSeparationMeters": 0.4405,
+    "checks": {
+      "handsContactPass": true,
+      "torsoNoClipPass": true,
+      "headNoClipPass": true
+    },
+    "pass": true
+  },
+  "allPass": true
+}

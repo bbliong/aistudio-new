@@ -1,0 +1,28 @@
+{
+  "ticket": "G1",
+  "id": "ireng",
+  "revision": "r001",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T13:30:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/ireng/r001/READY.json",
+  "profileSha256": "8edbb01a00c1e6ba78f49a71610e5c673ac9f242101f8ab46f234ad6018638d4",
+  "assetSha256": "eed68fc6495355168f420d546981ed90a7b40507d6b028ffc0a747bc9a9107ed",
+  "sourceSha256": "4c630778846084973ec1768c0226c077d64125e188652983f5947172226cf590",
+  "controlCount": 53,
+  "blendSizeBytes": 1810491,
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "blenderRoundtrip": true,
+    "deformationAuditHealthy": true,
+    "chromeFourPoseFacialInspection": true,
+    "blendUnder5MiB": true
+  },
+  "evidence": [
+    "frames/g1_r001_face.png",
+    "roundtrip.json",
+    "deformation-audit.json"
+  ],
+  "issues": []
+}

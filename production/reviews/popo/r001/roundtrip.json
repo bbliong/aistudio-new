@@ -1,7 +1,7 @@
 {
   "sourceSha256": "caba69a057f36c375f37c10b526fe08cd20ec83593d220bf841189779a7c745c",
   "assetSha256": "47212036d88017e87af4d03222cdc19077239af091b0a03b84a89781c371090b",
-  "blender": "5.3.1",
+  "blender": "5.3.0",
   "source": {
     "bones": [
       54

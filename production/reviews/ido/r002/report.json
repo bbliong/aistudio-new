@@ -1,0 +1,24 @@
+{
+  "ticket": "G1",
+  "id": "ido",
+  "revision": "r002",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T12:18:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/ido/r002/READY.json",
+  "profileSha256": "5ec2f6d946429f16ac06e1f6a30dfe8a7e540dbdd412670cb00446b5b29457d6",
+  "assetSha256": "7c87c64028991f60ccd394d57dc69d8a8e422389eb812916449f06ba326c0ca4",
+  "sourceSha256": "1ed9a06485285eabf757efc6f8ec394569d67f8ba7d570fa20f461f40c5ca93a",
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "blenderRoundtrip": true,
+    "chromeFourPoseFacialInspection": true,
+    "r001PreservedUntouched": true
+  },
+  "evidence": [
+    "frames/g1_r002_face.png",
+    "roundtrip.json"
+  ],
+  "issues": []
+}

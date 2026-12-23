@@ -22,12 +22,17 @@ if str(HALO_DIR) not in sys.path:
 
 import build_all_expressive as expr_mod
 from export_showcase_assets import EXCLUDE_EXPORT_PREFIXES
+PROD_DIR = ROOT / "blender/tools/production"
+if str(PROD_DIR) not in sys.path:
+    sys.path.insert(0, str(PROD_DIR))
+import upgrade_facial_rig as facial_mod
 
 
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--id", required=True, help="Halo cat character ID from roster.json (e.g. ido, popo)")
     cli.add_argument("--output", type=Path, required=True, help="Output directory under production/candidates/<id> or blender/out")
+    cli.add_argument("--upgrade-facial", action="store_true", help="Apply 61-control r002 facial rig standard during export")
     args = cli.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
 
     cid = args.id.strip().lower()
@@ -154,7 +159,10 @@ def main():
     for act in list(bpy.data.actions):
         bpy.data.actions.remove(act)
 
-    # Save self-contained candidate .blend before GLB export
+    if args.upgrade_facial:
+        facial_mod.upgrade_halo(cid)
+
+    # Save self-contained candidate .blend before GLB export (compress=True keeps < 5 MiB)
     bpy.ops.file.pack_all()
     bpy.ops.wm.save_as_mainfile(filepath=str(out_blend), compress=True)
 

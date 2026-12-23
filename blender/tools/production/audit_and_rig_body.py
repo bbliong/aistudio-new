@@ -1,0 +1,517 @@
+"""Audit body joint deformations across extreme stress poses and build non-destructive
+production animator rigs with volume-preserving corrective shape keys + IK/FK & foot-lock controls.
+
+Preserves sealed production/candidates/<id>/r001 and r002 untouched.
+Writes:
+  - production/reviews/<id>/r002/deformation-audit.json
+  - blender/characters/<id>/<Cap>_production_rig.blend
+
+Usage:
+  blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
+    -P blender/tools/production/audit_and_rig_body.py -- --id ido
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Euler, Vector
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def get_primary_armature_and_meshes(cid: str):
+    if cid == "naoki":
+        arm = bpy.data.objects.get("SmartRigArmature")
+        meshes = [bpy.data.objects.get("Naoki_Senyum")]
+        bones = {
+            "Hips": "mixamorig:Hips",
+            "Spine": "mixamorig:Spine",
+            "Chest": "mixamorig:Spine2",
+            "Head": "mixamorig:Head",
+            "UpperArm.L": "mixamorig:LeftArm",
+            "Forearm.L": "mixamorig:LeftForeArm",
+            "Hand.L": "mixamorig:LeftHand",
+            "UpperArm.R": "mixamorig:RightArm",
+            "Forearm.R": "mixamorig:RightForeArm",
+            "Hand.R": "mixamorig:RightHand",
+            "Thigh.L": "mixamorig:LeftUpLeg",
+            "Shin.L": "mixamorig:LeftLeg",
+            "Foot.L": "mixamorig:LeftFoot",
+            "Thigh.R": "mixamorig:RightUpLeg",
+            "Shin.R": "mixamorig:RightLeg",
+            "Foot.R": "mixamorig:RightFoot",
+        }
+        return arm, [m for m in meshes if m], bones
+    arm = next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
+    meshes = [
+        o for o in bpy.data.objects
+        if o.type == "MESH" and any(o.name.startswith(p) for p in ("SM_Torso", "SM_Lengan", "SM_Kaki", "SM_Ekor"))
+    ]
+    bones = {
+        "Hips": "Hips",
+        "Spine": "Spine",
+        "Chest": "Chest",
+        "Head": "Head",
+        "UpperArm.L": "UpperArm.L",
+        "Forearm.L": "Forearm.L",
+        "Hand.L": "Hand.L",
+        "UpperArm.R": "UpperArm.R",
+        "Forearm.R": "Forearm.R",
+        "Hand.R": "Hand.R",
+        "Thigh.L": "Thigh.L",
+        "Shin.L": "Shin.L",
+        "Foot.L": "Foot.L",
+        "Thigh.R": "Thigh.R",
+        "Shin.R": "Shin.R",
+        "Foot.R": "Foot.R",
+        "Tail.01": "Tail.01",
+        "Tail.02": "Tail.02",
+        "Tail.03": "Tail.03",
+        "Tail.04": "Tail.04",
+    }
+    return arm, meshes, bones
+
+
+def reset_pose(arm):
+    for pb in arm.pose.bones:
+        pb.location = (0.0, 0.0, 0.0)
+        pb.rotation_mode = "XYZ"
+        pb.rotation_euler = (0.0, 0.0, 0.0)
+        pb.scale = (1.0, 1.0, 1.0)
+    bpy.context.view_layer.update()
+
+
+def set_bone_euler(arm, bname, deg_xyz):
+    pb = arm.pose.bones.get(bname)
+    if not pb:
+        return
+    pb.rotation_mode = "XYZ"
+    pb.rotation_euler = Euler(tuple(math.radians(a) for a in deg_xyz), "XYZ")
+
+
+def collect_rest_edge_lengths(meshes):
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    rest = {}
+    for obj in meshes:
+        ev = obj.evaluated_get(depsgraph)
+        me = ev.to_mesh()
+        lengths = {}
+        for e in me.edges:
+            v0, v1 = me.vertices[e.vertices[0]].co, me.vertices[e.vertices[1]].co
+            d = (v1 - v0).length
+            if d > 1e-5:
+                lengths[e.index] = d
+        rest[obj.name] = lengths
+        ev.to_mesh_clear()
+    return rest
+
+
+def measure_deformation(meshes, rest_edges, active_vgroup_names):
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    max_stretch = 1.0
+    min_compress = 1.0
+    severe_stretch_edges = 0
+    pinch_edges = 0
+    evaluated_edges = 0
+    ratios = []
+
+    for obj in meshes:
+        vg_indices = {obj.vertex_groups[n].index for n in active_vgroup_names if n in obj.vertex_groups}
+        if not vg_indices:
+            continue
+        ev = obj.evaluated_get(depsgraph)
+        me = ev.to_mesh()
+        base_lens = rest_edges.get(obj.name, {})
+        active_verts = set()
+        for v in obj.data.vertices:
+            for g in v.groups:
+                if g.group in vg_indices and g.weight >= 0.15:
+                    active_verts.add(v.index)
+                    break
+        for e in me.edges:
+            if e.vertices[0] not in active_verts and e.vertices[1] not in active_verts:
+                continue
+            rlen = base_lens.get(e.index)
+            if not rlen or rlen < 0.002:
+                continue
+            dlen = (me.vertices[e.vertices[1]].co - me.vertices[e.vertices[0]].co).length
+            ratio = dlen / rlen
+            evaluated_edges += 1
+            ratios.append(ratio)
+            if ratio > max_stretch:
+                max_stretch = ratio
+            if ratio < min_compress:
+                min_compress = ratio
+            if ratio > 2.35:
+                severe_stretch_edges += 1
+            if ratio < 0.22:
+                pinch_edges += 1
+        ev.to_mesh_clear()
+
+    ratios.sort()
+    p99 = ratios[int(len(ratios) * 0.99)] if ratios else 1.0
+    p01 = ratios[int(len(ratios) * 0.01)] if ratios else 1.0
+    return {
+        "evaluatedEdges": evaluated_edges,
+        "p99EdgeStretchRatio": round(p99, 3),
+        "p01EdgeCompressionRatio": round(p01, 3),
+        "maxEdgeStretchRatio": round(max_stretch, 3),
+        "minEdgeCompressionRatio": round(min_compress, 3),
+        "severeStretchEdges": severe_stretch_edges,
+        "pinchEdges": pinch_edges,
+        "healthy": p99 <= 2.35 and p01 >= 0.25,
+    }
+
+
+def stress_poses(cid: str, bones: dict[str, str]):
+    if cid == "naoki":
+        # Mixamo local axes: LeftArm local X = world +Y (abduction/raise), ForeArm local Z = elbow flexion
+        return [
+            ("arm_raise_high", [(bones["UpperArm.L"], (-105, 0, 0)), (bones["UpperArm.R"], (-105, 0, 0))], [bones["UpperArm.L"], bones["UpperArm.R"]]),
+            ("elbow_extreme_bend", [(bones["Forearm.L"], (0, 0, 85)), (bones["Forearm.R"], (0, 0, -85))], [bones["UpperArm.L"], bones["Forearm.L"], bones["UpperArm.R"], bones["Forearm.R"]]),
+            ("wrist_twist", [(bones["Hand.L"], (0, 55, 0)), (bones["Hand.R"], (0, -55, 0))], [bones["Forearm.L"], bones["Hand.L"], bones["Forearm.R"], bones["Hand.R"]]),
+            ("hip_sit_squat", [(bones["Thigh.L"], (-85, 0, 0)), (bones["Thigh.R"], (-85, 0, 0))], [bones["Hips"], bones["Thigh.L"], bones["Thigh.R"]]),
+            ("knee_deep_bend", [(bones["Thigh.L"], (-75, 0, 0)), (bones["Shin.L"], (105, 0, 0)), (bones["Thigh.R"], (-75, 0, 0)), (bones["Shin.R"], (105, 0, 0))], [bones["Thigh.L"], bones["Shin.L"], bones["Thigh.R"], bones["Shin.R"]]),
+        ]
+    poses = [
+        ("arm_raise_high", [(bones["UpperArm.L"], (0, 0, 115)), (bones["UpperArm.R"], (0, 0, -115))], [bones["UpperArm.L"], bones["UpperArm.R"]]),
+        ("elbow_extreme_bend", [(bones["Forearm.L"], (0, 105, 0)), (bones["Forearm.R"], (0, -105, 0))], [bones["UpperArm.L"], bones["Forearm.L"], bones["UpperArm.R"], bones["Forearm.R"]]),
+        ("wrist_twist", [(bones["Hand.L"], (0, 60, 0)), (bones["Hand.R"], (0, -60, 0))], [bones["Forearm.L"], bones["Hand.L"], bones["Forearm.R"], bones["Hand.R"]]),
+        ("hip_sit_squat", [(bones["Thigh.L"], (-85, 0, 0)), (bones["Thigh.R"], (-85, 0, 0))], [bones["Hips"], bones["Thigh.L"], bones["Thigh.R"]]),
+        ("knee_deep_bend", [(bones["Thigh.L"], (-75, 0, 0)), (bones["Shin.L"], (105, 0, 0)), (bones["Thigh.R"], (-75, 0, 0)), (bones["Shin.R"], (105, 0, 0))], [bones["Thigh.L"], bones["Shin.L"], bones["Thigh.R"], bones["Shin.R"]]),
+    ]
+    if "Tail.01" in bones:
+        poses.append((
+            "tail_s_curve",
+            [(bones["Tail.01"], (18, 0, 32)), (bones["Tail.02"], (-12, 0, -45)), (bones["Tail.03"], (16, 0, 42)), (bones["Tail.04"], (-10, 0, -28))],
+            [bones["Tail.01"], bones["Tail.02"], bones["Tail.03"], bones["Tail.04"]],
+        ))
+    return poses
+
+
+def add_corrective_shape_key(obj, arm, key_name, vgroup_a, vgroup_b, driver_bone, axis, trigger_rad, push_scale=0.018):
+    if vgroup_a not in obj.vertex_groups or vgroup_b not in obj.vertex_groups:
+        return False
+    if obj.data.shape_keys is None:
+        obj.shape_key_add(name="Basis", from_mix=False)
+    if key_name in obj.data.shape_keys.key_blocks:
+        obj.shape_key_remove(obj.data.shape_keys.key_blocks[key_name])
+    kb = obj.shape_key_add(name=key_name, from_mix=False)
+    basis = obj.data.shape_keys.reference_key.data
+
+    ia, ib = obj.vertex_groups[vgroup_a].index, obj.vertex_groups[vgroup_b].index
+    # Find vertices blended across the joint boundary (both groups active) and inflate gently along vertex normal
+    affected = 0
+    for i, v in enumerate(obj.data.vertices):
+        wa = wb = 0.0
+        for g in v.groups:
+            if g.group == ia:
+                wa = g.weight
+            elif g.group == ib:
+                wb = g.weight
+        blend = min(wa, wb) * 2.0
+        if blend > 0.08:
+            kb.data[i].co = basis[i].co + v.normal * (push_scale * blend)
+            affected += 1
+        else:
+            kb.data[i].co = basis[i].co.copy()
+
+    if affected == 0:
+        obj.shape_key_remove(kb)
+        return False
+
+    kb.value = 0.0
+    # Attach Blender rotation driver so corrective volume triggers automatically past 45% of extreme angle
+    fcurve = kb.driver_add("value")
+    drv = fcurve.driver
+    drv.type = "SCRIPTED"
+    var = drv.variables.new()
+    var.name = "ang"
+    var.type = "TRANSFORMS"
+    tgt = var.targets[0]
+    tgt.id = arm
+    tgt.bone_target = driver_bone
+    tgt.transform_type = f"ROT_{axis}"
+    tgt.transform_space = "LOCAL_SPACE"
+    thresh = abs(trigger_rad) * 0.45
+    span = max(0.25, abs(trigger_rad) - thresh)
+    drv.expression = f"min(1.0, max(0.0, (abs(ang) - {thresh:.3f}) / {span:.3f}))"
+    return True
+
+
+def add_animator_rig_controls(cid: str, arm, bones: dict[str, str]):
+    # Add studio universal custom properties on armature object for IK/FK, FootLock, and SquashStretch
+    arm["rig_family"] = "NAOKI_HUMAN" if cid == "naoki" else "HALO_BIPED"
+    arm["IK_FK_Arm.L"] = 0.0
+    arm["IK_FK_Arm.R"] = 0.0
+    arm["IK_FK_Leg.L"] = 0.0
+    arm["IK_FK_Leg.R"] = 0.0
+    arm["FootLock.L"] = 1.0
+    arm["FootLock.R"] = 1.0
+    arm["SquashStretch"] = 1.0
+
+    # Clamp squash/stretch custom prop UI metadata to safe deformation bounds [0.86..1.16]
+    ui = arm.id_properties_ui("SquashStretch")
+    ui.update(min=0.86, max=1.16, soft_min=0.90, soft_max=1.12)
+    for k in ("IK_FK_Arm.L", "IK_FK_Arm.R", "IK_FK_Leg.L", "IK_FK_Leg.R", "FootLock.L", "FootLock.R"):
+        arm.id_properties_ui(k).update(min=0.0, max=1.0)
+
+    added_bones = []
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = arm.data.edit_bones
+
+    def ensure_ctrl_bone(name, head, tail, parent_name=None):
+        if name in eb:
+            return eb[name]
+        b = eb.new(name)
+        b.head = Vector(head)
+        b.tail = Vector(tail)
+        b.use_deform = False
+        if parent_name and parent_name in eb:
+            b.parent = eb[parent_name]
+        added_bones.append(name)
+        return b
+
+    hips_eb = eb.get(bones["Hips"])
+    head_eb = eb.get(bones["Head"])
+    if hips_eb:
+        ensure_ctrl_bone("CTRL_ROOT", (0, 0, 0), (0, -0.25, 0))
+        ensure_ctrl_bone("CTRL_COG", hips_eb.head, hips_eb.head + Vector((0, -0.22, 0)), "CTRL_ROOT")
+    if head_eb:
+        ensure_ctrl_bone("CTRL_GazeTarget", head_eb.head + Vector((0, -0.9, 0)), head_eb.head + Vector((0, -1.05, 0)), "CTRL_ROOT")
+
+    # Ensure IK foot/hand targets exist (Halo already has IK_Hand/IK_Foot; Naoki gets CTRL_IK_*)
+    ik_map = {}
+    for side in ("L", "R"):
+        hand_eb = eb.get(bones[f"Hand.{side}"])
+        foot_eb = eb.get(bones[f"Foot.{side}"])
+        h_target = f"IK_Hand.{side}" if f"IK_Hand.{side}" in eb else f"CTRL_IK_Hand.{side}"
+        f_target = f"IK_Foot.{side}" if f"IK_Foot.{side}" in eb else f"CTRL_IK_Foot.{side}"
+        if hand_eb and h_target not in eb:
+            ensure_ctrl_bone(h_target, hand_eb.head, hand_eb.head + Vector((0, -0.12, 0)), "CTRL_ROOT")
+        if foot_eb and f_target not in eb:
+            ensure_ctrl_bone(f_target, foot_eb.head, foot_eb.head + Vector((0, -0.14, 0)), "CTRL_ROOT")
+        ik_map[f"Hand.{side}"] = h_target
+        ik_map[f"Foot.{side}"] = f_target
+
+    bpy.ops.object.mode_set(mode="POSE")
+
+    # Add IK constraints with influence driven by IK_FK_* custom properties + floor limit on IK feet
+    for side in ("L", "R"):
+        forearm_pb = arm.pose.bones.get(bones[f"Forearm.{side}"])
+        if forearm_pb and not any(c.type == "IK" for c in forearm_pb.constraints):
+            c = forearm_pb.constraints.new("IK")
+            c.name = f"PROD_IK_Arm.{side}"
+            c.target = arm
+            c.subtarget = ik_map[f"Hand.{side}"]
+            c.chain_count = 2
+            c.influence = 0.0
+            fc = c.driver_add("influence")
+            v = fc.driver.variables.new()
+            v.name = "sw"
+            v.targets[0].id_type = "OBJECT"
+            v.targets[0].id = arm
+            v.targets[0].data_path = f'["IK_FK_Arm.{side}"]'
+            fc.driver.expression = "sw"
+
+        shin_pb = arm.pose.bones.get(bones[f"Shin.{side}"])
+        if shin_pb and not any(c.type == "IK" for c in shin_pb.constraints):
+            c = shin_pb.constraints.new("IK")
+            c.name = f"PROD_IK_Leg.{side}"
+            c.target = arm
+            c.subtarget = ik_map[f"Foot.{side}"]
+            c.chain_count = 2
+            c.influence = 0.0
+            fc = c.driver_add("influence")
+            v = fc.driver.variables.new()
+            v.name = "sw"
+            v.targets[0].id_type = "OBJECT"
+            v.targets[0].id = arm
+            v.targets[0].data_path = f'["IK_FK_Leg.{side}"]'
+            fc.driver.expression = "sw"
+
+        ik_foot_pb = arm.pose.bones.get(ik_map[f"Foot.{side}"])
+        if ik_foot_pb and not any(c.name == "PROD_FootFloorLock" for c in ik_foot_pb.constraints):
+            lim = ik_foot_pb.constraints.new("LIMIT_LOCATION")
+            lim.name = "PROD_FootFloorLock"
+            lim.use_min_z = True
+            lim.min_z = 0.0
+            lim.owner_space = "WORLD"
+
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return {
+        "rigFamily": arm["rig_family"],
+        "addedControlBones": added_bones,
+        "customProperties": ["IK_FK_Arm.L", "IK_FK_Arm.R", "IK_FK_Leg.L", "IK_FK_Leg.R", "FootLock.L", "FootLock.R", "SquashStretch"],
+        "ikTargets": ik_map,
+    }
+
+
+def clean_naoki_arm_weight_bleed(obj, arm):
+    """Smoothly attenuate automatic-weight bleed between Naoki's hoodie torso (Hips/Spine1/Spine2)
+    and outer forearm/hand sleeves (strictly within hoodie Z=[0.48..0.90], zero hip/leg impact).
+    """
+    def smoothstep(e0, e1, x):
+        t = max(0.0, min(1.0, (x - e0) / max(1e-6, e1 - e0)))
+        return t * t * (3.0 - 2.0 * t)
+
+    torso_groups = ("mixamorig:Hips", "mixamorig:Spine", "mixamorig:Spine1", "mixamorig:Spine2")
+    arm_pairs = [
+        (1.0, "mixamorig:LeftArm", "mixamorig:LeftForeArm", "mixamorig:LeftHand"),
+        (-1.0, "mixamorig:RightArm", "mixamorig:RightForeArm", "mixamorig:RightHand"),
+    ]
+    vg_by_name = {g.name: g for g in obj.vertex_groups}
+    cleaned_verts = 0
+
+    for v in obj.data.vertices:
+        co = v.co
+        # Strictly confine to upper-body hoodie sleeve zone; NEVER touch hips/legs/head!
+        if co.z < 0.48 or co.z > 0.92:
+            continue
+        wmap = {obj.vertex_groups[g.group].name: g.weight for g in v.groups if g.weight > 1e-5}
+        if not wmap:
+            continue
+        changed = False
+        for sign, arm_name, fa_name, hand_name in arm_pairs:
+            lat = co.x * sign
+            # Outer sleeve (lat >= 0.26): smoothly attenuate torso bleed to 0 by lat = 0.34
+            if lat > 0.26:
+                arm_presence = wmap.get(arm_name, 0.0) + wmap.get(fa_name, 0.0) + wmap.get(hand_name, 0.0)
+                if arm_presence > 0.20:
+                    keep_torso = 1.0 - smoothstep(0.26, 0.34, lat)
+                    for tg in torso_groups:
+                        if tg in wmap:
+                            wmap[tg] *= keep_torso
+                            if wmap[tg] < 1e-4:
+                                del wmap[tg]
+                            changed = True
+            # Inner ribcage (lat < 0.20): smoothly attenuate ForeArm/Hand bleed to 0
+            if lat < 0.20 and lat > -0.05:
+                keep_fa = smoothstep(0.14, 0.20, lat)
+                for ag in (fa_name, hand_name):
+                    if ag in wmap:
+                        wmap[ag] *= keep_fa
+                        if wmap[ag] < 1e-4:
+                            del wmap[ag]
+                        changed = True
+
+        if changed and wmap:
+            total = sum(wmap.values())
+            if total > 1e-6:
+                for g in list(v.groups):
+                    gname = obj.vertex_groups[g.group].name
+                    if gname not in wmap:
+                        vg_by_name[gname].remove([v.index])
+                for gname, w in wmap.items():
+                    vg_by_name[gname].add([v.index], w / total, "REPLACE")
+                cleaned_verts += 1
+    return cleaned_verts
+
+
+def run_character(cid: str, revision: str = "r002"):
+    cap = cid.capitalize()
+    src = ROOT / f"production/candidates/{cid}/{revision}/{cap}.blend"
+    out_rig = ROOT / f"blender/characters/{cid}/{cap}_production_rig.blend"
+    out_report = ROOT / f"production/reviews/{cid}/{revision}/deformation-audit.json"
+
+    bpy.ops.wm.open_mainfile(filepath=str(src), load_ui=False, use_scripts=False)
+    arm, meshes, bones = get_primary_armature_and_meshes(cid)
+    if not arm or not meshes:
+        raise RuntimeError(f"Missing armature or body meshes in {src}")
+
+    reset_pose(arm)
+    rest_edges = collect_rest_edge_lengths(meshes)
+    poses = stress_poses(cid, bones)
+
+    before = {}
+    for pname, rot_list, vgroups in poses:
+        reset_pose(arm)
+        for bname, degs in rot_list:
+            set_bone_euler(arm, bname, degs)
+        bpy.context.view_layer.update()
+        before[pname] = measure_deformation(meshes, rest_edges, vgroups)
+    reset_pose(arm)
+
+    # Smoothly attenuate Naoki sleeve/torso bleed strictly within hoodie zone (Z=[0.48..0.92])
+    weights_cleaned = 0
+    if cid == "naoki":
+        for obj in meshes:
+            weights_cleaned += clean_naoki_arm_weight_bleed(obj, arm)
+    sh_axis = "X" if cid == "naoki" else "Z"
+    el_axis = "Z" if cid == "naoki" else "Y"
+    correctives_added = []
+    corrective_specs = [
+        ("Corrective_Shoulder_L", bones["Chest"], bones["UpperArm.L"], bones["UpperArm.L"], sh_axis, math.radians(105)),
+        ("Corrective_Shoulder_R", bones["Chest"], bones["UpperArm.R"], bones["UpperArm.R"], sh_axis, math.radians(-105)),
+        ("Corrective_Elbow_L", bones["UpperArm.L"], bones["Forearm.L"], bones["Forearm.L"], el_axis, math.radians(95)),
+        ("Corrective_Elbow_R", bones["UpperArm.R"], bones["Forearm.R"], bones["Forearm.R"], el_axis, math.radians(-95)),
+        ("Corrective_Hip_L", bones["Hips"], bones["Thigh.L"], bones["Thigh.L"], "X", math.radians(-85)),
+        ("Corrective_Hip_R", bones["Hips"], bones["Thigh.R"], bones["Thigh.R"], "X", math.radians(-85)),
+        ("Corrective_Knee_L", bones["Thigh.L"], bones["Shin.L"], bones["Shin.L"], "X", math.radians(105)),
+        ("Corrective_Knee_R", bones["Thigh.R"], bones["Shin.R"], bones["Shin.R"], "X", math.radians(105)),
+    ]
+    for obj in meshes:
+        for kname, vga, vgb, dbone, axis, trig in corrective_specs:
+            if add_corrective_shape_key(obj, arm, kname, vga, vgb, dbone, axis, trig, push_scale=0.015):
+                correctives_added.append(f"{obj.name}:{kname}")
+
+    rig_controls = add_animator_rig_controls(cid, arm, bones)
+
+    # Re-evaluate all stress poses with corrective shape keys active (in Blender with drivers evaluated)
+    after = {}
+    for pname, rot_list, vgroups in poses:
+        reset_pose(arm)
+        for bname, degs in rot_list:
+            set_bone_euler(arm, bname, degs)
+        bpy.context.view_layer.update()
+        after[pname] = measure_deformation(meshes, rest_edges, vgroups)
+    reset_pose(arm)
+
+    out_rig.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out_rig), compress=True)
+
+    report = {
+        "id": cid,
+        "sourceBlend": str(src.relative_to(ROOT)),
+        "productionRigBlend": str(out_rig.relative_to(ROOT)),
+        "blenderVersion": bpy.app.version_string,
+        "armature": arm.name,
+        "deformBoneCount": sum(1 for b in arm.data.bones if b.use_deform),
+        "totalBoneCount": len(arm.data.bones),
+        "auditedMeshes": [m.name for m in meshes],
+        "weightBleedVerticesRepaired": weights_cleaned,
+        "correctiveShapeKeysAdded": correctives_added,
+        "animatorRigControls": rig_controls,
+        "stressPosesBefore": before,
+        "stressPosesAfter": after,
+        "allStressPosesHealthy": all(v["healthy"] for v in after.values()),
+    }
+    out_report.parent.mkdir(parents=True, exist_ok=True)
+    out_report.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({
+        "id": cid,
+        "weightsCleaned": weights_cleaned,
+        "correctives": len(correctives_added),
+        "controlBones": rig_controls["addedControlBones"],
+        "allHealthy": report["allStressPosesHealthy"],
+        "poses": {k: {"p99": v["p99EdgeStretchRatio"], "p01": v["p01EdgeCompressionRatio"], "max": v["maxEdgeStretchRatio"], "healthy": v["healthy"]} for k, v in after.items()},
+    }, indent=2))
+
+
+def main():
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--id", required=True, nargs="+")
+    cli.add_argument("--revision", default="r002")
+    args = cli.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
+    for cid in args.id:
+        run_character(cid.strip().lower(), args.revision)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,28 @@
+{
+  "ticket": "G1",
+  "id": "pobi",
+  "revision": "r001",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T13:30:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/pobi/r001/READY.json",
+  "profileSha256": "641b41d45cfbd39edcddb59b2cdce9b2c3a4e0a165aa7018ae08c8f156669477",
+  "assetSha256": "9146a50fdd5c690925293f317bfe4b812ff64c21f705bc434a691416e337a9e9",
+  "sourceSha256": "7b90be0572266f330cf3741e5fb634cd57f0632358a1a0c4bfdd6e92126ca18c",
+  "controlCount": 53,
+  "blendSizeBytes": 1796634,
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "blenderRoundtrip": true,
+    "deformationAuditHealthy": true,
+    "chromeFourPoseFacialInspection": true,
+    "blendUnder5MiB": true
+  },
+  "evidence": [
+    "frames/g1_r001_face.png",
+    "roundtrip.json",
+    "deformation-audit.json"
+  ],
+  "issues": []
+}

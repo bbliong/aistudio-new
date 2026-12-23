@@ -1,0 +1,38 @@
+{
+  "ticket": "G1",
+  "id": "ido",
+  "revision": "r001",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T09:48:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/ido/r001/READY.json",
+  "profileSha256": "6535ed122e1bbf7ed4168987b094e318667ee3644a7b2003c5bf1f5bd81bb608",
+  "assetSha256": "28456ac139b690a4ffcba7b992591371f14991d9038de420556c6523b8ace182",
+  "sourceSha256": "a4ccfcc7314bd0e9f8d0ab0b5ce39f872d189fd1f407a4ce4efad3a151e334de",
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "blenderRoundtrip": true,
+    "chromeTwoInstanceSeekReset": true,
+    "visualInspection": true
+  },
+  "evidence": [
+    "frames/g1_run_chase.png",
+    "frames/g1_chair.png",
+    "frames/g1_shy.png",
+    "frames/g1_laugh.png",
+    "frames/g1_senyum_menoleh.png",
+    "roundtrip.json"
+  ],
+  "issues": [
+    {
+      "severity": "non_blocking",
+      "owner": "pemutar",
+      "scene": "halo_showcase_anims",
+      "frames": [],
+      "expected": "Standard idle/walk/run/sit clips in halo_showcase_anims use bipedal stance matching pilot acting",
+      "observed": "AN_Popo_idle/walk/run/sit in halo_showcase_anims are quadruped; pilot clips.json and actor.js route bipedal defaults to AN_Popo_06_sway, AN_Popo_chair, AN_Mixamo_Walk, AN_Popo_run_chase, AN_Popo_leap, AN_Popo_49_present, AN_Popo_back_to_side (addressed in C3 clip index)",
+      "evidence": "frames/g1_run_chase.png"
+    }
+  ]
+}

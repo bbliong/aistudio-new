@@ -1,0 +1,18 @@
+{
+  "id": "bambang",
+  "revision": "r001",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "830f9f8a072d3d68b8c6822f67de464cd25ad5f57c10ec10830ef3e2f4763671",
+  "files": {
+    "Bambang.blend": "8cf7b218bda32b73f1c42cfa8a5f1e08dae715b79e4e6c658d8eef2f6d4d2b4b",
+    "bambang_showcase.glb": "eb941c28027215d7212a2c5a2b24702758e6aa70c878f84ee6ea97abf0516d03",
+    "clips.json": "73c19cfdfcd36cf003ed8568c455d1f5808c4d489d435ff4f73fc6eae9103ebf",
+    "evidence/acting.png": "4b9875c8503b47503521c094726372378e3e96b01bf4dd9cdd85736be582da4c",
+    "evidence/deformation.png": "8403c2ac46d26433cc0073a0da2bb58c278dd11a40e393b4a011d85fda555f91",
+    "evidence/reimport.png": "b823f10421c504779c70ab31388c063e15e9015303fd7ef16f1bf449118f8177",
+    "evidence/turnaround.png": "b823f10421c504779c70ab31388c063e15e9015303fd7ef16f1bf449118f8177",
+    "presets.json": "669aeef21ecafef256ef683fbfe97e0cc8b17ca71295bccf64f379c9c79384aa",
+    "profile.json": "830f9f8a072d3d68b8c6822f67de464cd25ad5f57c10ec10830ef3e2f4763671"
+  }
+}

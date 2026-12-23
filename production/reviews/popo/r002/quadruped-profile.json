@@ -1,0 +1,61 @@
+{
+  "contractVersion": "1.0",
+  "rigFamily": "HALO_QUADRUPED",
+  "characterId": "popo",
+  "revision": "r002",
+  "baseBipedProfile": "production/candidates/popo/r002/profile.json",
+  "asset": {
+    "glb": "production/candidates/popo/r002/popo_showcase.glb",
+    "sha256": "c675e541cd622ff55dd6d69ef446e070d5d47db809ab99794d9cdc916cf17266",
+    "metersPerUnit": 1,
+    "forward": "+Z",
+    "up": "+Y",
+    "restHeight": 3.087500359863043,
+    "restPose": "REST"
+  },
+  "boneCount": 54,
+  "facialControlCount": 61,
+  "quadrupedClips": [
+    "AN_Popo_idle",
+    "AN_Popo_walk",
+    "AN_Popo_run",
+    "AN_Popo_sit",
+    "AN_Popo_jump"
+  ],
+  "bipedBridgeClips": [
+    "AN_Popo_06_sway",
+    "AN_Mixamo_Walk",
+    "AN_Popo_run_chase",
+    "AN_Popo_leap",
+    "AN_Popo_chair",
+    "AN_Popo_49_present"
+  ],
+  "headCounterPitchRad": -0.34,
+  "defaultTransitionSec": 0.45,
+  "verifiedTransitionTrace": [
+    {
+      "progress": 0,
+      "stance": "bipedal",
+      "quadWeight": 0,
+      "minY": 0
+    },
+    {
+      "progress": 0.38,
+      "stance": "transition",
+      "quadWeight": 0.2835,
+      "minY": 0
+    },
+    {
+      "progress": 0.72,
+      "stance": "transition",
+      "quadWeight": 0.8624,
+      "minY": 0
+    },
+    {
+      "progress": 1,
+      "stance": "quadruped",
+      "quadWeight": 1,
+      "minY": 0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "ticket": "G1",
+  "id": "bobol",
+  "revision": "r001",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T13:30:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/bobol/r001/READY.json",
+  "profileSha256": "aae084ae9bdaa5e22c0ac584f0e998c155c1c0e023cd32dc714f299e577b0651",
+  "assetSha256": "68d788a24362705f0c823416c5555d3497f04e6c5524e6f0ab5731558b147ebc",
+  "sourceSha256": "d21085bdd3b9d9089e05f143f4d36035e5b3257c5c291b7a5f84b9fcd0ca2cbc",
+  "controlCount": 57,
+  "blendSizeBytes": 2024629,
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "blenderRoundtrip": true,
+    "deformationAuditHealthy": true,
+    "chromeFourPoseFacialInspection": true,
+    "blendUnder5MiB": true
+  },
+  "evidence": [
+    "frames/g1_r001_face.png",
+    "roundtrip.json",
+    "deformation-audit.json"
+  ],
+  "issues": []
+}

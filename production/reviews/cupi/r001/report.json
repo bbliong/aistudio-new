@@ -1,0 +1,28 @@
+{
+  "ticket": "G1",
+  "id": "cupi",
+  "revision": "r001",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T13:30:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/cupi/r001/READY.json",
+  "profileSha256": "6e0909edf5aa33735b5b9f78fcb2e9a304f41a0868e2af5567acae238481c9f2",
+  "assetSha256": "ef77e4d5ce5d22f4cef5bb4b1786ba5b7371f55e6c858a01931f616d4d3109ef",
+  "sourceSha256": "56092969bdd1a4886469b0aa15bbb9dded500649b322f4c811c127a87215c473",
+  "controlCount": 57,
+  "blendSizeBytes": 1854974,
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "blenderRoundtrip": true,
+    "deformationAuditHealthy": true,
+    "chromeFourPoseFacialInspection": true,
+    "blendUnder5MiB": true
+  },
+  "evidence": [
+    "frames/g1_r001_face.png",
+    "roundtrip.json",
+    "deformation-audit.json"
+  ],
+  "issues": []
+}

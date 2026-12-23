@@ -1,0 +1,18 @@
+{
+  "id": "poncat",
+  "revision": "r001",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "a199a7782acf8ef0ff6a56cf85038c0237bc9ba8fd6e0d63949c6a3d62b60597",
+  "files": {
+    "Poncat.blend": "243b2da9a4f14319f3183e4d9f63089bf984c39c82849fe2fe1cb16b1b989867",
+    "clips.json": "3a00de69b138db932039c65921d8ea82afd81c460fc9f975b10d5a530875555b",
+    "evidence/acting.png": "a0d29584ca16b2cf59d8305a5c4ee863212399eefd5167670b4be6842c0acd7d",
+    "evidence/deformation.png": "3686971c2d713c60ca97c988adc67ce0b63a488d389e837fc57ebdcaa1e67ec4",
+    "evidence/reimport.png": "1cac85af0ff2fc60de3bc8d40238585de6afc5ffc16f1638b7f77c69f55bd1ce",
+    "evidence/turnaround.png": "1cac85af0ff2fc60de3bc8d40238585de6afc5ffc16f1638b7f77c69f55bd1ce",
+    "poncat_showcase.glb": "200c8f4118e13225864194fabdc712400e9572ab72347b4f590eb521f4ae11bb",
+    "presets.json": "5e15614628c5471217d2243721b3f6cf55bc5fc669a1bafbd5e2d9b5e9abe376",
+    "profile.json": "a199a7782acf8ef0ff6a56cf85038c0237bc9ba8fd6e0d63949c6a3d62b60597"
+  }
+}

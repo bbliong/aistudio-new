@@ -1,0 +1,18 @@
+{
+  "id": "cupi",
+  "revision": "r001",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "6e0909edf5aa33735b5b9f78fcb2e9a304f41a0868e2af5567acae238481c9f2",
+  "files": {
+    "Cupi.blend": "56092969bdd1a4886469b0aa15bbb9dded500649b322f4c811c127a87215c473",
+    "clips.json": "74b2c71ed17591026640f0763d3a05afce5da99e271320f9f4c13567d4cf33d9",
+    "cupi_showcase.glb": "ef77e4d5ce5d22f4cef5bb4b1786ba5b7371f55e6c858a01931f616d4d3109ef",
+    "evidence/acting.png": "30e148899c3e2e2360dd896ff7a917d52fa0c3f3e5b3624e7069ae801ab03877",
+    "evidence/deformation.png": "0ed24301da6bee8f9a78c03e489b62df33c92548e1c420b603c99b8befde9eac",
+    "evidence/reimport.png": "bcad53273930e7d629e5f93e2cbbc92e7422f31fcadb149f39772d6d2d045917",
+    "evidence/turnaround.png": "bcad53273930e7d629e5f93e2cbbc92e7422f31fcadb149f39772d6d2d045917",
+    "presets.json": "0d0cd07cdc816f74bafb4ff07bdd4f6eaa1cb9040a3ae21d7a69651a42820d25",
+    "profile.json": "6e0909edf5aa33735b5b9f78fcb2e9a304f41a0868e2af5567acae238481c9f2"
+  }
+}

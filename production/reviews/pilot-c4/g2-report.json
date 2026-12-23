@@ -1,0 +1,65 @@
+{
+  "ticket": "G2",
+  "revision": "A4",
+  "sceneId": "naoki-crown-pilot",
+  "decision": "accepted_pilot",
+  "reviewedAt": "2026-12-23T11:47:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "sceneFile": "project/movie-generator/scenes/three/naoki-crown-pilot.json",
+  "beatSheet": "docs/animation-production/pilot-beat-sheet.md",
+  "metricsFile": "production/reviews/pilot-c4/metrics.json",
+  "castRevisions": {
+    "naoki": "r001",
+    "ido": "r001",
+    "popo": "r001"
+  },
+  "technicalChecks": {
+    "footHorizPass": true,
+    "worstFootHorizPctH": 0.68,
+    "footVertPass": true,
+    "worstFootVertPctH": 0.0,
+    "handContactPass": true,
+    "worstHandToCrownPctH": 0.7544,
+    "crownBoundaryPass": true,
+    "maxBoundaryJumpPctH": 5.8767e-9,
+    "seekDeterministicPass": true
+  },
+  "creativeChecks": {
+    "silentBlockingIdoIsolatedReadable": true,
+    "silentBlockingNaokiDecisionReadable": true,
+    "silentBlockingIdoHesitationAndAcceptanceReadable": true,
+    "staggeredListenerReactions": true,
+    "audioAndLipSyncAligned": true
+  },
+  "evidence": [
+    "blocking-sheet.png",
+    "acting-sheet.png",
+    "naoki-crown-pilot-blocking.mp4",
+    "naoki-crown-pilot-acting.mp4",
+    "metrics.json",
+    "frames/acting_f395.png",
+    "frames/acting_f397.png",
+    "frames/acting_f399.png",
+    "frames/acting_f488.png"
+  ],
+  "issues": [
+    {
+      "severity": "non_blocking",
+      "owner": "audio",
+      "scene": "P2,P5,P6",
+      "frames": [],
+      "expected": "Final human/TTS voiceover recording for final release",
+      "observed": "Pilot currently uses synchronized animatic formant audio (naoki-crown-pilot.wav) matching all dialog timestamps; swap with final voice recording before G3 release",
+      "evidence": "naoki-crown-pilot-acting.mp4"
+    },
+    {
+      "severity": "non_blocking",
+      "owner": "penyutradaraan",
+      "scene": "P4",
+      "frames": [223, 254, 289],
+      "expected": "Optional locomotion walk-cycle blend during Naoki's two-step approach for richer organic stride",
+      "observed": "P4 currently uses smooth root blocking + posture shift (passes all metrics and storytelling); optional C6 enhancement can layer in-place walk clip from naoki_meshy_raw_anims",
+      "evidence": "acting-sheet.png"
+    }
+  ]
+}

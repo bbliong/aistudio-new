@@ -1,0 +1,18 @@
+{
+  "id": "bobol",
+  "revision": "r001",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "aae084ae9bdaa5e22c0ac584f0e998c155c1c0e023cd32dc714f299e577b0651",
+  "files": {
+    "Bobol.blend": "d21085bdd3b9d9089e05f143f4d36035e5b3257c5c291b7a5f84b9fcd0ca2cbc",
+    "bobol_showcase.glb": "68d788a24362705f0c823416c5555d3497f04e6c5524e6f0ab5731558b147ebc",
+    "clips.json": "78db8e176d4cf722ecacee1ee0fff9ac5c2d5183269d8876df0e4ab24843c3b4",
+    "evidence/acting.png": "1c416fb733990adc2ca34add7aec7bd12d0454d9c2cde1d65727ad0fb1b4bf98",
+    "evidence/deformation.png": "1b27bd45e116305b336ec6b7980feed89383589c58778132195405b8493037f8",
+    "evidence/reimport.png": "47586bf40b43b3f2700d8e0196527c71d5e27f2cd32746edbf45074058a367fb",
+    "evidence/turnaround.png": "47586bf40b43b3f2700d8e0196527c71d5e27f2cd32746edbf45074058a367fb",
+    "presets.json": "d9365b6859ff4e1ea631e7b09527ba267b0ff249afe8af5bad1b81436eafcc2d",
+    "profile.json": "aae084ae9bdaa5e22c0ac584f0e998c155c1c0e023cd32dc714f299e577b0651"
+  }
+}

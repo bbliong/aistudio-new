@@ -1,0 +1,386 @@
+{
+  "contractVersion": "1.0",
+  "sourceGlb": "project/showcase/animations/naoki_meshy_raw_anims.glb",
+  "outputGlb": "project/showcase/animations/halo_retargeted_anims.glb",
+  "blenderVersion": "5.3.0",
+  "targetRigFamily": "HALO_BIPED",
+  "targetBoneCount": 54,
+  "retargetedClipCount": 25,
+  "clips": [
+    {
+      "name": "AN_HaloRetarget_MESHY_Cheer_with_Both_Hands_Up",
+      "sourceAction": "MESHY_Cheer_with_Both_Hands_Up",
+      "frameCount": 57,
+      "sampledKeyframes": 57,
+      "durationSec": 1.8667,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.205,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 101.9,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Talk_with_Hands_Open",
+      "sourceAction": "MESHY_Talk_with_Hands_Open",
+      "frameCount": 120,
+      "sampledKeyframes": 61,
+      "durationSec": 3.9667,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2088,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 46.1,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Talk_with_Left_Hand_Raised",
+      "sourceAction": "MESHY_Talk_with_Left_Hand_Raised",
+      "frameCount": 140,
+      "sampledKeyframes": 71,
+      "durationSec": 4.6333,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2085,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.015,
+      "maxArmRotationDeg": 72.9,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Talk_Passionately",
+      "sourceAction": "MESHY_Talk_Passionately",
+      "frameCount": 309,
+      "sampledKeyframes": 155,
+      "durationSec": 10.2667,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2125,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 82.9,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Stand_Talking_Angry",
+      "sourceAction": "MESHY_Stand_Talking_Angry",
+      "frameCount": 625,
+      "sampledKeyframes": 313,
+      "durationSec": 20.8,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2079,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 117.2,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Happy_Sway_Standing",
+      "sourceAction": "MESHY_Happy_Sway_Standing",
+      "frameCount": 301,
+      "sampledKeyframes": 151,
+      "durationSec": 10.0,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2058,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 67.2,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Stand_and_Chat",
+      "sourceAction": "MESHY_Stand_and_Chat",
+      "frameCount": 156,
+      "sampledKeyframes": 79,
+      "durationSec": 5.1667,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.207,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 51.2,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Arise",
+      "sourceAction": "MESHY_Arise",
+      "frameCount": 56,
+      "sampledKeyframes": 56,
+      "durationSec": 1.8333,
+      "footContact": {
+        "groundedRatio": 0.0,
+        "minFootZ": 0.2957,
+        "hasFootPlant": false
+      },
+      "sourceRootMotionMeters": 0.019,
+      "maxArmRotationDeg": 71.5,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Look_Around_Dumbfounded",
+      "sourceAction": "MESHY_Look_Around_Dumbfounded",
+      "frameCount": 191,
+      "sampledKeyframes": 96,
+      "durationSec": 6.3333,
+      "footContact": {
+        "groundedRatio": 0.896,
+        "minFootZ": 0.222,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 40.1,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Stand_Dodge",
+      "sourceAction": "MESHY_Stand_Dodge",
+      "frameCount": 43,
+      "sampledKeyframes": 43,
+      "durationSec": 1.4,
+      "footContact": {
+        "groundedRatio": 0.767,
+        "minFootZ": 0.2382,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.001,
+      "maxArmRotationDeg": 38.4,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Confused_Scratch",
+      "sourceAction": "MESHY_Confused_Scratch",
+      "frameCount": 346,
+      "sampledKeyframes": 174,
+      "durationSec": 11.5,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2061,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.045,
+      "maxArmRotationDeg": 84.9,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_AN_Mixamo_MacarenaDance",
+      "sourceAction": "AN_Mixamo_MacarenaDance",
+      "frameCount": 249,
+      "sampledKeyframes": 125,
+      "durationSec": 8.25,
+      "footContact": {
+        "groundedRatio": 0.872,
+        "minFootZ": 0.2251,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 84.2,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_AN_Mixamo_GangnamStyle",
+      "sourceAction": "AN_Mixamo_GangnamStyle",
+      "frameCount": 372,
+      "sampledKeyframes": 187,
+      "durationSec": 12.375,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2139,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 94.2,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Gangnam_Groove",
+      "sourceAction": "MESHY_Gangnam_Groove",
+      "frameCount": 305,
+      "sampledKeyframes": 153,
+      "durationSec": 10.1333,
+      "footContact": {
+        "groundedRatio": 0.967,
+        "minFootZ": 0.2015,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.002,
+      "maxArmRotationDeg": 135.2,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Joyful_Dance_with_Hand_Sway",
+      "sourceAction": "MESHY_Joyful_Dance_with_Hand_Sway",
+      "frameCount": 197,
+      "sampledKeyframes": 99,
+      "durationSec": 6.5333,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2071,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 46.1,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Bubble_Dance",
+      "sourceAction": "MESHY_Bubble_Dance",
+      "frameCount": 242,
+      "sampledKeyframes": 122,
+      "durationSec": 8.0333,
+      "footContact": {
+        "groundedRatio": 0.754,
+        "minFootZ": 0.2075,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.001,
+      "maxArmRotationDeg": 163.1,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Stand_Wave_and_Sit_Down",
+      "sourceAction": "MESHY_Stand_Wave_and_Sit_Down",
+      "frameCount": 105,
+      "sampledKeyframes": 53,
+      "durationSec": 3.4667,
+      "footContact": {
+        "groundedRatio": 0.528,
+        "minFootZ": 0.2013,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 98.8,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Push_Forward_and_Stop",
+      "sourceAction": "MESHY_Push_Forward_and_Stop",
+      "frameCount": 78,
+      "sampledKeyframes": 78,
+      "durationSec": 2.5667,
+      "footContact": {
+        "groundedRatio": 0.551,
+        "minFootZ": 0.2291,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.282,
+      "maxArmRotationDeg": 36.1,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Long_Breathe_and_Look_Around",
+      "sourceAction": "MESHY_Long_Breathe_and_Look_Around",
+      "frameCount": 339,
+      "sampledKeyframes": 170,
+      "durationSec": 11.2667,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2191,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 27.7,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Walking",
+      "sourceAction": "MESHY_Walking",
+      "frameCount": 32,
+      "sampledKeyframes": 32,
+      "durationSec": 1.0333,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2097,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 42.6,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Funky_Walk",
+      "sourceAction": "MESHY_Funky_Walk",
+      "frameCount": 57,
+      "sampledKeyframes": 57,
+      "durationSec": 1.8667,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2019,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.758,
+      "maxArmRotationDeg": 44.6,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Backflip_inplace",
+      "sourceAction": "MESHY_Backflip_inplace",
+      "frameCount": 65,
+      "sampledKeyframes": 65,
+      "durationSec": 2.1333,
+      "footContact": {
+        "groundedRatio": 0.523,
+        "minFootZ": 0.2048,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 114.1,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Stand_Up1",
+      "sourceAction": "MESHY_Stand_Up1",
+      "frameCount": 249,
+      "sampledKeyframes": 125,
+      "durationSec": 8.2667,
+      "footContact": {
+        "groundedRatio": 0.32,
+        "minFootZ": 0.2374,
+        "hasFootPlant": false
+      },
+      "sourceRootMotionMeters": 0.183,
+      "maxArmRotationDeg": 60.0,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_MESHY_Sit_Thumbs_Up_Right",
+      "sourceAction": "MESHY_Sit_Thumbs_Up_Right",
+      "frameCount": 116,
+      "sampledKeyframes": 59,
+      "durationSec": 3.8333,
+      "footContact": {
+        "groundedRatio": 0.0,
+        "minFootZ": 0.3237,
+        "hasFootPlant": false
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 63.6,
+      "rootMode": "in_place"
+    },
+    {
+      "name": "AN_HaloRetarget_AN_Mixamo_Idle16",
+      "sourceAction": "AN_Mixamo_Idle16",
+      "frameCount": 60,
+      "sampledKeyframes": 60,
+      "durationSec": 1.9583,
+      "footContact": {
+        "groundedRatio": 1.0,
+        "minFootZ": 0.2412,
+        "hasFootPlant": true
+      },
+      "sourceRootMotionMeters": 0.0,
+      "maxArmRotationDeg": 16.8,
+      "rootMode": "in_place"
+    }
+  ]
+}

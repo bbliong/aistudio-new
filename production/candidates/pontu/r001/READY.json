@@ -1,0 +1,18 @@
+{
+  "id": "pontu",
+  "revision": "r001",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "41ebfb99997eb8f93b3aae243a1c5f28d497163930d0e52e0ca16dc34ab37173",
+  "files": {
+    "Pontu.blend": "9e5a49a3cde399cf0b8fd6cb0cd42a816083d99fc4fbaaea2745cb21236f476b",
+    "clips.json": "a427bc0c5f4834dc1f6e0d723dfcc2097b806637ed676402e96faee1179fe0a4",
+    "evidence/acting.png": "afee2b169d0e5bff7027d2ca509239f113f2f1a07dff013a87cea75514ac9ce4",
+    "evidence/deformation.png": "06c341fd13d1b0d249544c1cbf374d85ba23ef2aab8a56559a9d40e93649514d",
+    "evidence/reimport.png": "af38c1c4f7be5dc23f3487c58695a6fb8773056d5d47ddbaae2f97f9ffbd9c4a",
+    "evidence/turnaround.png": "af38c1c4f7be5dc23f3487c58695a6fb8773056d5d47ddbaae2f97f9ffbd9c4a",
+    "pontu_showcase.glb": "d8f6cc024ce7227ad96473aaaa97ad126b0b0d48a1805d75154e46876ee2ca02",
+    "presets.json": "597b349eeeb722e5ff172062c3e927017a8cf7f3a112cb9be587f7e98bb17cbf",
+    "profile.json": "41ebfb99997eb8f93b3aae243a1c5f28d497163930d0e52e0ca16dc34ab37173"
+  }
+}

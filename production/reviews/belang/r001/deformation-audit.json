@@ -1,0 +1,174 @@
+{
+  "id": "belang",
+  "sourceBlend": "production/candidates/belang/r001/Belang.blend",
+  "productionRigBlend": "blender/characters/belang/Belang_production_rig.blend",
+  "blenderVersion": "5.3.0",
+  "armature": "ARM_Belang",
+  "deformBoneCount": 42,
+  "totalBoneCount": 57,
+  "auditedMeshes": [
+    "SM_Ekor \u2022 utama",
+    "SM_Kaki.L",
+    "SM_Kaki.R",
+    "SM_Lengan.L",
+    "SM_Lengan.R",
+    "SM_Torso"
+  ],
+  "weightBleedVerticesRepaired": 0,
+  "correctiveShapeKeysAdded": [
+    "SM_Kaki.L:Corrective_Hip_L",
+    "SM_Kaki.L:Corrective_Knee_L",
+    "SM_Kaki.R:Corrective_Hip_R",
+    "SM_Kaki.R:Corrective_Knee_R",
+    "SM_Lengan.L:Corrective_Elbow_L",
+    "SM_Lengan.R:Corrective_Elbow_R"
+  ],
+  "animatorRigControls": {
+    "rigFamily": "HALO_BIPED",
+    "addedControlBones": [
+      "CTRL_ROOT",
+      "CTRL_COG",
+      "CTRL_GazeTarget"
+    ],
+    "customProperties": [
+      "IK_FK_Arm.L",
+      "IK_FK_Arm.R",
+      "IK_FK_Leg.L",
+      "IK_FK_Leg.R",
+      "FootLock.L",
+      "FootLock.R",
+      "SquashStretch"
+    ],
+    "ikTargets": {
+      "Hand.L": "IK_Hand.L",
+      "Foot.L": "IK_Foot.L",
+      "Hand.R": "IK_Hand.R",
+      "Foot.R": "IK_Foot.R"
+    }
+  },
+  "stressPosesBefore": {
+    "arm_raise_high": {
+      "evaluatedEdges": 1984,
+      "p99EdgeStretchRatio": 1.613,
+      "p01EdgeCompressionRatio": 0.538,
+      "maxEdgeStretchRatio": 1.672,
+      "minEdgeCompressionRatio": 0.259,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    },
+    "elbow_extreme_bend": {
+      "evaluatedEdges": 3596,
+      "p99EdgeStretchRatio": 1.519,
+      "p01EdgeCompressionRatio": 0.939,
+      "maxEdgeStretchRatio": 1.629,
+      "minEdgeCompressionRatio": 0.937,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    },
+    "wrist_twist": {
+      "evaluatedEdges": 2454,
+      "p99EdgeStretchRatio": 1.458,
+      "p01EdgeCompressionRatio": 0.744,
+      "maxEdgeStretchRatio": 1.58,
+      "minEdgeCompressionRatio": 0.648,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    },
+    "hip_sit_squat": {
+      "evaluatedEdges": 2576,
+      "p99EdgeStretchRatio": 1.0,
+      "p01EdgeCompressionRatio": 1.0,
+      "maxEdgeStretchRatio": 1.0,
+      "minEdgeCompressionRatio": 1.0,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    },
+    "knee_deep_bend": {
+      "evaluatedEdges": 2304,
+      "p99EdgeStretchRatio": 1.0,
+      "p01EdgeCompressionRatio": 1.0,
+      "maxEdgeStretchRatio": 1.0,
+      "minEdgeCompressionRatio": 1.0,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    },
+    "tail_s_curve": {
+      "evaluatedEdges": 1216,
+      "p99EdgeStretchRatio": 1.364,
+      "p01EdgeCompressionRatio": 0.682,
+      "maxEdgeStretchRatio": 1.514,
+      "minEdgeCompressionRatio": 0.537,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    }
+  },
+  "stressPosesAfter": {
+    "arm_raise_high": {
+      "evaluatedEdges": 1984,
+      "p99EdgeStretchRatio": 1.613,
+      "p01EdgeCompressionRatio": 0.538,
+      "maxEdgeStretchRatio": 1.672,
+      "minEdgeCompressionRatio": 0.259,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    },
+    "elbow_extreme_bend": {
+      "evaluatedEdges": 3596,
+      "p99EdgeStretchRatio": 1.557,
+      "p01EdgeCompressionRatio": 0.992,
+      "maxEdgeStretchRatio": 1.678,
+      "minEdgeCompressionRatio": 0.98,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    },
+    "wrist_twist": {
+      "evaluatedEdges": 2454,
+      "p99EdgeStretchRatio": 1.458,
+      "p01EdgeCompressionRatio": 0.744,
+      "maxEdgeStretchRatio": 1.58,
+      "minEdgeCompressionRatio": 0.648,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    },
+    "hip_sit_squat": {
+      "evaluatedEdges": 2576,
+      "p99EdgeStretchRatio": 1.0,
+      "p01EdgeCompressionRatio": 1.0,
+      "maxEdgeStretchRatio": 1.0,
+      "minEdgeCompressionRatio": 1.0,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    },
+    "knee_deep_bend": {
+      "evaluatedEdges": 2304,
+      "p99EdgeStretchRatio": 1.0,
+      "p01EdgeCompressionRatio": 1.0,
+      "maxEdgeStretchRatio": 1.0,
+      "minEdgeCompressionRatio": 1.0,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    },
+    "tail_s_curve": {
+      "evaluatedEdges": 1216,
+      "p99EdgeStretchRatio": 1.364,
+      "p01EdgeCompressionRatio": 0.682,
+      "maxEdgeStretchRatio": 1.514,
+      "minEdgeCompressionRatio": 0.537,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true
+    }
+  },
+  "allStressPosesHealthy": true
+}

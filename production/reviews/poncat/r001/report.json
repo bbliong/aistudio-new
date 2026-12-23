@@ -1,0 +1,28 @@
+{
+  "ticket": "G1",
+  "id": "poncat",
+  "revision": "r001",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T13:30:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/poncat/r001/READY.json",
+  "profileSha256": "a199a7782acf8ef0ff6a56cf85038c0237bc9ba8fd6e0d63949c6a3d62b60597",
+  "assetSha256": "200c8f4118e13225864194fabdc712400e9572ab72347b4f590eb521f4ae11bb",
+  "sourceSha256": "243b2da9a4f14319f3183e4d9f63089bf984c39c82849fe2fe1cb16b1b989867",
+  "controlCount": 53,
+  "blendSizeBytes": 1865877,
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "blenderRoundtrip": true,
+    "deformationAuditHealthy": true,
+    "chromeFourPoseFacialInspection": true,
+    "blendUnder5MiB": true
+  },
+  "evidence": [
+    "frames/g1_r001_face.png",
+    "roundtrip.json",
+    "deformation-audit.json"
+  ],
+  "issues": []
+}

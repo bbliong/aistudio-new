@@ -1,0 +1,18 @@
+{
+  "id": "pobi",
+  "revision": "r001",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "641b41d45cfbd39edcddb59b2cdce9b2c3a4e0a165aa7018ae08c8f156669477",
+  "files": {
+    "Pobi.blend": "7b90be0572266f330cf3741e5fb634cd57f0632358a1a0c4bfdd6e92126ca18c",
+    "clips.json": "2a4d1d4008bb7d7b90e37702c75f76249e279ecf0b6e4fe639658c1b1bd6e5da",
+    "evidence/acting.png": "537fed3999b5879c572ceaadfaca2940b7c2f234029faf7f210271d2f5aad584",
+    "evidence/deformation.png": "f4f44039e42451f4c95f0dd6843c6c33038e83cf38880b4777cd47eca4302220",
+    "evidence/reimport.png": "75604669e1f985cc63f22949531eb1b9a15d8ced331da2eb22ab5aa77aa9b6a3",
+    "evidence/turnaround.png": "75604669e1f985cc63f22949531eb1b9a15d8ced331da2eb22ab5aa77aa9b6a3",
+    "pobi_showcase.glb": "9146a50fdd5c690925293f317bfe4b812ff64c21f705bc434a691416e337a9e9",
+    "presets.json": "31c9a5c0b0cb96e80e79b12c4c8757a84e1e88e3ebb9c1367fc263ea04141feb",
+    "profile.json": "641b41d45cfbd39edcddb59b2cdce9b2c3a4e0a165aa7018ae08c8f156669477"
+  }
+}

@@ -1,0 +1,2689 @@
+{
+  "contractVersion": "1.0",
+  "characterId": "naoki",
+  "variant": "jahil",
+  "revision": "r002",
+  "state": "candidate",
+  "family": "mixamo_multi",
+  "baselineSha256": "eb76e48956138cce70b8024f8064f59feb0279a4dec636a57bb199ce70c0caab",
+  "source": {
+    "blend": "production/candidates/naoki/r002/Naoki.blend",
+    "sha256": "489853afa3708a226872977d407a6a151fe997b78a2a2dcab8c0916cbb011a5d",
+    "blenderVersion": "5.3.0",
+    "buildCommand": "blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P blender/tools/production/upgrade_facial_rig.py -- --id naoki --source production/candidates/naoki/r001/Naoki.blend --output production/candidates/naoki/r002"
+  },
+  "asset": {
+    "glb": "production/candidates/naoki/r002/naoki-senyum-ke-jahil-3d.glb",
+    "sha256": "4c597fb0cc80a1826cdfd30508bded94f18b4b8f057f677538d86ba279a906a4",
+    "metersPerUnit": 1,
+    "forward": "+Z",
+    "up": "+Y",
+    "restHeight": 1.899999641692773,
+    "restPose": "Naoki_Senyum"
+  },
+  "skins": [
+    {
+      "index": 0,
+      "rootNode": 33,
+      "jointCount": 34,
+      "meshNodes": [
+        34
+      ],
+      "driver": "Naoki_Transisi_1 Rig",
+      "stageNode": 36
+    },
+    {
+      "index": 1,
+      "rootNode": 71,
+      "jointCount": 34,
+      "meshNodes": [
+        72
+      ],
+      "driver": "Naoki_Transisi_2 Rig",
+      "stageNode": 74
+    },
+    {
+      "index": 2,
+      "rootNode": 109,
+      "jointCount": 34,
+      "meshNodes": [
+        110
+      ],
+      "driver": "Naoki_Transisi_3 Rig",
+      "stageNode": 112
+    },
+    {
+      "index": 3,
+      "rootNode": 147,
+      "jointCount": 34,
+      "meshNodes": [
+        148
+      ],
+      "driver": "Naoki_Transisi_4 Rig",
+      "stageNode": 150
+    },
+    {
+      "index": 4,
+      "rootNode": 185,
+      "jointCount": 34,
+      "meshNodes": [
+        186
+      ],
+      "driver": "Naoki_Transisi_5 Rig",
+      "stageNode": 188
+    },
+    {
+      "index": 5,
+      "rootNode": 223,
+      "jointCount": 34,
+      "meshNodes": [
+        224,
+        225
+      ],
+      "driver": "SmartRigArmature",
+      "stageNode": 226
+    },
+    {
+      "index": 6,
+      "rootNode": 260,
+      "jointCount": 34,
+      "meshNodes": [
+        261
+      ],
+      "driver": "SmartRigArmature.001",
+      "stageNode": 262
+    }
+  ],
+  "visibility": [
+    {
+      "node": 34,
+      "defaultVisible": false,
+      "owner": "stage",
+      "states": [
+        "Naoki_Transisi_1 Rig"
+      ]
+    },
+    {
+      "node": 72,
+      "defaultVisible": false,
+      "owner": "stage",
+      "states": [
+        "Naoki_Transisi_2 Rig"
+      ]
+    },
+    {
+      "node": 110,
+      "defaultVisible": false,
+      "owner": "stage",
+      "states": [
+        "Naoki_Transisi_3 Rig"
+      ]
+    },
+    {
+      "node": 148,
+      "defaultVisible": false,
+      "owner": "stage",
+      "states": [
+        "Naoki_Transisi_4 Rig"
+      ]
+    },
+    {
+      "node": 186,
+      "defaultVisible": false,
+      "owner": "stage",
+      "states": [
+        "Naoki_Transisi_5 Rig"
+      ]
+    },
+    {
+      "node": 224,
+      "defaultVisible": true,
+      "owner": "stage",
+      "states": [
+        "SmartRigArmature"
+      ]
+    },
+    {
+      "node": 225,
+      "defaultVisible": true,
+      "owner": "stage",
+      "states": [
+        "SmartRigArmature"
+      ]
+    },
+    {
+      "node": 261,
+      "defaultVisible": false,
+      "owner": "stage",
+      "states": [
+        "SmartRigArmature.001"
+      ]
+    }
+  ],
+  "joints": {
+    "Hips": [
+      {
+        "skin": 0,
+        "node": 33,
+        "sourceName": "mixamorig:Hips"
+      },
+      {
+        "skin": 1,
+        "node": 71,
+        "sourceName": "mixamorig:Hips"
+      },
+      {
+        "skin": 2,
+        "node": 109,
+        "sourceName": "mixamorig:Hips"
+      },
+      {
+        "skin": 3,
+        "node": 147,
+        "sourceName": "mixamorig:Hips"
+      },
+      {
+        "skin": 4,
+        "node": 185,
+        "sourceName": "mixamorig:Hips"
+      },
+      {
+        "skin": 5,
+        "node": 223,
+        "sourceName": "mixamorig:Hips"
+      },
+      {
+        "skin": 6,
+        "node": 260,
+        "sourceName": "mixamorig:Hips"
+      }
+    ],
+    "Thigh.L": [
+      {
+        "skin": 0,
+        "node": 3,
+        "sourceName": "mixamorig:LeftUpLeg"
+      },
+      {
+        "skin": 1,
+        "node": 41,
+        "sourceName": "mixamorig:LeftUpLeg"
+      },
+      {
+        "skin": 2,
+        "node": 79,
+        "sourceName": "mixamorig:LeftUpLeg"
+      },
+      {
+        "skin": 3,
+        "node": 117,
+        "sourceName": "mixamorig:LeftUpLeg"
+      },
+      {
+        "skin": 4,
+        "node": 155,
+        "sourceName": "mixamorig:LeftUpLeg"
+      },
+      {
+        "skin": 5,
+        "node": 193,
+        "sourceName": "mixamorig:LeftUpLeg"
+      },
+      {
+        "skin": 6,
+        "node": 230,
+        "sourceName": "mixamorig:LeftUpLeg"
+      }
+    ],
+    "Shin.L": [
+      {
+        "skin": 0,
+        "node": 2,
+        "sourceName": "mixamorig:LeftLeg"
+      },
+      {
+        "skin": 1,
+        "node": 40,
+        "sourceName": "mixamorig:LeftLeg"
+      },
+      {
+        "skin": 2,
+        "node": 78,
+        "sourceName": "mixamorig:LeftLeg"
+      },
+      {
+        "skin": 3,
+        "node": 116,
+        "sourceName": "mixamorig:LeftLeg"
+      },
+      {
+        "skin": 4,
+        "node": 154,
+        "sourceName": "mixamorig:LeftLeg"
+      },
+      {
+        "skin": 5,
+        "node": 192,
+        "sourceName": "mixamorig:LeftLeg"
+      },
+      {
+        "skin": 6,
+        "node": 229,
+        "sourceName": "mixamorig:LeftLeg"
+      }
+    ],
+    "Foot.L": [
+      {
+        "skin": 0,
+        "node": 1,
+        "sourceName": "mixamorig:LeftFoot"
+      },
+      {
+        "skin": 1,
+        "node": 39,
+        "sourceName": "mixamorig:LeftFoot"
+      },
+      {
+        "skin": 2,
+        "node": 77,
+        "sourceName": "mixamorig:LeftFoot"
+      },
+      {
+        "skin": 3,
+        "node": 115,
+        "sourceName": "mixamorig:LeftFoot"
+      },
+      {
+        "skin": 4,
+        "node": 153,
+        "sourceName": "mixamorig:LeftFoot"
+      },
+      {
+        "skin": 5,
+        "node": 191,
+        "sourceName": "mixamorig:LeftFoot"
+      },
+      {
+        "skin": 6,
+        "node": 228,
+        "sourceName": "mixamorig:LeftFoot"
+      }
+    ],
+    "ToeBase.L": [
+      {
+        "skin": 0,
+        "node": 0,
+        "sourceName": "mixamorig:LeftToeBase"
+      },
+      {
+        "skin": 1,
+        "node": 38,
+        "sourceName": "mixamorig:LeftToeBase"
+      },
+      {
+        "skin": 2,
+        "node": 76,
+        "sourceName": "mixamorig:LeftToeBase"
+      },
+      {
+        "skin": 3,
+        "node": 114,
+        "sourceName": "mixamorig:LeftToeBase"
+      },
+      {
+        "skin": 4,
+        "node": 152,
+        "sourceName": "mixamorig:LeftToeBase"
+      },
+      {
+        "skin": 5,
+        "node": 190,
+        "sourceName": "mixamorig:LeftToeBase"
+      },
+      {
+        "skin": 6,
+        "node": 227,
+        "sourceName": "mixamorig:LeftToeBase"
+      }
+    ],
+    "Thigh.R": [
+      {
+        "skin": 0,
+        "node": 7,
+        "sourceName": "mixamorig:RightUpLeg"
+      },
+      {
+        "skin": 1,
+        "node": 45,
+        "sourceName": "mixamorig:RightUpLeg"
+      },
+      {
+        "skin": 2,
+        "node": 83,
+        "sourceName": "mixamorig:RightUpLeg"
+      },
+      {
+        "skin": 3,
+        "node": 121,
+        "sourceName": "mixamorig:RightUpLeg"
+      },
+      {
+        "skin": 4,
+        "node": 159,
+        "sourceName": "mixamorig:RightUpLeg"
+      },
+      {
+        "skin": 5,
+        "node": 197,
+        "sourceName": "mixamorig:RightUpLeg"
+      },
+      {
+        "skin": 6,
+        "node": 234,
+        "sourceName": "mixamorig:RightUpLeg"
+      }
+    ],
+    "Shin.R": [
+      {
+        "skin": 0,
+        "node": 6,
+        "sourceName": "mixamorig:RightLeg"
+      },
+      {
+        "skin": 1,
+        "node": 44,
+        "sourceName": "mixamorig:RightLeg"
+      },
+      {
+        "skin": 2,
+        "node": 82,
+        "sourceName": "mixamorig:RightLeg"
+      },
+      {
+        "skin": 3,
+        "node": 120,
+        "sourceName": "mixamorig:RightLeg"
+      },
+      {
+        "skin": 4,
+        "node": 158,
+        "sourceName": "mixamorig:RightLeg"
+      },
+      {
+        "skin": 5,
+        "node": 196,
+        "sourceName": "mixamorig:RightLeg"
+      },
+      {
+        "skin": 6,
+        "node": 233,
+        "sourceName": "mixamorig:RightLeg"
+      }
+    ],
+    "Foot.R": [
+      {
+        "skin": 0,
+        "node": 5,
+        "sourceName": "mixamorig:RightFoot"
+      },
+      {
+        "skin": 1,
+        "node": 43,
+        "sourceName": "mixamorig:RightFoot"
+      },
+      {
+        "skin": 2,
+        "node": 81,
+        "sourceName": "mixamorig:RightFoot"
+      },
+      {
+        "skin": 3,
+        "node": 119,
+        "sourceName": "mixamorig:RightFoot"
+      },
+      {
+        "skin": 4,
+        "node": 157,
+        "sourceName": "mixamorig:RightFoot"
+      },
+      {
+        "skin": 5,
+        "node": 195,
+        "sourceName": "mixamorig:RightFoot"
+      },
+      {
+        "skin": 6,
+        "node": 232,
+        "sourceName": "mixamorig:RightFoot"
+      }
+    ],
+    "ToeBase.R": [
+      {
+        "skin": 0,
+        "node": 4,
+        "sourceName": "mixamorig:RightToeBase"
+      },
+      {
+        "skin": 1,
+        "node": 42,
+        "sourceName": "mixamorig:RightToeBase"
+      },
+      {
+        "skin": 2,
+        "node": 80,
+        "sourceName": "mixamorig:RightToeBase"
+      },
+      {
+        "skin": 3,
+        "node": 118,
+        "sourceName": "mixamorig:RightToeBase"
+      },
+      {
+        "skin": 4,
+        "node": 156,
+        "sourceName": "mixamorig:RightToeBase"
+      },
+      {
+        "skin": 5,
+        "node": 194,
+        "sourceName": "mixamorig:RightToeBase"
+      },
+      {
+        "skin": 6,
+        "node": 231,
+        "sourceName": "mixamorig:RightToeBase"
+      }
+    ],
+    "Spine": [
+      {
+        "skin": 0,
+        "node": 32,
+        "sourceName": "mixamorig:Spine"
+      },
+      {
+        "skin": 1,
+        "node": 70,
+        "sourceName": "mixamorig:Spine"
+      },
+      {
+        "skin": 2,
+        "node": 108,
+        "sourceName": "mixamorig:Spine"
+      },
+      {
+        "skin": 3,
+        "node": 146,
+        "sourceName": "mixamorig:Spine"
+      },
+      {
+        "skin": 4,
+        "node": 184,
+        "sourceName": "mixamorig:Spine"
+      },
+      {
+        "skin": 5,
+        "node": 222,
+        "sourceName": "mixamorig:Spine"
+      },
+      {
+        "skin": 6,
+        "node": 259,
+        "sourceName": "mixamorig:Spine"
+      }
+    ],
+    "Spine1": [
+      {
+        "skin": 0,
+        "node": 31,
+        "sourceName": "mixamorig:Spine1"
+      },
+      {
+        "skin": 1,
+        "node": 69,
+        "sourceName": "mixamorig:Spine1"
+      },
+      {
+        "skin": 2,
+        "node": 107,
+        "sourceName": "mixamorig:Spine1"
+      },
+      {
+        "skin": 3,
+        "node": 145,
+        "sourceName": "mixamorig:Spine1"
+      },
+      {
+        "skin": 4,
+        "node": 183,
+        "sourceName": "mixamorig:Spine1"
+      },
+      {
+        "skin": 5,
+        "node": 221,
+        "sourceName": "mixamorig:Spine1"
+      },
+      {
+        "skin": 6,
+        "node": 258,
+        "sourceName": "mixamorig:Spine1"
+      }
+    ],
+    "Spine2": [
+      {
+        "skin": 0,
+        "node": 30,
+        "sourceName": "mixamorig:Spine2"
+      },
+      {
+        "skin": 1,
+        "node": 68,
+        "sourceName": "mixamorig:Spine2"
+      },
+      {
+        "skin": 2,
+        "node": 106,
+        "sourceName": "mixamorig:Spine2"
+      },
+      {
+        "skin": 3,
+        "node": 144,
+        "sourceName": "mixamorig:Spine2"
+      },
+      {
+        "skin": 4,
+        "node": 182,
+        "sourceName": "mixamorig:Spine2"
+      },
+      {
+        "skin": 5,
+        "node": 220,
+        "sourceName": "mixamorig:Spine2"
+      },
+      {
+        "skin": 6,
+        "node": 257,
+        "sourceName": "mixamorig:Spine2"
+      }
+    ],
+    "Shoulder.L": [
+      {
+        "skin": 0,
+        "node": 17,
+        "sourceName": "mixamorig:LeftShoulder"
+      },
+      {
+        "skin": 1,
+        "node": 55,
+        "sourceName": "mixamorig:LeftShoulder"
+      },
+      {
+        "skin": 2,
+        "node": 93,
+        "sourceName": "mixamorig:LeftShoulder"
+      },
+      {
+        "skin": 3,
+        "node": 131,
+        "sourceName": "mixamorig:LeftShoulder"
+      },
+      {
+        "skin": 4,
+        "node": 169,
+        "sourceName": "mixamorig:LeftShoulder"
+      },
+      {
+        "skin": 5,
+        "node": 207,
+        "sourceName": "mixamorig:LeftShoulder"
+      },
+      {
+        "skin": 6,
+        "node": 244,
+        "sourceName": "mixamorig:LeftShoulder"
+      }
+    ],
+    "UpperArm.L": [
+      {
+        "skin": 0,
+        "node": 16,
+        "sourceName": "mixamorig:LeftArm"
+      },
+      {
+        "skin": 1,
+        "node": 54,
+        "sourceName": "mixamorig:LeftArm"
+      },
+      {
+        "skin": 2,
+        "node": 92,
+        "sourceName": "mixamorig:LeftArm"
+      },
+      {
+        "skin": 3,
+        "node": 130,
+        "sourceName": "mixamorig:LeftArm"
+      },
+      {
+        "skin": 4,
+        "node": 168,
+        "sourceName": "mixamorig:LeftArm"
+      },
+      {
+        "skin": 5,
+        "node": 206,
+        "sourceName": "mixamorig:LeftArm"
+      },
+      {
+        "skin": 6,
+        "node": 243,
+        "sourceName": "mixamorig:LeftArm"
+      }
+    ],
+    "Forearm.L": [
+      {
+        "skin": 0,
+        "node": 15,
+        "sourceName": "mixamorig:LeftForeArm"
+      },
+      {
+        "skin": 1,
+        "node": 53,
+        "sourceName": "mixamorig:LeftForeArm"
+      },
+      {
+        "skin": 2,
+        "node": 91,
+        "sourceName": "mixamorig:LeftForeArm"
+      },
+      {
+        "skin": 3,
+        "node": 129,
+        "sourceName": "mixamorig:LeftForeArm"
+      },
+      {
+        "skin": 4,
+        "node": 167,
+        "sourceName": "mixamorig:LeftForeArm"
+      },
+      {
+        "skin": 5,
+        "node": 205,
+        "sourceName": "mixamorig:LeftForeArm"
+      },
+      {
+        "skin": 6,
+        "node": 242,
+        "sourceName": "mixamorig:LeftForeArm"
+      }
+    ],
+    "Hand.L": [
+      {
+        "skin": 0,
+        "node": 14,
+        "sourceName": "mixamorig:LeftHand"
+      },
+      {
+        "skin": 1,
+        "node": 52,
+        "sourceName": "mixamorig:LeftHand"
+      },
+      {
+        "skin": 2,
+        "node": 90,
+        "sourceName": "mixamorig:LeftHand"
+      },
+      {
+        "skin": 3,
+        "node": 128,
+        "sourceName": "mixamorig:LeftHand"
+      },
+      {
+        "skin": 4,
+        "node": 166,
+        "sourceName": "mixamorig:LeftHand"
+      },
+      {
+        "skin": 5,
+        "node": 204,
+        "sourceName": "mixamorig:LeftHand"
+      },
+      {
+        "skin": 6,
+        "node": 241,
+        "sourceName": "mixamorig:LeftHand"
+      }
+    ],
+    "HandMiddle1.L": [
+      {
+        "skin": 0,
+        "node": 10,
+        "sourceName": "mixamorig:LeftHandMiddle1"
+      },
+      {
+        "skin": 1,
+        "node": 48,
+        "sourceName": "mixamorig:LeftHandMiddle1"
+      },
+      {
+        "skin": 2,
+        "node": 86,
+        "sourceName": "mixamorig:LeftHandMiddle1"
+      },
+      {
+        "skin": 3,
+        "node": 124,
+        "sourceName": "mixamorig:LeftHandMiddle1"
+      },
+      {
+        "skin": 4,
+        "node": 162,
+        "sourceName": "mixamorig:LeftHandMiddle1"
+      },
+      {
+        "skin": 5,
+        "node": 200,
+        "sourceName": "mixamorig:LeftHandMiddle1"
+      },
+      {
+        "skin": 6,
+        "node": 237,
+        "sourceName": "mixamorig:LeftHandMiddle1"
+      }
+    ],
+    "HandMiddle2.L": [
+      {
+        "skin": 0,
+        "node": 9,
+        "sourceName": "mixamorig:LeftHandMiddle2"
+      },
+      {
+        "skin": 1,
+        "node": 47,
+        "sourceName": "mixamorig:LeftHandMiddle2"
+      },
+      {
+        "skin": 2,
+        "node": 85,
+        "sourceName": "mixamorig:LeftHandMiddle2"
+      },
+      {
+        "skin": 3,
+        "node": 123,
+        "sourceName": "mixamorig:LeftHandMiddle2"
+      },
+      {
+        "skin": 4,
+        "node": 161,
+        "sourceName": "mixamorig:LeftHandMiddle2"
+      },
+      {
+        "skin": 5,
+        "node": 199,
+        "sourceName": "mixamorig:LeftHandMiddle2"
+      },
+      {
+        "skin": 6,
+        "node": 236,
+        "sourceName": "mixamorig:LeftHandMiddle2"
+      }
+    ],
+    "HandMiddle3.L": [
+      {
+        "skin": 0,
+        "node": 8,
+        "sourceName": "mixamorig:LeftHandMiddle3"
+      },
+      {
+        "skin": 1,
+        "node": 46,
+        "sourceName": "mixamorig:LeftHandMiddle3"
+      },
+      {
+        "skin": 2,
+        "node": 84,
+        "sourceName": "mixamorig:LeftHandMiddle3"
+      },
+      {
+        "skin": 3,
+        "node": 122,
+        "sourceName": "mixamorig:LeftHandMiddle3"
+      },
+      {
+        "skin": 4,
+        "node": 160,
+        "sourceName": "mixamorig:LeftHandMiddle3"
+      },
+      {
+        "skin": 5,
+        "node": 198,
+        "sourceName": "mixamorig:LeftHandMiddle3"
+      },
+      {
+        "skin": 6,
+        "node": 235,
+        "sourceName": "mixamorig:LeftHandMiddle3"
+      }
+    ],
+    "HandThumb1.L": [
+      {
+        "skin": 0,
+        "node": 13,
+        "sourceName": "mixamorig:LeftHandThumb1"
+      },
+      {
+        "skin": 1,
+        "node": 51,
+        "sourceName": "mixamorig:LeftHandThumb1"
+      },
+      {
+        "skin": 2,
+        "node": 89,
+        "sourceName": "mixamorig:LeftHandThumb1"
+      },
+      {
+        "skin": 3,
+        "node": 127,
+        "sourceName": "mixamorig:LeftHandThumb1"
+      },
+      {
+        "skin": 4,
+        "node": 165,
+        "sourceName": "mixamorig:LeftHandThumb1"
+      },
+      {
+        "skin": 5,
+        "node": 203,
+        "sourceName": "mixamorig:LeftHandThumb1"
+      },
+      {
+        "skin": 6,
+        "node": 240,
+        "sourceName": "mixamorig:LeftHandThumb1"
+      }
+    ],
+    "HandThumb2.L": [
+      {
+        "skin": 0,
+        "node": 12,
+        "sourceName": "mixamorig:LeftHandThumb2"
+      },
+      {
+        "skin": 1,
+        "node": 50,
+        "sourceName": "mixamorig:LeftHandThumb2"
+      },
+      {
+        "skin": 2,
+        "node": 88,
+        "sourceName": "mixamorig:LeftHandThumb2"
+      },
+      {
+        "skin": 3,
+        "node": 126,
+        "sourceName": "mixamorig:LeftHandThumb2"
+      },
+      {
+        "skin": 4,
+        "node": 164,
+        "sourceName": "mixamorig:LeftHandThumb2"
+      },
+      {
+        "skin": 5,
+        "node": 202,
+        "sourceName": "mixamorig:LeftHandThumb2"
+      },
+      {
+        "skin": 6,
+        "node": 239,
+        "sourceName": "mixamorig:LeftHandThumb2"
+      }
+    ],
+    "HandThumb3.L": [
+      {
+        "skin": 0,
+        "node": 11,
+        "sourceName": "mixamorig:LeftHandThumb3"
+      },
+      {
+        "skin": 1,
+        "node": 49,
+        "sourceName": "mixamorig:LeftHandThumb3"
+      },
+      {
+        "skin": 2,
+        "node": 87,
+        "sourceName": "mixamorig:LeftHandThumb3"
+      },
+      {
+        "skin": 3,
+        "node": 125,
+        "sourceName": "mixamorig:LeftHandThumb3"
+      },
+      {
+        "skin": 4,
+        "node": 163,
+        "sourceName": "mixamorig:LeftHandThumb3"
+      },
+      {
+        "skin": 5,
+        "node": 201,
+        "sourceName": "mixamorig:LeftHandThumb3"
+      },
+      {
+        "skin": 6,
+        "node": 238,
+        "sourceName": "mixamorig:LeftHandThumb3"
+      }
+    ],
+    "Neck": [
+      {
+        "skin": 0,
+        "node": 19,
+        "sourceName": "mixamorig:Neck"
+      },
+      {
+        "skin": 1,
+        "node": 57,
+        "sourceName": "mixamorig:Neck"
+      },
+      {
+        "skin": 2,
+        "node": 95,
+        "sourceName": "mixamorig:Neck"
+      },
+      {
+        "skin": 3,
+        "node": 133,
+        "sourceName": "mixamorig:Neck"
+      },
+      {
+        "skin": 4,
+        "node": 171,
+        "sourceName": "mixamorig:Neck"
+      },
+      {
+        "skin": 5,
+        "node": 209,
+        "sourceName": "mixamorig:Neck"
+      },
+      {
+        "skin": 6,
+        "node": 246,
+        "sourceName": "mixamorig:Neck"
+      }
+    ],
+    "Head": [
+      {
+        "skin": 0,
+        "node": 18,
+        "sourceName": "mixamorig:Head"
+      },
+      {
+        "skin": 1,
+        "node": 56,
+        "sourceName": "mixamorig:Head"
+      },
+      {
+        "skin": 2,
+        "node": 94,
+        "sourceName": "mixamorig:Head"
+      },
+      {
+        "skin": 3,
+        "node": 132,
+        "sourceName": "mixamorig:Head"
+      },
+      {
+        "skin": 4,
+        "node": 170,
+        "sourceName": "mixamorig:Head"
+      },
+      {
+        "skin": 5,
+        "node": 208,
+        "sourceName": "mixamorig:Head"
+      },
+      {
+        "skin": 6,
+        "node": 245,
+        "sourceName": "mixamorig:Head"
+      }
+    ],
+    "Shoulder.R": [
+      {
+        "skin": 0,
+        "node": 29,
+        "sourceName": "mixamorig:RightShoulder"
+      },
+      {
+        "skin": 1,
+        "node": 67,
+        "sourceName": "mixamorig:RightShoulder"
+      },
+      {
+        "skin": 2,
+        "node": 105,
+        "sourceName": "mixamorig:RightShoulder"
+      },
+      {
+        "skin": 3,
+        "node": 143,
+        "sourceName": "mixamorig:RightShoulder"
+      },
+      {
+        "skin": 4,
+        "node": 181,
+        "sourceName": "mixamorig:RightShoulder"
+      },
+      {
+        "skin": 5,
+        "node": 219,
+        "sourceName": "mixamorig:RightShoulder"
+      },
+      {
+        "skin": 6,
+        "node": 256,
+        "sourceName": "mixamorig:RightShoulder"
+      }
+    ],
+    "UpperArm.R": [
+      {
+        "skin": 0,
+        "node": 28,
+        "sourceName": "mixamorig:RightArm"
+      },
+      {
+        "skin": 1,
+        "node": 66,
+        "sourceName": "mixamorig:RightArm"
+      },
+      {
+        "skin": 2,
+        "node": 104,
+        "sourceName": "mixamorig:RightArm"
+      },
+      {
+        "skin": 3,
+        "node": 142,
+        "sourceName": "mixamorig:RightArm"
+      },
+      {
+        "skin": 4,
+        "node": 180,
+        "sourceName": "mixamorig:RightArm"
+      },
+      {
+        "skin": 5,
+        "node": 218,
+        "sourceName": "mixamorig:RightArm"
+      },
+      {
+        "skin": 6,
+        "node": 255,
+        "sourceName": "mixamorig:RightArm"
+      }
+    ],
+    "Forearm.R": [
+      {
+        "skin": 0,
+        "node": 27,
+        "sourceName": "mixamorig:RightForeArm"
+      },
+      {
+        "skin": 1,
+        "node": 65,
+        "sourceName": "mixamorig:RightForeArm"
+      },
+      {
+        "skin": 2,
+        "node": 103,
+        "sourceName": "mixamorig:RightForeArm"
+      },
+      {
+        "skin": 3,
+        "node": 141,
+        "sourceName": "mixamorig:RightForeArm"
+      },
+      {
+        "skin": 4,
+        "node": 179,
+        "sourceName": "mixamorig:RightForeArm"
+      },
+      {
+        "skin": 5,
+        "node": 217,
+        "sourceName": "mixamorig:RightForeArm"
+      },
+      {
+        "skin": 6,
+        "node": 254,
+        "sourceName": "mixamorig:RightForeArm"
+      }
+    ],
+    "Hand.R": [
+      {
+        "skin": 0,
+        "node": 26,
+        "sourceName": "mixamorig:RightHand"
+      },
+      {
+        "skin": 1,
+        "node": 64,
+        "sourceName": "mixamorig:RightHand"
+      },
+      {
+        "skin": 2,
+        "node": 102,
+        "sourceName": "mixamorig:RightHand"
+      },
+      {
+        "skin": 3,
+        "node": 140,
+        "sourceName": "mixamorig:RightHand"
+      },
+      {
+        "skin": 4,
+        "node": 178,
+        "sourceName": "mixamorig:RightHand"
+      },
+      {
+        "skin": 5,
+        "node": 216,
+        "sourceName": "mixamorig:RightHand"
+      },
+      {
+        "skin": 6,
+        "node": 253,
+        "sourceName": "mixamorig:RightHand"
+      }
+    ],
+    "HandMiddle1.R": [
+      {
+        "skin": 0,
+        "node": 22,
+        "sourceName": "mixamorig:RightHandMiddle1"
+      },
+      {
+        "skin": 1,
+        "node": 60,
+        "sourceName": "mixamorig:RightHandMiddle1"
+      },
+      {
+        "skin": 2,
+        "node": 98,
+        "sourceName": "mixamorig:RightHandMiddle1"
+      },
+      {
+        "skin": 3,
+        "node": 136,
+        "sourceName": "mixamorig:RightHandMiddle1"
+      },
+      {
+        "skin": 4,
+        "node": 174,
+        "sourceName": "mixamorig:RightHandMiddle1"
+      },
+      {
+        "skin": 5,
+        "node": 212,
+        "sourceName": "mixamorig:RightHandMiddle1"
+      },
+      {
+        "skin": 6,
+        "node": 249,
+        "sourceName": "mixamorig:RightHandMiddle1"
+      }
+    ],
+    "HandMiddle2.R": [
+      {
+        "skin": 0,
+        "node": 21,
+        "sourceName": "mixamorig:RightHandMiddle2"
+      },
+      {
+        "skin": 1,
+        "node": 59,
+        "sourceName": "mixamorig:RightHandMiddle2"
+      },
+      {
+        "skin": 2,
+        "node": 97,
+        "sourceName": "mixamorig:RightHandMiddle2"
+      },
+      {
+        "skin": 3,
+        "node": 135,
+        "sourceName": "mixamorig:RightHandMiddle2"
+      },
+      {
+        "skin": 4,
+        "node": 173,
+        "sourceName": "mixamorig:RightHandMiddle2"
+      },
+      {
+        "skin": 5,
+        "node": 211,
+        "sourceName": "mixamorig:RightHandMiddle2"
+      },
+      {
+        "skin": 6,
+        "node": 248,
+        "sourceName": "mixamorig:RightHandMiddle2"
+      }
+    ],
+    "HandMiddle3.R": [
+      {
+        "skin": 0,
+        "node": 20,
+        "sourceName": "mixamorig:RightHandMiddle3"
+      },
+      {
+        "skin": 1,
+        "node": 58,
+        "sourceName": "mixamorig:RightHandMiddle3"
+      },
+      {
+        "skin": 2,
+        "node": 96,
+        "sourceName": "mixamorig:RightHandMiddle3"
+      },
+      {
+        "skin": 3,
+        "node": 134,
+        "sourceName": "mixamorig:RightHandMiddle3"
+      },
+      {
+        "skin": 4,
+        "node": 172,
+        "sourceName": "mixamorig:RightHandMiddle3"
+      },
+      {
+        "skin": 5,
+        "node": 210,
+        "sourceName": "mixamorig:RightHandMiddle3"
+      },
+      {
+        "skin": 6,
+        "node": 247,
+        "sourceName": "mixamorig:RightHandMiddle3"
+      }
+    ],
+    "HandThumb1.R": [
+      {
+        "skin": 0,
+        "node": 25,
+        "sourceName": "mixamorig:RightHandThumb1"
+      },
+      {
+        "skin": 1,
+        "node": 63,
+        "sourceName": "mixamorig:RightHandThumb1"
+      },
+      {
+        "skin": 2,
+        "node": 101,
+        "sourceName": "mixamorig:RightHandThumb1"
+      },
+      {
+        "skin": 3,
+        "node": 139,
+        "sourceName": "mixamorig:RightHandThumb1"
+      },
+      {
+        "skin": 4,
+        "node": 177,
+        "sourceName": "mixamorig:RightHandThumb1"
+      },
+      {
+        "skin": 5,
+        "node": 215,
+        "sourceName": "mixamorig:RightHandThumb1"
+      },
+      {
+        "skin": 6,
+        "node": 252,
+        "sourceName": "mixamorig:RightHandThumb1"
+      }
+    ],
+    "HandThumb2.R": [
+      {
+        "skin": 0,
+        "node": 24,
+        "sourceName": "mixamorig:RightHandThumb2"
+      },
+      {
+        "skin": 1,
+        "node": 62,
+        "sourceName": "mixamorig:RightHandThumb2"
+      },
+      {
+        "skin": 2,
+        "node": 100,
+        "sourceName": "mixamorig:RightHandThumb2"
+      },
+      {
+        "skin": 3,
+        "node": 138,
+        "sourceName": "mixamorig:RightHandThumb2"
+      },
+      {
+        "skin": 4,
+        "node": 176,
+        "sourceName": "mixamorig:RightHandThumb2"
+      },
+      {
+        "skin": 5,
+        "node": 214,
+        "sourceName": "mixamorig:RightHandThumb2"
+      },
+      {
+        "skin": 6,
+        "node": 251,
+        "sourceName": "mixamorig:RightHandThumb2"
+      }
+    ],
+    "HandThumb3.R": [
+      {
+        "skin": 0,
+        "node": 23,
+        "sourceName": "mixamorig:RightHandThumb3"
+      },
+      {
+        "skin": 1,
+        "node": 61,
+        "sourceName": "mixamorig:RightHandThumb3"
+      },
+      {
+        "skin": 2,
+        "node": 99,
+        "sourceName": "mixamorig:RightHandThumb3"
+      },
+      {
+        "skin": 3,
+        "node": 137,
+        "sourceName": "mixamorig:RightHandThumb3"
+      },
+      {
+        "skin": 4,
+        "node": 175,
+        "sourceName": "mixamorig:RightHandThumb3"
+      },
+      {
+        "skin": 5,
+        "node": 213,
+        "sourceName": "mixamorig:RightHandThumb3"
+      },
+      {
+        "skin": 6,
+        "node": 250,
+        "sourceName": "mixamorig:RightHandThumb3"
+      }
+    ]
+  },
+  "controls": {
+    "transition.0": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Pose 0",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "transition.1": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Pose 1",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "transition.2": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Pose 2",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 72,
+        "target": "Pose 2",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "transition.3": [
+      {
+        "kind": "morph",
+        "node": 34,
+        "target": "Pose 3",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 72,
+        "target": "Pose 3",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 110,
+        "target": "Pose 3",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "transition.4": [
+      {
+        "kind": "morph",
+        "node": 72,
+        "target": "Pose 4",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 110,
+        "target": "Pose 4",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 148,
+        "target": "Pose 4",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "transition.5": [
+      {
+        "kind": "morph",
+        "node": 110,
+        "target": "Pose 5",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 148,
+        "target": "Pose 5",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "transition.6": [
+      {
+        "kind": "morph",
+        "node": 148,
+        "target": "Pose 6",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 186,
+        "target": "Pose 6",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "transition.7": [
+      {
+        "kind": "morph",
+        "node": 148,
+        "target": "Pose 7",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      },
+      {
+        "kind": "morph",
+        "node": 186,
+        "target": "Pose 7",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "transition.8": [
+      {
+        "kind": "morph",
+        "node": 186,
+        "target": "Pose 8",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.EyeActive": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "EyeActive",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.LookLeft": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "LookLeft",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.LookRight": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "LookRight",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.LookUp": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "LookUp",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.LookDown": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "LookDown",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.PupilShrink": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "PupilShrink",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.EyeSparkle": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "EyeSparkle",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.blink.L": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "BlinkTop_L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.HalfLidTop.L": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "HalfLidTop_L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BlinkBot.L": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "BlinkBot_L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.blink.R": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "BlinkTop_R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.HalfLidTop.R": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "HalfLidTop_R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BlinkBot.R": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "BlinkBot_R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.LidAngry": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "LidAngry",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.LidSad": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "LidSad",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.LidHappy": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "LidHappy",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Tears": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "Tears",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Blush": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "Blush",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.MouthActive": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "MouthActive",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.open": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "MouthOpen",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.laugh": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "MouthLaugh",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.O": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "MouthO",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.snarl": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "MouthSnarl",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.frown": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "MouthFrown",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.smile": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "SmileSmall",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.baseSmile": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "Senyum",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowLift.L": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowLift_L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowDrop.L": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowDrop_L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowAngry.L": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowAngry_L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowSad.L": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowSad_L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowLift.R": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowLift_R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowDrop.R": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowDrop_R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowAngry.R": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowAngry_R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowSad.R": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowSad_R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.MBP": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "MouthMBP",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.pucker": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "MouthPucker",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "mouth.stretch": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "MouthStretch",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Smirk.L": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "Smirk_L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.Smirk.R": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "Smirk_R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.EyeWide": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "EyeWide",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.LowerLidRaise": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "LowerLidRaise",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.PupilDilate": [
+      {
+        "kind": "morph",
+        "node": 224,
+        "target": "PupilDilate",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowInnerUp.L": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowInnerUp_L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowInnerUp.R": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowInnerUp_R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowOuterUp.L": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowOuterUp_L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.BrowOuterUp.R": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "BrowOuterUp_R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.CheekRaise.L": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "CheekRaise_L",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.CheekRaise.R": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "CheekRaise_R",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ],
+    "face.CheekPuff": [
+      {
+        "kind": "morph",
+        "node": 225,
+        "target": "CheekPuff",
+        "range": [
+          0,
+          1
+        ],
+        "gain": 1
+      }
+    ]
+  },
+  "capabilities": {
+    "transition.0": {
+      "status": "native",
+      "reason": "GLB morph Pose 0",
+      "fallback": null
+    },
+    "transition.1": {
+      "status": "native",
+      "reason": "GLB morph Pose 1",
+      "fallback": null
+    },
+    "transition.2": {
+      "status": "native",
+      "reason": "GLB morph Pose 2",
+      "fallback": null
+    },
+    "transition.3": {
+      "status": "native",
+      "reason": "GLB morph Pose 3",
+      "fallback": null
+    },
+    "transition.4": {
+      "status": "native",
+      "reason": "GLB morph Pose 4",
+      "fallback": null
+    },
+    "transition.5": {
+      "status": "native",
+      "reason": "GLB morph Pose 5",
+      "fallback": null
+    },
+    "transition.6": {
+      "status": "native",
+      "reason": "GLB morph Pose 6",
+      "fallback": null
+    },
+    "transition.7": {
+      "status": "native",
+      "reason": "GLB morph Pose 7",
+      "fallback": null
+    },
+    "transition.8": {
+      "status": "native",
+      "reason": "GLB morph Pose 8",
+      "fallback": null
+    },
+    "face.EyeActive": {
+      "status": "native",
+      "reason": "GLB morph EyeActive",
+      "fallback": null
+    },
+    "face.LookLeft": {
+      "status": "native",
+      "reason": "GLB morph LookLeft",
+      "fallback": null
+    },
+    "face.LookRight": {
+      "status": "native",
+      "reason": "GLB morph LookRight",
+      "fallback": null
+    },
+    "face.LookUp": {
+      "status": "native",
+      "reason": "GLB morph LookUp",
+      "fallback": null
+    },
+    "face.LookDown": {
+      "status": "native",
+      "reason": "GLB morph LookDown",
+      "fallback": null
+    },
+    "face.PupilShrink": {
+      "status": "native",
+      "reason": "GLB morph PupilShrink",
+      "fallback": null
+    },
+    "face.EyeSparkle": {
+      "status": "native",
+      "reason": "GLB morph EyeSparkle",
+      "fallback": null
+    },
+    "face.blink.L": {
+      "status": "native",
+      "reason": "GLB morph BlinkTop_L",
+      "fallback": null
+    },
+    "face.HalfLidTop.L": {
+      "status": "native",
+      "reason": "GLB morph HalfLidTop_L",
+      "fallback": null
+    },
+    "face.BlinkBot.L": {
+      "status": "native",
+      "reason": "GLB morph BlinkBot_L",
+      "fallback": null
+    },
+    "face.blink.R": {
+      "status": "native",
+      "reason": "GLB morph BlinkTop_R",
+      "fallback": null
+    },
+    "face.HalfLidTop.R": {
+      "status": "native",
+      "reason": "GLB morph HalfLidTop_R",
+      "fallback": null
+    },
+    "face.BlinkBot.R": {
+      "status": "native",
+      "reason": "GLB morph BlinkBot_R",
+      "fallback": null
+    },
+    "face.LidAngry": {
+      "status": "native",
+      "reason": "GLB morph LidAngry",
+      "fallback": null
+    },
+    "face.LidSad": {
+      "status": "native",
+      "reason": "GLB morph LidSad",
+      "fallback": null
+    },
+    "face.LidHappy": {
+      "status": "native",
+      "reason": "GLB morph LidHappy",
+      "fallback": null
+    },
+    "face.Tears": {
+      "status": "native",
+      "reason": "GLB morph Tears",
+      "fallback": null
+    },
+    "face.Blush": {
+      "status": "native",
+      "reason": "GLB morph Blush",
+      "fallback": null
+    },
+    "face.MouthActive": {
+      "status": "native",
+      "reason": "GLB morph MouthActive",
+      "fallback": null
+    },
+    "mouth.open": {
+      "status": "native",
+      "reason": "GLB morph MouthOpen",
+      "fallback": null
+    },
+    "mouth.laugh": {
+      "status": "native",
+      "reason": "GLB morph MouthLaugh",
+      "fallback": null
+    },
+    "mouth.O": {
+      "status": "native",
+      "reason": "GLB morph MouthO",
+      "fallback": null
+    },
+    "mouth.snarl": {
+      "status": "native",
+      "reason": "GLB morph MouthSnarl",
+      "fallback": null
+    },
+    "mouth.frown": {
+      "status": "native",
+      "reason": "GLB morph MouthFrown",
+      "fallback": null
+    },
+    "mouth.smile": {
+      "status": "native",
+      "reason": "GLB morph SmileSmall",
+      "fallback": null
+    },
+    "mouth.baseSmile": {
+      "status": "native",
+      "reason": "GLB morph Senyum",
+      "fallback": null
+    },
+    "face.BrowLift.L": {
+      "status": "native",
+      "reason": "GLB morph BrowLift_L",
+      "fallback": null
+    },
+    "face.BrowDrop.L": {
+      "status": "native",
+      "reason": "GLB morph BrowDrop_L",
+      "fallback": null
+    },
+    "face.BrowAngry.L": {
+      "status": "native",
+      "reason": "GLB morph BrowAngry_L",
+      "fallback": null
+    },
+    "face.BrowSad.L": {
+      "status": "native",
+      "reason": "GLB morph BrowSad_L",
+      "fallback": null
+    },
+    "face.BrowLift.R": {
+      "status": "native",
+      "reason": "GLB morph BrowLift_R",
+      "fallback": null
+    },
+    "face.BrowDrop.R": {
+      "status": "native",
+      "reason": "GLB morph BrowDrop_R",
+      "fallback": null
+    },
+    "face.BrowAngry.R": {
+      "status": "native",
+      "reason": "GLB morph BrowAngry_R",
+      "fallback": null
+    },
+    "face.BrowSad.R": {
+      "status": "native",
+      "reason": "GLB morph BrowSad_R",
+      "fallback": null
+    },
+    "ear.L": {
+      "status": "not_applicable",
+      "reason": "Human",
+      "fallback": null
+    },
+    "ear.R": {
+      "status": "not_applicable",
+      "reason": "Human",
+      "fallback": null
+    },
+    "mouth.MBP": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (MouthMBP)",
+      "fallback": null
+    },
+    "mouth.pucker": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (MouthPucker)",
+      "fallback": null
+    },
+    "mouth.stretch": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (MouthStretch)",
+      "fallback": null
+    },
+    "face.Smirk.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (Smirk_L)",
+      "fallback": null
+    },
+    "face.Smirk.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (Smirk_R)",
+      "fallback": null
+    },
+    "face.EyeWide": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (EyeWide)",
+      "fallback": null
+    },
+    "face.LowerLidRaise": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (LowerLidRaise)",
+      "fallback": null
+    },
+    "face.PupilDilate": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (PupilDilate)",
+      "fallback": null
+    },
+    "face.BrowInnerUp.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowInnerUp_L)",
+      "fallback": null
+    },
+    "face.BrowInnerUp.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowInnerUp_R)",
+      "fallback": null
+    },
+    "face.BrowOuterUp.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowOuterUp_L)",
+      "fallback": null
+    },
+    "face.BrowOuterUp.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (BrowOuterUp_R)",
+      "fallback": null
+    },
+    "face.CheekRaise.L": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (CheekRaise_L)",
+      "fallback": null
+    },
+    "face.CheekRaise.R": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (CheekRaise_R)",
+      "fallback": null
+    },
+    "face.CheekPuff": {
+      "status": "native",
+      "reason": "Upgraded r002 facial rig morph (CheekPuff)",
+      "fallback": null
+    }
+  },
+  "attachments": {
+    "hand_L": {
+      "joint": "Hand.L",
+      "offset": [
+        0.01,
+        0.0367,
+        0.0004
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "hand_R": {
+      "joint": "Hand.R",
+      "offset": [
+        -0.0109,
+        0.038,
+        -0.0022
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "crown_hold_L": {
+      "joint": "Hand.L",
+      "offset": [
+        0.01,
+        0.042,
+        0.018
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "crown_hold_R": {
+      "joint": "Hand.R",
+      "offset": [
+        -0.0109,
+        0.042,
+        0.018
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "id": "foot_L",
+      "joint": "Foot.L",
+      "offset": [
+        0.0032,
+        0.0576,
+        -0.0679
+      ],
+      "radius": 0.045,
+      "space": "joint"
+    },
+    {
+      "id": "foot_R",
+      "joint": "Foot.R",
+      "offset": [
+        -0.0033,
+        0.0551,
+        -0.0699
+      ],
+      "radius": 0.045,
+      "space": "joint"
+    },
+    {
+      "id": "toe_L",
+      "joint": "ToeBase.L",
+      "offset": [
+        -0.0001,
+        0.0048,
+        -0.0056
+      ],
+      "radius": 0.035,
+      "space": "joint"
+    },
+    {
+      "id": "toe_R",
+      "joint": "ToeBase.R",
+      "offset": [
+        0.0001,
+        0.0046,
+        -0.0058
+      ],
+      "radius": 0.035,
+      "space": "joint"
+    },
+    {
+      "id": "palm_L",
+      "joint": "Hand.L",
+      "offset": [
+        0.01,
+        0.0367,
+        0.0004
+      ],
+      "radius": 0.04,
+      "space": "joint"
+    },
+    {
+      "id": "palm_R",
+      "joint": "Hand.R",
+      "offset": [
+        -0.0109,
+        0.038,
+        -0.0022
+      ],
+      "radius": 0.04,
+      "space": "joint"
+    },
+    {
+      "id": "knee_L",
+      "joint": "Shin.L",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "radius": 0.05,
+      "space": "joint"
+    },
+    {
+      "id": "knee_R",
+      "joint": "Shin.R",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "radius": 0.05,
+      "space": "joint"
+    }
+  ],
+  "libraries": [
+    {
+      "id": "naoki_meshy_raw_anims",
+      "path": "project/showcase/animations/naoki_meshy_raw_anims.glb",
+      "sha256": "f2024bb027150c4b630125eb422754c8b2a1113e703befc0ed1ea2e5d234c70e"
+    }
+  ],
+  "clipIndex": "production/candidates/naoki/r002/clips.json",
+  "presets": "production/candidates/naoki/r002/presets.json",
+  "exceptions": [
+    {
+      "id": "blender_nla_stage_scale",
+      "owner": "Blender",
+      "impact": "Switching Blender NLA tracks directly from Jahil transition mid-frame to a curated expression keeps inactive armature scale until rest reset",
+      "reason": "Blender glTF exporter strips constant rest-scale object channels from the 13 curated expression clips",
+      "workaround": "Runtime actor.sample() resets to rest before evaluating any clip; in Blender evaluate each NLA track from rest pose"
+    },
+    {
+      "id": "mixamo_dance_arm_range",
+      "owner": "Pemutar",
+      "impact": "Raw human Mixamo dance clips clip Naoki cheeks and wide hoodie without arm clearance",
+      "reason": "naoki_meshy_raw_anims uses adult human proportions",
+      "workaround": "actor.js runs adaptMixamoDanceArms deterministically for retargeted Mixamo dance clips"
+    }
+  ],
+  "evidence": {
+    "turnaround": "production/candidates/naoki/r002/evidence/turnaround.png",
+    "deformation": "production/candidates/naoki/r002/evidence/deformation.png",
+    "acting": "production/candidates/naoki/r002/evidence/acting.png",
+    "metrics": "production/reviews/naoki/r002/roundtrip.json"
+  },
+  "requiredControls": [
+    "face.blink.L",
+    "face.blink.R",
+    "mouth.open",
+    "mouth.smile",
+    "mouth.MBP"
+  ]
+}

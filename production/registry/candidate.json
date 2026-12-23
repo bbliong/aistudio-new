@@ -1,14 +1,111 @@
 {
   "contractVersion": "1.0",
-  "updatedAt": "2026-12-23T09:12:00+07:00",
+  "updatedAt": "2026-12-23T13:30:00+07:00",
   "candidates": {
     "naoki": {
+      "revision": "r002",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/naoki/r002/profile.json",
+      "profileSha256": "ca6091bb78c4a3bf3d2435ca57ae7d9e05e761c6655fcaec7c7457660e9f4136",
+      "ready": "production/candidates/naoki/r002/READY.json",
+      "review": "production/reviews/naoki/r002/report.json",
+      "previousRevision": "r001",
+      "previousProfile": "production/candidates/naoki/r001/profile.json",
+      "previousProfileSha256": "e9bfc377e00705e559af196977fb11b7e3ec1172e69bd86108acf87fb99e2e3d"
+    },
+    "ido": {
+      "revision": "r002",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/ido/r002/profile.json",
+      "profileSha256": "5ec2f6d946429f16ac06e1f6a30dfe8a7e540dbdd412670cb00446b5b29457d6",
+      "ready": "production/candidates/ido/r002/READY.json",
+      "review": "production/reviews/ido/r002/report.json",
+      "previousRevision": "r001",
+      "previousProfile": "production/candidates/ido/r001/profile.json",
+      "previousProfileSha256": "6535ed122e1bbf7ed4168987b094e318667ee3644a7b2003c5bf1f5bd81bb608"
+    },
+    "popo": {
+      "revision": "r002",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/popo/r002/profile.json",
+      "profileSha256": "ffddaa944f5d2644a4f98912eefdb832a62d3b0e9aac857f59ef39e914d88623",
+      "ready": "production/candidates/popo/r002/READY.json",
+      "review": "production/reviews/popo/r002/report.json",
+      "previousRevision": "r001",
+      "previousProfile": "production/candidates/popo/r001/profile.json",
+      "previousProfileSha256": "cf4d5db28c3052706405c82e5078ad350cf2f354eae0d0344cc1013978659b6b"
+    },
+    "cupi": {
       "revision": "r001",
       "decision": "accepted_asset",
-      "profile": "production/candidates/naoki/r001/profile.json",
-      "profileSha256": "e9bfc377e00705e559af196977fb11b7e3ec1172e69bd86108acf87fb99e2e3d",
-      "ready": "production/candidates/naoki/r001/READY.json",
-      "review": "production/reviews/naoki/r001/report.json"
+      "profile": "production/candidates/cupi/r001/profile.json",
+      "profileSha256": "6e0909edf5aa33735b5b9f78fcb2e9a304f41a0868e2af5567acae238481c9f2",
+      "ready": "production/candidates/cupi/r001/READY.json",
+      "review": "production/reviews/cupi/r001/report.json"
+    },
+    "ireng": {
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/ireng/r001/profile.json",
+      "profileSha256": "8edbb01a00c1e6ba78f49a71610e5c673ac9f242101f8ab46f234ad6018638d4",
+      "ready": "production/candidates/ireng/r001/READY.json",
+      "review": "production/reviews/ireng/r001/report.json"
+    },
+    "belang": {
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/belang/r001/profile.json",
+      "profileSha256": "be30d0e6b9ef155766ea4183a834fd75eadf4e0e0fd1f2244c324e362a78907f",
+      "ready": "production/candidates/belang/r001/READY.json",
+      "review": "production/reviews/belang/r001/report.json"
+    },
+    "bambang": {
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/bambang/r001/profile.json",
+      "profileSha256": "830f9f8a072d3d68b8c6822f67de464cd25ad5f57c10ec10830ef3e2f4763671",
+      "ready": "production/candidates/bambang/r001/READY.json",
+      "review": "production/reviews/bambang/r001/report.json"
+    },
+    "bobol": {
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/bobol/r001/profile.json",
+      "profileSha256": "aae084ae9bdaa5e22c0ac584f0e998c155c1c0e023cd32dc714f299e577b0651",
+      "ready": "production/candidates/bobol/r001/READY.json",
+      "review": "production/reviews/bobol/r001/report.json"
+    },
+    "poncat": {
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/poncat/r001/profile.json",
+      "profileSha256": "a199a7782acf8ef0ff6a56cf85038c0237bc9ba8fd6e0d63949c6a3d62b60597",
+      "ready": "production/candidates/poncat/r001/READY.json",
+      "review": "production/reviews/poncat/r001/report.json"
+    },
+    "pontu": {
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/pontu/r001/profile.json",
+      "profileSha256": "41ebfb99997eb8f93b3aae243a1c5f28d497163930d0e52e0ca16dc34ab37173",
+      "ready": "production/candidates/pontu/r001/READY.json",
+      "review": "production/reviews/pontu/r001/report.json"
+    },
+    "pobi": {
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/pobi/r001/profile.json",
+      "profileSha256": "641b41d45cfbd39edcddb59b2cdce9b2c3a4e0a165aa7018ae08c8f156669477",
+      "ready": "production/candidates/pobi/r001/READY.json",
+      "review": "production/reviews/pobi/r001/report.json"
+    },
+    "pobo": {
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profile": "production/candidates/pobo/r001/profile.json",
+      "profileSha256": "15764a17e93221c43b39be3793cef4a5a802c1d5e28314421e27550dcf38a1a2",
+      "ready": "production/candidates/pobo/r001/READY.json",
+      "review": "production/reviews/pobo/r001/report.json"
     }
   }
 }

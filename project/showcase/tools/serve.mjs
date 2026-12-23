@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const STUDIO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_ROOT = path.resolve(STUDIO_ROOT, "../..");
-const SIBLING_MOUNTS = ["references", "blender", "project"];
+const SIBLING_MOUNTS = ["references", "blender", "project", "production"];
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",

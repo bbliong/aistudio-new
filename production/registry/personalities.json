@@ -1,0 +1,353 @@
+{
+  "contractVersion": "1.0",
+  "updatedAt": "2026-12-23T11:52:00+07:00",
+  "characters": {
+    "naoki": {
+      "id": "naoki",
+      "displayName": "Naoki",
+      "family": "mixamo_multi",
+      "gender": "child",
+      "canonicalScale": 1.52,
+      "voiceName": "Leda",
+      "archetype": "Spontan, penasaran, ekspresif, mudah terdistraksi, hangat saat peduli",
+      "timing": {
+        "reactionDelaySec": 0.14,
+        "eyeLeadFrames": 3,
+        "blinkIntervalSec": 3.4,
+        "blinkDurationSec": 0.14,
+        "headTurnSpeed": 1.15,
+        "gestureTempo": 1.12
+      },
+      "posture": {
+        "weight": 0.85,
+        "breathingAmp": 0.012,
+        "breathingHz": 0.36
+      },
+      "secondary": {
+        "earResponsiveness": 0.0,
+        "tailEnergy": 0.0
+      },
+      "defaultMood": "curious",
+      "signatureTraits": ["jahil_transition", "two_hand_offer", "expressive_brows"]
+    },
+    "popo": {
+      "id": "popo",
+      "displayName": "Popo",
+      "family": "halo_cat",
+      "gender": "female",
+      "canonicalScale": 0.70,
+      "stageHeight": 0.98,
+      "voiceName": "Puck",
+      "archetype": "Jahil, impulsif, cepat bereaksi, lincah dan penuh semangat",
+      "timing": {
+        "reactionDelaySec": 0.08,
+        "eyeLeadFrames": 2,
+        "blinkIntervalSec": 2.9,
+        "blinkDurationSec": 0.12,
+        "headTurnSpeed": 1.35,
+        "gestureTempo": 1.30
+      },
+      "posture": {
+        "weight": 0.72,
+        "breathingAmp": 0.015,
+        "breathingHz": 0.44
+      },
+      "secondary": {
+        "earResponsiveness": 1.35,
+        "tailEnergy": 1.30
+      },
+      "defaultMood": "excited",
+      "signatureTraits": ["quick_pounce", "fast_double_take", "fluffy_tail_bounce"]
+    },
+    "ido": {
+      "id": "ido",
+      "displayName": "Ido",
+      "family": "halo_cat",
+      "gender": "female",
+      "canonicalScale": 0.70,
+      "stageHeight": 0.96,
+      "voiceName": "Puck",
+      "archetype": "Pemalu, sensitif, gerakan kecil dan ragu sebelum membuka diri",
+      "timing": {
+        "reactionDelaySec": 0.32,
+        "eyeLeadFrames": 4,
+        "blinkIntervalSec": 4.2,
+        "blinkDurationSec": 0.18,
+        "headTurnSpeed": 0.72,
+        "gestureTempo": 0.75
+      },
+      "posture": {
+        "weight": 0.68,
+        "breathingAmp": 0.010,
+        "breathingHz": 0.30
+      },
+      "secondary": {
+        "earResponsiveness": 1.25,
+        "tailEnergy": 0.65
+      },
+      "defaultMood": "shy",
+      "signatureTraits": ["staggered_ear_lift", "tail_wrap", "hesitant_nod"]
+    },
+    "cupi": {
+      "id": "cupi",
+      "displayName": "Cupi",
+      "family": "halo_cat",
+      "gender": "female",
+      "canonicalScale": 0.96,
+      "stageHeight": 1.12,
+      "voiceName": "Kore",
+      "archetype": "Perhatian, lembut, responsif, peka pada perasaan teman",
+      "timing": {
+        "reactionDelaySec": 0.18,
+        "eyeLeadFrames": 3,
+        "blinkIntervalSec": 3.6,
+        "blinkDurationSec": 0.15,
+        "headTurnSpeed": 0.95,
+        "gestureTempo": 0.92
+      },
+      "posture": {
+        "weight": 0.88,
+        "breathingAmp": 0.011,
+        "breathingHz": 0.34
+      },
+      "secondary": {
+        "earResponsiveness": 1.15,
+        "tailEnergy": 0.90
+      },
+      "defaultMood": "warm",
+      "signatureTraits": ["heterochromia_blue_R_white_L", "gentle_tug_and_point"]
+    },
+    "ireng": {
+      "id": "ireng",
+      "displayName": "Ireng",
+      "family": "halo_cat",
+      "gender": "male",
+      "canonicalScale": 1.00,
+      "stageHeight": 1.15,
+      "voiceName": "Charon",
+      "archetype": "Tenang, sedikit bergerak, tatapan kuat, menenangkan lewat jeda",
+      "timing": {
+        "reactionDelaySec": 0.38,
+        "eyeLeadFrames": 4,
+        "blinkIntervalSec": 4.8,
+        "blinkDurationSec": 0.17,
+        "headTurnSpeed": 0.68,
+        "gestureTempo": 0.70
+      },
+      "posture": {
+        "weight": 1.05,
+        "breathingAmp": 0.009,
+        "breathingHz": 0.26
+      },
+      "secondary": {
+        "earResponsiveness": 0.75,
+        "tailEnergy": 0.55
+      },
+      "defaultMood": "relaxed",
+      "signatureTraits": ["calm_pause", "steady_gaze", "small_nod"]
+    },
+    "belang": {
+      "id": "belang",
+      "displayName": "Belang",
+      "family": "halo_cat",
+      "gender": "female",
+      "canonicalScale": 0.98,
+      "stageHeight": 1.13,
+      "voiceName": "Kore",
+      "archetype": "Percaya diri, elegan, sedikit sombong, ekspresif dengan lirikan samping",
+      "timing": {
+        "reactionDelaySec": 0.22,
+        "eyeLeadFrames": 3,
+        "blinkIntervalSec": 3.8,
+        "blinkDurationSec": 0.16,
+        "headTurnSpeed": 0.90,
+        "gestureTempo": 0.95
+      },
+      "posture": {
+        "weight": 0.92,
+        "breathingAmp": 0.010,
+        "breathingHz": 0.32
+      },
+      "secondary": {
+        "earResponsiveness": 0.95,
+        "tailEnergy": 1.05
+      },
+      "defaultMood": "smug",
+      "signatureTraits": ["confident_stride", "one_sided_smirk", "side_glance"]
+    },
+    "bambang": {
+      "id": "bambang",
+      "displayName": "Bambang",
+      "family": "halo_cat",
+      "gender": "male",
+      "canonicalScale": 1.18,
+      "stageHeight": 1.32,
+      "voiceName": "Charon",
+      "archetype": "Berat, tenang, berwibawa, menahan bobot sebelum bertindak atau berpidato",
+      "timing": {
+        "reactionDelaySec": 0.45,
+        "eyeLeadFrames": 4,
+        "blinkIntervalSec": 4.6,
+        "blinkDurationSec": 0.19,
+        "headTurnSpeed": 0.62,
+        "gestureTempo": 0.65
+      },
+      "posture": {
+        "weight": 1.35,
+        "breathingAmp": 0.018,
+        "breathingHz": 0.24
+      },
+      "secondary": {
+        "earResponsiveness": 0.65,
+        "tailEnergy": 0.50
+      },
+      "defaultMood": "focused",
+      "signatureTraits": ["heavy_weight_shift", "chin_lift", "big_exhale"]
+    },
+    "bobol": {
+      "id": "bobol",
+      "displayName": "Bobol",
+      "family": "halo_cat",
+      "gender": "female",
+      "canonicalScale": 0.72,
+      "stageHeight": 0.97,
+      "voiceName": "Puck",
+      "archetype": "Santai, mengantuk, lambat bereaksi, cepat kembali terlelap",
+      "timing": {
+        "reactionDelaySec": 0.62,
+        "eyeLeadFrames": 5,
+        "blinkIntervalSec": 2.6,
+        "blinkDurationSec": 0.28,
+        "headTurnSpeed": 0.52,
+        "gestureTempo": 0.55
+      },
+      "posture": {
+        "weight": 0.95,
+        "breathingAmp": 0.022,
+        "breathingHz": 0.22
+      },
+      "secondary": {
+        "earResponsiveness": 0.55,
+        "tailEnergy": 0.35
+      },
+      "defaultMood": "sleepy",
+      "signatureTraits": ["belly_breath", "brief_startle_back_to_sleep", "heavy_lids"]
+    },
+    "poncat": {
+      "id": "poncat",
+      "displayName": "Poncat",
+      "family": "halo_cat",
+      "gender": "male",
+      "canonicalScale": 1.00,
+      "stageHeight": 1.15,
+      "voiceName": "Fenrir",
+      "archetype": "Atletis, lincah, sigap dan agresif saat berlari atau berjaga",
+      "timing": {
+        "reactionDelaySec": 0.10,
+        "eyeLeadFrames": 2,
+        "blinkIntervalSec": 3.5,
+        "blinkDurationSec": 0.12,
+        "headTurnSpeed": 1.32,
+        "gestureTempo": 1.25
+      },
+      "posture": {
+        "weight": 0.90,
+        "breathingAmp": 0.013,
+        "breathingHz": 0.40
+      },
+      "secondary": {
+        "earResponsiveness": 1.25,
+        "tailEnergy": 1.20
+      },
+      "defaultMood": "focused",
+      "signatureTraits": ["gate_guard_shift", "athletic_sprint", "sharp_head_snap"]
+    },
+    "pontu": {
+      "id": "pontu",
+      "displayName": "Pontu",
+      "family": "halo_cat",
+      "gender": "female",
+      "canonicalScale": 0.96,
+      "stageHeight": 1.12,
+      "voiceName": "Zephyr",
+      "archetype": "Ceria, ringan, ramah, suka menyambut dengan lompatan kecil",
+      "timing": {
+        "reactionDelaySec": 0.15,
+        "eyeLeadFrames": 3,
+        "blinkIntervalSec": 3.2,
+        "blinkDurationSec": 0.13,
+        "headTurnSpeed": 1.12,
+        "gestureTempo": 1.15
+      },
+      "posture": {
+        "weight": 0.78,
+        "breathingAmp": 0.013,
+        "breathingHz": 0.38
+      },
+      "secondary": {
+        "earResponsiveness": 1.20,
+        "tailEnergy": 1.18
+      },
+      "defaultMood": "happy",
+      "signatureTraits": ["warm_welcome_bounce", "distinct_from_poncat"]
+    },
+    "pobi": {
+      "id": "pobi",
+      "displayName": "Taytay",
+      "family": "halo_cat",
+      "gender": "male",
+      "canonicalScale": 0.70,
+      "stageHeight": 0.96,
+      "voiceName": "Puck",
+      "archetype": "Aktif, ritmis, suka berjoget dan mendahului reaksi kembarannya",
+      "timing": {
+        "reactionDelaySec": 0.09,
+        "eyeLeadFrames": 2,
+        "blinkIntervalSec": 3.0,
+        "blinkDurationSec": 0.12,
+        "headTurnSpeed": 1.28,
+        "gestureTempo": 1.32
+      },
+      "posture": {
+        "weight": 0.70,
+        "breathingAmp": 0.014,
+        "breathingHz": 0.45
+      },
+      "secondary": {
+        "earResponsiveness": 1.30,
+        "tailEnergy": 1.35
+      },
+      "defaultMood": "excited",
+      "signatureTraits": ["rhythmic_dance_accent", "leads_twin_pobo"]
+    },
+    "pobo": {
+      "id": "pobo",
+      "displayName": "Pobo",
+      "family": "halo_cat",
+      "gender": "male",
+      "canonicalScale": 0.70,
+      "stageHeight": 0.96,
+      "voiceName": "Puck",
+      "archetype": "Sibuk, antusias, suka memegang benda dan menyendok/menawarkan makanan",
+      "timing": {
+        "reactionDelaySec": 0.21,
+        "eyeLeadFrames": 3,
+        "blinkIntervalSec": 3.3,
+        "blinkDurationSec": 0.14,
+        "headTurnSpeed": 1.05,
+        "gestureTempo": 1.10
+      },
+      "posture": {
+        "weight": 0.74,
+        "breathingAmp": 0.013,
+        "breathingHz": 0.40
+      },
+      "secondary": {
+        "earResponsiveness": 1.15,
+        "tailEnergy": 1.12
+      },
+      "defaultMood": "curious",
+      "signatureTraits": ["prop_handler_soup", "follows_twin_taytay"]
+    }
+  }
+}
