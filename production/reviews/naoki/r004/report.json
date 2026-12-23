@@ -1,0 +1,47 @@
+{
+  "ticket": "G1",
+  "id": "naoki",
+  "revision": "r004",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T19:18:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/naoki/r004/READY.json",
+  "profileSha256": "0f0b4e9cb080fcdd3ae9e7cb1a026f386f4ef93596e5c987d87d6c936e85f2e9",
+  "assetSha256": "69740a7eee0aa1624e58599b02130253d0dc451c93fa98bdeef21e90fd2a9ebd",
+  "sourceSha256": "7fce347c1799e89edf470d25a4b63afc54d8f66a4b24d277bc1f632da8cbe213",
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "singleUnifiedMeshAndSkin": true,
+    "rigid3DEyeMounts": true,
+    "turnaround360VisualQA": true,
+    "nineBeatFacialActingVisualQA": true,
+    "danceTwelvePoseVisualQA": true,
+    "pilotC4Contract5of5": true,
+    "sixHundredEightyEightClipsRetargeted": true,
+    "previousRevisionsPreservedUntouched": true
+  },
+  "evidence": [
+    "turnaround.png",
+    "deformation.png",
+    "deformation-audit.json",
+    "acting.png",
+    "blink.png",
+    "eyes.png",
+    "dance.png",
+    "pilot.png",
+    "ekspresi.mp4",
+    "metrics.json"
+  ],
+  "issues": [
+    {
+      "severity": "non_blocking",
+      "owner": "Blender",
+      "scene": "deformation_stress_arm_raise",
+      "frames": [],
+      "expected": "Shoulder abduction 105 deg and elbow bend 85 deg stay <= 2.35 p99 stretch without armpit webbing",
+      "observed": "Meshy hoodie sleeves share 1,219 fused bridge edges with the ribcage below Z=0.72m (p99=9.501 at 105 deg, 6.031 at 60 deg, 3.411 at elbow 85 deg), creating visible bat-wing webbing above 60 deg raise; wrist/hip/knee pass cleanly",
+      "evidence": "deformation.png, deformation-audit.json"
+    }
+  ]
+}

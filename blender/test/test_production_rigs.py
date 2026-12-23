@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def test_production_rigs():
     import bpy
     cast = [
-        ("naoki", "r002"),
+        ("naoki", "r005"),
         ("ido", "r002"),
         ("popo", "r002"),
         ("cupi", "r001"),
@@ -39,8 +39,7 @@ def test_production_rigs():
         assert len(report["correctiveShapeKeysAdded"]) >= 6, f"{cid} missing corrective shape keys"
         assert "IK_FK_Arm.L" in report["animatorRigControls"]["customProperties"]
         assert "SquashStretch" in report["animatorRigControls"]["customProperties"]
-        if cid != "naoki":
-            assert report["allStressPosesHealthy"] is True, f"{cid} stress poses failed"
+        assert report["allStressPosesHealthy"] is True, f"{cid} stress poses failed"
 
         bpy.ops.wm.open_mainfile(filepath=str(rig_path), load_ui=False, use_scripts=False)
         arm = bpy.data.objects.get(report["armature"])

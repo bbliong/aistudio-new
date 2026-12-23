@@ -1,0 +1,143 @@
+{
+  "sceneId": "naoki-imajinasi-v2",
+  "frameCount": 2631,
+  "durationSec": 87.7,
+  "fps": 30,
+  "castLoaded": 12,
+  "loadedAssets": {
+    "naoki": {
+      "characterId": "naoki",
+      "revision": "r005",
+      "decision": "accepted_asset",
+      "profileSha256": "3d67ff1eb16b9179b070d0ea377134323b5be689146fc3462ce7ad2f20f48863",
+      "assetGlb": "production/candidates/naoki/r005/naoki-v10.glb",
+      "assetSha256": "54138fbe190abb7f0ee34af990fbde7c5fb0b07b098bf23d0f5e4a745dc4f763",
+      "loadedClipCount": 16,
+      "exceptions": 0
+    },
+    "bambang": {
+      "characterId": "bambang",
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profileSha256": "830f9f8a072d3d68b8c6822f67de464cd25ad5f57c10ec10830ef3e2f4763671",
+      "assetGlb": "production/candidates/bambang/r001/bambang_showcase.glb",
+      "assetSha256": "eb941c28027215d7212a2c5a2b24702758e6aa70c878f84ee6ea97abf0516d03",
+      "loadedClipCount": 2,
+      "exceptions": 0
+    },
+    "ireng": {
+      "characterId": "ireng",
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profileSha256": "8edbb01a00c1e6ba78f49a71610e5c673ac9f242101f8ab46f234ad6018638d4",
+      "assetGlb": "production/candidates/ireng/r001/ireng_showcase.glb",
+      "assetSha256": "eed68fc6495355168f420d546981ed90a7b40507d6b028ffc0a747bc9a9107ed",
+      "loadedClipCount": 2,
+      "exceptions": 0
+    },
+    "poncat": {
+      "characterId": "poncat",
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profileSha256": "a199a7782acf8ef0ff6a56cf85038c0237bc9ba8fd6e0d63949c6a3d62b60597",
+      "assetGlb": "production/candidates/poncat/r001/poncat_showcase.glb",
+      "assetSha256": "200c8f4118e13225864194fabdc712400e9572ab72347b4f590eb521f4ae11bb",
+      "loadedClipCount": 2,
+      "exceptions": 0
+    },
+    "belang": {
+      "characterId": "belang",
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profileSha256": "be30d0e6b9ef155766ea4183a834fd75eadf4e0e0fd1f2244c324e362a78907f",
+      "assetGlb": "production/candidates/belang/r001/belang_showcase.glb",
+      "assetSha256": "4d1b9ed33a78dd68330adec2f3c88929baa160bf8524f54e4aa21692348e9693",
+      "loadedClipCount": 7,
+      "exceptions": 0
+    },
+    "popo": {
+      "characterId": "popo",
+      "revision": "r002",
+      "decision": "accepted_asset",
+      "profileSha256": "ffddaa944f5d2644a4f98912eefdb832a62d3b0e9aac857f59ef39e914d88623",
+      "assetGlb": "production/candidates/popo/r002/popo_showcase.glb",
+      "assetSha256": "c675e541cd622ff55dd6d69ef446e070d5d47db809ab99794d9cdc916cf17266",
+      "loadedClipCount": 8,
+      "exceptions": 3
+    },
+    "cupi": {
+      "characterId": "cupi",
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profileSha256": "6e0909edf5aa33735b5b9f78fcb2e9a304f41a0868e2af5567acae238481c9f2",
+      "assetGlb": "production/candidates/cupi/r001/cupi_showcase.glb",
+      "assetSha256": "ef77e4d5ce5d22f4cef5bb4b1786ba5b7371f55e6c858a01931f616d4d3109ef",
+      "loadedClipCount": 3,
+      "exceptions": 0
+    },
+    "pontu": {
+      "characterId": "pontu",
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profileSha256": "41ebfb99997eb8f93b3aae243a1c5f28d497163930d0e52e0ca16dc34ab37173",
+      "assetGlb": "production/candidates/pontu/r001/pontu_showcase.glb",
+      "assetSha256": "d8f6cc024ce7227ad96473aaaa97ad126b0b0d48a1805d75154e46876ee2ca02",
+      "loadedClipCount": 2,
+      "exceptions": 0
+    },
+    "pobi": {
+      "characterId": "pobi",
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profileSha256": "641b41d45cfbd39edcddb59b2cdce9b2c3a4e0a165aa7018ae08c8f156669477",
+      "assetGlb": "production/candidates/pobi/r001/pobi_showcase.glb",
+      "assetSha256": "9146a50fdd5c690925293f317bfe4b812ff64c21f705bc434a691416e337a9e9",
+      "loadedClipCount": 4,
+      "exceptions": 0
+    },
+    "pobo": {
+      "characterId": "pobo",
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profileSha256": "15764a17e93221c43b39be3793cef4a5a802c1d5e28314421e27550dcf38a1a2",
+      "assetGlb": "production/candidates/pobo/r001/pobo_showcase.glb",
+      "assetSha256": "b8e62465028eb69d73cdf6b9d66420e9e8e087b0619dd61624e243686b0f1baa",
+      "loadedClipCount": 4,
+      "exceptions": 0
+    },
+    "bobol": {
+      "characterId": "bobol",
+      "revision": "r001",
+      "decision": "accepted_asset",
+      "profileSha256": "aae084ae9bdaa5e22c0ac584f0e998c155c1c0e023cd32dc714f299e577b0651",
+      "assetGlb": "production/candidates/bobol/r001/bobol_showcase.glb",
+      "assetSha256": "68d788a24362705f0c823416c5555d3497f04e6c5524e6f0ab5731558b147ebc",
+      "loadedClipCount": 1,
+      "exceptions": 0
+    },
+    "ido": {
+      "characterId": "ido",
+      "revision": "r002",
+      "decision": "accepted_asset",
+      "profileSha256": "5ec2f6d946429f16ac06e1f6a30dfe8a7e540dbdd412670cb00446b5b29457d6",
+      "assetGlb": "production/candidates/ido/r002/ido_showcase.glb",
+      "assetSha256": "7c87c64028991f60ccd394d57dc69d8a8e422389eb812916449f06ba326c0ca4",
+      "loadedClipCount": 3,
+      "exceptions": 3
+    }
+  },
+  "boundaryJumps": [
+    {
+      "boundarySec": 75.15,
+      "jumpMeters": 0,
+      "pass": true
+    },
+    {
+      "boundarySec": 75.75,
+      "jumpMeters": 0.0002,
+      "pass": true
+    }
+  ],
+  "seekDeterministic": true,
+  "allPass": true
+}

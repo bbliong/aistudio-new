@@ -26,8 +26,10 @@ ROOT = Path(__file__).resolve().parents[3]
 
 def get_primary_armature_and_meshes(cid: str):
     if cid == "naoki":
-        arm = bpy.data.objects.get("SmartRigArmature")
-        meshes = [bpy.data.objects.get("Naoki_Senyum")]
+        # Prefer Naoki v10 (r004/r005) single-skin rig when present; fallback to legacy r002 SmartRigArmature
+        arm = bpy.data.objects.get("Naoki · Body Rig") or bpy.data.objects.get("SmartRigArmature")
+        primary_mesh = bpy.data.objects.get("Naoki · Face & Body") or bpy.data.objects.get("Naoki_Senyum")
+        meshes = [primary_mesh]
         bones = {
             "Hips": "mixamorig:Hips",
             "Spine": "mixamorig:Spine",
@@ -244,13 +246,37 @@ def add_corrective_shape_key(obj, arm, key_name, vgroup_a, vgroup_b, driver_bone
     return True
 
 
+def _wire_prop_driver(target_struct, prop_name: str, arm, arm_prop: str, expr: str = "sw", index: int = -1):
+    try:
+        target_struct.driver_remove(prop_name, index)
+    except TypeError:
+        try:
+            target_struct.driver_remove(prop_name)
+        except Exception:
+            pass
+    except Exception:
+        pass
+    fc = target_struct.driver_add(prop_name, index) if index >= 0 else target_struct.driver_add(prop_name)
+    drv = fc.driver
+    drv.type = "SCRIPTED"
+    v = drv.variables.new()
+    v.name = "sw"
+    v.targets[0].id_type = "OBJECT"
+    v.targets[0].id = arm
+    v.targets[0].data_path = f'["{arm_prop}"]'
+    drv.expression = expr
+    return fc
+
+
 def add_animator_rig_controls(cid: str, arm, bones: dict[str, str]):
+    is_halo = cid != "naoki"
     # Add studio universal custom properties on armature object for IK/FK, FootLock, and SquashStretch
     arm["rig_family"] = "NAOKI_HUMAN" if cid == "naoki" else "HALO_BIPED"
     arm["IK_FK_Arm.L"] = 0.0
     arm["IK_FK_Arm.R"] = 0.0
-    arm["IK_FK_Leg.L"] = 0.0
-    arm["IK_FK_Leg.R"] = 0.0
+    # Preserve Halo's default IK feet (1.0) and Naoki's default FK feet (0.0)
+    arm["IK_FK_Leg.L"] = 1.0 if is_halo else 0.0
+    arm["IK_FK_Leg.R"] = 1.0 if is_halo else 0.0
     arm["FootLock.L"] = 1.0
     arm["FootLock.R"] = 1.0
     arm["SquashStretch"] = 1.0
@@ -268,25 +294,57 @@ def add_animator_rig_controls(cid: str, arm, bones: dict[str, str]):
 
     def ensure_ctrl_bone(name, head, tail, parent_name=None):
         if name in eb:
-            return eb[name]
-        b = eb.new(name)
+            b = eb[name]
+        else:
+            b = eb.new(name)
+            added_bones.append(name)
         b.head = Vector(head)
         b.tail = Vector(tail)
         b.use_deform = False
+        b.use_connect = False
         if parent_name and parent_name in eb:
             b.parent = eb[parent_name]
-        added_bones.append(name)
         return b
 
     hips_eb = eb.get(bones["Hips"])
     head_eb = eb.get(bones["Head"])
-    if hips_eb:
-        ensure_ctrl_bone("CTRL_ROOT", (0, 0, 0), (0, -0.25, 0))
-        ensure_ctrl_bone("CTRL_COG", hips_eb.head, hips_eb.head + Vector((0, -0.22, 0)), "CTRL_ROOT")
-    if head_eb:
-        ensure_ctrl_bone("CTRL_GazeTarget", head_eb.head + Vector((0, -0.9, 0)), head_eb.head + Vector((0, -1.05, 0)), "CTRL_ROOT")
+    root_eb = eb.get("Root")
 
-    # Ensure IK foot/hand targets exist (Halo already has IK_Hand/IK_Foot; Naoki gets CTRL_IK_*)
+    if hips_eb:
+        ctrl_root = ensure_ctrl_bone("CTRL_ROOT", (0, 0, 0), (0, -0.25, 0))
+        if root_eb:
+            # Halo hierarchy: CTRL_ROOT -> Root -> CTRL_COG -> Hips (while IK_Hand/IK_Foot stay under Root)
+            root_eb.use_connect = False
+            root_eb.parent = ctrl_root
+            ctrl_cog = ensure_ctrl_bone("CTRL_COG", hips_eb.head, hips_eb.head + Vector((0, -0.22, 0)), "Root")
+        else:
+            # Naoki hierarchy: CTRL_ROOT -> CTRL_COG -> mixamorig:Hips
+            ctrl_cog = ensure_ctrl_bone("CTRL_COG", hips_eb.head, hips_eb.head + Vector((0, -0.22, 0)), "CTRL_ROOT")
+        hips_eb.use_connect = False
+        hips_eb.parent = ctrl_cog
+
+    # Align CTRL_GazeTarget precisely along Head's forward axis for 0.000 deg rest-pose error
+    head_track_axis = "TRACK_Z"
+    if head_eb:
+        m = head_eb.matrix.to_3x3()
+        candidates = {
+            "TRACK_X": m @ Vector((1, 0, 0)),
+            "TRACK_NEGATIVE_X": m @ Vector((-1, 0, 0)),
+            "TRACK_Y": m @ Vector((0, 1, 0)),
+            "TRACK_NEGATIVE_Y": m @ Vector((0, -1, 0)),
+            "TRACK_Z": m @ Vector((0, 0, 1)),
+            "TRACK_NEGATIVE_Z": m @ Vector((0, 0, -1)),
+        }
+        head_track_axis, head_fwd = max(candidates.items(), key=lambda kv: kv[1].dot(Vector((0, -1, 0))))
+        head_fwd = head_fwd.normalized()
+        ensure_ctrl_bone(
+            "CTRL_GazeTarget",
+            head_eb.head + head_fwd * 0.90,
+            head_eb.head + head_fwd * 1.05,
+            "CTRL_ROOT",
+        )
+
+    # Ensure IK foot/hand targets exist (Halo already has IK_Hand/IK_Foot under Root; Naoki gets CTRL_IK_* under CTRL_ROOT)
     ik_map = {}
     for side in ("L", "R"):
         hand_eb = eb.get(bones[f"Hand.{side}"])
@@ -302,47 +360,82 @@ def add_animator_rig_controls(cid: str, arm, bones: dict[str, str]):
 
     bpy.ops.object.mode_set(mode="POSE")
 
-    # Add IK constraints with influence driven by IK_FK_* custom properties + floor limit on IK feet
+    # 1) Gaze target -> Head DAMPED_TRACK (0 deg at rest, smooth look-at when moved) + Halo Gaze eye target
+    head_pb = arm.pose.bones.get(bones["Head"])
+    if head_pb:
+        for existing in [c for c in head_pb.constraints if c.name == "PROD_GazeHeadTrack"]:
+            head_pb.constraints.remove(existing)
+        dt = head_pb.constraints.new("DAMPED_TRACK")
+        dt.name = "PROD_GazeHeadTrack"
+        dt.target = arm
+        dt.subtarget = "CTRL_GazeTarget"
+        dt.track_axis = head_track_axis
+        dt.influence = 0.45
+
+    gaze_pb = arm.pose.bones.get("Gaze")
+    if gaze_pb:
+        for existing in [c for c in gaze_pb.constraints if c.name == "PROD_GazeEyeFollow"]:
+            gaze_pb.constraints.remove(existing)
+        cl = gaze_pb.constraints.new("COPY_LOCATION")
+        cl.name = "PROD_GazeEyeFollow"
+        cl.target = arm
+        cl.subtarget = "CTRL_GazeTarget"
+        cl.use_x = True
+        cl.use_y = False
+        cl.use_z = True
+        cl.use_offset = True
+        cl.target_space = "LOCAL"
+        cl.owner_space = "LOCAL"
+        cl.influence = 0.25
+        # Keep Limit Location last so eye range remains clamped
+        gaze_pb.constraints.move(len(gaze_pb.constraints) - 1, 0)
+
+    # 2) Wire IK constraints (existing Halo IK or newly created Naoki PROD_IK) to IK_FK_* custom properties
     for side in ("L", "R"):
         forearm_pb = arm.pose.bones.get(bones[f"Forearm.{side}"])
-        if forearm_pb and not any(c.type == "IK" for c in forearm_pb.constraints):
-            c = forearm_pb.constraints.new("IK")
-            c.name = f"PROD_IK_Arm.{side}"
-            c.target = arm
-            c.subtarget = ik_map[f"Hand.{side}"]
-            c.chain_count = 2
-            c.influence = 0.0
-            fc = c.driver_add("influence")
-            v = fc.driver.variables.new()
-            v.name = "sw"
-            v.targets[0].id_type = "OBJECT"
-            v.targets[0].id = arm
-            v.targets[0].data_path = f'["IK_FK_Arm.{side}"]'
-            fc.driver.expression = "sw"
+        if forearm_pb:
+            c = next((x for x in forearm_pb.constraints if x.type == "IK"), None)
+            if c is None:
+                c = forearm_pb.constraints.new("IK")
+                c.name = f"PROD_IK_Arm.{side}"
+                c.target = arm
+                c.subtarget = ik_map[f"Hand.{side}"]
+                c.chain_count = 2
+            c.influence = float(arm[f"IK_FK_Arm.{side}"])
+            _wire_prop_driver(c, "influence", arm, f"IK_FK_Arm.{side}", "max(0.0, min(1.0, sw))")
 
         shin_pb = arm.pose.bones.get(bones[f"Shin.{side}"])
-        if shin_pb and not any(c.type == "IK" for c in shin_pb.constraints):
-            c = shin_pb.constraints.new("IK")
-            c.name = f"PROD_IK_Leg.{side}"
-            c.target = arm
-            c.subtarget = ik_map[f"Foot.{side}"]
-            c.chain_count = 2
-            c.influence = 0.0
-            fc = c.driver_add("influence")
-            v = fc.driver.variables.new()
-            v.name = "sw"
-            v.targets[0].id_type = "OBJECT"
-            v.targets[0].id = arm
-            v.targets[0].data_path = f'["IK_FK_Leg.{side}"]'
-            fc.driver.expression = "sw"
+        if shin_pb:
+            c = next((x for x in shin_pb.constraints if x.type == "IK"), None)
+            if c is None:
+                c = shin_pb.constraints.new("IK")
+                c.name = f"PROD_IK_Leg.{side}"
+                c.target = arm
+                c.subtarget = ik_map[f"Foot.{side}"]
+                c.chain_count = 2
+            c.influence = float(arm[f"IK_FK_Leg.{side}"])
+            _wire_prop_driver(c, "influence", arm, f"IK_FK_Leg.{side}", "max(0.0, min(1.0, sw))")
 
+        # 3) Foot floor lock driven by FootLock.L/R
         ik_foot_pb = arm.pose.bones.get(ik_map[f"Foot.{side}"])
-        if ik_foot_pb and not any(c.name == "PROD_FootFloorLock" for c in ik_foot_pb.constraints):
-            lim = ik_foot_pb.constraints.new("LIMIT_LOCATION")
-            lim.name = "PROD_FootFloorLock"
+        if ik_foot_pb:
+            lim = next((x for x in ik_foot_pb.constraints if x.name == "PROD_FootFloorLock"), None)
+            if lim is None:
+                lim = ik_foot_pb.constraints.new("LIMIT_LOCATION")
+                lim.name = "PROD_FootFloorLock"
             lim.use_min_z = True
             lim.min_z = 0.0
             lim.owner_space = "WORLD"
+            lim.influence = float(arm[f"FootLock.{side}"])
+            _wire_prop_driver(lim, "influence", arm, f"FootLock.{side}", "max(0.0, min(1.0, sw))")
+
+    # 4) Volume-preserving bounded SquashStretch drivers on Spine & Chest (identity at 1.0, clamped [0.86..1.16])
+    for bkey in ("Spine", "Chest"):
+        pb = arm.pose.bones.get(bones.get(bkey, ""))
+        if pb:
+            _wire_prop_driver(pb, "scale", arm, "SquashStretch", "1.0 / (max(0.86, min(1.16, sw)) ** 0.25)", index=0)
+            _wire_prop_driver(pb, "scale", arm, "SquashStretch", "max(0.86, min(1.16, sw)) ** 0.5", index=1)
+            _wire_prop_driver(pb, "scale", arm, "SquashStretch", "1.0 / (max(0.86, min(1.16, sw)) ** 0.25)", index=2)
 
     bpy.ops.object.mode_set(mode="OBJECT")
     return {
@@ -350,6 +443,7 @@ def add_animator_rig_controls(cid: str, arm, bones: dict[str, str]):
         "addedControlBones": added_bones,
         "customProperties": ["IK_FK_Arm.L", "IK_FK_Arm.R", "IK_FK_Leg.L", "IK_FK_Leg.R", "FootLock.L", "FootLock.R", "SquashStretch"],
         "ikTargets": ik_map,
+        "headTrackAxis": head_track_axis,
     }
 
 
@@ -461,9 +555,9 @@ def run_character(cid: str, revision: str = "r002"):
     poses = stress_poses(cid, bones)
     before = measure_fk(arm, meshes, poses)
 
-    # Smoothly attenuate Naoki sleeve/torso bleed strictly within hoodie zone (Z=[0.48..0.92])
+    # Smoothly attenuate Naoki sleeve/torso bleed only on legacy r002 (skip if already clean e.g. r005)
     weights_cleaned = 0
-    if cid == "naoki":
+    if cid == "naoki" and not all(v["healthy"] for v in before.values()):
         for obj in meshes:
             weights_cleaned += clean_naoki_arm_weight_bleed(obj, arm)
     sh_axis = "X" if cid == "naoki" else "Z"
@@ -490,6 +584,8 @@ def run_character(cid: str, revision: str = "r002"):
     after = measure_fk(arm, meshes, poses)
 
     out_rig.parent.mkdir(parents=True, exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0
+    out_rig.unlink(missing_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out_rig), compress=True)
 
     report = {

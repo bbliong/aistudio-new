@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-23T13:42:10.304Z",
+  "profile": "production/candidates/naoki/r005/profile.json",
+  "restHeight": 1.9,
+  "armBonesVerified": 8,
+  "actingBeatsVerified": 9,
+  "checks": {
+    "turnaround360": true,
+    "deformationStress60_90_105": true,
+    "nineBeatActingCloseUp": true,
+    "rigid3DEyeMounts": true
+  }
+}

@@ -57,7 +57,8 @@ class AdaptasiKarakter(unittest.TestCase):
             self.assertTrue(blend.is_file(), f"Missing {blend}")
             size_mb = blend.stat().st_size / (1024 * 1024)
             self.assertGreater(size_mb, 0.5, f"{blend} too small")
-            self.assertLess(size_mb, 5.0, f"{blend} too large ({size_mb:.2f} MB)")
+            # Master cat blends include 305 embedded actions (~12.7-13.0 MB after ad019a5); guard against >15 MB bloat
+            self.assertLess(size_mb, 15.0, f"{blend} too large ({size_mb:.2f} MB)")
 
             readme = folder / "README.md"
             self.assertTrue(readme.is_file() and readme.stat().st_size > 200)

@@ -1,0 +1,15 @@
+{
+  "id": "naoki",
+  "revision": "r004",
+  "contractVersion": "1.0",
+  "baseSnapshot": "84537a4",
+  "profileSha256": "0f0b4e9cb080fcdd3ae9e7cb1a026f386f4ef93596e5c987d87d6c936e85f2e9",
+  "files": {
+    "Naoki.blend": "7fce347c1799e89edf470d25a4b63afc54d8f66a4b24d277bc1f632da8cbe213",
+    "clips.json": "978e807087d1421896b449c1e7a3c0f3df8a200ec5f842a488b86e78029ab232",
+    "gaze.json": "8ed33a2adf8a0f6f2d17ae6dcadb17eb003a5bc55eaf921e31f0ef288ec7cccc",
+    "naoki-v10.glb": "69740a7eee0aa1624e58599b02130253d0dc451c93fa98bdeef21e90fd2a9ebd",
+    "presets.json": "686394eb3241dcf66163ea322eb0b2d49437169457bb1f017dfc1740db74b46d",
+    "profile.json": "0f0b4e9cb080fcdd3ae9e7cb1a026f386f4ef93596e5c987d87d6c936e85f2e9"
+  }
+}

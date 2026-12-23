@@ -1,8 +1,8 @@
 {
   "naoki": {
-    "revision": "r002",
-    "sha256": "4c597fb0cc80a1826cdfd30508bded94f18b4b8f057f677538d86ba279a906a4",
-    "roles": 49,
+    "revision": "r005",
+    "sha256": "54138fbe190abb7f0ee34af990fbde7c5fb0b07b098bf23d0f5e4a745dc4f763",
+    "roles": 41,
     "weak": [],
     "joints": [
       "Hips",
@@ -40,349 +40,293 @@
       "HandThumb2.R",
       "HandThumb3.R"
     ],
-    "embeddedClips": 14,
+    "embeddedClips": 0,
     "controls": {
-      "face.EyeActive": [
+      "mouth.grin": [
         {
-          "node": 224,
-          "target": "EyeActive",
-          "maxAxisDelta": 0.022403493523597717
-        }
-      ],
-      "face.LookLeft": [
-        {
-          "node": 224,
-          "target": "LookLeft",
-          "maxAxisDelta": 0.026771843433380127
-        }
-      ],
-      "face.LookRight": [
-        {
-          "node": 224,
-          "target": "LookRight",
-          "maxAxisDelta": 0.02635882794857025
-        }
-      ],
-      "face.LookUp": [
-        {
-          "node": 224,
-          "target": "LookUp",
-          "maxAxisDelta": 0.022406935691833496
-        }
-      ],
-      "face.LookDown": [
-        {
-          "node": 224,
-          "target": "LookDown",
-          "maxAxisDelta": 0.022800207138061523
-        }
-      ],
-      "face.PupilShrink": [
-        {
-          "node": 224,
-          "target": "PupilShrink",
-          "maxAxisDelta": 0.011400222778320312
-        }
-      ],
-      "face.EyeSparkle": [
-        {
-          "node": 224,
-          "target": "EyeSparkle",
-          "maxAxisDelta": 0.028841257095336914
-        }
-      ],
-      "face.blink.L": [
-        {
-          "node": 224,
-          "target": "BlinkTop_L",
-          "maxAxisDelta": 0.11589837074279785
-        }
-      ],
-      "face.HalfLidTop.L": [
-        {
-          "node": 224,
-          "target": "HalfLidTop_L",
-          "maxAxisDelta": 0.06312918663024902
-        }
-      ],
-      "face.BlinkBot.L": [
-        {
-          "node": 224,
-          "target": "BlinkBot_L",
-          "maxAxisDelta": 0.0725409984588623
-        }
-      ],
-      "face.blink.R": [
-        {
-          "node": 224,
-          "target": "BlinkTop_R",
-          "maxAxisDelta": 0.11624205112457275
-        }
-      ],
-      "face.HalfLidTop.R": [
-        {
-          "node": 224,
-          "target": "HalfLidTop_R",
-          "maxAxisDelta": 0.06307172775268555
-        }
-      ],
-      "face.BlinkBot.R": [
-        {
-          "node": 224,
-          "target": "BlinkBot_R",
-          "maxAxisDelta": 0.07270371913909912
-        }
-      ],
-      "face.LidAngry": [
-        {
-          "node": 224,
-          "target": "LidAngry",
-          "maxAxisDelta": 0.01532590389251709
-        }
-      ],
-      "face.LidSad": [
-        {
-          "node": 224,
-          "target": "LidSad",
-          "maxAxisDelta": 0.012498140335083008
-        }
-      ],
-      "face.LidHappy": [
-        {
-          "node": 224,
-          "target": "LidHappy",
-          "maxAxisDelta": 0.02697455883026123
-        }
-      ],
-      "face.Tears": [
-        {
-          "node": 224,
-          "target": "Tears",
-          "maxAxisDelta": 0.040198564529418945
-        }
-      ],
-      "face.Blush": [
-        {
-          "node": 224,
-          "target": "Blush",
-          "maxAxisDelta": 0.05737373232841492
-        }
-      ],
-      "face.MouthActive": [
-        {
-          "node": 224,
-          "target": "MouthActive",
-          "maxAxisDelta": 0.11413978785276413
-        }
-      ],
-      "mouth.open": [
-        {
-          "node": 224,
-          "target": "MouthOpen",
-          "maxAxisDelta": 0.05594094470143318
-        }
-      ],
-      "mouth.laugh": [
-        {
-          "node": 224,
-          "target": "MouthLaugh",
-          "maxAxisDelta": 0.0745374783873558
-        }
-      ],
-      "mouth.O": [
-        {
-          "node": 224,
-          "target": "MouthO",
-          "maxAxisDelta": 0.04010117053985596
-        }
-      ],
-      "mouth.snarl": [
-        {
-          "node": 224,
-          "target": "MouthSnarl",
-          "maxAxisDelta": 0.07063504308462143
-        }
-      ],
-      "mouth.frown": [
-        {
-          "node": 224,
-          "target": "MouthFrown",
-          "maxAxisDelta": 0.06758420914411545
-        }
-      ],
-      "mouth.smile": [
-        {
-          "node": 224,
-          "target": "SmileSmall",
-          "maxAxisDelta": 0.06643096357584
-        }
-      ],
-      "mouth.baseSmile": [
-        {
-          "node": 225,
+          "node": 39,
           "target": "Senyum",
-          "maxAxisDelta": 0.019036293029785156
+          "maxAxisDelta": 0.01900315284729004
         }
       ],
       "face.BrowLift.L": [
         {
-          "node": 225,
+          "node": 39,
           "target": "BrowLift_L",
           "maxAxisDelta": 0.012167692184448242
         }
       ],
       "face.BrowDrop.L": [
         {
-          "node": 225,
+          "node": 39,
           "target": "BrowDrop_L",
           "maxAxisDelta": 0.009024381637573242
         }
       ],
       "face.BrowAngry.L": [
         {
-          "node": 225,
+          "node": 39,
           "target": "BrowAngry_L",
           "maxAxisDelta": 0.010412454605102539
         }
       ],
       "face.BrowSad.L": [
         {
-          "node": 225,
+          "node": 39,
           "target": "BrowSad_L",
           "maxAxisDelta": 0.00892496109008789
         }
       ],
       "face.BrowLift.R": [
         {
-          "node": 225,
+          "node": 39,
           "target": "BrowLift_R",
           "maxAxisDelta": 0.017670869827270508
         }
       ],
       "face.BrowDrop.R": [
         {
-          "node": 225,
+          "node": 39,
           "target": "BrowDrop_R",
           "maxAxisDelta": 0.012771010398864746
         }
       ],
       "face.BrowAngry.R": [
         {
-          "node": 225,
+          "node": 39,
           "target": "BrowAngry_R",
           "maxAxisDelta": 0.007051348686218262
         }
       ],
       "face.BrowSad.R": [
         {
-          "node": 225,
+          "node": 39,
           "target": "BrowSad_R",
           "maxAxisDelta": 0.00604403018951416
         }
       ],
-      "mouth.MBP": [
-        {
-          "node": 224,
-          "target": "MouthMBP",
-          "maxAxisDelta": 0.055524226278066635
-        }
-      ],
-      "mouth.pucker": [
-        {
-          "node": 224,
-          "target": "MouthPucker",
-          "maxAxisDelta": 0.032502710819244385
-        }
-      ],
-      "mouth.stretch": [
-        {
-          "node": 224,
-          "target": "MouthStretch",
-          "maxAxisDelta": 0.07005975395441055
-        }
-      ],
-      "face.Smirk.L": [
-        {
-          "node": 224,
-          "target": "Smirk_L",
-          "maxAxisDelta": 0.07143096625804901
-        }
-      ],
-      "face.Smirk.R": [
-        {
-          "node": 224,
-          "target": "Smirk_R",
-          "maxAxisDelta": 0.07108431309461594
-        }
-      ],
-      "face.EyeWide": [
-        {
-          "node": 224,
-          "target": "EyeWide",
-          "maxAxisDelta": 0.03182995319366455
-        }
-      ],
-      "face.LowerLidRaise": [
-        {
-          "node": 224,
-          "target": "LowerLidRaise",
-          "maxAxisDelta": 0.030535578727722168
-        }
-      ],
-      "face.PupilDilate": [
-        {
-          "node": 224,
-          "target": "PupilDilate",
-          "maxAxisDelta": 0.009690165519714355
-        }
-      ],
       "face.BrowInnerUp.L": [
         {
-          "node": 225,
+          "node": 39,
           "target": "BrowInnerUp_L",
-          "maxAxisDelta": 0.02199995517730713
-        }
-      ],
-      "face.BrowInnerUp.R": [
-        {
-          "node": 225,
-          "target": "BrowInnerUp_R",
           "maxAxisDelta": 0.02199995517730713
         }
       ],
       "face.BrowOuterUp.L": [
         {
-          "node": 225,
+          "node": 39,
           "target": "BrowOuterUp_L",
-          "maxAxisDelta": 0.02199995517730713
-        }
-      ],
-      "face.BrowOuterUp.R": [
-        {
-          "node": 225,
-          "target": "BrowOuterUp_R",
           "maxAxisDelta": 0.02199995517730713
         }
       ],
       "face.CheekRaise.L": [
         {
-          "node": 225,
+          "node": 39,
           "target": "CheekRaise_L",
           "maxAxisDelta": 0.010362625122070312
         }
       ],
+      "face.BrowInnerUp.R": [
+        {
+          "node": 39,
+          "target": "BrowInnerUp_R",
+          "maxAxisDelta": 0.02199995517730713
+        }
+      ],
+      "face.BrowOuterUp.R": [
+        {
+          "node": 39,
+          "target": "BrowOuterUp_R",
+          "maxAxisDelta": 0.02199995517730713
+        }
+      ],
       "face.CheekRaise.R": [
         {
-          "node": 225,
+          "node": 39,
           "target": "CheekRaise_R",
           "maxAxisDelta": 0.01043689250946045
         }
       ],
       "face.CheekPuff": [
         {
-          "node": 225,
+          "node": 39,
           "target": "CheekPuff",
           "maxAxisDelta": 0.025099366903305054
+        }
+      ],
+      "mouth.smile": [
+        {
+          "node": 39,
+          "target": "SoftSmile",
+          "maxAxisDelta": 0.02393217384815216
+        }
+      ],
+      "face.Smirk.L": [
+        {
+          "node": 39,
+          "target": "CrookedSmile_L",
+          "maxAxisDelta": 0.0459996834397316
+        }
+      ],
+      "face.Smirk.R": [
+        {
+          "node": 39,
+          "target": "CrookedSmile_R",
+          "maxAxisDelta": 0.046001188457012177
+        }
+      ],
+      "face.blink.L": [
+        {
+          "node": 39,
+          "target": "Blink.L",
+          "maxAxisDelta": 0.06883788108825684
+        }
+      ],
+      "face.UpperClose.L": [
+        {
+          "node": 39,
+          "target": "UpperClose.L",
+          "maxAxisDelta": 0.06883788108825684
+        }
+      ],
+      "face.LowerClose.L": [
+        {
+          "node": 39,
+          "target": "LowerClose.L",
+          "maxAxisDelta": 0.04583895206451416
+        }
+      ],
+      "face.Squint.L": [
+        {
+          "node": 39,
+          "target": "Squint.L",
+          "maxAxisDelta": 0.029668807983398438
+        }
+      ],
+      "face.Smile.L": [
+        {
+          "node": 39,
+          "target": "Smile.L",
+          "maxAxisDelta": 0.031999945640563965
+        }
+      ],
+      "face.Surprise.L": [
+        {
+          "node": 39,
+          "target": "Surprise.L",
+          "maxAxisDelta": 0.02200007438659668
+        }
+      ],
+      "face.blink.R": [
+        {
+          "node": 39,
+          "target": "Blink.R",
+          "maxAxisDelta": 0.06883788108825684
+        }
+      ],
+      "face.UpperClose.R": [
+        {
+          "node": 39,
+          "target": "UpperClose.R",
+          "maxAxisDelta": 0.06883788108825684
+        }
+      ],
+      "face.LowerClose.R": [
+        {
+          "node": 39,
+          "target": "LowerClose.R",
+          "maxAxisDelta": 0.04583895206451416
+        }
+      ],
+      "face.Squint.R": [
+        {
+          "node": 39,
+          "target": "Squint.R",
+          "maxAxisDelta": 0.029668807983398438
+        }
+      ],
+      "face.Smile.R": [
+        {
+          "node": 39,
+          "target": "Smile.R",
+          "maxAxisDelta": 0.031999945640563965
+        }
+      ],
+      "face.Surprise.R": [
+        {
+          "node": 39,
+          "target": "Surprise.R",
+          "maxAxisDelta": 0.02200007438659668
+        }
+      ],
+      "mouth.O": [
+        {
+          "node": 39,
+          "target": "Mulut O",
+          "maxAxisDelta": 0.07599000632762909
+        }
+      ],
+      "mouth.MBP": [
+        {
+          "node": 39,
+          "target": "Mulut M/B/P",
+          "maxAxisDelta": 0.027000002562999725
+        }
+      ],
+      "mouth.open": [
+        {
+          "node": 39,
+          "target": "Mulut A",
+          "maxAxisDelta": 0.04878400266170502
+        }
+      ],
+      "mouth.E": [
+        {
+          "node": 39,
+          "target": "Mulut E",
+          "maxAxisDelta": 0.053999997675418854
+        }
+      ],
+      "mouth.I": [
+        {
+          "node": 39,
+          "target": "Mulut I",
+          "maxAxisDelta": 0.057999998331069946
+        }
+      ],
+      "mouth.U": [
+        {
+          "node": 39,
+          "target": "Mulut U",
+          "maxAxisDelta": 0.08976000547409058
+        }
+      ],
+      "mouth.laugh": [
+        {
+          "node": 39,
+          "target": "Mulut Tertawa",
+          "maxAxisDelta": 0.06000000238418579
+        }
+      ],
+      "mouth.FV": [
+        {
+          "node": 39,
+          "target": "Mulut F/V",
+          "maxAxisDelta": 0.04373999685049057
+        }
+      ],
+      "mouth.SZ": [
+        {
+          "node": 39,
+          "target": "Mulut S/Z",
+          "maxAxisDelta": 0.07676711678504944
+        }
+      ],
+      "mouth.teeth": [
+        {
+          "node": 39,
+          "target": "S/Z · Koreksi gigi transisi",
+          "maxAxisDelta": 0.01699995994567871
         }
       ]
     }

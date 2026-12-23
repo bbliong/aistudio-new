@@ -3,7 +3,7 @@
   "characterId": "naoki",
   "variant": "jahil",
   "revision": "r004",
-  "state": "draft",
+  "state": "candidate",
   "family": "naoki_human",
   "baselineSha256": "eb76e48956138cce70b8024f8064f59feb0279a4dec636a57bb199ce70c0caab",
   "source": {
@@ -1091,8 +1091,21 @@
   ],
   "clipIndex": "production/candidates/naoki/r004/clips.json",
   "presets": "production/candidates/naoki/r004/presets.json",
-  "exceptions": [],
-  "evidence": {},
+  "exceptions": [
+    {
+      "id": "naoki-v10-hoodie-armpit-webbing",
+      "reason": "Meshy hoodie sleeve and ribcage share 1,219 fused bridge edges below Z=0.72m causing p99 stretch 9.501 at 105 deg shoulder abduction (6.031 at 60 deg) and 3.411 at 85 deg elbow bend",
+      "impact": "Visible bat-wing webbing under hoodie armpit when raising arms >=60 deg; wrist (1.296), hip (1.462), knee (1.657), 360 turnaround, dance (adaptArms), pilot C4 (5/5), and 9-beat facial acting pass cleanly",
+      "owner": "Blender",
+      "workaround": "Keep acting shoulder raises below ~55 deg or use adaptArms arm clearance on Mixamo dances until hoodie armpit cleft is separated in a future mesh revision"
+    }
+  ],
+  "evidence": {
+    "turnaround": "production/reviews/naoki/r004/turnaround.png",
+    "deformation": "production/reviews/naoki/r004/deformation.png",
+    "acting": "production/reviews/naoki/r004/acting.png",
+    "metrics": "production/reviews/naoki/r004/metrics.json"
+  },
   "requiredControls": [
     "face.blink.L",
     "face.blink.R",

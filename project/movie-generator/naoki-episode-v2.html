@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Imajinasi Naoki · Episode Produksi Penuh (12 Karakter · Naoki r005)</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #261d16; color: #f6efe3; font: 14px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 14px; gap: 10px; }
+    #wrap { position: relative; width: min(100%, 1180px); aspect-ratio: 16 / 9; background: #f5ead9; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,.45); }
+    canvas { width: 100%; height: 100%; display: block; }
+    #hud { position: absolute; top: 10px; left: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(34,25,18,.74); color: #fff6e6; font: 600 12px ui-monospace, monospace; pointer-events: none; }
+    #caption { position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%); max-width: 86%; padding: 6px 18px; border-radius: 999px; background: rgba(38,24,14,.82); color: #fff8eb; font-size: clamp(15px, 2.2vw, 27px); font-weight: 800; text-align: center; pointer-events: none; }
+    #caption:empty { display: none; }
+    #controls { width: min(100%, 1180px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #33271e; padding: 10px 14px; border-radius: 10px; }
+    button { border: 1px solid #6b5645; background: #443529; color: #fff7ea; border-radius: 8px; padding: 7px 11px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #5a4636; }
+    #playBtn { background: #2a6b5f; border-color: #2a6b5f; }
+    #frameSlider { flex: 1; min-width: 160px; accent-color: #f3b537; }
+    #status { width: min(100%, 1180px); font-size: 12px; color: #cbbca8; }
+    body.capture { padding: 0; background: #000; }
+    body.capture #controls, body.capture #status { display: none; }
+    body.capture #wrap { width: 100vw; height: 100vh; max-width: none; border-radius: 0; }
+    body.capture #hud { display: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/project/showcase/vendor/three/three.module.js",
+        "three/examples/jsm/": "/project/showcase/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="stage" width="1280" height="720"></canvas>
+    <div id="hud">Memuat 12 karakter produksi…</div>
+    <div id="caption"></div>
+  </div>
+  <div id="controls">
+    <button id="playBtn">Putar</button>
+    <button id="modeBtn">Mode: Berakting + Audio</button>
+    <input id="frameSlider" type="range" min="1" max="2631" value="1">
+    <button data-cut="S01">Babak 1</button>
+    <button data-cut="S10">Kota Mainan</button>
+    <button data-cut="S18">Kejar Popo</button>
+    <button data-cut="S22">Ido Sedih (S22)</button>
+    <button data-cut="S27">Mahkota (S27)</button>
+    <button data-cut="S30">Foto Finale</button>
+  </div>
+  <div id="status">Memuat 12 aset produksi (Naoki r005 + 11 kucing Halo)…</div>
+  <audio id="epAudio" src="/project/movie-generator/scenes/audio/naoki-imajinasi-v2.wav" preload="none"></audio>
+  <script>
+    if (new URLSearchParams(location.search).has("capture")) document.body.classList.add("capture");
+  </script>
+  <script type="module" src="./engine/naoki_episode_v2.js"></script>
+</body>
+</html>

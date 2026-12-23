@@ -1,8 +1,14 @@
 {
   "id": "naoki",
-  "revision": "r002",
-  "blender": "5.3.1",
+  "revision": "r005",
+  "blender": "5.3.0",
   "constraints": {
+    "mixamorig:Head/PROD_GazeHeadTrack": [
+      "DAMPED_TRACK",
+      false,
+      0.44999998807907104,
+      "CTRL_GazeTarget"
+    ],
     "mixamorig:LeftForeArm/PROD_IK_Arm.L": [
       "IK",
       false,
@@ -47,53 +53,137 @@
     "pose.bones[\"mixamorig:LeftLeg\"].constraints[\"PROD_IK_Leg.L\"].influence": [
       "[\"IK_FK_Leg.L\"]"
     ],
+    "pose.bones[\"CTRL_IK_Foot.L\"].constraints[\"PROD_FootFloorLock\"].influence": [
+      "[\"FootLock.L\"]"
+    ],
     "pose.bones[\"mixamorig:RightForeArm\"].constraints[\"PROD_IK_Arm.R\"].influence": [
       "[\"IK_FK_Arm.R\"]"
     ],
     "pose.bones[\"mixamorig:RightLeg\"].constraints[\"PROD_IK_Leg.R\"].influence": [
       "[\"IK_FK_Leg.R\"]"
+    ],
+    "pose.bones[\"CTRL_IK_Foot.R\"].constraints[\"PROD_FootFloorLock\"].influence": [
+      "[\"FootLock.R\"]"
+    ],
+    "pose.bones[\"mixamorig:Spine\"].scale": [
+      "[\"SquashStretch\"]"
+    ],
+    "pose.bones[\"mixamorig:Spine2\"].scale": [
+      "[\"SquashStretch\"]"
     ]
   },
   "movedDeformBones": {
-    "CTRL_ROOT": [],
-    "CTRL_COG": [],
-    "CTRL_GazeTarget": []
+    "CTRL_ROOT": [
+      "mixamorig:Hips",
+      "mixamorig:Spine",
+      "mixamorig:Spine1",
+      "mixamorig:Spine2",
+      "mixamorig:Neck",
+      "mixamorig:Head",
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:LeftHandMiddle1",
+      "mixamorig:LeftHandMiddle2",
+      "mixamorig:LeftHandMiddle3",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandThumb2",
+      "mixamorig:LeftHandThumb3",
+      "mixamorig:RightShoulder",
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand",
+      "mixamorig:RightHandMiddle1",
+      "mixamorig:RightHandMiddle2",
+      "mixamorig:RightHandMiddle3",
+      "mixamorig:RightHandThumb1",
+      "mixamorig:RightHandThumb2",
+      "mixamorig:RightHandThumb3",
+      "mixamorig:LeftUpLeg",
+      "mixamorig:LeftLeg",
+      "mixamorig:LeftFoot",
+      "mixamorig:LeftToeBase",
+      "mixamorig:RightUpLeg",
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot",
+      "mixamorig:RightToeBase"
+    ],
+    "CTRL_COG": [
+      "mixamorig:Hips",
+      "mixamorig:Spine",
+      "mixamorig:Spine1",
+      "mixamorig:Spine2",
+      "mixamorig:Neck",
+      "mixamorig:Head",
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:LeftHandMiddle1",
+      "mixamorig:LeftHandMiddle2",
+      "mixamorig:LeftHandMiddle3",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandThumb2",
+      "mixamorig:LeftHandThumb3",
+      "mixamorig:RightShoulder",
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand",
+      "mixamorig:RightHandMiddle1",
+      "mixamorig:RightHandMiddle2",
+      "mixamorig:RightHandMiddle3",
+      "mixamorig:RightHandThumb1",
+      "mixamorig:RightHandThumb2",
+      "mixamorig:RightHandThumb3",
+      "mixamorig:LeftUpLeg",
+      "mixamorig:LeftLeg",
+      "mixamorig:LeftFoot",
+      "mixamorig:LeftToeBase",
+      "mixamorig:RightUpLeg",
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot",
+      "mixamorig:RightToeBase"
+    ],
+    "CTRL_GazeTarget": [
+      "mixamorig:Head"
+    ]
   },
   "poses": {
     "arm_raise_high": {
-      "evaluatedEdges": 1597,
-      "p99EdgeStretchRatio": 9.687,
-      "p01EdgeCompressionRatio": 0.465,
-      "maxEdgeStretchRatio": 32.168,
-      "minEdgeCompressionRatio": 0.269,
-      "severeStretchEdges": 232,
+      "evaluatedEdges": 970,
+      "p99EdgeStretchRatio": 1.746,
+      "p01EdgeCompressionRatio": 0.562,
+      "maxEdgeStretchRatio": 3.311,
+      "minEdgeCompressionRatio": 0.454,
+      "severeStretchEdges": 2,
       "pinchEdges": 0,
-      "healthy": false,
+      "healthy": true,
       "rotationErrorDeg": {
         "mixamorig:LeftArm": 0.0,
         "mixamorig:RightArm": 0.0
       }
     },
     "elbow_extreme_bend": {
-      "evaluatedEdges": 2352,
-      "p99EdgeStretchRatio": 3.669,
-      "p01EdgeCompressionRatio": 0.425,
-      "maxEdgeStretchRatio": 6.694,
-      "minEdgeCompressionRatio": 0.191,
-      "severeStretchEdges": 57,
-      "pinchEdges": 2,
-      "healthy": false,
+      "evaluatedEdges": 1414,
+      "p99EdgeStretchRatio": 1.504,
+      "p01EdgeCompressionRatio": 0.543,
+      "maxEdgeStretchRatio": 2.538,
+      "minEdgeCompressionRatio": 0.13,
+      "severeStretchEdges": 4,
+      "pinchEdges": 1,
+      "healthy": true,
       "rotationErrorDeg": {
         "mixamorig:LeftForeArm": 0.0,
         "mixamorig:RightForeArm": 0.0
       }
     },
     "wrist_twist": {
-      "evaluatedEdges": 1377,
-      "p99EdgeStretchRatio": 1.296,
-      "p01EdgeCompressionRatio": 0.714,
-      "maxEdgeStretchRatio": 1.394,
-      "minEdgeCompressionRatio": 0.648,
+      "evaluatedEdges": 1122,
+      "p99EdgeStretchRatio": 1.31,
+      "p01EdgeCompressionRatio": 0.691,
+      "maxEdgeStretchRatio": 2.272,
+      "minEdgeCompressionRatio": 0.532,
       "severeStretchEdges": 0,
       "pinchEdges": 0,
       "healthy": true,
@@ -103,9 +193,9 @@
       }
     },
     "hip_sit_squat": {
-      "evaluatedEdges": 1970,
-      "p99EdgeStretchRatio": 1.518,
-      "p01EdgeCompressionRatio": 0.561,
+      "evaluatedEdges": 1453,
+      "p99EdgeStretchRatio": 1.561,
+      "p01EdgeCompressionRatio": 0.477,
       "maxEdgeStretchRatio": 1.842,
       "minEdgeCompressionRatio": 0.236,
       "severeStretchEdges": 0,

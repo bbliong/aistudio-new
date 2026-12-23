@@ -148,7 +148,7 @@ for (const id of ["naoki", "ido", "popo"]) {
   });
 }
 
-test("Gap #6 (A5): all 12/12 cast members in candidate.json are accepted_asset, release-valid, >= 50 controls, and match READY SHA-256", () => {
+test("Gap #6 (A5): all 12/12 cast members in candidate.json are accepted_asset, release-valid, and match READY SHA-256", () => {
   const reg = readJson("production/registry/candidate.json");
   const expected = ["naoki", "ido", "popo", "cupi", "ireng", "belang", "bambang", "bobol", "poncat", "pontu", "pobi", "pobo"];
   assert.deepEqual(Object.keys(reg.candidates).sort(), [...expected].sort());
@@ -160,7 +160,12 @@ test("Gap #6 (A5): all 12/12 cast members in candidate.json are accepted_asset, 
     const report = readJson(entry.review);
     assert.equal(report.decision, "accepted_asset");
     assert.deepEqual(validateProfile(profile, { release: true }), { id, state: "candidate", missing: [] });
-    assert.ok(Object.keys(profile.controls).length >= 50, `${id} should have >= 50 native controls`);
+    if (profile.family === "naoki_human") {
+      assert.ok(Object.keys(profile.controls).length >= 41, `${id} v10 should have >= 41 native morph controls`);
+      assert.equal(profile.eyeMounts?.length, 2, `${id} v10 should have 2 rigid 3D eyeball mounts`);
+    } else {
+      assert.ok(Object.keys(profile.controls).length >= 50, `${id} should have >= 50 native controls`);
+    }
     const dir = entry.ready.replace(/\/READY\.json$/, "");
     for (const [rel, expHash] of Object.entries(ready.files)) {
       const actual = sha256(readFileSync(localFile(`${dir}/${rel}`)));

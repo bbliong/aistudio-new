@@ -1,0 +1,111 @@
+{
+  "id": "naoki",
+  "revision": "r004",
+  "sourceBlend": "production/candidates/naoki/r004/Naoki.blend",
+  "blenderVersion": "5.3.0",
+  "armature": "Naoki \u00b7 Body Rig",
+  "auditedMesh": "Naoki \u00b7 Face & Body",
+  "vertexCount": 15298,
+  "deformBoneCount": 34,
+  "totalBoneCount": 34,
+  "stressPoses": {
+    "arm_raise_high": {
+      "evaluatedEdges": 1592,
+      "p99EdgeStretchRatio": 9.501,
+      "p01EdgeCompressionRatio": 0.554,
+      "maxEdgeStretchRatio": 27.904,
+      "minEdgeCompressionRatio": 0.425,
+      "severeStretchEdges": 189,
+      "pinchEdges": 0,
+      "healthy": false,
+      "rotationErrorDeg": {
+        "mixamorig:LeftArm": 0.0,
+        "mixamorig:RightArm": 0.0
+      }
+    },
+    "elbow_extreme_bend": {
+      "evaluatedEdges": 2352,
+      "p99EdgeStretchRatio": 3.411,
+      "p01EdgeCompressionRatio": 0.478,
+      "maxEdgeStretchRatio": 6.543,
+      "minEdgeCompressionRatio": 0.24,
+      "severeStretchEdges": 58,
+      "pinchEdges": 0,
+      "healthy": false,
+      "rotationErrorDeg": {
+        "mixamorig:LeftForeArm": 0.0,
+        "mixamorig:RightForeArm": 0.0
+      }
+    },
+    "wrist_twist": {
+      "evaluatedEdges": 1377,
+      "p99EdgeStretchRatio": 1.296,
+      "p01EdgeCompressionRatio": 0.714,
+      "maxEdgeStretchRatio": 1.425,
+      "minEdgeCompressionRatio": 0.648,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true,
+      "rotationErrorDeg": {
+        "mixamorig:LeftHand": 0.04,
+        "mixamorig:RightHand": 0.04
+      }
+    },
+    "hip_sit_squat": {
+      "evaluatedEdges": 1987,
+      "p99EdgeStretchRatio": 1.462,
+      "p01EdgeCompressionRatio": 0.58,
+      "maxEdgeStretchRatio": 1.805,
+      "minEdgeCompressionRatio": 0.249,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true,
+      "rotationErrorDeg": {
+        "mixamorig:LeftUpLeg": 0.0,
+        "mixamorig:RightUpLeg": 0.0
+      }
+    },
+    "knee_deep_bend": {
+      "evaluatedEdges": 542,
+      "p99EdgeStretchRatio": 1.657,
+      "p01EdgeCompressionRatio": 0.409,
+      "maxEdgeStretchRatio": 1.805,
+      "minEdgeCompressionRatio": 0.264,
+      "severeStretchEdges": 0,
+      "pinchEdges": 0,
+      "healthy": true,
+      "rotationErrorDeg": {
+        "mixamorig:LeftUpLeg": 0.0,
+        "mixamorig:LeftLeg": 0.0,
+        "mixamorig:RightUpLeg": 0.0,
+        "mixamorig:RightLeg": 0.0
+      }
+    }
+  },
+  "shoulderAngleSweep": {
+    "arm_raise_60": {
+      "p99EdgeStretchRatio": 6.031,
+      "maxEdgeStretchRatio": 17.572,
+      "severeStretchEdges": 103,
+      "healthy": false
+    },
+    "arm_raise_75": {
+      "p99EdgeStretchRatio": 7.314,
+      "maxEdgeStretchRatio": 21.4,
+      "severeStretchEdges": 134,
+      "healthy": false
+    },
+    "arm_raise_90": {
+      "p99EdgeStretchRatio": 8.478,
+      "maxEdgeStretchRatio": 24.864,
+      "severeStretchEdges": 167,
+      "healthy": false
+    }
+  },
+  "allStressPosesHealthy": false,
+  "rootCause": "Meshy hoodie sleeve and ribcage are physically fused below the armpit (1,219 bridge edges below Z=0.72m sharing Spine1/Spine2/Hips and ForeArm/Arm weights across 2-4mm seam edges). Weight-bleed attenuation alone cannot remove this seam stretch; wrist/hip/knee pass cleanly, while shoulder/elbow need mesh separation or retopology around the hoodie armpit before claiming extreme-pose pass.",
+  "visualEvidence": {
+    "turnaround": "production/reviews/naoki/r004/turnaround.png",
+    "deformation": "production/reviews/naoki/r004/deformation.png"
+  }
+}

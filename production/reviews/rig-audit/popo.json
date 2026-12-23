@@ -1,8 +1,32 @@
 {
   "id": "popo",
   "revision": "r002",
-  "blender": "5.3.1",
+  "blender": "5.3.0",
   "constraints": {
+    "IK_Foot.L/PROD_FootFloorLock": [
+      "LIMIT_LOCATION",
+      false,
+      1.0,
+      ""
+    ],
+    "IK_Foot.R/PROD_FootFloorLock": [
+      "LIMIT_LOCATION",
+      false,
+      1.0,
+      ""
+    ],
+    "Head/PROD_GazeHeadTrack": [
+      "DAMPED_TRACK",
+      false,
+      0.44999998807907104,
+      "CTRL_GazeTarget"
+    ],
+    "Gaze/PROD_GazeEyeFollow": [
+      "COPY_LOCATION",
+      false,
+      0.25,
+      "CTRL_GazeTarget"
+    ],
     "Gaze/Limit Location": [
       "LIMIT_LOCATION",
       false,
@@ -68,25 +92,130 @@
       false,
       1.0,
       "IK_Foot.R"
-    ],
-    "IK_Foot.L/PROD_FootFloorLock": [
-      "LIMIT_LOCATION",
-      false,
-      1.0,
-      ""
-    ],
-    "IK_Foot.R/PROD_FootFloorLock": [
-      "LIMIT_LOCATION",
-      false,
-      1.0,
-      ""
     ]
   },
-  "drivers": {},
+  "drivers": {
+    "pose.bones[\"Forearm.L\"].constraints[\"IK \u2022 Hand.L\"].influence": [
+      "[\"IK_FK_Arm.L\"]"
+    ],
+    "pose.bones[\"Shin.L\"].constraints[\"IK \u2022 Foot.L\"].influence": [
+      "[\"IK_FK_Leg.L\"]"
+    ],
+    "pose.bones[\"IK_Foot.L\"].constraints[\"PROD_FootFloorLock\"].influence": [
+      "[\"FootLock.L\"]"
+    ],
+    "pose.bones[\"Forearm.R\"].constraints[\"IK \u2022 Hand.R\"].influence": [
+      "[\"IK_FK_Arm.R\"]"
+    ],
+    "pose.bones[\"Shin.R\"].constraints[\"IK \u2022 Foot.R\"].influence": [
+      "[\"IK_FK_Leg.R\"]"
+    ],
+    "pose.bones[\"IK_Foot.R\"].constraints[\"PROD_FootFloorLock\"].influence": [
+      "[\"FootLock.R\"]"
+    ],
+    "pose.bones[\"Spine\"].scale": [
+      "[\"SquashStretch\"]"
+    ],
+    "pose.bones[\"Chest\"].scale": [
+      "[\"SquashStretch\"]"
+    ]
+  },
   "movedDeformBones": {
-    "CTRL_ROOT": [],
-    "CTRL_COG": [],
-    "CTRL_GazeTarget": []
+    "CTRL_ROOT": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Head",
+      "Ear.L",
+      "EarTip.L",
+      "Ear.R",
+      "EarTip.R",
+      "Shoulder.L",
+      "UpperArm.L",
+      "Forearm.L",
+      "Hand.L",
+      "FingerThumb1.L",
+      "FingerThumb2.L",
+      "FingerIndex1.L",
+      "FingerIndex2.L",
+      "FingerMiddle1.L",
+      "FingerMiddle2.L",
+      "FingerPinky1.L",
+      "FingerPinky2.L",
+      "Shoulder.R",
+      "UpperArm.R",
+      "Forearm.R",
+      "Hand.R",
+      "FingerThumb1.R",
+      "FingerThumb2.R",
+      "FingerIndex1.R",
+      "FingerIndex2.R",
+      "FingerMiddle1.R",
+      "FingerMiddle2.R",
+      "FingerPinky1.R",
+      "FingerPinky2.R",
+      "Tail.01",
+      "Tail.02",
+      "Tail.03",
+      "Tail.04",
+      "Thigh.L",
+      "Shin.L",
+      "Foot.L",
+      "Thigh.R",
+      "Shin.R",
+      "Foot.R"
+    ],
+    "CTRL_COG": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Head",
+      "Ear.L",
+      "EarTip.L",
+      "Ear.R",
+      "EarTip.R",
+      "Shoulder.L",
+      "UpperArm.L",
+      "Forearm.L",
+      "Hand.L",
+      "FingerThumb1.L",
+      "FingerThumb2.L",
+      "FingerIndex1.L",
+      "FingerIndex2.L",
+      "FingerMiddle1.L",
+      "FingerMiddle2.L",
+      "FingerPinky1.L",
+      "FingerPinky2.L",
+      "Shoulder.R",
+      "UpperArm.R",
+      "Forearm.R",
+      "Hand.R",
+      "FingerThumb1.R",
+      "FingerThumb2.R",
+      "FingerIndex1.R",
+      "FingerIndex2.R",
+      "FingerMiddle1.R",
+      "FingerMiddle2.R",
+      "FingerPinky1.R",
+      "FingerPinky2.R",
+      "Tail.01",
+      "Tail.02",
+      "Tail.03",
+      "Tail.04",
+      "Thigh.L",
+      "Shin.L",
+      "Foot.L",
+      "Thigh.R",
+      "Shin.R",
+      "Foot.R"
+    ],
+    "CTRL_GazeTarget": [
+      "Head",
+      "Ear.L",
+      "EarTip.L",
+      "Ear.R",
+      "EarTip.R"
+    ]
   },
   "poses": {
     "arm_raise_high": {
@@ -172,7 +301,7 @@
       "healthy": true,
       "rotationErrorDeg": {
         "Tail.01": 0.0,
-        "Tail.02": 0.04,
+        "Tail.02": 0.0,
         "Tail.03": 0.0,
         "Tail.04": 0.0
       }

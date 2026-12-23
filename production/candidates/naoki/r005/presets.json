@@ -1,0 +1,12 @@
+{
+  "soft": {
+    "mouth.smile": 0.85
+  },
+  "jahil": {
+    "face.Smirk.L": 1,
+    "face.BrowOuterUp.R": 0.93
+  },
+  "surprise": {
+    "face.EyeWide": 0.7
+  }
+}

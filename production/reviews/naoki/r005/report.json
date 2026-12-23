@@ -1,0 +1,32 @@
+{
+  "ticket": "G1",
+  "id": "naoki",
+  "revision": "r005",
+  "decision": "accepted_asset",
+  "reviewedAt": "2026-12-23T20:43:00+07:00",
+  "reviewer": "Antigravity (AGY)",
+  "packageManifest": "production/candidates/naoki/r005/READY.json",
+  "profileSha256": "3d67ff1eb16b9179b070d0ea377134323b5be689146fc3462ce7ad2f20f48863",
+  "assetSha256": "54138fbe190abb7f0ee34af990fbde7c5fb0b07b098bf23d0f5e4a745dc4f763",
+  "sourceSha256": "a8f7f35ced73b971513a76e5a0f7069e85adb4144eb446320f84dfd416538d60",
+  "checks": {
+    "readyManifestHashes": true,
+    "releaseValidation": true,
+    "singleUnifiedMeshAndSkin": true,
+    "fortyOneNativeMorphsWithBakedGlobeContact": true,
+    "rigid3DEyeMounts": true,
+    "armpitWebbingEliminatedAll7PosesHealthy": true,
+    "turnaround360VisualQA": true,
+    "deformation60_90_105VisualQA": true,
+    "nineBeatActingAndBlinkVisualQA": true,
+    "previousRevisionsPreservedUntouched": true
+  },
+  "evidence": [
+    "turnaround.png",
+    "deformation.png",
+    "acting.png",
+    "deformation-audit.json",
+    "metrics.json"
+  ],
+  "issues": []
+}

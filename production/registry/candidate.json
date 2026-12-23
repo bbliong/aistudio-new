@@ -1,17 +1,17 @@
 {
   "contractVersion": "1.0",
-  "updatedAt": "2026-12-23T13:30:00+07:00",
+  "updatedAt": "2026-12-23T20:43:00+07:00",
   "candidates": {
     "naoki": {
-      "revision": "r002",
+      "revision": "r005",
       "decision": "accepted_asset",
-      "profile": "production/candidates/naoki/r002/profile.json",
-      "profileSha256": "ca6091bb78c4a3bf3d2435ca57ae7d9e05e761c6655fcaec7c7457660e9f4136",
-      "ready": "production/candidates/naoki/r002/READY.json",
-      "review": "production/reviews/naoki/r002/report.json",
-      "previousRevision": "r001",
-      "previousProfile": "production/candidates/naoki/r001/profile.json",
-      "previousProfileSha256": "e9bfc377e00705e559af196977fb11b7e3ec1172e69bd86108acf87fb99e2e3d"
+      "profile": "production/candidates/naoki/r005/profile.json",
+      "profileSha256": "3d67ff1eb16b9179b070d0ea377134323b5be689146fc3462ce7ad2f20f48863",
+      "ready": "production/candidates/naoki/r005/READY.json",
+      "review": "production/reviews/naoki/r005/report.json",
+      "previousRevision": "r004",
+      "previousProfile": "production/candidates/naoki/r004/profile.json",
+      "previousProfileSha256": "0f0b4e9cb080fcdd3ae9e7cb1a026f386f4ef93596e5c987d87d6c936e85f2e9"
     },
     "ido": {
       "revision": "r002",

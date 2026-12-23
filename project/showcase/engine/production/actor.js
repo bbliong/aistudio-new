@@ -437,6 +437,19 @@ async function verifiedGlb(loader, path, expected) {
   return loader.parseAsync(buffer, "");
 }
 
+const _libGlbCache = new Map();
+function verifiedLibGlb(loader, path, expected) {
+  const key = `${path}:${expected}`;
+  if (!_libGlbCache.has(key)) {
+    const p = verifiedGlb(loader, path, expected).catch((err) => {
+      _libGlbCache.delete(key);
+      throw err;
+    });
+    _libGlbCache.set(key, p);
+  }
+  return _libGlbCache.get(key);
+}
+
 const DEFAULT_HALO_PREVIEW = /^(AN_Popo_(06_sway|chair|run_chase|leap|49_present|back_to_side)|AN_Mixamo_Walk|EX_(shy|cry|laugh))$/;
 
 export async function loadActor(loader, profile, {
@@ -455,7 +468,7 @@ export async function loadActor(loader, profile, {
   async function loadFromLib(libId, filter, { mask = "all", adaptArms = false, rootMode = "clip_root" } = {}) {
     const lib = profile.libraries.find(l => l.id === libId);
     if (!lib) throw new Error("Missing library " + libId);
-    const source = await verifiedGlb(loader, lib.path, lib.sha256);
+    const source = await verifiedLibGlb(loader, lib.path, lib.sha256);
     const sourceNodeNames = source.parser.json.nodes.map(n => n.name ?? "");
     const selected = await indexedClips(source.parser, filter);
     for (const clip of selected) {
@@ -465,7 +478,7 @@ export async function loadActor(loader, profile, {
   }
   if (clipIndex) {
     extra.push(...await loadCuratedClips(loader, profile, clipIndex,
-      (l, p, s) => verifiedGlb(l, p, s), { includeUnreviewed }));
+      (l, p, s) => verifiedLibGlb(l, p, s), { includeUnreviewed }));
   } else {
     if (dances) {
       if (profile.family !== "mixamo_multi") throw new Error("Dance preview requires matching Jahil rig");
