@@ -92,7 +92,7 @@ export function auditClipIndex(clipIndexJson) {
  * Loads and retargets curated external library clips for a character profile,
  * auditing every clip, enforcing face-channel masking on halo_face_anims, and recording discarded tracks.
  */
-export async function loadCuratedClips(loader, profile, clipIndexJson, loadVerifiedGlb, { includeUnreviewed = false } = {}) {
+export async function loadCuratedClips(loader, profile, clipIndexJson, loadVerifiedGlb, { includeUnreviewed = false, targetDoc = null } = {}) {
   const curated = curateClipIndex(clipIndexJson).filter(
     (c) => c.library !== "internal" && (includeUnreviewed || c.status === "approved"),
   );
@@ -122,6 +122,8 @@ export async function loadCuratedClips(loader, profile, clipIndexJson, loadVerif
         mask: item.mask,
         adaptArms: item.adaptArms,
         rootMode: item.rootMode,
+        sourceDoc: source.parser.json,
+        targetDoc,
       });
       if (retargeted.discarded.length) {
         discardedReport.push({

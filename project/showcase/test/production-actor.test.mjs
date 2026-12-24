@@ -205,3 +205,45 @@ test("naoki r001 candidate passes release validation, READY manifest, and Mixamo
   inst.sample({clip:macarena.index,time:4.125});
   assert.deepEqual(inst.joints.get("Hand.L")[5].getWorldPosition(new Vector3()).toArray(),at4125);
 });
+
+test("naoki r005 eyes center without double-applied yaw divergence and dance arm clearance stays C1-smooth",async()=>{
+  const p=readJson("production/candidates/naoki/r005/profile.json");
+  for(let i=0;i<p.eyeMounts.length;i++){
+    const centeredR5=gazeRotation(p.eyeMounts[i],0,0).toArray();
+    const centeredR4=gazeRotation(v10.eyeMounts[i],0,0).toArray();
+    for(let k=0;k<4;k++) assert.ok(Math.abs(centeredR5[k]-centeredR4[k])<1e-5,`r005 eye ${i} axis ${k} diverged from r004 center`);
+  }
+  const fixture=poseFixture(loadGlb({path:p.asset.glb,sha256:p.asset.sha256}));
+  p.controls={}; p.requiredControls=[]; p.eyeMounts=undefined;
+  const lib=p.libraries.find(l=>l.id==="naoki_meshy_raw_anims");
+  const srcFixture=poseFixture(loadGlb(lib));
+  const selected=await indexedClips(srcFixture.parser,c=>/^AN_Mixamo_(GangnamStyle|MacarenaDance)$/.test(c.name));
+  const targets=new Map(Object.values(p.joints).map(refs=>[refs[0].sourceName,refs]));
+  const extra=selected.map(clip=>({...clip,adaptArms:true,tracks:clip.tracks.flatMap(track=>{
+    const refs=targets.get(srcFixture.parser.json.nodes[track.node].name);
+    return refs?refs.map(ref=>({...track,node:ref.node})):[];
+  })}));
+  const actor=await prepareActor(fixture,p,extra);
+  const inst=actor.create();
+  const armRoles=["Shoulder.L","UpperArm.L","Forearm.L","Hand.L","Shoulder.R","UpperArm.R","Forearm.R","Hand.R"];
+  for(const clip of actor.clips.filter(c=>c.adaptArms)){
+    const steps=Math.round(clip.duration*60);
+    const prevQ=new Map(), prevP=new Map();
+    for(let i=0;i<=steps;i++){
+      const t=(i/steps)*clip.duration;
+      inst.sample({clip:clip.index,time:t});
+      for(const role of armRoles){
+        const b=inst.joints.get(role)[0];
+        const q=b.quaternion.clone();
+        const pos=b.getWorldPosition(new Vector3());
+        if(prevQ.has(role)){
+          const ang=2*Math.acos(Math.min(1,Math.abs(prevQ.get(role).dot(q))))*180/Math.PI;
+          const dp=pos.distanceTo(prevP.get(role));
+          assert.ok(ang<=25,`${clip.name} ${role} snapped ${ang.toFixed(1)}deg at ${t.toFixed(3)}s`);
+          assert.ok(dp<=0.08,`${clip.name} ${role} jumped ${dp.toFixed(3)}m at ${t.toFixed(3)}s`);
+        }
+        prevQ.set(role,q); prevP.set(role,pos);
+      }
+    }
+  }
+});

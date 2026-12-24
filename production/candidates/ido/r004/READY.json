@@ -1,0 +1,34 @@
+{
+  "id": "ido",
+  "revision": "r004",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "64304fa40707569907b480999287567e2bded2b6522781ceed509aaed723d1c0",
+  "files": {
+    "Ido.blend": {
+      "bytes": 6294906,
+      "sha256": "0628672fdfb06476eec8a0559faf8e5644a7c68a2f7e9b54f15bdf1dc6846528"
+    },
+    "ido_showcase.glb": {
+      "bytes": 16295028,
+      "sha256": "a4ab1567eed54e9237e257e0e3706c60a2d04eb551ed1c8d086cb98c455dec4b"
+    },
+    "profile.json": {
+      "bytes": 42455,
+      "sha256": "64304fa40707569907b480999287567e2bded2b6522781ceed509aaed723d1c0"
+    },
+    "clips.json": {
+      "bytes": 423638,
+      "sha256": "6aab414b788d5d7d344198d7ef1f9510f76927d2b36d71fd2d65fc6510f65969"
+    },
+    "presets.json": {
+      "bytes": 2916,
+      "sha256": "4d9dd3e4d013dc42e47d0c9a9ffa6f90e225f4c56185f846897fc11996c26de4"
+    },
+    "sprite.json": {
+      "bytes": 1613,
+      "sha256": "5c18f93d2bcfe9e295baed26913852933da178e1674d8fc2d799800ce9d9f72f"
+    }
+  },
+  "updatedAt": "2026-12-24T14:08:57.614Z"
+}

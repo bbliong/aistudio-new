@@ -2,3 +2,4 @@
 production/candidates/**/profile.json text eol=lf
 production/candidates/**/clips.json text eol=lf
 production/candidates/**/presets.json text eol=lf
+production/candidates/**/gaze.json text eol=lf

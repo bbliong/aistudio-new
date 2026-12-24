@@ -1,0 +1,8 @@
+{
+  "baseRevision": "r012",
+  "style": "r012_left_arm_mirrored_to_right_with_16_bone_finger_rig",
+  "nonManifoldEdges": 0,
+  "mirrorSymmetryP95Meters": 0,
+  "fingerBonesAligned": 16,
+  "fingerLocalDeltaRemap": true
+}

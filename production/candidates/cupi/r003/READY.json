@@ -1,0 +1,34 @@
+{
+  "id": "cupi",
+  "revision": "r003",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "a95a7c05346815349008c079738f010716615540e1eeb35edad171866de53166",
+  "files": {
+    "Cupi.blend": {
+      "bytes": 6387863,
+      "sha256": "7ed28102079c7cedb90e458828fb1c1151e767b32e6d7c6c284138e6d1a093d7"
+    },
+    "cupi_showcase.glb": {
+      "bytes": 16577352,
+      "sha256": "7e3a774b011991cb2c5a4f44369ba2d9d893833e898e6831cb698e3a6aae8541"
+    },
+    "profile.json": {
+      "bytes": 43679,
+      "sha256": "a95a7c05346815349008c079738f010716615540e1eeb35edad171866de53166"
+    },
+    "clips.json": {
+      "bytes": 423639,
+      "sha256": "2e498466febe0af734bd056fbf7964a0ab7466b8211d3c76b7bbb8a9d3127a22"
+    },
+    "presets.json": {
+      "bytes": 2917,
+      "sha256": "d85f4063d09b3018930859301abc3f54fa2d2f0567e658b02e0e9b45691b1bc5"
+    },
+    "sprite.json": {
+      "bytes": 1613,
+      "sha256": "5c18f93d2bcfe9e295baed26913852933da178e1674d8fc2d799800ce9d9f72f"
+    }
+  },
+  "updatedAt": "2026-12-24T14:09:00.001Z"
+}

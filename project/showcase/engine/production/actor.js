@@ -1,7 +1,8 @@
 import { Euler, Matrix4, Quaternion, Vector3 } from "three";
-import { gazeRotation, v10Controls } from "./naoki-v10.js";
+import { gazeRotation, stabilizeV10FaceWeights, v10Controls } from "./naoki-v10.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { adaptMixamoDanceArms } from "./arm-clearance.js";
+import { bindSpriteRig } from "./sprite-rig.js";
 import { solveTwoLinkArmReach } from "./arm-reach.js";
 import { loadCuratedClips } from "./clip-index.js";
 import { bindAdditiveBlendClip, bindClip, filterClipTracks, indexedClips, retargetClip } from "./indexed-clips.js";
@@ -78,6 +79,16 @@ function instance(gltf, profile, clips) {
     src.children.forEach((child, i) => walk(child, obj.children[i], current));
   }
   walk(gltf.scene, scene);
+  if (profile.eyeMounts) {
+    for (const mount of profile.eyeMounts) {
+      const obj = nodes.get(mount.node);
+      if (obj) {
+        const centered = gazeRotation(mount, 0, 0);
+        obj.quaternion.copy(centered);
+        rest.push(() => obj.quaternion.copy(centered));
+      }
+    }
+  }
   const meshes = index => primitiveMap.get(index) ?? [];
   const joints = new Map();
   for (const [role, refs] of Object.entries(profile.joints)) {
@@ -89,6 +100,7 @@ function instance(gltf, profile, clips) {
     }
     joints.set(role, [...unique]);
   }
+  if (profile.eyeMounts) stabilizeV10FaceWeights(scene, joints);
   const controls = new Map();
   for (const [role, bindings] of Object.entries(profile.controls)) {
     const apply = bindings.flatMap(b => {
@@ -259,7 +271,10 @@ function instance(gltf, profile, clips) {
     }
   }
 
+  const sprite = bindSpriteRig(profile, joints, meshes);
   function sample({
+    spriteSquash,
+    hipsOffset,
     clip = null,
     time = 0,
     blendClip = null,
@@ -319,6 +334,10 @@ function instance(gltf, profile, clips) {
     }
 
     // Step 3: Explicit joint rotations & optional 2-link arm reach (non-cyclic)
+    if (hipsOffset) {
+      if (hipsOffset.length !== 3 || !hipsOffset.every(Number.isFinite)) fail("invalid hips offset");
+      for (const hips of joints.get("Hips")) hips.position.add(new Vector3(...hipsOffset));
+    }
     for (const [role, q] of Object.entries(rotations)) {
       if (!joints.has(role) || !q?.isQuaternion) fail("unknown joint or invalid rotation " + role);
       for (const obj of joints.get(role)) obj.quaternion.multiply(q);
@@ -347,6 +366,11 @@ function instance(gltf, profile, clips) {
       : profile.eyeMounts ? v10Controls(mergedControls) : mergedControls;
     for (const [role, value] of Object.entries(finalControls)) {
       applyControl(role, value);
+    }
+
+    if (sprite) {
+      sprite(finalControls, spriteSquash);
+      for (const target of Object.keys(profile.spriteRig.targets)) applyControl(target, finalControls[target]);
     }
 
     // Step 5: Secondary follow-through (ears & tail)
@@ -429,7 +453,7 @@ export async function prepareActor(gltf, profile, extra = []) {
 
 async function verifiedGlb(loader, path, expected) {
   if (!/^[\w./-]+\.glb$/.test(path) || path.startsWith("/") || path.includes("..")) throw new Error("Invalid model path");
-  const response = await fetch("/" + path);
+  const response = await fetch("/" + path + "?v=" + encodeURIComponent(expected));
   if (!response.ok) throw new Error("GLB " + response.status + ": " + path);
   const buffer = await response.arrayBuffer();
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", buffer)), n => n.toString(16).padStart(2, "0")).join("");
@@ -472,13 +496,15 @@ export async function loadActor(loader, profile, {
     const sourceNodeNames = source.parser.json.nodes.map(n => n.name ?? "");
     const selected = await indexedClips(source.parser, filter);
     for (const clip of selected) {
-      extra.push(retargetClip(clip, sourceNodeNames, targets, { mask, adaptArms, rootMode }));
+      extra.push(retargetClip(clip, sourceNodeNames, targets, {
+        mask, adaptArms, rootMode, sourceDoc: source.parser.json, targetDoc: gltf.parser.json,
+      }));
     }
     return selected.length;
   }
   if (clipIndex) {
     extra.push(...await loadCuratedClips(loader, profile, clipIndex,
-      (l, p, s) => verifiedLibGlb(l, p, s), { includeUnreviewed }));
+      (l, p, s) => verifiedLibGlb(l, p, s), { includeUnreviewed, targetDoc: gltf.parser.json }));
   } else {
     if (dances) {
       if (profile.family !== "mixamo_multi") throw new Error("Dance preview requires matching Jahil rig");

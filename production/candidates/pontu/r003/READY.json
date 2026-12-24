@@ -1,0 +1,34 @@
+{
+  "id": "pontu",
+  "revision": "r003",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "641cd94affcaa4f4912e4972a6869e36442a73929d6d99f31005f278f341b132",
+  "files": {
+    "Pontu.blend": {
+      "bytes": 6299091,
+      "sha256": "8603234044869fa2441180401c90e3af651eb984fd075a93f530fbee2c01cc2e"
+    },
+    "pontu_showcase.glb": {
+      "bytes": 16623420,
+      "sha256": "ae9792b9f5a9a1dc099b580c968d0c8db1959d15d3018af6d1d8d929fef6d0b9"
+    },
+    "profile.json": {
+      "bytes": 43692,
+      "sha256": "641cd94affcaa4f4912e4972a6869e36442a73929d6d99f31005f278f341b132"
+    },
+    "clips.json": {
+      "bytes": 423640,
+      "sha256": "eb9e1c0b1f95a2ee58c3d89038d576200cad69ccc94ed16a476de361577ff416"
+    },
+    "presets.json": {
+      "bytes": 2918,
+      "sha256": "09475236816c48cbc2d2d058857319697b3217e9c74dc4cc3de57190dbb72e77"
+    },
+    "sprite.json": {
+      "bytes": 1613,
+      "sha256": "5c18f93d2bcfe9e295baed26913852933da178e1674d8fc2d799800ce9d9f72f"
+    }
+  },
+  "updatedAt": "2026-12-24T14:09:02.898Z"
+}

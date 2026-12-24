@@ -1,0 +1,34 @@
+{
+  "id": "pobi",
+  "revision": "r003",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "6f12c02a603880c09094eb9943780782980cdc6e115a428228cf65fb8babceca",
+  "files": {
+    "Pobi.blend": {
+      "bytes": 6394326,
+      "sha256": "7a83dc96f8df08725fde57b803ac7eecfef20e74a343d82a2536d0db2e60d0a5"
+    },
+    "pobi_showcase.glb": {
+      "bytes": 16215860,
+      "sha256": "5b2f91b80f184bab3144c5b3abd21f1fb0509c95b32ba37511b61d13224010df"
+    },
+    "profile.json": {
+      "bytes": 36783,
+      "sha256": "6f12c02a603880c09094eb9943780782980cdc6e115a428228cf65fb8babceca"
+    },
+    "clips.json": {
+      "bytes": 423639,
+      "sha256": "0d58433483032a6fa3509325328b978b2985b4da5c21e5fdd85aed544c0b7dc7"
+    },
+    "presets.json": {
+      "bytes": 2917,
+      "sha256": "d099264e74c1bc2ab502beb128e2916e87be41a50869f2904cc7a754a446f075"
+    },
+    "sprite.json": {
+      "bytes": 1613,
+      "sha256": "5c18f93d2bcfe9e295baed26913852933da178e1674d8fc2d799800ce9d9f72f"
+    }
+  },
+  "updatedAt": "2026-12-24T14:09:01.158Z"
+}

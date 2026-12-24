@@ -57,7 +57,7 @@ function cacheControl(ext, urlPath, versioned = false) {
     return "public, max-age=604800, immutable";
   if ([".png", ".jpg", ".jpeg", ".mp4", ".webm", ".glb", ".riv", ".wasm"].includes(ext))
     return "public, max-age=86400, stale-while-revalidate=604800";
-  return "public, max-age=300, stale-while-revalidate=86400";
+  return "no-cache";
 }
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);

@@ -1,0 +1,144 @@
+{
+  "contractVersion": "1.0",
+  "characterId": "pontu",
+  "revision": "r003",
+  "presets": [
+    {
+      "id": "neutral",
+      "label": "Netral",
+      "controls": {},
+      "notes": "Base rest pose with all morphs at 0."
+    },
+    {
+      "id": "smile_warm",
+      "label": "Senyum Hangat",
+      "controls": {
+        "mouth.smile": 0.85,
+        "face.squint.L": 0.25,
+        "face.squint.R": 0.25
+      }
+    },
+    {
+      "id": "grin_playful",
+      "label": "Cengiran Ceria",
+      "controls": {
+        "mouth.grin": 0.8,
+        "face.squint.L": 0.3,
+        "face.squint.R": 0.3
+      }
+    },
+    {
+      "id": "laugh_joy",
+      "label": "Tertawa Lepas",
+      "controls": {
+        "mouth.laugh": 0.9,
+        "mouth.jawOpen": 0.35,
+        "face.squint.L": 0.55,
+        "face.squint.R": 0.55
+      }
+    },
+    {
+      "id": "menutup_diri",
+      "label": "Menutup Diri (Ragu Awal)",
+      "controls": {
+        "mouth.frown": 0.45,
+        "face.lid.L": 0.4,
+        "face.lid.R": 0.4,
+        "ear.L": -0.25,
+        "ear.R": -0.25
+      }
+    },
+    {
+      "id": "penasaran",
+      "label": "Penasaran",
+      "controls": {
+        "mouth.smile": 0.3,
+        "mouth.openO": 0.25,
+        "ear.L": 0.22,
+        "ear.R": -0.05
+      }
+    },
+    {
+      "id": "ragu",
+      "label": "Ragu / Bimbang",
+      "controls": {
+        "mouth.frown": 0.6,
+        "face.lid.L": 0.35,
+        "face.lid.R": 0.2,
+        "ear.L": -0.2,
+        "ear.R": 0.1
+      }
+    },
+    {
+      "id": "percaya_diri",
+      "label": "Percaya Diri",
+      "controls": {
+        "mouth.smile": 0.9,
+        "mouth.grin": 0.35,
+        "face.squint.L": 0.3,
+        "face.squint.R": 0.3,
+        "ear.L": 0.12,
+        "ear.R": 0.12
+      }
+    },
+    {
+      "id": "quiver_sad",
+      "label": "Gemetar / Sedih",
+      "controls": {
+        "mouth.frown": 0.75,
+        "mouth.quiver": 0.65,
+        "face.lid.L": 0.5,
+        "face.lid.R": 0.5
+      }
+    },
+    {
+      "id": "snarl_annoyed",
+      "label": "Kesal / Geram",
+      "controls": {
+        "mouth.snarl": 0.7,
+        "mouth.frown": 0.35,
+        "face.squint.L": 0.4,
+        "face.squint.R": 0.4
+      }
+    },
+    {
+      "id": "blink_closed",
+      "label": "Kedip Penuh",
+      "controls": {
+        "face.blink.L": 1,
+        "face.blink.R": 1
+      }
+    },
+    {
+      "id": "paw_open",
+      "label": "Telapak Buka",
+      "controls": {
+        "paw.Buka.L": 1,
+        "paw.Buka.R": 1
+      }
+    },
+    {
+      "id": "paw_point_right",
+      "label": "Telapak Tunjuk Kanan",
+      "controls": {
+        "paw.Tunjuk.R": 1,
+        "paw.Genggam.L": 0.5
+      }
+    },
+    {
+      "id": "paw_fist",
+      "label": "Telapak Kepal",
+      "controls": {
+        "paw.Kepal.L": 1,
+        "paw.Kepal.R": 1
+      }
+    },
+    {
+      "id": "mbp_seal",
+      "label": "Katup Bibir M/B/P",
+      "controls": {
+        "mouth.mbp": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "bobol",
+  "revision": "r003",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "5cec4164597cf97bec364a8323f938996df8011e31b6fe021e62504e8ab4507b",
+  "files": {
+    "Bobol.blend": {
+      "bytes": 6459500,
+      "sha256": "a71ad2de3e595cb16b6361834ce427be4d185ab5fd744aa058228a21c86af8df"
+    },
+    "bobol_showcase.glb": {
+      "bytes": 11144988,
+      "sha256": "cff33ca8643592719bb014d6f4ed2a17cc7fa73b65707be9c3eaa3dcff080369"
+    },
+    "profile.json": {
+      "bytes": 42264,
+      "sha256": "5cec4164597cf97bec364a8323f938996df8011e31b6fe021e62504e8ab4507b"
+    },
+    "clips.json": {
+      "bytes": 423640,
+      "sha256": "91b7d8fbc3ac3bac7583723cf6d43aaa5bc564e09acac157ba18e617f9edca73"
+    },
+    "presets.json": {
+      "bytes": 2918,
+      "sha256": "41854068e598b1f46d96798d082a0cf03f92342431be4675736cd0cfa23f6c65"
+    },
+    "sprite.json": {
+      "bytes": 1613,
+      "sha256": "5c18f93d2bcfe9e295baed26913852933da178e1674d8fc2d799800ce9d9f72f"
+    }
+  },
+  "updatedAt": "2026-12-24T14:08:59.410Z"
+}

@@ -80,10 +80,100 @@ function makeInPlaceTrack(track) {
   return { ...track, source: copy };
 }
 
-export function retargetClip(clip, sourceNodeNames, targets, { mask = "all", adaptArms = false, rootMode = "clip_root", morphTargets = null } = {}) {
+function computeRestWorldQuats(doc) {
+  const nodes = doc?.nodes ?? [];
+  const parent = new Array(nodes.length).fill(-1);
+  for (let i = 0; i < nodes.length; i++) {
+    for (const c of nodes[i].children ?? []) parent[c] = i;
+  }
+  const localQ = nodes.map(n => new Quaternion(...(n.rotation ?? [0, 0, 0, 1])).normalize());
+  const localT = nodes.map(n => n.translation ?? [0, 0, 0]);
+  const worldQ = new Array(nodes.length);
+  function getW(i) {
+    if (worldQ[i]) return worldQ[i];
+    worldQ[i] = parent[i] >= 0 ? getW(parent[i]).clone().multiply(localQ[i]).normalize() : localQ[i].clone();
+    return worldQ[i];
+  }
+  for (let i = 0; i < nodes.length; i++) getW(i);
+  return { parent, localQ, localT, worldQ };
+}
+
+function remapTranslationTrackRestOffset(track, srcRest, srcNode, tgtRest, tgtNode) {
+  const sT = srcRest.localT[srcNode];
+  const tT = tgtRest.localT[tgtNode];
+  const dx = tT[0] - sT[0], dy = tT[1] - sT[1], dz = tT[2] - sT[2];
+  if (dx * dx + dy * dy + dz * dz < 1e-10) return track;
+  const src = track.source;
+  const vals = new Float32Array(src.values.length);
+  for (let i = 0; i < vals.length; i += 3) {
+    vals[i] = src.values[i] + dx;
+    vals[i + 1] = src.values[i + 1] + dy;
+    vals[i + 2] = src.values[i + 2] + dz;
+  }
+  const copy = new VectorKeyframeTrack(src.name, new Float32Array(src.times), vals, src.getInterpolation());
+  return { ...track, source: copy };
+}
+
+function remapFingerLocalDelta(track, srcRest, srcNode, tgtRest, tgtNode) {
+  const sL = srcRest.localQ[srcNode];
+  const tL = tgtRest.localQ[tgtNode];
+  // q_tgt = tL * inv(sL) * q_src -> preserves exact local curl/spread delta around finger's own palm plane!
+  const sLInv = sL.clone().invert();
+  if (Math.abs(tL.dot(sL)) > 0.99999) return track;
+  const src = track.source;
+  const vals = new Float32Array(src.values.length);
+  const q = new Quaternion();
+  for (let i = 0; i < vals.length; i += 4) {
+    q.set(src.values[i], src.values[i + 1], src.values[i + 2], src.values[i + 3]).normalize();
+    q.premultiply(sLInv).premultiply(tL).normalize();
+    if (i > 0 && (vals[i - 4] * q.x + vals[i - 3] * q.y + vals[i - 2] * q.z + vals[i - 1] * q.w) < 0) {
+      q.set(-q.x, -q.y, -q.z, -q.w);
+    }
+    vals[i] = q.x; vals[i + 1] = q.y; vals[i + 2] = q.z; vals[i + 3] = q.w;
+  }
+  const copy = new QuaternionKeyframeTrack(src.name, new Float32Array(src.times), vals, src.getInterpolation());
+  return { ...track, source: copy };
+}
+
+function remapRotationTrackRestBasis(track, srcRest, srcNode, tgtRest, tgtNode) {
+  const sp = srcRest.parent[srcNode];
+  const tp = tgtRest.parent[tgtNode];
+  const sPW = sp >= 0 ? srcRest.worldQ[sp] : new Quaternion();
+  const tPW = tp >= 0 ? tgtRest.worldQ[tp] : new Quaternion();
+  const sW = srcRest.worldQ[srcNode];
+  const tW = tgtRest.worldQ[tgtNode];
+  // L = inv(tPW) * sPW, R = inv(sW) * tW -> q_tgt = L * q_src * R
+  const L = tPW.clone().invert().multiply(sPW).normalize();
+  const R = sW.clone().invert().multiply(tW).normalize();
+  if (Math.abs(L.w) > 0.99999 && Math.abs(R.w) > 0.99999) return track;
+  const src = track.source;
+  const vals = new Float32Array(src.values.length);
+  const q = new Quaternion();
+  for (let i = 0; i < vals.length; i += 4) {
+    q.set(src.values[i], src.values[i + 1], src.values[i + 2], src.values[i + 3]).normalize();
+    q.premultiply(L).multiply(R).normalize();
+    if (i > 0 && (vals[i - 4] * q.x + vals[i - 3] * q.y + vals[i - 2] * q.z + vals[i - 1] * q.w) < 0) {
+      q.set(-q.x, -q.y, -q.z, -q.w);
+    }
+    vals[i] = q.x; vals[i + 1] = q.y; vals[i + 2] = q.z; vals[i + 3] = q.w;
+  }
+  const copy = new QuaternionKeyframeTrack(src.name, new Float32Array(src.times), vals, src.getInterpolation());
+  return { ...track, source: copy };
+}
+
+export function retargetClip(clip, sourceNodeNames, targets, {
+  mask = "all",
+  adaptArms = false,
+  rootMode = "clip_root",
+  morphTargets = null,
+  sourceDoc = null,
+  targetDoc = null,
+} = {}) {
   const filtered = filterClipTracks(clip, sourceNodeNames, mask);
   const discarded = [...(filtered.discarded ?? [])];
   const tracks = [];
+  const srcRest = sourceDoc && targetDoc ? computeRestWorldQuats(sourceDoc) : null;
+  const tgtRest = sourceDoc && targetDoc ? computeRestWorldQuats(targetDoc) : null;
   for (const track of filtered.tracks) {
     const name = sourceNodeNames[track.node] ?? "";
     if (track.path === "weights") {
@@ -103,7 +193,19 @@ export function retargetClip(clip, sourceNodeNames, targets, { mask = "all", ada
     const prepared = rootMode === "in_place" && track.path === "translation" && ROOT_NODE_PATTERN.test(name)
       ? makeInPlaceTrack(track)
       : track;
-    for (const ref of refs) tracks.push({ ...prepared, node: ref.node });
+    for (const ref of refs) {
+      if (srcRest && tgtRest && /^Finger/i.test(name) && (prepared.path === "translation" || prepared.path === "scale")) {
+        continue;
+      }
+      const aligned = srcRest && tgtRest && prepared.path === "rotation"
+        ? (/^Finger/i.test(name)
+            ? remapFingerLocalDelta(prepared, srcRest, track.node, tgtRest, ref.node)
+            : remapRotationTrackRestBasis(prepared, srcRest, track.node, tgtRest, ref.node))
+        : (srcRest && tgtRest && prepared.path === "translation" && !ROOT_NODE_PATTERN.test(name)
+            ? remapTranslationTrackRestOffset(prepared, srcRest, track.node, tgtRest, ref.node)
+            : prepared);
+      tracks.push({ ...aligned, node: ref.node });
+    }
   }
   return { ...filtered, adaptArms, rootMode, tracks, discarded };
 }

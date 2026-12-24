@@ -1,0 +1,34 @@
+{
+  "id": "poncat",
+  "revision": "r003",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "92c70b18d7c56594617ffc82c669386fcb190bbf8baafe33db65ad78dc547c25",
+  "files": {
+    "Poncat.blend": {
+      "bytes": 6279613,
+      "sha256": "1ee0ca7abe4fac9802154227e7f543d6bca5aefb68c90d29e8fddf10436cdce1"
+    },
+    "poncat_showcase.glb": {
+      "bytes": 16520796,
+      "sha256": "66b04db68061242e51a2b8ce24ab4012e2363f00ef8bd1fc439827c41438f10b"
+    },
+    "profile.json": {
+      "bytes": 38991,
+      "sha256": "92c70b18d7c56594617ffc82c669386fcb190bbf8baafe33db65ad78dc547c25"
+    },
+    "clips.json": {
+      "bytes": 423641,
+      "sha256": "fbb4dfd13c54ee9fbd8cb362453d9fbf925170370e94efc6ed95ccc579c75867"
+    },
+    "presets.json": {
+      "bytes": 2919,
+      "sha256": "ccdf41d675a9897841be87bb88bfb774312ad0311b9b7f0173d2f22f1950e848"
+    },
+    "sprite.json": {
+      "bytes": 1613,
+      "sha256": "5c18f93d2bcfe9e295baed26913852933da178e1674d8fc2d799800ce9d9f72f"
+    }
+  },
+  "updatedAt": "2026-12-24T14:09:02.321Z"
+}

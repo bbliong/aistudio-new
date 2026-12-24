@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+const resolve = path => new URL("../../../" + path, import.meta.url);
 import { evaluateEpisodeV2Frame } from "../engine/naoki_episode_v2_eval.js";
 
 const scene = JSON.parse(readFileSync(resolve("project/movie-generator/scenes/three/naoki-imajinasi-v2.json"), "utf8"));

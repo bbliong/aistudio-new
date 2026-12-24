@@ -1,0 +1,34 @@
+{
+  "id": "ireng",
+  "revision": "r003",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "56537c6e0aed9dde6c3c7069d113d325986db1781e09a27f28b4d850449e3e4d",
+  "files": {
+    "Ireng.blend": {
+      "bytes": 6249326,
+      "sha256": "0ba4237b0b17a2ab661231370c306ab0d85346a356589e5bdfb40bdef12bd795"
+    },
+    "ireng_showcase.glb": {
+      "bytes": 16459492,
+      "sha256": "0e8141add442c87728a35671219ff1dab3078222b00abfc9d40c735285f0d0be"
+    },
+    "profile.json": {
+      "bytes": 37147,
+      "sha256": "56537c6e0aed9dde6c3c7069d113d325986db1781e09a27f28b4d850449e3e4d"
+    },
+    "clips.json": {
+      "bytes": 423640,
+      "sha256": "e2be1da92f2176132736af0c9d59129c5aff7752199bdeba0a7528008f219979"
+    },
+    "presets.json": {
+      "bytes": 2918,
+      "sha256": "0850dfda6acc8597c97ed9d149b96495f7c26c40402a5608b0bd0cfd1159ed45"
+    },
+    "sprite.json": {
+      "bytes": 1613,
+      "sha256": "5c18f93d2bcfe9e295baed26913852933da178e1674d8fc2d799800ce9d9f72f"
+    }
+  },
+  "updatedAt": "2026-12-24T14:09:00.565Z"
+}

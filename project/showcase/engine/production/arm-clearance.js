@@ -2,6 +2,17 @@ import { Quaternion, Vector3 } from "three";
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
+function smoothstep(edge0, edge1, x) {
+  const t = clamp((x - edge0) / (edge1 - edge0));
+  return t * t * (3 - 2 * t);
+}
+
+// C1-continuous smooth maximum: equals a when a >= b + k, strictly >= max(a, b).
+function smax(a, b, k) {
+  const h = clamp(0.5 + (0.5 * (b - a)) / k, 0, 1);
+  return a + (b - a) * h + k * h * (1 - h);
+}
+
 function aimBone(bone, fromW, toW, currEndW) {
   const currDir = currEndW.clone().sub(fromW);
   const nextDir = toW.clone().sub(fromW);
@@ -13,61 +24,86 @@ function aimBone(bone, fromW, toW, currEndW) {
   bone.updateMatrixWorld(true);
 }
 
-function pushOutTorsoXZ(ps, sideSign, rx = 0.43, rz = 0.39) {
+// C1-smooth radial push-out from torso XZ ellipse with smooth vertical fade.
+function pushOutTorsoXZ(ps, sideSign, rx = 0.37, rz = 0.34) {
+  const yWeight = smoothstep(-0.24, -0.15, ps.y) * (1 - smoothstep(0.52, 0.62, ps.y));
+  if (yWeight <= 1e-5) return ps;
   const cz = 0.01;
   const nx = ps.x / rx;
   const nz = (ps.z - cz) / rz;
   const d = Math.hypot(nx, nz);
-  const softStart = 1.06;
-  if (d >= softStart) return ps;
-  const u = clamp((softStart - d) / softStart);
-  const targetD = Math.max(d, 1.04 + 0.02 * (1 - u) * (1 - u));
-  let vx = nx;
-  let vz = nz;
-  const isFront = ps.z >= 0.14 && Math.abs(ps.x) < 0.30;
-  if (!isFront) {
-    vx = sideSign * Math.max(0.90, Math.abs(nx));
-    vz = clamp(nz, -0.10, 0.35);
+  const targetD = smax(d, 1.03, 0.22);
+  if (targetD <= d + 1e-6) return ps;
+
+  // Offset interior pole opposite the arm's side and behind spine center so
+  // front-chest crossings glide forward while side poses glide smoothly outward.
+  const px = -sideSign * 0.14;
+  const pz = -0.18;
+  let dx = nx - px;
+  let dz = nz - pz;
+  const dLen = Math.hypot(dx, dz);
+  if (dLen < 1e-5) {
+    dx = sideSign * 0.7;
+    dz = 0.714;
   } else {
-    if (vx * sideSign < 0.32) vx = sideSign * 0.40;
-    vz = Math.max(0.88, nz);
+    dx /= dLen;
+    dz /= dLen;
   }
-  const vLen = Math.hypot(vx, vz) || 1;
-  return ps.clone().set((vx / vLen) * targetD * rx, ps.y, cz + (vz / vLen) * targetD * rz);
+  const b = nx * dx + nz * dz;
+  const c = d * d - targetD * targetD;
+  const t = -b + Math.sqrt(Math.max(0, b * b - c));
+  const outX = (nx + t * dx) * rx;
+  const outZ = cz + (nz + t * dz) * rz;
+  return ps.clone().set(
+    ps.x + (outX - ps.x) * yWeight,
+    ps.y,
+    ps.z + (outZ - ps.z) * yWeight,
+  );
 }
 
-function pushOutHeadEllipsoid(ph, sideSign, rx = 0.47, ry = 0.36, rz = 0.47) {
+// C1-smooth radial push-out from head ellipsoid (clears chibi cheeks and ears).
+function pushOutHeadEllipsoid(ph, sideSign, rx = 0.43, ry = 0.34, rz = 0.44) {
   const cx = 0;
-  const cy = 0.30;
-  const cz = 0.02;
+  const cy = 0.28;
+  const cz = 0.01;
   const nx = (ph.x - cx) / rx;
   const ny = (ph.y - cy) / ry;
   const nz = (ph.z - cz) / rz;
   const d = Math.hypot(nx, ny, nz);
-  const softStart = 1.06;
-  if (d >= softStart) return ph;
-  const u = clamp((softStart - d) / softStart);
-  const targetD = Math.max(d, 1.04 + 0.02 * (1 - u) * (1 - u));
-  let vx = nx;
-  const vy = ny;
-  let vz = nz;
-  if (vx * sideSign < 0.45) vx = sideSign * 0.65;
-  if (vz < 0.18) vz = 0.18;
-  const vLen = Math.hypot(vx, vy, vz) || 1;
+  const targetD = smax(d, 1.03, 0.22);
+  if (targetD <= d + 1e-6) return ph;
+
+  const px = -sideSign * 0.16;
+  const py = -0.04;
+  const pz = -0.18;
+  let dx = nx - px;
+  let dy = ny - py;
+  let dz = nz - pz;
+  const dLen = Math.hypot(dx, dy, dz);
+  if (dLen < 1e-5) {
+    dx = sideSign * 0.7;
+    dy = 0.1;
+    dz = 0.7;
+  } else {
+    dx /= dLen;
+    dy /= dLen;
+    dz /= dLen;
+  }
+  const b = nx * dx + ny * dy + nz * dz;
+  const c = d * d - targetD * targetD;
+  const t = -b + Math.sqrt(Math.max(0, b * b - c));
   return ph.clone().set(
-    cx + (vx / vLen) * targetD * rx,
-    cy + (vy / vLen) * targetD * ry,
-    cz + (vz / vLen) * targetD * rz,
+    cx + (nx + t * dx) * rx,
+    cy + (ny + t * dy) * ry,
+    cz + (nz + t * dz) * rz,
   );
 }
 
-function clearBodyPoint(worldP, spine, head, sideSign, torsoRx = 0.43) {
+function clearBodyPoint(worldP, spine, head, sideSign, torsoRx = 0.37, torsoRz = 0.34) {
   const sScale = spine.getWorldScale(new Vector3()).x || 1;
   const hScale = head.getWorldScale(new Vector3()).x || 1;
   let ps = spine.worldToLocal(worldP.clone()).multiplyScalar(sScale);
-  if (ps.y > -0.18 && ps.y < 0.56) {
-    ps = pushOutTorsoXZ(ps, sideSign, torsoRx, 0.39);
-  }
+  ps = pushOutTorsoXZ(ps, sideSign, torsoRx, torsoRz);
   const worldAfterTorso = spine.localToWorld(ps.divideScalar(sScale));
   let ph = head.worldToLocal(worldAfterTorso.clone()).multiplyScalar(hScale);
   ph = pushOutHeadEllipsoid(ph, sideSign);
@@ -75,8 +111,9 @@ function clearBodyPoint(worldP, spine, head, sideSign, torsoRx = 0.43) {
 }
 
 /**
- * Adapts human Mixamo dance arm trajectories onto Naoki Jahil's chibi proportions
- * so raised hands clear the wide cheeks/head and low swings clear the puffy hoodie.
+ * Smoothly adapts adult Mixamo dance arm trajectories onto Naoki's chibi proportions
+ * so raised hands clear the wide cheeks/head and low swings clear the puffy hoodie
+ * without any single-frame discontinuities or snapping.
  */
 export function adaptMixamoDanceArms(joints, skinCount) {
   const wp = (b) => b.getWorldPosition(new Vector3());
@@ -89,11 +126,9 @@ export function adaptMixamoDanceArms(joints, skinCount) {
     if (!spine || !head || !uaL || !uaR) continue;
     if (spine.getWorldScale(new Vector3()).x < 0.01) continue;
 
-    // Measure character-space up/right/front using Spine local axes in world space so stage scale & yaw work cleanly
     const spineQ = spine.getWorldQuaternion(new Quaternion());
     const right = new Vector3(1, 0, 0).applyQuaternion(spineQ).normalize();
     const up = new Vector3(0, 1, 0).applyQuaternion(spineQ).normalize();
-    const front = new Vector3(0, 0, 1).applyQuaternion(spineQ).normalize();
 
     for (const [side, sign] of [["L", 1], ["R", -1]]) {
       const sh = get("Shoulder." + side);
@@ -110,54 +145,51 @@ export function adaptMixamoDanceArms(joints, skinCount) {
       const pW0 = wp(hd);
       const totalLen = Math.max(1e-4, pE0.distanceTo(pS) + pW0.distanceTo(pE0));
       const reachDir = pW0.clone().sub(pS).divideScalar(totalLen);
-      const high = clamp((reachDir.dot(up) - 0.05) * 3.0);
-      const low = clamp((-reachDir.dot(up) - 0.25) * 2.5);
+      const high = smoothstep(0.05, 0.48, reachDir.dot(up));
 
-      if (high > 0.01) {
+      if (high > 1e-4) {
         const shLen = pS.distanceTo(pSh);
-        const targetShEnd = pS.clone().addScaledVector(out, 0.03 * high * shLen / 0.18).addScaledVector(up, 0.045 * high * shLen / 0.18);
+        const targetShEnd = pS.clone()
+          .addScaledVector(out, 0.025 * high * (shLen / 0.18))
+          .addScaledVector(up, 0.035 * high * (shLen / 0.18));
         aimBone(sh, pSh, targetShEnd, pS);
       }
 
-      const pS1 = wp(ua);
-      const pE1 = wp(fa);
-      const uDir = pE1.clone().sub(pS1).normalize();
-      if (-uDir.dot(out) > -0.15 || high > 0.1) {
-        const targetOut = 0.28 + 0.52 * high + 0.15 * low;
-        if (uDir.dot(out) < targetOut) uDir.addScaledVector(out, targetOut - uDir.dot(out));
-        if (uDir.dot(front) < 0.25 * (1 - high) && high < 0.5) {
-          uDir.addScaledVector(front, Math.max(0, 0.35 - uDir.dot(front)) * 0.5);
+      // Gently open upper arm outward when raising near the wide cheeks/ears.
+      if (high > 1e-4) {
+        const pS1 = wp(ua);
+        const pE1 = wp(fa);
+        const uDir = pE1.clone().sub(pS1).normalize();
+        const wantOut = 0.20 + 0.34 * high;
+        const shortfall = smax(wantOut - uDir.dot(out), 0, 0.12);
+        if (shortfall > 1e-4) {
+          uDir.addScaledVector(out, shortfall * high).normalize();
+          aimBone(ua, pS1, pS1.clone().add(uDir), pE1);
         }
-        aimBone(ua, pS1, pS1.clone().add(uDir), pE1);
       }
 
+      // Pass 1: Smooth elbow clearance against hoodie and head.
+      const pS2 = wp(ua);
       const pE2 = wp(fa);
-      const pW2 = wp(hd);
-      const lDir = pW2.clone().sub(pE2).normalize();
-      if (high > 0.1) {
-        const wantOut = 0.25 * high;
-        if (lDir.dot(out) < wantOut) lDir.addScaledVector(out, wantOut - lDir.dot(out));
-        if (lDir.dot(front) < 0.15) lDir.addScaledVector(front, 0.15 - lDir.dot(front));
-        aimBone(fa, pE2, pE2.clone().add(lDir), pW2);
+      const pECl = clearBodyPoint(pE2, spine, head, sign, 0.35, 0.32);
+      if (pECl.distanceToSquared(pE2) > 1e-8) {
+        aimBone(ua, pS2, pECl, pE2);
       }
 
-      const pS3 = wp(ua);
-      const pE3 = wp(fa);
-      const pECl = clearBodyPoint(pE3, spine, head, sign, 0.42);
-      if (pECl.distanceToSquared(pE3) > 1e-7) aimBone(ua, pS3, pECl, pE3);
-
-      const pE4 = wp(fa);
-      const pW4 = wp(hd);
-      const pTip4 = wp(mid);
-      const faLen = pW4.distanceTo(pE4) || 0.153;
-      const pWCl = clearBodyPoint(pW4, spine, head, sign, 0.44);
-      const pTipCl = clearBodyPoint(pTip4, spine, head, sign, 0.45);
-      const dW = pWCl.distanceToSquared(pW4);
-      const dTip = pTipCl.distanceToSquared(pTip4);
-      if (Math.max(dW, dTip) > 1e-7) {
-        const toPt = dTip > dW ? pTipCl : pWCl;
-        const dir = toPt.clone().sub(pE4).normalize().multiplyScalar(faLen);
-        aimBone(fa, pE4, pE4.clone().add(dir), pW4);
+      // Pass 2: Smooth wrist + fingertip clearance (each aims its own bone endpoint).
+      for (let iter = 0; iter < 2; iter++) {
+        const pE = wp(fa);
+        const pW = wp(hd);
+        const pWCl = clearBodyPoint(pW, spine, head, sign, 0.37, 0.34);
+        if (pWCl.distanceToSquared(pW) > 1e-8) {
+          aimBone(fa, pE, pWCl, pW);
+        }
+        const pEAfter = wp(fa);
+        const pTip = wp(mid);
+        const pTipCl = clearBodyPoint(pTip, spine, head, sign, 0.37, 0.34);
+        if (pTipCl.distanceToSquared(pTip) > 1e-8) {
+          aimBone(fa, pEAfter, pTipCl, pTip);
+        }
       }
     }
   }

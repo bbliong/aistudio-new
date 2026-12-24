@@ -1,0 +1,34 @@
+{
+  "id": "belang",
+  "revision": "r003",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "213ef70e4cf641069deedc6b6f9203aacfeee0c726cba54abfe9a906e79c99e6",
+  "files": {
+    "Belang.blend": {
+      "bytes": 6423172,
+      "sha256": "fccdf26389c5a57b9a32e524327cda766bfc589d26f38ef2e397716875da0c5c"
+    },
+    "belang_showcase.glb": {
+      "bytes": 16674600,
+      "sha256": "e4bee4cfd6b09d220483792911c696da84215acca8a14015faac019175ae4a7e"
+    },
+    "profile.json": {
+      "bytes": 43261,
+      "sha256": "213ef70e4cf641069deedc6b6f9203aacfeee0c726cba54abfe9a906e79c99e6"
+    },
+    "clips.json": {
+      "bytes": 423641,
+      "sha256": "89efce464c7642fc8f692e18f6d3daa5d220f05acaa61ca03097f6f27f44e59f"
+    },
+    "presets.json": {
+      "bytes": 2919,
+      "sha256": "c95ed9b7ebe4370167014b46035a1e7170ff4d1f3d4e564db1e3aa30bf52b6bc"
+    },
+    "sprite.json": {
+      "bytes": 1613,
+      "sha256": "5c18f93d2bcfe9e295baed26913852933da178e1674d8fc2d799800ce9d9f72f"
+    }
+  },
+  "updatedAt": "2026-12-24T14:08:58.777Z"
+}

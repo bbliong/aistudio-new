@@ -1,0 +1,779 @@
+{
+  "revision": "r016",
+  "characterId": "popo",
+  "duration": 70,
+  "fps": 30,
+  "cuts": [
+    {
+      "label": "Tenang & Fokus",
+      "start": 0,
+      "end": 10.8,
+      "id": "K01"
+    },
+    {
+      "label": "Percaya Diri",
+      "start": 10.8,
+      "end": 20.65,
+      "id": "K02"
+    },
+    {
+      "label": "Terkejut",
+      "start": 20.65,
+      "end": 28.45,
+      "id": "K03"
+    },
+    {
+      "label": "Marah & Berapi-api",
+      "start": 28.45,
+      "end": 38.1,
+      "id": "K04"
+    },
+    {
+      "label": "Cemas & Kewalahan",
+      "start": 38.1,
+      "end": 47.7,
+      "id": "K05"
+    },
+    {
+      "label": "Sedih & Lelah",
+      "start": 47.7,
+      "end": 58.35,
+      "id": "K06"
+    },
+    {
+      "label": "Senang & Hormat",
+      "start": 58.35,
+      "end": 70,
+      "id": "K07"
+    }
+  ],
+  "transcript": [
+    {
+      "id": "K01.1",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K01",
+      "voiceName": null,
+      "voiceStyle": "Dalam, tenang",
+      "start": 0.45,
+      "end": 4.05,
+      "text": "Kunci dari kungfu sejati bukan cuma soal otot..."
+    },
+    {
+      "id": "K01.2",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K01",
+      "voiceName": null,
+      "voiceStyle": "Dalam, tenang",
+      "start": 4.4,
+      "end": 6.95,
+      "text": "tapi soal ketenangan pikiran."
+    },
+    {
+      "id": "K01.3",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K01",
+      "voiceName": null,
+      "voiceStyle": "Dalam, tenang",
+      "start": 7.25,
+      "end": 8.38,
+      "text": "Tarik napas,"
+    },
+    {
+      "id": "K01.4",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K01",
+      "voiceName": null,
+      "voiceStyle": "Dalam, tenang",
+      "start": 8.85,
+      "end": 10.48,
+      "text": "rasakan alirannya."
+    },
+    {
+      "id": "K02.1",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K02",
+      "voiceName": null,
+      "voiceStyle": "Sedikit sombong",
+      "start": 11,
+      "end": 13.1,
+      "text": "Coba lihat kecepatan ini!"
+    },
+    {
+      "id": "K02.2",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K02",
+      "voiceName": null,
+      "voiceStyle": "Sedikit sombong",
+      "start": 13.55,
+      "end": 16,
+      "text": "Dengan latihan bertahun-tahun,"
+    },
+    {
+      "id": "K02.3",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K02",
+      "voiceName": null,
+      "voiceStyle": "Sedikit sombong",
+      "start": 16.28,
+      "end": 18.22,
+      "text": "tidak ada serangan yang bisa"
+    },
+    {
+      "id": "K02.4",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K02",
+      "voiceName": null,
+      "voiceStyle": "Sedikit sombong",
+      "start": 18.24,
+      "end": 20.4,
+      "text": "menyentuhku begitu saja."
+    },
+    {
+      "id": "K03.1",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K03",
+      "voiceName": null,
+      "voiceStyle": "Spontan, terperanjat",
+      "start": 20.92,
+      "end": 21.62,
+      "text": "Whoa!"
+    },
+    {
+      "id": "K03.2",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K03",
+      "voiceName": null,
+      "voiceStyle": "Spontan, terperanjat",
+      "start": 21.85,
+      "end": 23.12,
+      "text": "Tunggu dulu—"
+    },
+    {
+      "id": "K03.3",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K03",
+      "voiceName": null,
+      "voiceStyle": "Spontan, terperanjat",
+      "start": 23.13,
+      "end": 25.88,
+      "text": "dari mana datangnya serangan barusan?!"
+    },
+    {
+      "id": "K03.4",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K03",
+      "voiceName": null,
+      "voiceStyle": "Spontan, terperanjat",
+      "start": 26.14,
+      "end": 28.14,
+      "text": "Hampir saja kena wajahku!"
+    },
+    {
+      "id": "K04.1",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K04",
+      "voiceName": null,
+      "voiceStyle": "Lantang",
+      "start": 28.8,
+      "end": 31.15,
+      "text": "Oh, jadi begitu caramu bermain?!"
+    },
+    {
+      "id": "K04.2",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K04",
+      "voiceName": null,
+      "voiceStyle": "Lantang",
+      "start": 31.48,
+      "end": 34.05,
+      "text": "Jangan pernah remehkan jurusku!"
+    },
+    {
+      "id": "K04.3",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K04",
+      "voiceName": null,
+      "voiceStyle": "Lantang",
+      "start": 34.35,
+      "end": 36.7,
+      "text": "Terima serangan balasan ini—"
+    },
+    {
+      "id": "K04.4",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K04",
+      "voiceName": null,
+      "voiceStyle": "Lantang",
+      "start": 36.8,
+      "end": 37.78,
+      "text": "Hyaaah!"
+    },
+    {
+      "id": "K05.1",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K05",
+      "voiceName": null,
+      "voiceStyle": "Terengah-engah",
+      "start": 38.36,
+      "end": 39.38,
+      "text": "Aduh..."
+    },
+    {
+      "id": "K05.2",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K05",
+      "voiceName": null,
+      "voiceStyle": "Terengah-engah",
+      "start": 39.48,
+      "end": 41.07,
+      "text": "kuat banget tenaganya!"
+    },
+    {
+      "id": "K05.3",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K05",
+      "voiceName": null,
+      "voiceStyle": "Terengah-engah",
+      "start": 41.47,
+      "end": 43.62,
+      "text": "Kuda-kudaku mulai goyah,"
+    },
+    {
+      "id": "K05.4",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K05",
+      "voiceName": null,
+      "voiceStyle": "Terengah-engah",
+      "start": 43.88,
+      "end": 47.32,
+      "text": "gimana caranya aku membalikkan keadaan ini?"
+    },
+    {
+      "id": "K06.1",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K06",
+      "voiceName": null,
+      "voiceStyle": "Pelan",
+      "start": 48.16,
+      "end": 49.06,
+      "text": "Huh..."
+    },
+    {
+      "id": "K06.2",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K06",
+      "voiceName": null,
+      "voiceStyle": "Pelan",
+      "start": 49.6,
+      "end": 52.09,
+      "text": "sepertinya latihanku selama ini"
+    },
+    {
+      "id": "K06.3",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K06",
+      "voiceName": null,
+      "voiceStyle": "Pelan",
+      "start": 52.1,
+      "end": 54.08,
+      "text": "memang belum cukup."
+    },
+    {
+      "id": "K06.4",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K06",
+      "voiceName": null,
+      "voiceStyle": "Pelan",
+      "start": 54.51,
+      "end": 57.85,
+      "text": "Mungkin aku belum siap jadi seorang master."
+    },
+    {
+      "id": "K07.1",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K07",
+      "voiceName": null,
+      "voiceStyle": "Hangat dan tulus",
+      "start": 58.75,
+      "end": 60.84,
+      "text": "Haha, tapi tidak masalah!"
+    },
+    {
+      "id": "K07.2",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K07",
+      "voiceName": null,
+      "voiceStyle": "Hangat dan tulus",
+      "start": 61.26,
+      "end": 63.59,
+      "text": "Kekalahan hari ini adalah"
+    },
+    {
+      "id": "K07.3",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K07",
+      "voiceName": null,
+      "voiceStyle": "Hangat dan tulus",
+      "start": 63.6,
+      "end": 65.76,
+      "text": "guru terbaik untuk besok."
+    },
+    {
+      "id": "K07.4",
+      "speaker": "Popo",
+      "actorId": "popo",
+      "cutId": "K07",
+      "voiceName": null,
+      "voiceStyle": "Hangat dan tulus",
+      "start": 66.12,
+      "end": 68.54,
+      "text": "Terima kasih untuk latihannya!"
+    }
+  ],
+  "qaFrames": [42, 255, 349, 363, 504, 633, 720, 891, 947, 957, 968, 1001, 1036, 1068, 1111, 1161, 1187, 1305, 1530, 1794, 2004, 2030, 2085],
+  "blinks": [1.9, 4.15, 7.86, 10.7, 12.67, 16.09, 19.29, 22.3, 25.93, 28.35, 31.25, 34.26, 36.38, 38, 40.8, 42.62, 45.1, 47.65, 50.4, 53.2, 56.08, 58.38, 60.93, 63.54, 65.98, 69.2],
+  "hands": [
+    [0, "open", "open"],
+    [1.55, "guard", "guard"],
+    [4.12, "offer", "guard"],
+    [6.7, "guard", "guard"],
+    [8.53, "open", "open"],
+    [10.26, "guard", "guard"],
+    [11.35, "hip", "ready"],
+    [11.62, "punch", "hip"],
+    [11.89, "ready", "hip"],
+    [12.1, "hip", "punch"],
+    [12.66, "hip", "ready"],
+    [13.54, "hip", "offer"],
+    [15.54, "hip", "guard"],
+    [17.06, "ready", "hip"],
+    [18.83, "offer", "hip"],
+    [20.65, "offer", "hip"],
+    [21.06, "guard", "block"],
+    [21.65, "guard", "block"],
+    [22.75, "ready", "open"],
+    [24.32, "open", "open"],
+    [26.37, "cheek", "guard"],
+    [27.9, "guard", "guard"],
+    [29.35, "hip", "ready"],
+    [30.77, "ready", "ready"],
+    [31.47, "hip", "guard"],
+    [31.7, "punch", "hip"],
+    [31.94, "ready", "hip"],
+    [32.14, "hip", "punch"],
+    [32.5, "block", "ready"],
+    [32.8, "ready", "block"],
+    [33.14, "punch", "ready"],
+    [33.4, "ready", "guard"],
+    [34.1, "ready", "ready"],
+    [34.56, "block", "hip"],
+    [34.92, "guard", "punch"],
+    [35.19, "guard", "ready"],
+    [35.56, "punch", "block"],
+    [35.9, "ready", "guard"],
+    [36.58, "hip", "open"],
+    [36.94, "punch", "hip"],
+    [37.6, "extend", "hip"],
+    [38.07, "ready", "ready"],
+    [38.52, "push", "push"],
+    [38.94, "guard", "push"],
+    [39.38, "push", "guard"],
+    [40.04, "push", "push"],
+    [41.62, "guard", "push"],
+    [43.12, "push", "push"],
+    [45.4, "push", "guard"],
+    [47.48, "guard", "guard"],
+    [49.51, "hang", "hang"],
+    [52.34, "hang", "hang"],
+    [54.55, "hang", "offer"],
+    [56.65, "hang", "hang"],
+    [58.46, "hang", "hang"],
+    [59.72, "offer", "open"],
+    [61.52, "guard", "offer"],
+    [63.52, "offer", "guard"],
+    [65.42, "hip", "open"],
+    [66.54, "salute", "salute"],
+    [70, "salute", "salute"]
+  ],
+  "body": [
+    [0, 0.09, 0, -0.14, 0.02, 0.22, 0, 0.5, 0],
+    [1.65, 0.17, 0.05, 0.12, 0.04, -0.15, 0.08, 0, 0],
+    [4, 0.12, -0.07, 0.22, -0.04, -0.14, -0.08, 0.32, 0],
+    [6.5, 0.15, 0, 0, 0, 0, 0.04, 0, 0],
+    [8.55, 0.09, 0, 0, -0.09, 0, -0.08, 0, 0.3],
+    [10.35, 0.16, 0, 0, 0.035, 0, 0, 0, 0],
+    [11.35, 0.19, 0.06, -0.12, 0, 0.13, 0.1, 0.45, 0],
+    [12.7, 0.13, 0, 0.08, 0, 0, 0, 0.35, 0],
+    [14.22, 0.08, -0.08, -0.33, -0.05, 0.31, -0.09, 0.49, 0.2],
+    [16.4, 0.12, 0.05, 0.18, 0.02, -0.13, 0.05, 0, 0],
+    [19.14, 0.09, -0.06, 0.3, -0.05, -0.32, -0.11, 0, 0],
+    [20.64, 0.1, -0.04, 0.18, 0, 0.02, -0.06, 1, 0.68],
+    [21.05, 0.224, 0.54, 0.39, 0.31, -0.12, -0.36, 1, 0.87],
+    [21.54, 0.2, 0.44, 0.32, 0.24, 0.19, -0.29, 0.91, 0.45],
+    [22.82, 0.16, 0.09, -0.27, -0.08, -0.33, 0.04, -1, 0.1],
+    [24.38, 0.1, -0.11, 0.21, -0.09, 0.44, 0.04, 1, 0.42],
+    [26.35, 0.12, 0.04, 0.11, 0.03, -0.17, 0.05, -0.6, -0.15],
+    [28.25, 0.145, 0, 0, 0, 0, 0.06, 0, 0],
+    [29.81, 0.165, -0.09, 0.28, 0.18, -0.19, -0.08, 0.7, 0],
+    [31.45, 0.17, 0.06, -0.16, 0.03, 0.26, 0, 0.35, 0],
+    [34.06, 0.14, -0.06, 0.11, 0.04, 0, 0.04, 0.2, 0],
+    [36.55, 0.205, 0.11, -0.46, -0.03, 0.55, 0.09, 0.72, 0],
+    [37, 0.15, -0.04, 0.12, 0.06, -0.12, -0.04, 0.32, 0],
+    [37.97, 0.155, 0, 0.12, 0.07, 0, -0.04, 0.05, 0],
+    [38.5, 0.19, -0.16, -0.28, -0.2, 0.36, 0.08, 0.68, 0.6],
+    [39.37, 0.145, 0.13, 0.02, -0.09, 0.08, 0.06, -0.8, 0.12],
+    [40.49, 0.16, -0.09, -0.16, -0.12, 0.24, 0.03, 0.92, 0.5],
+    [42.8, 0.183, 0.14, 0.08, 0.09, -0.3, -0.15, -1, 0.16],
+    [44.53, 0.15, -0.09, -0.18, -0.08, 0.51, 0.06, 0.96, 0.6],
+    [47.52, 0.13, 0.04, 0.07, 0.08, -0.17, 0.12, -0.56, -0.6],
+    [48.32, 0.1, 0, 0, -0.05, 0, 0, 0, 0.18],
+    [49.75, 0.17, 0.04, -0.08, 0.21, -0.11, 0.22, -0.43, -1],
+    [52.2, 0.143, 0, -0.21, 0.095, 0.11, 0.19, 0.43, -0.64],
+    [54.49, 0.115, -0.08, 0.12, 0.04, 0.1, 0.12, 0.62, -0.4],
+    [56.92, 0.15, 0.05, 0, 0.15, -0.18, 0.2, -0.64, -0.87],
+    [58.34, 0.13, 0.05, 0, 0.1, 0.14, 0.07, 0.75, 0.34],
+    [59.56, 0.08, -0.1, 0.18, -0.09, -0.14, -0.06, 0, 0.3],
+    [61.1, 0.035, 0.04, -0.2, 0.04, 0.17, 0.01, 0.3, 0],
+    [63.27, 0.034, -0.06, 0.16, -0.04, -0.2, -0.04, 0, 0.2],
+    [65.8, 0.025, 0, 0, 0, 0, 0, 0, 0],
+    [67, 0.024, 0, 0, 0, 0, 0, 0, 0],
+    [67.73, 0.055, 0, 0, 0.37, 0, 0.13, 0, -0.7],
+    [68.2, 0.05, 0, 0, 0.34, 0, 0.11, 0, -0.47],
+    [69.26, 0.024, 0, 0, 0, 0, -0.04, 0, 0],
+    [70, 0.024, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "camera": [
+    [0, 7.18, -0.26, 0.09, 6.3, 5.28, 1.29, 1.45, 0.24, 0],
+    [7.18, 10.8, 0.18, 0.07, 4.46, 4.08, 1.66, 1.71, 0.15, 0],
+    [10.8, 13.45, 0.61, 0.85, 6.04, 5.84, 1.28, 1.36, -0.15, -0.025],
+    [13.45, 20.65, 0.28, -0.13, 4.83, 3.92, 1.6, 1.75, 0.15, 0],
+    [20.65, 22.66, -0.19, 0.18, 5.52, 6.1, 1.28, 1.31, 0.39, 0.081],
+    [22.66, 28.45, -0.3, 0.13, 4.05, 4.66, 1.65, 1.52, 0.3, 0],
+    [28.45, 31.42, 0.2, 0.04, 4.68, 3.68, 1.58, 1.68, -0.29, 0],
+    [31.42, 34.19, 0.87, 0.47, 6.2, 5.95, 1.32, 1.29, 0.12, 0.028],
+    [34.19, 38.1, -0.89, -0.61, 6.18, 6.13, 1.34, 1.23, 0.16, -0.05],
+    [38.1, 41.2, 0.71, 0.39, 6.61, 6.05, 1.27, 1.29, 0.36, 0.05],
+    [41.2, 47.7, -0.2, 0.12, 4.97, 4.13, 1.45, 1.61, 0.38, 0],
+    [47.7, 58.35, 0.27, -0.09, 5.8, 3.81, 1.23, 1.42, 0.61, 0],
+    [58.35, 65.85, -0.21, 0.14, 5.94, 5.07, 1.25, 1.58, 0.01, 0],
+    [65.85, 70, 0, 0, 4.63, 4.31, 1.61, 1.63, 0.28, 0]
+  ],
+  "motion": [
+    {
+      "clip": "Boxing_Warmup",
+      "fadeIn": 0.9,
+      "fadeOut": 1.1,
+      "body": 0.48,
+      "arms": 0.25,
+      "fist": 0,
+      "keys": [
+        [0, 6],
+        [1.55, 18],
+        [4.2, 32],
+        [6.78, 45],
+        [9.8, 62]
+      ]
+    },
+    {
+      "clip": "Boxing_Practice",
+      "fadeIn": 0.8,
+      "fadeOut": 0.65,
+      "body": 0.68,
+      "arms": 0.54,
+      "fist": 0.13,
+      "keys": [
+        [9, 141],
+        [10.78, 178],
+        [11.45, 194]
+      ]
+    },
+    {
+      "clip": "Punch_Combo_1",
+      "fadeIn": 0.63,
+      "fadeOut": 0.52,
+      "body": 1,
+      "arms": 1,
+      "fist": 1,
+      "keys": [
+        [10.79, 7],
+        [11.35, 21],
+        [11.62, 26],
+        [12.1, 33],
+        [12.42, 37],
+        [13.1, 38]
+      ]
+    },
+    {
+      "clip": "Boxing_Practice",
+      "fadeIn": 0.48,
+      "fadeOut": 0.81,
+      "body": 0.66,
+      "arms": 0.51,
+      "fist": 0.38,
+      "keys": [
+        [12.55, 143],
+        [15.72, 194],
+        [16.8, 205]
+      ]
+    },
+    {
+      "clip": "Boxing_Guard_Prep_Straight_Punch",
+      "fadeIn": 0.85,
+      "fadeOut": 0.58,
+      "body": 0.68,
+      "arms": 0.55,
+      "fist": 0.56,
+      "keys": [
+        [15.88, 0],
+        [18.7, 24],
+        [20.59, 34]
+      ]
+    },
+    {
+      "clip": "Stand_Dodge_3",
+      "fadeIn": 0.8,
+      "fadeOut": 0.72,
+      "body": 0.55,
+      "arms": 0.06,
+      "fist": 0,
+      "keys": [
+        [19.58, 20],
+        [20.62, 38],
+        [21.08, 58],
+        [21.84, 70],
+        [23.44, 94]
+      ]
+    },
+    {
+      "clip": "Block1",
+      "fadeIn": 0.75,
+      "fadeOut": 1,
+      "body": 0.48,
+      "arms": 0.32,
+      "fist": 0,
+      "keys": [
+        [22.69, 66],
+        [26.28, 101],
+        [27.44, 104]
+      ]
+    },
+    {
+      "clip": "Boxing_Practice",
+      "fadeIn": 1,
+      "fadeOut": 0.62,
+      "body": 0.8,
+      "arms": 0.8,
+      "fist": 0.93,
+      "keys": [
+        [26.45, 133],
+        [28.4, 163],
+        [30.77, 201],
+        [31.33, 205]
+      ]
+    },
+    {
+      "clip": "Punch_Combo_1",
+      "fadeIn": 0.58,
+      "fadeOut": 0.47,
+      "body": 1,
+      "arms": 1,
+      "fist": 1,
+      "keys": [
+        [30.7, 0],
+        [31.34, 14],
+        [31.58, 19],
+        [31.91, 26],
+        [32.25, 33],
+        [32.6, 40],
+        [33.18, 55]
+      ]
+    },
+    {
+      "clip": "Block1",
+      "fadeIn": 0.46,
+      "fadeOut": 0.45,
+      "body": 0.98,
+      "arms": 1,
+      "fist": 0.52,
+      "keys": [
+        [32.7, 20],
+        [33.38, 38],
+        [33.83, 47],
+        [34.34, 60]
+      ]
+    },
+    {
+      "clip": "Boxing_Practice",
+      "fadeIn": 0.45,
+      "fadeOut": 0.53,
+      "body": 1,
+      "arms": 1,
+      "fist": 1,
+      "keys": [
+        [33.87, 56],
+        [34.54, 70],
+        [34.84, 76],
+        [35.32, 86],
+        [35.61, 92],
+        [36.27, 103]
+      ]
+    },
+    {
+      "clip": "Kung_Fu_Punch",
+      "fadeIn": 0.53,
+      "fadeOut": 0.73,
+      "body": 0.92,
+      "arms": 1,
+      "fist": 1,
+      "keys": [
+        [35.73, 12],
+        [36.56, 24],
+        [37.03, 31],
+        [37.48, 34],
+        [38.25, 36]
+      ]
+    },
+    {
+      "clip": "Walk_Fight_Back",
+      "fadeIn": 0.6,
+      "fadeOut": 0.7,
+      "body": 0.86,
+      "arms": 0.47,
+      "fist": 0.1,
+      "keys": [
+        [37.65, 0],
+        [38.38, 4],
+        [38.73, 15],
+        [39.05, 24],
+        [39.15, 29],
+        [39.53, 39],
+        [39.88, 49],
+        [40.56, 51]
+      ]
+    },
+    {
+      "clip": "Stand_Dodge_3",
+      "fadeIn": 0.66,
+      "fadeOut": 0.89,
+      "body": 0.6,
+      "arms": 0.25,
+      "fist": 0,
+      "keys": [
+        [39.9, 28],
+        [42.3, 57],
+        [44.53, 75],
+        [46.67, 99],
+        [48.41, 117]
+      ]
+    },
+    {
+      "clip": "Catching_Breath",
+      "fadeIn": 0.9,
+      "fadeOut": 1.28,
+      "body": 0.5,
+      "arms": 0.56,
+      "fist": 0,
+      "keys": [
+        [47.48, 126],
+        [49.72, 151],
+        [52.59, 174],
+        [56.76, 203],
+        [58.7, 210]
+      ]
+    },
+    {
+      "clip": "Boxing_Warmup",
+      "fadeIn": 1.1,
+      "fadeOut": 1.31,
+      "body": 0.46,
+      "arms": 0.21,
+      "fist": 0,
+      "keys": [
+        [57.62, 2],
+        [60.65, 26],
+        [63.46, 44],
+        [65.93, 60]
+      ]
+    }
+  ],
+  "impacts": [
+    [11.62, "R"],
+    [12.1, "L"],
+    [31.58, "L"],
+    [31.91, "R"],
+    [32.25, "L"],
+    [32.6, "R"],
+    [34.54, "L"],
+    [34.84, "R"],
+    [35.32, "L"],
+    [35.61, "R"],
+    [37.03, "R"]
+  ],
+  "steps": {
+    "L": [
+      [0, 0, 0, 0],
+      [10.56, 0, 0, 0],
+      [11.18, -0.031, 0.126, 0.08],
+      [13.18, -0.031, 0.126, 0],
+      [13.74, 0, 0, 0.06],
+      [22.14, 0, 0, 0],
+      [22.7, 0, -0.064, 0.06],
+      [27, 0, -0.064, 0],
+      [27.55, -0.035, 0.1, 0.07],
+      [31.12, -0.035, 0.1, 0],
+      [31.55, -0.035, 0.2, 0.066],
+      [33.7, -0.035, 0.2, 0],
+      [34.21, -0.02, 0.06, 0.08],
+      [35.6, -0.02, 0.06, 0],
+      [36.15, 0, -0.074, 0.063],
+      [37.86, 0, -0.074, 0],
+      [38.38, 0, 0, 0.07]
+    ],
+    "R": [
+      [0, 0, 0, 0],
+      [10.05, 0, 0, 0],
+      [10.53, 0.04, -0.09, 0.048],
+      [13.8, 0.04, -0.09, 0],
+      [14.43, 0, 0, 0.07],
+      [20.72, 0, 0, 0],
+      [21.1, -0.072, -0.075, 0.075],
+      [22.76, -0.072, -0.075, 0],
+      [23.38, 0, 0, 0.08],
+      [27.66, 0, 0, 0],
+      [28.4, 0.04, -0.119, 0.069],
+      [34.22, 0.04, -0.119, 0],
+      [34.67, 0, -0.017, 0.043],
+      [36.45, 0, -0.017, 0],
+      [37.05, 0.02, 0.17, 0.126],
+      [37.87, 0.02, 0.17, 0],
+      [38.37, 0, 0, 0.072]
+    ]
+  }
+}
