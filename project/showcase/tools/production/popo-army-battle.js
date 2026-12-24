@@ -105,9 +105,23 @@ function cameraAt(cam,script,t,units){
   const u=T.MathUtils.smootherstep(t,a,b);
   const pos=resolvePoint(shot[2],units).lerp(resolvePoint(shot[3],units),u);
   const look=resolvePoint(shot[4],units).lerp(resolvePoint(shot[5],units),u);
-  // Goyangan tangan halus supaya terasa kamera film, bukan tripod kaku.
-  pos.x+=.014*Math.sin(t*1.7);pos.y+=.011*Math.sin(t*2.3+1);
+  // Goyangan tangan halus supaya terasa kamera film, bukan tripod kaku;
+  // hentakan menguat sesaat tiap tembakan (impuls meluruh cepat).
+  let shake=0;
+  for(const [at] of script.shots){
+    const dt=t-at;
+    if(dt>=0&&dt<.4)shake+=Math.exp(-dt*9)*Math.sin(dt*72);
+  }
+  pos.x+=.014*Math.sin(t*1.7)+.045*shake;
+  pos.y+=.011*Math.sin(t*2.3+1)+.032*shake;
+  look.x+=.02*shake;look.y+=.014*shake;
   cam.position.copy(pos);cam.lookAt(look);
+}
+// Letterbox sinematik: bar masuk di pembuka, membuka lagi di penutup hangat.
+function letterboxAt(t,duration){
+  const masuk=T.MathUtils.smoothstep(t,0,1.6);
+  const keluar=T.MathUtils.smoothstep(t,duration-5.5,duration-1.2);
+  return 54*masuk*(1-keluar);
 }
 
 async function mount(){
@@ -137,13 +151,22 @@ async function mount(){
   const renderer=new T.WebGLRenderer({antialias:true});
   renderer.setSize(canvas.width,canvas.height);
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,16/9,.04,80);
-  const sun=new T.DirectionalLight(0xffebd4,1.66),rim=new T.DirectionalLight(0xffda98,2.34);
-  sun.position.set(-4,6,5);rim.position.set(3,4,-4);
-  scene.add(sun,rim,new T.HemisphereLight(0xfffcf0,0xffb693,1.56));
+  // Matahari sore miring hangat dari kiri-atas (searah berkas cahaya stage),
+  // rim keemasan dari belakang kanan, langit/tanah hutan sebagai pengisi.
+  const sun=new T.DirectionalLight(0xffc98a,2.5),rim=new T.DirectionalLight(0xffb066,2.1);
+  sun.position.set(-8,3.4,3.5);rim.position.set(5,3.2,-6);
+  scene.add(sun,rim,new T.HemisphereLight(0xd8e8c8,0x7a5c38,1.05));
+  // Kilatan cahaya sesaat di moncong tiap tembakan.
+  const muzzleLight=new T.PointLight(0xffc266,0,7,2);
+  scene.add(muzzleLight);
   const animate=battleStage(scene);
   const impacts=script.shots.map(([t,,x,y,z])=>[t,x,y,z]);
   const shade=ctx.createLinearGradient(0,528,0,720);
   shade.addColorStop(0,"rgba(24,19,30,0)");shade.addColorStop(1,"rgba(35,15,23,.69)");
+  const vignette=ctx.createRadialGradient(640,340,300,640,360,820);
+  vignette.addColorStop(0,"rgba(20,14,8,0)");
+  vignette.addColorStop(.72,"rgba(20,14,8,.12)");
+  vignette.addColorStop(1,"rgba(16,10,6,.52)");
   const chapters=script.cuts.map(cut=>{
     const b=document.createElement("button");
     b.textContent=cut.label;b.onclick=()=>{pause();show(cut.start+.01);resume()};
@@ -180,6 +203,14 @@ async function mount(){
     }
     animate(t,world,impacts);
     cameraAt(cam,script,t,units);
+    // Kilatan moncong menyinari frame ini juga (bukan frame berikutnya).
+    muzzleLight.intensity=0;
+    for(const [at,shooter] of script.shots){
+      if(t>=at&&t<=at+.15){
+        muzzleLight.position.copy(units[shooter].rifle.localToWorld(new T.Vector3(0,.05,.95)));
+        muzzleLight.intensity=14*(1-(t-at)/.15);
+      }
+    }
     renderer.render(scene,cam);
     ctx.drawImage(renderer.domElement,0,0);
     // Kilatan moncong + garis peluru + percikan debu di titik kena.
@@ -190,6 +221,10 @@ async function mount(){
       const hit=new T.Vector3(ix,iy,iz).project(cam);
       const mx=640*(1+muzzle.x),my=360*(1-muzzle.y);
       const hx=640*(1+hit.x),hy=360*(1-hit.y);
+      const glow=ctx.createRadialGradient(mx,my,0,mx,my,190);
+      glow.addColorStop(0,"rgba(255,205,110,"+(.5*k)+")");
+      glow.addColorStop(1,"rgba(255,180,80,0)");
+      ctx.fillStyle=glow;ctx.fillRect(mx-190,my-190,380,380);
       ctx.save();ctx.globalAlpha=k;
       ctx.strokeStyle="#fff3c4";ctx.lineWidth=3;ctx.beginPath();
       ctx.moveTo(mx,my);ctx.lineTo(mx+(hx-mx)*Math.min(1,(t-at)/.05),my+(hy-my)*Math.min(1,(t-at)/.05));ctx.stroke();
@@ -202,15 +237,27 @@ async function mount(){
         ctx.lineTo(hx+r*Math.cos(ang),hy+r*Math.sin(ang));}
       ctx.closePath();ctx.fill();ctx.restore();
     }
+    // Grade hangat sore + vignette halus + letterbox sinematik.
+    ctx.fillStyle="rgba(255,158,64,.055)";ctx.fillRect(0,0,1280,720);
+    const bar=letterboxAt(t,script.duration);
+    ctx.save();
+    ctx.globalAlpha=.55+.45*(bar/54);
+    ctx.fillStyle=vignette;ctx.fillRect(0,0,1280,720);
+    ctx.restore();
+    if(bar>.5){
+      ctx.fillStyle="#0d0a07";
+      ctx.fillRect(0,0,1280,bar);ctx.fillRect(0,720-bar,1280,bar);
+    }
     const line=script.transcript.find(l=>l.start<=t&&t<l.end);
     if(line){
       const name=units[line.speaker].label;
-      ctx.fillStyle=shade;ctx.fillRect(0,528,1280,192);
+      ctx.fillStyle=shade;ctx.fillRect(0,528-bar,1280,192);
       ctx.save();ctx.textAlign="center";ctx.fillStyle="#fffce9";
       ctx.font="bold 40px Segoe UI, sans-serif";ctx.lineJoin="round";
       ctx.strokeStyle="#371d21";ctx.lineWidth=7;
       const text=name+": "+line.text;
-      ctx.strokeText(text,640,670,1170);ctx.fillText(text,640,670,1170);ctx.restore();
+      const captionY=720-bar-20;
+      ctx.strokeText(text,640,captionY,1170);ctx.fillText(text,640,captionY,1170);ctx.restore();
     }
     slider.value=t;
     $("output").textContent=clock(t)+" / "+clock(script.duration);
@@ -317,6 +364,7 @@ async function mount(){
   slider.oninput=()=>{pause();show(+slider.value)};
   play.onclick=()=>playing?pause():resume();
   $("#reset").onclick=()=>{pause();show(0)};
+  window.addEventListener("forest-ready",()=>{if(units)show(+slider.value)});
   await swap();
 }
 mount().catch(e=>{$("#result").textContent="Gagal memuat pertempuran · "+e.message;console.error(e)});

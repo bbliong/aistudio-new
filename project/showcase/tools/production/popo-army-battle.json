@@ -53,7 +53,7 @@
    "cutId": "B01",
    "start": 0.6,
    "end": 2.8,
-   "text": "Siap? Ini pertempuran sungguhan!"
+   "text": "Siap? Sekali maju, tidak ada mundur!"
   },
   {
    "id": "B01.2",
@@ -62,7 +62,7 @@
    "cutId": "B01",
    "start": 3.2,
    "end": 5.4,
-   "text": "Aku tidak akan mundur selangkah pun!"
+   "text": "Aku menjaga posku. Coba saja lewati!"
   },
   {
    "id": "B01.3",
@@ -71,7 +71,7 @@
    "cutId": "B01",
    "start": 5.8,
    "end": 7.8,
-   "text": "Kita lihat saja nanti!"
+   "text": "Baik... hitungan ketiga, kita mulai!"
   },
   {
    "id": "B02.4",
@@ -187,7 +187,7 @@
    "actorId": "b",
    "cutId": "B05",
    "start": 43.2,
-   "end": 45.0,
+   "end": 44.4,
    "text": "Aduh! Dia sudah di tengah!"
   },
   {
@@ -195,16 +195,16 @@
    "speaker": "b",
    "actorId": "b",
    "cutId": "B06",
-   "start": 45.6,
-   "end": 47.2,
-   "text": "Serangan terakhir! Maju!"
+   "start": 45.9,
+   "end": 47.3,
+   "text": "Serangan terakhir! Semuanya maju!"
   },
   {
    "id": "B06.18",
    "speaker": "a",
    "actorId": "a",
    "cutId": "B06",
-   "start": 47.4,
+   "start": 47.6,
    "end": 49.0,
    "text": "Ayo! Siapa yang menyerah duluan?"
   },
@@ -215,7 +215,7 @@
    "cutId": "B06",
    "start": 49.8,
    "end": 51.6,
-   "text": "Cukup... aku capek sekali."
+   "text": "Cukup... napasku habis, kawan."
   },
   {
    "id": "B06.20",
@@ -224,7 +224,7 @@
    "cutId": "B06",
    "start": 51.8,
    "end": 53.4,
-   "text": "Aku juga... kita seri saja ya?"
+   "text": "Aku juga. Kita seri saja, ya?"
   },
   {
    "id": "B07.21",
@@ -233,7 +233,7 @@
    "cutId": "B07",
    "start": 53.8,
    "end": 55.6,
-   "text": "Pertempuran yang hebat, kawan!"
+   "text": "Kau lawan paling hebat, kawan!"
   },
   {
    "id": "B07.22",
@@ -242,7 +242,7 @@
    "cutId": "B07",
    "start": 55.9,
    "end": 57.7,
-   "text": "Besok kita main lagi!"
+   "text": "Besok kita main lagi, janji!"
   }
  ],
  "camera": [
@@ -251,22 +251,22 @@
    4,
    [
     0,
-    2.6,
-    10.5
+    2.0,
+    11.4
    ],
    [
     0,
-    2.2,
-    9.2
+    1.55,
+    7.9
    ],
    [
     0,
-    1.1,
+    1.05,
     0
    ],
    [
     0,
-    1.1,
+    1.05,
     0
    ]
   ],
@@ -276,17 +276,17 @@
    {
     "actor": "a",
     "off": [
-     -3.6,
-     2.3,
-     1.9
+     -3.25,
+     2.05,
+     1.7
     ]
    },
    {
     "actor": "a",
     "off": [
-     -3.3,
-     2.2,
-     1.7
+     -2.8,
+     1.88,
+     1.42
     ]
    },
    {
@@ -628,21 +628,21 @@
   ],
   [
    43.5,
-   45.5,
+   45.9,
    {
     "actor": "b",
     "off": [
-     2.6,
-     1.5,
-     2.6
+     3.05,
+     1.62,
+     3.05
     ]
    },
    {
     "actor": "b",
     "off": [
-     2.3,
-     1.4,
-     2.2
+     2.5,
+     1.48,
+     2.5
     ]
    },
    {
@@ -655,17 +655,17 @@
    }
   ],
   [
-   45.5,
-   49,
+   45.9,
+   49.5,
    [
-    -1.6,
+    -1.9,
     1.9,
     8.9
    ],
    [
-    1.3,
-    1.9,
-    8.4
+    1.5,
+    1.8,
+    8.2
    ],
    [
     0.2,
@@ -679,17 +679,17 @@
    ]
   ],
   [
-   49,
+   49.5,
    52.5,
    [
     0,
-    1.75,
-    7.0
+    1.72,
+    6.9
    ],
    [
     0,
-    1.65,
-    6.3
+    1.6,
+    6.15
    ],
    [
     0,
@@ -707,13 +707,13 @@
    58,
    [
     0,
-    1.8,
-    6.5
+    1.62,
+    6.3
    ],
    [
     0,
-    2.55,
-    9.9
+    2.35,
+    9.8
    ],
    [
     0,
@@ -974,35 +974,35 @@
    -0.01
   ],
   [
-   45.4,
+   46.1,
    "a",
    2.42,
    0.75,
    -0.41
   ],
   [
-   46.1,
+   46.8,
    "a",
    2.39,
    0.17,
    -0.64
   ],
   [
-   46.8,
+   47.5,
    "b",
    -0.34,
    0.92,
    -0.44
   ],
   [
-   47.5,
+   48.2,
    "b",
    -0.41,
    0.76,
    -0.15
   ],
   [
-   48.2,
+   48.9,
    "a",
    1.13,
    0.16,
@@ -1915,11 +1915,11 @@
      "L"
     ],
     [
-     46.92,
+     47.62,
      "R"
     ],
     [
-     47.62,
+     48.32,
      "L"
     ]
    ],
@@ -1962,7 +1962,7 @@
      "cutId": "B01",
      "start": 0.6,
      "end": 2.8,
-     "text": "Siap? Ini pertempuran sungguhan!"
+     "text": "Siap? Sekali maju, tidak ada mundur!"
     },
     {
      "id": "B01.3",
@@ -1971,7 +1971,7 @@
      "cutId": "B01",
      "start": 5.8,
      "end": 7.8,
-     "text": "Kita lihat saja nanti!"
+     "text": "Baik... hitungan ketiga, kita mulai!"
     },
     {
      "id": "B02.4",
@@ -2041,7 +2041,7 @@
      "speaker": "a",
      "actorId": "a",
      "cutId": "B06",
-     "start": 47.4,
+     "start": 47.6,
      "end": 49.0,
      "text": "Ayo! Siapa yang menyerah duluan?"
     },
@@ -2052,7 +2052,7 @@
      "cutId": "B06",
      "start": 49.8,
      "end": 51.6,
-     "text": "Cukup... aku capek sekali."
+     "text": "Cukup... napasku habis, kawan."
     },
     {
      "id": "B07.21",
@@ -2061,7 +2061,7 @@
      "cutId": "B07",
      "start": 53.8,
      "end": 55.6,
-     "text": "Pertempuran yang hebat, kawan!"
+     "text": "Kau lawan paling hebat, kawan!"
     }
    ]
   },
@@ -3048,15 +3048,15 @@
      "L"
     ],
     [
-     45.52,
+     46.22,
      "R"
     ],
     [
-     46.22,
+     46.92,
      "L"
     ],
     [
-     48.32,
+     49.02,
      "R"
     ]
    ],
@@ -3099,7 +3099,7 @@
      "cutId": "B01",
      "start": 3.2,
      "end": 5.4,
-     "text": "Aku tidak akan mundur selangkah pun!"
+     "text": "Aku menjaga posku. Coba saja lewati!"
     },
     {
      "id": "B02.5",
@@ -3152,7 +3152,7 @@
      "actorId": "b",
      "cutId": "B05",
      "start": 43.2,
-     "end": 45.0,
+     "end": 44.4,
      "text": "Aduh! Dia sudah di tengah!"
     },
     {
@@ -3160,9 +3160,9 @@
      "speaker": "b",
      "actorId": "b",
      "cutId": "B06",
-     "start": 45.6,
-     "end": 47.2,
-     "text": "Serangan terakhir! Maju!"
+     "start": 45.9,
+     "end": 47.3,
+     "text": "Serangan terakhir! Semuanya maju!"
     },
     {
      "id": "B06.20",
@@ -3171,7 +3171,7 @@
      "cutId": "B06",
      "start": 51.8,
      "end": 53.4,
-     "text": "Aku juga... kita seri saja ya?"
+     "text": "Aku juga. Kita seri saja, ya?"
     },
     {
      "id": "B07.22",
@@ -3180,7 +3180,7 @@
      "cutId": "B07",
      "start": 55.9,
      "end": 57.7,
-     "text": "Besok kita main lagi!"
+     "text": "Besok kita main lagi, janji!"
     }
    ]
   }
