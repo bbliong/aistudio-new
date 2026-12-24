@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:4175/tools/production/preview.html?compare=popo-r011,popo-r012",
+  "status": "829 gerakan siap (829 animasi bersama pada 2 karakter). Seek dan reset terverifikasi.",
+  "options": 829,
+  "frames": [
+    "palms",
+    "acting",
+    "neutral",
+    "deformation",
+    "turnaround",
+    "gangnam"
+  ]
+}

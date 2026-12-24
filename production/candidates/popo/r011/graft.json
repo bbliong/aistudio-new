@@ -1,0 +1,24 @@
+{
+  "source": "figur-karakter-v2.glb",
+  "sha256": "4edd2a7fe4501f32ba902d5cb66ec21ac9e13c73a4b4d9c98054bcdfdd954394",
+  "arms": {
+    "L": {
+      "vertices": 9465,
+      "triangles": 18853,
+      "socket": 112,
+      "ring": 75,
+      "socketMax": 0.1694074769548039,
+      "distalMax": 5.387068995054644e-07,
+      "distalCount": 9282
+    },
+    "R": {
+      "vertices": 9625,
+      "triangles": 19185,
+      "socket": 110,
+      "ring": 63,
+      "socketMax": 0.16473952275388434,
+      "distalMax": 4.956111268326499e-07,
+      "distalCount": 9454
+    }
+  }
+}

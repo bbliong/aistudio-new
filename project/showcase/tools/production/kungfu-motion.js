@@ -58,11 +58,12 @@ function legs(rest,rot,side){
   const foot=child(rest,knee,shin,b,c);
   return {a,b,c,base,knee,foot,thigh,shin};
 }
-function placeFeet(rest,state,influence){
+function placeFeet(rest,state,influence,opts={}){
   const {rotations:rot,hipsOffset:shift}=state.frame;
   // Human hip yaw can drive the short thigh across the standing leg.
   // Pass the excess to the spine without changing the world chest pose.
   const source=rot.Hips.clone();
+  if(opts.debugLeg)console.log("hip",opts.debugLeg,source.toArray());
   rot.Hips.slerp(identity(),.52);
   rot.Spine.premultiply(rot.Hips.clone().invert().multiply(source));
   const lower=sides.map(side=>legs(rest,rot,side));
@@ -90,8 +91,9 @@ function placeFeet(rest,state,influence){
     const axis=target.clone().normalize(),along=(l*l-r*r+d*d)/(2*d);
     const pole=upper.clone().addScaledVector(axis,-upper.dot(axis)).clampLength(0,.094);
     const outward=new Vector3(i===0 ? .42 : -.42,0,1);
-    pole.addScaledVector(outward.addScaledVector(axis,-axis.dot(outward)),.185);
+  pole.addScaledVector(outward.addScaledVector(axis,-axis.dot(outward)),opts.stableLegPole?.5:.185);
     const next=axis.multiplyScalar(along).addScaledVector(pole.normalize(),Math.sqrt(Math.max(0,l*l-along*along)));
+    if(opts.debugLeg)console.log("leg",opts.debugLeg,i,d,l,r,upper.clone().normalize().dot(next.clone().normalize()),target.toArray(),next.toArray());
     const align=(u,w,q)=>identity().setFromUnitVectors(u.normalize(),w.normalize()).multiply(q);
     const t=align(upper,next.clone(),thigh);
     const s=align(lowerLeg,target.sub(next),shin);
@@ -118,7 +120,7 @@ function footwork(state,t,steps){
   }
 }
 
-export function applyMoves(state,t,rest,moves,scene){
+export function applyMoves(state,t,rest,moves,scene,opts={}){
   const fps=scene.fps;
   const {rotations:rot,controls,hipsOffset}=state.frame;
   const facing=rot.Spine.clone().multiply(rot.Chest).multiply(rot.Head);
@@ -144,6 +146,8 @@ export function applyMoves(state,t,rest,moves,scene){
           rot[name].slerp(identity(),smooth(weight,0,.53)).slerp(delta,smooth(weight,.53,1));
           continue;
         }
+        if(opts.debugLeg&&name==="Hips")console.log("blend",opts.debugLeg,w,body,delta.toArray());
+        if(opts.hipNlerp&&name==="Hips"){const q=rot[name]??=identity(), k=w*body; q.set(q.x+(delta.x-q.x)*k,q.y+(delta.y-q.y)*k,q.z+(delta.z-q.z)*k,q.w+(delta.w-q.w)*k).normalize(); continue;}
         (rot[name]??=identity()).slerp(delta,w*(arm?arms:body));
       }
     }
@@ -165,7 +169,7 @@ export function applyMoves(state,t,rest,moves,scene){
   rot.Spine.premultiply(identity().setFromAxisAngle(new Vector3(0,0,1),duck*.32));
   hipsOffset[1]-=.061*duck;
   footwork(state,t,scene.steps);
-  placeFeet(rest,state,influence);
+  placeFeet(rest,state,influence,opts);
   const torso=rot.Hips.clone().multiply(rot.Spine).multiply(rot.Chest);
   // Counter-rotate the neck towards the acting target. Keep part of the
   // shoulder turn so the eyes lead naturally through a strike.

@@ -1,0 +1,30 @@
+{
+  "id": "belang",
+  "revision": "r002",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "be30d0e6b9ef155766ea4183a834fd75eadf4e0e0fd1f2244c324e362a78907f",
+  "files": {
+    "Belang.blend": {
+      "bytes": 9880666,
+      "sha256": "43bcae08568fa3db02df948c79ef864b49b1e233b5f786de07221425a5c06e0b"
+    },
+    "belang_showcase.glb": {
+      "bytes": 19886120,
+      "sha256": "f8653a7940e5901bcb05a18f3ae64cdc227e9c43dc99e1106939de4ab4408eeb"
+    },
+    "profile.json": {
+      "bytes": 37370,
+      "sha256": "bb8b6ed7855381c3ae1cdf7ac2e32339a14aab06ff90b9ec2355286bae0d4806"
+    },
+    "clips.json": {
+      "bytes": 423641,
+      "sha256": "d43104b848df1b5bc1c63c3e8a0b36d9b71a128990ad4a3c720b83eb229b1093"
+    },
+    "presets.json": {
+      "bytes": 2919,
+      "sha256": "21de94a5ff149df17a4c63f3180713230d6815a3e323b1e70d34ff6022a3ac92"
+    }
+  },
+  "updatedAt": "2026-12-24T05:14:12.306Z"
+}

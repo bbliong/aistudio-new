@@ -1,0 +1,30 @@
+{
+  "id": "cupi",
+  "revision": "r002",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "6e0909edf5aa33735b5b9f78fcb2e9a304f41a0868e2af5567acae238481c9f2",
+  "files": {
+    "Cupi.blend": {
+      "bytes": 8419972,
+      "sha256": "e9a027b3b8be5d2fbcbc34d1d8e3ab8de8b4d34ef771019f227674d3a02d0346"
+    },
+    "cupi_showcase.glb": {
+      "bytes": 17607956,
+      "sha256": "acc8764bc6e3e0eab3b2edc675f18794ba62067d4395b02130981d768f16f5b1"
+    },
+    "profile.json": {
+      "bytes": 38063,
+      "sha256": "d088ff365c637dd575f0221372f62836aaecfff866bf02151eebe72e85c8b0fe"
+    },
+    "clips.json": {
+      "bytes": 423639,
+      "sha256": "e66e5e1d5d5ce3d394d7c4e5149e027c0c6ee860efc7058f3a76f71b308b691f"
+    },
+    "presets.json": {
+      "bytes": 2917,
+      "sha256": "0d0cd07cdc816f74bafb4ff07bdd4f6eaa1cb9040a3ae21d7a69651a42820d25"
+    }
+  },
+  "updatedAt": "2026-12-24T05:14:16.321Z"
+}

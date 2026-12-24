@@ -1,0 +1,44 @@
+{
+  "revision": "r014",
+  "comparedWith": "r013",
+  "refinedViaBlenderMcp": true,
+  "status": "829 gerakan siap (829 animasi bersama pada 2 karakter). Seek dan reset terverifikasi.",
+  "shots": [
+    {
+      "file": "neutral.png",
+      "query": "Angkat kedua lengan",
+      "matched": "Angkat kedua lengan",
+      "seekVal": 0
+    },
+    {
+      "file": "deformation.png",
+      "query": "Angkat kedua lengan",
+      "matched": "Angkat kedua lengan",
+      "seekVal": 500
+    },
+    {
+      "file": "palms.png",
+      "query": "Buka telapak · Monolog",
+      "matched": "Buka telapak · Monolog",
+      "seekVal": 500
+    },
+    {
+      "file": "acting.png",
+      "query": "Sprite · Lirik, lompat dan sapa",
+      "matched": "Sprite · Lirik, lompat dan sapa",
+      "seekVal": 500
+    },
+    {
+      "file": "gangnam.png",
+      "query": "Gangnam Style",
+      "matched": "Gangnam Style",
+      "seekVal": 500
+    },
+    {
+      "file": "turnaround.png",
+      "query": "Depressed Full Turn Left",
+      "matched": "Depressed Full Turn Left (Meshy)",
+      "seekVal": 500
+    }
+  ]
+}

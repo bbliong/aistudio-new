@@ -1,0 +1,30 @@
+{
+  "id": "ireng",
+  "revision": "r002",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "8edbb01a00c1e6ba78f49a71610e5c673ac9f242101f8ab46f234ad6018638d4",
+  "files": {
+    "Ireng.blend": {
+      "bytes": 8369496,
+      "sha256": "5faa64134c344aecf12e093e811a863d7dfa2fa6c293bee793086e14b6c2166f"
+    },
+    "ireng_showcase.glb": {
+      "bytes": 17229916,
+      "sha256": "9a65fd123465b11135c7c89c37e3f249eeb07ad01c674b26d6d62b97f12a33a7"
+    },
+    "profile.json": {
+      "bytes": 31535,
+      "sha256": "90e4f6083064b02f04ef671b6f2acc9a7145981db98ac54d7b7be05e21b61151"
+    },
+    "clips.json": {
+      "bytes": 423640,
+      "sha256": "ff2493776c4b048288142d43d7466883b45a7f858b4f9a2d6c0c9f5ba89ab52a"
+    },
+    "presets.json": {
+      "bytes": 2918,
+      "sha256": "fe317d3fb65b5ecba1f7c592ae6a26dd349b5ed1db54c14cdc4ee8b471c16cbe"
+    }
+  },
+  "updatedAt": "2026-12-24T05:14:13.391Z"
+}

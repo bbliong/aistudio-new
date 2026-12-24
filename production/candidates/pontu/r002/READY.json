@@ -1,0 +1,30 @@
+{
+  "id": "pontu",
+  "revision": "r002",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "41ebfb99997eb8f93b3aae243a1c5f28d497163930d0e52e0ca16dc34ab37173",
+  "files": {
+    "Pontu.blend": {
+      "bytes": 1931757,
+      "sha256": "85d6acea8eed8e1a2ef4e66fa63ac07b3f708265a3985cfa8c79736aaaac3f39"
+    },
+    "pontu_showcase.glb": {
+      "bytes": 4118072,
+      "sha256": "3ea243dff0fe5c037f27cd9789502a05452b4cca874a860970daf43f90cec51f"
+    },
+    "profile.json": {
+      "bytes": 39273,
+      "sha256": "dd74bec942188bf866e708ab26696558e4edccac6570a25b8c65ef1caaffd98d"
+    },
+    "clips.json": {
+      "bytes": 423640,
+      "sha256": "0752cde95c87906a860bf6ea8a0bb2c456558971968f300d20656b9cdd6e3a41"
+    },
+    "presets.json": {
+      "bytes": 2918,
+      "sha256": "597b349eeeb722e5ff172062c3e927017a8cf7f3a112cb9be587f7e98bb17cbf"
+    }
+  },
+  "updatedAt": "2026-12-24T05:14:17.044Z"
+}

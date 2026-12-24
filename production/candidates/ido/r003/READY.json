@@ -1,0 +1,30 @@
+{
+  "id": "ido",
+  "revision": "r003",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "5ec2f6d946429f16ac06e1f6a30dfe8a7e540dbdd412670cb00446b5b29457d6",
+  "files": {
+    "Ido.blend": {
+      "bytes": 8334227,
+      "sha256": "62b1e2a940083d8b6a68947972f4c649a90d089512d3faec9064739585834b2a"
+    },
+    "ido_showcase.glb": {
+      "bytes": 17213648,
+      "sha256": "32110e931aedf4b439787157bbb3da847a8500111c1a847ad92ad859fe8a0063"
+    },
+    "profile.json": {
+      "bytes": 37899,
+      "sha256": "1536cec27453b661b017bebb1163b533fe11206cb33e368f2c5a93961a759d2e"
+    },
+    "clips.json": {
+      "bytes": 423638,
+      "sha256": "bdbeb740f55e65aefb3da9a65a8fd82ea5d1fc91834e8278c0ceb4ebe2212eff"
+    },
+    "presets.json": {
+      "bytes": 2916,
+      "sha256": "654869a55035d81e00ac4a3216c82df56e0567c9cbeaeb1c8509c433c916abd1"
+    }
+  },
+  "updatedAt": "2026-12-24T05:14:17.742Z"
+}

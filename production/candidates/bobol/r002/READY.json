@@ -1,0 +1,30 @@
+{
+  "id": "bobol",
+  "revision": "r002",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "aae084ae9bdaa5e22c0ac584f0e998c155c1c0e023cd32dc714f299e577b0651",
+  "files": {
+    "Bobol.blend": {
+      "bytes": 9922223,
+      "sha256": "93df8127b9939050c0c94a479b4ecb6ff7a28796f815638991527bf1163cece9"
+    },
+    "bobol_showcase.glb": {
+      "bytes": 13051004,
+      "sha256": "f48b0833fa0e95327009e1ab45d339a77a98772404cc620cbabb6705ccac3b0e"
+    },
+    "profile.json": {
+      "bytes": 36369,
+      "sha256": "911e6fcbd8a3d59bbd504c6b409ee8fdd978a78b7885889924272cc00cae0a0e"
+    },
+    "clips.json": {
+      "bytes": 423640,
+      "sha256": "1edb6b597307efa5f41bc3ad492c0721b95ae62fa2e3a0934a157404421ce70f"
+    },
+    "presets.json": {
+      "bytes": 2918,
+      "sha256": "d9365b6859ff4e1ea631e7b09527ba267b0ff249afe8af5bad1b81436eafcc2d"
+    }
+  },
+  "updatedAt": "2026-12-24T05:14:14.859Z"
+}

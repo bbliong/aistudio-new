@@ -1,0 +1,109 @@
+{
+  "contractVersion": "1.0",
+  "characterId": "popo",
+  "revision": "r004",
+  "presets": [
+    {
+      "id": "neutral",
+      "label": "Netral",
+      "controls": {},
+      "notes": "Base rest pose with all morphs at 0."
+    },
+    {
+      "id": "smile_warm",
+      "label": "Senyum Hangat",
+      "controls": {
+        "mouth.smile": 0.85
+      }
+    },
+    {
+      "id": "grin_playful",
+      "label": "Cengiran Ceria",
+      "controls": {}
+    },
+    {
+      "id": "laugh_joy",
+      "label": "Tertawa Lepas",
+      "controls": {
+        "mouth.laugh": 0.9
+      }
+    },
+    {
+      "id": "siaga_kaget",
+      "label": "Siaga / Kaget Komedi",
+      "controls": {
+        "ear.L": 0.25,
+        "ear.R": 0.25
+      }
+    },
+    {
+      "id": "semangat_aksi",
+      "label": "Semangat Aksi",
+      "controls": {
+        "ear.L": 0.2,
+        "ear.R": 0.2
+      }
+    },
+    {
+      "id": "ragu",
+      "label": "Ragu / Bimbang",
+      "controls": {
+        "mouth.frown": 0.6,
+        "ear.L": -0.2,
+        "ear.R": 0.1
+      }
+    },
+    {
+      "id": "percaya_diri",
+      "label": "Percaya Diri",
+      "controls": {
+        "mouth.smile": 0.9,
+        "ear.L": 0.12,
+        "ear.R": 0.12
+      }
+    },
+    {
+      "id": "quiver_sad",
+      "label": "Gemetar / Sedih",
+      "controls": {
+        "mouth.frown": 0.75
+      }
+    },
+    {
+      "id": "snarl_annoyed",
+      "label": "Kesal / Geram",
+      "controls": {
+        "mouth.snarl": 0.7,
+        "mouth.frown": 0.35
+      }
+    },
+    {
+      "id": "blink_closed",
+      "label": "Kedip Penuh",
+      "controls": {
+        "face.blink.L": 1,
+        "face.blink.R": 1
+      }
+    },
+    {
+      "id": "paw_open",
+      "label": "Telapak Buka",
+      "controls": {}
+    },
+    {
+      "id": "paw_point_right",
+      "label": "Telapak Tunjuk Kanan",
+      "controls": {}
+    },
+    {
+      "id": "paw_fist",
+      "label": "Telapak Kepal",
+      "controls": {}
+    },
+    {
+      "id": "mbp_seal",
+      "label": "Katup Bibir M/B/P",
+      "controls": {}
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "poncat",
+  "revision": "r002",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "a199a7782acf8ef0ff6a56cf85038c0237bc9ba8fd6e0d63949c6a3d62b60597",
+  "files": {
+    "Poncat.blend": {
+      "bytes": 1895582,
+      "sha256": "56166696aba2a53c0d376b6164781ccf50c0c381fb7ee126a2c4ad6ad28e70fc"
+    },
+    "poncat_showcase.glb": {
+      "bytes": 3977724,
+      "sha256": "de24d7e5a97fe4285a0a0a219f5c17007568e13b3a5ddec3cbb83e90985693b4"
+    },
+    "profile.json": {
+      "bytes": 34583,
+      "sha256": "a7c1e16a4a61da17f1e76515a63d8280f054edc47150178704edbf12ff100445"
+    },
+    "clips.json": {
+      "bytes": 423641,
+      "sha256": "db69e10a53eafb07a5b55c2780e9a3eaeb9adf8f464d6a4976c117c25ca4d6fe"
+    },
+    "presets.json": {
+      "bytes": 2919,
+      "sha256": "5e15614628c5471217d2243721b3f6cf55bc5fc669a1bafbd5e2d9b5e9abe376"
+    }
+  },
+  "updatedAt": "2026-12-24T05:14:15.601Z"
+}

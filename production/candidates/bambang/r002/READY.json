@@ -1,0 +1,30 @@
+{
+  "id": "bambang",
+  "revision": "r002",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "830f9f8a072d3d68b8c6822f67de464cd25ad5f57c10ec10830ef3e2f4763671",
+  "files": {
+    "Bambang.blend": {
+      "bytes": 9913141,
+      "sha256": "3a394a84e5680d5e1898b698f6c80cd97599a4c09c4c17f3efc932acdb298c31"
+    },
+    "bambang_showcase.glb": {
+      "bytes": 20387880,
+      "sha256": "488f2166f980bb1c30ab73ea41b768c3aa0fc4ff63fab342ea68ea34223fc554"
+    },
+    "profile.json": {
+      "bytes": 34028,
+      "sha256": "167cfff1836e2219c4bb26f2e36e389da8e5f00d72ec7cba58f7ef4e6da61808"
+    },
+    "clips.json": {
+      "bytes": 423642,
+      "sha256": "77002496c56e549c25cc9167f804375222bdc79916bf2485001600bdd717c55f"
+    },
+    "presets.json": {
+      "bytes": 2920,
+      "sha256": "669aeef21ecafef256ef683fbfe97e0cc8b17ca71295bccf64f379c9c79384aa"
+    }
+  },
+  "updatedAt": "2026-12-24T05:14:11.063Z"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "popo",
+  "revision": "r005",
+  "contractVersion": "1.0",
+  "baseSnapshot": "cbd61fa",
+  "profileSha256": "fc88c8ec66dc4bd7ab2a65c5d45c15d15eca1a980aa1052aff1b63e27bb50569",
+  "files": {
+    "Popo.blend": {
+      "bytes": 9768005,
+      "sha256": "1abb3ee7b3acfc7b0e435b58f64d2c9ef08ddc978e9ecf962e98b07c45e61868"
+    },
+    "popo_showcase.glb": {
+      "bytes": 13319724,
+      "sha256": "969ba1d6ccd52882ed5102fde50a96d1c516af06d235223322da74e8d5f64a9f"
+    },
+    "profile.json": {
+      "bytes": 40482,
+      "sha256": "62edc7833bcd0068b99b95fe0d87e19b55ca17e05dd98e58fd743859875d346e"
+    },
+    "clips.json": {
+      "bytes": 423639,
+      "sha256": "9def02292c27ea7f28331545ddb2f725676054bf3e1dd807e16183a0bb7357ae"
+    },
+    "presets.json": {
+      "bytes": 2893,
+      "sha256": "b3be58ebdda3b1190e10d7db3efdfdb5c5ec72b47a0a9aad85b373e72c733063"
+    }
+  },
+  "updatedAt": "2026-12-24T05:14:14.148Z"
+}

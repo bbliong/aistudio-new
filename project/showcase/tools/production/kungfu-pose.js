@@ -20,11 +20,11 @@ export function measure(joints){
   };
   return rest;
 }
-function chain(rest,rot,keys,base,target,pole,parent,end,roll=0){
+function chain(rest,rot,keys,base,target,pole,parent,end,roll=0,softReach=false){
   const [a,b,c]=keys;
   const u=rest[b].p.clone().sub(rest[a].p),w=rest[c].p.clone().sub(rest[b].p);
   const axis=target.clone().sub(base), l=u.length(), r=w.length();
-  const d=MathUtils.clamp(axis.length(),Math.abs(l-r)+.001,l+r-.0001);
+  const d=MathUtils.clamp(axis.length(),Math.abs(l-r)+.001,l+r-(softReach?Math.min(l,r)*.1:.0001));
   axis.normalize();
   const x=(l*l-r*r+d*d)/(2*d);
   const first=axis.clone().multiplyScalar(x).addScaledVector(
@@ -65,8 +65,9 @@ function hand(id,s){
   const orientation=new Quaternion().setFromAxisAngle(dir,s*roll).multiply(swing(v(0,-1,0),dir));
   return {p:v(s*x,y,z),orientation,curl,reach,roll:s*rolls[id==='salute'&&s<0?'fist':id]};
 }
+function smoothHand(scene,t,i,s){const at=time=>{const [a,b,k]=segment(scene.hands,MathUtils.clamp(time,0,scene.duration),MathUtils.smoothstep),m=hand(a[i],s),n=hand(b[i],s),sweep=[a[i],b[i]].includes("block")&&a[i]!==b[i] ? .23*Math.sin(Math.PI*k):0;return {p:m.p.lerp(n.p,k).add(v(0,0,sweep)),orientation:m.orientation.slerp(n.orientation,k),curl:mix(m.curl,n.curl,k),reach:mix(m.reach,n.reach,k),roll:mix(m.roll,n.roll,k)};};const x=at(t-.1),y=at(t),z=at(t+.1);return {p:x.p.multiplyScalar(.25).addScaledVector(y.p,.5).addScaledVector(z.p,.25),orientation:x.orientation.slerp(y.orientation,2/3).slerp(z.orientation,.25),curl:.25*x.curl+.5*y.curl+.25*z.curl,reach:.25*x.reach+.5*y.reach+.25*z.reach,roll:.25*x.roll+.5*y.roll+.25*z.roll};}
 
-export function evaluate(scene,t,rest){
+function evaluateRaw(scene,t,rest,options={}){
   t=MathUtils.clamp(t,0,scene.duration);
   const cut=scene.cuts.findLast(c=>c.start<=t);
   const line=scene.transcript.find(l=>l.start<=t&&t<l.end);
@@ -103,7 +104,7 @@ export function evaluate(scene,t,rest){
   const [a,b,k]=segment(scene.hands,t,MathUtils.smoothstep),wrists={},feet={};
   for(const side of ["L","R"]){
     const s=side==="L"?1:-1,i=s===1?2:1, key=n=>n+"."+side;
-    const m=hand(a[i],s),n=hand(b[i],s);
+    const m=options.smoothArm?smoothHand(scene,t,i,s):hand(a[i],s),n=options.smoothArm?m:hand(b[i],s);
     const curl=mix(m.curl,n.curl,k);
     const blink=Math.max(.96*bow,.92*envelope(7.54,8.18,9.13,9.9),.82*envelope(48.27,48.61,49.27,49.85),
       ...scene.blinks.map(at=>pulse(t,at+s*.012,.079)));
@@ -131,12 +132,12 @@ export function evaluate(scene,t,rest){
     rot[shoulder]=rest[shoulder].q.clone().invert().multiply(shrug).multiply(rest[shoulder].q);
     const base=rest[shoulder].p.clone().sub(rest.Chest.p)
       .add(rest[upper].p.clone().sub(rest[shoulder].p).applyQuaternion(shrug)).applyQuaternion(torso).add(chest);
-    const sweep=[a[i],b[i]].includes("block")&&a[i]!==b[i] ? .23*Math.sin(Math.PI*k) : 0;
+    const sweep=[a[i],b[i]].includes("block")&&a[i]!==b[i] ? Math.sin(Math.PI*k)*(options.smoothArm?0:0.23) : 0;
     const target=m.p.lerp(n.p,k).add(v(0,0,sweep)).add(v(.019*stress*Math.sin(33*t+s),.025*stress*Math.sin(t*29+s)-.056*tired,0))
       .applyQuaternion(torso).add(chest);
     const orientation=torso.clone().multiply(m.orientation.slerp(n.orientation,k));
     wrists[side]=chain(rest,rot,[upper,key("Forearm"),key("Hand")],base,target,
-      v(s*.74,-1,-.32).applyQuaternion(torso),torso.clone().multiply(shrug),orientation,mix(m.roll,n.roll,k));
+      v(s*(options.smoothArm?2.0:options.wideElbow?1.0:.74),-1,-.32).applyQuaternion(torso),torso.clone().multiply(shrug),orientation,mix(m.roll,n.roll,k),options.smoothArm);
     const step=s<0?step1:step2;
     const stand=s<0?S(t,58.93,59.52):S(t,59.74,60.36);
     const foot=v(s*.336+.16*step+s*.163*(1-stand),.21+.12*Math.sin(Math.PI*step)+.048*Math.sin(stand*Math.PI),
@@ -148,3 +149,5 @@ export function evaluate(scene,t,rest){
   return {cut,line,wrists,feet,hit,stress,tired,browDrop:.06*rage+.022*focus,frame:{rotations:rot,controls,gaze,hipsOffset,
     dialog:speech(line,t),spriteSquash:.12*nod+.24*hit-.52*shock+.24*laugh}};
 }
+
+export function evaluate(scene,t,rest,options={}){const state=evaluateRaw(scene,t,rest,options);if(!options.jointSmooth)return state;const taps=[[-.12,1],[-.06,2],[0,3],[.06,2],[.12,1]].map(([dt,w])=>[dt?evaluateRaw(scene,t+dt,rest,options).frame.rotations:state.frame.rotations,w]);for(const key of Object.keys(state.frame.rotations)){if(!/^(Shoulder|UpperArm|Forearm|Hand)\.[LR]$/.test(key))continue;const ref=state.frame.rotations[key],sum=new Quaternion(0,0,0,0);for(const [rot,w] of taps){const q=rot[key],s=q.dot(ref)<0?-w:w;sum.set(sum.x+q.x*s,sum.y+q.y*s,sum.z+q.z*s,sum.w+q.w*s);}state.frame.rotations[key]=sum.normalize();}return state;}

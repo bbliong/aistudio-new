@@ -1,0 +1,11 @@
+{
+  "style": "rounded_cat_paw_mitten_with_pastel_pink_toe_beans",
+  "reference": "project/Meshy_AI_Garden_Hug_Cat_20261224_animate.glb",
+  "restPalmOrientation": "inward_facing_like_naoki",
+  "nonManifoldEdges": 0,
+  "pawPadMesh": [
+    "SM_GarisTelapak.L",
+    "SM_GarisTelapak.R"
+  ],
+  "pawPadMaterial": "Pipi • merona"
+}

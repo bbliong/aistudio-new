@@ -1,0 +1,17 @@
+{
+  "id": "popo",
+  "revision": "r003",
+  "contractVersion": "1.0",
+  "baseSnapshot": "cbd61fa",
+  "profileSha256": "7fccb85723c71c4b0c1a26bd9c5fc41a8a65ec845070dfb6720d2a85fe1619e4",
+  "files": {
+    "Popo.blend": "3da8f679072fc37ac2b89e894913a1ae698a401f84229bb036c1c5b7062f13be",
+    "clips.json": "2f2e980288b0c1d30148ef3a231c62a12d5931511f4d0c67904d82526dabdd3f",
+    "evidence/acting.png": "2b1ee0f1178edb6937c7e00916ba3582dbb21c46cf55896210a5ad9ab194a2b8",
+    "evidence/deformation.png": "d3fec9bbc786a13a55407c18e00acb4cf56217d4ed03a9a2f593240e7fec18fe",
+    "evidence/turnaround.png": "0bd4bc569eb3fbb2ffc933f55a0d23f880f350c5fcfc5b8f84cbf427eabc20b7",
+    "popo_showcase.glb": "50e4c4e11a16769fa94fdf5f5a82eaeaeb1db0b92a4dc8a2b8e6d14a723204d5",
+    "presets.json": "b3be58ebdda3b1190e10d7db3efdfdb5c5ec72b47a0a9aad85b373e72c733063",
+    "profile.json": "7fccb85723c71c4b0c1a26bd9c5fc41a8a65ec845070dfb6720d2a85fe1619e4"
+  }
+}

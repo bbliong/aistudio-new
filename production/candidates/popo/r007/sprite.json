@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "targets": {
+    "SpriteCheek": [
+      "SM_Kepala"
+    ],
+    "SpriteCorners": [
+      "SM_Rongga mulut"
+    ],
+    "SpriteHappy.L": [
+      "SM_Mata.L",
+      "Lash 1.L",
+      "Lash 2.L"
+    ],
+    "SpriteVolume.UpperArm.L": [
+      "SM_Tubuh menyatu"
+    ],
+    "SpriteVolume.Forearm.L": [
+      "SM_Tubuh menyatu"
+    ],
+    "SpriteVolume.Hand.L": [
+      "SM_Tubuh menyatu"
+    ],
+    "SpriteHappy.R": [
+      "SM_Mata.R",
+      "Lash 1.R",
+      "Lash 2.R"
+    ],
+    "SpriteVolume.UpperArm.R": [
+      "SM_Tubuh menyatu"
+    ],
+    "SpriteVolume.Forearm.R": [
+      "SM_Tubuh menyatu"
+    ],
+    "SpriteVolume.Hand.R": [
+      "SM_Tubuh menyatu"
+    ]
+  },
+  "joints": [
+    {
+      "bone": "UpperArm.L",
+      "target": "SpriteVolume.UpperArm.L",
+      "start": 0.55,
+      "end": 1.75
+    },
+    {
+      "bone": "Forearm.L",
+      "target": "SpriteVolume.Forearm.L",
+      "start": 0.38,
+      "end": 1.85
+    },
+    {
+      "bone": "Hand.L",
+      "target": "SpriteVolume.Hand.L",
+      "start": 0.24,
+      "end": 1.35
+    },
+    {
+      "bone": "UpperArm.R",
+      "target": "SpriteVolume.UpperArm.R",
+      "start": 0.55,
+      "end": 1.75
+    },
+    {
+      "bone": "Forearm.R",
+      "target": "SpriteVolume.Forearm.R",
+      "start": 0.38,
+      "end": 1.85
+    },
+    {
+      "bone": "Hand.R",
+      "target": "SpriteVolume.Hand.R",
+      "start": 0.24,
+      "end": 1.35
+    }
+  ]
+}

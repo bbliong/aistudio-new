@@ -1,0 +1,30 @@
+{
+  "id": "pobi",
+  "revision": "r002",
+  "contractVersion": "1.0",
+  "baseSnapshot": "8e9cb18",
+  "profileSha256": "641b41d45cfbd39edcddb59b2cdce9b2c3a4e0a165aa7018ae08c8f156669477",
+  "files": {
+    "Pobi.blend": {
+      "bytes": 8351261,
+      "sha256": "895c19ddffd6e8b4229c061dfef0614cf83d9bfd7bfa866e4dc81f5985c34a20"
+    },
+    "pobi_showcase.glb": {
+      "bytes": 17134488,
+      "sha256": "cc1ab80f07a0e0ddba285e54e48689d1da70fbf8974ea919fac5521b2eb1693b"
+    },
+    "profile.json": {
+      "bytes": 31171,
+      "sha256": "87725d91716d6cda681de61dc989877340e86255f0ff3a8944d6d3af9f7b4494"
+    },
+    "clips.json": {
+      "bytes": 423639,
+      "sha256": "5b5707c15ce98054581dd988752aa1ad145ac34acf5b5a2e4904ef5ddb6d0980"
+    },
+    "presets.json": {
+      "bytes": 2917,
+      "sha256": "31c9a5c0b0cb96e80e79b12c4c8757a84e1e88e3ebb9c1367fc263ea04141feb"
+    }
+  },
+  "updatedAt": "2026-12-24T05:14:19.155Z"
+}

@@ -1,0 +1,52 @@
+CATATAN PROGRES CUPI - 24 Desember 2026
+
+TUJUAN: Merapikan Cupi sesuai referensi, terutama lengan dan Gerakan Kungfu. Koreksi bentuk mengikuti tekukan, bukan mengganti gerak. Sumber tidak ditimpa untuk percobaan terakhir.
+
+HASIL YANG SUDAH DICAPAI
+Lengan dan ketiak dihaluskan; cekungan di pose turun masih ada. Cupi_Referensi menyesuaikan mata, dada, warna dan lebar tubuh; ekor/telinga belum sepenuhnya sesuai.
+Cupi_Tekstur mendapat bump procedural dan sheen pada bulu/dada (bukan helai 3D) dan dipasang di Kungfu. Workaround normal morph mengurangi garis tajam lengan pada pose sekitar 0:11; ini shading, bukan geometri.
+StraightTest membuat garis atas leher-lengan lebih rata pada pose terulur; bawahnya masih bergelombang. PoseTrial sedikit membulatkan lipatan siku kiri saat ditekuk, tetapi belum menghilangkannya.
+
+EVALUASI DAN PEKERJAAN SEKARANG
+Playback 9 klip Kungfu (1:10, tanpa suara) terlihat secara visual. Lengan/siku/pergelangan, dorongan badan pada pukulan, salam, mata dan kontak kaki masih perlu dicek. Tidak semua sudut/frame terlihat.
+Fokus sekarang: koreksi siku kiri berbasis pose. Driver Blender 0 saat lurus, sekitar 0,52 separuh tekuk dan 1 pada pose uji. GLB PoseTrial dan cabang poseTrial=1&poseDriver=1 sudah memuat target morph, tetapi basis rotasi dan hasil visual di gerak asli belum terverifikasi.
+CalPose statis ternyata tidak membawa pose tulang, jadi belum bisa mengkalibrasi basis. Lanjutkan dengan clip uji/metode lain dan bandingkan aktif-mati di berbagai sudut sebelum integrasi. Pukulan, salam, mata dan kontak kaki belum diperbaiki.
+
+VERSI CUPI DAN BERKAS UJI
+Folder: C:\Projects\puppet-aistudio\production\candidates\cupi\r003. Nama berikut berakhiran .blend kecuali disebut lain.
+- Cupi: versi awal lengan/ketiak; Cupi_Referensi: penyesuaian visual referensi; Cupi_Tekstur: versi bertekstur dan sumber pilihan Kungfu.
+- Cupi_ArmFix: uji blur bobot; Cupi_ArmSmooth: Salinan kerja penghalusan. Keduanya bukan fix final.
+- Cupi_StraightTest: corrective bahu terulur; Cupi_MotionTest: gerak uji lengan frame 1-65, bukan Kungfu penuh.
+- Cupi_DeformTest: percobaan deformasi; Cupi_KungfuFix01: dikembalikan ke baseline, belum berisi fix final.
+- Cupi_PoseTrial: kandidat siku kiri; Cupi_PoseTrial.glb: ekspor uji opt-in; Cupi_CalPose.glb: ekspor kalibrasi statis, bukan produksi. File .blend1 adalah cadangan Blender.
+Script uji: project\showcase\tools\production\popo-kungfu.js. PoseTrial/poseDriver hanya aktif lewat parameter uji; default memakai Cupi Tekstur dengan workaround shading.
+
+UJI LANJUTAN - 24 Desember 2026
+Cupi_PoseUji.blend adalah Salinan uji dari PoseTrial dengan action lengan dari Cupi_MotionTest. ElbowBend.L: frame 25 = 0,000; frame 35 = 0,455; frame 45 = 0,911. Driver merespons gerak uji Blender, bukan klip Kungfu asli. Sumber tidak ditimpa.
+
+Perbandingan aktif-mati ElbowBend.L pada frame 45 dari depan dan serong menunjukkan perubahan halus, tetapi lipatan belum terbukti hilang dari semua sudut. Di demo Kungfu, poseDriver=1 dan 0 dibandingkan pada sekitar 0:11 dan 0:34 di posisi slider yang sama; perbedaan siku tidak jelas pada ukuran dan sudut kamera demo. Ini belum memvalidasi basis rotasi atau hasil visual di seluruh gerak.
+Selanjutnya: uji Cupi_CalClip.glb atau metode lain yang membawa animasi tulang untuk kalibrasi basis; bandingkan aktif-mati pada frame dan sudut yang sama, terutama siku tekuk. Jangan integrasikan sampai hasil gerak asli tervalidasi. Pukulan, salam, mata dan kontak kaki masih menunggu.
+
+UJI ROUND-TRIP GLB - 24 Desember 2026
+Cupi_CalClip.glb membawa pose tulang pada frame 1 dan pose lurus pada frame 2. Uji Pose/Rest di Blender memastikan pose tulang ikut berubah; ini bukan klip Kungfu.
+Cupi_PoseUjiClip.glb adalah ekspor uji Scene frame 1-65. Impor ulang mempertahankan gerak tulang dan morph: ElbowBend.L sekitar 0 pada frame 1 dan 0,911 pada frame 45. Quaternion Forearm.L frame 45 cocok dengan sumber pada presisi tampilan; frame 35 cocok setelah normalisasi.
+Ini hanya round-trip Blender, bukan validasi runtime atau gerak Kungfu asli. Koreksi belum diintegrasikan; pukulan, salam, mata dan kontak kaki masih perlu diuji dan diperbaiki sebelum production grade.
+
+UJI VISUAL RUNTIME TAMBAHAN - 24 Desember 2026
+Dua tab Kungfu dengan poseTrial=1, poseDriver=1 dan 0 dibandingkan pada posisi slider sama sekitar 0:11, 0:16, 0:34 dan 0:42. Perbedaan siku tidak tampak jelas pada skala kamera ini; siku Sebagian tertutup dan kekuatan koreksi tidak diukur. Ini bukan bukti bahwa driver tidak bekerja atau bahwa gerak sudah tervalidasi.
+Pada 0:42 satu mata sangat menyipit sementara mata lain terbuka. Periksa niat ekspresi dan transisinya sebelum mengubahnya. Jangan integrasikan koreksi sampai basis, pose ekstrem dan hasil dari beberapa sudut terbukti baik.
+
+LANJUTAN - 24 Desember 2026, 17:09
+STATUS: Belum production grade. Tidak ada kandidat mesh/corrective yang dipromosikan; hasil perbaikan visual belum terbukti. Catatan sebelumnya di atas tetap berlaku, kecuali koreksi/hasil uji berikut.
+
+YANG DILAKUKAN DAN HASIL
+1. Kamera close-up, sakelar morph dan Measure ditambahkan sebagai diagnostic poseDebug=1. ElbowBend.L mengubah mesh saat gerak Kungfu (t=5.94 maksimum sekitar 0.062 unit dunia), tetapi visual aktif/mati belum jelas lebih baik.
+2. Eksperimen bobot, sculpt dan smoothing disimpan sebagai cupifix sampai cupifix4 di production/candidates/cupi/r003. A/B runtime belum menunjukkan peningkatan yang jelas; lipatan ketiak tetap ada. Versi-versi ini hanya kandidat uji.
+3. Rute wideElbow=1 dan smoothArm=1 adalah eksperimen opt-in. Scan Cupi 30 fps: puncak Langkah rotasi local lengan dasar sekitar 0.810 rad/frame; target smoothing plus soft reach sekitar 0.593; tambahan jointSmooth sekitar 0.511.
+Ini ukuran sudut antar-frame, bukan skor kualitas visual. Uji ketat 0.1 rad pada Popo masih gagal (Hand.R sekitar 0.641). jointSmooth belum terhubung ke browser dan posisi wrist target belum konsisten dengan rotasi yang dihaluskan.
+4. Setelah clip blend, puncak lengan Cupi sekitar 0.567 rad/frame pada baseline dan 0.423 dengan jointSmooth. Scan semua sendi juga mencatat loncatan Thigh.R sekitar 3.008 rad di 39.267 detik; ini belum diperbaiki.
+5. Pemeriksaan fidelity hanya mengukur selisih smoothArm dan jointSmooth, bukan kelulusan kualitas: perubahan posisi tangan FK maksimum sekitar 0.0565 unit pada pose dasar dan 0.0292 setelah clip blend. Posisi wrist dari solver belum sinkron dengan jointSmooth; biaya evaluasi lima sampel belum diukur.
+6. Investigasi loncatan kaki: track clip Walk_Fight_Back sendiri tidak meloncat lebih dari 0.2 rad pada sampel terkait. Delta Hips melintasi 180 derajat dan interpolasi shortest-path dari identitas kemungkinan berganti cabang; efek kemudian diperbesar oleh penempatan kaki. Ini dugaan penyebab, belum ada perbaikan atau validasi.
+7. Tes Node penuh sebelumnya: 9 lulus, 1 gagal. Tes kontinuitas eksperimen 0.1 rad/frame pada Popo masih gagal. Log diagnostic dan tes eksperimen tersimpan dalam kungfu-motion.js dan popo-kungfu.test.mjs; jangan anggap suite hijau.
+LANGKAH BERIKUTNYA
+Tangani kontinuitas blending rotasi di sekitar 180 derajat dan validasi penyebab loncatan kaki pada frame bersebelahan. Lalu ukur kesetiaan target tangan, kontak kaki, tabrakan, ekspresi mata, performa, dan visual seluruh adegan dari beberapa sudut. Perbaikan area bahu/siku memerlukan evaluasi topologi, bobot, UV dan morph. Bandingkan kandidat dengan baseline; promosikan hanya setelah pengujian nyata dan suite lulus.
