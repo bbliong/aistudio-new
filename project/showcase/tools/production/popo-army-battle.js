@@ -13,13 +13,15 @@ const slider=$("#time"),play=$("#play");
 const clock=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 const clamp=T.MathUtils.clamp;
 
-// Posisi + arah hadap aktor dari trek JSON [detik,x,z,rotYderajat].
+// Posisi + arah hadap aktor dari trek JSON [detik,x,z,rotYderajat,y?];
+// y opsional = ketinggian lompat (0 bila tidak ditulis).
 function posAt(keys,t){
   const i=keys.findIndex(k=>k[0]>t);
   const b=i<0?keys.length-1:Math.max(1,i);
   const [a,c]=[keys[b-1],keys[b]];
   const u=T.MathUtils.smootherstep(t,a[0],c[0]);
   return {x:T.MathUtils.lerp(a[1],c[1],u),z:T.MathUtils.lerp(a[2],c[2],u),
+    y:T.MathUtils.lerp(a[4]??0,c[4]??0,u),
     rotY:T.MathUtils.degToRad(T.MathUtils.lerp(a[3],c[3],u))};
 }
 function facing(rotY){return new T.Vector3(Math.sin(rotY),0,Math.cos(rotY));}
@@ -94,7 +96,7 @@ function resolvePoint(spec,units){
       .add(new T.Vector3(0,.18,0));
   }
   const [fwd,up,side]=spec.off;
-  return new T.Vector3(unit.place.x,0,unit.place.z)
+  return new T.Vector3(unit.place.x,unit.place.y,unit.place.z)
     .addScaledVector(facing(unit.place.rotY),fwd)
     .addScaledVector(leftOf(unit.place.rotY),side)
     .add(new T.Vector3(0,up,0));
@@ -150,7 +152,7 @@ async function mount(){
 
   const renderer=new T.WebGLRenderer({antialias:true});
   renderer.setSize(canvas.width,canvas.height);
-  const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,16/9,.04,80);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,16/9,.04,120);
   // Matahari sore miring hangat dari kiri-atas (searah berkas cahaya stage),
   // rim keemasan dari belakang kanan, langit/tanah hutan sebagai pengisi.
   const sun=new T.DirectionalLight(0xffc98a,2.5),rim=new T.DirectionalLight(0xffb066,2.1);
@@ -182,7 +184,7 @@ async function mount(){
     for(const key of ["a","b"]){
       const unit=units[key];
       unit.place=posAt(unit.script.pos,t);
-      unit.mount.position.set(unit.place.x,0,unit.place.z);
+      unit.mount.position.set(unit.place.x,unit.place.y,unit.place.z);
       unit.mount.rotation.y=unit.place.rotY;
       const state=applyMoves(evaluateBattle(unit.script,t,unit.rest),t,unit.rest,unit.moves,unit.script);
       unit.state=state;
@@ -197,7 +199,7 @@ async function mount(){
       unit.mount.updateMatrixWorld(true);
       placeRifle(unit,t);
       const rot=new T.Matrix4().makeRotationY(unit.place.rotY);
-      const toWorld=p=>p.clone().applyMatrix4(rot).add(new T.Vector3(unit.place.x,0,unit.place.z));
+      const toWorld=p=>p.clone().applyMatrix4(rot).add(new T.Vector3(unit.place.x,unit.place.y,unit.place.z));
       world.push({feetL:toWorld(state.feet.L),feetR:toWorld(state.feet.R),
         body:toWorld(new T.Vector3(...state.frame.hipsOffset))});
     }

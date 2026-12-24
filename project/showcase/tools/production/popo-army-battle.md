@@ -1,8 +1,12 @@
 # Pertempuran Tentara (mode army, 2 karakter)
 
 Dua kucing tentara saling menembak dengan senapan mainan berujung oranye di
-celah hutan sore: dua dinding karung pasir berhadapan, peti tengah sebagai cover
-perebutan, ban bekas, drum, tenda, tiang bendera merah-putih. Tembakan dan
+celah hutan sore yang luas: dua dinding karung pasir berhadapan jauh
+(x=±4,6, masing-masing ada celah lane untuk lewat), peti tengah sebagai cover
+perebutan, peti kiri & gugus drum kanan sebagai cover antara, karung pasir
+rendah tengah-depan untuk dilompati, ban bekas, tenda, tiang bendera
+merah-putih. Kedua aktor banyak berlari, berguling, melompat, dan
+merangkak antar-cover. Tembakan dan
 ledakan hanya imajiner (kilatan moncong, garis peluru, semburan debu di titik
 kena), tanpa audio, teks Bahasa Indonesia mengikuti mulut pembicara.
 
@@ -18,45 +22,62 @@ pos/hands/body/emotions/motion/impacts/rifle) + pose IK/ekspresi per aktor
 `halo_meshy_all_anims` yang di-blend (`army-motion.js`) + kostum shader
 (`army-costume.js`) + panggung prosedural (`army-battle-stage.js`).
 Kedua karakter dimuat bersama dalam satu scene Three.js lewat `loadActor`;
-posisi/arah hadap tiap aktor dianimasikan dari trek `pos` JSON (maju menyerang,
-guling mundur, pindah cover), klip gerak tetap in-place.
+posisi/arah hadap tiap aktor dianimasikan dari trek `pos` JSON
+(`[detik,x,z,rotY,y?]`; `y` opsional = ketinggian lompat), klip gerak tetap
+in-place.
 
-## Alur adegan (58 detik)
+## Alur adegan (68 detik)
 
 | Cut | Detik | Aksi | Kamera |
 | --- | --- | --- | --- |
-| B01 · Berhadapan | 0–8 | Kiri bangga sesumbar, kanan membidik dari cover-nya | Push-in lambat mendekat, lalu over-shoulder kiri dekat |
-| B02 · Serangan Pertama | 8–18 | Kiri maju sambil menembak, kanan panik berlindung di balik karung pasir (Kneeling_Reload) | Mengikuti penyerang, cut close-up yang bersembunyi, lebar rendah |
-| B03 · Tembakan Balas | 18–26 | Kanan bangkit maju menembak balas, kiri terkejut lalu guling taktis mundur ke cover | Over-shoulder kanan, mengikuti guling kiri, medium kanan |
-| B04 · Duel dari Cover | 26–36 | Bergantian muncul dari balik karung pasir: tembak, tunduk reload, balas | Over-shoulder kiri, close-up reload, over-shoulder kanan |
-| B05 · Guling ke Tengah | 36–44 | Kiri guling pindah ke peti tengah sambil ditembaki, lalu membalas dari tengah; kanan panik | Mengikuti guling rendah, over-shoulder kiri, close-up kanan |
-| B06 · Serangan Terakhir | 44–52 | Jeda hening, kanan maju serangan terakhir, tembakan penutup dua arah, dua-duanya kelelahan menyeka keringat | Close-up push-in hening, lebar menyapu, medium dua-duanya lelah |
-| B07 · Seri & Lega | 52–58 | Senapan disampirkan di bahu, bertemu di tengah, tertawa lega | Lebar menarik mundur |
+| B01 · Berhadapan | 0–8 | Kiri bangga sesumbar, kanan membidik dari cover-nya | Push-in lebar dari jauh, lalu over-shoulder kiri lebar |
+| B02 · Serangan Pertama | 8–19 | Kiri lari menembak lewat celah lane, guling ke depan, lari lagi ke peti tengah; kanan guling tiarap lalu merangkak ke drum, reload tiarap | Mengikuti penyerang lebar, lebar dua-duanya, lebar menyapu |
+| B03 · Tembakan Balas | 19–29 | Kanan lari menembak balas, guling ke peti tengah; kiri lompat mundur, guling mundur, merangkak pulang ke dindingnya | Mengikuti kanan, mengikuti kiri mundur, lebar |
+| B04 · Duel dari Cover | 29–40 | Bergantian menembak/reload; kiri guling menyamping + merangkak di dindingnya, kanan guling lalu melompat karung pasir rendah | Over-shoulder lebar, lebar duel, mengikuti guling/lompat |
+| B05 · Perebutan Tengah | 40–50 | Kiri lari, melompati peti kiri, guling ke peti tengah, menembak; kanan guling tiarap lalu merangkak jauh pulang ke dindingnya | Mengikuti lari/lompat/guling kiri, lebar merangkak kanan |
+| B06 · Serangan Terakhir | 50–61 | Jeda hening, kanan menyerbu lari + melompati drum + guling masuk, kiri guling/lompat menghindar, tembakan penutup, dua-duanya kelelahan menyeka keringat | Close-up push-in hening, mengikuti serangan lebar, medium dua-duanya lelah |
+| B07 · Seri & Lega | 61–68 | Senapan disampirkan di bahu, berjalan bertemu di tengah, tertawa lega | Lebar menarik mundur jauh |
 
-Kamera adalah shot-list film di field `camera` JSON (18 shot): tiap shot
+Kamera adalah shot-list film di field `camera` JSON (24 shot): umumnya shot
+LEBAR (kamera ±8,5–16,5 m, karakter tidak memenuhi frame) supaya arena dan
+gerak antar-cover terbaca; close-up hanya untuk jeda hening. Tiap shot
 berpindah dengan cut keras, titik kamera mutlak atau relatif aktor
 (`off:[maju,atas,samping]` untuk follow/over-shoulder/close-up, `chest` untuk
-sasaran pandang), ditambah goyangan tangan halus.
+sasaran pandang), ditambah goyangan tangan halus + hentakan tiap tembakan.
 
 Tembakan ada di field `shots` JSON: `[detik, penembak, x, y, z titik kena]`.
-Titik kena di karung pasir bila lawan berlindung, di tanah dekat kaki bila
-lawan terbuka, di peti tengah saat cover tengah diperebutkan. `impacts` per
-aktor (flinch) diturunkan dari tembakan lawan.
+Titik kena di karung pasir/peti/drum bila lawan berlindung, di tanah dekat
+kaki bila lawan bergerak/terbuka. `impacts` per aktor (flinch) diturunkan
+dari tembakan lawan.
 
 ## Sumber gerak
 
-Klip yang sama terverifikasi di katalog semua karakter:
+Klip yang sama terverifikasi ada di katalog `halo_meshy_all_anims` semua
+karakter cast (dicek 25 Des 2026, tidak ada yang hilang di 11 karakter):
 `Gesture_with_Hand_on_Gun`, `Rifle_Aim_Turn_Right`, `Gunshot_Reaction`,
-`Roll_Behind_Cover`, `Kneeling_Reload`, `Walk_Forward_While_Shooting`,
-`Catching_Breath`, `Lower_Weapon_Look_Raise`, `Victory_Cheer`.
+`Kneeling_Reload`, `Catching_Breath`, `Victory_Cheer`, `Walking`, plus gerak
+baru arena luas — lari: `Run_and_Shoot` (loop); guling: `Roll_Dodge`,
+`Roll_Dodge_1`; lompat: `Jump_Over_Obstacle_inplace`,
+`Jump_Over_Obstacle_1_inplace`, `Back_Jump_inplace`; merangkak:
+`Crawl_Backward_inplace` (loop, badan rendah menghadap lawan sambil mundur
+ke cover berikutnya); reload tiarap: `Prone_Reload`. Klip
+`Dive_Down_and_Land` tidak dipakai: trek hips-nya di ketinggian ±2 m
+sehingga aktor melayang/berdiri aneh — momen tiarap memakai guling.
+Hitungan gerak: kiri 5× guling, 3× lompat, 3× lari, 2× merangkak; kanan
+5× guling, 2× lompat, 2× lari, 2× merangkak.
 Pose genggam IK `carry/aim/cover/fire/wipe/sling/panic` dari mode army;
 senapan mengikuti tangan tiap frame (`hands`), diturunkan satu tangan saat
-lelah (`low`), disampirkan vertikal di bahu (`sling`).
+merangkak/tiarap/lelah (`low`), disampirkan vertikal di bahu (`sling`).
+Ekspresi diperkuat di `army-battle-pose.js` (marah menggeram+alis miring
+tajam+telinga pipih, panik melotot+mangap+gemetar, fokus menyipit, lelah
+manyun, lega tertawa lebar) supaya terbaca di shot lebar.
 
 Kekurangan yang diketahui: genggaman IK pendekatan (tangan dekat senapan,
 bukan jari melilit persis), helm bisa melayang saat menunduk dalam, belum ada
 audio, kaki meluncur halus saat trek posisi bergerak lebih cepat dari langkah
-klip jalan.
+klip lari/jalan, loop klip lari/merangkak reset sekejap di sambungan siklus,
+arah merangkak memakai klip mundur (badan menghadap lawan) sehingga jalur
+diagonal terbaca menyamping sebagian.
 
 ## Dramatisasi sinematik & hutan (25 Des 2026)
 
@@ -70,11 +91,23 @@ di atas kepala aktor) supaya tidak menutupi aktor/kamera.
 Sinematik: letterbox bar masuk di pembuka dan membuka lagi di penutup,
 vignette halus + grade hangat, goyangan kamera menguat sesaat tiap tembakan,
 kilatan cahaya (point light + glow) di moncong saat menembak, pembuka
-push-in lambat lebih dekat sebelum tembakan pertama, jeda hening
-±44,4–45,9 dtk (close-up push-in, tanpa dialog/tembakan) sebelum serangan
-terakhir, dialog penutup lebih hangat ("Kau lawan paling hebat, kawan!" /
-"Besok kita main lagi, janji!"). Total tetap 58 detik, caption-mulut sinkron,
-parameter URL `character`/`enemy`/`costume`/`t` tetap jalan.
+push-in lebar, jeda hening ±50,2–51,8 dtk (satu-satunya close-up push-in,
+tanpa dialog/tembakan) sebelum serangan terakhir, dialog penutup hangat
+("Kau lawan paling hebat, kawan!" / "Besok kita main lagi, janji!").
+Caption-mulut sinkron, parameter URL `character`/`enemy`/`costume`/`t`
+tetap jalan.
+
+## Arena luas & gerak banyak (25 Des 2026)
+
+Atas penilaian user (dramatisasi hampir sempurna, tapi stage terlalu dekat
+dan geraknya kurang): arena diperlebar — dinding karung pasir dari x=±2,55
+ke ±4,6 dengan celah lane, cover antara baru (peti kiri x≈-2,3, drum kanan
+x≈2,4, karung rendah tengah-depan z=2,7), hutan pohon Meshy menyebar
+mengikuti arena (framing ±6,7, perimeter sampai |x|≈15, latar z≈-15),
+kabut/backdrop/tanah diperjauh, kamera umumnya shot lebar. Koreografi
+ditulis ulang 58→68 detik dengan banyak lari/guling/lompat/merangkak kedua
+aktor (lihat Sumber gerak) dan ekspresi diperkuat; dramatisasi di atas
+dipertahankan persis.
 
 ### Slot aset pohon GLB (Meshy)
 
@@ -91,7 +124,7 @@ Untuk mengganti pohonnya dengan GLB lain:
    pohon GLB di-clone ke posisi hutan utama dengan variasi skala/squash/
    rotasi/tint per pohon (pohon prosedural ring jauh + semak/batu/rumput
    tetap sebagai pelengkap). Skala otomatis dari bounding box: tinggi pohon
-   dinormalisasi ke tinggi target tiap posisi (5,4–8,6 m), pusat XZ dan alas
+   dinormalisasi ke tinggi target tiap posisi (6,0–9,4 m), pusat XZ dan alas
    pohon ditaruh tepat di tanah — jadi GLB pohon ukuran berapa pun langsung
    pas tanpa edit kode.
 3. Bila file tidak ada/gagal dimuat, hutan prosedural tampil seperti biasa

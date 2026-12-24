@@ -29,7 +29,7 @@ const actorScript=id=>({...scene.actors.find(a=>a.id===id),duration:scene.durati
 test("Battle keeps seven beats, two actors and alternating fire",()=>{
   assert.equal(scene.cuts.length,7);
   assert.equal(scene.actors.length,2);
-  assert.equal(scene.transcript.length,22);
+  assert.equal(scene.transcript.length,25);
   let end=0;
   for(const l of scene.transcript){
     assert.ok(l.start>=end&&l.start<l.end&&l.end<=scene.duration,l.id);
@@ -43,13 +43,25 @@ test("Battle keeps seven beats, two actors and alternating fire",()=>{
     assert.ok(t>=0&&t<=scene.duration);
     byShooter[shooter]++;
   }
-  assert.ok(byShooter.a>=15&&byShooter.b>=15,JSON.stringify(byShooter));
+  assert.ok(byShooter.a>=20&&byShooter.b>=20,JSON.stringify(byShooter));
   const inBeat=(s,e,who)=>scene.shots.some(([t,w])=>t>=s&&t<e&&w===who);
-  assert.ok(inBeat(8,18,"a")&&!inBeat(8,18,"b"),"beat 2 hanya kiri menyerang");
-  assert.ok(inBeat(18,26,"b")&&!inBeat(18,26,"a"),"beat 3 hanya kanan membalas");
-  assert.ok(inBeat(26,36,"a")&&inBeat(26,36,"b"),"beat 4 duel dua arah");
+  assert.ok(inBeat(8,19,"a")&&!inBeat(8,19,"b"),"beat 2 hanya kiri menyerang");
+  assert.ok(inBeat(19,29,"b")&&!inBeat(19,29,"a"),"beat 3 hanya kanan membalas");
+  assert.ok(inBeat(29,40,"a")&&inBeat(29,40,"b"),"beat 4 duel dua arah");
+  // Jeda hening sebelum serangan terakhir: tanpa tembakan & tanpa dialog.
+  assert.ok(!scene.shots.some(([t])=>t>=50.2&&t<=51.8),"hening tanpa tembakan");
+  assert.ok(!scene.transcript.some(l=>l.start<51.8&&l.end>50.2),"hening tanpa dialog");
+  // Gerak baru benar-benar dipakai kedua aktor: lari, guling, lompat, merangkak.
+  const clips=id=>scene.actors.find(a=>a.id===id).motion.map(m=>m.clip);
+  for(const id of ["a","b"]){
+    const c=clips(id);
+    assert.ok(c.filter(n=>n==="Run_and_Shoot").length>=2,id+" lari menembak");
+    assert.ok(c.filter(n=>n.startsWith("Roll_")).length>=3,id+" guling berkali-kali");
+    assert.ok(c.filter(n=>n.includes("Jump")).length>=2,id+" lompat");
+    assert.ok(c.filter(n=>n.startsWith("Crawl_")).length>=2,id+" merangkak");
+  }
   // Kamera menutup seluruh durasi tanpa celah dan benar-benar berpindah shot.
-  assert.ok(scene.camera.length>=14);
+  assert.ok(scene.camera.length>=20);
   let covered=0;
   for(const [a,b] of scene.camera){assert.equal(a,covered);covered=b;}
   assert.equal(covered,scene.duration);
@@ -58,7 +70,7 @@ test("Battle keeps seven beats, two actors and alternating fire",()=>{
 test("Battle poses scrub the whole timeline for both actors without drift",()=>{
   for(const id of ["a","b"]){
     const script=actorScript(id),sample=t=>evaluateBattle(script,t,rest);
-    const original=sample(42.5);
+    const original=sample(48.5);
     for(let i=0;i<=scene.fps*scene.duration;i++){
       const t=i/scene.fps,{frame,feet,wrists}=sample(t);
       for(const [name,q] of Object.entries(frame.rotations))
@@ -68,18 +80,21 @@ test("Battle poses scrub the whole timeline for both actors without drift",()=>{
       for(const s of ["R","L"])assert.ok(Math.abs(feet[s].y-.21)<.001,id+" foot "+s+" "+t);
       assert.ok(wrists.L.isVector3&&wrists.R.isVector3);
     }
-    assert.deepEqual(original,sample(42.5));
+    assert.deepEqual(original,sample(48.5));
     // Genggam dua tangan rapat saat menembak, terpisah saat menyeka keringat.
-    assert.ok(sample(id==="a"?13:22).wrists.L.distanceTo(sample(id==="a"?13:22).wrists.R)<.95,id+" grip");
-    assert.ok(sample(51).wrists.L.y>sample(51).wrists.R.y+.7,id+" wipe");
+    assert.ok(sample(id==="a"?14:23).wrists.L.distanceTo(sample(id==="a"?14:23).wrists.R)<.95,id+" grip");
+    assert.ok(sample(60).wrists.L.y>sample(60).wrists.R.y+.7,id+" wipe");
   }
   // Emosi mengikuti alur: penyerang marah, yang berlindung tegang/panik.
   assert.ok(evaluateBattle(actorScript("a"),13,rest).rage>.8);
   assert.ok(evaluateBattle(actorScript("b"),13,rest).stress>.8);
   assert.ok(evaluateBattle(actorScript("b"),22,rest).rage>.8);
   assert.ok(evaluateBattle(actorScript("a"),22,rest).stress>.5);
-  assert.ok(evaluateBattle(actorScript("a"),56,rest).happy>.8);
-  assert.ok(evaluateBattle(actorScript("b"),56,rest).happy>.8);
+  assert.ok(evaluateBattle(actorScript("a"),65,rest).happy>.8);
+  assert.ok(evaluateBattle(actorScript("b"),65,rest).happy>.8);
+  // Fokus membidik saat jeda hening, lelah sesudah serangan terakhir.
+  assert.ok(evaluateBattle(actorScript("b"),51,rest).focus>.8);
+  assert.ok(evaluateBattle(actorScript("a"),60,rest).tired>.8);
 });
 
 test("Battle clips exist in the shared library for both default actors",()=>{
@@ -87,7 +102,7 @@ test("Battle clips exist in the shared library for both default actors",()=>{
     const folder=`../../../production/candidates/${characterId}/${revision}/`;
     const index=selectMoves({...actorScript(id),characterId,revision},
       JSON.parse(read(folder+"clips.json")));
-    assert.ok(index.clips.length>=8,id);
+    assert.ok(index.clips.length>=12,id);
     assert.ok(index.clips.every(c=>c.libraryId==="halo_meshy_all_anims"));
   }
 });

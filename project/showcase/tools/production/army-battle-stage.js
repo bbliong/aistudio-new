@@ -1,9 +1,12 @@
 import * as T from "three";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
 
-// Medan pertempuran mainan di celah hutan sore: dua dinding karung pasir
-// berhadapan di kiri-kanan, peti tengah sebagai cover perebutan, ban bekas,
-// tenda, tiang bendera, dikelilingi hutan (perimeter + latar, dua pohon
+// Medan pertempuran mainan di celah hutan sore yang LUAS: dua dinding
+// karung pasir berhadapan jauh di kiri-kanan (x=+-4.6, masing-masing ada
+// celah lane untuk lari/guling/merangkak lewat), peti tengah sebagai cover
+// perebutan, peti kiri & drum kanan sebagai cover antara, karung pasir
+// rendah tengah-depan untuk dilompati, ban bekas, tenda, tiang bendera,
+// dikelilingi hutan menyebar mengikuti arena (perimeter + latar, dua pohon
 // framing di tepi depan supaya aktor/kamera tidak tertutup).
 // Sumbu tempur = X (aktor kiri menyerang ke +X, aktor kanan ke -X).
 //
@@ -69,16 +72,16 @@ function ground(c,w,h){
     c.save();c.translate(rand()*w,rand()*h);c.rotate(rand()*3);
     c.fillRect(0,0,5+rand()*7,3);c.restore();
   }
-  c.fillStyle="#b99768";c.fillRect(0,h*.36,w,h*.28);
+  c.fillStyle="#b99768";c.fillRect(0,h*.40,w,h*.20);
   for(let i=0;i<1400;i++){
     c.fillStyle=["#b8975e","#dcbd87","#c2a26a","#a98a55"][i%4];
-    c.fillRect(rand()*w,h*.36+rand()*(h*.28),4+rand()*8,2);
+    c.fillRect(rand()*w,h*.40+rand()*(h*.20),4+rand()*8,2);
   }
   // Bekas roda / jejak di jalur tanah.
   c.fillStyle="#b08d58";
-  c.fillRect(0,h*.43,w,7);c.fillRect(0,h*.55,w,7);
+  c.fillRect(0,h*.465,w,7);c.fillRect(0,h*.535,w,7);
   c.fillStyle="#e8d9ae";
-  c.fillRect(0,h*.36,w,5);c.fillRect(0,h*.64-5,w,5);
+  c.fillRect(0,h*.40,w,5);c.fillRect(0,h*.60-5,w,5);
 }
 function bark(c,w,h){
   c.fillStyle="#6b4a2f";c.fillRect(0,0,w,h);
@@ -107,32 +110,34 @@ export function battleStage(scene){
   const rand=rng(20261225);
 
   // Kabut sore hangat + latar langit; backdrop tidak ikut berkabut.
-  scene.fog=new T.Fog(0xe8cf9e,10.5,30);
+  scene.fog=new T.Fog(0xe8cf9e,14,40);
   scene.background=new T.Color(0xffd9a0);
   const vistaTex=paint(4096,1152,vista);
   vistaTex.wrapS=T.RepeatWrapping;vistaTex.repeat.x=2;
-  const backdrop=mesh(new T.CylinderGeometry(19,19,14,48,1,true),
-    new T.MeshBasicMaterial({map:vistaTex,side:T.BackSide,fog:false}),0,3.6,0);
+  const backdrop=mesh(new T.CylinderGeometry(27,27,19,48,1,true),
+    new T.MeshBasicMaterial({map:vistaTex,side:T.BackSide,fog:false}),0,4.8,0);
   backdrop.rotation.y=Math.PI*.72;
-  mesh(new T.PlaneGeometry(56,30),basic(0xffffff,paint(2048,1024,ground)),0,0,0).rotation.x=-Math.PI/2;
+  mesh(new T.PlaneGeometry(84,46),basic(0xffffff,paint(2048,1024,ground)),0,0,0).rotation.x=-Math.PI/2;
 
   // ---- Hutan ------------------------------------------------------------
-  // Posisi pohon: [x,z,tinggiTarget]. Perimeter & latar; celah tengah
-  // (|x|<5.2, |z|<3.2) bebas supaya aktor, cover, dan kamera leluasa.
-  // Dua pohon framing tepi depan (x=+-4, z~3.6) tajuknya tinggi di atas
+  // Posisi pohon: [x,z,tinggiTarget]. Perimeter & latar mengikuti arena
+  // luas; celah tengah (|x|<7.6, |z|<4.4) bebas supaya aktor berlari/
+  // guling/melompat/merangkak antar-cover dan kamera shot lebar leluasa.
+  // Dua pohon framing tepi depan (x=+-6.7, z~4.8) tajuknya tinggi di atas
   // kepala aktor, batangnya di tepi frame shot lebar.
   const treeSpots=[
-    [-4.05,3.75,6.6],[4.2,3.45,6.2],
-    [-6.1,2.6,5.6],[-7.4,.6,6.4],[-6.4,-1.9,5.4],[-8.2,-3.4,6.8],
-    [6.2,2.4,5.8],[7.6,.4,6.6],[6.5,-2.1,5.5],[8.4,-3.6,6.9],
-    [-10.5,3.4,7.4],[-11,-.8,7.8],[-10.2,-5.2,7.2],
-    [10.6,3.2,7.5],[11.2,-1,7.9],[10.4,-5.4,7.3],
-    [-8.6,-5.6,6.6],[-6.9,-5.1,5.9],[-5.2,-5.9,6.3],[-3.6,-5.3,5.6],
-    [3.8,-5.5,5.8],[5.4,-6,6.4],[7.1,-5.2,6],[8.8,-5.8,6.7],
-    [-7.8,-8.2,7.6],[-5,-8.6,7.2],[-2.4,-8.3,7.8],[.2,-8.8,7.4],
-    [2.8,-8.4,7.7],[5.6,-8.7,7.3],[8.1,-8.3,7.6],
-    [-6.8,6.4,6.8],[6.9,6.2,6.7],[-9.6,6,7.6],[9.8,5.8,7.7],
-    [-12.5,-8,8.4],[12.6,-8.2,8.5],[0,-11.5,8.6],[-6,-11,8.2],[6.2,-11.2,8.3],
+    [-6.6,4.9,7.4],[6.8,4.6,7.0],
+    [-8.6,3.2,6.4],[-9.8,.8,7.2],[-8.8,-2.6,6.2],[-11,-4.6,7.6],
+    [8.7,3.0,6.6],[10,.6,7.4],[8.9,-2.8,6.3],[11.2,-4.8,7.7],
+    [-14,4.4,8.2],[-14.8,-1,8.6],[-13.6,-6.8,8.0],
+    [14.2,4.2,8.3],[15,-1.2,8.7],[13.8,-7,8.1],
+    [-11.4,-7.4,7.4],[-9.2,-6.8,6.7],[-6.9,-7.8,7.1],[-4.8,-7.0,6.4],
+    [5.0,-7.3,6.6],[7.2,-8,7.2],[9.5,-6.9,6.8],[11.8,-7.7,7.5],
+    [-10.4,-11,8.4],[-6.7,-11.5,8.0],[-3.2,-11.1,8.6],[.3,-11.8,8.2],
+    [3.8,-11.2,8.5],[7.5,-11.6,8.1],[10.9,-11.1,8.4],
+    [-9.2,8.4,7.6],[9.4,8.2,7.5],[-13,7.8,8.4],[13.2,7.6,8.5],
+    [-16.5,-10.6,9.2],[16.6,-10.8,9.3],[0,-15.2,9.4],[-8,-14.6,9.0],[8.3,-14.8,9.1],
+    [-7.6,-4.9,6.0],[7.8,-5.1,6.1],[-12.6,1.8,7.8],[12.8,1.6,7.9],
   ];
   const barkTex=paint(256,512,bark);
   barkTex.wrapS=barkTex.wrapT=T.RepeatWrapping;barkTex.repeat.set(2,2);
@@ -191,7 +196,7 @@ export function battleStage(scene){
   const proceduralTrees=treeSpots.map(([x,z,h])=>proceduralTree(x,z,h));
   // Ring jauh tetap prosedural sebagai pelengkap kedalaman di belakang
   // pohon GLB utama (dan seluruhnya jadi fallback bila GLB tidak ada).
-  const isFar=([x,z])=>z<-7.5||Math.abs(x)>10.4;
+  const isFar=([x,z])=>z<-10.5||Math.abs(x)>13.8;
 
   // Slot GLB Meshy: coba muat, bila berhasil gantikan pohon prosedural.
   window.__forestSource="procedural";
@@ -234,13 +239,14 @@ export function battleStage(scene){
 
   // Semak di perimeter & dekat cover (tidak di jalur tempur tengah).
   const bushSpots=[];
-  for(let i=0;i<46;i++){
-    const ang=rand()*Math.PI*2,rr=5.4+rand()*5.5;
+  for(let i=0;i<60;i++){
+    const ang=rand()*Math.PI*2,rr=7.6+rand()*7;
     const x=Math.cos(ang)*rr,z=Math.sin(ang)*rr*.72-1;
-    if(Math.abs(x)<5&&Math.abs(z)<3.4)continue;
+    if(Math.abs(x)<7.4&&Math.abs(z)<4.4)continue;
     bushSpots.push([x,z]);
   }
-  bushSpots.push([-4.5,1.5],[4.6,1.4],[-3.8,-2.4],[3.9,-2.5],[-2.2,3.1],[2.3,3.2]);
+  bushSpots.push([-6.4,2.2],[6.5,2.0],[-5.6,-3.4],[5.7,-3.5],[-3.4,4.3],[3.5,4.4],
+    [-6.2,-1.8],[6.3,-2.0],[-1.6,-4.2],[1.8,-4.3]);
   for(const [x,z] of bushSpots){
     const n=3+Math.floor(rand()*3);
     for(let i=0;i<n;i++){
@@ -255,11 +261,11 @@ export function battleStage(scene){
   const rockGeo=new T.DodecahedronGeometry(1,0);
   const rockMats=[0x8b8d84,0x767a70,0x9a9c90]
     .map(col=>new T.MeshLambertMaterial({color:col,flatShading:true}));
-  for(let i=0;i<26;i++){
-    const ang=rand()*Math.PI*2,rr=4.6+rand()*6;
+  for(let i=0;i<34;i++){
+    const ang=rand()*Math.PI*2,rr=6.4+rand()*8;
     const x=Math.cos(ang)*rr,z=Math.sin(ang)*rr*.7-.6;
-    if(Math.abs(x)<4.4&&Math.abs(z)<2.8)continue;
-    if(z>1.1&&Math.abs(x)<6.2)continue;
+    if(Math.abs(x)<6.6&&Math.abs(z)<4.0)continue;
+    if(z>1.6&&Math.abs(x)<8.4)continue;
     const s=.12+rand()*.3;
     const rock=mesh(rockGeo,rockMats[i%3],x,s*.45,z);
     rock.scale.set(s,s*.7,s*(.7+rand()*.6));
@@ -269,10 +275,10 @@ export function battleStage(scene){
   const grassGeo=new T.ConeGeometry(.06,.27,5);
   const grassMats=[0x5c8a42,0x6f9a48,0x4c7a3a]
     .map(col=>new T.MeshLambertMaterial({color:col,flatShading:true}));
-  for(let i=0;i<240;i++){
-    const x=(rand()-.5)*24,z=(rand()-.5)*15-1;
-    if(Math.abs(z)<1.7&&Math.abs(x)<6.5)continue; // jalur tanah bersih
-    if(z>2.1&&Math.abs(x)<6)continue; // foreground kamera bersih
+  for(let i=0;i<340;i++){
+    const x=(rand()-.5)*34,z=(rand()-.5)*21-1;
+    if(Math.abs(z)<2.4&&Math.abs(x)<9)continue; // jalur tanah bersih
+    if(z>3.0&&Math.abs(x)<8.5)continue; // foreground kamera bersih
     const tuft=mesh(grassGeo,grassMats[i%3],x,.14,z);
     tuft.scale.set(1,.7+rand()*.9,1);
     tuft.rotation.set((rand()-.5)*.5,rand()*3,(rand()-.5)*.5);
@@ -281,8 +287,8 @@ export function battleStage(scene){
   const leafGeo=new T.PlaneGeometry(.12,.085);
   const fallenMats=[0xa9713c,0xc08a45,0x8a5a30,0xb57e3e]
     .map(col=>new T.MeshLambertMaterial({color:col,side:T.DoubleSide}));
-  for(let i=0;i<110;i++){
-    const x=(rand()-.5)*17,z=(rand()-.5)*11-1;
+  for(let i=0;i<150;i++){
+    const x=(rand()-.5)*24,z=(rand()-.5)*15-1;
     const leaf=mesh(leafGeo,fallenMats[i%4],x,.012+rand()*.01,z);
     leaf.rotation.set(-Math.PI/2+(rand()-.5)*.4,0,rand()*3);
   }
@@ -292,46 +298,69 @@ export function battleStage(scene){
   const shafts=[];
   const shaftMat=new T.MeshBasicMaterial({color:0xffd98f,transparent:true,
     opacity:.07,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,fog:false});
-  for(const [x,z,r] of [[-3.4,-2.6,1.5],[-.6,-3.6,1.1],[2.6,-3,1.3],[5,-1.6,.9],[-5.6,-.8,1]]){
+  for(const [x,z,r] of [[-4.8,-3.4,1.7],[-.8,-4.6,1.3],[3.6,-3.9,1.5],[7,-2.2,1.1],[-7.8,-1.2,1.2]]){
     const shaft=mesh(new T.ConeGeometry(r,11,18,1,true),shaftMat.clone(),x,4.6,z);
     shaft.rotation.z=.52;shaft.rotation.x=-.14;
     shafts.push(shaft);
   }
 
-  // Dua dinding karung pasir berhadapan (cover kiri & kanan).
+  // Dua dinding karung pasir berhadapan jauh (x=+-4.6). Tiap dinding dua
+  // segmen dengan CELAH lane di tengah (kiri z -0.5..1.1, kanan z -1.1..0.5)
+  // supaya aktor benar-benar lari/guling/merangkak LEWAT celah, bukan
+  // menembus karung pasir.
   const bagGeo=new T.SphereGeometry(1,14,10);
   const bagCols=[0xb59a68,0xa98f5e,0xc0a574,0x9d8557];
-  for(const wallX of [-2.55,2.55]){
+  const bag=(x,y,z,sx=.17,sy=.12,sz=.22,r=0,col=0)=>{
+    const m=mesh(bagGeo,lambert(bagCols[col%4]),x,y,z);
+    m.scale.set(sx,sy,sz);m.rotation.y=r;return m;
+  };
+  for(const [wallX,gapLo,gapHi] of [[-4.6,-0.5,1.1],[4.6,-1.1,0.5]]){
     for(let row=0;row<4;row++){
-      for(let i=-5;i<=5;i++){
-        const bag=mesh(bagGeo,lambert(bagCols[(i+row*3+20)%4]),
-          wallX+((i*7+row)%3-1)*.02,.13+row*.18,i*.34+(row%2)*.17);
-        bag.scale.set(.17,.12,.22);
-        bag.rotation.y=((i*13+row*7)%5-2)*.09;
+      for(let i=-8;i<=8;i++){
+        const z=i*.34+(row%2)*.17;
+        if(z>gapLo&&z<gapHi)continue; // celah lane
+        bag(wallX+((i*7+row)%3-1)*.02,.13+row*.18,z,.17,.12,.22,
+          ((i*13+row*7)%5-2)*.09,i+row*3+20);
       }
     }
     // Peti amunisi di ujung dinding.
-    for(const [z,y,r] of [[-2.15,.24,.1],[-2.1,.72,-.07],[2.2,.24,-.12]]){
-      const crate=box(wallX+(wallX<0?-.25:.25),y,z,.62,.46,.8,0x6d7a4a);crate.rotation.y=r;
-      const lid=box(wallX+(wallX<0?-.25:.25),y+.25,z,.66,.06,.84,0x59663c);lid.rotation.y=r;
+    for(const [z,y,r] of [[-3.15,.24,.1],[-3.1,.72,-.07],[3.2,.24,-.12]]){
+      const crate=box(wallX+(wallX<0?-.3:.3),y,z,.62,.46,.8,0x6d7a4a);crate.rotation.y=r;
+      const lid=box(wallX+(wallX<0?-.3:.3),y+.25,z,.66,.06,.84,0x59663c);lid.rotation.y=r;
     }
   }
+  const crateAt=(x,y,z,r,w=.92,h=.5,d=.78)=>{
+    const crate=box(x,y,z,w,h,d,0x75804e);crate.rotation.y=r;
+    const lid=box(x,y+h/2+.03,z,w+.04,.06,d+.04,0x5d6a3e);lid.rotation.y=r;
+  };
   // Cover tengah: tumpukan peti yang diperebutkan.
-  for(const [x,y,z,r] of [[.05,.26,-.25,.06],[.0,.78,-.2,-.05],[-.1,.26,.62,-.1],[.55,.24,-.95,.18]]){
-    const crate=box(x,y,z,.92,.5,.78,0x75804e);crate.rotation.y=r;
-    const lid=box(x,y+.28,z,.96,.06,.82,0x5d6a3e);lid.rotation.y=r;
+  crateAt(.05,.26,-.25,.06);crateAt(.0,.78,-.2,-.05);
+  crateAt(-.1,.26,.62,-.1);crateAt(.6,.24,-1.0,.18,.8,.46,.7);
+  // Cover antara kiri: peti rendah (dilompati aktor kiri di B05).
+  crateAt(-2.3,.25,1.7,.08);crateAt(-2.75,.24,2.45,-.14,.8,.46,.7);
+  crateAt(-1.85,.22,2.5,.2,.72,.42,.64);
+  // Cover antara kanan: gugus drum + peti (dilompati aktor kanan di B06).
+  for(const [x,z] of [[2.4,-2.0],[2.95,-2.35],[2.15,-2.6]]){
+    mesh(new T.CylinderGeometry(.3,.3,.85,16),lambert(0x66784c),x,.43,z);
+    mesh(new T.CylinderGeometry(.315,.315,.07,16),lambert(0x46543a),x,.72,z);
   }
-  // Ban bekas + drum di sisi jalur.
+  crateAt(3.05,.24,-1.45,-.12,.8,.46,.7);
+  // Karung pasir rendah tengah-depan (dilompati aktor kanan di B04).
+  for(let row=0;row<3;row++)
+    for(let i=-3;i<=3;i++)
+      bag(.5+i*.34+(row%2)*.17,.13+row*.18,2.7,.22,.12,.17,
+        ((i*11+row*5)%5-2)*.08,i+row*2+9);
+  // Ban bekas + drum sisi jalur sebagai cover/dekorasi tambahan.
   for(let i=0;i<3;i++){
-    const tire=mesh(new T.TorusGeometry(.34,.13,10,22),lambert(0x33383c),1.55,.16+i*.27,1.75);
+    const tire=mesh(new T.TorusGeometry(.34,.13,10,22),lambert(0x33383c),-1.9,.16+i*.27,-2.45);
     tire.rotation.x=Math.PI/2;
   }
-  for(const [x,z] of [[-1.7,-1.95],[-1.15,-2.1],[2.0,2.15]]){
+  for(const [x,z] of [[-3.7,-2.8],[-3.15,-3.0],[3.9,2.6],[4.45,2.3]]){
     mesh(new T.CylinderGeometry(.3,.3,.85,16),lambert(0x66784c),x,.43,z);
     mesh(new T.CylinderGeometry(.315,.315,.07,16),lambert(0x46543a),x,.72,z);
   }
   // Tenda di latar dua sisi + pagar kayu.
-  for(const [x,z,s] of [[-6.2,-4.6,1],[6.4,-4.9,.9],[-6.6,3.4,.8],[6.8,3.2,.85]]){
+  for(const [x,z,s] of [[-8.8,-6.2,1.15],[9.0,-6.5,1.05],[-9.4,4.6,.95],[9.6,4.4,1.0]]){
     const tent=new T.Group();scene.add(tent);tent.position.set(x,0,z);tent.scale.setScalar(s);
     tent.rotation.y=x<0?.5:-.5;
     const roof=mesh(new T.ConeGeometry(1.7,1.5,4),lambert(0x66784c),0,1.25,0,tent);
@@ -339,16 +368,16 @@ export function battleStage(scene){
     box(0,.5,0,2.15,1,1.5,0x75875a,tent);
     box(0,.48,.76,.62,.96,.04,0x46543a,tent);
   }
-  for(let i=-16;i<=16;i++)box(i*.62,.42,-5.4,.09,.84,.07,0x8a6a48);
-  box(0,.68,-5.4,20,.09,.06,0x96754f);box(0,.3,-5.4,20,.09,.06,0x96754f);
+  for(let i=-24;i<=24;i++)box(i*.62,.42,-7.8,.09,.84,.07,0x8a6a48);
+  box(0,.68,-7.8,30,.09,.06,0x96754f);box(0,.3,-7.8,30,.09,.06,0x96754f);
   // Tiang bendera merah-putih di tengah latar.
-  mesh(new T.CylinderGeometry(.035,.045,4.1,10),lambert(0xd8d2c2),0,2.05,-4.7);
+  mesh(new T.CylinderGeometry(.04,.05,4.8,10),lambert(0xd8d2c2),0,2.4,-6.9);
   const flagTex=paint(256,160,c=>{
     c.fillStyle="#c94f42";c.fillRect(0,0,256,80);
     c.fillStyle="#f7f2e2";c.fillRect(0,80,256,80);
   });
-  const flag=mesh(new T.PlaneGeometry(1.25,.78,12,1),
-    new T.MeshBasicMaterial({map:flagTex,side:T.DoubleSide}),.65,3.68,-4.7);
+  const flag=mesh(new T.PlaneGeometry(1.45,.9,12,1),
+    new T.MeshBasicMaterial({map:flagTex,side:T.DoubleSide}),.76,4.32,-6.9);
   const flagBase=flag.geometry.attributes.position.array.slice();
 
   const soft=paint(128,128,c=>{
@@ -418,16 +447,16 @@ export function battleStage(scene){
     }
     pos.needsUpdate=true;
     dust.forEach((m,i)=>{
-      m.position.set(7-((i*37.7+t*(.3+i%5*.12))%14),
-        2.4-((i*1.93+t*.24)%2.3)+.1*Math.cos(t*2+i),-3.6+(i*1.31)%6.4);
+      m.position.set(10-((i*37.7+t*(.3+i%5*.12))%20),
+        2.6-((i*1.93+t*.24)%2.5)+.1*Math.cos(t*2+i),-4.8+(i*1.31)%8.6);
       m.rotation.set(i+t*2,i+Math.cos(t),t*1.3+i);
     });
     pollen.forEach((s,i)=>{
       const ph=i*2.399;
       s.position.set(
-        Math.sin(ph)*6.5+Math.sin(t*.35+i)*.7,
-        1.1+((i*1.37)%2.6)+Math.sin(t*.8+i*1.7)*.35,
-        Math.cos(ph)*4.2-1+Math.cos(t*.28+i)*.6);
+        Math.sin(ph)*9+Math.sin(t*.35+i)*.8,
+        1.1+((i*1.37)%2.8)+Math.sin(t*.8+i*1.7)*.35,
+        Math.cos(ph)*5.6-1+Math.cos(t*.28+i)*.7);
       const tw=.05+.045*(.5+.5*Math.sin(t*2.2+i*2.4));
       s.scale.set(tw,tw,1);
       s.material.opacity=.3+.35*(.5+.5*Math.sin(t*1.6+i));
@@ -435,8 +464,8 @@ export function battleStage(scene){
     falling.forEach((leaf,i)=>{
       const cycle=9+(i%5);
       const k=((t+i*1.73)%cycle)/cycle;
-      leaf.position.set(-6+((i*2.93)%12)+Math.sin(t*1.4+i)*.5,
-        4.6-k*4.4,-3.4+((i*1.61)%6));
+      leaf.position.set(-8.5+((i*2.93)%17)+Math.sin(t*1.4+i)*.5,
+        5.2-k*5.0,-4.6+((i*1.61)%8));
       leaf.rotation.set(t*(1.2+i%3*.4)+i,t*.9+i*2,t*1.1);
     });
     shafts.forEach((shaft,i)=>{
