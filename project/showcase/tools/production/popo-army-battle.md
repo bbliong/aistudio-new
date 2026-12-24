@@ -74,10 +74,20 @@ manyun, lega tertawa lebar) supaya terbaca di shot lebar.
 
 Kekurangan yang diketahui: genggaman IK pendekatan (tangan dekat senapan,
 bukan jari melilit persis), helm bisa melayang saat menunduk dalam, belum ada
-audio, kaki meluncur halus saat trek posisi bergerak lebih cepat dari langkah
-klip lari/jalan, loop klip lari/merangkak reset sekejap di sambungan siklus,
-arah merangkak memakai klip mundur (badan menghadap lawan) sehingga jalur
-diagonal terbaca menyamping sebagian.
+audio, loop klip merangkak reset sekejap di sambungan siklus, arah merangkak
+memakai klip mundur (badan menghadap lawan) sehingga jalur diagonal terbaca
+menyamping sebagian.
+
+Lokomosi (25 Des 2026, perbaikan jalan/lari tidak terbaca): entri motion
+Run_and_Shoot/Walking ditandai locomotion:1, loop:true, body:1.
+army-motion.js mengembalikan rotasi kaki klip sesudah IK placeFeet
+(IK itu menanam kaki ke target diam pose dasar — penyebab utama kaki diam
+sementara badan meluncur), menanam kaki terendah ke tanah, dan me-loop
+siklus penuh klip (20/31 frame) bukan potongan 18/29 frame yang melompat
+balik. Jumlah siklus per segmen dipilih dari jarak trek (sekitar 0,65-0,84 m
+per siklus lari, 0,26-0,35 m per siklus jalan), trek pos segmen lokomosi
+bergerak kecepatan tetap (bukan smootherstep berhenti-melesat), dan arah
+hadap mengikuti arah gerak. IK kaki tetap penuh untuk pose diam.
 
 ## Dramatisasi sinematik & hutan (25 Des 2026)
 

@@ -25,7 +25,7 @@ export function bindMoves(scene,clips,profile,rest){
   const samplers=new Map();
   return scene.motion.map(m=>{
     const clip=clips.find(c=>c.name===prefix+m.clip);
-    if(!clip||m.keys.at(-1)[1]>clip.duration*scene.fps+.01)throw Error("Rentang klip tidak valid · "+m.clip);
+    if(!clip||(!m.loop&&m.keys.at(-1)[1]>clip.duration*scene.fps+.01))throw Error("Rentang klip tidak valid · "+m.clip);
     if(!samplers.has(clip)){
       const tracks=[];
       for(const {node,path,source} of clip.tracks){
@@ -36,7 +36,7 @@ export function bindMoves(scene,clips,profile,rest){
       }
       samplers.set(clip,tracks);
     }
-    return {...m,tracks:samplers.get(clip)};
+    return {...m,tracks:samplers.get(clip),duration:clip.duration};
   });
 }
 
@@ -124,14 +124,19 @@ export function applyMoves(state,t,rest,moves,scene,opts={}){
   const fps=scene.fps;
   const {rotations:rot,controls,hipsOffset}=state.frame;
   const facing=rot.Spine.clone().multiply(rot.Chest).multiply(rot.Head);
-  let influence=0;
-  for(const {keys,tracks,fadeIn,fadeOut,body,arms,fist} of moves){
+  let influence=0,locomotion=0;
+  for(const {keys,tracks,fadeIn,fadeOut,body,arms,fist,loop,locomotion:loco,duration} of moves){
     const w=smooth(t,keys[0][0],keys[0][0]+fadeIn)*(1-smooth(t,keys.at(-1)[0]-fadeOut,keys.at(-1)[0]));
     if(!w)continue;
     const j=keys.findIndex(k=>k[0]>t);
     const [a,x]=keys[j-1],[b,y]=keys[j];
-    const time=MathUtils.lerp(x,y,(t-a)/(b-a))/fps;
+    let frame=MathUtils.lerp(x,y,(t-a)/(b-a));
+    // Klip lokomosi di-loop pada siklus penuhnya (frame terakhir = frame
+    // pertama), bukan dipotong di tengah siklus lalu melompat balik.
+    if(loop){const cycle=duration*fps;frame=((frame%cycle)+cycle)%cycle;}
+    const time=frame/fps;
     influence=MathUtils.lerp(influence,1,w*body);
+    if(loco)locomotion=Math.max(locomotion,w*loco);
     for(const {name,path,interp,inv} of tracks){
       const value=interp.evaluate(time);
       if(path==="translation"){
@@ -165,7 +170,28 @@ export function applyMoves(state,t,rest,moves,scene,opts={}){
   }
   if(!influence)return state;
   footwork(state,t,scene.steps);
+  // placeFeet meng-IK kaki ke target diam (pose dasar) — itu yang membuat
+  // jalan/lari tidak terbaca: ayunan kaki klip ditimpa kaki menanam diam
+  // sementara badan meluncur. Untuk lokomosi, simpan rotasi kaki klip,
+  // lalu kembalikan sesudah IK sesuai bobot lokomosi; IK tetap dipakai
+  // penuh untuk pose diam/menembak/reload.
+  const legNames=["Hips","Spine",...sides.flatMap(side=>["Thigh.","Shin.","Foot."].map(n=>n+side))];
+  const clipLegs=locomotion?Object.fromEntries(legNames.map(n=>[n,rot[n]?.clone()])):null;
+  const clipHips=locomotion?[...hipsOffset]:null;
   placeFeet(rest,state,influence,opts);
+  if(locomotion){
+    for(const name of legNames)if(clipLegs[name])rot[name].slerp(clipLegs[name],locomotion);
+    for(let i=0;i<3;i++)state.frame.hipsOffset[i]=
+      MathUtils.lerp(state.frame.hipsOffset[i],clipHips[i],locomotion);
+    // Tanam kaki terendah ke tanah (ankle y=.21 seperti pose dasar) supaya
+    // beda tinggi hips antar-karakter tidak membuat aktor melayang/tenggelam,
+    // tanpa mengunci ayunan fore-aft kaki.
+    const offset=new Vector3(...state.frame.hipsOffset);
+    const feet=sides.map(side=>legs(rest,rot,side).foot.add(offset));
+    const lift=clamp(.21-Math.min(...feet.map(f=>f.y)),-.14,.14)*locomotion;
+    state.frame.hipsOffset[1]+=lift;
+    sides.forEach((side,i)=>{state.feet[side]=feet[i].add(new Vector3(0,lift,0));});
+  }
   const torso=rot.Hips.clone().multiply(rot.Spine).multiply(rot.Chest);
   // Counter-rotate the neck towards the acting target. Keep part of the
   // shoulder turn so the eyes lead naturally through a strike.

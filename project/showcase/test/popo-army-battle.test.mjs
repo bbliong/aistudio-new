@@ -106,3 +106,40 @@ test("Battle clips exist in the shared library for both default actors",()=>{
     assert.ok(index.clips.every(c=>c.libraryId==="halo_meshy_all_anims"));
   }
 });
+
+test("Battle locomotion uses full clip legs, full cycles and stride-matched travel",()=>{
+  // Regression: placeFeet IK used to pin both feet to the static base pose,
+  // so walk/run clips read as gliding. Locomotion entries must opt out of
+  // that (locomotion:1, body:1), loop the whole clip cycle instead of a
+  // truncated sawtooth, and travel roughly one stride per cycle while
+  // facing the direction of travel.
+  const cycleFrames={Run_and_Shoot:20,Walking:31};
+  let seen=0;
+  for(const actor of scene.actors){
+    for(const m of actor.motion.filter(m=>m.locomotion)){
+      seen++;
+      assert.equal(m.body,1,actor.id+" "+m.clip+" body penuh");
+      assert.equal(m.loop,true,actor.id+" "+m.clip+" loop siklus penuh");
+      assert.equal(m.keys.length,2,actor.id+" "+m.clip+" kunci loop sederhana");
+      const [start,end]=[m.keys[0][0],m.keys.at(-1)[0]];
+      const cycles=m.keys.at(-1)[1]/cycleFrames[m.clip];
+      assert.ok(cycles>=1.5&&(m.clip==="Walking"||Number.isInteger(cycles)),actor.id+" "+m.clip+" siklus utuh");
+      const keys=actor.pos.filter(k=>k[0]>=start&&k[0]<=end);
+      assert.equal(keys[0][0],start,actor.id+" kunci posisi di awal lokomosi");
+      assert.equal(keys.at(-1)[0],end,actor.id+" kunci posisi di akhir lokomosi");
+      let dist=0;
+      for(let i=1;i<keys.length;i++)
+        dist+=Math.hypot(keys[i][1]-keys[i-1][1],keys[i][2]-keys[i-1][2]);
+      const stride=dist/cycles;
+      const [lo,hi]=m.clip==="Walking"?[.25,.5]:[.55,.9];
+      assert.ok(stride>=lo&&stride<=hi,
+        actor.id+" "+m.clip+" @"+start+" stride "+stride.toFixed(2));
+      const dx=keys.at(-1)[1]-keys[0][1],dz=keys.at(-1)[2]-keys[0][2];
+      const heading=Math.atan2(dx,dz)*180/Math.PI;
+      const facing=keys.reduce((n,k)=>n+k[3],0)/keys.length;
+      let diff=Math.abs(((heading-facing+540)%360)-180);
+      assert.ok(diff<=42,actor.id+" "+m.clip+" @"+start+" hadap "+facing.toFixed(0)+" vs arah "+heading.toFixed(0));
+    }
+  }
+  assert.equal(seen,7,"5 lari + 2 jalan");
+});

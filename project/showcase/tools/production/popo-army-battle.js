@@ -15,11 +15,17 @@ const clamp=T.MathUtils.clamp;
 
 // Posisi + arah hadap aktor dari trek JSON [detik,x,z,rotYderajat,y?];
 // y opsional = ketinggian lompat (0 bila tidak ditulis).
-function posAt(keys,t){
+function posAt(keys,t,linear=[]){
   const i=keys.findIndex(k=>k[0]>t);
   const b=i<0?keys.length-1:Math.max(1,i);
   const [a,c]=[keys[b-1],keys[b]];
-  const u=T.MathUtils.smootherstep(t,a[0],c[0]);
+  // Segmen lokomosi bergerak kecepatan tetap mengikuti stride klip;
+  // smootherstep membuat badan berhenti-melesat-berhenti di tiap kunci
+  // posisi sehingga kaki terlihat meluncur. Gerak lain (guling/lompat)
+  // tetap smootherstep.
+  const u=linear.some(([from,to])=>t>=from&&t<=to)
+    ? T.MathUtils.clamp((t-a[0])/(c[0]-a[0]),0,1)
+    : T.MathUtils.smootherstep(t,a[0],c[0]);
   return {x:T.MathUtils.lerp(a[1],c[1],u),z:T.MathUtils.lerp(a[2],c[2],u),
     y:T.MathUtils.lerp(a[4]??0,c[4]??0,u),
     rotY:T.MathUtils.degToRad(T.MathUtils.lerp(a[3],c[3],u))};
@@ -183,7 +189,7 @@ async function mount(){
     const world=[];
     for(const key of ["a","b"]){
       const unit=units[key];
-      unit.place=posAt(unit.script.pos,t);
+      unit.place=posAt(unit.script.pos,t,unit.linear);
       unit.mount.position.set(unit.place.x,unit.place.y,unit.place.z);
       unit.mount.rotation.y=unit.place.rotY;
       const state=applyMoves(evaluateBattle(unit.script,t,unit.rest),t,unit.rest,unit.moves,unit.script);
@@ -318,7 +324,9 @@ async function mount(){
     const rest=measure(actor.joints);
     const moves=bindMoves(actorScript,pack.clips,profile,rest);
     const rifle=buildRifle();scene.add(rifle);
-    return {id,label,script:actorScript,mount,actor,rest,profile,moves,
+    const linear=actorScript.motion.filter(m=>m.locomotion)
+      .map(m=>[m.keys[0][0],m.keys.at(-1)[0]]);
+    return {id,label,script:actorScript,mount,actor,rest,profile,moves,linear,
       dress:outfit(actor),disposeFur,rifle,place:posAt(actorScript.pos,0),
       clipCount:clipIndex.clips.length};
   }
