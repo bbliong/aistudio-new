@@ -61,10 +61,25 @@ test("Battle keeps seven beats, two actors and alternating fire",()=>{
     assert.ok(c.filter(n=>n.startsWith("Crawl_")).length>=2,id+" merangkak");
   }
   // Kamera menutup seluruh durasi tanpa celah dan benar-benar berpindah shot.
-  assert.ok(scene.camera.length>=20);
+  assert.ok(scene.camera.length>=36,"shot list sinematik rapat");
   let covered=0;
   for(const [a,b] of scene.camera){assert.equal(a,covered);covered=b;}
   assert.equal(covered,scene.duration);
+  // Kamera tidak boleh kembali flat menyamping seperti 2D: mayoritas shot
+  // polar/orbit/over-shoulder relatif aktor, ada whip pan & bullet-cam
+  // (ease whip/in), FOV bervariasi lebar aksi vs sempit close-up, dan
+  // cut baku tembak (8-58 dtk) rapat, bukan shot lebar panjang.
+  const polar=scene.camera.filter(s=>[s[2],s[3]].some(p=>p?.polar));
+  assert.ok(polar.length>=24,"orbit/tracking/OTS polar "+polar.length);
+  const eases=scene.camera.map(s=>s[6]?.ease);
+  assert.ok(eases.filter(e=>e==="whip").length>=3,"whip pan antar petempur");
+  assert.ok(eases.filter(e=>e==="in").length>=6,"dolly/bullet-cam menyerbu");
+  const fovs=scene.camera.flatMap(s=>s[6]?.fov??[]);
+  assert.ok(Math.max(...fovs)>=58&&Math.min(...fovs)<=40,"FOV lebar aksi + sempit tegang");
+  assert.ok(scene.camera.some(s=>s[6]?.roll),"dutch angle/roll");
+  const battleShots=scene.camera.filter(s=>s[0]>=8&&s[1]<=58.2);
+  assert.ok(battleShots.every(s=>s[1]-s[0]<=2.5),
+    "cut baku tembak rapat: "+battleShots.map(s=>s[1]-s[0]).join(","));
 });
 
 test("Battle poses scrub the whole timeline for both actors without drift",()=>{

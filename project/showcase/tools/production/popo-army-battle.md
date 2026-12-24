@@ -30,20 +30,32 @@ in-place.
 
 | Cut | Detik | Aksi | Kamera |
 | --- | --- | --- | --- |
-| B01 · Berhadapan | 0–8 | Kiri bangga sesumbar, kanan membidik dari cover-nya | Push-in lebar dari jauh, lalu over-shoulder kiri lebar |
-| B02 · Serangan Pertama | 8–19 | Kiri lari menembak lewat celah lane, guling ke depan, lari lagi ke peti tengah; kanan guling tiarap lalu merangkak ke drum, reload tiarap | Mengikuti penyerang lebar, lebar dua-duanya, lebar menyapu |
-| B03 · Tembakan Balas | 19–29 | Kanan lari menembak balas, guling ke peti tengah; kiri lompat mundur, guling mundur, merangkak pulang ke dindingnya | Mengikuti kanan, mengikuti kiri mundur, lebar |
-| B04 · Duel dari Cover | 29–40 | Bergantian menembak/reload; kiri guling menyamping + merangkak di dindingnya, kanan guling lalu melompat karung pasir rendah | Over-shoulder lebar, lebar duel, mengikuti guling/lompat |
-| B05 · Perebutan Tengah | 40–50 | Kiri lari, melompati peti kiri, guling ke peti tengah, menembak; kanan guling tiarap lalu merangkak jauh pulang ke dindingnya | Mengikuti lari/lompat/guling kiri, lebar merangkak kanan |
-| B06 · Serangan Terakhir | 50–61 | Jeda hening, kanan menyerbu lari + melompati drum + guling masuk, kiri guling/lompat menghindar, tembakan penutup, dua-duanya kelelahan menyeka keringat | Close-up push-in hening, mengikuti serangan lebar, medium dua-duanya lelah |
-| B07 · Seri & Lega | 61–68 | Senapan disampirkan di bahu, berjalan bertemu di tengah, tertawa lega | Lebar menarik mundur jauh |
+| B01 · Berhadapan | 0–8 | Kiri bangga sesumbar, kanan membidik dari cover-nya | Low hero push-in, orbit wajah kiri, over-shoulder kanan, whip pan, push-in countdown |
+| B02 · Serangan Pertama | 8–19 | Kiri lari menembak lewat celah lane, guling ke depan, lari lagi ke peti tengah; kanan guling tiarap lalu merangkak ke drum, reload tiarap | Tracking rendah lari, bullet-cam ke cover kanan, reaksi orbit, orbit guling, over-shoulder bidik, crane taktis |
+| B03 · Tembakan Balas | 19–29 | Kanan lari menembak balas, guling ke peti tengah; kiri lompat mundur, guling mundur, merangkak pulang ke dindingnya | Whip pan, tracking kanan, bullet-cam balas, orbit guling mundur, over-shoulder, arc crane |
+| B04 · Duel dari Cover | 29–40 | Bergantian menembak/reload; kiri guling menyamping + merangkak di dindingnya, kanan guling lalu melompat karung pasir rendah | Over-shoulder rapat, reaksi close, whip pan, dolly lateral foreground karung, tracking lompat |
+| B05 · Perebutan Tengah | 40–50 | Kiri lari, melompati peti kiri, guling ke peti tengah, menembak; kanan guling tiarap lalu merangkak jauh pulang ke dindingnya | Tracking lari, orbit lompat peti, foreground peti tengah, over-shoulder, tracking merangkak pulang |
+| B06 · Serangan Terakhir | 50–61 | Jeda hening, kanan menyerbu lari + melompati drum + guling masuk, kiri guling/lompat menghindar, tembakan penutup, dua-duanya kelelahan menyeka keringat | Close-up orbit push-in hening, tracking serbu, orbit guling/lompat, over-shoulder tembakan akhir, orbit lelah |
+| B07 · Seri & Lega | 61–68 | Senapan disampirkan di bahu, berjalan bertemu di tengah, tertawa lega | Orbit mengelilingi pertemuan, crane pullback diagonal |
 
-Kamera adalah shot-list film di field `camera` JSON (24 shot): umumnya shot
-LEBAR (kamera ±8,5–16,5 m, karakter tidak memenuhi frame) supaya arena dan
-gerak antar-cover terbaca; close-up hanya untuk jeda hening. Tiap shot
-berpindah dengan cut keras, titik kamera mutlak atau relatif aktor
-(`off:[maju,atas,samping]` untuk follow/over-shoulder/close-up, `chest` untuk
-sasaran pandang), ditambah goyangan tangan halus + hentakan tiap tembakan.
+Kamera adalah shot-list film di field `camera` JSON (42 shot sinematik 3D,
+25 Des 2026 atas penilaian user bahwa POV lama flat seperti 2D — semua shot
+lama di z=+8..15 menghadap lurus sumbu tempur X dengan FOV tele tetap 36
+sehingga ruang termampat seperti side-scroller). Sekarang kamera kebanyakan
+DEKAT dan diagonal/searah sumbu tempur supaya kedalaman terasa: tracking
+rendah mengikuti lari, orbit polar mengelilingi aktor yang guling/lompat/
+merangkak, over-shoulder rapat membidik (lawan jauh di kedalaman frame),
+bullet-cam menyusuri arah tembak ke cover lawan, whip pan antar petempur,
+low angle heroik, crane/high angle taktis sesekali, zoom punch reaksi,
+dutch angle/roll, handheld shake menguat saat baku tembak. Cut baku tembak
+rapat (≤2,5 dtk/shot), jeda hening tetap close-up push-in, penutup orbit
+pertemuan + crane pullback diagonal. Titik kamera mutlak atau relatif aktor
+(`off:[maju,atas,samping]`, `polar:[jarak,tinggi,derajat dari arah hadap]`
+0=depan wajah/180=belakang bahu, `chest` sasaran pandang); opsi shot ke-7
+`{fov:[awal,akhir],roll:[awal,akhir],ease:linear|in|out|whip,shake}` —
+FOV lebar 48–65 aksi (parallax foreground pohon/karung pasir/peti lewat di
+depan kamera), sempit 38–45 over-shoulder/close-up. Interpolasi polar
+sesama aktor mengorbit melengkung sejati, bukan chord lurus.
 
 Tembakan ada di field `shots` JSON: `[detik, penembak, x, y, z titik kena]`.
 Titik kena di karung pasir/peti/drum bila lawan berlindung, di tanah dekat

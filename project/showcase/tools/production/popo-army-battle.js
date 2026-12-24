@@ -93,7 +93,12 @@ function placeRifle(unit,t){
   unit.rifle.position.copy(origin);unit.rifle.quaternion.copy(quat);unit.rifle.visible=true;
 }
 
-// Titik kamera: [x,y,z] mutlak | {actor,off:[maju,atas,samping]} | {actor,chest}
+// Titik kamera: [x,y,z] mutlak | {actor,off:[maju,atas,samping]} |
+// {actor,chest} | {actor,polar:[jarak,tinggi,derajat]}. Polar diukur dari
+// arah hadap aktor: 0 = kamera di depan aktor (melihat wajahnya), 180 =
+// di belakang bahunya (over-shoulder ke arah lawan), +-90 = menyamping.
+// Shot boleh membawa opsi ke-7 {fov:[awal,akhir],roll:[awal,akhir] derajat,
+// ease:"linear"|"in"|"out"|"whip",shake:pengali goyangan}.
 function resolvePoint(spec,units){
   if(Array.isArray(spec))return new T.Vector3(...spec);
   const unit=units[spec.actor];
@@ -101,29 +106,75 @@ function resolvePoint(spec,units){
     return unit.actor.joints.get("Chest")[0].getWorldPosition(new T.Vector3())
       .add(new T.Vector3(0,.18,0));
   }
+  if(spec.polar){
+    const [radius,height,deg]=spec.polar;
+    const ang=unit.place.rotY+T.MathUtils.degToRad(deg);
+    return new T.Vector3(
+      unit.place.x+Math.sin(ang)*radius,
+      unit.place.y+height,
+      unit.place.z+Math.cos(ang)*radius);
+  }
   const [fwd,up,side]=spec.off;
   return new T.Vector3(unit.place.x,unit.place.y,unit.place.z)
     .addScaledVector(facing(unit.place.rotY),fwd)
     .addScaledVector(leftOf(unit.place.rotY),side)
     .add(new T.Vector3(0,up,0));
 }
+// Interpolasi dua titik kamera. Bila keduanya polar pada aktor yang sama,
+// sudut/jarak/tinggi diinterpolasi sendiri supaya kamera benar-benar
+// mengorbit melengkung mengelilingi aktor, bukan memotong lurus (chord)
+// yang membuat jarak menyusut di tengah dan terasa datar.
+function blendPoint(from,to,u,units){
+  if(from?.polar&&to?.polar&&from.actor===to.actor){
+    const unit=units[from.actor];
+    let sweep=to.polar[2]-from.polar[2];
+    sweep=((sweep+540)%360)-180;
+    const radius=T.MathUtils.lerp(from.polar[0],to.polar[0],u);
+    const height=T.MathUtils.lerp(from.polar[1],to.polar[1],u);
+    const ang=unit.place.rotY+T.MathUtils.degToRad(from.polar[2]+sweep*u);
+    return new T.Vector3(
+      unit.place.x+Math.sin(ang)*radius,
+      unit.place.y+height,
+      unit.place.z+Math.cos(ang)*radius);
+  }
+  return resolvePoint(from,units).lerp(resolvePoint(to,units),u);
+}
 function cameraAt(cam,script,t,units){
   const shot=script.camera.findLast(s=>s[0]<=t)??script.camera[0];
   const [a,b]=shot;
-  const u=T.MathUtils.smootherstep(t,a,b);
-  const pos=resolvePoint(shot[2],units).lerp(resolvePoint(shot[3],units),u);
-  const look=resolvePoint(shot[4],units).lerp(resolvePoint(shot[5],units),u);
-  // Goyangan tangan halus supaya terasa kamera film, bukan tripod kaku;
-  // hentakan menguat sesaat tiap tembakan (impuls meluruh cepat).
+  const opts=shot[6]??{};
+  const raw=T.MathUtils.clamp((t-a)/(b-a),0,1);
+  // Ease per shot: whip = lambat-cepat-lambat ekstrem (pan menyapu antar
+  // petempur), in = makin cepat (bullet-cam/dolly menyerbu), out = cepat
+  // lalu mengerem (zoom punch berhenti di reaksi), linear = tracking stabil.
+  const u=opts.ease==="linear"?raw
+    :opts.ease==="in"?raw*raw*(2-raw)
+    :opts.ease==="out"?1-Math.pow(1-raw,3)
+    :opts.ease==="whip"?raw<.5?4*raw*raw*raw:1-Math.pow(-2*raw+2,3)/2
+    :T.MathUtils.smootherstep(t,a,b);
+  const pos=blendPoint(shot[2],shot[3],u,units);
+  const look=blendPoint(shot[4],shot[5],u,units);
+  // FOV lebar (48-58) untuk aksi supaya kedalaman/parallax terasa dan
+  // foreground lewat; sempit (38-44) untuk over-shoulder/close-up tegang.
+  // FOV lama tetap 36 tele yang memampatkan ruang jadi terasa 2D.
+  const fov=opts.fov?T.MathUtils.lerp(opts.fov[0],opts.fov[1],u):48;
+  if(Math.abs(cam.fov-fov)>.01){cam.fov=fov;cam.updateProjectionMatrix();}
+  // Goyangan tangan handheld: selalu ada sedikit, menguat saat baku tembak
+  // (pengali per shot), plus hentakan impuls tiap tembakan meluruh cepat.
   let shake=0;
   for(const [at] of script.shots){
     const dt=t-at;
     if(dt>=0&&dt<.4)shake+=Math.exp(-dt*9)*Math.sin(dt*72);
   }
-  pos.x+=.014*Math.sin(t*1.7)+.045*shake;
-  pos.y+=.011*Math.sin(t*2.3+1)+.032*shake;
-  look.x+=.02*shake;look.y+=.014*shake;
+  const grip=(opts.shake??1);
+  pos.x+=(.02*Math.sin(t*1.7)+.012*Math.sin(t*4.3))*grip+.05*shake*grip;
+  pos.y+=(.016*Math.sin(t*2.3+1)+.009*Math.sin(t*5.1))*grip+.036*shake*grip;
+  pos.z+=.014*Math.sin(t*1.3+2)*grip;
+  look.x+=.024*shake*grip;look.y+=.016*shake*grip;
   cam.position.copy(pos);cam.lookAt(look);
+  // Roll/dutch angle per shot + sisa hentakan tembakan.
+  const roll=opts.roll?T.MathUtils.lerp(opts.roll[0],opts.roll[1],u):0;
+  cam.rotateZ(T.MathUtils.degToRad(roll)+.012*shake*grip);
 }
 // Letterbox sinematik: bar masuk di pembuka, membuka lagi di penutup hangat.
 function letterboxAt(t,duration){
@@ -158,7 +209,7 @@ async function mount(){
 
   const renderer=new T.WebGLRenderer({antialias:true});
   renderer.setSize(canvas.width,canvas.height);
-  const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,16/9,.04,120);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(48,16/9,.04,120);
   // Matahari sore miring hangat dari kiri-atas (searah berkas cahaya stage),
   // rim keemasan dari belakang kanan, langit/tanah hutan sebagai pengisi.
   const sun=new T.DirectionalLight(0xffc98a,2.5),rim=new T.DirectionalLight(0xffb066,2.1);
