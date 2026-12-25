@@ -48,9 +48,17 @@ test("Solo poses scrub the whole timeline without drift",()=>{
     assert.ok(wrists.L.isVector3&&wrists.R.isVector3);
   }
   assert.deepEqual(original,sample(26));
-  // Tangan rapat memegang surat, lalu meremas lebih rapat lagi.
-  assert.ok(sample(16).wrists.L.distanceTo(sample(16).wrists.R)<.6);
+  // Tangan selebar tepi surat setinggi dada, lalu meremas lebih rapat.
+  // Target lama terlalu rendah/jauh dari bahu: lengan lurus penuh
+  // menyilang torso dan tangan tenggelam di badan/surat.
+  const hold=sample(16).wrists;
+  assert.ok(hold.L.distanceTo(hold.R)>.45&&hold.L.distanceTo(hold.R)<.6);
+  assert.ok(hold.L.y>.45&&hold.R.y>.45);
   assert.ok(sample(50).wrists.L.distanceTo(sample(50).wrists.R)<.45);
+  // Duduk bersandar: kaki di tanah di depan badan, bukan target kaki
+  // berdiri di bawah pinggul (pose berlutut); berdiri lagi saat lari.
+  assert.ok(sample(26).feet.L.z>.3&&sample(26).feet.R.z>.25);
+  assert.ok(Math.abs(sample(60).feet.L.z)<.1&&Math.abs(sample(60).feet.R.z)<.1);
   // Kesedihan memuncak di beat pilu/patah hati, berani di akhir.
   assert.ok(sample(26).sad>.8);
   assert.ok(sample(38).sad>.8);

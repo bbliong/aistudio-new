@@ -12,28 +12,35 @@ function segment(keys,t,ease=S){
   const b=i<0?keys.length-1:Math.max(1,i);
   return [keys[b-1],keys[b],ease(t,keys[b-1][0],keys[b][0])];
 }
-// [x,y,z, fingerDir, roll, curl, reach] per sisi, pergelangan relatif dada.
+// [x,y,z, fingerDir, roll, curl, reach, poleOut] per sisi, pergelangan
+// relatif dada. Panjang lengan total ±0,63 dan bahu di x ±0,54, y +0,17
+// dari dada: target surat lama (x ±0,20, y -0,34, z 0,58) berjarak ±0,78
+// dari bahu sehingga lengan lurus penuh menyilang torso — lengan atas
+// tenggelam di badan/kostum dan siku di dalam badan. Target di bawah
+// menjaga jarak bahu-pergelangan ≤0,60, tangan selebar tepi surat
+// (±0,27), setinggi dada, dan poleOut besar menahan siku di luar torso.
 const poses={
-  // Duduk bersandar: tangan kanan memeluk senapan di dada, kiri menahan tanah/paha.
-  sitRifle:{L:[.48,-.52,.34, .2,-.8,.35,.7,.25,.15],R:[.24,-.18,.48, -.25,.75,.45,-.6,.9,.3]},
-  // Mengeluarkan surat dari saku: kanan ke pinggang, kiri menunggu di pangkuan.
-  pocket:{L:[.30,-.38,.48, -.3,.55,.65,.8,.45,.2],R:[.34,-.48,.34, -.15,.5,.55,-.4,.75,.25]},
-  // Membuka/membaca surat: dua tangan rapat di depan dada bawah, jari lentik.
-  letter:{L:[.20,-.34,.58, -.55,.35,.75,.95,.35,.28],R:[.20,-.34,.58, -.55,.35,.75,-.95,.35,.28]},
-  letterHold:{L:[.22,-.40,.52, -.5,.3,.7,.9,.5,.24],R:[.22,-.40,.52, -.5,.3,.7,-.9,.5,.24]},
+  // Duduk bersandar: tangan kanan memeluk senapan di dada, kiri di lutut.
+  sitRifle:{L:[.42,-.36,.32, -.1,-.35,.9,.7,.3,.1,1.15],R:[.24,-.20,.44, -.3,.55,.6,-.6,.85,.22,1.15]},
+  // Mengeluarkan surat dari saku: kanan ke saku pinggang, kiri di lutut.
+  pocket:{L:[.40,-.36,.34, -.1,-.3,.9,.7,.35,.1,1.1],R:[.42,-.40,.26, -.2,-.8,.4,-.5,.7,.12,1.1]},
+  // Membuka/membaca surat: dua tangan di tepi bawah surat setinggi dada,
+  // jari naik mengikuti tepi kertas, siku menekuk di luar torso.
+  letter:{L:[.27,-.11,.44, -.18,.82,.5,.9,.45,.16,1.25],R:[.27,-.11,.44, -.18,.82,.5,-.9,.45,.16,1.25]},
+  letterHold:{L:[.27,-.15,.43, -.18,.82,.5,.9,.55,.16,1.25],R:[.27,-.15,.43, -.18,.82,.5,-.9,.55,.16,1.25]},
   // Meremas surat: dua kepalan rapat menekan di depan dada.
-  crumple:{L:[.13,-.28,.52, -.7,.25,.65,1.1,1,.34],R:[.13,-.28,.52, -.7,.25,.65,-1.1,1,.34]},
-  // Surat masuk saku, tangan kanan turun, kiri mulai meraih senapan.
-  stow:{L:[.34,-.30,.55, -.35,.6,.6,.7,.7,.3],R:[.36,-.52,.30, -.1,.45,.5,-.4,.8,.25]},
-  carry:{L:[.30,.04,.55, -.5,.5,.7,.9,1,.3],R:[.20,-.20,.46, -.2,.8,.4,-.6,1,.35]},
-  fire:{L:[.12,.16,.82, -.1,.15,1,.4,1,.45],R:[.30,.18,.34, -.6,.5,.6,-.8,1,.4]},
+  crumple:{L:[.18,-.06,.44, -.55,.45,.65,1.05,1,.26,1.15],R:[.18,-.06,.44, -.55,.45,.65,-1.05,1,.26,1.15]},
+  // Surat masuk saku, tangan kanan ke saku, kiri mulai meraih senapan.
+  stow:{L:[.38,-.32,.38, -.3,.5,.7,.7,.7,.18,1.1],R:[.42,-.40,.26, -.2,-.8,.4,-.5,.8,.12,1.1]},
+  carry:{L:[.30,.04,.55, -.5,.5,.7,.9,1,.3,.74],R:[.20,-.20,.46, -.2,.8,.4,-.6,1,.35,.74]},
+  fire:{L:[.12,.16,.82, -.1,.15,1,.4,1,.45,.74],R:[.30,.18,.34, -.6,.5,.6,-.8,1,.4,.74]},
 };
 function hand(id,s){
   const spec=poses[id];
-  const [x,y,z,dx,dy,dz,roll,curl,reach]=spec[s>0?"L":"R"];
+  const [x,y,z,dx,dy,dz,roll,curl,reach,poleOut=.74]=spec[s>0?"L":"R"];
   const dir=v(s*dx,dy,dz).normalize();
   const orientation=new Quaternion().setFromAxisAngle(dir,s*roll).multiply(swing(v(0,-1,0),dir));
-  return {p:v(s*x,y,z),orientation,curl,reach};
+  return {p:v(s*x,y,z),orientation,curl,reach,poleOut};
 }
 function chain(rest,rot,keys,base,target,pole,parent,end){
   const [a,b,c]=keys;
@@ -146,8 +153,12 @@ export function evaluateSolo(scene,t,rest){
       .applyQuaternion(torso).add(chest);
     const orientation=torso.clone().multiply(m.orientation.slerp(n.orientation,k));
     wrists[side]=chain(rest,rot,[upper,key("Forearm"),key("Hand")],base,target,
-      v(s*.74,-1,-.32).applyQuaternion(torso),torso.clone().multiply(shrug),orientation);
-    const foot=v(s*.336,.21,.042*s);
+      v(s*mix(m.poleOut,n.poleOut,k),-1,-.32).applyQuaternion(torso),torso.clone().multiply(shrug),orientation);
+    // Duduk bersandar: kaki di tanah di depan badan, lutut menekuk wajar
+    // (target lama kaki berdiri di bawah pinggul membuat pose berlutut).
+    // Berdiri lagi saat menerjang: target kembali ke kaki berdiri.
+    const seat=1-S(t,53,56.5);
+    const foot=v(s*.336,.21,.042*s).lerp(v(s*(s>0?.44:.42),.21,s>0?.40:.34),seat);
     feet[side]=chain(rest,rot,[key("Thigh"),key("Shin"),key("Foot")],rest[key("Thigh")].p.clone().add(offset),
       foot,v(s*.44,0,1),new Quaternion(),q(0,s*.23,0));
   }

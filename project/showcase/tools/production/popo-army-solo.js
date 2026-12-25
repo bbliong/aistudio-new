@@ -127,14 +127,19 @@ function buildLetter(){
       x.stroke();}
     x.fillStyle="rgba(120,70,55,.8)";x.beginPath();x.arc(208,302,15,0,Math.PI*2);x.fill();
     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
-  const mat=new T.MeshLambertMaterial({map:tex,side:T.DoubleSide});
+  const mat=new T.MeshLambertMaterial({map:tex,emissive:0x4a4033,emissiveIntensity:.4});
+  const backMat=new T.MeshLambertMaterial({color:0xe6dcc2,emissive:0x7a6c52,emissiveIntensity:.55});
   const pages=[];
   for(const side of [-1,1]){
     const geo=new T.PlaneGeometry(.21,.29,6,8);
     const page=new T.Mesh(geo,mat);
     page.position.x=side*.105;
-    const hinge=new T.Group();hinge.add(page);g.add(hinge);
-    pages.push({hinge,geo,base:geo.attributes.position.array.slice(),side});
+    // Punggung kertas polos menghadap kamera; tulisan menghadap pembaca.
+    const backGeo=new T.PlaneGeometry(.21,.29,6,8);
+    const back=new T.Mesh(backGeo,backMat);
+    back.position.set(side*.105,0,-.0025);back.rotation.y=Math.PI;
+    const hinge=new T.Group();hinge.add(page,back);g.add(hinge);
+    pages.push({hinge,geos:[geo,backGeo],base:geo.attributes.position.array.slice(),side});
   }
   g.visible=false;
   return {group:g,pages};
@@ -145,7 +150,6 @@ function placeLetter(letter,script,t,actor){
   if(mode==="hidden"){letter.group.visible=false;return;}
   const hand=side=>actor.joints.get("Hand."+side)[0].getWorldPosition(new T.Vector3());
   const L=hand("L"),R=hand("R"),mid=L.clone().add(R).multiplyScalar(.5);
-  const head=actor.joints.get("Head")[0].getWorldPosition(new T.Vector3());
   let open=0,crumple=0,scale=1;
   if(mode==="pocket"){open=T.MathUtils.smoothstep(t,10.8,12.2)*.25;scale=.55+.45*open;}
   else if(mode==="open"){open=.25+.75*T.MathUtils.smoothstep(t,12.2,14.2);}
@@ -153,19 +157,34 @@ function placeLetter(letter,script,t,actor){
   else if(mode==="stow"){open=1;crumple=1;scale=1-.75*T.MathUtils.smoothstep(t,53.2,55.2);}
   if(scale<.3){letter.group.visible=false;return;}
   letter.group.visible=true;
-  const pos=mid.clone();pos.y+=.1-crumple*.02;pos.z+=.2;
-  letter.group.position.copy(pos);
-  letter.group.lookAt(head.clone().add(new T.Vector3(0,.55,.4)));
-  letter.group.rotateX(-.5+.25*crumple);
-  letter.group.scale.setScalar(1.7*(1-.48*crumple)*scale);
-  for(const {hinge,geo,base,side} of letter.pages){
-    hinge.rotation.y=side*(1-open)*1.15+side*crumple*.7;
-    const posAttr=geo.attributes.position;
-    for(let i=0;i<posAttr.count;i++){
-      const bx=base[i*3],by=base[i*3+1];
-      posAttr.setZ(i,crumple*.045*Math.sin(bx*55+by*37+side*2));
+  // Surat disejajarkan sumbu kedua tangan yang memegang tepi bawahnya,
+  // miring wajar ke wajah pembaca. Cara lama (tengah tangan + offset
+  // dunia, lookAt kepala) membuat surat jadi nampan horizontal di
+  // pangkuan, lebih lebar dari jarak tangan, jari menembus kertas.
+  const xAxis=R.clone().sub(L);
+  if(xAxis.lengthSq()<.01)xAxis.set(-1,0,0);
+  xAxis.normalize();
+  const away=new T.Vector3(0,1,0).cross(xAxis).normalize();
+  const normal=away.clone().multiplyScalar(-.88)
+    .add(new T.Vector3(0,.45-.18*crumple,0)).normalize();
+  const yAxis=new T.Vector3().crossVectors(normal,xAxis).normalize();
+  const zAxis=new T.Vector3().crossVectors(xAxis,yAxis).normalize();
+  letter.group.quaternion.setFromRotationMatrix(
+    new T.Matrix4().makeBasis(xAxis,yAxis,zAxis));
+  letter.group.position.copy(mid)
+    .addScaledVector(yAxis,.09*scale*(1-.35*crumple))
+    .addScaledVector(away,.035);
+  letter.group.scale.setScalar(1.38*(1-.22*crumple)*scale);
+  for(const {hinge,geos,base,side} of letter.pages){
+    hinge.rotation.y=side*(1-open)*1.15+side*crumple*.45;
+    for(const geo of geos){
+      const posAttr=geo.attributes.position;
+      for(let i=0;i<posAttr.count;i++){
+        const bx=base[i*3],by=base[i*3+1];
+        posAttr.setZ(i,crumple*.035*Math.sin(bx*55+by*37+side*2));
+      }
+      posAttr.needsUpdate=true;
     }
-    posAttr.needsUpdate=true;
   }
 }
 // Air mata: kilau di mata + tetes jatuh saat pilu/patah hati.
