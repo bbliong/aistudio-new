@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prajurit Solo · Surat Terakhir</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#24211d;color:#ece4d4;font:16px system-ui}
+main{margin:auto;width:min(1120px,96vw,calc((100vh - 206px)*1.778));min-width:min(96vw,660px);padding:18px 0}
+header,section,nav{display:flex;align-items:center;gap:10px}header{justify-content:space-between;margin-bottom:14px}
+h1{font-size:clamp(19px,3vw,30px);margin:0;letter-spacing:-.04em}
+a{color:inherit;font-weight:600;font-size:14px}canvas{display:block;width:100%;border-radius:18px;background:#8a7f72}
+section{margin:15px 0}button{border:1px solid #d5cfc0;background:#fffcf6;color:inherit;cursor:pointer;border-radius:12px;padding:11px;font:600 14px system-ui}
+button[aria-pressed=true],#play{background:#43552f;color:white}#play{min-width:86px}input{flex:1;min-width:50px;accent-color:#43552f}output{font:14px monospace}nav{flex-wrap:wrap;gap:6px}nav button{flex:1;min-width:110px}
+#result{font-size:13px}button:focus-visible{outline:3px solid #d88438}
+header{flex-wrap:wrap}select{padding:8px;border-radius:10px;font:inherit;color:inherit}header label:first-of-type{margin-left:auto}@media(max-width:700px){header h1{width:100%}header label:first-of-type{margin:0}}
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/examples/jsm/":"/vendor/three/examples/jsm/"}}</script>
+<main>
+<header><h1>Prajurit Solo — Surat Terakhir</h1><label>Karakter <select id="cast" disabled></select></label><label>Kostum <select id="uniform" style="padding:8px;border-radius:10px;font:inherit;color:inherit"><option value="army">🪖 Army</option><option value="off">Tanpa baju</option></select></label><a id="rig" href="./preview.html?popo=r016">Uji rig · Popo r016 ↗</a></header>
+<canvas width="1280" height="720" aria-label="Prajurit sendirian di medan perang dengan teks bahasa Indonesia"></canvas>
+<section><button id="play" disabled>Putar</button><input id="time" aria-label="Posisi video" type="range" step="any" value="0"><output></output><button id="reset">Awal</button></section>
+<nav aria-label="Pilih beat"></nav>
+<p id="result" role="status">Memuat prajurit…</p>
+</main>
+<script type="module" src="./popo-army-solo.js"></script></html>
