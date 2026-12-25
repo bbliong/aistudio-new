@@ -1,0 +1,2287 @@
+{
+ "duration": 76,
+ "fps": 30,
+ "cuts": [
+  {
+   "id": "F01",
+   "label": "Panggilan Boarding",
+   "start": 0,
+   "end": 9
+  },
+  {
+   "id": "F02",
+   "label": "Pura-Pura Kuat",
+   "start": 9,
+   "end": 20
+  },
+  {
+   "id": "F03",
+   "label": "Jangan Pura-Pura Tersenyum",
+   "start": 20,
+   "end": 30
+  },
+  {
+   "id": "F04",
+   "label": "Tangis Pecah",
+   "start": 30,
+   "end": 43
+  },
+  {
+   "id": "F05",
+   "label": "Pelukan & Janji Pulang",
+   "start": 43,
+   "end": 55
+  },
+  {
+   "id": "F06",
+   "label": "Janji, Ya?",
+   "start": 55,
+   "end": 62
+  },
+  {
+   "id": "F07",
+   "label": "Menjauh ke Gerbang",
+   "start": 62,
+   "end": 76
+  }
+ ],
+ "transcript": [
+  {
+   "id": "F01.1",
+   "speaker": "a",
+   "actorId": "a",
+   "cutId": "F01",
+   "start": 1.2,
+   "end": 5.2,
+   "text": "Panggilan boarding-nya sudah bunyi..."
+  },
+  {
+   "id": "F01.2",
+   "speaker": "a",
+   "actorId": "a",
+   "cutId": "F01",
+   "start": 5.6,
+   "end": 8.7,
+   "text": "sepertinya aku harus masuk sekarang."
+  },
+  {
+   "id": "F02.3",
+   "speaker": "b",
+   "actorId": "b",
+   "cutId": "F02",
+   "start": 9.6,
+   "end": 13.2,
+   "text": "Iya, sana... nanti kamu ketinggalan pesawat."
+  },
+  {
+   "id": "F02.4",
+   "speaker": "b",
+   "actorId": "b",
+   "cutId": "F02",
+   "start": 13.6,
+   "end": 16.8,
+   "text": "Jangan lupa makan yang benar di sana, ya."
+  },
+  {
+   "id": "F02.5",
+   "speaker": "b",
+   "actorId": "b",
+   "cutId": "F02",
+   "start": 17.2,
+   "end": 19.7,
+   "text": "Jangan cuma minum kopi terus."
+  },
+  {
+   "id": "F03.6",
+   "speaker": "a",
+   "actorId": "a",
+   "cutId": "F03",
+   "start": 23.2,
+   "end": 26.8,
+   "text": "Kamu nggak perlu pura-pura tersenyum kalau sebenarnya mau nangis..."
+  },
+  {
+   "id": "F03.7",
+   "speaker": "a",
+   "actorId": "a",
+   "cutId": "F03",
+   "start": 27.2,
+   "end": 29.7,
+   "text": "Aku jadi makin berat buat pergi."
+  },
+  {
+   "id": "F04.8",
+   "speaker": "b",
+   "actorId": "b",
+   "cutId": "F04",
+   "start": 33.0,
+   "end": 36.6,
+   "text": "Habisnya... kalau aku nangis sekarang, memangnya kamu nggak jadi berangkat?"
+  },
+  {
+   "id": "F04.9",
+   "speaker": "b",
+   "actorId": "b",
+   "cutId": "F04",
+   "start": 37.0,
+   "end": 40.2,
+   "text": "Aku cuma nggak tahu gimana rasanya besok pulang"
+  },
+  {
+   "id": "F04.10",
+   "speaker": "b",
+   "actorId": "b",
+   "cutId": "F04",
+   "start": 40.6,
+   "end": 42.8,
+   "text": "dan nggak ada kamu lagi di sini."
+  },
+  {
+   "id": "F05.11",
+   "speaker": "a",
+   "actorId": "a",
+   "cutId": "F05",
+   "start": 45.2,
+   "end": 48.4,
+   "text": "Maaf ya... tunggu aku sebentar saja."
+  },
+  {
+   "id": "F05.12",
+   "speaker": "a",
+   "actorId": "a",
+   "cutId": "F05",
+   "start": 48.8,
+   "end": 51.4,
+   "text": "Aku janji, aku pasti pulang."
+  },
+  {
+   "id": "F05.13",
+   "speaker": "a",
+   "actorId": "a",
+   "cutId": "F05",
+   "start": 51.8,
+   "end": 54.7,
+   "text": "Setiap hari aku bakal telepon, sampai kamu bosan dengar suaraku."
+  },
+  {
+   "id": "F06.14",
+   "speaker": "b",
+   "actorId": "b",
+   "cutId": "F06",
+   "start": 56.2,
+   "end": 58.6,
+   "text": "Janji, ya?"
+  },
+  {
+   "id": "F06.15",
+   "speaker": "b",
+   "actorId": "b",
+   "cutId": "F06",
+   "start": 59.0,
+   "end": 61.6,
+   "text": "Hati-hati di jalan..."
+  },
+  {
+   "id": "F07.16",
+   "speaker": "a",
+   "actorId": "a",
+   "cutId": "F07",
+   "start": 70.8,
+   "end": 73.0,
+   "text": "Aku pergi dulu..."
+  },
+  {
+   "id": "F07.17",
+   "speaker": "a",
+   "actorId": "a",
+   "cutId": "F07",
+   "start": 73.4,
+   "end": 75.7,
+   "text": "jaga dirimu baik-baik."
+  }
+ ],
+ "camera": [
+  [
+   0,
+   4.5,
+   [
+    -4.8,
+    2.25,
+    7.0
+   ],
+   [
+    -3.8,
+    2.0,
+    5.8
+   ],
+   [
+    0,
+    1.2,
+    -0.4
+   ],
+   [
+    0,
+    1.2,
+    -0.2
+   ],
+   {
+    "fov": [
+     50,
+     45
+    ],
+    "ease": "out",
+    "shake": 0.35
+   }
+  ],
+  [
+   4.5,
+   9,
+   {
+    "actor": "b",
+    "polar": [
+     4.0,
+     1.64,
+     152
+    ]
+   },
+   {
+    "actor": "b",
+    "polar": [
+     3.6,
+     1.57,
+     146
+    ]
+   },
+   {
+    "actor": "a",
+    "chest": true
+   },
+   {
+    "actor": "a",
+    "chest": true
+   },
+   {
+    "fov": [
+     43,
+     41
+    ],
+    "shake": 0.3
+   }
+  ],
+  [
+   9,
+   14.5,
+   {
+    "actor": "a",
+    "polar": [
+     4.0,
+     1.64,
+     208
+    ]
+   },
+   {
+    "actor": "a",
+    "polar": [
+     3.6,
+     1.57,
+     214
+    ]
+   },
+   {
+    "actor": "b",
+    "chest": true
+   },
+   {
+    "actor": "b",
+    "chest": true
+   },
+   {
+    "fov": [
+     43,
+     41
+    ],
+    "shake": 0.3
+   }
+  ],
+  [
+   14.5,
+   20,
+   {
+    "actor": "b",
+    "polar": [
+     4.5,
+     1.6,
+     84
+    ]
+   },
+   {
+    "actor": "b",
+    "polar": [
+     4.1,
+     1.56,
+     78
+    ]
+   },
+   {
+    "actor": "b",
+    "chest": true
+   },
+   {
+    "actor": "b",
+    "chest": true
+   },
+   {
+    "fov": [
+     41,
+     39
+    ],
+    "shake": 0.25
+   }
+  ],
+  [
+   20,
+   24.5,
+   [
+    -4.0,
+    2.05,
+    5.2
+   ],
+   [
+    -3.4,
+    1.9,
+    4.5
+   ],
+   [
+    0.1,
+    1.15,
+    0
+   ],
+   [
+    0.15,
+    1.15,
+    0
+   ],
+   {
+    "fov": [
+     46,
+     43
+    ],
+    "shake": 0.3
+   }
+  ],
+  [
+   24.5,
+   30,
+   {
+    "actor": "b",
+    "polar": [
+     3.8,
+     1.6,
+     150
+    ]
+   },
+   {
+    "actor": "b",
+    "polar": [
+     3.45,
+     1.54,
+     144
+    ]
+   },
+   {
+    "actor": "a",
+    "chest": true
+   },
+   {
+    "actor": "a",
+    "chest": true
+   },
+   {
+    "fov": [
+     42,
+     40
+    ],
+    "shake": 0.25
+   }
+  ],
+  [
+   30,
+   34,
+   {
+    "actor": "a",
+    "polar": [
+     3.8,
+     1.6,
+     210
+    ]
+   },
+   {
+    "actor": "a",
+    "polar": [
+     3.45,
+     1.54,
+     216
+    ]
+   },
+   {
+    "actor": "b",
+    "chest": true
+   },
+   {
+    "actor": "b",
+    "chest": true
+   },
+   {
+    "fov": [
+     42,
+     40
+    ],
+    "shake": 0.25
+   }
+  ],
+  [
+   34,
+   38.5,
+   {
+    "actor": "b",
+    "polar": [
+     4.4,
+     1.58,
+     86
+    ]
+   },
+   {
+    "actor": "b",
+    "polar": [
+     4.0,
+     1.54,
+     80
+    ]
+   },
+   {
+    "actor": "b",
+    "chest": true
+   },
+   {
+    "actor": "b",
+    "chest": true
+   },
+   {
+    "fov": [
+     40,
+     38
+    ],
+    "shake": 0.2
+   }
+  ],
+  [
+   38.5,
+   43,
+   {
+    "actor": "a",
+    "polar": [
+     4.4,
+     1.58,
+     -86
+    ]
+   },
+   {
+    "actor": "a",
+    "polar": [
+     4.0,
+     1.54,
+     -80
+    ]
+   },
+   {
+    "actor": "a",
+    "chest": true
+   },
+   {
+    "actor": "a",
+    "chest": true
+   },
+   {
+    "fov": [
+     40,
+     38
+    ],
+    "shake": 0.2
+   }
+  ],
+  [
+   43,
+   47,
+   {
+    "actor": "b",
+    "polar": [
+     3.7,
+     1.6,
+     148
+    ]
+   },
+   {
+    "actor": "b",
+    "polar": [
+     3.35,
+     1.54,
+     142
+    ]
+   },
+   {
+    "actor": "a",
+    "chest": true
+   },
+   {
+    "actor": "a",
+    "chest": true
+   },
+   {
+    "fov": [
+     42,
+     40
+    ],
+    "shake": 0.2
+   }
+  ],
+  [
+   47,
+   51.5,
+   [
+    3.9,
+    2.0,
+    4.9
+   ],
+   [
+    3.4,
+    1.85,
+    4.3
+   ],
+   [
+    0.13,
+    1.18,
+    0
+   ],
+   [
+    0.13,
+    1.18,
+    0
+   ],
+   {
+    "fov": [
+     44,
+     41
+    ],
+    "shake": 0.18
+   }
+  ],
+  [
+   51.5,
+   55,
+   [
+    -3.7,
+    1.95,
+    4.7
+   ],
+   [
+    -3.2,
+    1.8,
+    4.1
+   ],
+   [
+    0.13,
+    1.18,
+    0
+   ],
+   [
+    0.13,
+    1.18,
+    0
+   ],
+   {
+    "fov": [
+     44,
+     41
+    ],
+    "shake": 0.18
+   }
+  ],
+  [
+   55,
+   58.5,
+   {
+    "actor": "a",
+    "polar": [
+     3.7,
+     1.58,
+     206
+    ]
+   },
+   {
+    "actor": "a",
+    "polar": [
+     3.35,
+     1.52,
+     212
+    ]
+   },
+   {
+    "actor": "b",
+    "chest": true
+   },
+   {
+    "actor": "b",
+    "chest": true
+   },
+   {
+    "fov": [
+     41,
+     39
+    ],
+    "shake": 0.2
+   }
+  ],
+  [
+   58.5,
+   62,
+   {
+    "actor": "b",
+    "polar": [
+     3.7,
+     1.58,
+     154
+    ]
+   },
+   {
+    "actor": "b",
+    "polar": [
+     3.35,
+     1.52,
+     148
+    ]
+   },
+   {
+    "actor": "a",
+    "chest": true
+   },
+   {
+    "actor": "a",
+    "chest": true
+   },
+   {
+    "fov": [
+     41,
+     39
+    ],
+    "shake": 0.2
+   }
+  ],
+  [
+   62,
+   66,
+   [
+    -3.4,
+    2.0,
+    5.4
+   ],
+   [
+    -2.2,
+    1.9,
+    6.0
+   ],
+   [
+    0.2,
+    1.15,
+    -0.2
+   ],
+   [
+    0.6,
+    1.15,
+    -0.5
+   ],
+   {
+    "fov": [
+     46,
+     48
+    ],
+    "shake": 0.25
+   }
+  ],
+  [
+   66,
+   71,
+   [
+    3.8,
+    2.1,
+    7.8
+   ],
+   [
+    4.4,
+    2.3,
+    8.4
+   ],
+   [
+    1.1,
+    1.1,
+    -0.85
+   ],
+   [
+    1.5,
+    1.1,
+    -1.0
+   ],
+   {
+    "fov": [
+     50,
+     52
+    ],
+    "ease": "linear",
+    "shake": 0.15
+   }
+  ],
+  [
+   71,
+   76,
+   [
+    4.4,
+    2.3,
+    8.4
+   ],
+   [
+    3.6,
+    2.55,
+    9.6
+   ],
+   [
+    1.5,
+    1.1,
+    -1.0
+   ],
+   [
+    1.35,
+    1.1,
+    -0.9
+   ],
+   {
+    "fov": [
+     52,
+     50
+    ],
+    "shake": 0.12
+   }
+  ]
+ ],
+ "shots": [],
+ "actors": [
+  {
+   "id": "a",
+   "pos": [
+    [
+     0,
+     -0.85,
+     0.05,
+     90
+    ],
+    [
+     20.6,
+     -0.85,
+     0.05,
+     90
+    ],
+    [
+     23.0,
+     -0.42,
+     0.1,
+     90
+    ],
+    [
+     42.8,
+     -0.42,
+     0.1,
+     90
+    ],
+    [
+     44.4,
+     -0.24,
+     0.14,
+     90
+    ],
+    [
+     54.8,
+     -0.24,
+     0.14,
+     90
+    ],
+    [
+     56.6,
+     -0.48,
+     0.1,
+     90
+    ],
+    [
+     62.0,
+     -0.48,
+     0.1,
+     90
+    ],
+    [
+     63.4,
+     -0.78,
+     0.28,
+     -40
+    ],
+    [
+     64.6,
+     -0.55,
+     0.18,
+     119
+    ],
+    [
+     70.2,
+     2.55,
+     -1.55,
+     119
+    ],
+    [
+     71.0,
+     2.75,
+     -1.68,
+     119
+    ],
+    [
+     76,
+     2.75,
+     -1.68,
+     119
+    ]
+   ],
+   "hands": [
+    [
+     0,
+     "idle",
+     "grip"
+    ],
+    [
+     8.0,
+     "idle",
+     "grip"
+    ],
+    [
+     8.8,
+     "idle",
+     "grip"
+    ],
+    [
+     9.6,
+     "clasp",
+     "grip"
+    ],
+    [
+     19.0,
+     "clasp",
+     "grip"
+    ],
+    [
+     19.8,
+     "clasp",
+     "grip"
+    ],
+    [
+     20.8,
+     "idle",
+     "release"
+    ],
+    [
+     22.2,
+     "reach",
+     "reach"
+    ],
+    [
+     25.2,
+     "reach",
+     "reach"
+    ],
+    [
+     26,
+     "chest",
+     "chest"
+    ],
+    [
+     29.0,
+     "chest",
+     "chest"
+    ],
+    [
+     29.8,
+     "chest",
+     "chest"
+    ],
+    [
+     35.2,
+     "chest",
+     "chest"
+    ],
+    [
+     36,
+     "clasp",
+     "clasp"
+    ],
+    [
+     42.0,
+     "clasp",
+     "clasp"
+    ],
+    [
+     42.8,
+     "clasp",
+     "clasp"
+    ],
+    [
+     43.8,
+     "chest",
+     "wipePartner"
+    ],
+    [
+     44.8,
+     "chest",
+     "wipePartner"
+    ],
+    [
+     45.6,
+     "chest",
+     "wipePartner2"
+    ],
+    [
+     46.6,
+     "hug",
+     "hug"
+    ],
+    [
+     53.8,
+     "hug",
+     "hug"
+    ],
+    [
+     54.6,
+     "hug",
+     "hug"
+    ],
+    [
+     55.8,
+     "clasp",
+     "clasp"
+    ],
+    [
+     61.0,
+     "clasp",
+     "clasp"
+    ],
+    [
+     61.8,
+     "idle",
+     "idle"
+    ],
+    [
+     62.8,
+     "idle",
+     "release"
+    ],
+    [
+     64.2,
+     "idle",
+     "pull"
+    ],
+    [
+     69.0,
+     "idle",
+     "pull"
+    ],
+    [
+     69.8,
+     "idle",
+     "pull"
+    ],
+    [
+     70.6,
+     "idle",
+     "grip"
+    ],
+    [
+     75.0,
+     "idle",
+     "grip"
+    ],
+    [
+     75.8,
+     "idle",
+     "grip"
+    ]
+   ],
+   "body": [
+    [
+     0,
+     0.02,
+     0.03,
+     0.1,
+     0.04,
+     -0.75,
+     -0.16,
+     -0.7,
+     -0.3
+    ],
+    [
+     2.2,
+     0.02,
+     0.02,
+     0.06,
+     0.04,
+     -0.55,
+     -0.1,
+     -0.5,
+     -0.2
+    ],
+    [
+     3.4,
+     0.015,
+     0,
+     0,
+     0.05,
+     0,
+     0.02,
+     0,
+     0
+    ],
+    [
+     8.8,
+     0.015,
+     0.02,
+     0.03,
+     0.05,
+     0.12,
+     0.06,
+     0.1,
+     0.05
+    ],
+    [
+     12,
+     0.015,
+     0,
+     0,
+     0.05,
+     0,
+     0.03,
+     0,
+     0
+    ],
+    [
+     19.8,
+     0.02,
+     0.02,
+     0.02,
+     0.07,
+     0,
+     0.05,
+     0,
+     0
+    ],
+    [
+     21.5,
+     0.03,
+     0,
+     0,
+     0.12,
+     0,
+     0.1,
+     0,
+     0.05
+    ],
+    [
+     26,
+     0.025,
+     0.02,
+     0,
+     0.14,
+     0,
+     0.08,
+     0,
+     0
+    ],
+    [
+     29.8,
+     0.03,
+     0,
+     0,
+     0.15,
+     0.05,
+     0.12,
+     0,
+     0.05
+    ],
+    [
+     33,
+     0.03,
+     0.03,
+     0,
+     0.14,
+     0,
+     0.16,
+     0,
+     0.08
+    ],
+    [
+     42.8,
+     0.025,
+     0,
+     0,
+     0.16,
+     0,
+     0.1,
+     0,
+     0
+    ],
+    [
+     44.2,
+     0.02,
+     0.04,
+     0,
+     0.18,
+     0.08,
+     0.06,
+     0,
+     0
+    ],
+    [
+     46.5,
+     0.02,
+     0.06,
+     0.04,
+     0.2,
+     0.18,
+     0.14,
+     0.1,
+     0.05
+    ],
+    [
+     54.6,
+     0.02,
+     0.05,
+     0.03,
+     0.18,
+     0.15,
+     0.12,
+     0.08,
+     0.04
+    ],
+    [
+     56.5,
+     0.015,
+     0.02,
+     0,
+     0.12,
+     0,
+     0.06,
+     0,
+     0
+    ],
+    [
+     61.8,
+     0.015,
+     0.03,
+     0.05,
+     0.06,
+     0.1,
+     0.08,
+     0.08,
+     0.05
+    ],
+    [
+     63.5,
+     0.02,
+     0.02,
+     0.15,
+     0.05,
+     0.25,
+     0.12,
+     0.2,
+     0.08
+    ],
+    [
+     65,
+     0.01,
+     0,
+     0.05,
+     0.08,
+     0.1,
+     0.05,
+     0,
+     0
+    ],
+    [
+     69.8,
+     0.01,
+     0,
+     0.05,
+     0.08,
+     0.1,
+     0.05,
+     0,
+     0
+    ],
+    [
+     71,
+     0.015,
+     0.04,
+     -0.55,
+     0.06,
+     -0.85,
+     0.02,
+     -0.8,
+     0
+    ],
+    [
+     75.8,
+     0.015,
+     0.03,
+     -0.45,
+     0.06,
+     -0.7,
+     0.04,
+     -0.65,
+     0.02
+    ]
+   ],
+   "emotions": [
+    [
+     0,
+     9,
+     "awkward"
+    ],
+    [
+     9,
+     20,
+     "guilty"
+    ],
+    [
+     20,
+     30,
+     "guilty"
+    ],
+    [
+     30,
+     43,
+     "tender"
+    ],
+    [
+     43,
+     55,
+     "tender"
+    ],
+    [
+     55,
+     62,
+     "wistful"
+    ],
+    [
+     62,
+     76,
+     "wistful"
+    ]
+   ],
+   "motion": [
+    {
+     "clip": "Long_Breathe_and_Look_Around",
+     "fadeIn": 0.7,
+     "fadeOut": 0.7,
+     "body": 0.32,
+     "arms": 0.07,
+     "fist": 0.25,
+     "keys": [
+      [
+       0,
+       20
+      ],
+      [
+       20.6,
+       300
+      ]
+     ]
+    },
+    {
+     "clip": "Walking",
+     "fadeIn": 0.7,
+     "fadeOut": 0.7,
+     "body": 0.85,
+     "arms": 0.12,
+     "fist": 0.3,
+     "keys": [
+      [
+       20.6,
+       0
+      ],
+      [
+       23.2,
+       62
+      ]
+     ],
+     "loop": true,
+     "locomotion": 1
+    },
+    {
+     "clip": "Idle_03",
+     "fadeIn": 0.7,
+     "fadeOut": 0.7,
+     "body": 0.32,
+     "arms": 0.07,
+     "fist": 0.25,
+     "keys": [
+      [
+       23.2,
+       0
+      ],
+      [
+       43,
+       300
+      ]
+     ],
+     "loop": true
+    },
+    {
+     "clip": "Idle_10",
+     "fadeIn": 0.7,
+     "fadeOut": 0.7,
+     "body": 0.32,
+     "arms": 0.07,
+     "fist": 0.25,
+     "keys": [
+      [
+       43,
+       0
+      ],
+      [
+       62,
+       300
+      ]
+     ],
+     "loop": true
+    },
+    {
+     "clip": "Walking",
+     "fadeIn": 0.7,
+     "fadeOut": 0.7,
+     "body": 0.8,
+     "arms": 0.12,
+     "fist": 0.3,
+     "keys": [
+      [
+       62.6,
+       0
+      ],
+      [
+       64.6,
+       45
+      ]
+     ],
+     "loop": true,
+     "locomotion": 1
+    },
+    {
+     "clip": "Walking",
+     "fadeIn": 0.7,
+     "fadeOut": 0.7,
+     "body": 0.95,
+     "arms": 0.14,
+     "fist": 0.35,
+     "keys": [
+      [
+       64.6,
+       45
+      ],
+      [
+       70.4,
+       262
+      ]
+     ],
+     "loop": true,
+     "locomotion": 1
+    },
+    {
+     "clip": "Idle_03",
+     "fadeIn": 0.7,
+     "fadeOut": 0.7,
+     "body": 0.32,
+     "arms": 0.07,
+     "fist": 0.25,
+     "keys": [
+      [
+       70.4,
+       0
+      ],
+      [
+       76,
+       90
+      ]
+     ],
+     "loop": true
+    }
+   ],
+   "blinks": [
+    2.8,
+    6.1,
+    11.4,
+    15.9,
+    21.7,
+    27.3,
+    35.1,
+    40.8,
+    49.6,
+    57.9,
+    64.8,
+    72.6
+   ],
+   "impacts": [],
+   "duration": 76,
+   "steps": {
+    "L": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      76,
+      0,
+      0,
+      0
+     ]
+    ],
+    "R": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      76,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "transcript": [
+    {
+     "id": "F01.1",
+     "speaker": "a",
+     "actorId": "a",
+     "cutId": "F01",
+     "start": 1.2,
+     "end": 5.2,
+     "text": "Panggilan boarding-nya sudah bunyi..."
+    },
+    {
+     "id": "F01.2",
+     "speaker": "a",
+     "actorId": "a",
+     "cutId": "F01",
+     "start": 5.6,
+     "end": 8.7,
+     "text": "sepertinya aku harus masuk sekarang."
+    },
+    {
+     "id": "F03.6",
+     "speaker": "a",
+     "actorId": "a",
+     "cutId": "F03",
+     "start": 23.2,
+     "end": 26.8,
+     "text": "Kamu nggak perlu pura-pura tersenyum kalau sebenarnya mau nangis..."
+    },
+    {
+     "id": "F03.7",
+     "speaker": "a",
+     "actorId": "a",
+     "cutId": "F03",
+     "start": 27.2,
+     "end": 29.7,
+     "text": "Aku jadi makin berat buat pergi."
+    },
+    {
+     "id": "F05.11",
+     "speaker": "a",
+     "actorId": "a",
+     "cutId": "F05",
+     "start": 45.2,
+     "end": 48.4,
+     "text": "Maaf ya... tunggu aku sebentar saja."
+    },
+    {
+     "id": "F05.12",
+     "speaker": "a",
+     "actorId": "a",
+     "cutId": "F05",
+     "start": 48.8,
+     "end": 51.4,
+     "text": "Aku janji, aku pasti pulang."
+    },
+    {
+     "id": "F05.13",
+     "speaker": "a",
+     "actorId": "a",
+     "cutId": "F05",
+     "start": 51.8,
+     "end": 54.7,
+     "text": "Setiap hari aku bakal telepon, sampai kamu bosan dengar suaraku."
+    },
+    {
+     "id": "F07.16",
+     "speaker": "a",
+     "actorId": "a",
+     "cutId": "F07",
+     "start": 70.8,
+     "end": 73.0,
+     "text": "Aku pergi dulu..."
+    },
+    {
+     "id": "F07.17",
+     "speaker": "a",
+     "actorId": "a",
+     "cutId": "F07",
+     "start": 73.4,
+     "end": 75.7,
+     "text": "jaga dirimu baik-baik."
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "pos": [
+    [
+     0,
+     0.85,
+     -0.05,
+     -90
+    ],
+    [
+     23.0,
+     0.72,
+     -0.06,
+     -90
+    ],
+    [
+     42.8,
+     0.68,
+     -0.08,
+     -90
+    ],
+    [
+     44.4,
+     0.5,
+     -0.12,
+     -90
+    ],
+    [
+     54.8,
+     0.5,
+     -0.12,
+     -90
+    ],
+    [
+     56.6,
+     0.72,
+     -0.06,
+     -90
+    ],
+    [
+     76,
+     0.72,
+     -0.06,
+     -90
+    ]
+   ],
+   "hands": [
+    [
+     0,
+     "clasp",
+     "clasp"
+    ],
+    [
+     8.0,
+     "clasp",
+     "clasp"
+    ],
+    [
+     8.8,
+     "clasp",
+     "clasp"
+    ],
+    [
+     9.8,
+     "waveSmall",
+     "clasp"
+    ],
+    [
+     11.7,
+     "waveSmall",
+     "clasp"
+    ],
+    [
+     12.5,
+     "clasp",
+     "clasp"
+    ],
+    [
+     19.0,
+     "clasp",
+     "clasp"
+    ],
+    [
+     19.8,
+     "clasp",
+     "clasp"
+    ],
+    [
+     23.2,
+     "clasp",
+     "clasp"
+    ],
+    [
+     24,
+     "chest",
+     "chest"
+    ],
+    [
+     29.0,
+     "chest",
+     "chest"
+    ],
+    [
+     29.8,
+     "chest",
+     "chest"
+    ],
+    [
+     31.2,
+     "faceCover",
+     "faceCover"
+    ],
+    [
+     32.4,
+     "faceCover",
+     "faceCover"
+    ],
+    [
+     33.2,
+     "chest",
+     "chest"
+    ],
+    [
+     42.0,
+     "chest",
+     "chest"
+    ],
+    [
+     42.8,
+     "chest",
+     "chest"
+    ],
+    [
+     44.7,
+     "chest",
+     "chest"
+    ],
+    [
+     45.5,
+     "clasp",
+     "clasp"
+    ],
+    [
+     46.8,
+     "hugLow",
+     "hugLow"
+    ],
+    [
+     54.0,
+     "hugLow",
+     "hugLow"
+    ],
+    [
+     54.8,
+     "hugLow",
+     "hugLow"
+    ],
+    [
+     55.8,
+     "wipeOwn",
+     "clasp"
+    ],
+    [
+     56.8,
+     "wipeOwn",
+     "clasp"
+    ],
+    [
+     57.6,
+     "wipeOwn2",
+     "clasp"
+    ],
+    [
+     58.8,
+     "clasp",
+     "clasp"
+    ],
+    [
+     61.0,
+     "clasp",
+     "clasp"
+    ],
+    [
+     61.8,
+     "clasp",
+     "clasp"
+    ],
+    [
+     65.2,
+     "clasp",
+     "clasp"
+    ],
+    [
+     66,
+     "chest",
+     "chest"
+    ],
+    [
+     69.7,
+     "chest",
+     "chest"
+    ],
+    [
+     70.5,
+     "chest",
+     "waveSmall"
+    ],
+    [
+     72.7,
+     "chest",
+     "waveSmall"
+    ],
+    [
+     73.5,
+     "chest",
+     "waveSmall"
+    ],
+    [
+     75.0,
+     "chest",
+     "waveSmall"
+    ],
+    [
+     75.8,
+     "clasp",
+     "clasp"
+    ]
+   ],
+   "body": [
+    [
+     0,
+     0.015,
+     0,
+     0,
+     0.04,
+     0,
+     0.03,
+     0,
+     0
+    ],
+    [
+     8.8,
+     0.015,
+     0.02,
+     0,
+     0.04,
+     0,
+     0.02,
+     0,
+     0
+    ],
+    [
+     10.5,
+     0.01,
+     -0.03,
+     0,
+     0.03,
+     0.05,
+     -0.04,
+     0,
+     -0.05
+    ],
+    [
+     13,
+     0.025,
+     0,
+     0,
+     0.06,
+     0,
+     0.1,
+     0,
+     0.06
+    ],
+    [
+     16.5,
+     0.01,
+     0.03,
+     0,
+     0.03,
+     -0.05,
+     -0.02,
+     0,
+     -0.03
+    ],
+    [
+     19.8,
+     0.02,
+     0,
+     0,
+     0.05,
+     0,
+     0.08,
+     0,
+     0.05
+    ],
+    [
+     24,
+     0.025,
+     0.02,
+     0,
+     0.07,
+     0.08,
+     0.16,
+     0.05,
+     0.1
+    ],
+    [
+     29.8,
+     0.03,
+     0,
+     0,
+     0.09,
+     0,
+     0.22,
+     0,
+     0.14
+    ],
+    [
+     31.5,
+     0.045,
+     0.03,
+     0,
+     0.2,
+     0.1,
+     0.55,
+     0.05,
+     0.4
+    ],
+    [
+     34.5,
+     0.04,
+     0,
+     0,
+     0.16,
+     0,
+     0.28,
+     0,
+     0.18
+    ],
+    [
+     38,
+     0.045,
+     0.03,
+     0,
+     0.18,
+     0.06,
+     0.38,
+     0.03,
+     0.25
+    ],
+    [
+     42.8,
+     0.04,
+     0,
+     0,
+     0.16,
+     0,
+     0.24,
+     0,
+     0.14
+    ],
+    [
+     45,
+     0.03,
+     0.03,
+     0,
+     0.15,
+     0,
+     0.18,
+     0,
+     0.1
+    ],
+    [
+     47,
+     0.025,
+     -0.06,
+     -0.04,
+     0.2,
+     -0.18,
+     0.16,
+     -0.1,
+     0.05
+    ],
+    [
+     54.6,
+     0.025,
+     -0.05,
+     -0.03,
+     0.18,
+     -0.15,
+     0.14,
+     -0.08,
+     0.04
+    ],
+    [
+     56.5,
+     0.03,
+     0.02,
+     0,
+     0.12,
+     0.05,
+     0.3,
+     0.03,
+     0.2
+    ],
+    [
+     59,
+     0.02,
+     0,
+     0,
+     0.08,
+     0,
+     0.12,
+     0,
+     0.06
+    ],
+    [
+     61.8,
+     0.02,
+     0.02,
+     0,
+     0.07,
+     0,
+     0.08,
+     0,
+     0.04
+    ],
+    [
+     66,
+     0.02,
+     0.02,
+     0,
+     0.06,
+     0.05,
+     0.06,
+     0,
+     0.03
+    ],
+    [
+     71,
+     0.02,
+     0.03,
+     0,
+     0.07,
+     0,
+     0.05,
+     0,
+     0
+    ],
+    [
+     75.8,
+     0.025,
+     0.03,
+     0,
+     0.09,
+     0.03,
+     0.14,
+     0.02,
+     0.08
+    ]
+   ],
+   "emotions": [
+    [
+     0,
+     9,
+     "strong"
+    ],
+    [
+     9,
+     20,
+     "strong"
+    ],
+    [
+     20,
+     30,
+     "sob"
+    ],
+    [
+     30,
+     43,
+     "sob"
+    ],
+    [
+     43,
+     47,
+     "sob"
+    ],
+    [
+     47,
+     55.5,
+     "closed"
+    ],
+    [
+     47,
+     62,
+     "resigned"
+    ],
+    [
+     62,
+     76,
+     "resigned"
+    ]
+   ],
+   "motion": [
+    {
+     "clip": "Idle_10",
+     "fadeIn": 0.7,
+     "fadeOut": 0.7,
+     "body": 0.32,
+     "arms": 0.07,
+     "fist": 0.25,
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       320
+      ]
+     ],
+     "loop": true
+    },
+    {
+     "clip": "Catching_Breath",
+     "fadeIn": 0.7,
+     "fadeOut": 0.7,
+     "body": 0.38,
+     "arms": 0.07,
+     "fist": 0.25,
+     "keys": [
+      [
+       20,
+       30
+      ],
+      [
+       43,
+       300
+      ]
+     ],
+     "loop": true
+    },
+    {
+     "clip": "Idle_03",
+     "fadeIn": 0.7,
+     "fadeOut": 0.7,
+     "body": 0.32,
+     "arms": 0.07,
+     "fist": 0.25,
+     "keys": [
+      [
+       43,
+       0
+      ],
+      [
+       62,
+       300
+      ]
+     ],
+     "loop": true
+    },
+    {
+     "clip": "Long_Breathe_and_Look_Around",
+     "fadeIn": 0.7,
+     "fadeOut": 0.7,
+     "body": 0.32,
+     "arms": 0.07,
+     "fist": 0.25,
+     "keys": [
+      [
+       62,
+       40
+      ],
+      [
+       76,
+       260
+      ]
+     ]
+    }
+   ],
+   "blinks": [
+    3.9,
+    8.2,
+    12.6,
+    17.8,
+    25.4,
+    32.9,
+    39.5,
+    45.1,
+    58.4,
+    63.7,
+    69.2,
+    74.5
+   ],
+   "impacts": [],
+   "duration": 76,
+   "steps": {
+    "L": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      76,
+      0,
+      0,
+      0
+     ]
+    ],
+    "R": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      76,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "transcript": [
+    {
+     "id": "F02.3",
+     "speaker": "b",
+     "actorId": "b",
+     "cutId": "F02",
+     "start": 9.6,
+     "end": 13.2,
+     "text": "Iya, sana... nanti kamu ketinggalan pesawat."
+    },
+    {
+     "id": "F02.4",
+     "speaker": "b",
+     "actorId": "b",
+     "cutId": "F02",
+     "start": 13.6,
+     "end": 16.8,
+     "text": "Jangan lupa makan yang benar di sana, ya."
+    },
+    {
+     "id": "F02.5",
+     "speaker": "b",
+     "actorId": "b",
+     "cutId": "F02",
+     "start": 17.2,
+     "end": 19.7,
+     "text": "Jangan cuma minum kopi terus."
+    },
+    {
+     "id": "F04.8",
+     "speaker": "b",
+     "actorId": "b",
+     "cutId": "F04",
+     "start": 33.0,
+     "end": 36.6,
+     "text": "Habisnya... kalau aku nangis sekarang, memangnya kamu nggak jadi berangkat?"
+    },
+    {
+     "id": "F04.9",
+     "speaker": "b",
+     "actorId": "b",
+     "cutId": "F04",
+     "start": 37.0,
+     "end": 40.2,
+     "text": "Aku cuma nggak tahu gimana rasanya besok pulang"
+    },
+    {
+     "id": "F04.10",
+     "speaker": "b",
+     "actorId": "b",
+     "cutId": "F04",
+     "start": 40.6,
+     "end": 42.8,
+     "text": "dan nggak ada kamu lagi di sini."
+    },
+    {
+     "id": "F06.14",
+     "speaker": "b",
+     "actorId": "b",
+     "cutId": "F06",
+     "start": 56.2,
+     "end": 58.6,
+     "text": "Janji, ya?"
+    },
+    {
+     "id": "F06.15",
+     "speaker": "b",
+     "actorId": "b",
+     "cutId": "F06",
+     "start": 59.0,
+     "end": 61.6,
+     "text": "Hati-hati di jalan..."
+    }
+   ]
+  }
+ ],
+ "suitcase": [
+  [
+   0,
+   "held"
+  ],
+  [
+   20.8,
+   "stand"
+  ],
+  [
+   63.6,
+   "pull"
+  ],
+  [
+   70.4,
+   "held"
+  ]
+ ],
+ "qaFrames": [
+  90,
+  360,
+  750,
+  1080,
+  1470,
+  1740,
+  1980,
+  2220
+ ]
+}
