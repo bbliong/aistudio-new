@@ -158,3 +158,32 @@ test("Battle locomotion uses full clip legs, full cycles and stride-matched trav
   }
   assert.equal(seen,7,"5 lari + 2 jalan");
 });
+
+test("Battle rolls travel a full body length facing the roll direction",()=>{
+  // Regression: klip Roll_Dodge library in-place (hips X/Z persis 0) dan
+  // trek pos lama hanya 0,7-1,8 m smootherstep dengan arah hadap menyamping,
+  // jadi guling terbaca jungkir di tempat. Entri roll harus ditandai roll:1
+  // body:1 (lepas IK kaki placeFeet), trek pos hanya kunci awal/akhir
+  // berjarak sekitar satu putaran badan, hadap searah guling.
+  let seen=0;
+  for(const actor of scene.actors){
+    for(const m of actor.motion.filter(m=>m.clip.startsWith("Roll_"))){
+      seen++;
+      assert.equal(m.roll,1,actor.id+" "+m.clip+" @"+m.keys[0][0]+" roll:1");
+      assert.equal(m.body,1,actor.id+" "+m.clip+" body penuh");
+      const [start,end]=[m.keys[0][0],m.keys.at(-1)[0]];
+      const keys=actor.pos.filter(k=>k[0]>=start&&k[0]<=end);
+      assert.equal(keys.length,2,actor.id+" roll @"+start+" tanpa kunci tengah");
+      assert.equal(keys[0][0],start);assert.equal(keys[1][0],end);
+      const dx=keys[1][1]-keys[0][1],dz=keys[1][2]-keys[0][2];
+      const dist=Math.hypot(dx,dz);
+      assert.ok(dist>=2.1&&dist<=2.8,actor.id+" roll @"+start+" jarak "+dist.toFixed(2));
+      const heading=Math.atan2(dx,dz)*180/Math.PI;
+      for(const k of keys){
+        const diff=Math.abs(((heading-k[3]+540)%360)-180);
+        assert.ok(diff<=2,actor.id+" roll @"+start+" hadap "+k[3]+" vs arah "+heading.toFixed(0));
+      }
+    }
+  }
+  assert.equal(seen,10,"5 guling per aktor");
+});

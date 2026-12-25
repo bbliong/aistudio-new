@@ -154,3 +154,17 @@ Untuk mengganti pohonnya dengan GLB lain:
 
 Satu GLB dipakai untuk semua pohon (variasi dari skala/rotasi). Pohon dengan
 tajuk lebar akan terasa lebih rapat; pohon pinus ramping lebih terbuka.
+
+Rolling (25 Des 2026, perbaikan guling di tempat): klip Roll_Dodge/
+Roll_Dodge_1 library memang in-place (trek hips X/Z persis 0, hanya Y),
+jadi perpindahan harus dari trek pos scene — bukan stage sempit. Trek lama
+hanya 0,7-1,8 m smootherstep berhenti di kunci tengah dengan arah hadap
+sering menyamping dari arah guling, dan IK placeFeet meredam putaran hips
+(slerp .52) + menanam kaki + kepala dilawan putarannya, sehingga terbaca
+jungkir di tempat. Sekarang entri roll ditandai roll:1, body:1:
+army-motion.js mengembalikan rotasi hips/spine/kaki klip penuh sesudah IK
+(tanpa penanaman kaki terendah) dan counter-rotate kepala dimatikan selama
+roll; trek pos roll hanya kunci awal/akhir berjarak 2,2 m (Roll_Dodge
+2,7 m, sekitar satu putaran badan) bergerak kecepatan tetap, arah hadap =
+arah guling, mendarat di cover berikutnya. Satu shot kamera (44,4-46,4)
+dimundurkan supaya jalur roll kanan yang lebih panjang tidak menutup frame.

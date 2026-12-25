@@ -375,7 +375,7 @@ async function mount(){
     const rest=measure(actor.joints);
     const moves=bindMoves(actorScript,pack.clips,profile,rest);
     const rifle=buildRifle();scene.add(rifle);
-    const linear=actorScript.motion.filter(m=>m.locomotion)
+    const linear=actorScript.motion.filter(m=>m.locomotion||m.roll)
       .map(m=>[m.keys[0][0],m.keys.at(-1)[0]]);
     return {id,label,script:actorScript,mount,actor,rest,profile,moves,linear,
       dress:outfit(actor),disposeFur,rifle,place:posAt(actorScript.pos,0),

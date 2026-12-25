@@ -124,8 +124,8 @@ export function applyMoves(state,t,rest,moves,scene,opts={}){
   const fps=scene.fps;
   const {rotations:rot,controls,hipsOffset}=state.frame;
   const facing=rot.Spine.clone().multiply(rot.Chest).multiply(rot.Head);
-  let influence=0,locomotion=0;
-  for(const {keys,tracks,fadeIn,fadeOut,body,arms,fist,loop,locomotion:loco,duration} of moves){
+  let influence=0,locomotion=0,roll=0;
+  for(const {keys,tracks,fadeIn,fadeOut,body,arms,fist,loop,locomotion:loco,roll:rolling,duration} of moves){
     const w=smooth(t,keys[0][0],keys[0][0]+fadeIn)*(1-smooth(t,keys.at(-1)[0]-fadeOut,keys.at(-1)[0]));
     if(!w)continue;
     const j=keys.findIndex(k=>k[0]>t);
@@ -137,6 +137,7 @@ export function applyMoves(state,t,rest,moves,scene,opts={}){
     const time=frame/fps;
     influence=MathUtils.lerp(influence,1,w*body);
     if(loco)locomotion=Math.max(locomotion,w*loco);
+    if(rolling)roll=Math.max(roll,w*rolling);
     for(const {name,path,interp,inv} of tracks){
       const value=interp.evaluate(time);
       if(path==="translation"){
@@ -176,25 +177,33 @@ export function applyMoves(state,t,rest,moves,scene,opts={}){
   // lalu kembalikan sesudah IK sesuai bobot lokomosi; IK tetap dipakai
   // penuh untuk pose diam/menembak/reload.
   const legNames=["Hips","Spine",...sides.flatMap(side=>["Thigh.","Shin.","Foot."].map(n=>n+side))];
-  const clipLegs=locomotion?Object.fromEntries(legNames.map(n=>[n,rot[n]?.clone()])):null;
-  const clipHips=locomotion?[...hipsOffset]:null;
+  // Guling sama: klip roll library in-place (hips X/Z persis 0), jadi
+  // perpindahannya dari trek pos scene. placeFeet meredam putaran hips
+  // (slerp .52) dan menanam kaki ke target diam, sehingga badan terbaca
+  // jungkir di tempat. Kembalikan rotasi klip penuh sesudah IK; tanpa
+  // penanaman kaki terendah (kaki memang terangkat saat jungkir).
+  const free=Math.max(locomotion,roll);
+  const clipLegs=free?Object.fromEntries(legNames.map(n=>[n,rot[n]?.clone()])):null;
+  const clipHips=free?[...hipsOffset]:null;
   placeFeet(rest,state,influence,opts);
-  if(locomotion){
-    for(const name of legNames)if(clipLegs[name])rot[name].slerp(clipLegs[name],locomotion);
+  if(free){
+    for(const name of legNames)if(clipLegs[name])rot[name].slerp(clipLegs[name],free);
     for(let i=0;i<3;i++)state.frame.hipsOffset[i]=
-      MathUtils.lerp(state.frame.hipsOffset[i],clipHips[i],locomotion);
+      MathUtils.lerp(state.frame.hipsOffset[i],clipHips[i],free);
     // Tanam kaki terendah ke tanah (ankle y=.21 seperti pose dasar) supaya
     // beda tinggi hips antar-karakter tidak membuat aktor melayang/tenggelam,
     // tanpa mengunci ayunan fore-aft kaki.
-    const offset=new Vector3(...state.frame.hipsOffset);
-    const feet=sides.map(side=>legs(rest,rot,side).foot.add(offset));
-    const lift=clamp(.21-Math.min(...feet.map(f=>f.y)),-.14,.14)*locomotion;
-    state.frame.hipsOffset[1]+=lift;
-    sides.forEach((side,i)=>{state.feet[side]=feet[i].add(new Vector3(0,lift,0));});
+    if(locomotion){
+      const offset=new Vector3(...state.frame.hipsOffset);
+      const feet=sides.map(side=>legs(rest,rot,side).foot.add(offset));
+      const lift=clamp(.21-Math.min(...feet.map(f=>f.y)),-.14,.14)*locomotion;
+      state.frame.hipsOffset[1]+=lift;
+      sides.forEach((side,i)=>{state.feet[side]=feet[i].add(new Vector3(0,lift,0));});
+    }
   }
   const torso=rot.Hips.clone().multiply(rot.Spine).multiply(rot.Chest);
   // Counter-rotate the neck towards the acting target. Keep part of the
   // shoulder turn so the eyes lead naturally through a strike.
-  rot.Head.slerp(torso.clone().invert().multiply(facing),.74*influence);
+  rot.Head.slerp(torso.clone().invert().multiply(facing),.74*influence*(1-roll));
   return state;
 }
