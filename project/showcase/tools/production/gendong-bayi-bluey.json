@@ -1,0 +1,189 @@
+{
+  "title": "Main Gendong-Gendongan Bayi — Bambang, Ireng & Poncat (Bluey)",
+  "duration": 38.0,
+  "fps": 24,
+  "steppedRate": 12,
+  "cast": {
+    "bambang": {
+      "label": "Bambang (Ayah)",
+      "shortLabel": "Bambang",
+      "profile": "/production/reviews/kungfu-bluey/bambang_profile.json",
+      "scale": 1.0,
+      "x": 1.05,
+      "z": -0.78
+    },
+    "ireng": {
+      "label": "Ireng",
+      "shortLabel": "Ireng",
+      "profile": "/production/reviews/kungfu-bluey/ireng_profile.json",
+      "scale": 0.78,
+      "x": -0.68,
+      "z": -0.78
+    },
+    "poncat": {
+      "label": "Poncat",
+      "shortLabel": "Poncat",
+      "profile": "/production/reviews/kungfu-bluey/poncat_profile.json",
+      "scale": 0.7,
+      "x": -1.78,
+      "z": -0.82
+    }
+  },
+  "panels": [
+    {
+      "id": "P1",
+      "label": "1 · Rumah Pagi",
+      "start": 0.0,
+      "end": 5.0,
+      "env": "exterior",
+      "desc": "EXT. Rumah Bambang — Pagi (Establishing Shot)"
+    },
+    {
+      "id": "P2",
+      "label": "2 · Setup Dapur",
+      "start": 5.0,
+      "end": 12.0,
+      "env": "kitchen",
+      "desc": "INT. Dapur — Bambang mengelap meja, Poncat & Ireng mengajak main"
+    },
+    {
+      "id": "P3",
+      "label": "3 · Negosiasi",
+      "start": 12.0,
+      "end": 18.8,
+      "env": "kitchen",
+      "desc": "INT. Dapur — Bambang bernegosiasi sambil membuka kedua telapak tangan"
+    },
+    {
+      "id": "P4",
+      "label": "4 · Menunduk",
+      "start": 18.8,
+      "end": 24.5,
+      "env": "kitchen",
+      "desc": "INT. Dapur — Bambang menunduk di balik meja (+0,5 dtk jeda komedi)"
+    },
+    {
+      "id": "P5",
+      "label": "5 · Reveal Mainan",
+      "start": 24.5,
+      "end": 31.8,
+      "env": "kitchen",
+      "desc": "INT. Dapur — Bambang mengangkat mainan gendongan bayi mini"
+    },
+    {
+      "id": "P6",
+      "label": "6 · Hore Main!",
+      "start": 31.8,
+      "end": 38.0,
+      "env": "kitchen",
+      "desc": "INT. Dapur — Poncat & Ireng melompat gembira, Bambang tersenyum pasrah"
+    }
+  ],
+  "transcript": [
+    {
+      "start": 5.4,
+      "end": 8.2,
+      "speaker": "poncat",
+      "text": "Ayah! Main gendong-gendongan bayi, yuk!"
+    },
+    {
+      "start": 8.5,
+      "end": 11.6,
+      "text": "Bentar ya, Ayah beresin meja ini dulu.",
+      "speaker": "bambang"
+    },
+    {
+      "start": 12.3,
+      "end": 16.0,
+      "speaker": "bambang",
+      "text": "Kalau Ayah ikut main, siapa yang bakal lanjutin beres-beres dapur, coba?"
+    },
+    {
+      "start": 16.2,
+      "end": 18.5,
+      "speaker": "ireng",
+      "text": "Nanti kita bantu, Ayah! Janji!"
+    },
+    {
+      "start": 19.6,
+      "end": 22.1,
+      "speaker": "poncat",
+      "text": "Hihihi! Ayah mau ngambil apa di bawah?"
+    },
+    {
+      "start": 21.94,
+      "end": 24,
+      "speaker": "ireng",
+      "text": "Ayo, Ayah! Cepat!"
+    },
+    {
+      "start": 25.0,
+      "end": 29.0,
+      "speaker": "bambang",
+      "text": "Tunggu dulu... ini kecil banget? Muat emangnya di badan Ayah?!"
+    },
+    {
+      "start": 29.2,
+      "end": 31.6,
+      "speaker": "ireng",
+      "text": "Itu buat bayinya, Ayah! Bukan buat Ayah!"
+    },
+    {
+      "start": 32.1,
+      "end": 34.8,
+      "speaker": "ireng",
+      "text": "Horeee! Ayo mulai permainannya!"
+    },
+    {
+      "start": 34.64,
+      "end": 37.6,
+      "speaker": "poncat",
+      "text": "Hahaha, asyik! Ayah jadi pengasuh!"
+    }
+  ],
+  "camera": [
+    [0,5,[-1.2,3.05,16.3],[0.24,2.28,15.15],[-0.25,4.18,0],[0.05,4.08,0],{"fov":[43,43],"name":"Rumah Halo"}],
+    [5,6.08,[-0.25,1.76,1.46],[0.02,1.78,1.44],[1,1.38,0.04],[1.1,1.4,0.04],{"fov":[22,22],"name":"Spons"}],
+    [6.08,8.3,[0.31,1.81,2.15],[-0.48,1.86,2.06],[-1.15,1.84,-0.43],[-1.24,1.91,-0.46],{"fov":[34,34],"name":"Ajakan"}],
+    [8.3,12,[-1.34,1.91,3.69],[-0.34,2.06,3.78],[-0.04,1.96,-0.41],[0.02,1.96,-0.46],{"fov":[44,44],"name":"Meja dapur"}],
+    [12,16.08,[-1.43,1.84,1.83],[-1.16,1.97,1.64],[0.56,2.14,-0.57],[0.69,2.26,-0.52],{"fov":[39,39],"name":"Tawaran Ayah"}],
+    [16.08,18.8,[0.46,1.96,2.26],[0.16,1.94,2.13],[-1.13,1.84,-0.5],[-1.06,1.93,-0.5],{"fov":[33,33],"name":"Janji"}],
+    [18.8,21.86,[0.71,2.35,3.93],[1.48,2.56,3.38],[0.02,1.97,-0.48],[-0.11,1.68,-0.46],{"fov":[41,41],"name":"Di bawah meja"}],
+    [21.86,24.5,[1.54,1.68,1.22],[1.35,1.76,1.16],[-0.76,1.91,-0.45],[-0.7,1.98,-0.49],{"fov":[37,37],"name":"Menunggu"}],
+    [24.5,26.85,[-0.77,1.61,2.06],[-0.59,1.88,1.95],[0.55,2.04,-0.48],[0.62,2.12,-0.49],{"fov":[45,45],"name":"Mainan mungil"}],
+    [26.85,29.1,[-0.54,2.47,1.95],[-0.18,2.38,1.91],[0.74,2.28,-0.35],[0.68,2.32,-0.34],{"fov":[40,40],"name":"Muat enggak?"}],
+    [29.1,31.8,[0.36,2.26,1.95],[0.05,2.13,2.08],[-0.68,1.93,-0.37],[-0.77,1.98,-0.42],{"fov":[36,36],"name":"Jawaban Ireng"}],
+    [31.8,33.45,[-1.6,1.78,2.06],[-1.15,1.9,2.17],[0.44,2.05,-0.47],[0.33,2.05,-0.47],{"fov":[42,42],"name":"Ayah mengalah"}],
+    [33.45,38,[0.65,1.91,3.55],[-0.54,2.43,4.35],[-0.06,2.03,-0.45],[-0.04,1.95,-0.43],{"fov":[43,43],"name":"Hore!"}]
+  ],
+  "qaFrames": [
+    {
+      "t": 2.4,
+      "label": "P1 · Rumah Bambang Pagi"
+    },
+    {
+      "t": 7.4,
+      "label": "P2 · Setup Dapur"
+    },
+    {
+      "t": 14.0,
+      "label": "P3 · Negosiasi Ayah"
+    },
+    {
+      "t": 21.5,
+      "label": "P4 · Ayah Menunduk"
+    },
+    {
+      "t": 26.8,
+      "label": "P5 · Reveal Mainan Mini"
+    },
+    {
+      "t": 34.4,
+      "label": "P6 · Payoff Hore Main!"
+    }
+  ],
+  "world": {
+    "house": "pin_home",
+    "kitchen": "kitchen_sunny"
+  }
+}

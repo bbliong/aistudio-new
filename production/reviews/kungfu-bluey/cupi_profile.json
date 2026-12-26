@@ -1,0 +1,941 @@
+{
+  "contractVersion": "1.0",
+  "characterId": "cupi_bluey",
+  "variant": "bluey_kungfu",
+  "revision": "bluey01",
+  "state": "candidate",
+  "family": "halo_cat",
+  "rigConvention": {
+    "bluey44": true,
+    "invertedBlink": true,
+    "scaleApplied": 0.719464
+  },
+  "source": {
+    "blend": "production/reviews/halo-pontu-catalog/Cupi.blend",
+    "sha256": "f0694004792205a268e5f2e79a916caa11bef01f4c37d45a92ac85a767335c01",
+    "exporter": "blender/tools/production/export_all_bluey_cast.py"
+  },
+  "asset": {
+    "glb": "production/reviews/kungfu-bluey/cupi_bluey.glb",
+    "sha256": "8739c24bef6502bc9517110a5492370cd27bd092d0e4a1e831e9bcdb85f5da3f",
+    "metersPerUnit": 1,
+    "forward": "+Z",
+    "up": "+Y",
+    "restHeight": 3.08,
+    "restPose": "REST"
+  },
+  "skins": [
+    {
+      "index": 0,
+      "rootNode": 42,
+      "jointCount": 44
+    }
+  ],
+  "joints": {
+    "Root": [
+      {
+        "node": 43,
+        "skin": 0,
+        "sourceName": "Root"
+      }
+    ],
+    "Hips": [
+      {
+        "node": 42,
+        "skin": 0,
+        "sourceName": "Hips"
+      }
+    ],
+    "Spine": [
+      {
+        "node": 33,
+        "skin": 0,
+        "sourceName": "Spine"
+      }
+    ],
+    "Spine.001": [
+      {
+        "node": 28,
+        "skin": 0,
+        "sourceName": "Spine.001"
+      }
+    ],
+    "Chest": [
+      {
+        "node": 27,
+        "skin": 0,
+        "sourceName": "Spine.002"
+      }
+    ],
+    "Head": [
+      {
+        "node": 2,
+        "skin": 0,
+        "sourceName": "Head"
+      }
+    ],
+    "Ear.L": [
+      {
+        "node": 0,
+        "skin": 0,
+        "sourceName": "Ear.L"
+      }
+    ],
+    "Ear.R": [
+      {
+        "node": 1,
+        "skin": 0,
+        "sourceName": "Ear.R"
+      }
+    ],
+    "Shoulder.L": [
+      {
+        "node": 14,
+        "skin": 0,
+        "sourceName": "shoulder.L"
+      }
+    ],
+    "UpperArm.L": [
+      {
+        "node": 13,
+        "skin": 0,
+        "sourceName": "UpperArm.L"
+      }
+    ],
+    "Forearm.L": [
+      {
+        "node": 12,
+        "skin": 0,
+        "sourceName": "forearm.L"
+      }
+    ],
+    "Hand.L": [
+      {
+        "node": 11,
+        "skin": 0,
+        "sourceName": "Hand.L"
+      }
+    ],
+    "FingerIndex1.L": [
+      {
+        "node": 4,
+        "skin": 0,
+        "sourceName": "Index.L"
+      }
+    ],
+    "FingerIndex2.L": [
+      {
+        "node": 3,
+        "skin": 0,
+        "sourceName": "Index.L.001"
+      }
+    ],
+    "FingerMiddle1.L": [
+      {
+        "node": 6,
+        "skin": 0,
+        "sourceName": "Mid.L"
+      }
+    ],
+    "FingerMiddle2.L": [
+      {
+        "node": 5,
+        "skin": 0,
+        "sourceName": "Mid.L.001"
+      }
+    ],
+    "FingerPinky1.L": [
+      {
+        "node": 8,
+        "skin": 0,
+        "sourceName": "Pinky.L"
+      }
+    ],
+    "FingerPinky2.L": [
+      {
+        "node": 7,
+        "skin": 0,
+        "sourceName": "Pinky.L.001"
+      }
+    ],
+    "FingerThumb1.L": [
+      {
+        "node": 10,
+        "skin": 0,
+        "sourceName": "Thumb.L"
+      }
+    ],
+    "FingerThumb2.L": [
+      {
+        "node": 9,
+        "skin": 0,
+        "sourceName": "Thumb.L.001"
+      }
+    ],
+    "Shoulder.R": [
+      {
+        "node": 26,
+        "skin": 0,
+        "sourceName": "shoulder.R"
+      }
+    ],
+    "UpperArm.R": [
+      {
+        "node": 25,
+        "skin": 0,
+        "sourceName": "UpperArm.R"
+      }
+    ],
+    "Forearm.R": [
+      {
+        "node": 24,
+        "skin": 0,
+        "sourceName": "forearm.R"
+      }
+    ],
+    "Hand.R": [
+      {
+        "node": 23,
+        "skin": 0,
+        "sourceName": "Hand.R"
+      }
+    ],
+    "FingerIndex1.R": [
+      {
+        "node": 16,
+        "skin": 0,
+        "sourceName": "Index.R"
+      }
+    ],
+    "FingerIndex2.R": [
+      {
+        "node": 15,
+        "skin": 0,
+        "sourceName": "Index.R.001"
+      }
+    ],
+    "FingerMiddle1.R": [
+      {
+        "node": 18,
+        "skin": 0,
+        "sourceName": "Mid.R"
+      }
+    ],
+    "FingerMiddle2.R": [
+      {
+        "node": 17,
+        "skin": 0,
+        "sourceName": "Mid.R.001"
+      }
+    ],
+    "FingerPinky1.R": [
+      {
+        "node": 20,
+        "skin": 0,
+        "sourceName": "Pinky.R"
+      }
+    ],
+    "FingerPinky2.R": [
+      {
+        "node": 19,
+        "skin": 0,
+        "sourceName": "Pinky.R.001"
+      }
+    ],
+    "FingerThumb1.R": [
+      {
+        "node": 22,
+        "skin": 0,
+        "sourceName": "Thumb.R"
+      }
+    ],
+    "FingerThumb2.R": [
+      {
+        "node": 21,
+        "skin": 0,
+        "sourceName": "Thumb.R.001"
+      }
+    ],
+    "Thigh.L": [
+      {
+        "node": 37,
+        "skin": 0,
+        "sourceName": "thigh.L"
+      }
+    ],
+    "Shin.L": [
+      {
+        "node": 36,
+        "skin": 0,
+        "sourceName": "shin.L"
+      }
+    ],
+    "Foot.L": [
+      {
+        "node": 35,
+        "skin": 0,
+        "sourceName": "Foot.L"
+      }
+    ],
+    "Toe.L": [
+      {
+        "node": 34,
+        "skin": 0,
+        "sourceName": "Toe.L"
+      }
+    ],
+    "Thigh.R": [
+      {
+        "node": 41,
+        "skin": 0,
+        "sourceName": "thigh.R"
+      }
+    ],
+    "Shin.R": [
+      {
+        "node": 40,
+        "skin": 0,
+        "sourceName": "shin.R"
+      }
+    ],
+    "Foot.R": [
+      {
+        "node": 39,
+        "skin": 0,
+        "sourceName": "Foot.R"
+      }
+    ],
+    "Toe.R": [
+      {
+        "node": 38,
+        "skin": 0,
+        "sourceName": "Toe.R"
+      }
+    ],
+    "Tail.01": [
+      {
+        "node": 32,
+        "skin": 0,
+        "sourceName": "Tail"
+      }
+    ],
+    "Tail.02": [
+      {
+        "node": 31,
+        "skin": 0,
+        "sourceName": "Tail.001"
+      }
+    ],
+    "Tail.03": [
+      {
+        "node": 30,
+        "skin": 0,
+        "sourceName": "Tail.002"
+      }
+    ],
+    "Tail.04": [
+      {
+        "node": 29,
+        "skin": 0,
+        "sourceName": "Tail.003"
+      }
+    ]
+  },
+  "controls": {
+    "bluey.MouthClose": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "MouthClose",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "MouthClose",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.MouthA": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "Mouth A",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "Mouth A",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.MouthA2": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "Mouth A2",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "Mouth A2",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.MouthI": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "Mouth I",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "Mouth I",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.MouthU": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "Mouth U",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "Mouth U",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.MouthE": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "Mouth E",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "Mouth E",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.MouthO": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "Mouth O",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "Mouth O",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.Smile": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "Smile",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "Smile",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.Sad": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "Sad",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "Sad",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.MouthNormal": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "MouthNormal",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "MouthNormal",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.TeethDown": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "TeethDown",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "TeethDown",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.TeethHide": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "TeethHide",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "TeethHide",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.TeethBottomUp": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "TeethBottomUp",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "TeethBottomUp",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.NoseLeft": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "NoseLeft",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "NoseLeft",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.NoseRight": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "NoseRight",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "NoseRight",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.MouthWide": [
+      {
+        "kind": "morph",
+        "node": 45,
+        "target": "MouthWide",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 46,
+        "target": "MouthWide",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.BrowHappy": [
+      {
+        "kind": "morph",
+        "node": 65,
+        "target": "BrowHappy",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 66,
+        "target": "BrowHappy",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.BrowSad": [
+      {
+        "kind": "morph",
+        "node": 65,
+        "target": "BrowSad",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 66,
+        "target": "BrowSad",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.BrowMad": [
+      {
+        "kind": "morph",
+        "node": 65,
+        "target": "BrowMad",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 66,
+        "target": "BrowMad",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.BlinkTopR": [
+      {
+        "kind": "morph",
+        "node": 67,
+        "target": "BlinkTopR",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 68,
+        "target": "BlinkTopR",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.BlinkBottomR": [
+      {
+        "kind": "morph",
+        "node": 67,
+        "target": "BlinkBottomR",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 68,
+        "target": "BlinkBottomR",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.SquntR": [
+      {
+        "kind": "morph",
+        "node": 67,
+        "target": "SquntR",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 68,
+        "target": "SquntR",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.BlinkTopL": [
+      {
+        "kind": "morph",
+        "node": 67,
+        "target": "BlinkTopL",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 68,
+        "target": "BlinkTopL",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.BlinkBottomL": [
+      {
+        "kind": "morph",
+        "node": 67,
+        "target": "BlinkBottomL",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 68,
+        "target": "BlinkBottomL",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "bluey.SquntL": [
+      {
+        "kind": "morph",
+        "node": 67,
+        "target": "SquntL",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "morph",
+        "node": 68,
+        "target": "SquntL",
+        "gain": 1.0,
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "libraries": [
+    {
+      "id": "halo_meshy_all_anims",
+      "path": "production/reviews/kungfu-bluey/bluey_kungfu_clips.glb",
+      "sha256": "6fc31870336b0ab57fe15dbdebd7c23a5117cb3718d90f03d93ea713386a531d"
+    }
+  ],
+  "clips": [
+    {
+      "libraryId": "halo_meshy_all_anims",
+      "name": "AN_HaloRetarget_MESHY_Boxing_Warmup"
+    },
+    {
+      "libraryId": "halo_meshy_all_anims",
+      "name": "AN_HaloRetarget_MESHY_Boxing_Practice"
+    },
+    {
+      "libraryId": "halo_meshy_all_anims",
+      "name": "AN_HaloRetarget_MESHY_Punch_Combo_1"
+    },
+    {
+      "libraryId": "halo_meshy_all_anims",
+      "name": "AN_HaloRetarget_MESHY_Boxing_Guard_Prep_Straight_Punch"
+    },
+    {
+      "libraryId": "halo_meshy_all_anims",
+      "name": "AN_HaloRetarget_MESHY_Stand_Dodge_3"
+    },
+    {
+      "libraryId": "halo_meshy_all_anims",
+      "name": "AN_HaloRetarget_MESHY_Block1"
+    },
+    {
+      "libraryId": "halo_meshy_all_anims",
+      "name": "AN_HaloRetarget_MESHY_Kung_Fu_Punch"
+    },
+    {
+      "libraryId": "halo_meshy_all_anims",
+      "name": "AN_HaloRetarget_MESHY_Walk_Fight_Back"
+    },
+    {
+      "libraryId": "halo_meshy_all_anims",
+      "name": "AN_HaloRetarget_MESHY_Catching_Breath"
+    }
+  ]
+}

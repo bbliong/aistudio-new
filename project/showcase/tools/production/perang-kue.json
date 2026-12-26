@@ -1,0 +1,463 @@
+{
+  "title": "Perang Kue",
+  "duration": 38,
+  "opening": "rumah-halo-r244",
+  "fps": 24,
+  "steppedRate": 12,
+  "world": {
+    "house": "pin_home",
+    "kitchen": "kitchen_sunny"
+  },
+  "cast": {
+    "bobol": {
+      "rig": "bluey01",
+      "label": "Bobol",
+      "profile": "/production/reviews/kungfu-bluey/bobol_profile.json",
+      "scale": 0.75,
+      "x": -1.34,
+      "y": 0.27,
+      "z": -0.83,
+      "color": "#ffbe81"
+    },
+    "cupi": {
+      "rig": "bluey01",
+      "label": "Cupi",
+      "profile": "/production/reviews/kungfu-bluey/cupi_profile.json",
+      "scale": 0.94,
+      "x": 0,
+      "y": 0.14,
+      "z": -1.02,
+      "color": "#a9ede6"
+    },
+    "ireng": {
+      "rig": "bluey01",
+      "label": "Ireng",
+      "profile": "/production/reviews/kungfu-bluey/ireng_profile.json",
+      "scale": 0.78,
+      "x": 1.34,
+      "y": 0.22,
+      "z": -0.85,
+      "color": "#a1d7ff"
+    }
+  },
+  "panels": [
+    {
+      "id": "EXT",
+      "label": "Rumah Halo",
+      "start": 0,
+      "end": 5,
+      "env": "exterior",
+      "desc": "Rumah Halo di pagi hari"
+    },
+    {
+      "id": "P1",
+      "env": "kitchen",
+      "start": 5,
+      "end": 8.7,
+      "label": "1 · Kue di meja",
+      "desc": "Dapur · Ketiganya mengincar kue krim berhias ceri"
+    },
+    {
+      "id": "P2",
+      "env": "kitchen",
+      "start": 8.7,
+      "end": 13.45,
+      "label": "2 · Bobol mulai usil",
+      "desc": "Bobol mengambil sepotong kue dan bersiap melempar ke Ireng"
+    },
+    {
+      "id": "P3",
+      "env": "kitchen",
+      "start": 13.45,
+      "end": 17.75,
+      "label": "3 · Splat!",
+      "desc": "Ireng merunduk, kue mengenai Cupi · jeda komedi 0,8 detik",
+      "freeze": [14.45, 15.25]
+    },
+    {
+      "id": "P4",
+      "env": "kitchen",
+      "start": 17.75,
+      "end": 23.5,
+      "label": "4 · Balas dendam",
+      "desc": "Push-in ke Cupi yang menyeka krim sambil mengangkat cupcake"
+    },
+    {
+      "id": "P5",
+      "env": "kitchen",
+      "start": 23.5,
+      "end": 31,
+      "label": "5 · Perang kue!",
+      "desc": "Wide dinamis · kue beterbangan, Bobol melompat, Ireng menghindar"
+    },
+    {
+      "id": "P6",
+      "env": "kitchen",
+      "start": 31,
+      "end": 38,
+      "label": "6 · Semua tertawa",
+      "desc": "Dapur penuh krim · ketiganya duduk dan tertawa bersama"
+    }
+  ],
+  "transcript": [
+    {
+      "start": 5.88,
+      "end": 8.64,
+      "speaker": "bobol",
+      "text": "Wah... lihat kue krim ini! Kayaknya terlalu sayang deh kalau cuma dimakan biasa..."
+    },
+    {
+      "start": 8.77,
+      "end": 11.06,
+      "speaker": "ireng",
+      "text": "Maksudmu kita bagi tiga sekarang? Aku mau bagian yang ada cerinya!"
+    },
+    {
+      "start": 11.15,
+      "end": 13.55,
+      "speaker": "bobol",
+      "text": "Tentu saja! Nih, tangkap bagianmu, Ireng—Hyaaah!"
+    },
+    {
+      "start": 13.5,
+      "end": 14.36,
+      "speaker": "ireng",
+      "text": "Whoa!! Meluncur!!"
+    },
+    {
+      "start": 15.25,
+      "end": 17.64,
+      "speaker": "cupi",
+      "text": "...Kalian barusan... lempar kue... ke mukaku?"
+    },
+    {
+      "start": 17.85,
+      "end": 20.02,
+      "speaker": "bobol",
+      "text": "Ehh—Cupi! Maaf! Tadinya aku ngincer Ireng, sumpah!"
+    },
+    {
+      "start": 20.21,
+      "end": 23.48,
+      "speaker": "cupi",
+      "text": "Oh, begitu? Bagus. Sekarang... giliran kalian! SERANG!!"
+    },
+    {
+      "start": 23.62,
+      "end": 26.2,
+      "speaker": "ireng",
+      "text": "Aduh!! Ampun, Cupi!! Aku kan nggak ikut lempar!!"
+    },
+    {
+      "start": 26.34,
+      "end": 29.1,
+      "speaker": "bobol",
+      "text": "Hahaha!! Ini baru namanya pesta kue!! Awas atas!!"
+    },
+    {
+      "start": 32.05,
+      "end": 35.08,
+      "speaker": "semua",
+      "text": "Hahaha! Hihihi!"
+    },
+    {
+      "start": 35.3,
+      "end": 37.93,
+      "speaker": "cupi",
+      "text": "Haha... oke, jujur, ini seru banget... dan krimnya enak!"
+    }
+  ],
+  "camera": [
+    [
+      0,
+      5,
+      [-1.2, 3.05, 16.3],
+      [0.24, 2.28, 15.15],
+      [-0.25, 4.18, 0],
+      [0.05, 4.08, 0],
+      {
+        "fov": [43, 43],
+        "name": "Rumah Halo"
+      }
+    ],
+    [
+      5,
+      6.08,
+      [-1.19, 2.18, 2.13],
+      [-0.58, 2.04, 1.97],
+      [-0.33, 1.57, 0.21],
+      [-0.33, 1.64, 0.21],
+      {
+        "fov": [24, 24],
+        "name": "Tiga ceri"
+      }
+    ],
+    [
+      6.08,
+      7.55,
+      [-0.24, 1.91, 1.71],
+      [-0.69, 1.98, 1.67],
+      [-1.29, 1.88, -0.45],
+      [-1.32, 1.89, -0.48],
+      {
+        "fov": [37, 37],
+        "name": "Ide Bobol"
+      }
+    ],
+    [
+      7.55,
+      8.7,
+      [-1.34, 1.91, 3.69],
+      [-0.34, 2.06, 3.78],
+      [-0.04, 1.96, -0.41],
+      [0.02, 1.96, -0.46],
+      {
+        "fov": [44, 44],
+        "name": "Kue di meja"
+      }
+    ],
+    [
+      8.7,
+      11.1,
+      [0.02, 1.81, 1.93],
+      [0.63, 1.99, 1.86],
+      [1.32, 1.92, -0.5],
+      [1.35, 1.94, -0.48],
+      {
+        "fov": [33, 33],
+        "name": "Ireng memilih ceri"
+      }
+    ],
+    [
+      11.1,
+      13.45,
+      [-0.41, 2.34, 2.12],
+      [-0.69, 1.89, 2.15],
+      [-1.05, 1.95, -0.31],
+      [-1.15, 1.97, -0.41],
+      {
+        "fov": [36, 36],
+        "name": "Ancang-ancang"
+      }
+    ],
+    [
+      13.45,
+      14.45,
+      [-0.64, 2.11, 3.52],
+      [0.65, 2.18, 3.41],
+      [-0.15, 1.91, -0.44],
+      [0.14, 1.98, -0.54],
+      {
+        "fov": [44, 44],
+        "name": "Ireng menunduk",
+        "ease": "linear"
+      }
+    ],
+    [
+      14.45,
+      17.75,
+      [0.12, 2.45, 2.07],
+      [-0.31, 2.35, 1.62],
+      [0, 2.31, -0.52],
+      [0, 2.35, -0.52],
+      {
+        "fov": [37, 36],
+        "holdUntil": 15.25,
+        "name": "Cupi membeku"
+      }
+    ],
+    [
+      17.75,
+      20.06,
+      [-0.14, 2, 1.94],
+      [-0.41, 1.94, 1.74],
+      [-1.32, 1.91, -0.51],
+      [-1.27, 1.93, -0.5],
+      {
+        "fov": [33, 33],
+        "name": "Maaf, Cupi"
+      }
+    ],
+    [
+      20.06,
+      21.64,
+      [-0.34, 2.43, 1.85],
+      [0.05, 2.26, 1.42],
+      [-0.16, 2.19, -0.5],
+      [0, 2.23, -0.49],
+      {
+        "fov": [39, 36],
+        "name": "Tatapan Cupi"
+      }
+    ],
+    [
+      21.64,
+      23.5,
+      [-0.52, 1.78, 2.28],
+      [-0.23, 1.81, 2.42],
+      [0, 2.17, -0.48],
+      [0, 2.11, -0.49],
+      {
+        "fov": [43, 43],
+        "name": "Giliran kalian"
+      }
+    ],
+    [
+      23.5,
+      24.7,
+      [-0.48, 2.01, 3.7],
+      [0.49, 2.42, 4.08],
+      [0, 1.92, -0.46],
+      [0.13, 1.98, -0.52],
+      {
+        "fov": [44, 44],
+        "name": "Balasan"
+      }
+    ],
+    [
+      24.7,
+      26.3,
+      [0.5, 1.25, 3.77],
+      [0.15, 1.19, 3.85],
+      [1.68, 1.26, 0.13],
+      [0.96, 1.22, 0.17],
+      {
+        "fov": [45, 45],
+        "name": "Kabur!"
+      }
+    ],
+    [
+      26.3,
+      29.15,
+      [0.85, 2.48, 5.82],
+      [-0.78, 2.16, 5.83],
+      [0, 1.45, 0.14],
+      [-0.06, 1.45, 0.16],
+      {
+        "fov": [43, 43],
+        "name": "Perang kue"
+      }
+    ],
+    [
+      29.15,
+      31,
+      [-0.56, 3.79, 4.91],
+      [0.44, 3.42, 4.82],
+      [0, 1.27, 0.12],
+      [0.04, 1.29, 0.21],
+      {
+        "fov": [46, 46],
+        "name": "Hujan krim"
+      }
+    ],
+    [
+      31,
+      34.97,
+      [0.65, 1.43, 4.89],
+      [-0.54, 1.64, 5.19],
+      [0, 1.17, 0.29],
+      [0, 1.16, 0.24],
+      {
+        "fov": [40, 40],
+        "name": "Tawa menular"
+      }
+    ],
+    [
+      34.97,
+      36.82,
+      [-0.33, 1.73, 2.75],
+      [-0.03, 1.68, 2.63],
+      [0, 1.62, 0.46],
+      [0, 1.57, 0.44],
+      {
+        "fov": [41, 41],
+        "name": "Enak juga"
+      }
+    ],
+    [
+      36.82,
+      38,
+      [-0.54, 1.64, 5.19],
+      [-0.54, 1.64, 5.19],
+      [0, 1.16, 0.24],
+      [0, 1.16, 0.24],
+      {
+        "fov": [40, 40],
+        "name": "Tiga sahabat"
+      }
+    ]
+  ],
+  "attention": {
+    "bobol": [
+      [0, "cake"],
+      [6.65, "ireng"],
+      [7.11, "cake"],
+      [8.2, "ireng"],
+      [10.12, "cake"],
+      [11.35, "slice"],
+      [12.15, "ireng"],
+      [13.58, "slice"],
+      [14.35, "cupi"],
+      [17.66, "ireng"],
+      [18.25, "cupi"],
+      [19.42, "ireng"],
+      [19.92, "cupi"],
+      [21.59, "cup"],
+      [23.32, "cupi"],
+      [24.7, "ireng"],
+      [26.28, "cupi"],
+      [28.1, "ireng"],
+      [29.31, "cup"],
+      [31, "cupi"],
+      [34.64, "ireng"],
+      [35.22, "cupi"]
+    ],
+    "cupi": [
+      [0, "cake"],
+      [6.33, "bobol"],
+      [8.82, "ireng"],
+      [9.9, "cake"],
+      [11.34, "bobol"],
+      [12.41, "ireng"],
+      [13.51, "slice"],
+      [14.44, "front"],
+      [15.78, "bobol"],
+      [16.97, "ireng"],
+      [17.82, "bobol"],
+      [20.85, "cup"],
+      [21.53, "bobol"],
+      [22.41, "ireng"],
+      [23.66, "bobol"],
+      [24.82, "ireng"],
+      [26.44, "bobol"],
+      [28.85, "ireng"],
+      [31, "bobol"],
+      [32.48, "ireng"],
+      [35.03, "bobol"],
+      [36.3, "ireng"]
+    ],
+    "ireng": [
+      [0, "cake"],
+      [6.46, "bobol"],
+      [7.93, "cake"],
+      [8.64, "bobol"],
+      [9.64, "cake"],
+      [10.83, "bobol"],
+      [11.73, "slice"],
+      [13.8, "cupi"],
+      [16.79, "bobol"],
+      [18.32, "cupi"],
+      [21.85, "cup"],
+      [23.23, "cupi"],
+      [24.71, "front"],
+      [25.34, "cupi"],
+      [26.6, "bobol"],
+      [28.7, "cup"],
+      [31, "bobol"],
+      [31.77, "cupi"],
+      [34.44, "bobol"],
+      [35.4, "cupi"]
+    ]
+  },
+  "qaFrames": [2.4,5.62,6.81,8,9.5,11.5,12.99,14,14.7,16.55,18.75,20.39,21.35,22.83,23.89,25.33,26.96,28.4,29.82,30.4,31.21,33.4,35.68,37.42]
+}

@@ -1,0 +1,531 @@
+[
+  {
+    "start": 6,
+    "end": 12.830770833333332,
+    "speaker": "bobol",
+    "text": "Wah... lihat kue krim ini! Kayaknya terlalu sayang deh kalau cuma dimakan biasa...",
+    "wordsByRole": {
+      "bobol": [
+        {
+          "text": "Wah...",
+          "start": 6.38,
+          "end": 6.8
+        },
+        {
+          "text": "lihat",
+          "start": 6.853,
+          "end": 7.2
+        },
+        {
+          "text": "kue",
+          "start": 7.24,
+          "end": 7.4399999999999995
+        },
+        {
+          "text": "krim",
+          "start": 7.48,
+          "end": 7.68
+        },
+        {
+          "text": "ini!",
+          "start": 7.78,
+          "end": 8.16
+        },
+        {
+          "text": "Kayaknya",
+          "start": 8.7,
+          "end": 9.120000000000001
+        },
+        {
+          "text": "terlalu",
+          "start": 9.18,
+          "end": 9.52
+        },
+        {
+          "text": "sayang",
+          "start": 9.620000000000001,
+          "end": 10.08
+        },
+        {
+          "text": "deh...",
+          "start": 10.16,
+          "end": 10.719999999999999
+        },
+        {
+          "text": "kalau",
+          "start": 10.76,
+          "end": 10.96
+        },
+        {
+          "text": "cuma",
+          "start": 11.02,
+          "end": 11.32
+        },
+        {
+          "text": "dimakan",
+          "start": 11.35,
+          "end": 11.68
+        },
+        {
+          "text": "biasa...",
+          "start": 11.792,
+          "end": 12.670770833333332
+        }
+      ]
+    }
+  },
+  {
+    "start": 13.6,
+    "end": 20.493270833333334,
+    "speaker": "ireng",
+    "text": "Maksudmu kita bagi tiga sekarang? Aku mau bagian yang ada cerinya!",
+    "wordsByRole": {
+      "ireng": [
+        {
+          "text": "Maksudmu...",
+          "start": 13.747,
+          "end": 15.32
+        },
+        {
+          "text": "kita",
+          "start": 15.376,
+          "end": 15.6
+        },
+        {
+          "text": "bagi",
+          "start": 15.664,
+          "end": 15.92
+        },
+        {
+          "text": "tiga",
+          "start": 16,
+          "end": 16.24
+        },
+        {
+          "text": "sekarang?",
+          "start": 16.347,
+          "end": 17.2
+        },
+        {
+          "text": "Aku",
+          "start": 17.83,
+          "end": 18.08
+        },
+        {
+          "text": "mau",
+          "start": 18.14,
+          "end": 18.32
+        },
+        {
+          "text": "bagian",
+          "start": 18.38,
+          "end": 18.8
+        },
+        {
+          "text": "yang",
+          "start": 18.832,
+          "end": 18.96
+        },
+        {
+          "text": "ada",
+          "start": 19,
+          "end": 19.119999999999997
+        },
+        {
+          "text": "cerinya!",
+          "start": 19.18,
+          "end": 20.333270833333334
+        }
+      ]
+    }
+  },
+  {
+    "start": 21,
+    "end": 27.596541666666667,
+    "speaker": "bobol",
+    "text": "Tentu saja! Nih, tangkap bagianmu, Ireng—Hyaaah!",
+    "wordsByRole": {
+      "bobol": [
+        {
+          "text": "Tentu",
+          "start": 21.269,
+          "end": 21.4
+        },
+        {
+          "text": "saja!",
+          "start": 21.528,
+          "end": 22.84
+        },
+        {
+          "text": "Nih,",
+          "start": 23.707,
+          "end": 23.96
+        },
+        {
+          "text": "tangkap",
+          "start": 24.072,
+          "end": 24.6
+        },
+        {
+          "text": "bagianmu,",
+          "start": 24.68,
+          "end": 25.32
+        },
+        {
+          "text": "Ireng...",
+          "start": 25.42,
+          "end": 26.6
+        },
+        {
+          "text": "Hyaaah!",
+          "start": 26.747,
+          "end": 27.436541666666667
+        }
+      ]
+    }
+  },
+  {
+    "start": 28.25,
+    "end": 30.57,
+    "speaker": "ireng",
+    "text": "Whoa!! Meluncur!!",
+    "wordsByRole": {
+      "ireng": [
+        {
+          "text": "Whoa!",
+          "start": 28.57,
+          "end": 28.97
+        },
+        {
+          "text": "Meluncur!",
+          "start": 29.07,
+          "end": 30.41
+        }
+      ]
+    }
+  },
+  {
+    "start": 32.25,
+    "end": 37.8838125,
+    "speaker": "cupi",
+    "text": "...Kalian barusan... lempar kue... ke mukaku?",
+    "wordsByRole": {
+      "cupi": [
+        {
+          "text": "Kalian",
+          "start": 32.32,
+          "end": 32.81
+        },
+        {
+          "text": "barusan...",
+          "start": 32.89,
+          "end": 33.77
+        },
+        {
+          "text": "lempar",
+          "start": 34.117,
+          "end": 35.13
+        },
+        {
+          "text": "kue...",
+          "start": 35.29,
+          "end": 35.93
+        },
+        {
+          "text": "ke",
+          "start": 36.639,
+          "end": 36.65
+        },
+        {
+          "text": "mukaku?",
+          "start": 36.730000000000004,
+          "end": 37.7238125
+        }
+      ]
+    }
+  },
+  {
+    "start": 38.9,
+    "end": 44.51683333333333,
+    "speaker": "bobol",
+    "text": "Ehh—Cupi! Maaf! Tadinya aku ngincer Ireng, sumpah!",
+    "wordsByRole": {
+      "bobol": [
+        {
+          "text": "Ehh...",
+          "start": 39.044,
+          "end": 39.82
+        },
+        {
+          "text": "Cupi!",
+          "start": 39.89,
+          "end": 40.26
+        },
+        {
+          "text": "Maaf!",
+          "start": 40.393,
+          "end": 41.06
+        },
+        {
+          "text": "Tadinya",
+          "start": 41.607,
+          "end": 42.027
+        },
+        {
+          "text": "aku",
+          "start": 42.086999999999996,
+          "end": 42.266999999999996
+        },
+        {
+          "text": "ngincer",
+          "start": 42.294,
+          "end": 42.667
+        },
+        {
+          "text": "Ireng,",
+          "start": 42.766999999999996,
+          "end": 43.307
+        },
+        {
+          "text": "sumpah!",
+          "start": 43.347,
+          "end": 44.356833333333334
+        }
+      ]
+    }
+  },
+  {
+    "start": 45.6,
+    "end": 52.9739375,
+    "speaker": "cupi",
+    "text": "Oh, begitu? Bagus. Sekarang... giliran kalian! SERANG!!",
+    "wordsByRole": {
+      "cupi": [
+        {
+          "text": "Oh,",
+          "start": 45.813,
+          "end": 45.92
+        },
+        {
+          "text": "begitu?",
+          "start": 45.96,
+          "end": 47.160000000000004
+        },
+        {
+          "text": "Bagus.",
+          "start": 48.06,
+          "end": 48.56
+        },
+        {
+          "text": "Sekarang...",
+          "start": 49.730000000000004,
+          "end": 50.480000000000004
+        },
+        {
+          "text": "giliran",
+          "start": 50.6,
+          "end": 51.04
+        },
+        {
+          "text": "kalian!",
+          "start": 51.120000000000005,
+          "end": 51.6
+        },
+        {
+          "text": "Serang!",
+          "start": 52.42,
+          "end": 52.8139375
+        }
+      ]
+    }
+  },
+  {
+    "start": 53.35,
+    "end": 58.13916666666667,
+    "speaker": "ireng",
+    "text": "Aduh!! Ampun, Cupi!! Aku kan nggak ikut lempar!!",
+    "wordsByRole": {
+      "ireng": [
+        {
+          "text": "Aduh!",
+          "start": 53.57,
+          "end": 54.15
+        },
+        {
+          "text": "Ampun,",
+          "start": 54.29,
+          "end": 55.07
+        },
+        {
+          "text": "Cupi!",
+          "start": 55.120000000000005,
+          "end": 55.59
+        },
+        {
+          "text": "Aku",
+          "start": 55.817,
+          "end": 55.997
+        },
+        {
+          "text": "kan",
+          "start": 56.037,
+          "end": 56.157000000000004
+        },
+        {
+          "text": "nggak",
+          "start": 56.21,
+          "end": 56.397
+        },
+        {
+          "text": "ikut",
+          "start": 56.45,
+          "end": 56.637
+        },
+        {
+          "text": "lempar!",
+          "start": 56.744,
+          "end": 57.97916666666667
+        }
+      ]
+    }
+  },
+  {
+    "start": 58.9,
+    "end": 63.78308333333333,
+    "speaker": "bobol",
+    "text": "Hahaha!! Ini baru namanya pesta kue!! Awas atas!!",
+    "wordsByRole": {
+      "bobol": [
+        {
+          "text": "Ini",
+          "start": 59.6,
+          "end": 60.26
+        },
+        {
+          "text": "baru",
+          "start": 60.324,
+          "end": 60.58
+        },
+        {
+          "text": "namanya",
+          "start": 60.62,
+          "end": 60.98
+        },
+        {
+          "text": "pesta",
+          "start": 61.019999999999996,
+          "end": 61.3
+        },
+        {
+          "text": "kue!",
+          "start": 61.379999999999995,
+          "end": 62.019999999999996
+        },
+        {
+          "text": "Awas",
+          "start": 62.484,
+          "end": 62.744
+        },
+        {
+          "text": "atas!",
+          "start": 62.888,
+          "end": 63.623083333333334
+        }
+      ]
+    }
+  },
+  {
+    "start": 66,
+    "end": 69.9886875,
+    "speaker": "semua",
+    "text": "Hahaha! Hihihi!",
+    "wordsByRole": {
+      "bobol": [
+        {
+          "text": "Hahaha!",
+          "start": 67.08,
+          "end": 67.6
+        },
+        {
+          "text": "Hihihi!",
+          "start": 68.373,
+          "end": 69.04
+        }
+      ],
+      "cupi": [
+        {
+          "text": "Hahaha!",
+          "start": 67.03,
+          "end": 68.19
+        },
+        {
+          "text": "Hihihi!",
+          "start": 68.99,
+          "end": 69.62645833333333
+        }
+      ],
+      "ireng": [
+        {
+          "text": "Hahaha!",
+          "start": 67.17999999999999,
+          "end": 68.14
+        },
+        {
+          "text": "Hihihi!",
+          "start": 68.913,
+          "end": 69.8286875
+        }
+      ]
+    }
+  },
+  {
+    "start": 71,
+    "end": 75.97566666666667,
+    "speaker": "cupi",
+    "text": "Haha... oke, jujur, ini seru banget... dan krimnya enak!",
+    "wordsByRole": {
+      "cupi": [
+        {
+          "text": "Oke...",
+          "start": 71.64,
+          "end": 72.28
+        },
+        {
+          "text": "jujur,",
+          "start": 72.32,
+          "end": 72.76
+        },
+        {
+          "text": "ini",
+          "start": 72.8,
+          "end": 72.92
+        },
+        {
+          "text": "seru",
+          "start": 72.96,
+          "end": 73.16
+        },
+        {
+          "text": "banget...",
+          "start": 73.26,
+          "end": 74.44
+        },
+        {
+          "text": "dan",
+          "start": 74.576,
+          "end": 74.6
+        },
+        {
+          "text": "krimnya",
+          "start": 74.64,
+          "end": 75
+        },
+        {
+          "text": "enak!",
+          "start": 75.133,
+          "end": 75.81566666666667
+        }
+      ]
+    }
+  }
+]

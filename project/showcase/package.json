@@ -8,6 +8,7 @@
     "dev": "tsx server.ts",
     "start": "tsx server.ts",
     "build": "vite build",
+    "build:world-bridge": "node tools/production/build-world-bridge.mjs",
     "preview": "vite preview",
     "preview:studio": "node tools/serve.mjs",
     "test": "node --test test",
@@ -17,6 +18,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.86.0",
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",

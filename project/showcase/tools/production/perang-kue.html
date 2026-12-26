@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perang Kue — Bobol, Cupi & Ireng</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7efe0;color:#3b2c23;font:15px/1.4 system-ui,-apple-system,sans-serif}
+main{margin:auto;width:min(1160px,96vw,calc((100vh - 205px)*1.778));min-width:min(96vw,660px);padding:16px 0}
+header,section,nav{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:clamp(18px,2.5vw,26px);margin:0;letter-spacing:-.03em;color:#4a3426}
+.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ffe2a8;color:#6c421e;border:1px solid #e6ba72}
+canvas{display:block;width:100%;border-radius:18px;background:#bfe8fa;box-shadow:0 14px 36px rgba(92,64,40,.18);border:2px solid #e4cfa9;cursor:grab;touch-action:none}
+canvas.dragging{cursor:grabbing}
+section{margin:13px 0}
+button{border:1px solid #d7be96;background:#fffaf0;color:#4a3426;cursor:pointer;border-radius:12px;padding:10px 13px;font:600 13.5px system-ui}
+button:hover:not(:disabled){border-color:#9e784b;background:#fff3dc}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],#play{background:#c2644e;color:#fffdf6;border-color:#9a4c3a}
+#play{min-width:86px}
+input{flex:1;min-width:50px;accent-color:#c2644e}
+output{font:13.5px monospace;color:#5a4332}
+nav{flex-wrap:wrap;gap:6px}
+nav button{flex:1;min-width:110px}
+#result{font-size:13px;color:#6b5240;margin:8px 2px 0}
+button:focus-visible,select:focus-visible{outline:3px solid #e59c4d}
+select{padding:7px 9px;border-radius:10px;font:600 13px system-ui;color:#4a3426;background:#fffaf0;border:1px solid #d7be96}
+label{font-size:13px;font-weight:600;color:#5a4332;display:inline-flex;align-items:center;gap:5px}
+header label:first-of-type{margin-left:auto}
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/examples/jsm/":"/vendor/three/examples/jsm/"}}</script>
+<main>
+<header>
+  <h1>Perang Kue <span class="badge">Bobol · Cupi · Ireng</span></h1>
+  <button id="sound" aria-pressed="true">Audio aktif</button>
+  <label>Gerakan <select id="stepped"><option value="off" selected>Halus 24fps</option><option value="characters">On-Twos 12fps</option><option value="full">Penuh 12fps</option></select></label>
+</header>
+<canvas width="1280" height="720" aria-label="Scene Perang Kue bersama Bobol, Cupi dan Ireng"></canvas>
+<section>
+  <button id="play" disabled>Putar</button>
+  <input id="time" aria-label="Posisi scene" type="range" step="any" value="0">
+  <output>0:00 / 1:18</output>
+  <button id="resetCam" hidden>Reset Kamera</button>
+  <button id="reset">Awal</button>
+</section>
+<nav aria-label="Pilih panel"></nav>
+<p id="result" role="status">Memuat Bobol, Cupi &amp; Ireng…</p>
+</main>
+<script type="module" src="./perang-kue.js"></script>
+</html>

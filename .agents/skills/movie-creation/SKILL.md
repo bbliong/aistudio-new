@@ -5,6 +5,8 @@ description: Plan, create, review, and refine cinematic scenes and short films. 
 
 # Movie Creation
 
+Untuk film 3D Rumah Halo, baca [standar film dan acuan Gendong Bayi r244](../../../docs/animation-production/MOVIE_DIRECTING_STANDARD.md) terlebih dahulu. Pakai pemutar bersama, pembuka Rumah Halo 0–5 detik dan rig seri yang sesuai dengan peran.
+
 Bangun adegan dari perubahan yang perlu dirasakan atau dipahami penonton. Hubungkan setiap keputusan tentang shot, akting, warna, dan suara dengan perubahan itu.
 
 ## Pilih tahap kerja

@@ -5,6 +5,8 @@ description: Rancang dan buat scene baru Puppet Studio dari brief atau referensi
 
 # Halo Scene
 
+Untuk film 3D Rumah Halo, dahulukan [standar film dan acuan Gendong Bayi r244](../../../docs/animation-production/MOVIE_DIRECTING_STANDARD.md). Gunakan pembuka Rumah Halo 0–5 detik, profil pemeran, pemutar, pencahayaan, kamera, tatapan dan kelopak seri tersebut.
+
 Mulai dari **perubahan yang perlu terlihat oleh penonton**. Ambil gaya visual dari [contoh yang disetujui](../../../blender/scenes/bola-lorong/Pose.png). Tentukan lokasi, aksi, durasi, pemain dan kamera dari brief baru. Bila pengguna hanya mengatakan “tone seperti sebelumnya”, pertahankan hubungan warna dan kualitas gerak. Jangan otomatis menambahkan dua pelari, bola, lorong atau tiga cut.
 
 Baca aturan proyek `AGENTS.md`. Ikuti batas terakhir pengguna. **Saat diminta tanpa render atau RAM/GPU terbatas**, kerjakan storyboard, data, generator dan tes ringan sesuai permintaan. Jangan buka Blender, server, pemutar, FFmpeg atau membuat frame. Sebutkan bagian visual yang belum diuji.

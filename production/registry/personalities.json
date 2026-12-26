@@ -1,6 +1,6 @@
 {
   "contractVersion": "1.0",
-  "updatedAt": "2026-12-23T11:52:00+07:00",
+  "updatedAt": "2026-12-26T13:40:56.786Z",
   "characters": {
     "naoki": {
       "id": "naoki",
@@ -24,18 +24,27 @@
         "breathingHz": 0.36
       },
       "secondary": {
-        "earResponsiveness": 0.0,
-        "tailEnergy": 0.0
+        "earResponsiveness": 0,
+        "tailEnergy": 0
       },
       "defaultMood": "curious",
-      "signatureTraits": ["jahil_transition", "two_hand_offer", "expressive_brows"]
+      "signatureTraits": [
+        "jahil_transition",
+        "two_hand_offer",
+        "expressive_brows"
+      ],
+      "elevenLabs": {
+        "voiceId": "xilWpCXrlIMtIM2Hr2kS"
+      }
     },
     "popo": {
       "id": "popo",
       "displayName": "Popo",
       "family": "halo_cat",
+      "ageGroup": "child",
+      "voiceDirection": "Ceria dan jahil. Kata pertama meluncur cepat, lalu tawa kecil menyela saat idenya berhasil.",
       "gender": "female",
-      "canonicalScale": 0.70,
+      "canonicalScale": 0.7,
       "stageHeight": 0.98,
       "voiceName": "Puck",
       "archetype": "Jahil, impulsif, cepat bereaksi, lincah dan penuh semangat",
@@ -45,7 +54,7 @@
         "blinkIntervalSec": 2.9,
         "blinkDurationSec": 0.12,
         "headTurnSpeed": 1.35,
-        "gestureTempo": 1.30
+        "gestureTempo": 1.3
       },
       "posture": {
         "weight": 0.72,
@@ -54,17 +63,26 @@
       },
       "secondary": {
         "earResponsiveness": 1.35,
-        "tailEnergy": 1.30
+        "tailEnergy": 1.3
       },
       "defaultMood": "excited",
-      "signatureTraits": ["quick_pounce", "fast_double_take", "fluffy_tail_bounce"]
+      "signatureTraits": [
+        "quick_pounce",
+        "fast_double_take",
+        "fluffy_tail_bounce"
+      ],
+      "elevenLabs": {
+        "voiceId": "0BuW411BosZBdQ4UVOrv"
+      }
     },
     "ido": {
       "id": "ido",
       "displayName": "Ido",
       "family": "halo_cat",
+      "ageGroup": "child",
+      "voiceDirection": "Pelan dan ragu. Awali dengan frasa pendek, lalu biarkan suaranya menguat saat merasa diterima.",
       "gender": "female",
-      "canonicalScale": 0.70,
+      "canonicalScale": 0.7,
       "stageHeight": 0.96,
       "voiceName": "Puck",
       "archetype": "Pemalu, sensitif, gerakan kecil dan ragu sebelum membuka diri",
@@ -78,20 +96,29 @@
       },
       "posture": {
         "weight": 0.68,
-        "breathingAmp": 0.010,
-        "breathingHz": 0.30
+        "breathingAmp": 0.01,
+        "breathingHz": 0.3
       },
       "secondary": {
         "earResponsiveness": 1.25,
         "tailEnergy": 0.65
       },
       "defaultMood": "shy",
-      "signatureTraits": ["staggered_ear_lift", "tail_wrap", "hesitant_nod"]
+      "signatureTraits": [
+        "staggered_ear_lift",
+        "tail_wrap",
+        "hesitant_nod"
+      ],
+      "elevenLabs": {
+        "voiceId": "W3kYtDVuKKBAzO6r87rB"
+      }
     },
     "cupi": {
       "id": "cupi",
       "displayName": "Cupi",
       "family": "halo_cat",
+      "ageGroup": "adult",
+      "voiceDirection": "Hangat dan lembut. Beri lawan bicara waktu menjawab, lalu tegaskan kata yang menenangkan.",
       "gender": "female",
       "canonicalScale": 0.96,
       "stageHeight": 1.12,
@@ -112,17 +139,29 @@
       },
       "secondary": {
         "earResponsiveness": 1.15,
-        "tailEnergy": 0.90
+        "tailEnergy": 0.9
       },
       "defaultMood": "warm",
-      "signatureTraits": ["heterochromia_blue_R_white_L", "gentle_tug_and_point"]
+      "signatureTraits": [
+        "heterochromia_blue_R_white_L",
+        "gentle_tug_and_point"
+      ],
+      "elevenLabs": {
+        "voiceId": "tNTyFWNB9XrJNyhN7eLg"
+      }
     },
     "ireng": {
       "id": "ireng",
       "displayName": "Ireng",
       "family": "halo_cat",
+      "ageGroup": "child",
+      "voiceDirection": "Lembut dan yakin. Beri jeda kecil sebelum kata penting. Saat berjanji, terdengar seperti kakak yang punya ide.",
+      "elevenLabs": {
+        "name": "Cikal Bakal",
+        "voiceId": "o4eaJeSrsX0eAiCHTQ5a"
+      },
       "gender": "male",
-      "canonicalScale": 1.00,
+      "canonicalScale": 1,
       "stageHeight": 1.15,
       "voiceName": "Charon",
       "archetype": "Tenang, sedikit bergerak, tatapan kuat, menenangkan lewat jeda",
@@ -132,7 +171,7 @@
         "blinkIntervalSec": 4.8,
         "blinkDurationSec": 0.17,
         "headTurnSpeed": 0.68,
-        "gestureTempo": 0.70
+        "gestureTempo": 0.7
       },
       "posture": {
         "weight": 1.05,
@@ -144,12 +183,18 @@
         "tailEnergy": 0.55
       },
       "defaultMood": "relaxed",
-      "signatureTraits": ["calm_pause", "steady_gaze", "small_nod"]
+      "signatureTraits": [
+        "calm_pause",
+        "steady_gaze",
+        "small_nod"
+      ]
     },
     "belang": {
       "id": "belang",
       "displayName": "Belang",
       "family": "halo_cat",
+      "ageGroup": "child",
+      "voiceDirection": "Percaya diri dan sedikit sok tahu. Panjangkan satu kata saat menggoda, lalu akhiri dengan nada puas.",
       "gender": "female",
       "canonicalScale": 0.98,
       "stageHeight": 1.13,
@@ -160,12 +205,12 @@
         "eyeLeadFrames": 3,
         "blinkIntervalSec": 3.8,
         "blinkDurationSec": 0.16,
-        "headTurnSpeed": 0.90,
+        "headTurnSpeed": 0.9,
         "gestureTempo": 0.95
       },
       "posture": {
         "weight": 0.92,
-        "breathingAmp": 0.010,
+        "breathingAmp": 0.01,
         "breathingHz": 0.32
       },
       "secondary": {
@@ -173,12 +218,25 @@
         "tailEnergy": 1.05
       },
       "defaultMood": "smug",
-      "signatureTraits": ["confident_stride", "one_sided_smirk", "side_glance"]
+      "signatureTraits": [
+        "confident_stride",
+        "one_sided_smirk",
+        "side_glance"
+      ],
+      "elevenLabs": {
+        "voiceId": "UPHRkZZeDweqD624T8Ba"
+      }
     },
     "bambang": {
       "id": "bambang",
       "displayName": "Bambang",
       "family": "halo_cat",
+      "ageGroup": "adult",
+      "voiceDirection": "Berat, sabar, dan hangat. Beri jeda sebelum menjawab. Saat heran, naikkan nada di ujung pertanyaan.",
+      "elevenLabs": {
+        "name": "Arthur",
+        "voiceId": "SOYHLrjzK2X1ezoPC6cr"
+      },
       "gender": "male",
       "canonicalScale": 1.18,
       "stageHeight": 1.32,
@@ -199,15 +257,21 @@
       },
       "secondary": {
         "earResponsiveness": 0.65,
-        "tailEnergy": 0.50
+        "tailEnergy": 0.5
       },
       "defaultMood": "focused",
-      "signatureTraits": ["heavy_weight_shift", "chin_lift", "big_exhale"]
+      "signatureTraits": [
+        "heavy_weight_shift",
+        "chin_lift",
+        "big_exhale"
+      ]
     },
     "bobol": {
       "id": "bobol",
       "displayName": "Bobol",
       "family": "halo_cat",
+      "ageGroup": "child",
+      "voiceDirection": "Lembut dan mengantuk. Tarik vokal terakhir, lalu bangun sejenak dengan seruan singkat saat kaget.",
       "gender": "female",
       "canonicalScale": 0.72,
       "stageHeight": 0.97,
@@ -231,19 +295,32 @@
         "tailEnergy": 0.35
       },
       "defaultMood": "sleepy",
-      "signatureTraits": ["belly_breath", "brief_startle_back_to_sleep", "heavy_lids"]
+      "signatureTraits": [
+        "belly_breath",
+        "brief_startle_back_to_sleep",
+        "heavy_lids"
+      ],
+      "elevenLabs": {
+        "voiceId": "gcJf8kQHAIlL1yavBRqr"
+      }
     },
     "poncat": {
       "id": "poncat",
       "displayName": "Poncat",
       "family": "halo_cat",
+      "ageGroup": "child",
+      "voiceDirection": "Cerah dan gesit. Langsung menyahut, naikkan nada saat mengajak main, lalu selipkan cekikikan.",
+      "elevenLabs": {
+        "name": "Kak Ceria",
+        "voiceId": "d15jrIAARvF899pDoC6T"
+      },
       "gender": "male",
-      "canonicalScale": 1.00,
+      "canonicalScale": 1,
       "stageHeight": 1.15,
       "voiceName": "Fenrir",
       "archetype": "Atletis, lincah, sigap dan agresif saat berlari atau berjaga",
       "timing": {
-        "reactionDelaySec": 0.10,
+        "reactionDelaySec": 0.1,
         "eyeLeadFrames": 2,
         "blinkIntervalSec": 3.5,
         "blinkDurationSec": 0.12,
@@ -251,21 +328,27 @@
         "gestureTempo": 1.25
       },
       "posture": {
-        "weight": 0.90,
+        "weight": 0.9,
         "breathingAmp": 0.013,
-        "breathingHz": 0.40
+        "breathingHz": 0.4
       },
       "secondary": {
         "earResponsiveness": 1.25,
-        "tailEnergy": 1.20
+        "tailEnergy": 1.2
       },
       "defaultMood": "focused",
-      "signatureTraits": ["gate_guard_shift", "athletic_sprint", "sharp_head_snap"]
+      "signatureTraits": [
+        "gate_guard_shift",
+        "athletic_sprint",
+        "sharp_head_snap"
+      ]
     },
     "pontu": {
       "id": "pontu",
       "displayName": "Pontu",
       "family": "halo_cat",
+      "ageGroup": "child",
+      "voiceDirection": "Riang dan ramah. Sapa dengan nada naik, lalu lembutkan suara saat teman mendekat.",
       "gender": "female",
       "canonicalScale": 0.96,
       "stageHeight": 1.12,
@@ -285,47 +368,63 @@
         "breathingHz": 0.38
       },
       "secondary": {
-        "earResponsiveness": 1.20,
+        "earResponsiveness": 1.2,
         "tailEnergy": 1.18
       },
       "defaultMood": "happy",
-      "signatureTraits": ["warm_welcome_bounce", "distinct_from_poncat"]
+      "signatureTraits": [
+        "warm_welcome_bounce",
+        "distinct_from_poncat"
+      ],
+      "elevenLabs": {
+        "voiceId": "yBm8v0T97NnirjkVwxrn"
+      }
     },
     "pobi": {
       "id": "pobi",
       "displayName": "Taytay",
       "family": "halo_cat",
+      "ageGroup": "child",
+      "voiceDirection": "Lincah dan berirama. Mulai lebih dulu dari Pobo, dengan dua tekanan pendek seperti hitungan tari.",
       "gender": "male",
-      "canonicalScale": 0.70,
+      "canonicalScale": 0.7,
       "stageHeight": 0.96,
       "voiceName": "Puck",
       "archetype": "Aktif, ritmis, suka berjoget dan mendahului reaksi kembarannya",
       "timing": {
         "reactionDelaySec": 0.09,
         "eyeLeadFrames": 2,
-        "blinkIntervalSec": 3.0,
+        "blinkIntervalSec": 3,
         "blinkDurationSec": 0.12,
         "headTurnSpeed": 1.28,
         "gestureTempo": 1.32
       },
       "posture": {
-        "weight": 0.70,
+        "weight": 0.7,
         "breathingAmp": 0.014,
         "breathingHz": 0.45
       },
       "secondary": {
-        "earResponsiveness": 1.30,
+        "earResponsiveness": 1.3,
         "tailEnergy": 1.35
       },
       "defaultMood": "excited",
-      "signatureTraits": ["rhythmic_dance_accent", "leads_twin_pobo"]
+      "signatureTraits": [
+        "rhythmic_dance_accent",
+        "leads_twin_pobo"
+      ],
+      "elevenLabs": {
+        "voiceId": "ojC2PFooyCk5LJeubszm"
+      }
     },
     "pobo": {
       "id": "pobo",
       "displayName": "Pobo",
       "family": "halo_cat",
+      "ageGroup": "child",
+      "voiceDirection": "Antusias dan sedikit terburu-buru. Sambut ucapan Taytay, lalu tekankan nama makanan yang ditawarkan.",
       "gender": "male",
-      "canonicalScale": 0.70,
+      "canonicalScale": 0.7,
       "stageHeight": 0.96,
       "voiceName": "Puck",
       "archetype": "Sibuk, antusias, suka memegang benda dan menyendok/menawarkan makanan",
@@ -335,19 +434,25 @@
         "blinkIntervalSec": 3.3,
         "blinkDurationSec": 0.14,
         "headTurnSpeed": 1.05,
-        "gestureTempo": 1.10
+        "gestureTempo": 1.1
       },
       "posture": {
         "weight": 0.74,
         "breathingAmp": 0.013,
-        "breathingHz": 0.40
+        "breathingHz": 0.4
       },
       "secondary": {
         "earResponsiveness": 1.15,
         "tailEnergy": 1.12
       },
       "defaultMood": "curious",
-      "signatureTraits": ["prop_handler_soup", "follows_twin_taytay"]
+      "signatureTraits": [
+        "prop_handler_soup",
+        "follows_twin_taytay"
+      ],
+      "elevenLabs": {
+        "voiceId": "vPrTZmOlTEY7td5TfpQK"
+      }
     }
   }
 }
